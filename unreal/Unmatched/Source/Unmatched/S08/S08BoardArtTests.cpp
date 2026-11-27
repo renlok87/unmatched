@@ -100,9 +100,8 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
   for (const FString& E : Errors) AddError(E);
   TestTrue("shipped Config/ArtBoards/S08ArtBoardProfiles.json parses without errors", bOk);
   TestTrue("revision >= 1", Data.Revision >= 1);
-  // Profile rev 21 (2026-10-04, real boards only): the map-image profiles of Marmoreal and Sarpedon, nothing else.
-  TestEqual("two board profiles (the two original maps)", Data.Boards.Num(), 2);
-  TestEqual("two light profiles (marmoreal-night, sarpedon-night)", Data.Lights.Num(), 2);
+  TestEqual("four board profiles", Data.Boards.Num(), 4);
+  TestEqual("four light profiles", Data.Lights.Num(), 4);
   for (const TCHAR* Gone : {TEXT("cobble-city"), TEXT("sherwood-forest-art-fixture"), TEXT("t-rex-paddock-art-fixture")}) {
     TestNull(FString::Printf(TEXT("synthetic board %s is gone"), Gone),
              Data.Boards.FindByPredicate([&](const FS08BoardArtProfile& B) { return B.Id == Gone; }));
@@ -185,7 +184,7 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
     TestEqual(FString::Printf(TEXT("%s: glyphs unique per board"), *B.Id), Glyphs.Num(), B.MatchZoneKeys.Num());
     TestEqual(FString::Printf(TEXT("%s: expect.cells = W*H"), *B.Id), B.Expect.Cells, B.MatchWidth * B.MatchHeight);
   }
-  TestEqual("two map-image profiles", MapProfiles, 2);
+  TestEqual("four map-image profiles", MapProfiles, 4);
   struct FMapProfileId {
     const TCHAR* Profile;
     const TCHAR* BoardId;  // backend/prisma/fixtures/boards/<key>.topology.json boardId
@@ -1245,7 +1244,7 @@ bool FS08BoardArtMapImageParserTest::RunTest(const FString&) {
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BoardArtMapProfilesTest,
-    "Unmatched.S08.BoardArt.MapProfiles Marmoreal and Sarpedon topology fixtures decode to their map-image profiles",
+    "Unmatched.S08.BoardArt.MapProfiles Playable topology fixtures decode to their map-image profiles",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
   using namespace S08MapTest;
@@ -1255,7 +1254,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
   TArray<FString> Files;
   IFileManager::Get().FindFiles(Files, *FPaths::Combine(TopologyFixtureDir(), TEXT("*.topology.json")), true, false);
   Files.Sort();
-  if (!TestEqual(TEXT("two topology fixtures in ") + TopologyFixtureDir(), Files.Num(), 2)) return false;
+  if (!TestEqual(TEXT("topology fixture count in ") + TopologyFixtureDir(), Files.Num(), Data.Boards.Num())) return false;
   for (const FString& Name : Files) {
     TSharedPtr<FJsonValue> State;
     TSharedPtr<FJsonObject> Root;
@@ -1279,7 +1278,17 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
     const TSharedPtr<FJsonObject> FixtureSummary = Root->GetObjectField(TEXT("summary"));
     TestEqual(Name + TEXT(": spaces = fixture"), S.Spaces, static_cast<int32>(FixtureSummary->GetNumberField(TEXT("spaces"))));
     TestEqual(Name + TEXT(": links = fixture edges"), S.Links, static_cast<int32>(FixtureSummary->GetNumberField(TEXT("edges"))));
-    TestEqual(Name + TEXT(": four start spaces"), S.Starts, 4);
+    const bool bAuthored = Root->GetStringField(TEXT("status")) == TEXT("authored");
+    TestEqual(Name + TEXT(": start spaces"), S.Starts, bAuthored ? 2 : 4);
+    if (bAuthored) {
+      const FIntPoint From(1, 1);
+      const FIntPoint Refused = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(2, 2) : FIntPoint(1, 2);
+      const FIntPoint Legal = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(1, 0) : FIntPoint(2, 1);
+      TestTrue(Name + TEXT(": both targets are spaces"),
+               Board.IsBoardSpace(Refused.X, Refused.Y) && Board.IsBoardSpace(Legal.X, Legal.Y));
+      TestFalse(Name + TEXT(": visually close non-edge"), Board.IsAdjacent(From, Refused));
+      TestTrue(Name + TEXT(": traversable edge"), Board.IsAdjacent(From, Legal));
+    }
     // The figures stand on the painted circles: the client's CellToWorld (FS08LayoutFrame) == the map plane's
     // px -> world for every space, and every space lies on the map plane.
     const FS08MapImageSpec& M = P->Map;
@@ -1384,7 +1393,7 @@ bool FS08BoardArtMapCameraTest::RunTest(const FString&) {
   }
   TestTrue(FString::Printf(TEXT("5x6 grid K1 %.1f = 1931 +- 1"), S08K1FitDistanceUU(S08BoardHalfExtentUU(MakeBoard(5, 6)))),
            FMath::Abs(S08K1FitDistanceUU(S08BoardHalfExtentUU(MakeBoard(5, 6))) - 1931.0f) <= 1.0f);
-  // ENV-U9 in the shipped data: the two map-image profiles carry 1.25 (no grid profile ships since 2026-10-04).
+  // ENV-U9 in the shipped data: the map-image profiles carry 1.25 (no grid profile ships since 2026-10-04).
   {
     FS08BoardArtData Shipped;
     TArray<FString> Errors;
@@ -1396,7 +1405,7 @@ bool FS08BoardArtMapCameraTest::RunTest(const FString&) {
         TestTrue(FString::Printf(TEXT("%s: k1DistanceMul %.3f = %s"), *B.Id, B.K1DistanceMul, bMap ? TEXT("1.25") : TEXT("1")),
                  B.K1DistanceMul == (bMap ? 1.25f : 1.0f));
       }
-      TestEqual("two map-image profiles", Maps, 2);
+      TestEqual("four map-image profiles", Maps, 4);
       TestEqual("only map-image profiles ship", Shipped.Boards.Num(), Maps);
     }
   }
@@ -1969,8 +1978,10 @@ bool FS08BoardArtMapGradeMaskTermsTest::RunTest(const FString&) {
                    L->MapGrade.LiftSaturation >= 1.0f);
     }
     for (const TPair<FString, FS08LightProfile>& Light : Shipped.Lights) {
-      if (Light.Key.EndsWith(TEXT("-night"))) continue;
-      TestFalse(Light.Key + TEXT(": grid light profiles carry no map grade"), Light.Value.MapGrade.bSet);
+      const bool bMapLight = Shipped.Boards.ContainsByPredicate([&Light](const FS08BoardArtProfile& Board) {
+        return Board.Surface == ES08BoardSurface::MapImage && Board.LightId == Light.Key;
+      });
+      if (!bMapLight) TestFalse(Light.Key + TEXT(": grid light profiles carry no map grade"), Light.Value.MapGrade.bSet);
     }
   }
   return true;
@@ -2059,7 +2070,7 @@ bool FS08BoardArtReadabilityGeometryTest::RunTest(const FString&) {
   TestTrue("blob 64 uu at ring scale 1", FMath::IsNearlyEqual(Hero.GetScale3D().X, 0.64, 1e-4));
   TestTrue("blob shifted to +X / +Y (the key light falls from W-NW)", Hero.GetTranslation().X > 0.0 && Hero.GetTranslation().Y > 0.0);
   TestTrue("sidekick blob scaled 0.78", FMath::IsNearlyEqual(Side.GetScale3D().X, 0.64 * S08TeamRingSpec::SidekickScale, 1e-4));
-  // 5) the shipped data: only the two map-image boards carry the block, warm reach colour, darker frame
+  // 5) the shipped data: only the map-image boards carry the block, warm reach colour, darker frame
   FS08BoardArtData Shipped;
   TArray<FString> Errors;
   if (TestTrue("shipped data", LoadShipped(Shipped, Errors))) {
@@ -2082,7 +2093,7 @@ bool FS08BoardArtReadabilityGeometryTest::RunTest(const FString&) {
       TestTrue(FString::Printf(TEXT("%s: frame darker (V x %.2f, about -30 %%)"), *B.Id, R.FrameValueScaleSrgb),
                R.FrameValueScaleSrgb >= 0.6f && R.FrameValueScaleSrgb <= 0.8f && R.FrameSaturation < 1.0f);
     }
-    TestEqual("two map-image profiles with readability", Maps, 2);
+    TestEqual("four map-image profiles with readability", Maps, 4);
   }
   return true;
 }
@@ -2449,6 +2460,10 @@ bool FS08BoardArtFrameBackdropParserTest::RunTest(const FString&) {
         TestFalse("sarpedon: no backdrop (the sea ring is under the island)", B.Backdrop.bSet);
         continue;
       }
+      if (B.Id.EndsWith(TEXT("-authored"))) {
+        TestTrue(B.Id + TEXT(": authored painted surround"), B.ConceptPaste.bSet && !B.Backdrop.bSet);
+        continue;
+      }
       TestTrue(B.Id + TEXT(": backdrop with the moon"), B.Backdrop.bSet && B.Backdrop.Moon.bSet);
       TestTrue(B.Id + TEXT(": placement ok (everything below the board)"),
                S08BackdropPlacementProblem(B.Backdrop, B.Map.HalfUU()).IsEmpty());
@@ -2458,7 +2473,7 @@ bool FS08BoardArtFrameBackdropParserTest::RunTest(const FString&) {
         TestTrue("marmoreal: soft moon disc", B.Backdrop.Moon.DiscSoftness > 0.3f && B.Backdrop.Moon.DiscLimb > 0.0f);
       }
     }
-    TestEqual("two map-image profiles", Maps, 2);
+    TestEqual("four map-image profiles", Maps, 4);
   }
   return true;
 }

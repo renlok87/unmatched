@@ -121,8 +121,8 @@ FUmRoomModel Base(bool bHost) {
   M.Code = TEXT("AB12CD");
   M.bHost = bHost;
   M.BoardId = UmLobby::MarmorealId;
-  M.BoardNames[0] = UmLobby::MarmorealName();
-  M.BoardNames[1] = UmLobby::SarpedonName();
+  M.BoardNames.Add(UmLobby::MarmorealId, UmLobby::MarmorealName());
+  M.BoardNames.Add(UmLobby::SarpedonId, UmLobby::SarpedonName());
   M.Slots[0] = Seat(TEXT("ProGamer"), true, false);
   M.Slots[1] = Seat(TEXT("Veteran"), false, false);
   M.Heroes = {Arthur(), Medusa()};

@@ -3,6 +3,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { GameService } from './game.service';
+import { ART_PREVIEW_BOARD_IDS } from './default-board';
 import { GameStatus } from './dto';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -90,6 +91,15 @@ describe('GameService selectBoard (SEL)', () => {
     prisma.game.findUnique.mockResolvedValue(lobby());
     await expect(service.selectBoard('g1', 'host', 'cobble-city-5x6')).rejects.toBeInstanceOf(BadRequestException);
     expect(prisma.board.findUnique).not.toHaveBeenCalled();
+  });
+
+  it.each(ART_PREVIEW_BOARD_IDS)('закрывает художественное превью %s для игровых команд', async (boardId) => {
+    prisma.game.findUnique.mockResolvedValue(lobby({ boardId }));
+    await expect(service.createGame({ boardId }, 'host')).rejects.toBeInstanceOf(BadRequestException);
+    await expect(service.selectBoard('g1', 'host', boardId)).rejects.toBeInstanceOf(BadRequestException);
+    await expect(service.startGame('g1', 'host')).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.board.findUnique).not.toHaveBeenCalled();
+    expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
   it('реальная карта, которой нет в БД, отклоняется', async () => {

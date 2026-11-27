@@ -51,7 +51,12 @@ STAGED_EXE = REPO / "unreal/Unmatched/Saved/StagedBuilds/Windows/Unmatched.exe"
 PROFILES = REPO / "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json"
 ENV_DIR = REPO / "unreal/Unmatched/Config/ArtBoards/EnvLayouts"
 # the original maps only (2026-10-04, docs/game-design/decisions/2026-10-04-real-boards-only.md: Cobble 5x6 is gone)
-FIXTURES = {"sarpedon": "S08BenchSarpedon.json", "marmoreal": "S08BenchMarmoreal.json"}
+FIXTURES = {
+    "sarpedon": "S08BenchSarpedon.json",
+    "marmoreal": "S08BenchMarmoreal.json",
+    "baskerville-manor": "S08BenchBaskervilleManor.json",
+    "sherwood-forest": "S08BenchSherwoodForest.json",
+}
 BENCH_DIR = REPO / "unreal/Unmatched/Config/Bench"
 # the packaged client's cwd is Binaries/Win64: this relative path is read from the pak (RuntimeDependencies UFS)
 PAK_BENCH = "../../../Unmatched/Config/Bench/"

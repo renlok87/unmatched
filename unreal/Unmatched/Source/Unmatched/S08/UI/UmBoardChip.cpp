@@ -2,6 +2,8 @@
 #include "UmBoardChip.h"
 
 #include "UmButton.h"
+#include "UmScreenLobby.h"
+#include "UmTextFit.h"
 #include "UmGameHud.h"
 #include "UmHudTheme.h"
 #include "Blueprint/WidgetTree.h"
@@ -13,9 +15,13 @@
 
 namespace UmBoardChip {
 FString ThumbPath(const FString& BoardId) {
-  // the two real maps only (AGENTS.md); the thumbnails are the whole map illustrations (scraped-data/images/maps)
+  // Each playable board has a full-field thumbnail.
   if (BoardId == TEXT("c121b47f8d6eb28daccb76d05")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal");
   if (BoardId == TEXT("c7fa64a26c29a0835f2383e63")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon");
+  if (BoardId == UmLobby::BaskervilleId)
+    return TEXT("/Game/S08/UI/Boards/T_BoardThumb_baskerville_manor");
+  if (BoardId == UmLobby::SherwoodId)
+    return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sherwood_forest");
   return FString();
 }
 
@@ -56,6 +62,9 @@ bool UUmBoardChip::Initialize() {
     NameText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), FName(TEXT("NameText")));
     NameText->SetVisibility(ESlateVisibility::HitTestInvisible);
     NameText->SetJustification(ETextJustify::Center);
+    NameText->SetWrappingPolicy(ETextWrappingPolicy::AllowPerCharacterWrapping);
+    NameText->SetClipping(EWidgetClipping::ClipToBounds);
+
     Canvas->AddChild(NameText);
   }
   const UUmHudTheme& Theme = UUmHudTheme::Get();
@@ -103,14 +112,24 @@ void UUmBoardChip::Apply(const FVector2D& InSizeSu, bool bInSelected, bool bInFo
   }
   UmBcPlace(Button, FVector2D::ZeroVector, SizeSu);
   const FVector2D Src = ThumbTexture ? FVector2D(ThumbTexture->GetSizeX(), ThumbTexture->GetSizeY()) : FVector2D(1337.0, 866.0);
-  const FBox2D Img = UmBoardChip::ImageRect(SizeSu, Src);
+  constexpr float NameHeight = 32.0f;
+  constexpr float CaptionGap = 4.0f;
+  const float CaptionTop = SizeSu.Y - NameHeight - 2.0f * UmBoardChip::InsetSu;
+  const float ThumbTileHeight = CaptionTop + UmBoardChip::NameRowSu + UmBoardChip::InsetSu - CaptionGap;
+  const FBox2D Img = UmBoardChip::ImageRect(FVector2D(SizeSu.X, ThumbTileHeight), Src);
   UmBcPlace(Thumb, Img.Min, Img.GetSize());
   if (Thumb && ThumbTexture) Thumb->SetDesiredSizeOverride(Img.GetSize());
-  // the name under the picture (centred in the name row; with no picture it sits in the middle of the tile)
-  const float NameY = ThumbTexture ? SizeSu.Y - UmBoardChip::InsetSu - UmBoardChip::NameRowSu + 2.0f : 0.5f * SizeSu.Y - 12.0f;
-  UmBcPlace(NameText, FVector2D(UmBoardChip::InsetSu, NameY), FVector2D(SizeSu.X - 2.0f * UmBoardChip::InsetSu, 24.0f));
   if (NameText) {
     const UUmHudTheme& Theme = UUmHudTheme::Get();
+    FSlateFontInfo Font = Theme.Font(TEXT("type.body"));
+    const float Width = UmTextFit::WidthSu(NameText->GetText(), TEXT("type.body"));
+    const float Available = FMath::Max(1.0, SizeSu.X - 2.0 * UmBoardChip::InsetSu);
+    constexpr float MinFontSize = 12.0f;
+    if (Width > Available) Font.Size = FMath::Max(MinFontSize, Font.Size * Available / Width);
+    const float NameY = ThumbTexture ? CaptionTop : 0.5f * (SizeSu.Y - NameHeight);
+    UmBcPlace(NameText, FVector2D(UmBoardChip::InsetSu, NameY), FVector2D(Available, NameHeight));
+    NameText->SetWrapTextAt(Available);
+    NameText->SetFont(Font);
     NameText->SetColorAndOpacity(FSlateColor(Theme.Color(bSelected ? TEXT("card.glyph") : TEXT("text.primary"))));
   }
 }

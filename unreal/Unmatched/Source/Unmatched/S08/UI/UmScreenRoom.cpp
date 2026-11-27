@@ -1,6 +1,8 @@
 // VS-7 SC-14...SC-18: ROOM - see UmScreenRoom.h.
 #include "UmScreenRoom.h"
 
+#include "Algo/Count.h"
+
 #include "../S08ArtHud.h"
 #include "UmBoardCard.h"
 #include "UmButton.h"
@@ -196,14 +198,13 @@ void UUmScreenRoom::BindParts() {
 }
 
 void UUmScreenRoom::BuildBoards() {
-  if (!BoardCards || !WidgetTree || Boards.Num() == 2) return;
-  for (int32 I = 0; I < 2; ++I) {
+  if (!BoardCards || !WidgetTree || !Boards.IsEmpty()) return;
+  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
     UUmBoardCard* Card = WidgetTree->ConstructWidget<UUmBoardCard>(UUmBoardCard::StaticClass(), FName(*FString::Printf(TEXT("BoardCard%d"), I)));
     BoardCards->AddChild(Card);
     Boards.Add(Card);
   }
-  Boards[0]->Setup(UmLobby::MarmorealId, UmLobby::MarmorealName());
-  Boards[1]->Setup(UmLobby::SarpedonId, UmLobby::SarpedonName());
+  for (int32 I = 0; I < Boards.Num(); ++I) Boards[I]->Setup(UmLobby::BoardIds[I], UmLobby::BoardName(UmLobby::BoardIds[I]));
 }
 
 bool UUmScreenRoom::Initialize() {
@@ -295,7 +296,7 @@ bool UUmScreenRoom::HasAllParts(FString* OutMissing) const {
   Need(CountVeil, TEXT("CountVeil"));
   Need(CountPanel, TEXT("CountPanel"));
   Need(CountText, TEXT("CountText"));
-  if (Boards.Num() != 2) Missing.Add(TEXT("BoardCards[2]"));
+  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardCards"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
 }
@@ -310,11 +311,9 @@ void UUmScreenRoom::ApplyCanvas(const FVector2D& InCanvasSu, bool bInClassS, flo
 
 void UUmScreenRoom::ApplyModel(const FUmRoomModel& InModel) {
   Model = InModel;
-  if (Boards.Num() == 2) {
-    for (int32 I = 0; I < 2; ++I) {
-      const FString Name = Model.BoardNames[I].IsEmpty() ? FString(I == 0 ? UmLobby::MarmorealName() : UmLobby::SarpedonName()) : Model.BoardNames[I];
-      if (Boards[I]->GetNameText() != Name) Boards[I]->Setup(Boards[I]->GetBoardId(), Name);
-    }
+  for (UUmBoardCard* Card : Boards) {
+    const FString Name = UmLobby::BoardName(Model.BoardNames, Card->GetBoardId());
+    if (Card->GetNameText() != Name) Card->Setup(Card->GetBoardId(), Name);
   }
   SyncCards();
   SelSyncTiles();
@@ -421,10 +420,13 @@ void UUmScreenRoom::Layout() {
     CardsX = Bd.X + 16.0f;
     CardsY = Bd.Y + 44.0f;
   }
-  P(BoardCards, CardsX, CardsY, 2.0f * CardW + 16.0f, CardH);
+  const float CardsW = 2.0f * CardW + 16.0f;
+  constexpr float CardGap = 8.0f;
+  const float WPerCard = (CardsW - (UmLobby::BoardCount - 1) * CardGap) / UmLobby::BoardCount;
+  P(BoardCards, CardsX, CardsY, CardsW, CardH);
   for (int32 I = 0; I < Boards.Num(); ++I) {
-    Place(Boards[I], FVector2D(I * (CardW + 16.0f), 0.0f), FVector2D(CardW, CardH));
-    Boards[I]->Apply(FVector2D(CardW, CardH), Boards[I]->GetBoardId() == Model.BoardId);
+    Place(Boards[I], FVector2D(I * (WPerCard + CardGap), 0.0f), FVector2D(WPerCard, CardH));
+    Boards[I]->Apply(FVector2D(WPerCard, CardH), Boards[I]->GetBoardId() == Model.BoardId);
   }
   const float WhyX = CardsX + 2.0f * CardW + 16.0f + 24.0f;
   const float WhyW = FMath::Max(120.0f, Bd.X + Bd.W - 16.0f - WhyX);
@@ -615,7 +617,7 @@ FString UUmScreenRoom::ShotExtra() const {
                          Digit) +
          (bSel ? FString::Printf(TEXT(" look=sel step=%s p1=%s p2=%s tiles=%d preview=%s showcase=%d"), IsBoardStep() ? TEXT("board") : TEXT("hero"),
                                  NicheState(0), NicheState(1), GetTileCount(),
-                                 GetPreviewBoardId() == UmLobby::SarpedonId ? TEXT("sarpedon") : TEXT("marmoreal"), Showcase.IsValid() ? 1 : 0)
+                                 UmLobby::BoardKey(GetPreviewBoardId()), Showcase.IsValid() ? 1 : 0)
                : FString(TEXT(" look=legacy")));
 }
 
@@ -630,11 +632,11 @@ void UUmScreenRoom::CollectShotLines(TArray<FString>& Out) const {
                                           true, true, SourceName(),
                                           FString::Printf(TEXT("modal=0 class=%s alpha=%.2f block=1%s"), bClassS ? TEXT("S") : TEXT("L"), GetAlpha(), *Extra)));
   };
-  const FString BoardKey = Model.BoardId == UmLobby::SarpedonId ? TEXT("sarpedon") : Model.BoardId == UmLobby::MarmorealId ? TEXT("marmoreal") : TEXT("other");
+  const TCHAR* BoardKey = UmLobby::BoardKey(Model.BoardId);
   int32 Locked = 0;
   for (const UUmBoardCard* B : Boards) Locked += B && !B->IsRoomBoard() ? 1 : 0;
-  Line(L.Board, TEXT("board"), FString::Printf(TEXT(" board=%s locked=%d thumbs=%d"), *BoardKey, Locked,
-                                               (Boards.Num() == 2 && Boards[0]->HasThumb() ? 1 : 0) + (Boards.Num() == 2 && Boards[1]->HasThumb() ? 1 : 0)));
+  Line(L.Board, TEXT("board"), FString::Printf(TEXT(" board=%s locked=%d thumbs=%d"), BoardKey, Locked,
+                                               static_cast<int32>(Algo::CountIf(Boards, [](const UUmBoardCard* C) { return C->HasThumb(); }))));
   Line(L.Deck, TEXT("deck"), FString::Printf(TEXT(" deck=%d deckButton=%d"), Model.OwnHeroId.IsEmpty() ? -1 : Model.DeckCount, IsDeckEnabled() ? 1 : 0));
 }
 

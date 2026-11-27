@@ -67,10 +67,7 @@ double UmLbNowMs() { return FPlatformTime::Seconds() * 1000.0; }
 const TCHAR* UmLbModeArg(EUmLobbyMode M) { return M == EUmLobbyMode::VsAi ? TEXT("VS_AI") : TEXT("ONE_V_ONE"); }
 
 FString UmLbBoardName(const TMap<FString, FString>& Names, const FString& Id) {
-  if (const FString* N = Names.Find(Id)) return *N;
-  if (Id == UmLobby::MarmorealId) return UmLobby::MarmorealName();
-  if (Id == UmLobby::SarpedonId) return UmLobby::SarpedonName();
-  return Id;  // never an invented name: the id as the server gave it
+  return UmLobby::BoardName(Names, Id);
 }
 }  // namespace
 
@@ -202,7 +199,7 @@ void AS08FlowGameMode::TickUmLobby(bool bShowing) {
   // ---- the header and the boards (the BOOT pass loaded them)
   L->SetNickname(Flow->GetUsername());
   const TMap<FString, FString>& Names = Flow->GetBoardNames();
-  L->SetBoardNames(UmLbBoardName(Names, UmLobby::MarmorealId), UmLbBoardName(Names, UmLobby::SarpedonId));
+  L->SetBoardNames(Names);
 
   // ---- «Вернуться в мою партию»: the player's live match (myGames IN_PROGRESS, as the BOOT check)
   if (!R.bActiveAsked) {

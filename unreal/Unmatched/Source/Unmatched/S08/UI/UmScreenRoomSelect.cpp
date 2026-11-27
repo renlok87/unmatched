@@ -6,6 +6,8 @@
 #include "UmHudScale.h"
 #include "UmHudTheme.h"
 #include "UmScreenRoom.h"
+
+#include "UmBoardChip.h"
 #include "UmText.h"
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -195,17 +197,19 @@ void UUmScreenRoom::SelBuild() {
   BoardRow = Tree.ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardRow")));
   BoardRow->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
   Sel->AddChild(BoardRow);
-  const TCHAR* const Keys[2] = {TEXT("marmoreal"), TEXT("sarpedon")};
-  for (int32 I = 0; I < 3; ++I) {
+  BoardThumbs.SetNum(UmLobby::BoardCount);
+  BoardPreviews.SetNum(UmLobby::BoardCount);
+  for (int32 I = 0; I <= UmLobby::BoardCount; ++I) {
     UUmSelectTile* T = CreateWidget<UUmSelectTile>(this, UUmSelectTile::StaticClass());
     if (!T) continue;
     BoardRow->AddChild(T);
     T->OnClick = [this, I]() { SelBoardClick(I); };
     T->OnHover = [this, I](bool bOn) { SelBoardHover(I, bOn); };
     BoardTiles.Add(T);
-    if (I < 2) {
-      BoardThumbs[I] = SelLoadTexture(*FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardThumb_%s.T_BoardThumb_%s"), Keys[I], Keys[I]));
-      BoardPreviews[I] = SelLoadOptionalTexture(FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardPreview_%s"), Keys[I]));
+    if (I < UmLobby::BoardCount) {
+      const FString Id = UmLobby::BoardIds[I];
+      BoardThumbs[I] = SelLoadTexture(*UmBoardChip::ThumbPath(Id));
+      BoardPreviews[I] = SelLoadOptionalTexture(FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardPreview_%s"), UmLobby::BoardKey(Id)));
       if (!BoardPreviews[I]) BoardPreviews[I] = BoardThumbs[I];
     }
   }
@@ -306,8 +310,9 @@ void UUmScreenRoom::SelTileHover(int32 Index, bool bOn) {
 
 void UUmScreenRoom::SelBoardClick(int32 Index) {
   if (Phase != EUmRoomPhase::Room || !Model.bHost || Model.bBusy) return;
-  FString Id = Index == 0 ? FString(UmLobby::MarmorealId) : Index == 1 ? FString(UmLobby::SarpedonId) : FString();
-  if (Id.IsEmpty()) Id = FMath::RandBool() ? UmLobby::MarmorealId : UmLobby::SarpedonId;  // «Случайное»
+  if (Index < 0 || Index > UmLobby::BoardCount) return;
+  const int32 Pick = Index == UmLobby::BoardCount ? FMath::RandRange(0, UmLobby::BoardCount - 1) : Index;
+  const FString Id = UmLobby::BoardIds[Pick];
   if (Id == Model.BoardId) return;
   Sound(TEXT("UI-SELECT"));
   if (Input.OnBoard) Input.OnBoard(Id);
@@ -361,8 +366,7 @@ UUmSelectTile* UUmScreenRoom::GetTile(int32 Index) const { return Index >= 0 && 
 UUmSelectTile* UUmScreenRoom::GetBoardTile(int32 Index) const { return BoardTiles.IsValidIndex(Index) ? BoardTiles[Index].Get() : nullptr; }
 
 FString UUmScreenRoom::GetPreviewBoardId() const {
-  if (HoverBoard == 0) return UmLobby::MarmorealId;
-  if (HoverBoard == 1) return UmLobby::SarpedonId;
+  if (HoverBoard >= 0 && HoverBoard < UmLobby::BoardCount) return UmLobby::BoardIds[HoverBoard];
   return Model.BoardId;
 }
 
@@ -488,7 +492,7 @@ void UUmScreenRoom::SelRefresh() {
   // ---- step 2: the preview, the board tiles
   {
     const FString PreviewId = GetPreviewBoardId();
-    const int32 PrevIdx = PreviewId == UmLobby::SarpedonId ? 1 : 0;
+    const int32 PrevIdx = FMath::Max(0, UmLobby::BoardIndex(PreviewId));
     if (UTexture2D* Tex = BoardPreviews[PrevIdx]) {
       FSlateBrush B;
       B.SetResourceObject(Tex);
@@ -496,7 +500,7 @@ void UUmScreenRoom::SelRefresh() {
       B.DrawAs = ESlateBrushDrawType::Image;
       Preview->SetBrush(B);
     }
-    const FString Name = Model.BoardNames[PrevIdx].IsEmpty() ? FString(PrevIdx == 0 ? UmLobby::MarmorealName() : UmLobby::SarpedonName()) : Model.BoardNames[PrevIdx];
+    const FString Name = UmLobby::BoardName(Model.BoardNames, PreviewId);
     PreviewName->SetText(FText::FromString(Name));
     FText Hint;
     if (!Model.bHost) {
@@ -509,10 +513,9 @@ void UUmScreenRoom::SelRefresh() {
     PreviewHint->SetText(Hint);
     for (int32 I = 0; I < BoardTiles.Num(); ++I) {
       FUmSelectTileModel M;
-      if (I < 2) {
-        M.Id = I == 0 ? UmLobby::MarmorealId : UmLobby::SarpedonId;
-        // 2026-10-21 playtest F3f: the board's own name in the interface language (boardList nameRu / nameEn)
-        M.Label = Model.BoardNames[I].IsEmpty() ? (I == 0 ? UmLobby::MarmorealName() : UmLobby::SarpedonName()) : Model.BoardNames[I];
+      if (I < UmLobby::BoardCount) {
+        M.Id = UmLobby::BoardIds[I];
+        M.Label = UmLobby::BoardName(Model.BoardNames, M.Id);
         M.Image = BoardThumbs[I];
         M.bSelected = M.Id == Model.BoardId;
         M.bBadge = M.bSelected;

@@ -76,7 +76,7 @@ struct UNMATCHED_API FUmRoomModel {
   bool bVsAi = false;
   bool bHost = false;
   FString BoardId;
-  FString BoardNames[2];
+  TMap<FString, FString> BoardNames;
   FUmRoomSlotModel Slots[2];
   TArray<FUmHeroCardModel> Heroes;
   FString OwnHeroId;
@@ -239,8 +239,8 @@ class UNMATCHED_API UUmScreenRoom : public UUmScreenBase {
   UPROPERTY() TObjectPtr<UCanvasPanel> BoardRow;
   UPROPERTY() TArray<TObjectPtr<UUmSelectTile>> BoardTiles;
   UPROPERTY() TObjectPtr<UUmButton> BackButton;
-  UPROPERTY() TObjectPtr<UTexture2D> BoardThumbs[2];
-  UPROPERTY() TObjectPtr<UTexture2D> BoardPreviews[2];
+  UPROPERTY() TArray<TObjectPtr<UTexture2D>> BoardThumbs;
+  UPROPERTY() TArray<TObjectPtr<UTexture2D>> BoardPreviews;
   UPROPERTY() TArray<TObjectPtr<UTexture2D>> TilePortraits;
   TArray<FBox2f> TileRegions;
   TWeakObjectPtr<AUmHeroShowcase> Showcase;

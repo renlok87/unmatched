@@ -80,7 +80,8 @@ import backdrop as backdrop_lib  # noqa: E402  (HLSL + parameter defaults of the
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
-MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon"}
+MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon",
+        "baskerville-manor": "BaskervilleManor", "sherwood-forest": "SherwoodForest"}
 ROOT = "/Game/EnvMaps"
 MATERIAL_NAME = "M_MapBoard"
 MATERIAL_PATH = f"{ROOT}/{MATERIAL_NAME}"
@@ -668,7 +669,7 @@ def run_import(plan: dict, force: bool) -> tuple[dict, bool]:
 # ---------------------------------------------------------------------------------------------------- entry
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
-    parser.add_argument("--maps", default=",".join(MAPS), help="comma list of map keys (marmoreal,sarpedon)")
+    parser.add_argument("--maps", default="marmoreal,sarpedon", help="comma-separated map keys")
     parser.add_argument("--derived", default=None, help="directory with <key>/T_<Name>_Map_*_4K.png")
     parser.add_argument("--report", default=None, help="report JSON path")
     parser.add_argument("--check", action="store_true", help="verify the source sha256 only (no UE import)")

@@ -36,7 +36,7 @@
  *     unless that row is present and verified afterwards.
  *
  * Modes:
- *   --dry-run (default) OFFLINE: validates both fixtures, builds the rows and
+ *   --dry-run (default) OFFLINE: validates the fixtures, builds the rows and
  *                        reports them; DATABASE_URL (if set) is only checked
  *                        against the isolated-DB rule - no connection is made;
  *   --apply              upsert + read-back verification;
@@ -79,8 +79,12 @@ export function assertIsolatedDatabase(url: string | undefined, opts: DbGuardOpt
 
 export const TOPOLOGY_FIXTURE_DIR = path.join(__dirname, 'fixtures', 'boards');
 export const TOPOLOGY_SCHEMA = 'unmatched.board-topology/1';
-export const TOPOLOGY_MAPS = ['marmoreal', 'sarpedon'] as const;
+export const TOPOLOGY_MAPS = ['marmoreal', 'sarpedon', 'baskerville-manor', 'sherwood-forest'] as const;
 export const TOPOLOGY_SET = 'battle-of-legends-volume-one';
+const AUTHORED_SETS = new Map<string, string>([
+  ['baskerville-manor', 'cobble-and-fog'],
+  ['sherwood-forest', 'robin-hood-vs-bigfoot'],
+]);
 const ID_RE = /^c[a-z0-9]{24}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
 
@@ -168,13 +172,21 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
   if (!TOPOLOGY_MAPS.includes(fx?.map)) errs.push(`unknown map ${String(fx?.map)}`);
   if (expectedMap && fx?.map !== expectedMap)
     errs.push(`map ${String(fx?.map)} != file ${expectedMap}`);
-  if (fx?.set !== TOPOLOGY_SET) errs.push('set');
+  const authoredSet = AUTHORED_SETS.get(fx?.map);
+  if (fx?.set !== (authoredSet ?? TOPOLOGY_SET)) errs.push('set');
   if (typeof fx?.name !== 'string' || fx.name.length === 0) errs.push('name');
   if (!ID_RE.test(fx?.boardId || '')) errs.push('boardId is not cuid-shaped');
   else if (fx.boardId !== topologyBoardId(fx.map))
     errs.push('boardId is not the deterministic topology id');
   if (!SHA_RE.test(fx?.source?.sha256 || '')) errs.push('source.sha256');
-  if (
+  if (authoredSet) {
+    if (
+      fx.source?.provenance?.kind !== 'authored' ||
+      fx.source?.image !== `scraped-data/derived/maps/${fx.map}/authored-field.png`
+    ) {
+      errs.push('source.image must be the canonical authored field');
+    }
+  } else if (
     typeof fx?.source?.image !== 'string' ||
     !fx.source.image.startsWith('scraped-data/images/maps/')
   ) {
@@ -263,7 +275,8 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
       errs.push(`cell space ${c.spaceId} missing in spaces[]`);
       continue;
     }
-    if (s.x !== c.x || s.y !== c.y) errs.push(`${s.id} position`);
+    if (s.x !== c.x || s.y !== c.y || s.layout?.x !== c.layout?.x || s.layout?.y !== c.layout?.y)
+      errs.push(`${s.id} position`);
     if (JSON.stringify(s.zones) !== JSON.stringify(c.zones)) errs.push(`${s.id} zones`);
     if ((s.start ?? undefined) !== c.start) errs.push(`${s.id} start`);
     // same set of linked spaces (orders may differ: spaces[] lists ids, cells[] positions)
@@ -285,6 +298,7 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
   }
   const starts = spaceCells.filter((c) => c.start !== undefined).map((c) => c.start);
   if (new Set(starts).size !== starts.length) errs.push('duplicate start numbers');
+  if (authoredSet && (!starts.includes(1) || !starts.includes(2))) errs.push('missing duel starts');
   return errs;
 }
 
@@ -305,12 +319,17 @@ const toJsonObject = (value: object): Prisma.InputJsonObject =>
   JSON.parse(JSON.stringify(value)) as Prisma.InputJsonObject;
 
 /** The Russian names of the original maps (docs/art-pipeline art hub; 2026-10-21 playtest F3f). */
-export const MAP_NAME_RU: Readonly<Record<string, string>> = { marmoreal: 'Мармореаль', sarpedon: 'Сарпедон' };
+export const MAP_NAME_RU: Readonly<Record<string, string>> = {
+  marmoreal: 'Мармореаль',
+  sarpedon: 'Сарпедон',
+  'baskerville-manor': 'Баскервиль-холл',
+  'sherwood-forest': 'Шервудский лес',
+};
 
 export function topologyBoardRow(fixture: TopologyFixture, sha256: string, fixtureFile: string) {
   return {
     id: fixture.boardId,
-    name: `${fixture.name} · original map`,
+    name: `${fixture.name} · ${AUTHORED_SETS.has(fixture.map) ? 'authored map' : 'original map'}`,
     nameEn: fixture.name,
     nameRu: MAP_NAME_RU[fixture.map] ?? fixture.name,
     set: fixture.set,
@@ -367,8 +386,9 @@ function argValue(args: string[], name: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR): string[] {
-  return TOPOLOGY_MAPS.map((m) => path.join(dir, `${m}.topology.json`));
+export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
+  const maps = includeArtPreviews ? TOPOLOGY_MAPS : TOPOLOGY_MAPS.filter((m) => !AUTHORED_SETS.has(m));
+  return maps.map((m) => path.join(dir, `${m}.topology.json`));
 }
 
 /**

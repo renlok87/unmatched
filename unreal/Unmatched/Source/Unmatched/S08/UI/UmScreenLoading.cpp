@@ -342,7 +342,7 @@ bool UUmScreenLoading::IsLobbyPrimary() const {
 }
 
 FString UUmScreenLoading::ShotExtra() const {
-  const TCHAR* Board = BoardId == UmLobby::SarpedonId ? TEXT("sarpedon") : BoardId == UmLobby::MarmorealId ? TEXT("marmoreal") : TEXT("other");
+  const TCHAR* Board = UmLobby::BoardKey(BoardId);
   const int32 Heroes = (Sides[0].HeroName.IsEmpty() ? 0 : 1) + (Sides[1].HeroName.IsEmpty() ? 0 : 1);
   return FString::Printf(TEXT(" board=%s heroes=%d primary=%s veil=%s"), Board, Heroes, IsRetryPrimary() ? TEXT("retry") : TEXT("none"),
                          bVeilOpaque ? TEXT("opaque") : TEXT("0.60")) +

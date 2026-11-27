@@ -63,6 +63,8 @@ const TEMPLATE = path.join(BENCH_DIR, 'S08BenchMarmoreal.json');
 const MAPS: Array<{ key: string; file: string }> = [
   { key: 'marmoreal', file: 'S08BenchMarmoreal.json' },
   { key: 'sarpedon', file: 'S08BenchSarpedon.json' },
+  { key: 'baskerville-manor', file: 'S08BenchBaskervilleManor.json' },
+  { key: 'sherwood-forest', file: 'S08BenchSherwoodForest.json' },
 ];
 
 interface Fighter {
@@ -77,7 +79,7 @@ interface Fighter {
 }
 
 async function serverStart(mapKey: string, cobbleState: any): Promise<any> {
-  const file = fixtureFiles().find((f: string) => f.endsWith(`${mapKey}.topology.json`));
+  const file = fixtureFiles(undefined, true).find((f: string) => f.endsWith(`${mapKey}.topology.json`));
   const { fixture, sha256 } = loadTopologyFixture(file);
   // Board row exactly as the seed writes it (Json column = plain JSON copy).
   const board = JSON.parse(JSON.stringify(topologyBoardRow(fixture, sha256, file)));
