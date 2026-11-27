@@ -4,9 +4,11 @@
 
 ## Входы
 
+SHA-256 для PNG и TXT вычислен по байтам файлов. Для JSON перед вычислением переводы строк приведены к LF.
+
 - [Фронт для оценки](kakodaemon-front.png) · SHA-256 `f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462`
 - [Эталон качества](../../hero-quality-v1/reference/medusa-quality-reference.png) · SHA-256 `e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9`
-- [Отчёт автоматической проверки](checks-report.json) · SHA-256 `932287032340517f2d720a2b88929bceafeaa2860dde5c950e3f715a145d60e8`
+- [Отчёт автоматической проверки](checks-report.json) · SHA-256 `0296d440f45a17ccc03e6749bc6f415bab3f3fe6a7fb1944544c3da81c6fdcda`
 - [История генерации](../generation-records.json) · SHA-256 `040863358da29092e37b5ff70d62d74e6da4d900e3c2f50da060d459ed8bbfdb`
 - [Манифест выбранного фронта](../verification.json) · SHA-256 `3cecba0f773ee274245654ef2c3313337b599a3289736088689fda932921086c`
 - [Промпт Gemini выбранной генерации](../prompts/kakodaemon-design-front-g3.txt) · SHA-256 `e99f24e0f9dd6ea7f30ab11c862027513fa1c582273fab6d19833046d7c0851d`
