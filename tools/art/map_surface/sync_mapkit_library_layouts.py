@@ -4,7 +4,7 @@ import argparse
 import json
 
 from fetch_mapkit_library import ROOT
-from mapkit_library_data import LIVE, asset_package
+from mapkit_library_data import LIVE, PLAYFIELD, asset_package
 from mapkit_scene_data import MAPS
 
 LAYOUT_DIR = ROOT / "unreal/Unmatched/Config/ArtBoards/EnvLayouts"
@@ -13,13 +13,16 @@ LAYOUT_DIR = ROOT / "unreal/Unmatched/Config/ArtBoards/EnvLayouts"
 def update(key, layout):
     props = layout["props"]
     groups = {item["id"]: group for group in ("add", "replace") for item in props[group]}
-    for name, variant, location, yaw, scale in LIVE[key]:
-        items = props[groups.get(name, "add")]
-        # The static export faces +X, while the field layout is drawn facing +Y.
-        row = dict(id=name, mesh=asset_package(variant), loc=list(location), yawDeg=yaw + 90,
-                   scale=scale, castShadow=True)
-        index = next((i for i, item in enumerate(items) if item["id"] == name), len(items))
-        items[index:index + 1] = [row]
+    for placements, on_field in ((LIVE[key], False), (PLAYFIELD[key], True)):
+        for name, variant, location, yaw, scale in placements:
+            items = props[groups.get(name, "add")]
+            # The static export faces +X, while the field layout is drawn facing +Y.
+            mesh = variant if variant.startswith("/Game/") else asset_package(variant)
+            row = dict(id=name, mesh=mesh, loc=list(location), yawDeg=yaw + 90, scale=scale, castShadow=True)
+            if on_field:
+                row["onField"] = True
+            index = next((i for i, item in enumerate(items) if item["id"] == name), len(items))
+            items[index:index + 1] = [row]
 
 
 def run():

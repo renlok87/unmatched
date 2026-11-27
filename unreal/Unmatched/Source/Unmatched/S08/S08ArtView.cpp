@@ -7,6 +7,7 @@
 
 namespace {
 constexpr TCHAR BaskervilleMap[] = TEXT("baskerville-manor");
+constexpr TCHAR SherwoodMap[] = TEXT("sherwood-forest");
 }
 
 bool FS08ArtViewCamera::IsDefault() const {
@@ -53,7 +54,7 @@ FString MapFromCommandLine(const TCHAR* CommandLine) {
 }
 
 const TArray<FString>& Maps() {
-  static const TArray<FString> Names = {TEXT("sarpedon"), TEXT("marmoreal"), BaskervilleMap};
+  static const TArray<FString> Names = {TEXT("sarpedon"), TEXT("marmoreal"), BaskervilleMap, SherwoodMap};
   return Names;
 }
 
@@ -62,6 +63,10 @@ bool FixtureFileFor(const FString& Map, FString& OutFileName) {
   if (!Maps().Contains(Name)) return false;
   if (Name == BaskervilleMap) {
     OutFileName = TEXT("S08BenchBaskervilleManor.json");
+    return true;
+  }
+  if (Name == SherwoodMap) {
+    OutFileName = TEXT("S08BenchSherwoodForest.json");
     return true;
   }
   OutFileName = FString::Printf(TEXT("S08Bench%s%s.json"), *Name.Left(1).ToUpper(), *Name.Mid(1));
@@ -115,9 +120,12 @@ FString HelpText(bool bTuner) {
 }
 
 FString HintText(const FString& Map, bool bTuner) {
-  const FString Label = Map.Equals(BaskervilleMap, ESearchCase::IgnoreCase)
-                            ? NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString()
-                            : Map;
+  FString Label = Map;
+  if (Map.Equals(BaskervilleMap, ESearchCase::IgnoreCase)) {
+    Label = NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString();
+  } else if (Map.Equals(SherwoodMap, ESearchCase::IgnoreCase)) {
+    Label = NSLOCTEXT("UnmatchedBoards", "SherwoodForest", "Sherwood Forest").ToString();
+  }
   return FString::Printf(TEXT("Art View · %s · F1 — справка%s"), *Label, bTuner ? TEXT(" · F10 — Art Tuner") : TEXT(""));
 }
 }  // namespace S08ArtView

@@ -1158,6 +1158,19 @@ bool FS08BoardArtMapImageParserTest::RunTest(const FString&) {
   TestEqual("bc path", M.BaseColorPath, FString(TEXT("/Game/EnvMaps/NoSuchTest/T_NoSuchTest_Map_BC_4K")));
   TestEqual("mi path", M.MaterialInstancePath, FString(TEXT("/Game/EnvMaps/NoSuchTest/MI_NoSuchTest_MapBoard")));
   TestEqual("five asset paths", M.AssetPaths().Num(), 5);
+  TestTrue("illustration profile needs no field assets", M.FieldMeshPath.IsEmpty() && M.MarkerTexturePath.IsEmpty());
+  {
+    FString FieldDoc = MapDoc();
+    FieldDoc.ReplaceInline(TEXT("\"mapImage\":{"), TEXT("\"mapImage\":{"
+        "\"fieldMesh\":\"/Game/EnvMaps/NoSuchTest/SM_Field\","
+        "\"markerTexture\":\"/Game/EnvMaps/NoSuchTest/T_Markers\","));
+    FS08BoardArtData FieldData;
+    TArray<FString> FieldErrors;
+    TestTrue("field mesh and markers parse together", FieldData.ParseJson(FieldDoc, FieldErrors));
+    const FS08BoardArtProfile* FieldProfile =
+        FieldData.Boards.FindByPredicate([](const FS08BoardArtProfile& B) { return B.Id == TEXT("map"); });
+    TestTrue("field assets extend map dependencies", FieldProfile && FieldProfile->Map.AssetPaths().Num() == 8);
+  }
   TestTrue("srcSize", M.SrcSizePx == FIntPoint(1337, 866));
   TestTrue("uuPerPx = the layout frame default", M.MatchesDefaultLayoutFrame());
   TestTrue(FString::Printf(TEXT("size %s = 891.333 x 577.333"), *M.SizeUU().ToString()),
@@ -1230,6 +1243,11 @@ bool FS08BoardArtMapImageParserTest::RunTest(const FString&) {
          TEXT("/Game/Other/T_BC"), TEXT("mapImage.bc"));
   Expect(TEXT("asset path with an object suffix"), TEXT("MI_NoSuchTest_MapBoard\""),
          TEXT("MI_NoSuchTest_MapBoard.MI_NoSuchTest_MapBoard\""), TEXT("mapImage.materialInstance"));
+  Expect(TEXT("field mesh without markers"), TEXT("\"mapImage\":{"),
+         TEXT("\"mapImage\":{\"fieldMesh\":\"/Game/EnvMaps/NoSuchTest/SM_Field\","), TEXT("mapImage.markerTexture"));
+  Expect(TEXT("marker texture in a never-cook directory"), TEXT("\"mapImage\":{"), TEXT("\"mapImage\":{"
+         "\"fieldMesh\":\"/Game/EnvMaps/NoSuchTest/SM_Field\","
+         "\"markerTexture\":\"/Game/EnvMaps/Data/NoSuchTest/T_Markers\","), TEXT("field assets must be outside"));
   Expect(TEXT("srcSize not whole px"), TEXT("\"srcSize\":[1337,866]"), TEXT("\"srcSize\":[1337.5,866]"), TEXT("mapImage.srcSize"));
   Expect(TEXT("uuPerPx 0"), TEXT("\"uuPerPx\":0.6666667"), TEXT("\"uuPerPx\":0"), TEXT("mapImage.uuPerPx"));
   Expect(TEXT("tray offset not a pair"), TEXT("\"trayOffsetUU\":[10,-20]"), TEXT("\"trayOffsetUU\":[10]"),
@@ -1244,7 +1262,7 @@ bool FS08BoardArtMapImageParserTest::RunTest(const FString&) {
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BoardArtMapProfilesTest,
-    "Unmatched.S08.BoardArt.MapProfiles Playable topology fixtures decode to their map-image profiles",
+    "Unmatched.S08.BoardArt.MapProfiles Topology fixtures decode to their map-image profiles",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
   using namespace S08MapTest;
@@ -1278,9 +1296,19 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
     const TSharedPtr<FJsonObject> FixtureSummary = Root->GetObjectField(TEXT("summary"));
     TestEqual(Name + TEXT(": spaces = fixture"), S.Spaces, static_cast<int32>(FixtureSummary->GetNumberField(TEXT("spaces"))));
     TestEqual(Name + TEXT(": links = fixture edges"), S.Links, static_cast<int32>(FixtureSummary->GetNumberField(TEXT("edges"))));
-    const bool bAuthored = Root->GetStringField(TEXT("status")) == TEXT("authored");
-    TestEqual(Name + TEXT(": start spaces"), S.Starts, bAuthored ? 2 : 4);
-    if (bAuthored) {
+    int32 FixtureStarts = 0;
+    for (const TSharedPtr<FJsonValue>& SpaceValue : Root->GetArrayField(TEXT("spaces"))) {
+      const TSharedPtr<FJsonObject>& Space = SpaceValue->AsObject();
+      double Slot = 0;
+      if (!Space->TryGetNumberField(TEXT("start"), Slot) || Slot <= 0) continue;
+      ++FixtureStarts;
+      const int32 X = static_cast<int32>(Space->GetNumberField(TEXT("x")));
+      const int32 Y = static_cast<int32>(Space->GetNumberField(TEXT("y")));
+      const FS08Cell* Cell = Board.CellAt(X, Y);
+      TestTrue(Name + TEXT(": start slot matches the fixture"), Cell && Cell->StartSlot == static_cast<int32>(Slot));
+    }
+    TestEqual(Name + TEXT(": start spaces"), S.Starts, FixtureStarts);
+    if (Root->GetStringField(TEXT("status")) == TEXT("art-preview-only")) {
       const FIntPoint From(1, 1);
       const FIntPoint Refused = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(2, 2) : FIntPoint(1, 2);
       const FIntPoint Legal = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(1, 0) : FIntPoint(2, 1);
@@ -1326,7 +1354,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
       int32 Warm = 0, Cool = 0;
       for (const FS08PlacedLight& Pl : Placed) {
         Warm += Pl.Spec.Role == TEXT("warm");
-        Cool += Pl.Spec.Role == TEXT("cool");
+        Cool += Pl.Spec.Role == TEXT("cool") || (Pl.Spec.bDirectional && Pl.Spec.Color.B > Pl.Spec.Color.R);
         if (Pl.Spec.bDirectional || Pl.Spec.bHasPosUU) continue;
         TestTrue(FString::Printf(TEXT("%s: spot %s (%.0f,%.0f) within 1.2 x the map half"), *Name, *Pl.Spec.Name,
                                  Pl.Position.X, Pl.Position.Y),
@@ -1345,7 +1373,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
       }
       int32 Points = 0;
       for (const FS08PlacedLight& Pl : Placed) Points += !Pl.Spec.bDirectional;
-      TestTrue(Name + TEXT(": cool spot in the profile"), Cool >= 1);
+      TestTrue(Name + TEXT(": cool light in the profile"), Cool >= 1);
       TestTrue(FString::Printf(TEXT("%s: warm pools (profile %d + env layout %d)"), *Name, Warm, EnvWarm), Warm + EnvWarm >= 1);
       TestTrue(Name + TEXT(": budget"), Placed.Num() <= 7);
       TestTrue(FString::Printf(TEXT("%s: combined points %d + %d <= 6"), *Name, Points, Env.Lights.Num()),
@@ -1723,6 +1751,53 @@ bool FS08BoardArtMapActorTest::RunTest(const FString&) {
         Map->Destroy();
       }
     }
+  }
+  for (const TCHAR* Key : {TEXT("baskerville-manor"), TEXT("sherwood-forest")}) {
+    const FString Id = FString(Key) + TEXT("-authored");
+    const FS08BoardArtProfile* Profile = Shipped.Boards.FindByPredicate(
+        [&Id](const FS08BoardArtProfile& Entry) { return Entry.Id == Id; });
+    if (!Profile || Profile->Map.FieldMeshPath.IsEmpty()) continue;
+    TSharedPtr<FJsonValue> State;
+    TSharedPtr<FJsonObject> Root;
+    FString BoardId;
+    FS08BoardModel Board;
+    const FString Fixture = FPaths::Combine(TopologyFixtureDir(), FString(Key) + TEXT(".topology.json"));
+    if (!TestTrue(Id + TEXT(": board loads"), TopologyBoardState(Fixture, State, BoardId, Root) && Board.Decode(State))) {
+      continue;
+    }
+    AS08BoardActor* Map = World->SpawnActor<AS08BoardActor>();
+    if (!TestNotNull(Id + TEXT(": board actor"), Map)) continue;
+    Map->SetArtDataForTest(Shipped);
+    Map->SetRoomBoardId(BoardId);
+    TestTrue(Id + TEXT(": field rebuilds"), Map->Rebuild(Board));
+    const UStaticMeshComponent* Field = FindObject<UStaticMeshComponent>(Map, TEXT("MapFieldGeometry"));
+    TestTrue(Id + TEXT(": terrain is visible and non-colliding"),
+             Field && Field->IsVisible() && Field->GetStaticMesh() &&
+             Field->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+    const UStaticMeshComponent* Plane = Map->GetMapPlane();
+    const UMaterialInterface* Material = Plane ? Plane->GetMaterial(0) : nullptr;
+    TestTrue(Id + TEXT(": markers are masked and the pick box is active"),
+             Material && Material->GetBlendMode() == BLEND_Masked && Map->GetMapPickBox() &&
+             Map->GetMapPickBox()->GetCollisionEnabled() == ECollisionEnabled::QueryOnly);
+
+    FS08BoardArtData MissingField = Shipped;
+    for (FS08BoardArtProfile& Other : MissingField.Boards) {
+      if (Other.Id == Id) Other.Map.FieldMeshPath = TEXT("/Game/EnvMaps/NoSuchTest/SM_Missing");
+    }
+    Map->SetArtDataForTest(MissingField);
+    TestTrue(Id + TEXT(": missing terrain preserves the illustration"), Map->Rebuild(Board) && Map->IsMapImageActive());
+    Material = Plane ? Plane->GetMaterial(0) : nullptr;
+    TestTrue(Id + TEXT(": fallback clears the field and restores the opaque plane"),
+             Field && !Field->IsVisible() && !Field->GetStaticMesh() && Material && Material->GetBlendMode() == BLEND_Opaque);
+
+    Map->SetArtDataForTest(Shipped);
+    const bool bRestored = Map->Rebuild(Board);
+    TestTrue(Id + TEXT(": field restores"), bRestored && Field && Field->IsVisible());
+    Map->SetRoomBoardId(FString());
+    const bool bGridReady = Map->Rebuild(MakeBoard(3, 2));
+    TestTrue(Id + TEXT(": switching to a grid clears the terrain"),
+             bGridReady && Field && !Field->IsVisible() && !Field->GetStaticMesh());
+    Map->Destroy();
   }
   GEngine->DestroyWorldContext(World);
   World->DestroyWorld(false);

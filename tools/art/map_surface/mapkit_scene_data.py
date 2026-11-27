@@ -6,6 +6,11 @@ FOREST = "ASSET-MAPKIT-SHERWOOD-FOREST-001/20261021-smartmesh"
 RUNS = {"p0": P0, "manor": MANOR, "forest": FOREST}
 SCENE_ANCHOR = (0, -462, 0)
 
+LIVE_FIELD_SURFACES = {
+    "baskerville-manor": {"court", "stone", "wood", "oak", "runner"},
+    "sherwood-forest": {"forestfloor", "earth"},
+}
+
 REFINED_PROPS = {
     "baskerville-manor": ("manor", "BaskervilleGardenFountain", "BaskervilleGardenFountainLive"),
     "sherwood-forest": ("p0", "SherwoodOakTree", "SherwoodOakTreeDressed"),
@@ -154,6 +159,14 @@ def scene_name(spec):
 
 def scene_package(spec):
     return f"/Game/EnvMaps/{spec['name']}/Scene/{scene_name(spec)}"
+
+
+def field_name(spec):
+    return f"SM_Env_{spec['name']}Field"
+
+
+def field_package(spec):
+    return f"/Game/EnvMaps/{spec['name']}/Scene/{field_name(spec)}"
 
 
 def prop_package(spec, mesh):

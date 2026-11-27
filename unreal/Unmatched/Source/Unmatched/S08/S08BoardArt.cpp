@@ -432,6 +432,16 @@ bool ParseMapImage(const FString& BoardId, const TSharedPtr<FJsonObject>& Object
   ReadPath(TEXT("sdf"), Out.SdfPath);
   ReadPath(TEXT("id"), Out.SpaceIdPath);
   ReadPath(TEXT("materialInstance"), Out.MaterialInstancePath);
+  if (Object->HasField(TEXT("fieldMesh")) || Object->HasField(TEXT("markerTexture"))) {
+    ReadPath(TEXT("fieldMesh"), Out.FieldMeshPath);
+    ReadPath(TEXT("markerTexture"), Out.MarkerTexturePath);
+    if (Out.FieldMeshPath.StartsWith(S08MapSurfaceSpec::DataRoot) ||
+        Out.MarkerTexturePath.StartsWith(S08MapSurfaceSpec::DataRoot)) {
+      Errors.Add(FString::Printf(TEXT("board %s: mapImage field assets must be outside %s for cooking"), *BoardId,
+                                 S08MapSurfaceSpec::DataRoot));
+      bOk = false;
+    }
+  }
   Object->TryGetStringField(TEXT("manifest"), Out.ManifestPath);
   TArray<double> N;
   if (!ReadNumberArray(Object, TEXT("srcSize"), 2, N) || N[0] < 1.0 || N[1] < 1.0 ||
@@ -678,7 +688,11 @@ FVector FS08MapImageSpec::PxToWorld(const FVector2D& Px) const {
 }
 
 TArray<FString> FS08MapImageSpec::AssetPaths() const {
-  return {BaseColorPath, MaskPath, SdfPath, SpaceIdPath, MaterialInstancePath};
+  TArray<FString> Paths = {BaseColorPath, MaskPath, SdfPath, SpaceIdPath, MaterialInstancePath};
+  if (!FieldMeshPath.IsEmpty()) {
+    Paths.Append({FieldMeshPath, MarkerTexturePath, FString(S08MapSurfaceSpec::FieldMarkerMaterialPath)});
+  }
+  return Paths;
 }
 
 bool FS08MapImageSpec::MatchesLayoutFrame(const FS08LayoutFrame& Frame) const {

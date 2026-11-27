@@ -3,6 +3,7 @@
 Edit lattice, zones, spaces and edges in the topology JSON, or supply --map KEY --graph PATH.
 Use --check for validation only. To rebuild, render scene-field.png with build_mapkit_scenes.py,
 then run this script and import with ue_import_map_surface.py --maps baskerville-manor,sherwood-forest.
+Use --markers-only to render the same committed graph on transparent 4K textures for 3D terrain.
 """
 import argparse
 from collections import Counter, deque
@@ -164,11 +165,14 @@ def wear_markers(image, ink, forest):
     return Image.fromarray(np.rint(colors*multiplier[...,None]).clip(0,255).astype(np.uint8))
 
 
-def art(key, topo):
+def art(key, topo, *, markers_only=False):
     forest = key == "sherwood-forest"
-    source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
-    with Image.open(source) as rendered:
-        image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
+    if markers_only:
+        image = Image.new("RGBA", (SRC_W, SRC_H))
+    else:
+        source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
+        with Image.open(source) as rendered:
+            image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(image)
     ink = Image.new("L",image.size)
     wear = ImageDraw.Draw(ink)
@@ -181,7 +185,7 @@ def art(key, topo):
     for a, b in topo["edges"]:
         p, q = positions[a], positions[b]
         vec["connections"][f"{a}-{b}"] = dict(kind="straight", polyline_px=[p, q])
-        if forest:
+        if forest and not markers_only:
             draw.line((p,q), fill="#53523A", width=43)
             draw.line((p,q), fill="#696049", width=23)
         draw.line((p,q), fill="#211F1D", width=16)
@@ -215,7 +219,23 @@ def art(key, topo):
         if space["start"]:
             draw.text((x, y+2), str(space["start"]), fill="#252020", anchor="mm", font_size=33, stroke_width=1)
             wear.ellipse((x-13,y-14,x+13,y+18),fill=0)
+    if markers_only:
+        colored = wear_markers(image.convert("RGB"), ink, forest)
+        colored.putalpha(image.getchannel("A"))
+        return colored, vec
     return wear_markers(image,ink,forest), vec
+
+
+def build_markers(key, spec, topo, fixture_sha):
+    image, _ = art(key, topo, markers_only=True)
+    path = REPO / "scraped-data/derived/maps" / key / f"T_{spec['asset']}_Map_Markers_4K.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.resize((TEX, TEX), Image.Resampling.LANCZOS).save(path)
+    write_json(path.with_suffix(".json"),
+               dict(schema="unmatched.map-markers-manifest/1", map=key, fixtureSha256=fixture_sha,
+                    sha256=sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size,
+                    width=TEX, height=TEX, format="PNG RGBA8 sRGB"))
+    print(f"{key}: {path.name} ({len(topo['spaces'])} spaces, {len(topo['edges'])} edges)", flush=True)
 
 
 def build(key, spec, topo):
@@ -253,26 +273,32 @@ def main(argv=None):
     parser.add_argument("--map", action="append", choices=MAPS, help="map key (default: both maps)")
     parser.add_argument("--graph", type=Path, help="read explicit graph values from a JSON file for one selected map")
     parser.add_argument("--check", action="store_true", help="validate graph data without rendering or writing files")
+    parser.add_argument("--markers-only", action="store_true", help="export transparent board markers from committed topology")
     args = parser.parse_args(argv)
     keys = args.map or MAPS
     if args.graph and (not args.map or len(args.map) != 1):
         parser.error("--graph requires exactly one --map")
+    if args.markers_only and args.graph:
+        parser.error("--markers-only reads the committed topology used by GameMask")
     compiled = []
     for key in keys:
         source = args.graph or fixture_path(key)
         try:
-            graph = json.loads(source.read_text(encoding="utf-8"))
+            fixture = source.read_bytes()
+            graph = json.loads(fixture.decode("utf-8"))
             topo = compile_graph(key, MAPS[key], graph)
-            if args.check and not args.graph:
+            if (args.check or args.markers_only) and not args.graph:
                 drift = [field for field, value in topo.items() if graph.get(field) != value]
                 if drift:
                     raise ValueError(f"generated fields are out of sync: {', '.join(drift)}")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             parser.error(f"{source}: {exc}")
-        compiled.append((key, topo))
-    for key, topo in compiled:
+        compiled.append((key, topo, fixture))
+    for key, topo, fixture in compiled:
         if args.check:
             print(f"{key}: {len(topo['spaces'])} spaces, {len(topo['edges'])} edges, graph valid")
+        elif args.markers_only:
+            build_markers(key, MAPS[key], topo, sha256(fixture).hexdigest())
         else:
             build(key, MAPS[key], topo)
 

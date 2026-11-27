@@ -1212,6 +1212,7 @@ void AS08BoardActor::ApplyEnvLayout() {
   FS08EnvLayoutRequest Request;
   Request.bEnabled = bEnvLayoutEnabled;
   Request.bMapImageActive = bMapImageActive;  // false on every grid board and on a refused map profile
+  Request.FieldBoard = MapFieldMesh ? &BoardModel : nullptr;
   Request.ProfileId = ActiveProfile.Id;
   Request.MapKey = S08EnvLayout::MapKeyOf(ActiveProfile.Map.Name);
   Request.RoomBoardId = RoomBoardId;
@@ -1493,7 +1494,10 @@ bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
   bForceRebuild = false;
   if (!bForced && BoardModel.Width == Board.Width && BoardModel.Height == Board.Height &&
       BoardModel.Cells.Num() == Board.Cells.Num() && BuiltForBoardId == RoomBoardId &&
-      BoardModel.bHasTopology == Board.bHasTopology) {
+      BoardModel.bHasTopology == Board.bHasTopology &&
+      (!Board.bHasTopology || (BoardModel.LayoutFrame.SrcSize == Board.LayoutFrame.SrcSize &&
+                               BoardModel.LayoutFrame.UuPerPx == Board.LayoutFrame.UuPerPx &&
+                               BoardModel.LayoutFrame.SpaceRadiusPx == Board.LayoutFrame.SpaceRadiusPx))) {
     bool bSameTypes = true;
     for (int32 i = 0; i < BoardModel.Cells.Num(); ++i) {
       if (BoardModel.Cells[i].Type != Board.Cells[i].Type ||
@@ -1501,6 +1505,7 @@ bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
           BoardModel.Cells[i].Zones != Board.Cells[i].Zones ||
           // ENV-MAPS: the space graph and the layout are geometry too (always equal on grids)
           BoardModel.Cells[i].Links != Board.Cells[i].Links ||
+          BoardModel.Cells[i].StartSlot != Board.Cells[i].StartSlot ||
           BoardModel.Cells[i].bHasLayout != Board.Cells[i].bHasLayout ||
           BoardModel.Cells[i].Layout != Board.Cells[i].Layout) {
         bSameTypes = false;
@@ -1519,6 +1524,7 @@ bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
   bArtActive = false;
   bArtTiles = false;
   bMapImageActive = false;
+  MapFieldMesh = nullptr;
   ActiveProfile = FS08BoardArtProfile();
   if (bArtAssetsReady) {
     ES08ProfileMatch Match = ES08ProfileMatch::None;
@@ -2207,6 +2213,7 @@ void AS08BoardActor::SetArtDataForTest(const FS08BoardArtData& Data) {
 bool AS08BoardActor::LoadMapImageAssets(const FS08MapImageSpec& Spec) {
   MapImageMissing.Reset();
   MapPlaneMaterial = nullptr;
+  MapFieldMesh = nullptr;
   UMaterialInterface* Mi = LoadObject<UMaterialInterface>(nullptr, *Spec.MaterialInstancePath, nullptr, LOAD_NoWarn);
   UTexture* Bc = LoadObject<UTexture>(nullptr, *Spec.BaseColorPath, nullptr, LOAD_NoWarn);
   UTexture* Mask = LoadObject<UTexture>(nullptr, *Spec.MaskPath, nullptr, LOAD_NoWarn);
@@ -2232,14 +2239,33 @@ bool AS08BoardActor::LoadMapImageAssets(const FS08MapImageSpec& Spec) {
   if (!Mi || !Bc || !Mask) return false;
   // A MID of the map MI with the profile's textures bound explicitly (the MI was saved with them by the import
   // script; binding again keeps the profile the single source of which texture the board shows).
-  UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Mi, this);
+  UMaterialInterface* Parent = Mi;
+  if (!Spec.FieldMeshPath.IsEmpty() && !FParse::Param(FCommandLine::Get(), TEXT("NoMapFieldGeometry"))) {
+    UStaticMesh* Field = LoadObject<UStaticMesh>(nullptr, *Spec.FieldMeshPath, nullptr, LOAD_NoWarn);
+    UTexture* Markers = LoadObject<UTexture>(nullptr, *Spec.MarkerTexturePath, nullptr, LOAD_NoWarn);
+    UMaterialInterface* MarkerMaterial = LoadObject<UMaterialInterface>(
+        nullptr, S08MapSurfaceSpec::FieldMarkerMaterialPath, nullptr, LOAD_NoWarn);
+    if (Field && Markers && MarkerMaterial) {
+      MapFieldMesh = Field;
+      Parent = MarkerMaterial;
+      Bc = Markers;
+    } else {
+      FS08Trace::Write(FString::Printf(
+          TEXT("ARTPREVIEW map field fallback map=%s mesh=%d markers=%d material=%d"),
+          *Spec.Name, Field != nullptr, Markers != nullptr, MarkerMaterial != nullptr));
+    }
+  }
+  UMaterialInstanceDynamic* Mid = UMaterialInstanceDynamic::Create(Parent, this);
+  if (UMaterialInstance* Illustration = Cast<UMaterialInstance>(Mi); MapFieldMesh && Illustration) {
+    Mid->CopyParameterOverrides(Illustration);
+  }
   Mid->SetTextureParameterValue(FName(S08MapSurfaceSpec::ParamBaseColor), Bc);
   Mid->SetTextureParameterValue(FName(S08MapSurfaceSpec::ParamGameMask), Mask);
   UTexture* BoundBc = nullptr;
   UTexture* BoundMask = nullptr;
   Mid->GetTextureParameterValue(FHashedMaterialParameterInfo(S08MapSurfaceSpec::ParamBaseColor), BoundBc);
   Mid->GetTextureParameterValue(FHashedMaterialParameterInfo(S08MapSurfaceSpec::ParamGameMask), BoundMask);
-  const UMaterial* Base = Mi->GetMaterial();
+  const UMaterial* Base = Parent->GetMaterial();
   MapPlaneMaterial = Mid;
   S08ConceptPaste::PreloadTextures({Bc, Mask}, TEXT("map"), Spec.Name);  // VS-6 F4: the field at full mips from frame 1
   FS08Trace::Write(FString::Printf(
@@ -2248,6 +2274,21 @@ bool AS08BoardActor::LoadMapImageAssets(const FS08MapImageSpec& Spec) {
       BoundBc == Bc ? 1 : 0, BoundMask == Mask ? 1 : 0, bCheckData ? (bSdf ? 1 : 0) : -1,
       bCheckData ? (bId ? 1 : 0) : -1));
   return true;
+}
+
+void AS08BoardActor::UpdateMapFieldGeometry(UStaticMesh* Mesh) {
+  if (Mesh && !MapFieldGeometry) {
+    MapFieldGeometry = NewObject<UStaticMeshComponent>(this, TEXT("MapFieldGeometry"));
+    MapFieldGeometry->SetupAttachment(RootComponent);
+    MapFieldGeometry->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+    MapFieldGeometry->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    MapFieldGeometry->SetCanEverAffectNavigation(false);
+    MapFieldGeometry->RegisterComponent();
+  }
+  if (MapFieldGeometry) {
+    MapFieldGeometry->SetStaticMesh(Mesh);
+    MapFieldGeometry->SetVisibility(Mesh != nullptr);
+  }
 }
 
 void AS08BoardActor::EnsureTopologyComponents() {
@@ -2296,6 +2337,7 @@ void AS08BoardActor::EnsureTopologyComponents() {
 
 void AS08BoardActor::HideTopologyComponents() {
   if (MapPlane) MapPlane->SetVisibility(false);
+  UpdateMapFieldGeometry(nullptr);
   if (MapPickBox) MapPickBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
   if (TopologyDiscs) {
     TopologyDiscs->ClearInstances();
@@ -2321,6 +2363,7 @@ void PlaceMapPickBox(UBoxComponent* Box, const FVector2D& Half) {
 void AS08BoardActor::BuildGreyTopology(const FS08BoardModel& Board) {
   using namespace S08MapSurfaceSpec;
   EnsureTopologyComponents();
+  UpdateMapFieldGeometry(nullptr);
   const FVector2D Half = S08BoardHalfExtentUU(Board);  // the map canvas (FS08LayoutFrame)
   // Dark canvas of the map size (the grey board's underlay tint): debug readable, no lattice squares.
   MapPlane->SetStaticMesh(PlaneMesh);
@@ -2368,7 +2411,12 @@ void AS08BoardActor::BuildMapImageSurface(const FS08BoardModel& Board, const FS0
   const FS08MapImageSpec& Map = ActiveProfile.Map;
   const FVector2D Size = Map.SizeUU();
   const FVector2D Half = Map.HalfUU();
-  // ENV-U1: the whole illustration as one flat plane above the tray top (-3) and under the figures.
+  UpdateMapFieldGeometry(MapFieldMesh);
+  if (MapFieldMesh) {
+    FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW map field live map=%s mesh=%s collision=off markerZ=%.1f"),
+                                     *Map.Name, *MapFieldMesh->GetName(), PlaneZ));
+  }
+  // Markers keep the same plane and pick coordinates when a separate terrain mesh supplies the scene.
   MapPlane->SetStaticMesh(PlaneMesh);
   MapPlane->SetRelativeTransform(S08MapPlaneTransform(Size, PlaneZ));
   MapPlane->SetMaterial(0, MapPlaneMaterial.Get());

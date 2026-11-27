@@ -7,7 +7,7 @@
 //     "tray":  {"halfX":<uu>, "halfY":<uu>, "offsetY":<uu>},  // outer tray half extents incl. apron; offsetY < 0 = far
 //     "apron": {"n":<uu>, "s":<uu>, "w":<uu>, "e":<uu>},       // decor band outside the frame (n = far -Y, s = near +Y)
 //     "props": [ {"id":"cherry-nw", "mesh":"/Game/EnvKit/Marmoreal/SM_Env_Cherry", "loc":[x,y,z], "yawDeg":0,
-//                 "scale":1.0, "castShadow":true} ],
+//                 "scale":1.0, "castShadow":true, "onField":false} ],
 //     "lights": [ {"id":"lamp-nw", "type":"point", "loc":[x,y,z], "colorSrgb":"#FFB870", "intensityCd":<cd>,
 //                  "radius":<uu>, "castShadow":false} ],
 //     "ground": {"mode":"runtime", "material":"/Game/EnvKit/Ground/MI_EnvGround_<Map>", "z":-1, ...},  // optional,
@@ -65,6 +65,7 @@
 #include "UObject/ObjectPtr.h"
 
 class AActor;
+class FS08BoardModel;
 class USceneComponent;
 class UStaticMeshComponent;
 class UPointLightComponent;
@@ -139,6 +140,7 @@ struct UNMATCHED_API FS08EnvProp {
   float YawDeg = 0.0f;
   float Scale = 1.0f;
   bool bCastShadow = true;
+  bool bOnField = false;  // "onField": only on a live 3D field, clear of the graph markers
   /** P8: the optional "material" override (see the file comment): bMaterialAllSlots = one path for every slot,
    *  else Materials[slot] ("" = the mesh's own). Empty = no override. */
   TArray<FString> Materials;
@@ -252,8 +254,12 @@ struct UNMATCHED_API FS08EnvSpawnStats {
   int32 Lights = 0;            // point light components created
   int32 MissingMeshes = 0;     // unique mesh paths that did not load
   int32 SkippedMissing = 0;    // props skipped because their mesh is missing
-  int32 SkippedInsideMap = 0;  // props whose pivot lies on the painted map (ENV-U1: environment only around it)
-  int32 Intrusions = 0;        // spawned props whose bounds overlap the painted map (traced, not refused)
+  int32 SkippedInsideMap = 0;  // ordinary props whose pivot lies on the painted map
+  int32 FieldProps = 0;
+  int32 SkippedFieldInactive = 0;
+  int32 SkippedFieldOutsideMap = 0;
+  int32 SkippedFieldConflict = 0;
+  int32 Intrusions = 0;        // ordinary props whose bounds overlap the painted map (traced, not refused)
   int32 OutsideTray = 0;       // spawned props whose pivot lies outside the tray top (floating over the void)
   int32 OutsideKit = 0;        // props whose mesh is not under /Game/EnvKit (cooked only by another rule)
   int32 ShadowCasters = 0;
@@ -326,13 +332,14 @@ struct UNMATCHED_API FS08EnvLayoutRequest {
   /** P5c: unset = the command line (-EnvLayoutVariant=, -ArtPreviewNoFx, -Bench, -EnvFxFreeze / -EnvFxLive). */
   TOptional<FString> Variant;
   TOptional<FS08EnvFxOptions> FxOptions;
+  const FS08BoardModel* FieldBoard = nullptr;  // supplied only while the 3D field is active
 };
 
 /** The environment state of one board actor (the components themselves are UPROPERTY arrays of the actor). */
 struct UNMATCHED_API FS08EnvLayoutRuntime {
   bool bApplied = false;      // an update ran for a map-image board (valid or not)
   bool bLayoutValid = false;  // Layout holds a validated document
-  FString Key;                // map | boardId | sha256 of what is applied (same key -> no respawn)
+  FString Key;                // applied layout and field geometry (same key -> no respawn)
   FString MapKey;
   FString Status;             // ok | invalid | absent
   FS08EnvLayout Layout;
@@ -411,12 +418,14 @@ UNMATCHED_API FString SummaryLine(const FString& MapKey, const FS08EnvSpawnStats
 
 /** Creates one UStaticMeshComponent per prop (NoCollision, no navigation, CastShadow per entry) and one Movable
  *  UPointLightComponent per light (candelas, attenuation radius, sRGB colour, no shadows) under Parent, owned by
- *  Owner; appends them to OutProps / OutLights and traces each. Props on the painted map or with a missing mesh are
- *  skipped (traced). TrayTop (world XY, invalid = unknown) only feeds the outside-tray count. */
+ *  Owner; appends them to OutProps / OutLights and traces each. Only opted-in props can stand inside the map, and
+ *  only with a 3D FieldBoard and bounds clear of the markers. Missing meshes are skipped. TrayTop only feeds the
+ *  outside-tray count (world XY, invalid = unknown). */
 UNMATCHED_API FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneComponent* Parent,
                                       const FVector2D& MapHalf, const FBox2D& TrayTop,
                                       TArray<TObjectPtr<UStaticMeshComponent>>& OutProps,
-                                      TArray<TObjectPtr<UPointLightComponent>>& OutLights);
+                                      TArray<TObjectPtr<UPointLightComponent>>& OutLights,
+                                      const FS08BoardModel* FieldBoard = nullptr);
 /** Destroys every spawned component; returns how many there were. */
 UNMATCHED_API int32 Clear(TArray<TObjectPtr<UStaticMeshComponent>>& Props,
                           TArray<TObjectPtr<UPointLightComponent>>& Lights);

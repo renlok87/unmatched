@@ -1,5 +1,7 @@
 #include "S08EnvLayout.h"
 
+#include "S08BoardArt.h"
+#include "S08BoardModel.h"
 #include "S08Contracts.h"
 #include "S08Diorama.h"
 #include "S08IconMotion.h"
@@ -129,6 +131,50 @@ FString EnvSafeName(const FString& Id) {
   return Safe;
 }
 
+// These dimensions are the painted marker extents in author_mapkit_boards.py.
+constexpr double FieldRingRimPx = 5.0;
+constexpr double FieldStartRimPx = 15.0;
+constexpr double FieldLinkHalfPx = 8.0;
+constexpr double FieldMarkerPadUU = 2.0;
+
+uint32 FieldGraphHash(const FS08BoardModel& Board) {
+  const FS08LayoutFrame& Frame = Board.LayoutFrame;
+  uint32 Hash = HashCombineFast(GetTypeHash(Frame.SrcSize), GetTypeHash(Frame.UuPerPx));
+  Hash = HashCombineFast(Hash, GetTypeHash(Frame.SpaceRadiusPx));
+  for (const FS08Cell& Cell : Board.Cells) {
+    if (!Cell.bHasLayout) continue;
+    Hash = HashCombineFast(Hash, GetTypeHash(FIntPoint(Cell.X, Cell.Y)));
+    Hash = HashCombineFast(Hash, GetTypeHash(Cell.Layout));
+    Hash = HashCombineFast(Hash, GetTypeHash(Cell.StartSlot));
+    for (const FIntPoint& Link : Cell.Links) Hash = HashCombineFast(Hash, GetTypeHash(Link));
+    Hash = HashCombineFast(Hash, GetTypeHash(Cell.Links.Num()));
+  }
+  return Hash;
+}
+
+bool FieldBoundsConflict(const FBox& Bounds, const FS08BoardModel& Board,
+                         const TArray<TPair<FIntPoint, FIntPoint>>& Links) {
+  if (!Bounds.IsValid) return true;
+  if (Bounds.Max.Z <= S08MapSurfaceSpec::PlaneZ) return false;
+  const FBox2D Footprint(FVector2D(Bounds.Min.X, Bounds.Min.Y), FVector2D(Bounds.Max.X, Bounds.Max.Y));
+  const FS08LayoutFrame& Frame = Board.LayoutFrame;
+  for (const FS08Cell& Cell : Board.Cells) {
+    if (!Cell.bHasLayout) continue;
+    const FVector2D Center(Board.CellToWorld(Cell.X, Cell.Y));
+    const double RimPx = Cell.StartSlot > 0 ? FieldStartRimPx : FieldRingRimPx;
+    const double Radius = Frame.SpaceRadiusUU() + RimPx * Frame.UuPerPx + FieldMarkerPadUU;
+    if (Footprint.ComputeSquaredDistanceToPoint(Center) <= FMath::Square(Radius)) return true;
+  }
+  const FBox2D LinkTest = Footprint.ExpandBy(FieldLinkHalfPx * Frame.UuPerPx + FieldMarkerPadUU);
+  for (const TPair<FIntPoint, FIntPoint>& Link : Links) {
+    if (!Board.IsBoardSpace(Link.Key.X, Link.Key.Y) || !Board.IsBoardSpace(Link.Value.X, Link.Value.Y)) continue;
+    const FVector2D A(Board.CellToWorld(Link.Key.X, Link.Key.Y));
+    const FVector2D B(Board.CellToWorld(Link.Value.X, Link.Value.Y));
+    if (FMath::LineBoxIntersection2D(LinkTest, A, B)) return true;
+  }
+  return false;
+}
+
 bool EnvParseProp(const TSharedPtr<FJsonObject>& Obj, int32 Index, TSet<FString>& Ids, FS08EnvProp& Out,
                   TArray<FString>& Errors) {
   const int32 Before = Errors.Num();
@@ -152,6 +198,7 @@ bool EnvParseProp(const TSharedPtr<FJsonObject>& Obj, int32 Index, TSet<FString>
   Out.YawDeg = static_cast<float>(Yaw);
   Out.Scale = static_cast<float>(Scale);
   if (!EnvOptionalBool(Obj, TEXT("castShadow"), Out.bCastShadow)) Errors.Add(Ctx + TEXT(": castShadow is not a bool"));
+  if (!EnvOptionalBool(Obj, TEXT("onField"), Out.bOnField)) Errors.Add(Ctx + TEXT(": onField is not a bool"));
   // ENV-MAPS P8: optional material override - one path (every slot) or a per-slot array (null / "" = the mesh's own)
   const TSharedPtr<FJsonValue> Material = Obj->TryGetField(TEXT("material"));
   if (Material.IsValid() && Material->Type != EJson::Null) {
@@ -818,7 +865,8 @@ bool MergeOverlay(const FString& BaseText, const FString& OverlayText, const FSt
   // props: remove -> replace -> add; the fx anchored on a removed prop go with it
   TArray<FString> RemovedProps, RemovedFx, NoneDropped, TouchedProps, TouchedFx;
   EnvOverlaySection(Base, Overlay, TEXT("props"),
-                    {TEXT("mesh"), TEXT("loc"), TEXT("yawDeg"), TEXT("scale"), TEXT("castShadow"), TEXT("material")}, NoneDropped,
+                    {TEXT("mesh"), TEXT("loc"), TEXT("yawDeg"), TEXT("scale"), TEXT("castShadow"), TEXT("material"),
+                     TEXT("onField")}, NoneDropped,
                     R.PropsRemoved, R.PropsReplaced, R.PropsAdded, RemovedProps, TouchedProps, R.Errors);
   TArray<FString> DroppedWithAnchor;
   const TArray<TSharedPtr<FJsonValue>>* BaseFx = nullptr;
@@ -1022,8 +1070,11 @@ FString SummaryLine(const FString& MapKey, const FS08EnvSpawnStats& Stats, const
 
 FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneComponent* Parent, const FVector2D& MapHalf,
                         const FBox2D& TrayTop, TArray<TObjectPtr<UStaticMeshComponent>>& OutProps,
-                        TArray<TObjectPtr<UPointLightComponent>>& OutLights) {
+                        TArray<TObjectPtr<UPointLightComponent>>& OutLights, const FS08BoardModel* FieldBoard) {
   using namespace S08EnvLayoutPrivate;
+  FieldBoard = FieldBoard && FieldBoard->bHasTopology ? FieldBoard : nullptr;
+  const TArray<TPair<FIntPoint, FIntPoint>> FieldLinks =
+      FieldBoard ? S08BoardLinkPairs(*FieldBoard) : TArray<TPair<FIntPoint, FIntPoint>>();
   FS08EnvSpawnStats S;
   S.LayoutProps = Layout.Props.Num();
   S.LayoutLights = Layout.Lights.Num();
@@ -1033,8 +1084,17 @@ FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneCompon
   TMap<FString, UMaterialInterface*> LoadedMaterials;  // P8 material overrides, the same way
   TMap<FString, TArray<FString>> MissingMaterialIds;
   for (const FS08EnvProp& P : Layout.Props) {
-    if (PivotInsideMap(P.Loc, MapHalf)) {
-      // ENV-U1: the 3D environment stands only around the map; a pivot on the painted map would cover spaces.
+    const bool bInsideMap = PivotInsideMap(P.Loc, MapHalf);
+    if (P.bOnField && (!FieldBoard || !bInsideMap)) {
+      const TCHAR* Reason = FieldBoard ? TEXT("field-pivot-outside") : TEXT("field-inactive");
+      if (FieldBoard) ++S.SkippedFieldOutsideMap;
+      else ++S.SkippedFieldInactive;
+      FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW envlayout skipped id=%s reason=%s loc=%s"),
+                                       *P.Id, Reason, *EnvVec(P.Loc)));
+      continue;
+    }
+    if (!P.bOnField && bInsideMap) {
+      // Ordinary environment props still stay outside the painted map.
       ++S.SkippedInsideMap;
       FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW envlayout skipped id=%s reason=inside-map loc=%s mapHalf=%.1fx%.1f"),
                                        *P.Id, *EnvVec(P.Loc), MapHalf.X, MapHalf.Y));
@@ -1055,6 +1115,14 @@ FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneCompon
     if (!Mesh) {
       MissingIds.FindOrAdd(P.Mesh).Add(P.Id);
       ++S.SkippedMissing;
+      continue;
+    }
+    const FTransform Transform = P.Transform();
+    const FBox Box = Mesh->GetBoundingBox().TransformBy(Transform);
+    if (P.bOnField && FieldBoard && FieldBoundsConflict(Box, *FieldBoard, FieldLinks)) {
+      ++S.SkippedFieldConflict;
+      FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW envlayout skipped id=%s reason=field-marker-conflict bounds=%s..%s"),
+                                       *P.Id, *EnvVec(Box.Min), *EnvVec(Box.Max)));
       continue;
     }
     const FName Name = MakeUniqueObjectName(&Owner, UStaticMeshComponent::StaticClass(),
@@ -1094,17 +1162,17 @@ FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneCompon
     }
     // Default mobility (Movable, as the tray and the frame bars): a registered Static component would refuse the
     // transform (USceneComponent::MoveComponentImpl), and nothing here is baked.
-    C->SetRelativeTransform(P.Transform());
+    C->SetRelativeTransform(Transform);
     C->RegisterComponent();
     OutProps.Add(C);
     S.PropComponentIds.Add(P.Id);
     ++S.Props;
+    S.FieldProps += P.bOnField ? 1 : 0;
     S.SpawnedPropIds.Add(P.Id);
     S.ShadowCasters += P.bCastShadow ? 1 : 0;
-    const FBox Box = Mesh->GetBoundingBox().TransformBy(P.Transform());  // board space
     const bool bOverMap = BoxOverlapsMap(Box, MapHalf);
     const bool bOnTray = !TrayTop.bIsValid || TrayTop.IsInside(FVector2D(P.Loc.X, P.Loc.Y));
-    S.Intrusions += bOverMap ? 1 : 0;
+    S.Intrusions += bOverMap && !P.bOnField ? 1 : 0;
     S.OutsideTray += bOnTray ? 0 : 1;
     const FVector Size = Box.GetSize();
     const FString MaterialTail =
@@ -1114,10 +1182,10 @@ FS08EnvSpawnStats Spawn(const FS08EnvLayout& Layout, AActor& Owner, USceneCompon
                               P.bMaterialAllSlots ? *FPackageName::GetShortName(EnvPackageOf(P.Materials[0])) : TEXT("per-slot"),
                               MaterialSlotsSet);
     FS08Trace::Write(FString::Printf(
-        TEXT("ARTPREVIEW envlayout prop id=%s mesh=%s loc=%s yaw=%.1f scale=%.3f shadow=%d size=%.1fx%.1fx%.1f bounds=%s..%s overMap=%d onTray=%d%s"),
+        TEXT("ARTPREVIEW envlayout prop id=%s mesh=%s loc=%s yaw=%.1f scale=%.3f shadow=%d size=%.1fx%.1fx%.1f bounds=%s..%s overMap=%d onTray=%d%s%s"),
         *P.Id, *FPackageName::GetShortName(EnvPackageOf(P.Mesh)), *EnvVec(P.Loc), P.YawDeg, P.Scale,
         P.bCastShadow ? 1 : 0, Size.X, Size.Y, Size.Z, *EnvVec(Box.Min), *EnvVec(Box.Max), bOverMap ? 1 : 0,
-        bOnTray ? 1 : 0, *MaterialTail));
+        bOnTray ? 1 : 0, *MaterialTail, P.bOnField ? TEXT(" onField=1") : TEXT("")));
   }
   for (const TPair<FString, TArray<FString>>& Missing : MissingMaterialIds) {
     ++S.MissingMaterials;
@@ -1501,9 +1569,13 @@ void Update(const FS08EnvLayoutRequest& Request, AActor& Owner, USceneComponent*
     Variant.Name = VariantName;
     Variant.Status = TEXT("none");
   }
-  const FString Key = FString::Printf(TEXT("%s|%s|%s|%s|variant=%s:%s:%s|fx=%s:%s"), *Request.MapKey, *Request.RoomBoardId,
+  const FS08BoardModel* FieldBoard =
+      Request.FieldBoard && Request.FieldBoard->bHasTopology ? Request.FieldBoard : nullptr;
+  const FString FieldKey = FieldBoard ? FString::Printf(TEXT("|field=%08x"), FieldGraphHash(*FieldBoard)) : FString();
+  const FString Key = FString::Printf(TEXT("%s|%s|%s|%s|variant=%s:%s:%s|fx=%s:%s%s"), *Request.MapKey, *Request.RoomBoardId,
                                       bOk ? *Layout.SourceSha256 : (bAbsent ? TEXT("absent") : TEXT("invalid")), *Dir,
-                                      *Variant.Name, *Variant.Status, *Variant.Sha256, *FxOptions.Mode(), *FxOptions.Reason());
+                                      *Variant.Name, *Variant.Status, *Variant.Sha256, *FxOptions.Mode(), *FxOptions.Reason(),
+                                      *FieldKey);
   if (Runtime.bApplied && Runtime.Key == Key) {
     return;  // the same layout bytes on the same board again: the components (or the traced failure) stay as they are
   }
@@ -1559,7 +1631,7 @@ void Update(const FS08EnvLayoutRequest& Request, AActor& Owner, USceneComponent*
           Implied.OffsetY));
     }
   }
-  Runtime.Stats = Spawn(Layout, Owner, Parent, Request.MapHalf, TrayTop, Props, Lights);
+  Runtime.Stats = Spawn(Layout, Owner, Parent, Request.MapHalf, TrayTop, Props, Lights, FieldBoard);
   if (Layout.Ground.bSet) {
     // ENV-U10: the themed ground on the same tray top rectangle the diorama tray is placed with (ApplyTray / TrayFit).
     Runtime.GroundStats =
@@ -1580,12 +1652,17 @@ void Update(const FS08EnvLayoutRequest& Request, AActor& Owner, USceneComponent*
   }
   const FS08EnvSpawnStats& S = Runtime.Stats;
   const int32 Combined = Request.ProfilePointLights + S.Lights;
+  const FString FieldTail =
+      S.FieldProps || S.SkippedFieldInactive || S.SkippedFieldOutsideMap || S.SkippedFieldConflict
+          ? FString::Printf(TEXT(" fieldProps=%d skippedFieldInactive=%d skippedFieldOutsideMap=%d skippedFieldConflict=%d"),
+                            S.FieldProps, S.SkippedFieldInactive, S.SkippedFieldOutsideMap, S.SkippedFieldConflict)
+          : FString();
   const FString Tail = FString::Printf(
-      TEXT(" layoutProps=%d layoutLights=%d skippedMissing=%d skippedInsideMap=%d intrusions=%d outsideTray=%d outsideKit=%d shadowCasters=%d profilePoints=%d combinedPoints=%d combinedBudgetOk=%d tray=%s trayApronMismatch=%d profile=%s boardId=%s file=%s sha256=%s source=%s status=ok"),
+      TEXT(" layoutProps=%d layoutLights=%d skippedMissing=%d skippedInsideMap=%d intrusions=%d outsideTray=%d outsideKit=%d shadowCasters=%d profilePoints=%d combinedPoints=%d combinedBudgetOk=%d tray=%s trayApronMismatch=%d profile=%s boardId=%s file=%s sha256=%s source=%s%s status=ok"),
       S.LayoutProps, S.LayoutLights, S.SkippedMissing, S.SkippedInsideMap, S.Intrusions, S.OutsideTray, S.OutsideKit,
       S.ShadowCasters, Request.ProfilePointLights, Combined, Combined <= S08EnvLayoutSpec::CombinedPointBudget ? 1 : 0,
       *TraySource, TrayApronMismatch, *Request.ProfileId, *Layout.BoardId, *EnvDisplayPath(Layout.SourcePath),
-      *Layout.SourceSha256, *Source);
+      *Layout.SourceSha256, *Source, *FieldTail);
   const FString Line = SummaryLine(Request.MapKey, S, Tail);
   UE_LOG(LogTemp, Display, TEXT("%s"), *Line);
   FS08Trace::Write(Line);

@@ -1,6 +1,6 @@
 // Art Tuner M1 automation tests (S08ArtView.h, docs/art-pipeline/ART-TUNER-PLAN.md §6):
 //   OffByDefault no -ArtView in this process: disabled; an explicit command line enables it and names the map;
-//   Fixtures     map -> Config/Bench fixture file (including the Baskerville preview), unknown maps refused;
+//   Fixtures     map -> Config/Bench fixture file (including offline previews), unknown maps refused;
 //   Camera       the default pose IS the game camera (pitch 55, yaw -90), orbit clamps the pitch and wraps the yaw, the
 //                pan follows the cursor and stays bounded, Reset goes back to the game camera;
 //   Fighters     Tab order: living fighters only, wraps both ways, starts at the first / last without a selection;
@@ -45,7 +45,14 @@ bool FS08ArtViewFixturesTest::RunTest(const FString&) {
   const FString ManorLabel = NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString();
   TestTrue("Baskerville hint uses the board display name",
            S08ArtView::HintText(TEXT("baskerville-manor"), false).Contains(ManorLabel));
-  TestEqual("two game boards and one offline preview", S08ArtView::Maps().Num(), 3);
+  TestTrue("sherwood forest offline preview",
+           S08ArtView::FixtureFileFor(TEXT("Sherwood-Forest"), File) && File == TEXT("S08BenchSherwoodForest.json"));
+  TestEqual("Sherwood command-line key", S08ArtView::MapFromCommandLine(TEXT("-ArtView=Sherwood-Forest")),
+            FString(TEXT("sherwood-forest")));
+  const FString ForestLabel = NSLOCTEXT("UnmatchedBoards", "SherwoodForest", "Sherwood Forest").ToString();
+  TestTrue("Sherwood hint uses the board display name",
+           S08ArtView::HintText(TEXT("sherwood-forest"), false).Contains(ForestLabel));
+  TestEqual("two game boards and two offline previews", S08ArtView::Maps().Num(), 4);
   TestFalse("cobble is gone (real boards only, 2026-10-04)", S08ArtView::FixtureFileFor(TEXT("cobble"), File));
   TestFalse("unknown map", S08ArtView::FixtureFileFor(TEXT("sherwood"), File));
   TestTrue("any case -> the shipped file name",
