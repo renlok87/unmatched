@@ -42,7 +42,8 @@ void AS08FlowGameMode::ArtViewBegin() {
   V.Map = S08ArtView::MapFromCommandLine();
   FString File;
   if (!S08ArtView::FixtureFileFor(V.Map, File)) {
-    FS08Trace::Write(FString::Printf(TEXT("ARTVIEW unknown map '%s' (sarpedon | marmoreal): using sarpedon"), *V.Map));
+    const FString KnownMaps = FString::Join(S08ArtView::Maps(), TEXT(" | "));
+    FS08Trace::Write(FString::Printf(TEXT("ARTVIEW unknown map '%s' (%s): using sarpedon"), *V.Map, *KnownMaps));
     V.Map = TEXT("sarpedon");
     S08ArtView::FixtureFileFor(V.Map, File);
   }

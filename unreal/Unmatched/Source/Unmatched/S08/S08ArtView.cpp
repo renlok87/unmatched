@@ -1,8 +1,13 @@
 // Art Tuner M1: the pure part of -ArtView (S08ArtView.h).
 #include "S08ArtView.h"
 
+#include "Internationalization/Text.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+
+namespace {
+constexpr TCHAR BaskervilleMap[] = TEXT("baskerville-manor");
+}
 
 bool FS08ArtViewCamera::IsDefault() const {
   return YawDeg == S08ArtViewSpec::DefaultYawDeg && PitchDeg == S08ArtViewSpec::DefaultPitchDeg && PanUU.IsZero();
@@ -48,13 +53,17 @@ FString MapFromCommandLine(const TCHAR* CommandLine) {
 }
 
 const TArray<FString>& Maps() {
-  static const TArray<FString> Names = {TEXT("sarpedon"), TEXT("marmoreal")};
+  static const TArray<FString> Names = {TEXT("sarpedon"), TEXT("marmoreal"), BaskervilleMap};
   return Names;
 }
 
 bool FixtureFileFor(const FString& Map, FString& OutFileName) {
   const FString Name = Map.ToLower();
   if (!Maps().Contains(Name)) return false;
+  if (Name == BaskervilleMap) {
+    OutFileName = TEXT("S08BenchBaskervilleManor.json");
+    return true;
+  }
   OutFileName = FString::Printf(TEXT("S08Bench%s%s.json"), *Name.Left(1).ToUpper(), *Name.Mid(1));
   return true;
 }
@@ -106,6 +115,9 @@ FString HelpText(bool bTuner) {
 }
 
 FString HintText(const FString& Map, bool bTuner) {
-  return FString::Printf(TEXT("Art View · %s · F1 — справка%s"), *Map, bTuner ? TEXT(" · F10 — Art Tuner") : TEXT(""));
+  const FString Label = Map.Equals(BaskervilleMap, ESearchCase::IgnoreCase)
+                            ? NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString()
+                            : Map;
+  return FString::Printf(TEXT("Art View · %s · F1 — справка%s"), *Label, bTuner ? TEXT(" · F10 — Art Tuner") : TEXT(""));
 }
 }  // namespace S08ArtView
