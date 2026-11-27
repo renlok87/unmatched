@@ -1,0 +1,385 @@
+{
+  "status": "technical_screen",
+  "readyForFinalHandoff": false,
+  "scope": "Предварительный просмотр X/Y и проверка ограничений целевых ригов. Выборы для независимого adversarial review ещё не подтверждены.",
+  "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+  "frameReview": {
+    "sourceFps": 24,
+    "sourceFrameCount": 240,
+    "frameIndexBase": 0,
+    "regularReviewStepFrames": 12,
+    "notesWrittenBeforeUnmask": true,
+    "pixelComparison": {
+      "method": "Покадровое среднее абсолютное отличие от первого кадра в 8-битной яркости. Координаты областей в формате x0, x1, y0, y1. Значения отражают разницу изображения, включая свет, сжатие и форму.",
+      "workingResolution": [
+        640,
+        360
+      ],
+      "regions": {
+        "body": [
+          205,
+          435,
+          38,
+          277
+        ],
+        "lowerPedestal": [
+          278,
+          362,
+          310,
+          318
+        ],
+        "lampHandle": [
+          344,
+          363,
+          240,
+          265
+        ],
+        "lampFoot": [
+          303,
+          340,
+          262,
+          274
+        ]
+      },
+      "reports": {
+        "TheGenie-Idle": {
+          "X": {
+            "lampFoot": {
+              "peakFrame": 235,
+              "peakMeanAbs": 5.761,
+              "lastMeanAbs": 5.721
+            },
+            "lampHandle": {
+              "peakFrame": 238,
+              "peakMeanAbs": 9.996,
+              "lastMeanAbs": 9.937
+            },
+            "lowerPedestal": {
+              "peakFrame": 96,
+              "peakMeanAbs": 1.173,
+              "lastMeanAbs": 1.036
+            }
+          },
+          "Y": {
+            "lampFoot": {
+              "peakFrame": 75,
+              "peakMeanAbs": 16.694,
+              "lastMeanAbs": 3.275
+            },
+            "lampHandle": {
+              "peakFrame": 73,
+              "peakMeanAbs": 21.423,
+              "lastMeanAbs": 2.208
+            },
+            "lowerPedestal": {
+              "peakFrame": 71,
+              "peakMeanAbs": 1.283,
+              "lastMeanAbs": 1.158
+            }
+          }
+        },
+        "Medusa-LungeAttack": {
+          "X": {
+            "body": {
+              "peakFrame": 75,
+              "peakMeanAbs": 11.856,
+              "lastMeanAbs": 11.769
+            }
+          },
+          "Y": {
+            "body": {
+              "peakFrame": 137,
+              "peakMeanAbs": 11.175,
+              "lastMeanAbs": 1.357
+            }
+          }
+        }
+      }
+    }
+  },
+  "pairs": {
+    "KingArthur-Idle": {
+      "draftChoice": "retake",
+      "blindChoice": "retake",
+      "sourceFrames": {
+        "start": 0,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 84 и 239. Спокойный подъём груди, но меч и правый сапог заканчивают в другом положении относительно подставки.",
+        "Y": "Кадры 84, 156 и 239. Две волны кистью и поворот всей стойки. В конце меч остаётся сбоку от исходной вертикали."
+      },
+      "rigChecks": "В повторе закрепить обе подошвы, сохранить меч на weapon.R и вернуть корпус и кисть в исходную позу. Оставить один вдох плечами.",
+      "sources": {
+        "X": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/B/ref.mp4",
+          "sha256": "d2ce1ec86023a859c445bc4d2895b4605317fe3bc706159bae38b1f79434eeb7"
+        },
+        "Y": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/A/ref.mp4",
+          "sha256": "f8034c75ee9c2b0d541115272f5d77d6569ad10af869c252750f4a5d9c40c1d0"
+        }
+      }
+    },
+    "KingArthur-HitReact": {
+      "draftChoice": "B",
+      "blindChoice": "X",
+      "sourceFrames": {
+        "start": 0,
+        "accent": 74,
+        "recovery": 145,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 48, 74 и 145. Грудь и свободная рука отрабатывают один откат. Рука опускается к исходному силуэту, меч остаётся в правой кисти.",
+        "Y": "Кадры 42, 84 и 239. Резкий наклон читается, затем стойка остаётся в новой защите с выведенным мечом."
+      },
+      "rigChecks": "Сократить боковой вынос свободной кисти. Сохранить вертикальный меч на weapon.R, обе подошвы и точный возврат. Проверить удержание силуэта при кадре акцента.",
+      "sources": {
+        "X": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/B/ref.mp4",
+          "sha256": "6331716839d75af3e66300c3c2ee1fc42ea6aa86074a6509f5078c999efdff8d"
+        },
+        "Y": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/ref.mp4",
+          "sha256": "f9063e222f307db2363e5b899f170d7e07a9e96b2e9a23b95cbb9801deb0b7ba"
+        }
+      }
+    },
+    "KingArthur-DeathSettle": {
+      "draftChoice": "A",
+      "blindChoice": "X",
+      "sourceFrames": {
+        "start": 0,
+        "lowering": 36,
+        "accent": 60,
+        "stable": 84,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 36–60. Одна нога складывается, свободная рука упирается в поднятое колено. Низкая поза остаётся видимой до конца.",
+        "Y": "Кадры 84 и 239. Переход заканчивается глубоким приседом на двух ногах. Свободная рука остаётся рядом с коленом, опора читается слабее."
+      },
+      "rigChecks": "Проверить кончик меча и согнутое колено над подставкой во всех позах. Сохранить правый хват и свободную кромку плаща у двух сапог. Действующий клип превышает радиус клетки, поэтому новый подъём и опускание меча требуют отдельного замера.",
+      "sources": {
+        "X": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/A/ref.mp4",
+          "sha256": "2adb2741540cf04dc5d3cf1608f5bdc93296ff7e8dd7a082ae07278d854825b0"
+        },
+        "Y": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/B/ref.mp4",
+          "sha256": "76c2da036902883f440006850d14c68b6340e4cb1c03b5e7c15d8e9fa5bbb271"
+        }
+      }
+    },
+    "Medusa-Idle": {
+      "draftChoice": "B",
+      "blindChoice": "Y",
+      "sourceFrames": {
+        "start": 0,
+        "accent": 71,
+        "recovery": 144,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадр 84. Поворот корпуса и вынесение лука превращают покой в позу подготовки выстрела.",
+        "Y": "Кадры 60–96. Малый поворот головы читается на неподвижных ногах. На финале лук чуть отходит от исходной линии."
+      },
+      "rigChecks": "Перенести небольшой поворот головы и лёгкую задержку грудной клетки. Короной управляет head, луком weapon.L. Проверить совпадение первого и последнего кадров.",
+      "sources": {
+        "X": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/A/ref.mp4",
+          "sha256": "7796881694bccf95b1977b6098d1edb78ab749a24d4877fc9111e4c79c085dc4"
+        },
+        "Y": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/B/ref.mp4",
+          "sha256": "389da8eaefe90e608136a744b56581eef7f4e49ad83236f36b8ebc1255844333"
+        }
+      }
+    },
+    "Medusa-LungeAttack": {
+      "draftChoice": "A",
+      "blindChoice": "Y",
+      "sourceFrames": {
+        "start": 0,
+        "draw": 60,
+        "loaded": 132,
+        "accent": 136,
+        "recovery": 192,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 48–84 показывают натяжение и выпуск. После кадра 145 руки и лук остаются ниже исходной позы.",
+        "Y": "Кадры 60–132 читаются как подготовка и натяжение. На кадре 136 виден выпуск. После 192 руки возвращаются к исходному силуэту."
+      },
+      "rigChecks": "Перенести раздельную работу рук и выпуск на игровой кадр 8. Сохранить постоянную форму лука и левый хват. Игровой выстрел привязать к действующему notify. Радиус нового клипа проверить на всех кадрах.",
+      "sources": {
+        "X": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/B/ref.mp4",
+          "sha256": "704e0607b9dc1c7235ac905ec259b02b6260469e6387183a7ce1879d7894a191"
+        },
+        "Y": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/A/ref.mp4",
+          "sha256": "3cb0ceea21e2f738d3ecbbdb78b05c13169751f0fd5e4fab68a27cc7ae2a7b5c"
+        }
+      }
+    },
+    "Medusa-HitReact": {
+      "draftChoice": "B",
+      "blindChoice": "Y",
+      "sourceFrames": {
+        "start": 0,
+        "accent": 44,
+        "recovery": 84,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 36–96. Появляется стрела, Медуза натягивает тетиву и стреляет. Это читается как её атака.",
+        "Y": "Кадры 36–60. Голова и верх торса отклоняются вместе, ноги остаются на подставке. К кадру 84 силуэт вернулся близко к стартовому."
+      },
+      "rigChecks": "Проверить наклон таза относительно закреплённых стоп. Сохранить форму и хват лука. Поставить один короткий откат и прямой возврат в исходную позу.",
+      "sources": {
+        "X": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/A/ref.mp4",
+          "sha256": "0ceedc2aa1afe46007bd3eed87718bd512acda7764f1f2796d7fd6a56d08c5d4"
+        },
+        "Y": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/B/ref.mp4",
+          "sha256": "95be9d1e8cd796e1a74045af40e3362dc31804980a4b46a5353d0d059ce35762"
+        }
+      }
+    },
+    "Medusa-DeathSettle": {
+      "draftChoice": "A",
+      "blindChoice": "X",
+      "sourceFrames": {
+        "start": 0,
+        "lowering": 36,
+        "accent": 60,
+        "stable": 84,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 48–60. Таз опускается, лук ложится поперёк перед фигурой. Положение удерживается до конца.",
+        "Y": "Кадры 84, 156 и 239. Фигура опускается, но отведённый вертикальный лук и развернутая грудь сохраняют силуэт готовности к бою."
+      },
+      "rigChecks": "Развернуть лук через weapon.L и держать его впереди ткани. Сократить поперечный вынос концов лука до прохождения замера обеих досок. Стопы остаются на подставке.",
+      "sources": {
+        "X": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/A/ref.mp4",
+          "sha256": "d55d2134c13cae5495f506869a2ed8f6e01aed7ac48483d760abf3364f6e3556"
+        },
+        "Y": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/B/ref.mp4",
+          "sha256": "2fcd38fed086c9bebb5d2c00e33f33a9c39fd7158d0bfb1b8f4212e5d0ac3cb1"
+        }
+      }
+    },
+    "TheGenie-Idle": {
+      "draftChoice": "A",
+      "blindChoice": "X",
+      "sourceFrames": {
+        "start": 0,
+        "lift": 48,
+        "accent": 83,
+        "recovery": 132,
+        "finish": 239
+      },
+      "observations": {
+        "X": "Кадры 48, 83 и 132. Верх поднимается, кисти открываются и опускаются. На увеличении лампа и её основание сохраняют форму при акценте.",
+        "Y": "Кадры 54, 84 и 114. Хороший малый наклон в покое, однако контур ручки лампы сдвигается, а носик меняет форму вместе с дымом."
+      },
+      "rigChecks": "Сохранить умеренный подъём грудной клетки, небольшой ответ головы и раздельное раскрытие кистей. Зафиксировать лампу, её стык с дымом, подставку и root. Проверить амплитуду и точный шов цикла на текущем риге.",
+      "sources": {
+        "X": {
+          "variant": "A",
+          "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/ref.mp4",
+          "sha256": "16e6e0eb2edc78c5e53657ab2d473b82bffe18393d5724f2474c08725a9d8651"
+        },
+        "Y": {
+          "variant": "B",
+          "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/B/ref.mp4",
+          "sha256": "f4632f145fdb0294d9ac99a00cbd8677c1fda44e9a9e5c7a74dda96bf558e584"
+        }
+      }
+    }
+  },
+  "firstUnrealHandoffDraft": {
+    "clip": "TheGenie-Idle",
+    "status": "awaiting_review",
+    "animSequence": "AM_TheGenie_Idle",
+    "source": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/ref.mp4",
+      "sha256": "16e6e0eb2edc78c5e53657ab2d473b82bffe18393d5724f2474c08725a9d8651"
+    },
+    "startImage": {
+      "path": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/input/gemini-landscape.png",
+      "sha256": "2c02acf0c122ea48ab20368632e9f56305b1fc4ded7dd7c2d37e309cd32e6bb6",
+      "profileCheck": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/input/side.png"
+    },
+    "fbx": {
+      "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+      "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a"
+    },
+    "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+    "gameTiming": {
+      "fps": 24,
+      "intervals": 60,
+      "loop": true,
+      "lastPose": "rest",
+      "contactFrame": null
+    },
+    "poseTargets": [
+      {
+        "referenceFrame": 0,
+        "gameFrame": 0,
+        "pose": "Точная исходная стойка."
+      },
+      {
+        "referenceFrame": 48,
+        "gameFrame": 12,
+        "pose": "Малый подъём грудной клетки над неподвижной опорой."
+      },
+      {
+        "referenceFrame": 83,
+        "gameFrame": 24,
+        "pose": "Верхняя точка вдоха. Локти и кисти мягко раскрываются раздельно, с меньшим выносом, чем на видео."
+      },
+      {
+        "referenceFrame": 132,
+        "gameFrame": 44,
+        "pose": "Мягкое возвращение кистей и корпуса."
+      },
+      {
+        "referenceFrame": 239,
+        "gameFrame": 60,
+        "pose": "Точная исходная стойка."
+      }
+    ],
+    "verification": {
+      "clipRole": "idle",
+      "anchor": "Подставка, лампа и стык лампы с дымом закреплены. Проверить область из отчёта рига на каждом кадре.",
+      "boardRadiusLimitUU": 33.6,
+      "rigProbe": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/rig-probe.json",
+      "maps": [
+        "Marmoreal",
+        "Sarpedon"
+      ]
+    }
+  }
+}
