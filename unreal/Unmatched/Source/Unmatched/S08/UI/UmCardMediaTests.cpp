@@ -48,7 +48,7 @@ struct FCommandLineScope {
 }  // namespace UmCardMediaTest
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmCardMediaRegistryTest,
-    "Unmatched.S08.CardMedia.Registry shipped key registry: 27 cards x RU/EN, 2 backs, 4 portraits, uv = src / pad",
+    "Unmatched.S08.CardMedia.Registry shipped cards, backs and portraits, uv = src / pad",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FUmCardMediaRegistryTest::RunTest(const FString&) {
   using namespace UmCardMediaTest;
@@ -74,9 +74,9 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
              E.Pad.X == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.X))) && E.Pad.Y == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.Y))));
     TestEqual(E.Key + TEXT(": sha256 hex"), E.Sha256.Len(), 64);
   }
-  TestEqual(TEXT("54 card entries (27 keys x RU / EN)"), Cards, 54);
-  TestEqual(TEXT("2 backs"), Backs, 2);
-  TestEqual(TEXT("5 portraits (4 MVP + the VS_AI bot T. Rex, VC C4)"), Portraits, 5);
+  TestEqual(TEXT("160 card entries"), Cards, 160);
+  TestEqual(TEXT("6 backs"), Backs, 6);
+  TestEqual(TEXT("11 portraits"), Portraits, 11);
   TestNotNull(TEXT("portrait:t-rex (VC C4, ВР-VC-20)"), UmCardMedia::FindPortrait(TEXT("t-rex"), FString()));
 
   UmCardMedia::ResetForTest();
@@ -113,6 +113,12 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
               FString(TEXT("/Game/S08/UI/Portraits/T_Portrait_medusa_harpies.T_Portrait_medusa_harpies")));
   }
   TestNull(TEXT("unknown key -> none (INT-018 fallback)"), UmCardMedia::FindCard(TEXT("medusa"), TEXT("nope"), TEXT("ru")));
+  TestNotNull(TEXT("Watson portrait"), UmCardMedia::FindPortrait(TEXT("sherlock-holmes"), TEXT("dr-watson")));
+  TestNotNull(TEXT("Porter portrait"), UmCardMedia::FindPortrait(TEXT("sinbad"), TEXT("the-porter")));
+  const FUmCardMediaEntry* AliEnglish = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"));
+  const FUmCardMediaEntry* AliRussian = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"));
+  if (TestNotNull(TEXT("Ali Shuffle uses the EN scan"), AliEnglish)) TestEqual(TEXT("fallback lang"), AliEnglish->Lang, FString(TEXT("en")));
+  if (TestNotNull(TEXT("Jab has a RU scan"), AliRussian)) TestEqual(TEXT("preferred lang"), AliRussian->Lang, FString(TEXT("ru")));
 
   // A broken document is refused as a whole (never half-loaded).
   TArray<FUmCardMediaEntry> Bad;

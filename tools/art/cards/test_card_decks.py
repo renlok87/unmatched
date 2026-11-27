@@ -40,8 +40,8 @@ def test_feint_and_regroup_are_two_cards_each():
 
 
 def test_backs_per_hero():
-    assert set(BACKS) == {"back:king-arthur", "back:medusa"}
-    for b in BACKS.values():
+    for hero in ("king-arthur", "medusa"):
+        b = BACKS[f"back:{hero}"]
         assert b["src"] == [768, 1051] and b["pad"] == [1024, 2048]
         assert b["object"].startswith("/Game/S08/UI/CardBacks/T_CardBack_")
     # ВР-VS2-CP-03: 5 px a side of 768 = 1.30 % <= 1.4 %

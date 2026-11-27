@@ -32,7 +32,7 @@ Runs inside the editor (the editor must be CLOSED - the commandlet holds the pro
   UnrealEditor-Cmd.exe <repo>/unreal/Unmatched/Unmatched.uproject -run=pythonscript
       -script="<repo>/tools/art/cards/ue_import_card_media.py --all" -unattended -nosplash -nullrhi
   (arguments inside the -script quotes; env UM_CARD_MEDIA_ARGS="--cards medusa" works too)
-Modes: --portraits | --backs | --cards <heroSlug> | --frames | --all (default: the media, then the frames). Idempotent: a texture whose metadata tag CardMediaSourceSha256 equals the PNG sha256 and
+Modes: --portraits | --backs | --cards <heroSlug> | --media-only | --frames | --all (default: the media, then the frames). Idempotent: a texture whose metadata tag CardMediaSourceSha256 equals the PNG sha256 and
 whose settings already match is not touched ("unchanged"); --force re-imports.
 Plain Python (no UE):
   python tools/art/cards/ue_import_card_media.py --write-registry   (registry from the CP-01 report)
@@ -80,6 +80,7 @@ sys.path.insert(0, str(HERE))
 import card_deck_names as names  # noqa: E402  (VS-3 CP-03 / CP-04: the RU-name part of the report)
 MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
 CONVERT_REPORT = REPO / "art/cards-v1/media-convert-report.json"
+ROSTER_CONVERT_REPORT = REPO / "art/cards-v1/roster-media-convert-report.json"
 REGISTRY = REPO / "unreal/Unmatched/Config/Cards/S08CardMedia.json"
 REPORT = REPO / "art/cards-v1/ue-import-report.json"
 REGISTRY_SCHEMA = "unmatched.s08-card-media/1"
@@ -182,6 +183,8 @@ def plan_from_convert_report(path: Path = CONVERT_REPORT) -> list[dict]:
         items.append({"key": key, "kind": kind, "lang": lang, "png": f["out"]["path"], "sha256": f["out"]["sha256"],
                       "src": [w, h], "pad": [pow2(w), pow2(h)], "folder": folder, "name": name,
                       "object": f"{folder}/{name}.{name}"})
+        if "disc" in f:
+            items[-1]["disc"] = f["disc"]
     items.sort(key=lambda i: (KIND_ORDER[i["kind"]], i["key"], i["lang"]))
     return items
 
@@ -216,7 +219,10 @@ def build_registry(items: list[dict], crops: dict | None = None) -> dict:
                   "uv": [round(i["src"][0] / i["pad"][0], 6), round(i["src"][1] / i["pad"][1], 6)],
                   "sha256": i["sha256"]})
         if i["kind"] == "portrait":
-            if i["key"] in crops:
+            if "disc" in i:
+                e["disc"] = i["disc"]
+                e["discSource"] = "art/cards-v1/roster-media-sources.json"
+            elif i["key"] in crops:
                 e["disc"] = crops[i["key"]]
                 e["discSource"] = CROPS_EXTRA_SOURCE if i["key"] in extra else CROPS_SOURCE
             else:
@@ -226,7 +232,7 @@ def build_registry(items: list[dict], crops: dict | None = None) -> dict:
     return {
         "schema": REGISTRY_SCHEMA,
         "card": "CP-02",
-        "generatedBy": "tools/art/cards/ue_import_card_media.py (from art/cards-v1/media-convert-report.json)",
+        "generatedBy": "tools/art/cards/ue_import_card_media.py (from the card media conversion reports)",
         "decisions": ["INT-014", "ВР-CP01", "ВР-CP03", "ВР-CP07", "ВР-CP08", "ВР-51"] + (["CP-07"] if crops else []),
         "note": ("key -> texture; uv = src / pad: the source pixels sit in the top-left of the padded texture "
                  "(padding #061623 alpha 0); cards: lang ru = RU build, en = EN build (ВР-51); portraits: disc "
@@ -253,7 +259,7 @@ def write_registry(reg: dict, path: Path = REGISTRY) -> bool:
 
 
 def select(items: list[dict], mode: str, hero: str | None) -> list[dict]:
-    if mode == "all":
+    if mode in ("all", "media"):
         return items
     if mode == "portraits":
         return [i for i in items if i["kind"] == "portrait"]
@@ -544,6 +550,7 @@ def parse_args(argv: list[str]):
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--all", action="store_true")
+    g.add_argument("--media-only", action="store_true", help="skip the card frames and HUD theme")
     g.add_argument("--portraits", action="store_true")
     g.add_argument("--backs", action="store_true")
     g.add_argument("--cards", nargs="?", const="*", default=None, metavar="HERO")
@@ -564,6 +571,8 @@ def parse_args(argv: list[str]):
         args.mode, args.hero = "cards", (None if args.cards == "*" else args.cards)
     elif args.frames:
         args.mode, args.hero = "frames", None
+    elif args.media_only:
+        args.mode, args.hero = "media", None
     else:
         args.mode, args.hero = "all", None
     return args
@@ -576,7 +585,10 @@ def main(argv: list[str] | None = None) -> int:
         argv = shlex.split(os.environ["UM_CARD_MEDIA_ARGS"])
     args = parse_args(argv)
     started = time.time()
-    items = plan_from_convert_report()
+    items = plan_from_convert_report() + plan_from_convert_report(ROSTER_CONVERT_REPORT)
+    identities = {(item["key"], item["lang"]) for item in items}
+    if len(identities) != len(items):
+        raise RuntimeError("Duplicate key and language across conversion reports")
     reg = build_registry(items)
     root = derived_root(args.derived)
     if args.write_registry:

@@ -136,8 +136,11 @@ void ResetForTest() {
 
 const FUmCardMediaEntry* FindCard(const FString& HeroSlug, const FString& CardSlug, const FString& Lang) {
   const FString Key = HeroSlug + TEXT(":") + CardSlug;
-  return Registry().FindByPredicate(
+  const FUmCardMediaEntry* Entry = Registry().FindByPredicate(
       [&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("card") && E.Key == Key && E.Lang == Lang; });
+  if (Entry || Lang != TEXT("ru")) return Entry;
+  return Registry().FindByPredicate(
+      [&](const FUmCardMediaEntry& E) { return E.Kind == TEXT("card") && E.Key == Key && E.Lang == TEXT("en"); });
 }
 
 const FUmCardMediaEntry* FindBack(const FString& HeroSlug) {
