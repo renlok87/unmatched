@@ -6027,11 +6027,12 @@
       "asset_id": "ASSET-ROSENCRANTZ-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "нужен исходник",
+      "status": "ожидает приёмки",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/asset-card.yaml",
       "concepts": [
-        "art/imagegen/concept-rosencrantz-codex/design/rosencrantz-front.png"
+        "art/imagegen/concept-rosencrantz-codex/design/rosencrantz-front.png",
+        "art/imagegen/concept-rosencrantz-pair-codex/design/rosencrantz-pair-front.png"
       ],
       "source_meshes": [],
       "reports": [
@@ -6041,22 +6042,27 @@
         "art/imagegen/limit-burst-20261015/ui-cards-wave4/README.md",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/reports/tripo-run.json",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/orthos/ortho-framing.json",
-        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-50d834b1-draft.json"
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-50d834b1-draft.json",
+        "art/imagegen/concept-rosencrantz-pair-codex/generation-records.json",
+        "art/imagegen/concept-rosencrantz-pair-codex/paired-design-review.json",
+        "art/imagegen/concept-rosencrantz-pair-codex/design/checks-report.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": null,
       "Marmoreal": null,
       "Sarpedon": null,
-      "note": "One grouped gameplay unit. The concept covers only one member of the pair.",
+      "note": "One grouped gameplay unit. The former concept and draft depict Rosencrantz alone. The paired concept has its own review record.",
       "figure_id": "Hamlet/sidekick/rosencrantz",
-      "current_stage": "1b Rosencrantz-only draft downloaded and checked in four orthographic views; paired sculpt source required",
+      "current_stage": "Paired 1a design prepared for review. The archived 1b draft depicts Rosencrantz alone.",
       "front_approval_score": 9.4,
+      "front_approval_scope": "Historical solo Rosencrantz front",
       "visual_card_id": "AN-96",
       "source_only_tripo_job_id": "50d834b1-457e-4dc9-b569-0e9f88324d00",
       "source_only_tripo_job_stage": "1b",
       "tripo_draft_path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/source/rosencrantz-draft-tripo-50d834b1.glb",
       "tripo_draft_sha256": "c775e2f64ed382848182fba377b39bf0ab777018cbe3bbd9d1b33775cca5cdf3",
-      "tripo_draft_cost_studio_credits": 30
+      "tripo_draft_cost_studio_credits": 30,
+      "paired_concept_review": "art/imagegen/concept-rosencrantz-pair-codex/paired-design-review.json"
     },
     {
       "hero": "Shakespeare",
@@ -9730,7 +9736,7 @@
       "hero": "Hamlet",
       "db_label": "Rosencrantz & Guildenstern",
       "db_instances": 1,
-      "issue": "project_concept_covers_only_rosencrantz"
+      "issue": "paired_concept_awaiting_visual_review"
     }
   ],
   "art_hub_snapshot_location": "original checkout, generated and git-ignored"
