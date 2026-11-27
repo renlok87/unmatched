@@ -132,11 +132,11 @@ def main():
         assert result["currentTurnPlayerId"] == ids[1 - active]
         assert after["boardState"] == state["boardState"]
         assert next(f for f in after["fighters"] if f["id"] == fighter["id"])["position"] == position
-        (args.out / f"match-p{index}.json").write_text(json.dumps(after["boardState"], indent=2) + "\n", encoding="utf-8")
+        (args.out / f"match-p{index}.json").write_text(json.dumps(after["boardState"], indent=2) + "\n", encoding="utf-8", newline="\n")
         operations.append({"viewer": index, "sequence": result["sequenceNumber"], "activeSeat": 2 - active,
                            "turn": result["turnCount"]})
     (args.out / "lobby-turn.json").write_text(json.dumps({"gameId": game, "boardId": SOHO, "api": API,
-                                                         "operations": operations}, indent=2) + "\n", encoding="utf-8")
+                                                         "operations": operations}, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{game}: both authenticated match views received seat {2 - active} after two maneuvers")
 
 

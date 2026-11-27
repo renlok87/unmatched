@@ -79,6 +79,15 @@
     {"name": "moon-pool", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
    ]
   },
+  "soho-night": {
+   "source": "Soho technical field and game-camera verification",
+   "units": {"point": "candelas", "directional": "lux"},
+   "directional": {"name": "key", "posUU": [-350, -150, 600], "rotation": [-55, 30, 0], "intensity": 3.5, "colorLinear": [0.6, 0.71, 0.97], "castShadows": true, "shadow": {"distanceUU": 3600, "cascades": 2, "contactShadowLength": 0.0}},
+   "sky": {"source": "cubemap", "cubemap": "/Game/S08/Render/TC_S08_AmbientDome", "lowerHemisphereIsBlack": false, "intensity": 3.0, "colorLinear": [0.58, 0.7, 1.0]},
+   "exposure": {"method": "histogram-fixed", "ev100": 2.05, "minBrightness": 4.14106, "maxBrightness": 4.14106, "bias": 0.0},
+   "mapGrade": {"nightEV": -0.16, "nightSaturation": 0.94, "lift": 1.2, "nightTintLinear": [1.03, 1.0, 0.97]},
+   "points": [{"name": "technical-fill", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}]
+  },
   "sarpedon-night": {
    "source": "ENV-MAPS night bay (concept ENV-U8, scraped-data/derived/concepts/env-v1/sarpedon-v2.png); rev 9 = ENV-MAPS P2 night calibration (2026-10-01, same method and values as marmoreal-night; key colour slightly bluer): the cool water-rim point became the shared moon pool over the map; the warm pools are the env layout lights (EnvLayouts/sarpedon.layout.json: 2 campfires + 3 hull lanterns OUTSIDE the map); profile + layout = 6 points",
    "units": {"point": "candelas", "directional": "lux"},
@@ -1068,7 +1077,7 @@
    "fixture": "backend/prisma/fixtures/boards/soho.topology.json",
    "match": {"boardIds": ["cc92745cc858c94223a24c9be"]},
    "surface": "map-image",
-   "light": "sarpedon-night",
+   "light": "soho-night",
    "k1DistanceMul": 1.25,
    "mapImage": {
     "name": "Soho",
@@ -1083,6 +1092,8 @@
     "frameUU": 24,
     "trayOffsetUU": [0, 0]
    },
+   "readability": {"labelPlates": true, "leaderPip": true, "reach": {"colorSrgb": "#FFC857", "strokeSrgb": "#14110C", "segments": 48, "widthUU": 3.5, "strokeUU": 1.5}, "contactShadow": {"diameterUU": 52, "strength": 0.25, "softness": 0.55}, "frameWood": {"valueScaleSrgb": 0.7, "saturation": 0.75}},
+   "mapFrame": {"kit": "frame-002"},
    "expect": {
     "spaces": 29,
     "links": 36,
