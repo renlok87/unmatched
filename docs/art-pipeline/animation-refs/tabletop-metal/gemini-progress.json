@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-27T18:53:39+05:00",
+  "updatedAt": "2026-11-27T19:00:25+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -28,11 +28,16 @@
     "Bigfoot",
     "RobinHood"
   ],
-  "verifiedVariants": 4,
-  "verifiedPairs": 2,
-  "lastCompletePair": "Medusa-LungeAttack",
-  "nextVariant": "Medusa-HitReact-A",
-  "blockers": [],
+  "verifiedVariants": 7,
+  "verifiedPairs": 3,
+  "lastCompletePair": "Medusa-HitReact",
+  "nextVariant": "Medusa-DeathSettle-A",
+  "blockers": [
+    {
+      "id": "Medusa-DeathSettle-A",
+      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -60,13 +65,36 @@
     },
     {
       "id": "Medusa-HitReact-A",
-      "status": "submitted",
-      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/A/run.json"
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/A/run.json",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/A/ref.mp4"
     },
     {
       "id": "Medusa-HitReact-B",
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/B/run.json",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/B/ref.mp4"
+    },
+    {
+      "id": "Medusa-DeathSettle-A",
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/A/run.json"
+    },
+    {
+      "id": "Medusa-DeathSettle-B",
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/B/run.json",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/B/ref.mp4"
+    },
+    {
+      "id": "Merlin-Idle-A",
       "status": "prepared",
-      "meta": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/B/run.json"
+      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/run.json"
+    },
+    {
+      "id": "Merlin-Idle-B",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/run.json"
     }
   ]
 }
