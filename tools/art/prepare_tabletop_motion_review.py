@@ -13,6 +13,8 @@ from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parents[2]
 PLAN = REPO / "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"
+PACKET_SCHEMA = "unmatched.tabletop-motion-review-packet/1"
+PACKET_PAYLOAD = ("X.mp4", "Y.mp4", "figure.png", "profile.png", "X-frames.jpg", "Y-frames.jpg", "brief.md")
 BRIEF = """## Задание для рецензентов
 
 Откройте оба MP4 и просмотрите движение целиком. В файле figure.png показана
@@ -46,6 +48,20 @@ def read_json(path):
 def sha256(path):
     with path.open("rb") as source:
         return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def json_digest(data):
+    canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def packet_manifest_entry(clip_id, mapping, folder):
+    entry = {
+        "clipId": clip_id,
+        "variantMapSha256": json_digest(mapping),
+        "payloadSha256": {name: sha256(folder / name) for name in PACKET_PAYLOAD},
+    }
+    return {"packetId": json_digest(entry), **entry}
 
 
 def checked_file(path, expected):
@@ -127,13 +143,15 @@ def make_packet(figure, clip, runs, destination):
         copy_media(video, destination / f"{label}.mp4")
         shutil.copyfile(REPO / source["contactSheet"], destination / f"{label}-frames.jpg")
         mapping[label] = {"variant": run["variant"], "video": source["path"], "sha256": source["sha256"]}
+    manifest_entry = packet_manifest_entry(clip["id"], mapping, destination)
     write_json(destination / "review-form.json", {
+        "packetId": manifest_entry["packetId"],
         "choice": None,
         "accentSeconds": None,
         "evidence": [],
         "rigNotes": [],
     })
-    return mapping
+    return mapping, manifest_entry
 
 
 def main():
@@ -155,9 +173,14 @@ def main():
         staging = Path(temp) / "package"
         packets = staging / "review"
         packets.mkdir(parents=True)
-        key = {clip["id"]: make_packet(figure, clip, runs, packets / clip["id"])
-               for figure, clip, runs in pairs}
-        write_json(staging / "variant-map.json", key)
+        variant_map, packet_entries = {}, {}
+        for figure, clip, runs in pairs:
+            clip_id = clip["id"]
+            mapping, manifest_entry = make_packet(figure, clip, runs, packets / clip_id)
+            variant_map[clip_id] = mapping
+            packet_entries[clip_id] = manifest_entry
+        write_json(staging / "variant-map.json", variant_map)
+        write_json(staging / "packet-manifest.json", {"schema": PACKET_SCHEMA, "packets": packet_entries})
         staging.rename(output)
     print(f"{len(pairs)} anonymous review packets at {output / 'review'}")
 

@@ -1,0 +1,382 @@
+{
+  "clip": "TheGenie-Idle",
+  "decision": {
+    "variant": "A",
+    "blindedLabel": "Y",
+    "scope": "isolated_unreal_prototype",
+    "productionAcceptance": "pending",
+    "rationale": "Чёткий подъём верха и раскрытие кистей около 3–3,5 с при более стабильной лампе. Умерить жест для игрового покоя. Точный возврат в исходную позу контролировать на риге."
+  },
+  "packet": {
+    "id": "adfee848fcc03dfdb315312cc83568dc91f59aca48a82e1e008f046cb4ca9f41",
+    "variantMap": {
+      "X": {
+        "variant": "B",
+        "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/B/ref.mp4",
+        "sha256": "f4632f145fdb0294d9ac99a00cbd8677c1fda44e9a9e5c7a74dda96bf558e584"
+      },
+      "Y": {
+        "variant": "A",
+        "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/ref.mp4",
+        "sha256": "16e6e0eb2edc78c5e53657ab2d473b82bffe18393d5724f2474c08725a9d8651"
+      }
+    },
+    "manifest": {
+      "packetId": "adfee848fcc03dfdb315312cc83568dc91f59aca48a82e1e008f046cb4ca9f41",
+      "clipId": "TheGenie-Idle",
+      "variantMapSha256": "6479a7910174db54c69f19f7d0bb15f2d5538742058fc9015a2192ba3e57bb1e",
+      "payloadSha256": {
+        "X.mp4": "57f7c40fae953c0edadc69ac241baf24a73ac29c500a264de09fbd8a3d68e76e",
+        "Y.mp4": "d9b385347820352387054d32f72765b164cac1db0a43a74c38aa0d800320612d",
+        "figure.png": "2c02acf0c122ea48ab20368632e9f56305b1fc4ded7dd7c2d37e309cd32e6bb6",
+        "profile.png": "0cf7f14342dab660273daeb7c515f442f1a39ce067a78f1cde51f5737b366f84",
+        "X-frames.jpg": "7a6c2f2c0d8d4c8d3c56cb5a76babd77222a55b99e0d19e1859779c3cc0da15b",
+        "Y-frames.jpg": "348c1b67dfccb3f6865e01da88280cf3df77538432cdfaa6fe70477fe031de3f",
+        "brief.md": "36ff6ee076607b4cae9b43ccce6da943f6dc142c9d93a7dbf827e98aaea02c00"
+      }
+    }
+  },
+  "observation": {
+    "source": "Z-Code desktop app",
+    "model": "GLM-5.3-Flash",
+    "reasoning": "maximum",
+    "role": "independent_frame_description",
+    "attachmentsSHA256": {
+      "X-figure.jpg": "7a6c2f2c0d8d4c8d3c56cb5a76babd77222a55b99e0d19e1859779c3cc0da15b",
+      "X-lamp.jpg": "f4d3fe6886fc86daf99dd4b47f09d71d5851056a46dedbeea2741239df8227b6",
+      "Y-figure.jpg": "348c1b67dfccb3f6865e01da88280cf3df77538432cdfaa6fe70477fe031de3f",
+      "Y-lamp.jpg": "0872de34a00d5ad3792e49e9b045331616dfe88f3b714b0c3cabb5285ba00afc"
+    },
+    "figureFrames": [
+      0,
+      72,
+      144,
+      239
+    ],
+    "lampFrames": [
+      0,
+      54,
+      84,
+      114,
+      239
+    ],
+    "lampCropXYWH": [
+      485,
+      380,
+      260,
+      200
+    ],
+    "response": [
+      "X",
+      "• Кадры фигуры (0 / 3 / 6 / 9,96 с): поза на всех четырёх кадрах выглядит практически одинаково — поднятая кисть (слева от зрителя) на одном уровне, пальцы раскрыты одинаково, опущенная у бедра рука статична. Уверенно видимого подъёма груди нет: грудь закрыта пальто и бородой, ожидаемая амплитуда на этом масштабе ~1–2 px. На 3 с возможно очень слабое изменение бликов на груди/воротнике, но от освещения его отделить по этим кадрам нельзя. Возможный микросдвиг кисти на 3 с — сомнительно, уверенность низкая.",
+      "• Крупные планы лампы (0 / 2,25 / 3,5 / 4,75 / 9,96 с): контуры носика, ручки и ножки лампы относительно подставки не меняются — силуэты всех пяти кадров совпадают, контакт ножки с подставкой постоянный. Меняется только дымовой вихрь за лампой (складки перестраиваются заметнее всего на 2,25–4,75 с) и, возможно, слегка смещаются specular-блики на корпусе — это блики/дым, не форма. Финиал крышки и орнамент корпуса без изменений.",
+      "• Конец vs начало: 9,96 с визуально совпадает с 0 с и по фигуре, и по лампе (спираль дыма у конца выглядит как в начале). Совпадение в пределах разрешения кадров; непрерывность цикла между метками по 4+5 кадрам не проверить, субпиксельные расхождения исключить нельзя.",
+      "Y",
+      "• Кадры фигуры (0 / 3 / 6 / 9,96 с): единственное явное видимое изменение формы/позы — на 3 с: обе руки подняты выше (кисть слева от зрителя — на уровне головы, локоть согнут сильнее, правая рука отведена от корпуса), торс выглядит чуть распрямлённым/раскрытым. Вероятный «подъём груди» совпадает с этим взмахом, но часть эффекта может приходиться на смену позы рук, а не на дыхание — уверенно разделить нельзя. На 6 с поза возвращается близко к 0 с; 9,96 с ≈ 0 с.",
+      "• Кисти: движение кистей видно между 0 и 3 с (высота и раскрытие поднятой кисти меняются), к 6 с возврат к стартовому положению. Опущенная кисть — видимых изменений нет на всех кадрах.",
+      "• Крупные планы лампы (0 / 2,25 / 3,5 / 4,75 / 9,96 с): контуры ручки, носика и ножки относительно подставки постоянны на всех пяти кадрах; контакт с подставкой не меняется. Меняются только складки дымового вихря (сильнее на 2,25–4,75 с) и, возможно, положение бликов на крышке/корпусе.",
+      "• Конец vs начало: 9,96 с визуально совпадает с 0 с; по спиральной складке дыма различий на глаз нет.",
+      "Общие сомнения (для обоих вариантов): миниатюра занимает малую долю полного кадра, материал монохромный глянцевый — любые движения <~2 px неотличимы от смены бликов; направление дыхания (вверх-вниз/вперёд-назад) по одному ракурсу не установить; 4 полных кадра и 5 крупных планов доказывают только визуальное совпадение конечной и начальной точек, а не бесшовность всего цикла."
+    ]
+  },
+  "challenge": {
+    "finding": "Описание подтвердило более читаемое раскрытие рук в Y. Утверждение о совпадении контуров лампы в X расходится с крупными планами на 2,25 и 3,5 с. Контур отверстия ручки и блик меняются при высокой стабильности края подставки. В Y шаблон ручки на 3,5 с совпадает на прежнем месте, корреляция 0,982.",
+    "method": "Шаблоны яркости 27 × 27 пикселей из кадра 0. Для каждой области ищем наилучшее совпадение в пределах ±18 пикселей по горизонтали и вертикали на кадре 1280 × 720. Записаны dx, dy и оценка нормированной корреляции. Низкая корреляция отражает потерю сходства шаблона и не подтверждает физическое смещение.",
+    "patchTracking": {
+      "patchHalfWidthPx": 13,
+      "searchRadiusPx": 18,
+      "centers": {
+        "handle": [
+          700,
+          503
+        ],
+        "nozzle": [
+          583,
+          483
+        ],
+        "foot": [
+          639,
+          543
+        ],
+        "pedestalRightRim": [
+          825,
+          580
+        ]
+      },
+      "measurements": {
+        "X": {
+          "0": {
+            "handle": [
+              0,
+              0,
+              1.0
+            ],
+            "nozzle": [
+              0,
+              0,
+              1.0
+            ],
+            "foot": [
+              0,
+              0,
+              1.0
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              1.0
+            ]
+          },
+          "54": {
+            "handle": [
+              14,
+              -6,
+              0.547
+            ],
+            "nozzle": [
+              -3,
+              5,
+              0.674
+            ],
+            "foot": [
+              0,
+              0,
+              0.904
+            ],
+            "pedestalRightRim": [
+              1,
+              -4,
+              0.992
+            ]
+          },
+          "84": {
+            "handle": [
+              14,
+              -6,
+              0.5
+            ],
+            "nozzle": [
+              -2,
+              5,
+              0.615
+            ],
+            "foot": [
+              -1,
+              0,
+              0.906
+            ],
+            "pedestalRightRim": [
+              1,
+              -4,
+              0.991
+            ]
+          },
+          "114": {
+            "handle": [
+              8,
+              -2,
+              0.724
+            ],
+            "nozzle": [
+              -2,
+              1,
+              0.834
+            ],
+            "foot": [
+              1,
+              0,
+              0.963
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              0.993
+            ]
+          },
+          "239": {
+            "handle": [
+              0,
+              0,
+              0.977
+            ],
+            "nozzle": [
+              0,
+              0,
+              0.991
+            ],
+            "foot": [
+              0,
+              0,
+              0.99
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              0.995
+            ]
+          }
+        },
+        "Y": {
+          "0": {
+            "handle": [
+              0,
+              0,
+              1.0
+            ],
+            "nozzle": [
+              0,
+              0,
+              1.0
+            ],
+            "foot": [
+              0,
+              0,
+              1.0
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              1.0
+            ]
+          },
+          "54": {
+            "handle": [
+              0,
+              0,
+              0.985
+            ],
+            "nozzle": [
+              1,
+              0,
+              0.946
+            ],
+            "foot": [
+              0,
+              0,
+              0.994
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              0.998
+            ]
+          },
+          "84": {
+            "handle": [
+              0,
+              0,
+              0.982
+            ],
+            "nozzle": [
+              1,
+              0,
+              0.94
+            ],
+            "foot": [
+              0,
+              0,
+              0.994
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              0.997
+            ]
+          },
+          "114": {
+            "handle": [
+              1,
+              0,
+              0.97
+            ],
+            "nozzle": [
+              0,
+              0,
+              0.974
+            ],
+            "foot": [
+              0,
+              0,
+              0.992
+            ],
+            "pedestalRightRim": [
+              0,
+              0,
+              0.997
+            ]
+          },
+          "239": {
+            "handle": [
+              2,
+              -1,
+              0.917
+            ],
+            "nozzle": [
+              -2,
+              0,
+              0.937
+            ],
+            "foot": [
+              0,
+              0,
+              0.992
+            ],
+            "pedestalRightRim": [
+              0,
+              -1,
+              0.996
+            ]
+          }
+        }
+      }
+    }
+  },
+  "isolatedTarget": {
+    "status": "neutral_anim_sequence_reopened",
+    "project": "C:/tmp/tabletop-genie-assistant-seeded-20261128/GenieMotionPreview.uproject",
+    "enabledEditorPlugins": [
+      "AIAssistant",
+      "AnimationAssistantToolset",
+      "ModelContextProtocol"
+    ],
+    "assetSHA256": "b7755a84e9eab18adf65d1b0cc928e3b32078ecc144c706cbf8b633eda6747e8",
+    "runtime": {
+      "engine": "5.9.0-60738873+++UE5+Release-5.9",
+      "path": "/Game/GenieMotionPreview/AM_TheGenie_Idle.AM_TheGenie_Idle",
+      "body": "/Game/RigImportProbe/TheGenie/TheGenie_body.TheGenie_body",
+      "base": "/Game/RigImportProbe/TheGenie/TheGenie_base.TheGenie_base",
+      "skeleton": "/Game/RigImportProbe/TheGenie/TheGenie_body_Skeleton.TheGenie_body_Skeleton",
+      "seconds": 2.5,
+      "frameIntervals": 60,
+      "sampledFrames": [
+        0,
+        30,
+        60
+      ],
+      "boneCount": 10,
+      "maxRestTranslationUU": 1.18e-05,
+      "maxRestQuaternionDotDeviation": 3e-08,
+      "forceRootLock": true,
+      "enableRootMotion": false
+    },
+    "phases": {
+      "seed": {
+        "python": "pass",
+        "nativeExitCode": 1,
+        "diagnostics": [
+          "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+          "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+        ]
+      },
+      "reopen-seed": {
+        "python": "pass",
+        "nativeExitCode": 1,
+        "diagnostics": [
+          "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+          "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+        ]
+      }
+    },
+    "authoring": "pending_unreal_assistant"
+  }
+}
