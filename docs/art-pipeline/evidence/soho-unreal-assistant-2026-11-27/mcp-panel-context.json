@@ -58,8 +58,43 @@
     "settings": "unreal/Unmatched/Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini",
     "log": "unreal/Unmatched/Saved/Logs/soho-assistant-autonomous.log",
     "editorObservedCommandUtc": "2026-11-27T13:21:21.055Z",
-    "editorApproval": "pending",
-    "inputBlocker": "PickerHost.exe intercepts desktop clicks while the Windows Firewall dialog for UnrealGame is open",
-    "agentProcessStarted": false
+    "editorApproval": "persisted for this command and project through Unreal's Allow button",
+    "inputBlocker": "PickerHost.exe intercepted desktop clicks until the Windows Firewall dialog closed. The successful click went to the Unreal notification.",
+    "agentProcessStarted": true,
+    "agentProcessId": 51884,
+    "workerProcessId": 53636,
+    "panelPermissionMode": "Выполнять любые действия"
+  },
+  "panelPreflight": {
+    "owner": "Unreal Assistant panel agent",
+    "conversation": "Unreal MCP Connection Test",
+    "conversationId": "574eace8-a9a7-4c31-8884-bfd66899100f",
+    "provider": "Google (Antigravity / Google DeepMind)",
+    "modelLabel": "Gemini 4 Neon",
+    "reasoningLabel": "High",
+    "projectFile": "C:/tmp/wt-soho-unreal-assistant/unreal/Unmatched/Unmatched.uproject",
+    "currentWorld": "/Game/S08/S08Arena.S08Arena",
+    "currentLevel": "/Game/S08/S08Arena",
+    "selectedLabel": "SohoAssistantProbe",
+    "selectedPath": "/Game/S08/S08Arena.S08Arena:PersistentLevel.TargetPoint_0",
+    "promptFile": "assistant-prompts.md",
+    "mode": "read-only",
+    "firstDiscoveryUtc": "2026-11-27T13:29:11.237Z",
+    "calls": [
+      ["13:29:11.237", "list_toolsets"],
+      ["13:29:24.355", "describe_toolsets"],
+      ["13:29:30.839", "describe_toolsets"],
+      ["13:29:32.006", "AIAssistantEditor.AIAssistantToolset.GetProjectContext"],
+      ["13:29:33.274", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.read_me"],
+      ["13:29:40.623", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols"],
+      ["13:29:48.726", "EditorToolset.LevelToolset.GetCurrentLevel"],
+      ["13:29:49.893", "EditorToolset.EditorAppToolset.GetSelectedActors"],
+      ["13:29:51.043", "describe_tools"],
+      ["13:29:52.159", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python"],
+      ["13:30:02.227", "EditorToolset.ActorToolset.GetLabel"],
+      ["13:30:03.510", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.search_symbols"],
+      ["13:30:12.620", "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python"]
+    ],
+    "firstPassPromptObservedUtc": "2026-11-27T13:31:23Z"
   }
 }
