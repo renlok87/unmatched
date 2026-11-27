@@ -1,0 +1,969 @@
+{
+  "status": "isolated_legacy_clip_prototypes_verified",
+  "scope": "Footprint correction experiments on the previously authored clips. Production video-derived authoring and game acceptance are pending.",
+  "referenceEnvelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+  "registrySHA256": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+  "boardRadiusUU": {
+    "marmoreal": 42.0,
+    "sarpedon": 42.0
+  },
+  "fitLimitUU": 33.6,
+  "geometrySampleRateHz": 48,
+  "clips": {
+    "Medusa-LungeAttack": {
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+        "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3"
+      },
+      "sourceClip": {
+        "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2anim/export/AM_Medusa_LungeAttack.fbx",
+        "sha256": "cfc3daeb6867f6a2bab8b1a7028b25fbf31a484afa64fcac09c42b6e1bdabba5"
+      },
+      "currentGameClip": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_LungeAttack.uasset",
+        "sha256": "dd766276221f4cbdb2bc1137abc0440c3bfb7852b3f5c96d17d76f1e0b38fb4b",
+        "sourceMd5": "009b63c82c1841c196820138b51f4e61"
+      },
+      "scale": 1.5997201204299927,
+      "gamePedestalRadiusUU": 33.27417984792506,
+      "candidate": {
+        "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20261128-tabletop-reach-proof/AM_Medusa_LungeAttack_CompactProof.fbx",
+        "sha256": "2828e0c1c627cb25845a7a15842274fa2f82331de85c11edaf17c20ccb4ea1e5"
+      },
+      "intervals": 14,
+      "fps": 24,
+      "technicalMethod": "Two-bone IK retracts the left wrist inward where the bow exceeds the target radius. The original elbow pole and world wrist orientation are preserved. The other limbs follow the source clip.",
+      "sourcePeakBone": "weapon.L",
+      "vertexEnvelope": {
+        "sourcePeakUU": 36.887702195924206,
+        "reopenedBodyPeakUU": 33.29886733784609,
+        "reopenedCombinedPeakUU": 33.29886733784609,
+        "maxFixedDelta": 4.610419273376465e-05,
+        "maximumGripDelta": 1.5616416931152344e-05,
+        "maximumWristRetractionScaledUU": 3.7586988871338227,
+        "maxBowRotationDeltaDegrees": 0.4829488557507029,
+        "maxBowRotationDeltaAtIntegerKeysDegrees": 0.0,
+        "maxRootDelta": 8.88177572667178e-16,
+        "maxEndpointDelta": 7.581710815429688e-05
+      },
+      "radiusSamples": {
+        "frame24fps": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          7.5,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.5,
+          13.0,
+          13.5,
+          14.0
+        ],
+        "sourceScaledRadiusUU": [
+          30.233949,
+          32.56041,
+          34.499941,
+          35.602093,
+          36.180935,
+          36.451342,
+          36.658685,
+          35.923876,
+          35.178845,
+          34.502638,
+          33.742471,
+          33.778081,
+          33.813274,
+          33.850948,
+          33.888761,
+          34.972947,
+          36.002691,
+          36.304529,
+          36.501771,
+          36.887702,
+          36.621834,
+          36.134625,
+          35.378716,
+          34.697474,
+          33.963965,
+          33.083976,
+          32.175618,
+          31.220758,
+          30.233952
+        ],
+        "candidateCombinedRadiusUU": [
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.298867,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418,
+          33.27418
+        ]
+      },
+      "blenderContact": {
+        "baseline": {
+          "result": "pass",
+          "frames": 15,
+          "heightM": 0.49257,
+          "checks": {
+            "foot_slide_L": {
+              "status": "pass",
+              "max_of_height": 0.000222,
+              "frame": 5,
+              "pinned_frames": 15
+            },
+            "foot_slide_R": {
+              "status": "pass",
+              "max_of_height": 0.000141,
+              "frame": 5,
+              "pinned_frames": 15
+            },
+            "weapon_body": {
+              "status": "pass",
+              "rest_pairs": 0,
+              "max_pairs": 0,
+              "frame": 0
+            },
+            "limb_body_L": {
+              "status": "pass",
+              "max_pairs": 0,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "limb_body_R": {
+              "status": "pass",
+              "max_pairs": 248,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "skin_stretch": {
+              "status": "warn",
+              "fail_frames": [],
+              "frame": 8,
+              "visible_torn_edges": 0,
+              "warn_edges": 19,
+              "warn_regions": {
+                "arm_lower.R|arm_upper.R": 10,
+                "head|spine": 8,
+                "spine|spine": 1
+              },
+              "max_ratio": 7.821,
+              "max_growth_of_height": 0.06479
+            },
+            "below_ground": {
+              "status": "pass",
+              "max_of_height": 0.0,
+              "frame": 0
+            },
+            "loop_seam": {
+              "status": "info"
+            }
+          }
+        },
+        "candidate": {
+          "result": "pass",
+          "frames": 15,
+          "heightM": 0.49257,
+          "checks": {
+            "foot_slide_L": {
+              "status": "pass",
+              "max_of_height": 0.000222,
+              "frame": 5,
+              "pinned_frames": 15
+            },
+            "foot_slide_R": {
+              "status": "pass",
+              "max_of_height": 0.000141,
+              "frame": 5,
+              "pinned_frames": 15
+            },
+            "weapon_body": {
+              "status": "pass",
+              "rest_pairs": 0,
+              "max_pairs": 0,
+              "frame": 0
+            },
+            "limb_body_L": {
+              "status": "pass",
+              "max_pairs": 0,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "limb_body_R": {
+              "status": "pass",
+              "max_pairs": 248,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "skin_stretch": {
+              "status": "warn",
+              "fail_frames": [],
+              "frame": 8,
+              "visible_torn_edges": 0,
+              "warn_edges": 30,
+              "warn_regions": {
+                "arm_lower.L|arm_upper.L": 11,
+                "arm_lower.R|arm_upper.R": 10,
+                "head|spine": 8,
+                "spine|spine": 1
+              },
+              "max_ratio": 12.761,
+              "max_growth_of_height": 0.06479
+            },
+            "below_ground": {
+              "status": "pass",
+              "max_of_height": 0.0,
+              "frame": 0
+            },
+            "loop_seam": {
+              "status": "info"
+            }
+          }
+        },
+        "method": "Both exact FBX actions rebound to the same H2LD cast. Contact checks use the H2LD companion base. The envelope includes the measured gameplay pedestal radius."
+      },
+      "unreal": {
+        "engine": "5.9.0-60738873+++UE5+Release-5.9",
+        "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton",
+        "skeletonPackageSHA256": "5e43307b71fe38e5a24e435d48e5c0dbf72cd116736df8cb7cb858b539a6fd80",
+        "clips": {
+          "AM_Medusa_LungeAttack_Baseline": {
+            "asset": "/Game/MedusaFitProof/AM_Medusa_LungeAttack_Baseline.AM_Medusa_LungeAttack_Baseline",
+            "assetSHA256": "cd47254f5068f0268f049709db6403089d0acca7766b71d036fb700d377f8650",
+            "sourceSHA256": "cfc3daeb6867f6a2bab8b1a7028b25fbf31a484afa64fcac09c42b6e1bdabba5",
+            "seconds": 0.5833333134651184,
+            "intervals": 14,
+            "contactProfileFrame": 8,
+            "contactProfileSeconds": 0.3333333432674408,
+            "notifyNames": [],
+            "forceRootLock": true,
+            "enableRootMotion": false
+          },
+          "AM_Medusa_LungeAttack_CompactProof": {
+            "asset": "/Game/MedusaFitProof/AM_Medusa_LungeAttack_CompactProof.AM_Medusa_LungeAttack_CompactProof",
+            "assetSHA256": "c0d570ac2606962ce5d9f8b093688e97230a556b11ec19c72ff064591e2c8f78",
+            "sourceSHA256": "2828e0c1c627cb25845a7a15842274fa2f82331de85c11edaf17c20ccb4ea1e5",
+            "seconds": 0.5833333134651184,
+            "intervals": 14,
+            "contactProfileFrame": 8,
+            "contactProfileSeconds": 0.3333333432674408,
+            "notifyNames": [],
+            "forceRootLock": true,
+            "enableRootMotion": false
+          }
+        },
+        "summary": {
+          "maxUnaffectedBoneTranslationUU": 1.3513747426896183e-05,
+          "maxEndpointTranslationUU": 9.872144890067193e-06,
+          "maxBowRotationDeltaDeg": 4.8357064017786255e-05,
+          "maxLocalGripDeltaUU": 1.059669155186211e-05,
+          "maxLocalGripDeltaDeg": 5.173614693936866e-05,
+          "maxRawRootDeltaUU": 0.0,
+          "handRetractionAtContactUuUnscaled": 1.939538654800676
+        },
+        "rawKeySamples": 15,
+        "runs": [
+          {
+            "phase": "import",
+            "nativeExitCode": 1,
+            "pythonVerification": "pass",
+            "diagnostics": [
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+            ]
+          },
+          {
+            "phase": "reopen",
+            "nativeExitCode": 1,
+            "pythonVerification": "pass",
+            "diagnostics": [
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+            ]
+          }
+        ],
+        "savedPackagesAgreeAfterReopen": true
+      },
+      "gameFollowThrough": "Preserve the existing S08 Contact notify on frame 8. The animation-only FBX cannot carry the custom game notify. Check left elbow skinning from the game cameras.",
+      "blenderFrameComparison": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-LungeAttack-compact-fit.jpg",
+        "sha256": "a361bee610749edba06f0ecdeb0f2ff131d8624b0944335d5c706842cc66f163",
+        "render": "Standalone Cycles CPU with satin silver material override. Preview pedestal."
+      }
+    },
+    "Beowulf-Idle": {
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+        "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+      },
+      "sourceClip": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/export/AM_Beowulf_Idle.fbx",
+        "sha256": "6f423ee229dab0806c8d40eff8d736d3986c3f0a3b8b3c656d6e77a43f7aa6e8"
+      },
+      "currentGameClip": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_Idle.uasset",
+        "sha256": "f5401182bb3548e3edb046a7c5916e141efd3eb579da995aa4a88655f52c598d",
+        "sourceMd5": "f191ffd286af1782a933b72247bc5d1e"
+      },
+      "scale": 1.5999817848205566,
+      "gamePedestalRadiusUU": 33.27962246746846,
+      "candidate": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-idle-fit-proof/AM_Beowulf_Idle_TabletopFitProbe.fbx",
+        "sha256": "a3ee193b258182e68be85ad8b3532ca957e9d8302d4eea4932c777058e142305"
+      },
+      "intervals": 60,
+      "fps": 24,
+      "technicalMethod": {
+        "bone": "arm_lower.R",
+        "rawFBXEulerChannel": "Z",
+        "peakRequestedDegrees": 1.921875,
+        "peakKeyDeltaDegrees": 1.921875,
+        "pulseCenter24fps": 15,
+        "pulseHalfWidth24fps": 15,
+        "axisSensitivity": [
+          {
+            "axis": "X",
+            "keyPulseDegrees": -1,
+            "peakFrameRadiusUU": 34.48043724602222
+          },
+          {
+            "axis": "X",
+            "keyPulseDegrees": 1,
+            "peakFrameRadiusUU": 34.583167866892325
+          },
+          {
+            "axis": "Y",
+            "keyPulseDegrees": -1,
+            "peakFrameRadiusUU": 34.493028884301566
+          },
+          {
+            "axis": "Y",
+            "keyPulseDegrees": 1,
+            "peakFrameRadiusUU": 34.578550493520765
+          },
+          {
+            "axis": "Z",
+            "keyPulseDegrees": -1,
+            "peakFrameRadiusUU": 35.089726836558704
+          },
+          {
+            "axis": "Z",
+            "keyPulseDegrees": 1,
+            "peakFrameRadiusUU": 33.9720794672373
+          }
+        ],
+        "keptGripChain": "arm_lower.R -> hand.R -> weapon.R"
+      },
+      "sourcePeakBone": "weapon.R",
+      "vertexEnvelope": {
+        "sourcePeakUU": 34.53237924397502,
+        "candidateCombinedPeakUU": 33.47594958643371,
+        "rawRootMatrixMaxDeltaFromRest": 1.6292068494294654e-07,
+        "armatureObjectMatrixMaxDifference": 0,
+        "endpointBoneMaxDifferenceFromSource": 0,
+        "endpointBoneMaxDeltaFromRest": 4.482269287109375e-05,
+        "pinnedLimbComponentPoseMaxDifference": 0,
+        "otherBonesLocalMatrixMaxDifference": 0,
+        "handRelativeContactTransformMaxDifference": {
+          "rightHandToWeapon": 6.258487701416016e-06,
+          "leftHandToShieldForearm": 0
+        },
+        "handNearContactPointDistanceMaxDifferenceUU": {
+          "left": 0,
+          "right": 1.3284062106464628e-05
+        },
+        "footVertexMaxDifferenceUU": {
+          "foot.L": 0,
+          "foot.R": 0
+        },
+        "candidateNonRootComponentMatrixChangeFromRest": 1.0039558410644531,
+        "actualForearmLocalRotationChangeMaxDegrees": 1.921660827487908
+      },
+      "radiusSamples": {
+        "frame24fps": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          7.5,
+          8.0,
+          8.5,
+          9.0,
+          9.5,
+          10.0,
+          10.5,
+          11.0,
+          11.5,
+          12.0,
+          12.5,
+          13.0,
+          13.5,
+          14.0,
+          14.5,
+          15.0,
+          15.5,
+          16.0,
+          16.5,
+          17.0,
+          17.5,
+          18.0,
+          18.5,
+          19.0,
+          19.5,
+          20.0,
+          20.5,
+          21.0,
+          21.5,
+          22.0,
+          22.5,
+          23.0,
+          23.5,
+          24.0,
+          24.5,
+          25.0,
+          25.5,
+          26.0,
+          26.5,
+          27.0,
+          27.5,
+          28.0,
+          28.5,
+          29.0,
+          29.5,
+          30.0,
+          30.5,
+          31.0,
+          31.5,
+          32.0,
+          32.5,
+          33.0,
+          33.5,
+          34.0,
+          34.5,
+          35.0,
+          35.5,
+          36.0,
+          36.5,
+          37.0,
+          37.5,
+          38.0,
+          38.5,
+          39.0,
+          39.5,
+          40.0,
+          40.5,
+          41.0,
+          41.5,
+          42.0,
+          42.5,
+          43.0,
+          43.5,
+          44.0,
+          44.5,
+          45.0,
+          45.5,
+          46.0,
+          46.5,
+          47.0,
+          47.5,
+          48.0,
+          48.5,
+          49.0,
+          49.5,
+          50.0,
+          50.5,
+          51.0,
+          51.5,
+          52.0,
+          52.5,
+          53.0,
+          53.5,
+          54.0,
+          54.5,
+          55.0,
+          55.5,
+          56.0,
+          56.5,
+          57.0,
+          57.5,
+          58.0,
+          58.5,
+          59.0,
+          59.5,
+          60.0
+        ],
+        "sourceScaledRadiusUU": [
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.339695,
+          33.438848,
+          33.537964,
+          33.630813,
+          33.726805,
+          33.815316,
+          33.90378,
+          33.983211,
+          34.062615,
+          34.131914,
+          34.201196,
+          34.259416,
+          34.317618,
+          34.363943,
+          34.410251,
+          34.443957,
+          34.477653,
+          34.498156,
+          34.518672,
+          34.525513,
+          34.532379,
+          34.525756,
+          34.51917,
+          34.499739,
+          34.480353,
+          34.448523,
+          34.416752,
+          34.373023,
+          34.329354,
+          34.274344,
+          34.21939,
+          34.153799,
+          34.088266,
+          34.01287,
+          33.939237,
+          33.858553,
+          33.777947,
+          33.689542,
+          33.601222,
+          33.506055,
+          33.410978,
+          33.310054,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622
+        ],
+        "candidateCombinedRadiusUU": [
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.293753,
+          33.325402,
+          33.349581,
+          33.373769,
+          33.391745,
+          33.409725,
+          33.42271,
+          33.435693,
+          33.444772,
+          33.453848,
+          33.459887,
+          33.465912,
+          33.469499,
+          33.473107,
+          33.474515,
+          33.47595,
+          33.475634,
+          33.47535,
+          33.473687,
+          33.472079,
+          33.468757,
+          33.465492,
+          33.459807,
+          33.454184,
+          33.445158,
+          33.436197,
+          33.422593,
+          33.409064,
+          33.389495,
+          33.370026,
+          33.343048,
+          33.316181,
+          33.280331,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622,
+          33.279622
+        ]
+      },
+      "blenderContact": {
+        "candidate": {
+          "result": "pass",
+          "frames": 61,
+          "heightM": 0.49345,
+          "checks": {
+            "foot_slide_L": {
+              "status": "pass",
+              "max_of_height": 0.000682,
+              "frame": 45,
+              "pinned_frames": 61
+            },
+            "foot_slide_R": {
+              "status": "pass",
+              "max_of_height": 0.000579,
+              "frame": 15,
+              "pinned_frames": 61
+            },
+            "weapon_body": {
+              "status": "pass",
+              "rest_pairs": 0,
+              "max_pairs": 0,
+              "frame": 0
+            },
+            "limb_body_L": {
+              "status": "pass",
+              "max_pairs": 0,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "limb_body_R": {
+              "status": "pass",
+              "max_pairs": 0,
+              "frame": 0,
+              "new_region_frames": 0
+            },
+            "skin_stretch": {
+              "status": "pass",
+              "fail_frames": [],
+              "frame": 15,
+              "visible_torn_edges": 0,
+              "warn_edges": 0,
+              "warn_regions": {},
+              "max_ratio": 1.96,
+              "max_growth_of_height": 0.01201
+            },
+            "below_ground": {
+              "status": "pass",
+              "max_of_height": 0.0,
+              "frame": 0
+            },
+            "loop_seam": {
+              "status": "pass"
+            }
+          }
+        },
+        "method": "The contact checker uses the original animation spec base. The envelope includes the measured gameplay pedestal radius."
+      },
+      "blenderClipContract": {
+        "result": "pass",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "warnings": []
+      },
+      "unreal": {
+        "engine": "5.9.0-60738873+++UE5+Release-5.9",
+        "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton",
+        "skeletonPackageSHA256": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c",
+        "clips": {
+          "AM_Beowulf_Idle_Baseline": {
+            "asset": "/Game/BeowulfFitProof/AM_Beowulf_Idle_Baseline.AM_Beowulf_Idle_Baseline",
+            "assetSHA256": "7bf26dd31fe2a64cc06dd8b094cab4b894719db82fa0c644b493e87af5293004",
+            "sourceSHA256": "6f423ee229dab0806c8d40eff8d736d3986c3f0a3b8b3c656d6e77a43f7aa6e8",
+            "seconds": 2.5,
+            "sampleRateHz": 24,
+            "intervals": 60,
+            "keys": 61,
+            "notifyNames": [],
+            "forceRootLock": true,
+            "enableRootMotion": false
+          },
+          "AM_Beowulf_Idle_TabletopFitProbe": {
+            "asset": "/Game/BeowulfFitProof/AM_Beowulf_Idle_TabletopFitProbe.AM_Beowulf_Idle_TabletopFitProbe",
+            "assetSHA256": "2ea33fa678369ecfa6ebb69699ace3add351a122790001f560bfe45352747fbc",
+            "sourceSHA256": "a3ee193b258182e68be85ad8b3532ca957e9d8302d4eea4932c777058e142305",
+            "seconds": 2.5,
+            "sampleRateHz": 24,
+            "intervals": 60,
+            "keys": 61,
+            "notifyNames": [],
+            "forceRootLock": true,
+            "enableRootMotion": false
+          }
+        },
+        "summary": {
+          "unaffectedBonesComponent": {
+            "translationUU": 0.0,
+            "rotationDeg": 3.4150945850063755e-06,
+            "scaleDelta": 0.0
+          },
+          "unchangedLocalBones": {
+            "translationUU": 1.0839137092831853e-07,
+            "rotationDeg": 7.636383641665691e-06,
+            "scaleDelta": 5.960464477539063e-08
+          },
+          "allEndpointBonesVsSource": {
+            "translationUU": 0.0,
+            "rotationDeg": 2.4148365394514667e-06,
+            "scaleDelta": 0.0
+          },
+          "allEndpointBonesVsSkeletonRest": {
+            "translationUU": 5.25350862499113e-05,
+            "rotationDeg": 0.00044130766116567667,
+            "scaleDelta": 9.438823917906128e-06
+          },
+          "rawRootsFromRest": {
+            "translationUU": 0.0,
+            "rotationDeg": 1.527276728333139e-05,
+            "scaleDelta": 5.960464477539063e-08
+          },
+          "leftHandAndFeetComponent": {
+            "translationUU": 0.0,
+            "rotationDeg": 3.4150945850063755e-06,
+            "scaleDelta": 0.0
+          },
+          "swordGripBoneRelativeToHand": {
+            "translationUU": 7.487740830422111e-08,
+            "rotationDeg": 7.636383641665691e-06,
+            "scaleDelta": 5.960464477539063e-08
+          },
+          "rightForearmLocalCorrection": {
+            "translationUU": 0.0,
+            "rotationDeg": 1.9218757559335111,
+            "scaleDelta": 1.1920928955078125e-07
+          },
+          "rightHandComponentCorrection": {
+            "translationUU": 0.12565744277490615,
+            "rotationDeg": 1.9218757139209477,
+            "scaleDelta": 1.1920923981278975e-07
+          },
+          "swordComponentCorrection": {
+            "translationUU": 0.17271738853600413,
+            "rotationDeg": 1.9218755232812124,
+            "scaleDelta": 1.1920925402364446e-07
+          },
+          "candidateMotionRelativeToRest": {
+            "translationUU": 1.0972887831644704,
+            "rotationDeg": 15.614177140356354,
+            "scaleDelta": 9.961289727656258e-06
+          }
+        },
+        "rawKeySamples": 61,
+        "runs": [
+          {
+            "phase": "import",
+            "nativeExitCode": 1,
+            "pythonVerification": "pass",
+            "diagnostics": [
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+            ]
+          },
+          {
+            "phase": "reopen",
+            "nativeExitCode": 1,
+            "pythonVerification": "pass",
+            "diagnostics": [
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+              "LogInit: Error: RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+            ]
+          }
+        ],
+        "savedPackagesAgreeAfterReopen": true
+      }
+    }
+  }
+}

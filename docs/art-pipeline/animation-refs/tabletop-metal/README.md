@@ -72,6 +72,8 @@ $script = (Resolve-Path 'tools/art/tabletop_metal/verify_genie_idle_ue.py').Path
 & $editor 'C:/path/to/copy/GenieMotionPreview.uproject' -run=pythonscript "-script=$script" -NullRHI -Unattended -NoSound -NoSplash -DDC=NoShared
 ```
 
+Для двух прежних клипов подготовлены отдельные FBX с поправкой габарита при текущем масштабе миниатюр. У атаки Medusa радиус уменьшился с 36,89 до 33,30 UU за счёт меньшего выноса лука. У покоя Beowulf поворот правого предплечья на 1,92° уменьшил радиус с 34,53 до 33,48 UU. Предел обеих досок 33,60 UU. Оба FBX повторно прочитаны в Blender на полукадрах и импортированы и открыты заново на копиях штатных скелетов в UE 5.9. Проверки контакта прошли. У Medusa остался WARN по скину с 11 дополнительными растянутыми рёбрами левого локтя. Перед переносом нужен кадр с игровой камеры и исходный `S08 Contact` на кадре 8. Обе пробы пока вне игрового реестра. [Замеры и FBX](legacy-clip-fit.json) · [Кадры Medusa](timing-samples/Medusa-LungeAttack-compact-fit.jpg).
+
 ## Передача в Unreal Assistant
 
 - По каждому победителю передать выбранный MP4, стартовый кадр, ключевые кадры и их таймкоды, ключи фигурки и скелета, точки опоры и хват. Поставить фазы движения ключами на целевом риге. Итоговый AnimSequence именуется по контракту AM_<Key>_<Clip>. [Библиотека анимаций](../../animation-library/README.md).
