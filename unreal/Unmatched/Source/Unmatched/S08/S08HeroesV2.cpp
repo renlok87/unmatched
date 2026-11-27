@@ -151,6 +151,8 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
       {TEXT("hitType"), &FHeroSpec::HitType, true},
       {TEXT("legacyAudioMatch"), &FHeroSpec::LegacyAudioMatch, false},
       {TEXT("showcaseMeshPath"), &FHeroSpec::ShowcaseMeshPath, false},
+      {TEXT("gameplayAlias"), &FHeroSpec::GameplayAlias, false},
+      {TEXT("ownerHeroSlug"), &FHeroSpec::OwnerHeroSlug, false},
   };
   for (const auto& Item : Strings) {
     if (!Item.bRequired && !Json.HasField(Item.Field)) continue;
@@ -178,6 +180,11 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
   }
   if (!Json.HasTypedField<EJson::Boolean>(TEXT("isHero")) || !Json.TryGetBoolField(TEXT("isHero"), Spec.bHero)) {
     Error = TEXT("isHero must be a boolean");
+    return false;
+  }
+  if (Json.HasField(TEXT("idleOnly")) &&
+      (!Json.HasTypedField<EJson::Boolean>(TEXT("idleOnly")) || !Json.TryGetBoolField(TEXT("idleOnly"), Spec.bIdleOnly))) {
+    Error = TEXT("idleOnly must be a boolean");
     return false;
   }
   const struct {
@@ -248,8 +255,12 @@ bool TryParseRegistry(const FString& Text, TArray<FHeroSpec>& Out, FString& OutE
     } else if (ParseFighter(*Value->AsObject(), Spec, Error)) {
       if (Names.Contains(Spec.FighterName) || Keys.Contains(Spec.Key) || AudioKeys.Contains(Spec.AudioKey)) {
         Error = TEXT("duplicate fighterName, key or audioKey");
+      } else if (!Spec.GameplayAlias.IsEmpty() &&
+                 (Names.Contains(Spec.GameplayAlias) || Spec.GameplayAlias.Equals(Spec.FighterName, ESearchCase::IgnoreCase))) {
+        Error = TEXT("duplicate gameplayAlias or fighterName");
       } else {
         Names.Add(Spec.FighterName);
+        if (!Spec.GameplayAlias.IsEmpty()) Names.Add(Spec.GameplayAlias);
         Keys.Add(Spec.Key);
         AudioKeys.Add(Spec.AudioKey);
         Parsed.Add(MoveTemp(Spec));
@@ -280,10 +291,13 @@ const TArray<FHeroSpec>& Specs() {
   return Table;
 }
 
-const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName) {
+const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName, const FString& OwnerHeroSlug) {
   if (!bArtBoard || !bHeroesV2) return nullptr;
   for (const FHeroSpec& Spec : Specs()) {
-    if (FighterName.Equals(Spec.FighterName, ESearchCase::IgnoreCase)) return &Spec;
+    if (!OwnerHeroSlug.IsEmpty() && !Spec.OwnerHeroSlug.IsEmpty() &&
+        !OwnerHeroSlug.Equals(Spec.OwnerHeroSlug, ESearchCase::IgnoreCase)) continue;
+    if (FighterName.Equals(Spec.FighterName, ESearchCase::IgnoreCase) ||
+        (!Spec.GameplayAlias.IsEmpty() && FighterName.Equals(Spec.GameplayAlias, ESearchCase::IgnoreCase))) return &Spec;
   }
   return nullptr;
 }
@@ -364,6 +378,8 @@ FString DeathLookField() {
 const TCHAR* DissolveStyleName(EDissolveStyle Style) { return Style == EDissolveStyle::Ash ? TEXT("ash") : TEXT("fade"); }
 
 FString DissolveMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look) {
+  // The tabletop master reads dissolve CPD directly. Its normal team material also plays the Place and death fades.
+  if (Spec.Stage == TEXT("TabletopMetal")) return BodyMaterialPath(Spec, Look);
   return FString::Printf(TEXT("/Game/UM/Materials/v2/Dissolve/MI_%s_%s_%s_Dissolve"), *Spec.Key, *Spec.Stage,
                          S08TeamSlotName(Look));
 }

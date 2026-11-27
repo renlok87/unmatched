@@ -4,7 +4,7 @@
  * and per-hero UE layers (/Game/PipelineCandidates/<Folder>/<Layer>).
  *
  * Everything is read-only. Statuses are copied verbatim; UE paths are shown as
- * text (the unreal/ tree is only stat-ed, never served).
+ * text (the unreal/ tree is never served).
  *
  * Sources:
  *   docs/art-pipeline/plan-status.json                       — plan track (unmatched-plan-status/v1)
@@ -15,11 +15,13 @@
  *   docs/art-pipeline/material-library/{*.md,um-material-presets-v1.json,sources.json,evidence/}
  *   art/material-library/v1/{tiles/<class>/*.png,preview/tiles-sheet.png}
  *   docs/game-design/decisions/*.md                          — decision logs
+ *   unreal/Unmatched/Config/Heroes/S08HeroesV2.json           — game figure assignments
  *   unreal/Unmatched/Content/PipelineCandidates/<Folder>/<Layer>/ — existence + .uasset count only
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { FileCache, kindFromPath, mdTitle, stripMd, type WalkEntry } from './fs-utils';
+import { normalizeRelPath } from './path-guard';
 import type {
   AcceptanceCardView,
   ConceptCandidateView,
@@ -29,6 +31,7 @@ import type {
   DecisionView,
   DocView,
   FileRef,
+  GameFigureAssignment,
   LatestLayerView,
   LayerView,
   HeroLink,
@@ -55,6 +58,7 @@ export const OVERVIEW_SOURCES = {
   decisions: 'docs/game-design/decisions',
   ueContent: 'unreal/Unmatched/Content',
   uePipelineCandidates: 'unreal/Unmatched/Content/PipelineCandidates',
+  gameFighters: 'unreal/Unmatched/Config/Heroes/S08HeroesV2.json',
 } as const;
 
 /** Standard hero layers in UE, in pipeline order. */
@@ -562,6 +566,33 @@ export function readHeroLinks(h: OverviewHelpers): Map<string, HeroLink> {
   return out;
 }
 
+function readGameAssignments(h: OverviewHelpers): Map<string, GameFigureAssignment[]> {
+  const byAsset = new Map<string, GameFigureAssignment[]>();
+  const registry = h.readJson(OVERVIEW_SOURCES.gameFighters);
+  if (registry?.schemaVersion !== 1) return byAsset;
+  for (const raw of asArr(registry.fighters)) {
+    const { artHubAssetId, artHubPreview, key, stage, fighterName, gameplayAlias, gameplayVariantOf, budgetUU, figureTopUU } = asObj(raw);
+    if (typeof artHubAssetId !== 'string' || !/^ASSET-[A-Z0-9-]+-\d+$/.test(artHubAssetId)) continue;
+    if (typeof key !== 'string' || !key || typeof stage !== 'string' || !stage || typeof fighterName !== 'string' || !fighterName) continue;
+    if (gameplayAlias !== undefined && (typeof gameplayAlias !== 'string' || !gameplayAlias)) continue;
+    if (gameplayVariantOf !== undefined && (typeof gameplayVariantOf !== 'string' || !gameplayVariantOf)) continue;
+    // Match the game's float inputs and the clamp in S08HeroesV2::FigureScale.
+    const budget = Math.fround(asNum(budgetUU) ?? 0);
+    const top = Math.fround(asNum(figureTopUU) ?? 0);
+    if (!Number.isFinite(budget) || budget <= 0 || !Number.isFinite(top) || top <= 0) continue;
+    const scale = Math.min(2, Math.max(0.5, Math.fround(budget / top)));
+    const previewPath = normalizeRelPath(artHubPreview);
+    const preview = previewPath?.startsWith('docs/art-pipeline/evidence/') && /\/K2-[^/]+\.png$/i.test(previewPath)
+      ? h.makeRef(previewPath, { role: 'кадр на доске K2' })
+      : undefined;
+    const assignment = { key, stage, fighterName, scale, gameplayAlias, gameplayVariantOf, preview: preview?.servable ? preview : undefined };
+    const assignments = byAsset.get(artHubAssetId);
+    if (assignments) assignments.push(assignment);
+    else byAsset.set(artHubAssetId, [assignment]);
+  }
+  return byAsset;
+}
+
 export function buildLookdev(h: OverviewHelpers, pages: { id: string; shortName: string }[]): LookdevOverview {
   const conceptRoot = OVERVIEW_SOURCES.conceptRoot;
   const conceptFiles = h.watched.filter((f) => f.rel.startsWith(`${conceptRoot}/`));
@@ -576,12 +607,17 @@ export function buildLookdev(h: OverviewHelpers, pages: { id: string; shortName:
     heroes: [],
   };
   const heroLinks = readHeroLinks(h);
+  const gameAssignments = readGameAssignments(h);
   if (heroLinks.size) view.heroLinksFile = h.makeRef(OVERVIEW_SOURCES.heroLinks, { role: 'связь фигур с Heroes' });
-  const keys = new Map<string, { name: string; pageId?: string }>();
+  const keys = new Map<string, { name: string; pageId?: string; gameAssetId?: string }>();
   for (const p of pages) keys.set(heroSlug(p.id), { name: p.shortName, pageId: p.id });
   for (const d of conceptDirs) if (!keys.has(d)) keys.set(d, { name: d });
   for (const k of packages.keys()) if (!keys.has(k)) keys.set(k, { name: k });
-  const assetIdOfKey = (k: string) => pages.find((p) => heroSlug(p.id) === k)?.id ?? packages.get(k)?.assetId ?? `ASSET-${k.toUpperCase()}-001`;
+  for (const [assetId, assignments] of gameAssignments) {
+    const key = heroSlug(assetId);
+    const meta = keys.get(key) ?? { name: assignments[0]!.fighterName };
+    keys.set(key, { ...meta, gameAssetId: assetId });
+  }
 
   const ueSheets = new Map<string, LookdevSheet[]>();
   const blenderSheets = new Map<string, LookdevSheet[]>();
@@ -603,6 +639,7 @@ export function buildLookdev(h: OverviewHelpers, pages: { id: string; shortName:
     b.run.localeCompare(a.run) || (mtimeOf.get(b.file.path) ?? 0) - (mtimeOf.get(a.file.path) ?? 0) || b.iteration.localeCompare(a.iteration);
 
   for (const [key, meta] of keys) {
+    const assetId = meta.pageId ?? packages.get(key)?.assetId ?? meta.gameAssetId ?? `ASSET-${key.toUpperCase()}-001`;
     const tokens = [key, ...key.split('-')].filter((t) => t.length >= 4);
     const concepts = conceptFiles
       .filter((f) => f.rel.startsWith(`${conceptRoot}/${key}/`) && kindFromPath(f.rel) === 'image')
@@ -630,10 +667,11 @@ export function buildLookdev(h: OverviewHelpers, pages: { id: string; shortName:
       blenderSheets: (blenderSheets.get(key) ?? []).sort(newestFirst),
       evidenceSheets,
       conceptPackage: packages.get(key),
-      acceptance: acceptance.get(assetIdOfKey(key)) ?? [],
+      acceptance: acceptance.get(assetId) ?? [],
       heroLink: heroLinks.get(key),
+      gameAssignments: gameAssignments.get(assetId),
     };
-    const empty = !concepts.length && !hero.conceptPackage && !hero.acceptance.length && !docs.length && !hero.ueSheets.length && !hero.blenderSheets.length && !evidenceSheets.length;
+    const empty = !concepts.length && !hero.conceptPackage && !hero.acceptance.length && !docs.length && !hero.ueSheets.length && !hero.blenderSheets.length && !evidenceSheets.length && !hero.gameAssignments?.length;
     if (!empty) view.heroes.push(hero);
   }
   return view;

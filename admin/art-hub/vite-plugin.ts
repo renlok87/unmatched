@@ -117,6 +117,7 @@ function summarize(h: LookdevHeroView, link: HeroLink): HeroFigureSummary {
     score: last?.score,
     secondAcceptor: needsSecondAcceptor(h),
     thumb: lookdevThumb(h),
+    gameAssignments: h.gameAssignments,
   };
 }
 

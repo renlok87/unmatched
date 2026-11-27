@@ -52,6 +52,7 @@ return ring * (1 - Seams * smoothstep(0.44, 0.46, sector));""",
     recipe.connect_property(color, u.MaterialProperty.MP_BASE_COLOR)
     recipe.connect_property(roughness, u.MaterialProperty.MP_ROUGHNESS)
     recipe.connect_property(metallic, u.MaterialProperty.MP_METALLIC)
+    recipe.add_gameplay_cues(material, body=False)
     material_library.recompile_material(material)
     recipe.save(material)
     return material

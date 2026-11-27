@@ -651,6 +651,8 @@ export class ArtHubAggregator {
     for (const s of sounds) fp.update(`S${s}\n`);
     const cueSt = this.cache.stat(path.join(this.repoRoot, ...SOURCES.cueTable.split('/')));
     fp.update(`C${cueSt.mtimeMs ?? 0}:${cueSt.bytes ?? 0}`);
+    const gameFightersSt = this.cache.stat(path.join(this.repoRoot, ...OVERVIEW_SOURCES.gameFighters.split('/')));
+    fp.update(`F${gameFightersSt.mtimeMs ?? 0}:${gameFightersSt.bytes ?? 0}`);
     // UE layer folders are only stat-ed (not walked): two levels of directory mtimes
     fp.update(`U${ueTreeFingerprint(this.repoRoot)}`);
     const fingerprint = fp.digest('hex');
@@ -1162,6 +1164,7 @@ function build(
     overviewHelpers,
     characters.filter((c) => c.inRegistry).map((c) => ({ id: c.id, shortName: c.shortName })),
   );
+  trackSource(ctx, OVERVIEW_SOURCES.gameFighters);
   const decisions = buildDecisions(overviewHelpers);
   const mapKits = buildMapKits(overviewHelpers, { files: mapKitFiles });
   for (const mk of mapKits.maps) {
