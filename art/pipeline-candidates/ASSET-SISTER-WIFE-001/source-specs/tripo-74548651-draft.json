@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-74548651-draft",
+  "asset_id": "ASSET-SISTER-WIFE-001",
+  "service": "tripo-studio",
+  "task_id": "74548651-d5f8-4e38-b88d-b25ab21aeccb",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/74548651-d5f8-4e38-b88d-b25ab21aeccb",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/sister-wife-front.png",
+        "sha256": "bfc67abbb729762bbe3680accae54c850814805b5af932e0f1c3a288cfb48349"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-draft-tripo/generation-request/generation-requests/517c2d958ebf66d5.json",
+    "concept_prompts": "art/imagegen/concept-sister-wife-tabletop-metal-codex/prompts/sister-wife-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 21785,
+        "balance_after": 21755
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-draft-tripo/source/sister-wife-draft-tripo-74548651.glb",
+      "expected_sha256": "cffb4ae49109f8154fcd6115c89e7de82d1070dc03def5d26602d4d1596c2b24",
+      "expected_bytes": 47475456,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1978136,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-SISTER-WIFE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

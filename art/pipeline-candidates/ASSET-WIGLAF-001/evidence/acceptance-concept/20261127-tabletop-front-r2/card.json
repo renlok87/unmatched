@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WIGLAF-001",
+  "clip": null,
+  "cycle": "r2",
+  "date": "2026-11-27",
+  "previous_card": "art/pipeline-candidates/ASSET-WIGLAF-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design/wiglaf-front.png",
+      "sha256": "7675ed5158333e18937b3df38f6536027a6f71094c02c800523f9b7decdda385"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design",
+    "files": [
+      "wiglaf-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design/checks-report.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/generation-records.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.729%, target >= 4.0%."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The narrower cape now leaves a charcoal interval below the axe-side sleeve, and the axe butt is visibly separated from the cloak. A second much narrower charcoal opening reads under the shield-side sleeve between the ribs and rim. The rim still overlaps part of the elbow in front projection. Both soles sit on the disc.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The boar, circular boss and rim rivets are raised and clearly separated from the plank grooves. The nasal guard, clasp, folds and stitching give the one silver surface large and small forms at the level of the craftsmanship reference.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The cast silver preserves the original nasal helmet, clasped narrow cloak, one axe in the figure's own right hand and one shield on the left arm. The upright shield shows a single exterior boar. The two boot contacts and low disc are clear.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wiglaf-front.png",
+      "note": "Keep the narrow shield-side aperture and the axe haft-to-cloak clearance visible in the draft. Check the left elbow and the actual depth separation of the two openings in the orthos."
+    },
+    {
+      "item": "P",
+      "frame": "wiglaf-front.png",
+      "note": "The front shows the exterior shield. Confirm a plain strap-only interior on any draft view that reveals it."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The helmet is wholly in frame, with 3.729% headroom against the 4.0% target."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. Accepted for a draft mesh and orthographic checks."
+}

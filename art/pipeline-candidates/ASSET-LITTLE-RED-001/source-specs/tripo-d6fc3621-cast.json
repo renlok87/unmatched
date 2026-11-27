@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-d6fc3621-cast",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "service": "tripo-studio",
+  "task_id": "d6fc3621-1c7f-4602-97f9-4b1a6b0b46f7",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/d6fc3621-1c7f-4602-97f9-4b1a6b0b46f7",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-front.png",
+        "sha256": "cb74635ee3cf7440cf86c0fb799cea624c0ba7be04e5bac0e6f2787735d9a523"
+      },
+      "left": {
+        "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-side.png",
+        "sha256": "5769b4018a79b5ba08b4f0774ff9b4b9aac75114bf6e1f06b4ce43fcad03580e"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-back.png",
+        "sha256": "a8277b8cfc23d76b393cffb81563c997ee069cad1020f642471a6acbe0cf1ebe"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/generation-request/generation-requests/5484d1ff2dbccf1d.json",
+    "concept_prompts": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 21935,
+        "balance_after": 21875
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/source/little-red-h2-tripo-d6fc3621-parts14.glb",
+      "expected_sha256": "bcf0ce2cfca51d095bff3a21fe7ff7f4b451b40c286e13aa917ee3a8429345fd",
+      "expected_bytes": 46472772,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1928904,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-sheet-r2/card.json",
+    "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

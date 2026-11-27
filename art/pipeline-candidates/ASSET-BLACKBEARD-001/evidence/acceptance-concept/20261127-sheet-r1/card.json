@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BLACKBEARD-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-front.png",
+      "sha256": "aa2ad55084cebe3a9ea2bd9cfaebedcbc09c1eb48fabaef41d2d3dda373b925d"
+    },
+    {
+      "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-side.png",
+      "sha256": "5295f13a3814fb4d888aeb26347a050a74fac0a83dfafaf8172de8154c45ad12"
+    },
+    {
+      "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-back.png",
+      "sha256": "53b9bafc957eb0bd66ea1a807ee4d7f58e6b46d5f559d17451c0ed4134919043"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-blackbeard-tabletop-metal-codex",
+    "files": [
+      "sheet-blackbeard.png",
+      "blackbeard-front.png",
+      "blackbeard-side.png",
+      "blackbeard-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-blackbeard-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-blackbeard-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-blackbeard-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-blackbeard-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The tricorn, spread coat and braided beard read in front. The upright right cutlass and its loop guard make a clear external outline, the empty left glove sits off the coat, and both boot contacts are legible.",
+      "frames": [
+        "blackbeard-front.png",
+        "blackbeard-side.png",
+        "blackbeard-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The selected right profile and draft right ortho face the same way. The same visible three pistol butts sit on one front bandolier, the strap continues behind, and the rear view correctly shows the raised cutlass on image right. Figure, coat hem, weapon angle, and heel plane match through the sheet.",
+      "frames": [
+        "blackbeard-front.png",
+        "blackbeard-side.png",
+        "blackbeard-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The beard rings, buttons, rolled coat and brass-style guard translate into clean single-metal volumes. The near bandolier pieces and blade overlap in profile and the broad front surfaces read less distinctly than the quality reference's smaller pinned relief.",
+      "frames": [
+        "blackbeard-front.png",
+        "blackbeard-side.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Satin silver stays consistent over the human figure, weapons and disc. The right-hand cutlass, tricorn, bound beard braids, pistol bandolier and long coat preserve the approved front design cues.",
+      "frames": [
+        "sheet-blackbeard.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "blackbeard-side.png",
+      "note": "Inspect the narrow projected cutlass-to-bandolier overlap in 3D and retain separation between the connected blade, hand and the pistol grips."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

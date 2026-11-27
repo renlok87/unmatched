@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-30ac6aaf-draft",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "service": "tripo-studio",
+  "task_id": "30ac6aaf-6e79-412a-b674-741944b22245",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/30ac6aaf-6e79-412a-b674-741944b22245",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
+        "sha256": "39154712e82ad1733ac0df60f3a90697058523877f9584afe60cb66e66da8c22"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/generation-request/generation-requests/b8f4f0f8354b65cb.json",
+    "concept_prompts": "art/imagegen/concept-yennenga-archer-codex/prompts/yennenga-archer-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 21845,
+        "balance_after": 21815
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/source/yennenga-archer-draft-tripo-30ac6aaf.glb",
+      "expected_sha256": "1c5e677546fd80205a5f68db575c2c495e45db2ec5146e16c39948909dc7d0d2",
+      "expected_bytes": 47588112,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1982810,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

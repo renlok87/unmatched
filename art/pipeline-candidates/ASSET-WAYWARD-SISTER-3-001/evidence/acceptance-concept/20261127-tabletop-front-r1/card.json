@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/wayward-sister-3-front.png",
+      "sha256": "c352f992a4ad707111248d7eca1f91c63e6f8431f8acac27faa1ee70f2943c25"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design",
+    "files": [
+      "wayward-sister-3-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.624%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The bent high cowl and central bowl give a clear compact silhouette among the three sisters. Both grips are visible, while the cloak closes most daylight around the wrists and the inner bowl sits over the torso.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Patch stitches, broad sleeves and pot rim are clean raised forms. The angular plume is resolved as one smooth silver swirl with less fine separation at its base, and the ends of the wrist forms merge into the drape in projection.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The stout patched silhouette, bent cowl, two grips, one rimmed cauldron with front ring boss and one opaque silver plume reproduce the third sister's distinctive anchors. Both boots visibly connect to the single low disc.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-3-front.png",
+      "note": "Confirm separate wrist and pot volumes in profile. Keep the opaque plume visibly connected inside the pot and its highest lobe clear below the face."
+    },
+    {
+      "item": "Q",
+      "frame": "wayward-sister-3-front.png",
+      "note": "Confirm both boot contacts and keep the short cauldron plume physically thick through its connected base."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "wayward-sister-3-front.png",
+      "note": "The highest intact point starts 2.624% below the top. Leave at least 4% clear margin in the draft views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical contacts and clearances remain for the draft."
+}

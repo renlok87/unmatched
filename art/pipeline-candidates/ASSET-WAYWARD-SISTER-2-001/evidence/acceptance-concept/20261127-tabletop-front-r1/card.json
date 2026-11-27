@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-2-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/design/wayward-sister-2-front.png",
+      "sha256": "9c67bc4984acbfec6866a09a54f91a221d36b03217ae3bb7f9083a9fe461a286"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/design",
+    "files": [
+      "wayward-sister-2-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.591%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The right empty hand, narrow hood and tall hooked wand separate this sister from the other two. The planted wand crowds the lower sleeve and runs very close to the left boot at its base contact.",
+      "frames": [
+        "wayward-sister-2-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "wayward-sister-2-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The layered wand growth, leaf and seed bundles, braiding and worn robe planes read in broad controlled relief. The hanging carved pieces and cuffs retain comparable depth to the quality reference.",
+      "frames": [
+        "wayward-sister-2-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The tall narrow body, hooked nose, two tied herb bunches and one decorated wand in her own left hand carry the original identity. Her high right hand is empty and both boots and the wand stand on one silver disc.",
+      "frames": [
+        "wayward-sister-2-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-2-front.png",
+      "note": "Open a visible gap between the planted wand and the boot and verify its clearance from the lower sleeve in profile."
+    },
+    {
+      "item": "Q",
+      "frame": "wayward-sister-2-front.png",
+      "note": "Check each old wand ornament and belt herb bunch attachment in depth."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "wayward-sister-2-front.png",
+      "note": "The highest intact point starts 3.591% below the top. Leave at least 4% clear margin in the draft views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical contacts and clearances remain for the draft."
+}

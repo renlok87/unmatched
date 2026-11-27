@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-002fa80f-draft",
+  "asset_id": "ASSET-LITTLE-JOHN-001",
+  "service": "tripo-studio",
+  "task_id": "002fa80f-e587-44e1-b0dd-093f888205ed",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/002fa80f-e587-44e1-b0dd-093f888205ed",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-little-john-tabletop-metal-codex/design/little-john-front.png",
+        "sha256": "fb294c07bcebaf8600eb1e55e34ae0cdc7629f5e7ad389c3904fb81c032997c8"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-draft-tripo/generation-request/generation-requests/b101e48feed780fa.json",
+    "concept_prompts": "art/imagegen/concept-little-john-tabletop-metal-codex/prompts/little-john-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 21875,
+        "balance_after": 21845
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-draft-tripo/source/little-john-draft-tripo-002fa80f.glb",
+      "expected_sha256": "9bfd8a5f05ed87f356860a73ed9a22f5aaca8e17bc99fc510ba8aeca9d9dee53",
+      "expected_bytes": 46440000,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1935002,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-726fd2d9-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "cbc38fb2d03c9f4050f58c80b97b13ec01f52adb8d90749f8e61ac18ac7072c6"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "5033a42eb2ec3bd1b5aa8334d82d37ddf1e0462e3f226dd53a0ba04be93f4e5d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "a946ca2bb49e573987ca1997a416c842a51a3e1651c6983bc5d94e5a5d39f7e6"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45206832,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/source/invisible-man-draft-tripo-726fd2d9.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "17bc45695695b48807ac753b6f0cfcec2f34c8150e4f93efcffb9114ddc5bb2d",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1883582
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1883582
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/invisible-man-front.png",
+          "present": true,
+          "sha256": "4b1ebb0f6390b6122701f23b92efdc56694e8bbf89dab6be126ddcfb830d83dc",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:13:55+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-INVISIBLE-MAN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1883582
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45206832,
+            "expected_sha256": "17bc45695695b48807ac753b6f0cfcec2f34c8150e4f93efcffb9114ddc5bb2d",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/source/invisible-man-draft-tripo-726fd2d9.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-invisible-man-tabletop-metal-codex/prompts/invisible-man-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/generation-request/generation-requests/3ae8e1a7720da85d.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/invisible-man-front.png",
+              "sha256": "4b1ebb0f6390b6122701f23b92efdc56694e8bbf89dab6be126ddcfb830d83dc"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21725,
+              "balance_before": 21755,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-726fd2d9-draft",
+        "task_id": "726fd2d9-f2d1-40c7-8771-70ffb0aaa169",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/726fd2d9-f2d1-40c7-8771-70ffb0aaa169"
+      },
+      "spec_sha256": "bd07e07975fe99039b2d010baf32035d00dbb77ad7222b3819275abcdede703d"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

@@ -5,7 +5,8 @@ Supply expected_project_dir and source_dir. Each confirmed figure has its own
 <Key>/build-report.json beneath source_dir. No registry or production clips are
 written by this recipe. Batch 03 is the default. Set batch="batch-04" to import
 Alice, Huntsman and The Genie, or batch="batch-05" for Bigfoot, Robin Hood,
-Chupacabra and Bloody Mary.
+Chupacabra and Bloody Mary. Batch 06 imports Little Red, Sun Wukong and Yennenga.
+Huntsman is already imported by batch 04 and can be used as a comparator.
 """
 
 import hashlib
@@ -31,6 +32,10 @@ BATCHES = {
         "Bigfoot": ("ASSET-BIGFOOT-001", True), "RobinHood": ("ASSET-ROBIN-HOOD-001", True),
         "Chupacabra": ("ASSET-CHUPACABRA-001", True), "BloodyMary": ("ASSET-BLOODY-MARY-001", True),
     },
+    "batch-06": {
+        "LittleRed": ("ASSET-LITTLE-RED-001", True), "SunWukong": ("ASSET-SUN-WUKONG-001", True),
+        "Yennenga": ("ASSET-YENNENGA-001", True),
+    },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35
@@ -38,6 +43,8 @@ EXTENT_TOLERANCE_UU = 0.15
 IDLE_FPS = 24
 FEET = {"left_foot", "right_foot"}
 LAMP_ANCHORS = {"lamp_left", "lamp_right", "lamp_front"}
+GROUNDED_PROPS = {"SunWukong": {"staff"}, "Yennenga": {"spear"}}
+STRICT_HERO_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"]
 
 
 def shared_recipe(script):
@@ -52,7 +59,7 @@ def check_export_contacts(name, anchors, base):
     if name == "TheGenie":
         required, optional = LAMP_ANCHORS, {"lamp_back"}
     else:
-        required = FEET
+        required = FEET | GROUNDED_PROPS.get(name, set())
         optional = {"axe"} if name == "Huntsman" else set()
     if not required <= anchors.keys() <= required | optional or any(len(xyz) != 3 for xyz in anchors.values()):
         raise RuntimeError(f"{name} needs XYZ contacts for {sorted(required)}; optional {sorted(optional)}")
@@ -65,9 +72,9 @@ def check_export_contacts(name, anchors, base):
     if any(not all(math.isfinite(v) for v in xyz) or math.hypot(*xyz[:2]) > radius
            for xyz in anchors.values()):
         raise RuntimeError(f"{name} exported contact is outside the round pedestal")
-    if (name in BATCHES["batch-05"]
-            and math.dist(anchors["left_foot"][:2], anchors["right_foot"][:2]) <= 2 * CONTACT_TOLERANCE_UU):
-        raise RuntimeError(f"{name} foot contacts coincide within the import tolerance")
+    if name in STRICT_HERO_SPECS and any(math.dist(a[:2], b[:2]) <= 2 * CONTACT_TOLERANCE_UU
+                                        for a, b in combinations(anchors.values(), 2)):
+        raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
     if name == "TheGenie":
         xy_points = [xyz[:2] for xyz in anchors.values()]
         if any(math.dist(a, b) <= 2 * CONTACT_TOLERANCE_UU for a, b in combinations(xy_points, 2)):
@@ -103,7 +110,7 @@ def read_contract(source_dir, name, asset_id, expected_diameter):
         item["file"] = path.as_posix()
     base = contract["base"]
     diameter = base["diameter_uu"]
-    if name in BATCHES["batch-05"]:
+    if name in STRICT_HERO_SPECS:
         bottom, top = base["bottom_uu"], base["top_uu"]
         if (not all(math.isfinite(dim) for dim in (diameter, bottom, top))
                 or abs(bottom) > EXTENT_TOLERANCE_UU or abs(top - 6) > EXTENT_TOLERANCE_UU):

@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-77762b53-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "0a7f806a22b746359463bdbbd828f633f543d63bffd9c027c07db2db838ceab2"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "2a3d5e5b5b41e93cf430cc12a58d80187dd92fc769b48dab709d14addbb96808"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "d6c77b6c3611c0f8dda0f28d84a287575b955fec6e021c72078af4803e28530d"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46219728,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/source/mr-hyde-draft-tripo-77762b53.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "189a6a1b5466f5341669bda406cc057a2486d53f2f5caaab1d40679c17f372f3",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1925788
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1925788
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design/mr-hyde-front.png",
+          "present": true,
+          "sha256": "ed1c7c1f6243cc6d7c586a14ec5d9ae1864f707e1e1d37bad2af206e0d0a9779",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:14:02+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-MR-HYDE-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-MR-HYDE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1925788
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46219728,
+            "expected_sha256": "189a6a1b5466f5341669bda406cc057a2486d53f2f5caaab1d40679c17f372f3",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/source/mr-hyde-draft-tripo-77762b53.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/prompts/mr-hyde-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/generation-request/generation-requests/84492913bc914d78.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design/mr-hyde-front.png",
+              "sha256": "ed1c7c1f6243cc6d7c586a14ec5d9ae1864f707e1e1d37bad2af206e0d0a9779"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21665,
+              "balance_before": 21695,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-77762b53-draft",
+        "task_id": "77762b53-cab1-42a3-aa97-932e8d130e64",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/77762b53-cab1-42a3-aa97-932e8d130e64"
+      },
+      "spec_sha256": "9f30f3e2c49a7e26bd4c31b386f9d4a1cc1532062da6346cc26462f3102eea09"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
