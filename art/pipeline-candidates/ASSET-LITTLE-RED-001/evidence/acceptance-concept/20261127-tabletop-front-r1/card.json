@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/design/little-red-front.png",
+      "sha256": "23a1239fed0c186e961ff3ab823a1e96c8a113e55d8709cf19b64a3e04dfb2e9"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-codex/design",
+    "files": [
+      "little-red-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The pointed hood, flared cape, apron, separated boots, axe and lidded basket remain individually readable. The compact axe head and basket handle have clear outlines. The lower haft and the inner basket edge overlap the cape in front projection.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md §11.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Broad cape folds, a distinct apron hem, braided hair, boot laces and modeled basket bands translate the color reference into legible cast relief. The lid and apron are relatively smooth next to the reference sculpture, consistent with the brief's medium relief.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Hood and clasp, apron, laced boots, right-hand axe on viewer left and left-arm basket on viewer right match the source silhouette. The body, props and low disc share a neutral satin silver finish. Both boot soles visibly meet the disc.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-front.png",
+      "note": "The lower axe haft and inside edge of the basket project across the cape. In the draft profiles verify depth separation and keep the handle joined to the left hand."
+    },
+    {
+      "item": "Q",
+      "frame": "little-red-front.png",
+      "note": "A narrow band of the base top is visible around the soles. Set the 1b orthographic camera to true level, retain the low round disc and check that both soles meet its top plane."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto. The 8.1 score requires an independent second card."
+}

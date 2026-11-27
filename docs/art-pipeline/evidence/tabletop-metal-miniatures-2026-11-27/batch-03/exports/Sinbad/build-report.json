@@ -1,0 +1,120 @@
+{
+  "schema": "unmatched.tabletop-metal-source-cast/1",
+  "asset_id": "ASSET-SINBAD-001",
+  "scope": "Rigid tabletop visual candidate, dedicated root and neutral board Idle",
+  "sources": {
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261021-h2-lookdev/export/SK_Sinbad_H2LD.fbx",
+      "sha256": "b3b2fb665346aa1dc1ed05d70457d70c6a4ab2415500ca395de7b79f7090adb3",
+      "bytes": 2086092
+    },
+    "base": {
+      "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261021-h2-lookdev/export/SM_Sinbad_H2LD_Base.fbx",
+      "sha256": "c6577f33b925d6eae21fd9a945b0a44847e4a69b4ccb9708ebb36730b0a26e6a",
+      "bytes": 89676
+    }
+  },
+  "source_parts": {
+    "SK_Sinbad_H2_Body": {
+      "bounds_m": [
+        [
+          -0.14603,
+          -0.065387,
+          0.058197
+        ],
+        [
+          0.140333,
+          0.066127,
+          0.550177
+        ]
+      ],
+      "triangles": 38605
+    },
+    "SK_Sinbad_H2_Scimitar": {
+      "bounds_m": [
+        [
+          -0.179535,
+          -0.141533,
+          0.287782
+        ],
+        [
+          -0.123282,
+          -0.041602,
+          0.460639
+        ]
+      ],
+      "triangles": 2200
+    }
+  },
+  "scale": 0.9959763710760888,
+  "mesh": {
+    "source_triangles": 40805,
+    "source_vertices": 23643,
+    "welded_triangles": 40687,
+    "welded_vertices": 22537,
+    "cast_triangles": 40687,
+    "cast_boundary_edges": 4890
+  },
+  "contact_shifts_uu": {
+    "left_foot": 0.0,
+    "right_foot": -0.02027
+  },
+  "readback": {
+    "rig": {
+      "max_bone_rest_drift_m": 2.0663206035109736e-09,
+      "bones": [
+        "root"
+      ],
+      "all_vertices_weighted_to": "root"
+    },
+    "base_bounds_uu": [
+      [
+        -20.8,
+        -20.8,
+        0.0
+      ],
+      [
+        20.8,
+        20.8,
+        6.0
+      ]
+    ],
+    "idle_frames": [
+      2.0,
+      26.0
+    ]
+  },
+  "ue_import_contract": {
+    "body": {
+      "file": "SK_Sinbad_TabletopMetal.fbx",
+      "sha256": "395fcb73435e5fa78219fc45317a15c8bffd2aa5958c612934c79166095755f4",
+      "top_uu": 55.0
+    },
+    "base": {
+      "file": "SM_Sinbad_TabletopMetal_Base.fbx",
+      "sha256": "9fb2ca65c08f3f4ec00e8cb5fb67cade1fcd6f81ba1509707cd2c34cc170c98f",
+      "bottom_uu": 0,
+      "top_uu": 6,
+      "diameter_uu": 41.6
+    },
+    "idle": {
+      "file": "AM_Sinbad_Idle.fbx",
+      "sha256": "a07f1fe99bf322110dfb1c09481d6123b265d6ff55a44badc53289640e201438",
+      "duration_s": 1.0
+    },
+    "root_bone": "root",
+    "figure_top_uu": 55,
+    "anchors_uu": {
+      "left_foot": [
+        -0.8718,
+        -8.0988,
+        6.0
+      ],
+      "right_foot": [
+        1.9213,
+        10.2793,
+        6.0
+      ]
+    }
+  }
+}

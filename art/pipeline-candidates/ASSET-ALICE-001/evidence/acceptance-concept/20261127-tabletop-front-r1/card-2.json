@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ALICE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-alice-tabletop-metal-codex/design/alice-front.png",
+      "sha256": "79f46140233889b0de09fe78e524175159c0c6e829064083eed24fce697d664c"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-alice-tabletop-metal-codex/design",
+    "files": [
+      "alice-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-alice-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-alice-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "Two large elbow gaps outline the bent arms. The lowered, plain sword is clearly separated from the flared hem and the opposite palm opens beside the jacket. Braided loops, two boots and the oval guard are readable in the front silhouette.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md \u00a711.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Braided loops, cuffs, jacket lapels, distinct raised chess panels, a beveled skirt hem and simple blade face show clean medium relief. The broad panels have deliberately fewer secondary forms than the Medusa sculpt-quality reference.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original adult explorer is identified by the high Victorian collar, mirror brooch, chess hem and lowered sword as Looking-Glass motifs. The sword is held in her own right hand, the left hand stays open and both soles appear to touch the low round disc. One soft satin-silver finish carries through the whole figure.",
+      "frames": [
+        "alice-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "alice-front.png",
+      "note": "Keep the lower blade clear of the skirt in side and three-quarter draft views. Verify the open palms and braid loops retain their voids after reconstruction."
+    },
+    {
+      "item": "Q",
+      "frame": "alice-front.png",
+      "note": "The bright upper edge of the pedestal has only slight visible depth. Verify the bevel under a level orthographic camera and inspect heel and toe contacts on both boots."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Independent stage 1a visual review of the original literary-based front."
+}

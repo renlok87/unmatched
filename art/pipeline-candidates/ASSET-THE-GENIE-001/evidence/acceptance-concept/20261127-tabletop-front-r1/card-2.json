@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/the-genie-front.png",
+      "sha256": "e72118a724c11521d35ea2ebc4945577ec1fa6734d862f0074c83ea1374733d3"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-genie-tabletop-metal-codex/design",
+    "files": [
+      "the-genie-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The angular head, forked beard, asymmetric open gestures and S-shaped smoke rise clearly from the squat lamp. Both elbow openings and the loop through the lamp handle stay visibly clear. The smoke reads as a continuous cast support between the torso and the spout.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md \u00a711.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The pleated wrap and brow, broad cuff bands, beaded lamp finial, flowing smoke ribs and shallow lamp relief make a coherent cast. The vest and lamp ornament have fewer depth layers than the sculpt-quality reference, while the overall soft metal relief follows the pilot.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The low pleated head-wrap, dignified mature face, empty hands, vest and wide cuffs match the original lamp-spirit brief. The left palm sits lower and farther outward. Silver is consistent across the cast, with the lamp foot aligned to the low disc.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "the-genie-front.png",
+      "note": "Verify the smoke-to-spout bridge and lamp-foot contact are continuous in depth. Keep the handle opening and the small channel at the raised elbow clear in the draft mesh."
+    },
+    {
+      "item": "Q",
+      "frame": "the-genie-front.png",
+      "note": "Only a narrow light strip is visible at the top edge of the disc. Level the draft camera and verify whether the strip is bevel or exposed top face."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Independent stage 1a visual review of the original literary-based front."
+}

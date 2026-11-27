@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/the-genie-front.png",
+      "sha256": "e72118a724c11521d35ea2ebc4945577ec1fa6734d862f0074c83ea1374733d3"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-genie-tabletop-metal-codex/design",
+    "files": [
+      "the-genie-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The head-wrap, forked beard, asymmetrical open hands and generous smoke-to-lamp contour identify a lamp spirit. Both forearms read separately. The narrow inner gap at the raised right forearm comes close to the side of the long vest, and the spout junction is seen only in frontal projection.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Modelled expression, palm shapes, layered cuffs, knotted sash and large raised curves on the vest and lamp read as real cast relief. The uniform finish is cohesive. The broad smoke and torso panels carry less local sculptural variation than the quality reference.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Neutral satin silver covers the mature bearded figure, low pleated head-wrap, cuffs, both empty hands, spiral and plinth. The smoke enters the upturned lamp spout and the lamp's wide foot visually meets the disc. The literary lamp motif reads through the sculpture's support.",
+      "frames": [
+        "the-genie-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "the-genie-front.png",
+      "note": "Check the gap at the raised right elbow and the thickness of the smoke-to-spout join in the profiles. Preserve the connected lamp foot as the cast's contact surface."
+    },
+    {
+      "item": "Q",
+      "frame": "the-genie-front.png",
+      "note": "A thin strip of pedestal top is visible. Use a truly level camera and confirm the lamp foot lies flat across the pedestal top in the draft."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto. The 8.1 score requires an independent second card."
+}

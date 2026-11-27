@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-af4d765e-draft",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "service": "tripo-studio",
+  "task_id": "af4d765e-1166-461b-9d73-d4022603f9ce",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/af4d765e-1166-461b-9d73-d4022603f9ce",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b draft mesh for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-little-red-tabletop-metal-codex/design/little-red-front.png",
+        "sha256": "23a1239fed0c186e961ff3ab823a1e96c8a113e55d8709cf19b64a3e04dfb2e9"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": null,
+    "concept_prompts": "art/imagegen/concept-little-red-tabletop-metal-codex/prompts/little-red-design-front-g1.txt",
+    "slot_note": "Front only, from accepted design at stage 1a",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": null,
+      "privacy": true,
+      "topology": null,
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "H3.1 Private, Front only, Generate Parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22985,
+        "balance_after": 22955
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-draft-tripo/source/little-red-draft-tripo-af4d765e.glb",
+      "expected_sha256": "2a2cf338ac4ae6160a6ef62a2acde6ccffc93bfea9e953612025465c350595d5",
+      "expected_bytes": 46060416,
+      "produced_by": "generate",
+      "origin": "Studio GLB export, unmodified",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Keep the raw draft GLB local. Recover it by task_url and verify the recorded digest.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1919160,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

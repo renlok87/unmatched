@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-153b5abc-draft",
+  "asset_id": "ASSET-ALICE-001",
+  "service": "tripo-studio",
+  "task_id": "153b5abc-f79a-4a5c-bbc0-575e38d60c05",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/153b5abc-f79a-4a5c-bbc0-575e38d60c05",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b draft mesh for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-alice-tabletop-metal-codex/design/alice-front.png",
+        "sha256": "79f46140233889b0de09fe78e524175159c0c6e829064083eed24fce697d664c"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": null,
+    "concept_prompts": "art/imagegen/concept-alice-tabletop-metal-codex/prompts/alice-design-front-g1.txt",
+    "slot_note": "Front only, from accepted design at stage 1a",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": null,
+      "privacy": true,
+      "topology": null,
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "H3.1 Private, Front only, Generate Parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22895,
+        "balance_after": 22865
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/source/alice-draft-tripo-153b5abc.glb",
+      "expected_sha256": "472df9fb56cd2b760765639d8fae5edf2414e77c65cf555dc411ae543ee8b525",
+      "expected_bytes": 45548880,
+      "produced_by": "generate",
+      "origin": "Studio GLB export, unmodified",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Keep the raw draft GLB local. Recover it by task_url and verify the recorded digest.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1897864,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-ALICE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

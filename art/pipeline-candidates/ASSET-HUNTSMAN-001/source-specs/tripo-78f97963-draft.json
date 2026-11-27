@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-78f97963-draft",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "service": "tripo-studio",
+  "task_id": "78f97963-f028-4b2e-98f1-2af8cf13d8ed",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/78f97963-f028-4b2e-98f1-2af8cf13d8ed",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b draft mesh for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/design/huntsman-front.png",
+        "sha256": "cfdb85e89161c6660965e1ac94bba1a223f456436daa2f12a08b5a216fe27e33"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": null,
+    "concept_prompts": "art/imagegen/concept-huntsman-tabletop-metal-codex/prompts/huntsman-design-front-g1.txt",
+    "slot_note": "Front only, from accepted design at stage 1a",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": null,
+      "privacy": true,
+      "topology": null,
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "H3.1 Private, Front only, Generate Parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22955,
+        "balance_after": 22925
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-draft-tripo/source/huntsman-draft-tripo-78f97963.glb",
+      "expected_sha256": "c1aecebdb106f5bcb960131bd6fe5b91e529720dd3ac23b3ad9499bef86686d3",
+      "expected_bytes": 47813328,
+      "produced_by": "generate",
+      "origin": "Studio GLB export, unmodified",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Keep the raw draft GLB local. Recover it by task_url and verify the recorded digest.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1992208,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

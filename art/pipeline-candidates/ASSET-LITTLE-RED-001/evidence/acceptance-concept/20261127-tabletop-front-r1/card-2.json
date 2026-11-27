@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/design/little-red-front.png",
+      "sha256": "23a1239fed0c186e961ff3ab823a1e96c8a113e55d8709cf19b64a3e04dfb2e9"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-codex/design",
+    "files": [
+      "little-red-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The pointed hood, clasped cape, angled axe on viewer-left and lidded basket on viewer-right give distinct anchor shapes. The lower haft overlaps the cloak edge and the basket side projects against the outer skirt in the front view.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md \u00a711.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The raised basket weave, turned basket rim, separate apron panel, braid, boot laces and buckle read as cast relief. Drapery has simpler broad channels and fewer secondary transitions than the Medusa craftsmanship reference.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The one satin-silver tone carries through the hood, dress, boots, axe, basket and low disc, with broad highlights comparable to the Merlin pilot. The axe is in her own right hand and the basket loop crosses her own left forearm. Both soles meet the disc.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-front.png",
+      "note": "Confirm the axe haft and basket body remain clear of the cloak in profile. Preserve the basket handle opening around the forearm."
+    },
+    {
+      "item": "Q",
+      "frame": "little-red-front.png",
+      "note": "The front shows a narrow upper strip on the disc. Check the draft at a level orthographic angle and retain both heel and toe contacts."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Independent stage 1a visual review. This card covers the front view."
+}
