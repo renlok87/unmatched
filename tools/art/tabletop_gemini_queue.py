@@ -39,21 +39,32 @@ def write(path, data):
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def start_image(fig):
-    return Path(fig["input"]["image"]).with_name("gemini-landscape.png")
+def input_files(fig):
+    neutral = Path(fig["input"]["image"])
+    profile = Path(fig["input"]["sideCheck"])
+    landscape = neutral.with_name("gemini-landscape.png")
+    return {
+        neutral.with_name("geometry.json"): (neutral, profile),
+        landscape.with_suffix(".json"): (landscape,),
+    }
 
-def input_paths(fig):
-    image = start_image(fig)
-    receipt = image.with_suffix(".json")
-    if not image.is_file() or not receipt.is_file():
+def inputs_exist(files):
+    return all(receipt.is_file() and all(frame.is_file() for frame in frames)
+               for receipt, frames in files.items())
+
+def checked_start_image(fig):
+    files = input_files(fig)
+    if not inputs_exist(files):
         return None
-    info = read(receipt)
     geometry = fig["figure"]["offlineGeometry"]
-    if (info["bodySha256"] != geometry["body"]["sha256"]
-            or info["baseSha256"] != geometry["base"]["sha256"]
-            or info["renderedFrames"][image.name] != digest(image)):
-        raise RuntimeError(f"Gemini start-frame hash mismatch: {image}")
-    return image
+    for receipt, frames in files.items():
+        info = read(receipt)
+        if (info["key"] != fig["key"]
+                or info["bodySha256"] != geometry["body"]["sha256"]
+                or info["baseSha256"] != geometry["base"]["sha256"]
+                or info["renderedFrames"] != {frame.name: digest(frame) for frame in frames}):
+            raise RuntimeError(f"Gemini input hash mismatch: {receipt}")
+    return Path(fig["input"]["image"]).with_name("gemini-landscape.png")
 
 def make_prompt(fig, clip, v):
     prompt = (f"Create a {settings['durationSeconds']}-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. "
@@ -78,11 +89,11 @@ def refresh():
         metadata = read(Path(v["meta"]))
         if metadata:
             row = {"id": v["id"], "status": metadata["status"], "meta": v["meta"]}
-            if metadata["status"] == "verified":
+            if metadata["status"] in ("downloaded", "verified"):
                 row["video"] = v["video"]
             states.append(row)
             by_pair.setdefault(clip["id"], []).append((v["letter"], metadata))
-    pilots_ready = [f["key"] for f in figures if start_image(f).is_file() and start_image(f).with_suffix(".json").is_file()]
+    prepared_inputs = [f["key"] for f in figures if inputs_exist(input_files(f))]
     complete = [(pair, max(x[1]["verifiedAt"] for x in results))
                 for pair, results in by_pair.items() if {x[0] for x in results if x[1]["status"] == "verified"} == {"A","B"}]
     status_by_id = {x["id"]: x["status"] for x in states}
@@ -92,7 +103,7 @@ def refresh():
                for f,c,v in items if status_by_id.get(v["id"]) == "blocked"]
     progress = {
         "provider": "Google Gemini", "browser": "Google Chrome",
-        "updatedAt": now, "pilotOrder": pilot, "preparedInputs": pilots_ready,
+        "updatedAt": now, "pilotOrder": pilot, "preparedInputs": prepared_inputs,
         "verifiedVariants": sum(s["status"] == "verified" for s in states),
         "verifiedPairs": len(complete), "lastCompletePair": max(complete, key=lambda x: x[1])[0] if complete else None,
         "nextVariant": next_variant, "blockers": [{"id": k, "message": reason} for k, reason in blocked],
@@ -109,9 +120,9 @@ fig, clip, v = next(it for it in items if it[2]["id"] == opts.variant)
 meta, video = Path(v["meta"]), Path(v["video"])
 data = read(meta)
 if opts.action == "prepare":
-    image = input_paths(fig)
+    image = checked_start_image(fig)
     if image is None:
-        raise RuntimeError(f"Missing neutral frame for {fig['key']}")
+        raise RuntimeError(f"Missing an input frame or geometry receipt for {fig['key']}")
     if not data:
         data = {
             "id": v["id"], "clip": clip["id"], "variant": v["letter"], "status": "prepared",
@@ -146,9 +157,11 @@ elif opts.action == "block":
     write(meta, {**data, "status": "blocked", "blockedAt": now, "blocker": opts.reason,
                  "conversationUrl": opts.url or data.get("conversationUrl")})
 elif opts.action == "ingest":
-    if not data or data["status"] not in ("submitted", "prepared", "verified") or opts.file is None:
+    if not data or data["status"] not in ("submitted", "prepared", "downloaded", "verified"):
         raise RuntimeError(opts.variant)
-    source = opts.file.resolve()
+    source = (opts.file or video).resolve()
+    if not source.is_file():
+        raise RuntimeError(f"Missing downloaded MP4 for {opts.variant}: {source}")
     if video.is_file() and source != video.resolve() and digest(source) != digest(video):
         raise RuntimeError(f"Refusing to replace existing result {video}")
     download = video
@@ -163,7 +176,8 @@ elif opts.action == "ingest":
     vid = [s for s in actual["streams"] if s["codec_type"] == "video"]
     if len(vid) != 1 or vid[0]["width"] < 400 or float(actual["format"]["duration"]) <= 0 or "mp4" not in actual["format"]["format_name"]:
         raise RuntimeError(f"Unexpected source video: {actual}")
-    subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(download),"-map","0:v:0","-f","null","-"], check=True)
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(download),
+                    "-map","0:v:0","-map","0:a?","-f","null","-"], check=True)
     frame_count = int(vid[0]["nb_frames"])
     fps = Fraction(vid[0]["avg_frame_rate"])
     if frame_count < 4 or fps <= 0:
@@ -171,21 +185,30 @@ elif opts.action == "ingest":
     last_frame = frame_count - 1
     indices = [0, round(last_frame * 0.3), round(last_frame * 0.6), last_frame]
     keyframes = [{"frame": n, "seconds": round(float(n / fps), 3)} for n in indices]
+    if download != video:
+        download.replace(video)
     output = video.with_name("keyframes.jpg")
     if not output.is_file():
+        pending_sheet = output.with_suffix(".pending.jpg")
         sample = "+".join(fr"eq(n\,{n})" for n in indices)
         filters = f"select={sample},scale=480:-1,tile=2x2:padding=6:margin=6"
         subprocess.run([
-            "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(download),
-            "-vf", filters, "-frames:v", "1", "-q:v", "3", str(output)
+            "ffmpeg", "-nostdin", "-y", "-v", "error", "-xerror", "-i", str(video),
+            "-vf", filters, "-frames:v", "1", "-q:v", "3", str(pending_sheet)
         ], check=True)
-    if not output.is_file():
-        raise RuntimeError(f"Missing contact sheet: {output}")
-    if download != video:
-        download.replace(video)
-    write(meta, {**data, "status": "verified", "verifiedAt": data.get("verifiedAt", now), "conversationUrl": opts.url or data.get("conversationUrl"),
-                 "output": {"path": video.as_posix(), "sha256": digest(video), "format": actual["format"],
-                            "streams": actual["streams"], "decode": "pass", "contactSheet": output.as_posix(),
-                            "keyframes": keyframes},
-                 "visualCheck": opts.check_note or data.get("visualCheck")})
+        if not pending_sheet.is_file():
+            raise RuntimeError(f"Missing contact sheet: {pending_sheet}")
+        pending_sheet.replace(output)
+    data.update({
+        "status": "downloaded",
+        "downloadedAt": data.get("downloadedAt", data.get("verifiedAt", now)),
+        "conversationUrl": opts.url or data.get("conversationUrl"),
+        "output": {"path": video.as_posix(), "sha256": digest(video), "format": actual["format"],
+                   "streams": actual["streams"], "decode": "pass", "contactSheet": output.as_posix(),
+                   "keyframes": keyframes},
+    })
+    visual_note = (opts.check_note or data.get("visualCheck") or "").strip()
+    if visual_note:
+        data.update(status="verified", verifiedAt=data.get("verifiedAt", now), visualCheck=visual_note)
+    write(meta, data)
 refresh()
