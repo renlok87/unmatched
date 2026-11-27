@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-PIRATE-CREWMAN-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-PIRATE-CREWMAN-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:56:17+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/2a71ca735dece0ee.json",
+      "request_key": "2a71ca735dece0eefbd0f51b443f3e7e135676eee688eba0087d52834db170da",
+      "sha256": "89b2c73a61c01fc236014836132de6f0d8138f3c0b39c94b21dde392d08f2908",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-0a4bf0e2-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "3709b55150c338ea56d7d3b10f227a5a36b1080e1800fda40cd6b5a4158eed50"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "0a4a5cc57677f23063b63dc9cf33f970d345d48021708f69246282a948ce3aca"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "995ac4a7d761235b17ff68f7eb0bea7d3bc4d1d755b81b7c43e05005c11d0128"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47166284,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/source/pirate-crewman-draft-tripo-0a4bf0e2.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "5a3b91a0afc84ea6d8a7563a8e2be3abb8e2b17bbf4580bb27f64c57c09abdf8",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1965224
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1965224
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design/pirate-crewman-front.png",
+          "present": true,
+          "sha256": "8512fb4b861b26bb13be3eedd6685a6789c479d7a04b5a7effbf2d9a350a88b3",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:03:47+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-PIRATE-CREWMAN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1965224
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47166284,
+            "expected_sha256": "5a3b91a0afc84ea6d8a7563a8e2be3abb8e2b17bbf4580bb27f64c57c09abdf8",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/source/pirate-crewman-draft-tripo-0a4bf0e2.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/prompts/pirate-crewman-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/generation-request/generation-requests/2a71ca735dece0ee.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design/pirate-crewman-front.png",
+              "sha256": "8512fb4b861b26bb13be3eedd6685a6789c479d7a04b5a7effbf2d9a350a88b3"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22115,
+              "balance_before": 22145,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-0a4bf0e2-draft",
+        "task_id": "0a4bf0e2-c1fe-43f7-9c24-0933514aa437",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/0a4bf0e2-c1fe-43f7-9c24-0933514aa437"
+      },
+      "spec_sha256": "5406e02c3e2ca3b8fb077b06dcce56cade923d93ed7ee9c60319232fadb023cc"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

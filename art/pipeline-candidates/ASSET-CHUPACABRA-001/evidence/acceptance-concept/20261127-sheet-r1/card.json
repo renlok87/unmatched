@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-CHUPACABRA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-front.png",
+      "sha256": "370952369679029b3e4d73464bb3048d55de78f7568d6beb008531af91593a7a"
+    },
+    {
+      "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-side.png",
+      "sha256": "cfb1f25f4066c0b1cbb6726c949b6a727e8655f99a5a7265a1fd234abd851d34"
+    },
+    {
+      "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-back.png",
+      "sha256": "e2a1d3324183a9f7eaa85d8bb42d0d05921d4c4dc5b1d38b1668ac3bc1ab29b6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-chupacabra-tabletop-metal-codex",
+    "files": [
+      "sheet-chupacabra.png",
+      "chupacabra-front.png",
+      "chupacabra-side.png",
+      "chupacabra-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-chupacabra-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. LEFT side orientation report 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The upright creature, eye sockets, jaws, claw hands and spine are distinct on the sheet. The tail crosses one shin in frontal and rear projection. Its narrow tip and the outer claws are the smallest silhouette features, and the tail extends visibly beyond the base in chupacabra-side.png.",
+      "frames": [
+        "chupacabra-front.png",
+        "chupacabra-side.png",
+        "chupacabra-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The side faces image left with the tail falling to the right, matching the 1b LEFT view and opposite to RIGHT. The bent knees, tail sweep, spine profile and seated feet agree with the front and back views, including the tail crossing viewer right in front and viewer left behind.",
+      "frames": [
+        "chupacabra-front.png",
+        "chupacabra-side.png",
+        "chupacabra-back.png",
+        "sheet-chupacabra.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The scale sizes change coherently across jaw, shoulder, belly, legs and tail. Deep eye sockets and separate curved fangs, claw tips and dorsal ridges maintain the quality reference's sculptural contrast in monochrome.",
+      "frames": [
+        "chupacabra-front.png",
+        "chupacabra-side.png",
+        "chupacabra-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin-silver swatch is consistent with the three renders. Broad shaded eyes, bipedal stance, scaly body, back spines and long claws carry the original design without paint. Both hind feet are visibly supported.",
+      "frames": [
+        "sheet-chupacabra.png",
+        "chupacabra-front.png",
+        "chupacabra-side.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "chupacabra-side.png",
+      "note": "The tail tip overhangs the base and tapers sharply. Verify retention and board clearance at the H2 target size, keeping the leg-to-tail separation."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Левый профиль, положение стоп и переход гребня в хвост согласованы. В модели проверить выступающий за основание кончик хвоста."
+}

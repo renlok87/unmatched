@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BESS-HOUDINI-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design/bess-houdini-front.png",
+      "sha256": "b1dc6588c5b4382689669dfa3bf62c2aa3fefff3e08557dc2eaef3283a9327eb"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design",
+    "files": [
+      "bess-houdini-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.555%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The three suspended key shapes, ring outline, lower free hand and leg split distinguish the figure at reduced size. The inside right edge of the ring overlaps the raised cuff and wrist in projection, narrowing the visible opening on that side.",
+      "frames": [
+        "bess-houdini-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "bess-houdini-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Sequins, raised lapels, layered fringe, the hair ornament and profiled key hardware use distinct widths and depths. Silhouette edges and larger folds carry the detail coherently through the satin-silver finish at the craftsmanship reference level.",
+      "frames": [
+        "bess-houdini-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The inherited bob, fitted stage jacket, layered skirt and thick stage heels are recognizable. Her right fingers enclose the single top arc, three keys visibly attach on the lower arc, her low left hand is empty and both shoes meet the same silver disc.",
+      "frames": [
+        "bess-houdini-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "bess-houdini-front.png",
+      "note": "Confirm the ring opening and cuff clearance in side view and preserve joins at the fingers and each of the three key loops."
+    },
+    {
+      "item": "Q",
+      "frame": "bess-houdini-front.png",
+      "note": "Check the narrow feather attachment, stage-heel contacts and the small top surface visible along the base in the orthographic draft."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "bess-houdini-front.png",
+      "note": "The highest intact silhouette begins 2.555% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ASHIGARU-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/ashigaru-front.png",
+      "sha256": "16edf2b4bf887cfbbe263232926c33d6f532ba800893b74d32e50e3f25168414"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design",
+    "files": [
+      "ashigaru-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. The spear tip clears the crop, with 1.588% top margin against the 4% framing target and a 1% hard minimum."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The conical jingasa, right-hand yari on viewer left and rectangular banner on viewer right give this stance three immediately readable outlines in ashigaru-front.png. The spear stands apart from the leg, and both sandals and the spear butt appear seated on the base. The banner pole passes behind the viewer-right rim of the hat in projection, so their depth clearance needs confirmation in 1b. The spear tip and base both fit, but the tip sits close to the upper edge.",
+      "frames": [
+        "ashigaru-front.png",
+        "checks-report.json"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a shows one view. The fixed value follows concept-sheet.md §11.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The satin relief, fabric folds, hat undercut and defined grip in ashigaru-front.png sit near the Merlin and Medusa finish targets. The shallow repeated armour loops and broad banner cloth offer less depth than the major folds. The K1 reference favors maintaining the silhouettes of hat, shaft and flag when those small features recede at board distance.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Ashigaru-front.png adapts the original jingasa, segmented armour, tied trousers, sandals, open left hand, right-hand yari and opposite shoulder banner to a single clean satin-silver finish. Recess shading separates the forms, and the low unmarked round base fits the sidekick design.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "ashigaru-front.png",
+      "fix": "In the 1b draft confirm free depth between the banner pole and jingasa, keep both sandals and the spear butt on one plane, and frame later orthographic views with at least 4% above the spear tip.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "Q",
+      "frame": "ashigaru-front.png",
+      "fix": "Keep the main plate steps and rope relief distinct at sidekick scale and preserve a clean base radius and restrained satin finish in the 1b draft.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:root-a03-ashigaru-front-r1-independent"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Проход этапа 1a по делегированию. На 1b проверить положение древка знамени относительно шляпы, опору трёх точек и высоту ракурса: видна узкая верхняя поверхность низкого основания."
+}

@@ -1,0 +1,114 @@
+{
+  "staticValidation": "pass",
+  "unrealClientRun": true,
+  "scope": "ArtView comparison only. P1 displays Bigfoot and Robin Hood. P2 displays Chupacabra and Bloody Mary. All four remain HERO fixtures. Team pairings are temporary and do not represent gameplay rosters.",
+  "dbSource": "IDs, exact names, fighter types, HP, movement and attack types checked against the active PostgreSQL Hero table in a read-only transaction. All four have linked Card rows with positive counts.",
+  "maps": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopMetalBatch05.json",
+      "base": "batch-04/fixtures/S08BenchMarmoreal-TabletopMetalBatch04.json",
+      "benchBoardId": "c121b47f8d6eb28daccb76d05",
+      "fighters": [
+        {
+          "id": "f-0-hero",
+          "name": "Bigfoot",
+          "spaceId": "M17",
+          "dbHeroId": "cmq7d7am3004awi74z20f3lgr",
+          "team": "P1",
+          "role": "HERO",
+          "health": 16,
+          "movement": 3,
+          "attackType": "melee"
+        },
+        {
+          "id": "f-0-hero2",
+          "name": "Robin Hood",
+          "spaceId": "M14",
+          "dbHeroId": "cmq7d7b9p00ypwi74fbi0c97j",
+          "team": "P1",
+          "role": "HERO",
+          "health": 13,
+          "movement": 2,
+          "attackType": "range"
+        },
+        {
+          "id": "f-1-hero",
+          "name": "Chupacabra",
+          "spaceId": "M18",
+          "dbHeroId": "cmq7d7aq1009nwi74noekd9v6",
+          "team": "P2",
+          "role": "HERO",
+          "health": 14,
+          "movement": 3,
+          "attackType": "melee"
+        },
+        {
+          "id": "f-1-hero2",
+          "name": "Bloody Mary",
+          "spaceId": "M19",
+          "dbHeroId": "cmq7d7ao90078wi74dh7jy81e",
+          "team": "P2",
+          "role": "HERO",
+          "health": 16,
+          "movement": 3,
+          "attackType": "melee"
+        }
+      ],
+      "minimumCenterDistanceLayout": 165.9,
+      "sha256": "f6b92853a613406f17543f890c7934508243e2afeb4c268d43bbe96e311eeb21"
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopMetalBatch05.json",
+      "base": "batch-04/fixtures/S08BenchSarpedon-TabletopMetalBatch04.json",
+      "benchBoardId": "c7fa64a26c29a0835f2383e63",
+      "fighters": [
+        {
+          "id": "f-0-hero",
+          "name": "Bigfoot",
+          "spaceId": "S31",
+          "dbHeroId": "cmq7d7am3004awi74z20f3lgr",
+          "team": "P1",
+          "role": "HERO",
+          "health": 16,
+          "movement": 3,
+          "attackType": "melee"
+        },
+        {
+          "id": "f-0-hero2",
+          "name": "Robin Hood",
+          "spaceId": "S24",
+          "dbHeroId": "cmq7d7b9p00ypwi74fbi0c97j",
+          "team": "P1",
+          "role": "HERO",
+          "health": 13,
+          "movement": 2,
+          "attackType": "range"
+        },
+        {
+          "id": "f-1-hero",
+          "name": "Chupacabra",
+          "spaceId": "S32",
+          "dbHeroId": "cmq7d7aq1009nwi74noekd9v6",
+          "team": "P2",
+          "role": "HERO",
+          "health": 14,
+          "movement": 3,
+          "attackType": "melee"
+        },
+        {
+          "id": "f-1-hero2",
+          "name": "Bloody Mary",
+          "spaceId": "S22",
+          "dbHeroId": "cmq7d7ao90078wi74dh7jy81e",
+          "team": "P2",
+          "role": "HERO",
+          "health": 16,
+          "movement": 3,
+          "attackType": "melee"
+        }
+      ],
+      "minimumCenterDistanceLayout": 167.7,
+      "sha256": "e6e2a9f1d81b60715d4093da0bfd4673a33eb401737c6a879332e148d5310e09"
+    }
+  }
+}

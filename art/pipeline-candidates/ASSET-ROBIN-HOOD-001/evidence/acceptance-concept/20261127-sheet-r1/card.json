@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ROBIN-HOOD-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-front.png",
+      "sha256": "b561ef08951ea50d535948fdb778ed8c0354cb760ba730b284da7816164ef061"
+    },
+    {
+      "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-side.png",
+      "sha256": "c4cee51361c08d80c025c9da469ec181b50c38333f6b54a183b453817ae31bc6"
+    },
+    {
+      "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-back.png",
+      "sha256": "9e174393d65ea19386dc898a8e5aeeecd3b6804f3b931abd80da3ba659ab95a3"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-robin-hood-tabletop-metal-codex",
+    "files": [
+      "sheet-robin-hood.png",
+      "robin-hood-front.png",
+      "robin-hood-side.png",
+      "robin-hood-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-robin-hood-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. LEFT side orientation report 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The hood, quiver, open right hand and curved bow separate cleanly across the front and rear silhouettes. In robin-hood-side.png the bowstring runs close to the figure and passes behind the grip in projection. Its span is much thinner than the bow and could disappear at board distance.",
+      "frames": [
+        "robin-hood-front.png",
+        "robin-hood-side.png",
+        "robin-hood-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The bow is in Robin's own left hand, viewer right in front and viewer left from behind. The quiver sits over his own right shoulder. The left-facing toes and face, near-side bow hand, string and offset quiver match the 1b LEFT ortho; the hood, cape hem and seated stance stay consistent in the sheet.",
+      "frames": [
+        "robin-hood-front.png",
+        "robin-hood-side.png",
+        "robin-hood-back.png",
+        "sheet-robin-hood.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The formed hood edge, layered cape undercuts, crisp bracer lacing, fletching, pouch seams and scored bow relief provide the sculptural depth and hierarchy of the quality reference.",
+      "frames": [
+        "robin-hood-front.png",
+        "robin-hood-side.png",
+        "robin-hood-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The silver swatch agrees with the cast across the set. The hood, left-hand longbow, right-shoulder quiver, belt pouch and low round base match the brief.",
+      "frames": [
+        "sheet-robin-hood.png",
+        "robin-hood-front.png",
+        "robin-hood-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "robin-hood-side.png",
+      "note": "Check that the string remains continuous from nock to nock in the model, clears the body when viewed from above, and can still be seen at board scale."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Стороны лука и колчана подтверждены по фронту, спине и левому профилю. Тонкая тетива требует проверки на модели."
+}

@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-HARRY-HOUDINI-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-HARRY-HOUDINI-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:56:34+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/4861b40c97cef153.json",
+      "request_key": "4861b40c97cef153f3d82f4d0e88d11e49eb2e3668ee72b8b2b727c9427e3b0d",
+      "sha256": "0575fb101f64bc5321f5835778db5e7c2b903fc3a74386eac60ef40230533909",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-9af5863c-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "27fc0a8f367b80b2b9bd9f4280b3bc863e37c9e7bb32ec231e8f4f1ed0a29c7d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "7644bed9221bf4d16c966902a855303e95099265f8e254d618d76cde1854eef3"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "5c6e8235e350b38693ab5ba28e62768d6ca1b66b7fff40541cf1fe30401f8869"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46718828,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/source/harry-houdini-draft-tripo-9af5863c.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "017dfd89c9a5f2e5a09c50ee41fa071ba5fb773a0f34c6ce36c038a973fd9116",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1946726
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1946726
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/harry-houdini-front.png",
+          "present": true,
+          "sha256": "be986c79c40583e10aed35e8d5164310c3b18a917e378e26cacb552b6559fb60",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:03:59+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-HARRY-HOUDINI-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1946726
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46718828,
+            "expected_sha256": "017dfd89c9a5f2e5a09c50ee41fa071ba5fb773a0f34c6ce36c038a973fd9116",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/source/harry-houdini-draft-tripo-9af5863c.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/prompts/harry-houdini-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/generation-request/generation-requests/4861b40c97cef153.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/harry-houdini-front.png",
+              "sha256": "be986c79c40583e10aed35e8d5164310c3b18a917e378e26cacb552b6559fb60"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22055,
+              "balance_before": 22085,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-9af5863c-draft",
+        "task_id": "9af5863c-6be0-4663-938f-5ff5b2270de2",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/9af5863c-6be0-4663-938f-5ff5b2270de2"
+      },
+      "spec_sha256": "ab2449fd75be7b82af249b0378103b120bb0041eb1512e3aee923180c95285e8"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

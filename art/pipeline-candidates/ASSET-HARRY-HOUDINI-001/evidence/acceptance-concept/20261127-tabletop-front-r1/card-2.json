@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HARRY-HOUDINI-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/harry-houdini-front.png",
+      "sha256": "be986c79c40583e10aed35e8d5164310c3b18a917e378e26cacb552b6559fb60"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design",
+    "files": [
+      "harry-houdini-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/checks-report.json",
+      "note": "summary.FAIL = 0. view.frame_top WARN at 2.624% for a 4.0% target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The figure reads as a stage escape artist through the open asymmetric gesture, shoulder chains and single broad chest lock. The raised right palm and the lowered left palm are both empty and remain clear of the torso. The hanging chain and both boot contacts read in the square frontal silhouette.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: a single view, consistency is unscored. Fixed value per concept-sheet.md section 11.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The rolled cuffs, buttoned waistcoat, curls and deep lock relief have the separation and soft satin response of the cast reference. The lower hanging links have discernible apertures. The close wrist stack and parts of the chest drape resolve mainly as raised rounded ridges and have less cleanly cut link openings than the quality reference's fine relief.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One satin silver accounts for skin, dress, chain and the plain low round base. Short curled hair, both rolled cuffs, the lock on the chest, chains over both shoulders, and the wrap on his own right forearm are visible without a color accent.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "harry-houdini-front.png",
+      "note": "Check that the crossing chain and wrist wrap retain discernible link openings in the draft mesh. The central lock and hanging loop already read at this view."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The hair is fully in frame, with 2.624% top clearance against the 4.0% target. The report records one warning and zero failures."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:review:root-a01:e7e9659a-441e-4133-9145-0831c5272436"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. Independent review in a separate session."
+}

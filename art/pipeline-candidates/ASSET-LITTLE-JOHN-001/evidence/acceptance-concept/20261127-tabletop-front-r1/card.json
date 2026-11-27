@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-JOHN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-john-tabletop-metal-codex/design/little-john-front.png",
+      "sha256": "fb294c07bcebaf8600eb1e55e34ae0cdc7629f5e7ad389c3904fb81c032997c8"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-john-tabletop-metal-codex/design",
+    "files": [
+      "little-john-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-john-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-john-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.453%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The staff reads as one continuous vertical prop with daylight down most of the figure, and the open left hand clears the short cloak. In the last section at the disc the staff runs into the projected right toe, removing the intended gap at the bottom.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The rope knot, rolled hood and boot straps read as separate sculpted forms, with restrained volume at the rim. The close woven pattern over large cloth panels and the simple pole treatment offer less varied relief than the craftsmanship reference.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The broad bearded woodsman, folded-down hood, boot wraps and large rope knot are preserved. His one staff is held in his own right hand and appears planted with both feet on a single silver disc, while the low left hand is empty.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-john-front.png",
+      "note": "Move the staff butt completely clear of the right boot in the draft. Show distinct pole and boot contact patches and preserve the dark channel next to the leg."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "little-john-front.png",
+      "note": "The highest intact silhouette begins 3.453% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review."
+}

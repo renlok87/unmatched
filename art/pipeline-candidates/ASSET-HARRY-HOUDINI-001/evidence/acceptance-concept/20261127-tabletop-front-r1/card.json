@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HARRY-HOUDINI-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/harry-houdini-front.png",
+      "sha256": "be986c79c40583e10aed35e8d5164310c3b18a917e378e26cacb552b6559fb60"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design",
+    "files": [
+      "harry-houdini-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-harry-houdini-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.624%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The asymmetric open palms, hip clearances and central lock read at front. The right wrist wrap overlaps the sleeve and several heavy shoulder links overlap the waistcoat in projection, so some link openings only resolve locally.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The lock, curls, cuff rolls, fingers and linked tail are individually modeled. The repeated rounded chain cross sections dominate the waistcoat and suppress some layer depth, which falls short of the more differentiated Medusa relief.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original curly escape artist in a waistcoat retains his single chest lock, shoulder chains and right forearm wrap. One linked tail descends from the wrap, both palms remain empty and both boots appear seated on one plain silver disc.",
+      "frames": [
+        "harry-houdini-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "harry-houdini-front.png",
+      "note": "Open the clearance around the wrapped wrist and show how the dangling chain and shoulder links connect in profile. Keep the central lock distinct from its supporting chain."
+    },
+    {
+      "item": "Q",
+      "frame": "harry-houdini-front.png",
+      "note": "A shallow strip of the base top is visible. Verify a level disc projection and preserve the separate boot heel contacts."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "harry-houdini-front.png",
+      "note": "The highest intact silhouette begins 2.624% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

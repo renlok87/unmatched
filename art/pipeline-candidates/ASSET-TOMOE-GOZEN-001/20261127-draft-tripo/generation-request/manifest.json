@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-TOMOE-GOZEN-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-TOMOE-GOZEN-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:44:45+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/7c3899fe1b588c07.json",
+      "request_key": "7c3899fe1b588c07255493d96c645caf0c554214a2ec40a6cc0312eda493e71f",
+      "sha256": "a2ced3b66c71647a6db447a321294ec050015df62fa3dda4822c920320216a10",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-0f515d5c-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "fc56ef258ad36b0c55f18c25bb45d7bce09cb3b7d8231143857aab9939f4aa4f"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "6acbd2cb3f0ac59b25d4f10356f72a263e247c6ace3600b23c45d74c24e992e2"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "9ae413398eaf9c99c203536d1963d48c3105987e9f70c4aa7368d41d1214ad3e"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 44922624,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/source/tomoe-gozen-draft-tripo-0f515d5c.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "f345010bb64af57699fc95ce4a198117a67229f5daf3db8f1f6a6465426bd1a4",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1871860
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1871860
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design/tomoe-gozen-front.png",
+          "present": true,
+          "sha256": "bead4cabcaa1ef587ecea758bd96f91326e50a26b4168d9bae1efb49f70bb0ca",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:51:07+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-TOMOE-GOZEN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1871860
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 44922624,
+            "expected_sha256": "f345010bb64af57699fc95ce4a198117a67229f5daf3db8f1f6a6465426bd1a4",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/source/tomoe-gozen-draft-tripo-0f515d5c.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/prompts/tomoe-gozen-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/generation-request/generation-requests/7c3899fe1b588c07.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design/tomoe-gozen-front.png",
+              "sha256": "bead4cabcaa1ef587ecea758bd96f91326e50a26b4168d9bae1efb49f70bb0ca"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22445,
+              "balance_before": 22475,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-0f515d5c-draft",
+        "task_id": "0f515d5c-a6fd-4dc4-b359-08d8a28a033e",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/0f515d5c-a6fd-4dc4-b359-08d8a28a033e"
+      },
+      "spec_sha256": "c1dbbc9623ae87b11f7d9421c12a3fb34aaf7a00ce37c58532b788a64b1a5297"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

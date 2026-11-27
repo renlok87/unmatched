@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
+      "sha256": "39154712e82ad1733ac0df60f3a90697058523877f9584afe60cb66e66da8c22"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-yennenga-archer-codex/design",
+    "files": [
+      "yennenga-archer-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-yennenga-archer-codex/design/checks-report.json",
+    "art/imagegen/concept-yennenga-archer-codex/generation-records.json",
+    "art/imagegen/concept-yennenga-archer-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-yennenga-archer-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. view.frame_top 4.075%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The recurve and bowstring read against charcoal through most of their lengths. The visible string is interrupted where it crosses the bow-side bracer in projection, and the large arrow fletchings approach the empty right forearm.",
+      "frames": [
+        "yennenga-archer-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "yennenga-archer-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Broad raised wrap triangles, bracer bindings, recurve, sandal straps and face hold up in monochrome. The large field on the tunic and modest bow and quiver relief have fewer depth cues than the Medusa reference.",
+      "frames": [
+        "yennenga-archer-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The project proposal's hair band, draped geometric cloth, one bow in his own left hand and one attached quiver at his own right hip carry through. The strap assembly follows the existing quiver mount, the right hand is empty and both sandals rest on one silver disc.",
+      "frames": [
+        "yennenga-archer-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "yennenga-archer-front.png",
+      "note": "Check visible depth clearance beside the bow-side bracer and the quiver fletching. Keep the loose hanging strap visibly attached to the quiver rig."
+    },
+    {
+      "item": "Q",
+      "frame": "yennenga-archer-front.png",
+      "note": "A shallow upper plane of the pedestal remains visible. Preserve separate left and right sandal contacts in exact level orthographic views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Provisional visual review for an unregistered proposal. Formal Art Hub intake and separate production acceptance remain pending."
+}

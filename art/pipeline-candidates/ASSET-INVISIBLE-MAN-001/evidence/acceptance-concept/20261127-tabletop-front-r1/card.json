@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-INVISIBLE-MAN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/invisible-man-front.png",
+      "sha256": "4b1ebb0f6390b6122701f23b92efdc56694e8bbf89dab6be126ddcfb830d83dc"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design",
+    "files": [
+      "invisible-man-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.279%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The hat and collar define the outline, and the lower left glove clears the coat. The raised right fingertips partly project across the lapel. The dark notch below the wraps reads from front.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Bandage edges, nose, goggle rims and articulated glove seams have enough relief to read in silver. Broad coat and trouser zones have fewer relief levels than the quality reference, and the disc top is slightly visible.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The period hat, bandaged head, false nose and recessed round goggles match the original. Two empty gloves, raised collar around the neck recess and both planted shoes survive in the silver cast.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "invisible-man-front.png",
+      "note": "Clear the right glove from the lapel projection. Verify the continuous support from rear collar to head in the mesh and profile while keeping the front neck notch open."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "invisible-man-front.png",
+      "note": "The highest intact point begins at 2.279% below the top. Leave at least 4% headroom in the level drafted views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

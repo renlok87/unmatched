@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WIGLAF-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wiglaf-tabletop-metal-codex/design/wiglaf-front.png",
+      "sha256": "15b327a9f0bd784c3f00ccf4ddc8fdc71ae3b4f550c3e5b6ef2c1893e6edec5b"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wiglaf-tabletop-metal-codex/design",
+    "files": [
+      "wiglaf-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wiglaf-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wiglaf-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.591%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1,
+      "rationale": "The right-hand axe head and front shield read at tabletop scale. The shield rim and cloak cut off the elbow-to-rib window, and the axe haft end is tangent to the hanging cape. The main shield-side arm clearance is therefore absent.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The raised boar, rim rivets, boss, plank relief, lacework and cloak folds use distinct scales and clean edges. The small features support the larger forms at the level of the Medusa craftsmanship reference.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "The right-hand axe, left exterior boar shield, nasal helmet, clasped cloak and two seated boot soles carry the identity in silver. The shield face appears slightly elongated and the carrying arm reads less clearly than the specified upright round shield and outward elbow.",
+      "frames": [
+        "wiglaf-front.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Score 7.5 falls below 8.0. The front retains the shield-side arm occlusion and cape-to-axe tangency the historical review flagged.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "wiglaf-front.png",
+      "fix": "Shorten the cloak width at rib height, shift and cant the round shield outward to reveal the bent left elbow against charcoal, and leave a clean channel between the right forearm, the axe butt and the cloak.",
+      "tool": "Codex 1a"
+    },
+    {
+      "item": "P",
+      "frame": "wiglaf-front.png",
+      "fix": "Keep one front-facing round shield with one outer boar around its boss, maintain the right-handed axe, and preserve two planted boot contacts.",
+      "tool": "Codex 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "wiglaf-front.png",
+      "note": "Keep the visible outer boar as one relief and confirm any revealed shield interior remains plain with straps in the right-profile draft. The current front shows only the exterior."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "wiglaf-front.png",
+      "note": "The highest intact silhouette begins 3.591% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review."
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-9b24d073-cast",
+  "asset_id": "ASSET-ROBIN-HOOD-001",
+  "service": "tripo-studio",
+  "task_id": "9b24d073-d4b5-421a-b7c5-f6945d889f64",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/9b24d073-d4b5-421a-b7c5-f6945d889f64",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-front.png",
+        "sha256": "b561ef08951ea50d535948fdb778ed8c0354cb760ba730b284da7816164ef061"
+      },
+      "left": {
+        "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-side.png",
+        "sha256": "c4cee51361c08d80c025c9da469ec181b50c38333f6b54a183b453817ae31bc6"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/robin-hood-back.png",
+        "sha256": "9e174393d65ea19386dc898a8e5aeeecd3b6804f3b931abd80da3ba659ab95a3"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/generation-request/generation-requests/48cb589dc7f14742.json",
+    "concept_prompts": "art/imagegen/concept-robin-hood-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22325,
+        "balance_after": 22265
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/source/robin-hood-h2-tripo-9b24d073-parts16.glb",
+      "expected_sha256": "d88208813f5e4a68f68728ca555862d2c5f16f41f6c2cabd62b96e61b56b7683",
+      "expected_bytes": 46630424,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1934314,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

@@ -31,6 +31,8 @@ status "claimed"; без файла prepare/prepare-second одной фигур
      <work>/second-acceptor-args-<YYYYMMDD>.json (C34); пакет не изменился с первой приёмки. Вывод workflow →
      finish_second.py (пара «Opus xhigh» + «Opus high» — два профиля, решение пользователя 2026-10-21).
 Пакет во время приёмки не меняется (хэши prepare и finish). Был C:/tmp/concept-wave/sheet_acceptance.py.
+`verification.json#draft` при наличии задаёт путь от корня репозитория к `<ASSET_ID>/<draft>/reports/tripo-run.json`.
+Выбранные записи 1c должны ссылаться на орто из соседнего `orthos/` этого запуска. Без `draft` допустим один каталог орто.
 
     python tools/art/pipeline_batch/sheet_acceptance.py prepare <key> <cycle> --work <dir> --date YYYY-MM-DD
     python tools/art/pipeline_batch/sheet_acceptance.py finish <workflow-output.json> --work <dir>
@@ -156,6 +158,41 @@ class Sheet:
     def package_hashes(self, p: Path) -> dict:
         return {self.rel(f): b.sha256(f) for f in p.rglob("*") if f.is_file()}
 
+    def draft_orthos(self, asset: Path, p: Path, key: str, cardtext: str, verification: dict, selected: dict) -> Path:
+        if "draft" not in verification:
+            orthos = [d for d in asset.glob("*-draft-tripo*/orthos")
+                      if d.is_dir() and re.fullmatch(r".+-draft-tripo(?:-r\d+)?", d.parent.name)]
+            if len(orthos) != 1:
+                raise RuntimeError(f"каталогов орто черновика {len(orthos)}, нужен один или verification.json#draft")
+            return orthos[0]
+
+        draft = verification["draft"]
+        if not isinstance(draft, str) or not draft.strip() or Path(draft).anchor or ".." in Path(draft).parts:
+            raise RuntimeError("verification.json#draft: нужен путь отчёта от корня репозитория")
+        report = (self.repo / draft).resolve()
+        asset = asset.resolve()
+        if report.parent.parent.parent != asset or report.parent.name != "reports" or report.suffix != ".json":
+            raise RuntimeError(f"verification.json#draft: отчёт должен быть в {self.rel(asset)}/<draft>/reports/")
+        orthos = report.parent.parent / "orthos"
+        if not report.is_file() or orthos.resolve() != orthos or not (orthos / "ortho-framing.json").is_file():
+            raise RuntimeError(f"verification.json#draft: нужен отчёт и соседний orthos/ortho-framing.json: {draft}")
+
+        side = b.scalar(cardtext, "SIDE_VIEW")
+        if side not in ("left", "right") or selected["side"].get("side_view") != side:
+            raise RuntimeError("side: выбранная запись 1c должна совпадать с SIDE_VIEW заявки")
+        design = (p / "design" / f"{key}-front.png").resolve()
+        selected_side = {(p / f"{key}-side.png").resolve(), (self.repo / selected["side"]["saved_path"]).resolve()}
+        for view, ortho_view in (("front", "front"), ("side", side), ("back", "back")):
+            refs = {(self.repo / ref["path"]).resolve() for ref in selected[view]["references"]}
+            expected = orthos / f"ortho_{ortho_view}.png"
+            if expected not in refs or any(r.parent.name == "orthos" and r.parent != orthos for r in refs):
+                raise RuntimeError(f"{view}: выбранная запись 1c должна ссылаться на {self.rel(expected)} из draft")
+            if design not in refs:
+                raise RuntimeError(f"{view}: в выбранной записи 1c нет ссылки на утверждённый дизайн")
+            if view == "back" and not refs & selected_side:
+                raise RuntimeError("back: в выбранной записи 1c нет ссылки на выбранный side для материала")
+        return orthos
+
     # ---------------------------------------------------------------------------------------------- 1. preflight
     def preflight(self, row: dict, cycle: int, tag: str = ""):
         aid, key = row["asset_id"], row["key"]
@@ -166,6 +203,7 @@ class Sheet:
         card = self.repo / "art/pipeline-candidates" / aid / "asset-card.yaml"
         cardtext = read(card)
         gens, prompts = data(p / "generation-records.json"), data(p / "prompts/concept-prompts.json")
+        selected = {}
         for view in ("front", "side", "back"):
             sel = [g for g in gens if g.get("stage") == "1c" and g.get("view") == view and g.get("selected")]
             if len(sel) != 1:
@@ -178,6 +216,7 @@ class Sheet:
             for ref in g["references"]:
                 if b.sha256(self.repo / ref["path"]) != ref["sha256"]:
                     raise RuntimeError(f"{view}: изменилась ссылка {ref['path']}")
+            selected[view] = g
         for g in (g for g in gens if g.get("stage") == "1c"):
             if not (p / "checks" / f"{g['view']}-g{g['attempt']}" / "checks-report.json").is_file():
                 raise RuntimeError(f"нет отчёта проверки кандидата {g['view']}-g{g['attempt']}")
@@ -200,6 +239,8 @@ class Sheet:
             f.read_bytes()[:3] == b"\xef\xbb\xbf" or "????" in read(f) or "\ufffd" in read(f))]
         if bad:
             raise RuntimeError("invalid UTF-8 " + str(bad))
+        verification = data(p / "verification.json")
+        orthos = self.draft_orthos(card.parent, p, key, cardtext, verification, selected)
         role = re.search(r"^ROLE:\s*(\S+)", cardtext, re.M)[1]
         dest = self.work / "sheet-rechecks" / aid / f"r{cycle}"
         chk = b.run([sys.executable, "-X", "utf8", "tools/art/concept/check_concept_views.py", "--set", self.rel(p), "--key",
@@ -221,7 +262,7 @@ class Sheet:
             raise RuntimeError("пакет изменился после первой приёмки: второй приёмщик судил бы другие файлы")
         write(e / f"launcher-preflight{tag}.json", dict(selected_records=True, manifest=True, utf8=True, recheck_exit=0,
                                                         recheck_same=True, package_hashes=hashes))
-        return p, e, card, cardtext, gens, old
+        return p, e, card, cardtext, orthos, verification, old
 
     # ------------------------------------------------------------------------------------------------- 2. prompt
     def prepare(self, row: dict, cycle: int, second: bool = False):
@@ -250,12 +291,9 @@ class Sheet:
                     raise RuntimeError("Codex: профиль или сессия исполнителя отличаются от первой карточки")
                 if first["acceptor"]["session_id"] == session:
                     raise RuntimeError("Codex: сессии двух приёмщиков должны различаться")
-        p, e, card, cardtext, gens, checks = self.preflight(row, cycle, "-2" if second else "")
+        p, e, card, cardtext, orthodir, verification, checks = self.preflight(row, cycle, "-2" if second else "")
         aid, key = row["asset_id"], row["key"]
-        orthodirs = list((self.repo / "art/pipeline-candidates" / aid).glob("*-draft-tripo/orthos"))
-        if len(orthodirs) != 1:
-            raise RuntimeError(f"каталогов орто черновика {len(orthodirs)}, нужен один")
-        orthos = sorted(orthodirs[0].glob("*.png"))
+        orthos = sorted(orthodir.glob("*.png"))
         qref = re.search(r"^\s+-\s+(art/[^\r\n]+\.png)\s*$", cardtext, re.M)[1]
         views = [p / f"{key}-{v}.png" for v in ("front", "side", "back")]
         images = views + [p / f"sheet-{key}.png", p / "design" / f"{key}-front.png"] + orthos + [self.repo / qref]
@@ -294,7 +332,7 @@ class Sheet:
         rubric = read(self.repo / b.SKILL)
         rubric = rubric[rubric.index("## 11."):rubric.index("## 12.")]
         quotes = "".join(f"Задача пользователя (дословно): «{q}».\n" for q in self.a.user_quote)
-        limit = limit_line(data(p / "verification.json").get("limit_reached", []))
+        limit = limit_line(verification.get("limit_reached", []))
         prompt = f"""# Приёмка 1c sheet {aid}, цикл r{cycle}
 {DELEGATION}
 {quotes}Траты на приёмке: нет. {who} Файлы не правишь, ничего не генерируешь, не запускаешь validate_card.py, Blender, git, Unreal, Tripo, SYNTX, Gemini, браузер или других агентов.
@@ -302,8 +340,8 @@ class Sheet:
 Ты — приёмщик этапа 1 скилла 3d-model-pipeline (концепт-лист). Объект: 1c виды {key}-front/side/back.png и лист sheet-{key}.png пакета {self.rel(p)}.
 {how_images}
 {json.dumps([self.rel(f) for f in images], ensure_ascii=False, indent=2)}
-Эталон качества: {qref}. Для 1c — утверждённый дизайн {self.rel(p / 'design' / f'{key}-front.png')} и ортопроекции 1b {self.rel(orthodirs[0])}. ortho_right — дополнительный вид того же черновика; SIDE_VIEW заявки задаёт сторону принимаемого side.
-Прочитай {self.rel(p / 'checks-report.json')}, {self.rel(p / 'generation-records.json')}, {self.rel(p / 'verification.json')}, {self.rel(p / 'palette.json')}, {self.rel(card)} и {self.rel(orthodirs[0] / 'ortho-framing.json')}. Предыдущая карточка: {prev}; на r2 проверь закрытие её списка, а баллы ставь заново.
+Эталон качества: {qref}. Для 1c — утверждённый дизайн {self.rel(p / 'design' / f'{key}-front.png')} и ортопроекции 1b {self.rel(orthodir)}. SIDE_VIEW заявки задаёт сторону принимаемого side.
+Прочитай {self.rel(p / 'checks-report.json')}, {self.rel(p / 'generation-records.json')}, {self.rel(p / 'verification.json')}, {self.rel(p / 'palette.json')}, {self.rel(card)} и {self.rel(orthodir / 'ortho-framing.json')}. Предыдущая карточка: {prev}; на r2 проверь закрытие её списка, а баллы ставь заново.
 Выдержка карточки ассета (DESCRIPTION_EN, ANCHORS_EN, PALETTE, ANATOMY, WEAPON_HAND, SIDE_VIEW):
 {cardtext}
 Рубрика: concept-sheet.md §11, полный раздел:
@@ -326,7 +364,7 @@ score half-up: sum(S,C,Q,P)/8*10. Гейт FAIL, любое значение <1 
         inputs = dict(images=[self.rel(f) for f in images], constants=constants)
         item = dict(asset=aid, evidence=self.rel(e), label=label, prompt=self.rel(e / f"acceptor-prompt{tag}.md"))
         if self.codex:
-            references = images + [card, orthodirs[0] / "ortho-framing.json"]
+            references = images + [card, orthodir / "ortho-framing.json"]
             inputs["review_hashes"] = {self.rel(f): b.sha256(f) for f in references}
             if second and data(e / "launcher-inputs.json").get("review_hashes") != inputs["review_hashes"]:
                 raise RuntimeError("изображения и исходные отчёты изменились после первой приёмки")

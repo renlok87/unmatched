@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SISTER-WIFE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/sister-wife-front.png",
+      "sha256": "bfc67abbb729762bbe3680accae54c850814805b5af932e0f1c3a288cfb48349"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design",
+    "files": [
+      "sister-wife-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.624%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The long hair, veil and asymmetric empty claws read apart from the skirt. The hanging sleeve panels close the intended window directly below the forearms, with the clearest charcoal outside the drape near the hands.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The roses, corset scrollwork and torn skirt folds are differentiated. Repeated tiny tear holes and thin claw profiles leave the raised hand's individual finger shapes less distinct than the craftsmanship reference.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original veil, trimmed hair ornament, collar jewel, long hair, empty clawed hands and torn burial gown remain visible in silver. Broad folded gown edges seat the figure on the disc, while the full train covers the feet.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "sister-wife-front.png",
+      "note": "Expose background immediately under both forearms, especially the raised right, by bringing the trailing sleeve panels farther behind."
+    },
+    {
+      "item": "Q",
+      "frame": "sister-wife-front.png",
+      "note": "Inspect the raised finger count and claw thickness, and confirm the concealed feet and broad train support."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "sister-wife-front.png",
+      "note": "The highest intact point begins at 2.624% below the top. Leave at least 4% headroom in the level drafted views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

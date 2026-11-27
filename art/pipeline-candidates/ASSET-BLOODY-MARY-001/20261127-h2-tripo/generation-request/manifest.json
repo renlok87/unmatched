@@ -1,0 +1,273 @@
+{
+  "asset_id": "ASSET-BLOODY-MARY-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-BLOODY-MARY-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:47:39+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/35de2ab302eece85.json",
+      "request_key": "35de2ab302eece85bf733175b2caf67ea6f8e9b2c36de6b7182354109e67c324",
+      "sha256": "1de4eda25575ecefeb7c340596e1f7c288479b24934263397b2d236f40992fbf",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-0f4d6979-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "7b1b5b709257bb14640fc1fe7d36fc96f0c298f5f8b2f06a6234b21f6e2900ca"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "a9a377a92a1e13b8236ab711ee6d70a4f45916ff935e001fb0589793f09621d4"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "6c8b92f411969988e01e9b226108685551af5e7cb679853ec49d1ab27f4b373a"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45448028,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/bloody-mary-h2-tripo-0f4d6979-parts16.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "67edc374cf7ad7be68d6cc53fbe67cdd74246916c9f3ac0ec3611193636a4336",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 16,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 514752
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 17817
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 14960
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 16947
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 6577
+              },
+              {
+                "name": "meshes[14]",
+                "triangles": 3965
+              },
+              {
+                "name": "meshes[15]",
+                "triangles": 2535
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 495209
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 295729
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 102816
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 117377
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 94629
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 93214
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 47117
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 44847
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 18076
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1886567
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-back.png",
+          "present": true,
+          "sha256": "66b7a2f7a553fca076bd13eedd85ff65c6c2b7d4017db743264544b7395010af",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-front.png",
+          "present": true,
+          "sha256": "a728f835aa709543cb7fc4b6fbb6ba7d7609f974e19a82ad925304397ee5a4b8",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-side.png",
+          "present": true,
+          "sha256": "ecc27e995c94c6c24641860ff22fb63dd812528ecd476c5d99704e32a3d2f027",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T10:53:01+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-BLOODY-MARY-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-BLOODY-MARY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 16,
+            "glb_skins": 0,
+            "glb_triangles": 1886567
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45448028,
+            "expected_sha256": "67edc374cf7ad7be68d6cc53fbe67cdd74246916c9f3ac0ec3611193636a4336",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/bloody-mary-h2-tripo-0f4d6979-parts16.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/generation-request/generation-requests/35de2ab302eece85.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-back.png",
+              "sha256": "66b7a2f7a553fca076bd13eedd85ff65c6c2b7d4017db743264544b7395010af"
+            },
+            "front": {
+              "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-front.png",
+              "sha256": "a728f835aa709543cb7fc4b6fbb6ba7d7609f974e19a82ad925304397ee5a4b8"
+            },
+            "left": {
+              "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-side.png",
+              "sha256": "ecc27e995c94c6c24641860ff22fb63dd812528ecd476c5d99704e32a3d2f027"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22145,
+              "balance_before": 22205,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-0f4d6979-cast",
+        "task_id": "0f4d6979-55f1-4ebf-83f3-250d40a4d4c6",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/0f4d6979-55f1-4ebf-83f3-250d40a4d4c6"
+      },
+      "spec_sha256": "e3ebbb50b4348986531229b1ab727065ac27aa184c04129586991c67ffb6ab8e"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

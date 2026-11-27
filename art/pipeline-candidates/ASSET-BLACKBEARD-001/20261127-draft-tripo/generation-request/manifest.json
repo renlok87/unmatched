@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-BLACKBEARD-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-BLACKBEARD-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:44:45+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/c333e48b46fdebcd.json",
+      "request_key": "c333e48b46fdebcd46450b04fab38ee8830eec3080a826bed584a3d541a9d0fd",
+      "sha256": "25f294a9f0e92fcc007b2fc6f620c3412cbd235a0547d030246b51022bd8b95c",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-a8c68165-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "c2984688ae3b5cffb831d01335a8e21e0ea596aa8b3cdd6bed55f4ebd0a28117"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "1070c44f64de1c05b085a3c3c73d8e5c52bcd85e27ef47e4f0e1e4b583ad22bd"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "0c9be000e91d6939fdf4240e8c84ab136226566a8d956d7ab0fe8d7cf4643726"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45586224,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/source/blackbeard-draft-tripo-a8c68165.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "2f936a80f214e6c61ceeddeb8300df78b7c1ad489b8a8ce06f71cf7712d715ef",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1899410
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1899410
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/design/blackbeard-front.png",
+          "present": true,
+          "sha256": "412b6a5f1ffbcc524d8a2891a92cd759433e46971e3026081a06d59636d8aa1a",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:51:13+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-BLACKBEARD-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-BLACKBEARD-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1899410
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45586224,
+            "expected_sha256": "2f936a80f214e6c61ceeddeb8300df78b7c1ad489b8a8ce06f71cf7712d715ef",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/source/blackbeard-draft-tripo-a8c68165.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-blackbeard-tabletop-metal-codex/prompts/blackbeard-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/generation-request/generation-requests/c333e48b46fdebcd.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/design/blackbeard-front.png",
+              "sha256": "412b6a5f1ffbcc524d8a2891a92cd759433e46971e3026081a06d59636d8aa1a"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22415,
+              "balance_before": 22445,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-a8c68165-draft",
+        "task_id": "a8c68165-606b-4ba9-a319-e4df5997f8eb",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/a8c68165-606b-4ba9-a319-e4df5997f8eb"
+      },
+      "spec_sha256": "c023f0afcc55f2910bdf4b53e689661a0791af171450bf15c3d043dfd658d323"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

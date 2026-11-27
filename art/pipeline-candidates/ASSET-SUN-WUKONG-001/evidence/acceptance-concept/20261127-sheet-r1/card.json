@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SUN-WUKONG-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-front.png",
+      "sha256": "8782573b28f40fda324b7c1fa9022cbaaf2644a466091b581dcc8020ff29a0df"
+    },
+    {
+      "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-side.png",
+      "sha256": "1555be842f7f98671bbae237cdda85cd75f74e20a7255b0ff6083a74a35213b6"
+    },
+    {
+      "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-back.png",
+      "sha256": "4c9df0cd7f62a7ce702c4c2fb4bdf82a79b0b8985406398bcfdc84cf58809518"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sun-wukong-tabletop-metal-codex",
+    "files": [
+      "sheet-sun-wukong.png",
+      "sun-wukong-front.png",
+      "sun-wukong-side.png",
+      "sun-wukong-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 32 PASS, 1 WARN, 0 FAIL. Front view.single_component secondary area 1.815% corresponds to the left arm under the pauldron. LEFT side orientation 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The upright capped staff, simian head and circlet, looped tail, free hand and low round base are legible at board scale. The staff shaft clears the leg in sun-wukong-front.png, with both sandals and its butt visibly grounded.",
+      "frames": [
+        "sun-wukong-front.png",
+        "sun-wukong-side.png",
+        "sun-wukong-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left-facing profile shows the staff ahead of the body and tail behind, matching the 1b LEFT view. The staff stays in the right hand, and the grounded stance and tail direction agree between the front and rear. The front mask separates the open left arm below the pauldron across the dark undercut. At full resolution the sculpted fur still meets the pauldron and the other views give a continuous shoulder read.",
+      "frames": [
+        "sun-wukong-front.png",
+        "sun-wukong-side.png",
+        "sun-wukong-back.png",
+        "checks-report.json"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The cloud motifs, dragon pauldrons, layered scales, cloth folds, cap scrolls and fur provide the relief depth and material separation seen in the quality reference, translated to a single metal.",
+      "frames": [
+        "sun-wukong-front.png",
+        "sun-wukong-side.png",
+        "sun-wukong-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The sheet matches its single satin-silver swatch. The right-hand staff, monkey head with circlet, armoured waist, cloud trousers and broad curling tail preserve the intended design.",
+      "frames": [
+        "sheet-sun-wukong.png",
+        "sun-wukong-front.png",
+        "sun-wukong-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "sun-wukong-front.png",
+      "note": "The checker separates 1.815% of frame area around the left arm beneath the pauldron. The front reads as a deep shadow at the joint. Confirm the arm meets the shoulder in H2 and preserve the third contact at the staff butt."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Правая кисть, посох, хвост и обе стопы согласованы. Тёмный стык под левым наплечником отмечен для проверки на H2."
+}

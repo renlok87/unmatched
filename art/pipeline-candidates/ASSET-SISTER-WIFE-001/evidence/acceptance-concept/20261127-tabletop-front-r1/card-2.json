@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SISTER-WIFE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/sister-wife-front.png",
+      "sha256": "bfc67abbb729762bbe3680accae54c850814805b5af932e0f1c3a288cfb48349"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design",
+    "files": [
+      "sister-wife-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sister-wife-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top measured 2.624% versus the 4% framing target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The raised right claw and lower left claw form an asymmetric silhouette with clear charcoal around the hands and fingers. The hanging sleeves occupy much of the elbow clearance. The gown makes broad contacts with the disc, while its full-length folds conceal the feet in this view.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a shows one view. The fixed value follows concept-sheet.md §11.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Broad torn folds, rolled veil edges and hair relief contrast against the more finely worked bodice and ornaments. Finger joints and claws remain distinguishable at the intended scale, with thin tips to monitor in the draft.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The source vampire bride's funeral veil, long wavy hair, torn burial gown and empty claw hands hold their identity in uniform satin silver. The gown visibly supports this one sculpt, intended for three repeated sidekick pieces.",
+      "frames": [
+        "sister-wife-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "sister-wife-front.png",
+      "note": "Confirm both feet are grounded behind the hem and preserve the broad gown contact, hand-to-sleeve air gaps and smallest claw tips in 1b."
+    },
+    {
+      "item": "S",
+      "frame": "sister-wife-front.png",
+      "note": "The full headdress fits with 2.624% top margin. Give the later orthographic frames at least 4% top clearance."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Полный силуэт и обе когтистые кисти читаются. Подол опирается на основание, а опору скрытых стоп нужно проверить в 1b."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ODA-NOBUNAGA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/design/oda-nobunaga-front.png",
+      "sha256": "752d9f5e309b43655c5b5f0c8ead7bb2182e5332512e940ada3bbe2fbe211268"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/design",
+    "files": [
+      "oda-nobunaga-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.624%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "A broad crescent and layered shoulder plates frame the face. The blade held on viewer-left has clear dark separation from the cape and legs. The free hand remains visible on the other side but projects onto the cape instead of showing a charcoal gap.",
+      "frames": [
+        "oda-nobunaga-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "oda-nobunaga-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Rivets, lacing, crest, shoulder panels, sash, cape border and sandals show clear sculpted depth comparable to the project craft reference. The thick cape and layered armour remain distinct in satin metal.",
+      "frames": [
+        "oda-nobunaga-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One downward katana sits in his own right hand, and its empty scabbard mouth is clearly visible at his own left hip. The crescent, cape and both apparently planted sandals carry the project identity into a single silver casting.",
+      "frames": [
+        "oda-nobunaga-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "oda-nobunaga-front.png",
+      "note": "Check clearance between the free left hand and cape in depth, and the sword tip against the silver base and adjacent cells. Keep the crest and diagonal blade entirely in frame."
+    },
+    {
+      "item": "Q",
+      "frame": "oda-nobunaga-front.png",
+      "note": "A narrow top strip shows above the base bevel. Check level orthographic seating and both sandal contacts."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "oda-nobunaga-front.png",
+      "note": "The highest intact silhouette reaches 2.624% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

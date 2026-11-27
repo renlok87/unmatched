@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-BESS-HOUDINI-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-BESS-HOUDINI-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:56:18+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/0aeb266048575985.json",
+      "request_key": "0aeb266048575985558400a8dbfbf673df1bd54c7cc73eda2d72094a83f52faf",
+      "sha256": "4ff900818eb077f43db3b6f754c797c6d9a1b24ce4aabb6a0370b8b46e961358",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-51a7c923-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "c6e1a578092596f908fa9a1975179ea6ff8ca1dfaf008527683f835f5ac1e3bd"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "a0e7babd26f241932b26d9e835528bc7a844e1f1348b45daf3f6a4642c127759"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "c785dc6d791f0e3dd8b6a7f86de770d51433f7b98b9ce55c48b93c54b974fbc1"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46539932,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/source/bess-houdini-draft-tripo-51a7c923.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "007c527d761ece77250027e793d50b7800a15b69ded3d0c4e7aac5b0feb3f1db",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1939134
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1939134
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design/bess-houdini-front.png",
+          "present": true,
+          "sha256": "b1dc6588c5b4382689669dfa3bf62c2aa3fefff3e08557dc2eaef3283a9327eb",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:03:53+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-BESS-HOUDINI-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1939134
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46539932,
+            "expected_sha256": "007c527d761ece77250027e793d50b7800a15b69ded3d0c4e7aac5b0feb3f1db",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/source/bess-houdini-draft-tripo-51a7c923.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/prompts/bess-houdini-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/generation-request/generation-requests/0aeb266048575985.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/design/bess-houdini-front.png",
+              "sha256": "b1dc6588c5b4382689669dfa3bf62c2aa3fefff3e08557dc2eaef3283a9327eb"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22085,
+              "balance_before": 22115,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-51a7c923-draft",
+        "task_id": "51a7c923-196f-4e55-afeb-954bde2e328c",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/51a7c923-196f-4e55-afeb-954bde2e328c"
+      },
+      "spec_sha256": "71a81133cf318fba755844a0082e8987ace6106f58c8e28f8a59553ff088a087"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

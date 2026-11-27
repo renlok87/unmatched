@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BIGFOOT-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-front.png",
+      "sha256": "0b1f0d689786bf8d33da40a8b6cc9e6fac2cb01c478eef0ae3424fd866d37864"
+    },
+    {
+      "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-side.png",
+      "sha256": "c3c58953a8d5b62f7eaaf6c9dac7277bf9550c6bc47fba47d66c3d1c9449842c"
+    },
+    {
+      "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-back.png",
+      "sha256": "9884e40a46ed12c0d4041e0c2f4dd978bf4effee1ed3dba31b45f587199ffe05"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bigfoot-tabletop-metal-codex",
+    "files": [
+      "sheet-bigfoot.png",
+      "bigfoot-front.png",
+      "bigfoot-side.png",
+      "bigfoot-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bigfoot-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. LEFT side orientation report 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The heavy brow, broad frame, long naturally lowered arms, open hand-to-leg gaps and broad plantar contacts define the figure at board scale. In bigfoot-side.png the nearer forearm overlaps the thigh as expected from the LEFT draft; it is clearly separated in front and rear.",
+      "frames": [
+        "bigfoot-front.png",
+        "bigfoot-side.png",
+        "bigfoot-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "Front and back retain the same wide flat-footed stance and hanging hands. The brow and toes face image left in bigfoot-side.png as they do in the draft LEFT view. The chest depth, shoulder-to-nape sweep and seated base keep the 1a subject through all three images on sheet-bigfoot.png.",
+      "frames": [
+        "bigfoot-front.png",
+        "bigfoot-side.png",
+        "bigfoot-back.png",
+        "sheet-bigfoot.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Layered broad fur masses and face recesses carry the silver sculpture convincingly. The repeated similarly pointed fur locks on the outer calves and back give those areas less structural variety than the quality reference.",
+      "frames": [
+        "bigfoot-front.png",
+        "bigfoot-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The sheet uses the approved single satin-silver swatch. The sculpted brow, coarse fur, very broad toes and long unarmed silhouette remain intact through the turnaround and sit on the low round base.",
+      "frames": [
+        "sheet-bigfoot.png",
+        "bigfoot-front.png",
+        "bigfoot-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "bigfoot-back.png",
+      "note": "Repeated fur locks read well in aggregate; retain the broad back and calf relief when details are simplified for board scale."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Все три вида сохраняют широкую постановку ступней и ожидаемый левый профиль."
+}

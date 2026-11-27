@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JEKYLL-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/dr-jekyll-front.png",
+      "sha256": "3a45663bd5bd4f8e075e9a938d4ccab35e7482cb27bed5da2210fa35c9da4aed"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design",
+    "files": [
+      "dr-jekyll-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.384%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The left vial has a clear outline beside the head and the props occupy distinguishable heights. The satchel reads by its handle and flap, while its inner corner overlaps the frock coat in front projection.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The closed handle, flap, stopper, cravat and curls are distinctly modeled. The broad coat and trousers use a smaller range of relief depths than the project quality reference.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The upright physician retains his sideburns, intact frock coat, waistcoat and seated soles. His own left hand holds one solid stoppered vial and his own right grips one low medical satchel, both in silver.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dr-jekyll-front.png",
+      "note": "Move the satchel and handle clear of the coat projection while preserving the high left vial and low right grip. Confirm both clearances in front and profile."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "dr-jekyll-front.png",
+      "note": "The highest intact point begins at 3.384% below the top. Leave at least 4% headroom in the level drafted views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

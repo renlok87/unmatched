@@ -2,7 +2,7 @@
   "date": "2026-11-27",
   "card_id": "ASSET-YENNENGA-001",
   "stage": "1a",
-  "status": "awaiting independent visual review",
+  "status": "1c views generated and automatically checked",
   "source_unchanged": true,
   "source_checks": [
     {
@@ -28,7 +28,7 @@
   ],
   "brief": {
     "role": "original asset brief",
-    "path": "art/pipeline-candidates/ASSET-YENNENGA-001/asset-card.yaml",
+    "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/briefs/asset-card-1a.yaml",
     "sha256": "26cea15f1205bc92514407dc50e54810f8089e600b602443e3432b2397ded711"
   },
   "historical_evidence": [
@@ -41,7 +41,7 @@
   "design_source_decision": "Fresh silver cast from the project-original identity reference and original asset brief.",
   "game_role": "hero",
   "weapon_hand": "right",
-  "planned_side_view": "left",
+  "planned_side_view": "right",
   "selected": {
     "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/design/yennenga-front.png",
     "sha256": "b40b8bc5cdf47de8ee44d757baad96ac91426a7cb21009e26075d8228ca77684"
@@ -52,6 +52,25 @@
     "warn": 1,
     "fail": 0
   },
-  "visual_acceptance_card": null,
-  "tripo_jobs": []
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-YENNENGA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "plannedSideView": {
+    "name": "right",
+    "reason": "The near left shield occludes the far right spear hand in native LEFT. Native RIGHT exposes right grip and preserves shield edge behind it. Select RIGHT, nose toward right, without mirroring.",
+    "source": "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/orthos/ortho_right.png"
+  },
+  "draft": "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "right",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-yennenga.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
 }
