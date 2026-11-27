@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T01:01:56+05:00",
+  "updatedAt": "2026-11-28T01:05:27+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -61,11 +61,16 @@
     "Charlie",
     "Daisy"
   ],
-  "verifiedVariants": 18,
+  "verifiedVariants": 19,
   "verifiedPairs": 9,
   "lastCompletePair": "KingArthur-Idle",
-  "nextVariant": "KingArthur-LungeAttack-A",
-  "blockers": [],
+  "nextVariant": "KingArthur-LungeAttack-B",
+  "blockers": [
+    {
+      "id": "KingArthur-LungeAttack-B",
+      "message": "Gemini twice rejected the control-frame upload before submission. File upload error, Error code = 7, Path = /u/1/_/BardChatUi/data/assistant.lamda.BardFrontendService/ProcessFile, Message = There was an error during the transport or processing of this request., HTTP status = 0, Unknown HTTP error (HTTP Status: 0) (XHR Error Code: 6). The Send message button stayed disabled; no generation request was sent."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -177,12 +182,13 @@
     },
     {
       "id": "KingArthur-LungeAttack-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json"
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4"
     },
     {
       "id": "KingArthur-LungeAttack-B",
-      "status": "prepared",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json"
     },
     {
