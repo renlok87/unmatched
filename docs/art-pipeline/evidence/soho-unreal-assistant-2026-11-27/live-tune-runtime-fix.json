@@ -1,0 +1,93 @@
+{
+  "owner": "orchestrator",
+  "action": "same-client diagnostic Live Tune reload",
+  "invalidOverlay": "2026.11.27-14.12.31 ARTPREVIEW envlayout variant error: overlay schema 'unmatched.env-layout/1' is not unmatched.env-layout-overlay/1",
+  "invalidBackdrop": "2026.11.27-14.12.32 ARTLOOK board=soho-authored backdrop=p5c(overlay-invalid)",
+  "diagnosticReload": {
+    "seq": 2,
+    "action": "reload",
+    "ok": true,
+    "ms": 157.8,
+    "errors": [],
+    "warnings": [],
+    "files": [],
+    "revision": 28,
+    "sha256": "a5193e7894a82e47427e3b057e5a3bc3a72d04853c2dc23c2d7ceee5873b7e77",
+    "source": "override",
+    "buildCount": 2,
+    "profile": "soho-authored",
+    "state": {
+      "protocol": 1,
+      "pid": 33816,
+      "dir": "C:/tmp/soho-polish-live",
+      "elapsed": 57.671478271484375,
+      "reloads": 1,
+      "shots": 1,
+      "lastSeq": 2,
+      "fixture": "S08BenchSoho.json",
+      "buildConfig": "Development",
+      "cooked": false,
+      "bench": {
+        "warmup": 60,
+        "settle": 6,
+        "measure": 5,
+        "gap": 0.5699999928474426,
+        "gapLater": 0.4099999964237213,
+        "fps": 60
+      },
+      "profiles": {
+        "revision": 28,
+        "sha256": "a5193e7894a82e47427e3b057e5a3bc3a72d04853c2dc23c2d7ceee5873b7e77",
+        "source": "override"
+      },
+      "board": {
+        "profile": "soho-authored",
+        "light": "soho-night",
+        "art": true,
+        "mapImage": true,
+        "buildCount": 2,
+        "fx": "live",
+        "fighters": 6
+      },
+      "envLayout": {
+        "status": "ok",
+        "file": "soho.layout.json",
+        "sha256": "f6bc31eed4388b5a9d107a8533f52d58bb75ca628d8238762e788c9427dd5d6a",
+        "variant": "concept",
+        "variantStatus": "ok",
+        "overlay": "soho.concept.layout.json",
+        "overlaySha256": "e7f76df517c9596bff0e32de439a612abda039f26d7046f97e7b4414bd0cdc8a",
+        "props": 29,
+        "fx": 8
+      },
+      "lights": {
+        "profileActors": 5,
+        "envLights": 5,
+        "envLightsVisible": 0,
+        "conceptLights": 5,
+        "conceptLightsVisible": 5,
+        "heroLights": 12,
+        "heroLayersPerFigure": 2,
+        "sky": true,
+        "fog": false,
+        "exposure": true,
+        "ev100": 2.049999952316284
+      },
+      "heroLight": {
+        "on": true,
+        "signature": "11|90|0.55|p0|32/FFF0E0FF/22/32/2.5/60/42/2.2/0.5/0.1|12/B8D0FFFF/16/30/1/165/22/2/0.8/0|1.15|0.4|0.04|0"
+      },
+      "conceptPaste": {
+        "on": true,
+        "reason": "default",
+        "kind": "paste",
+        "status": "ok",
+        "parts": 5
+      },
+      "renderReference": false,
+      "renderWhyNot": "profilesSource"
+    }
+  },
+  "observedLiveFx": "2026.11.27-14.13.31 ARTPREVIEW envlayout fx map=soho fx=8 layoutFx=8 missingSystems=0 skippedMissing=0 skippedDisabled=0 skippedAnchor=0 skippedInsideMap=0 skippedLightRenderer=0 nearBand=2 gpuEmitters=0 nonDeterministic=0 particles=333 userSet=0 userMissing=0 mode=live still=0 reducedOff=0 reason=live",
+  "observedLivePaste": "2026.11.27-14.13.31 ARTPREVIEW concept-paste status=ok profile=soho-authored sheet=1 sea=0 lights=5 blobs=4 flows=1 seaFlow=0 flowFrozen=0 water=1 grade=aces-inverse gainLinear=0.3400 emissiveScale=1.0000(block) devignette=0.400 fit=(3.0302,2.8923,3.1758)^(1.0578,1.0701,1.0398) calib=0 camera=(-0.0,1342.2,1916.8) pitch=-55 yaw=-90 hfov=35 size=1920x1080 homography=identity rectA=(0.0,0.0,1920.0,1080.0) rectB=(-384.0,-216.0,2688.0,1512.0) cut=(467.67,310.67) lit=0 lumenGI=0 shadow=0"
+}

@@ -1,0 +1,644 @@
+{
+  "schema": "unmatched.soho-assistant-polish/1",
+  "pass": "second-artistic-polish",
+  "worktreeRoot": "C:/tmp/wt-soho-unreal-assistant",
+  "projectPath": "C:/tmp/wt-soho-unreal-assistant/unreal/Unmatched/Unmatched.uproject",
+  "baseFirstPassCommit": "1d05bf24a",
+  "boardId": "cc92745cc858c94223a24c9be",
+  "profileId": "soho-authored",
+  "lightProfileId": "soho-night",
+  "finalLevel": "/Game/EnvMaps/Soho/L_Soho_Final",
+  "startedAt": "2026-11-27T18:58:06+05:00",
+  "completedAt": "2026-11-27T19:18:10+05:00",
+  "sourcesAndVersions": {
+    "unrealEngineVersion": "5.9.0-60738873+++UE5+Release-5.9",
+    "assistantRole": "Unreal Editor Assistant (Google Antigravity)",
+    "firstBenchEvidence": "docs/art-pipeline/evidence/soho-unreal-assistant-2026-11-27/first-bench/",
+    "authorGraphReadOnly": "docs/art-pipeline/map-kits/soho/soho.graph.json",
+    "polyHavenCC0Candidates": {
+      "modular_factory_facade": "scraped-data/derived/maps/soho/candidates/polyhaven/modular_factory_facade/soho_facade_subset_1k.gltf",
+      "modular_wooden_pier": "scraped-data/derived/maps/soho/candidates/polyhaven/modular_wooden_pier/modular_wooden_pier_1k.gltf",
+      "pavement_05": "scraped-data/derived/maps/soho/candidates/polyhaven/pavement_05/pavement_05_2k.gltf",
+      "street_lamp_01": "scraped-data/derived/maps/soho/candidates/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+      "street_lamp_02": "scraped-data/derived/maps/soho/candidates/polyhaven/street_lamp_02/street_lamp_02_1k.gltf"
+    },
+    "artHubVerifiedCandidates": [
+      "/Game/EnvKit/Soho/SM_Env_SohoPillarBox",
+      "/Game/EnvKit/Soho/SM_Env_SohoThamesRowboat"
+    ],
+    "scripts": {
+      "assetGenerator": "tools/art/map_surface/build_soho_polish_assets.py",
+      "ueImportAndMaterials": "tools/art/map_surface/ue_soho_polish_import.py",
+      "ueLevelBuilder": "tools/art/map_surface/ue_build_soho_level.py"
+    },
+    "generatedPlatesSha256": {
+      "T_Soho_ConceptPlateB.png": {
+        "path": "scraped-data/derived/maps/soho/T_Soho_ConceptPlateB.png",
+        "size": [8064, 4536],
+        "sha256": "6c83c6de9823ccebcc9742905647b396757f422993742740212ab6a0a6c81c7f"
+      },
+      "T_Soho_ConceptAnim.png": {
+        "path": "scraped-data/derived/maps/soho/T_Soho_ConceptAnim.png",
+        "size": [2688, 1512],
+        "sha256": "7ea39bbf69e2c75d994e0631678b28676b572257edbc6f6bf6693ac527c61332"
+      },
+      "T_Soho_ConceptWater.png": {
+        "path": "scraped-data/derived/maps/soho/T_Soho_ConceptWater.png",
+        "size": [2688, 1512],
+        "sha256": "443dcf0d82e552773cfceed1c0d3f8cbed6240b37ba99c3d735935c079f2a2d5"
+      }
+    }
+  },
+  "artisticFixesApplied": [
+    "Replaced detached angled corner facades (ph-facade-door-w, ph-facade-win-e, ph-facade-win-e-glass) with enclosed pitched-slate-roof Victorian corner warehouse masses (SM_Env_SohoWarehouseCornerW and SM_Env_SohoWarehouseCornerE) using verified Poly Haven brick/trim/window/planks/pavement PBR materials.",
+    "Grounded flanking side brick walls (sidewall-w/e) and wrought-iron fences (iron-fence-w/e) by adding continuous brick/curb return connectors (SM_Env_SohoFlankCurbWall), raised granite street sidewalks with beveled curbstones (SM_Env_SohoSidewalkCurb), embankment granite parapet returns (SM_Env_SohoEmbankmentParapet), and matching painted granite sidewalks/curbs/gutters on the 8064x4536 ConceptPlateB.",
+    "Softened harsh specular/albedo glare on warehouse brick/trim/sidewalks (modular_factory_facade_brick SpecularFactor=0.18 BaseColorFactor=[0.42,0.39,0.37], trim_01 SpecularFactor=0.20 BaseColorFactor=[0.48,0.47,0.46], pavement_05 SpecularFactor=0.18 BaseColorFactor=[0.24,0.26,0.29]), lowered northern gas-lamp intensity slightly (36/32 cd) and pulled lamps slightly south of wall faces, balanced M_Soho_WarmWindowGlow emissive ([2.4,1.15,0.32]) and awning canvas values, and tuned MI_Env_SohoPillarBox (RoughnessMin=0.72, RoughnessMax=0.94, Saturation=0.85, ValueLift=-0.14) to eliminate pink/magenta crown gloss while keeping crisp red cast-iron form.",
+    "Closed the 17.3 UU south embankment-to-pier gap by adding SM_Env_SohoWharfBridge (world Y=[299,336], strictly outside MapHalf.Y=288.67) and advancing wharf-pier-main (loc=[0,326,-74], Y=[313.93,412.43]), wharf-pier-ext (loc=[0,408,-76]), and wharf-pilings-w (loc=[-98,492,-76], yaw=180, Y=[322.8,396.7]) while keeping Thames ripples, pier spray mist, warehouse chimney smoke, and flickering gas lamps active.",
+    "Fixed BGRA vs RGBA color ordering bug in ue_build_soho_level.py hex_to_srgb_color/hex_to_linear_color so standalone L_Soho_Final matches S08Arena warm amber gas lamps and cool blue quay lamp 1:1."
+  ],
+  "configFilesUpdated": [
+    "unreal/Unmatched/Config/ArtBoards/EnvLayouts/soho.layout.json",
+    "unreal/Unmatched/Config/ArtBoards/EnvLayouts/soho.concept.layout.json",
+    "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json"
+  ],
+  "changedAndResavedSohoPackages": [
+    {
+      "status": "new",
+      "packageName": "/Game/EnvMaps/Soho/L_Soho_Final",
+      "assetName": "L_Soho_Final",
+      "assetClass": "World",
+      "dependencies": [
+        "/Engine/BasicShapes/Cube",
+        "/Engine/BasicShapes/Plane",
+        "/Game/EnvKit/FX/NS_Env_FallsSpray",
+        "/Game/EnvKit/FX/NS_Env_FireSmoke",
+        "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+        "/Game/EnvKit/FX/NS_Env_LanternFlame",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoChimneyStack/StaticMeshes/SM_Env_SohoChimneyStack",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoEmbankmentParapet/StaticMeshes/SM_Env_SohoEmbankmentParapet",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoFlankCurbWall/StaticMeshes/SM_Env_SohoFlankCurbWall",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoIronFence/StaticMeshes/SM_Env_SohoIronFence",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoMarketAwning/StaticMeshes/SM_Env_SohoMarketAwning",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoSidewalkCurb/StaticMeshes/SM_Env_SohoSidewalkCurb",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerE/StaticMeshes/SM_Env_SohoWarehouseCornerE",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerW/StaticMeshes/SM_Env_SohoWarehouseCornerW",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseNorth/StaticMeshes/SM_Env_SohoWarehouseNorth",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseSideWall/StaticMeshes/SM_Env_SohoWarehouseSideWall",
+        "/Game/EnvKit/Soho/Arch/SM_Env_SohoWharfBridge/StaticMeshes/SM_Env_SohoWharfBridge",
+        "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/StaticMeshes/modular_wooden_pier_poles",
+        "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/StaticMeshes/modular_wooden_pier_section_01",
+        "/Game/EnvKit/Soho/PolyHaven/street_lamp_01/street_lamp_01_1k/StaticMeshes/SM_PH_StreetLamp01",
+        "/Game/EnvKit/Soho/PolyHaven/street_lamp_02/street_lamp_02_1k/StaticMeshes/SM_PH_StreetLamp02",
+        "/Game/EnvKit/Soho/SM_Env_SohoPillarBox",
+        "/Game/EnvKit/Soho/SM_Env_SohoThamesRowboat",
+        "/Game/EnvMaps/M_MapFrameWood",
+        "/Game/EnvMaps/Soho/ConceptPaste/MI_Soho_ConceptPaste_Preview",
+        "/Game/EnvMaps/Soho/ConceptPaste/SM_Soho_ConceptSheet/StaticMeshes/SM_Soho_ConceptSheet",
+        "/Game/EnvMaps/Soho/MI_Soho_MapBoard",
+        "/Game/S08/Render/TC_S08_AmbientDome",
+        "/Script/NavigationSystem",
+        "/Script/Niagara"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerW/StaticMeshes/SM_Env_SohoWarehouseCornerW",
+      "assetName": "SM_Env_SohoWarehouseCornerW",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [212.0, 140.0, 202.0],
+      "dependencies": [
+        "/Game/EnvKit/Soho/Materials/M_Soho_SootyTerracotta",
+        "/Game/EnvKit/Soho/Materials/M_Soho_WarmWindowGlow",
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetCastIron",
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetSlateRoof",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_brick",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_windows",
+        "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/Materials/modular_wooden_pier_planks",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerE/StaticMeshes/SM_Env_SohoWarehouseCornerE",
+      "assetName": "SM_Env_SohoWarehouseCornerE",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [212.0, 140.0, 204.0],
+      "dependencies": [
+        "/Game/EnvKit/Soho/Materials/M_Soho_SootyTerracotta",
+        "/Game/EnvKit/Soho/Materials/M_Soho_WarmWindowGlow",
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetSlateRoof",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_brick",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_windows",
+        "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/Materials/modular_wooden_pier_planks",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoFlankCurbWall/StaticMeshes/SM_Env_SohoFlankCurbWall",
+      "assetName": "SM_Env_SohoFlankCurbWall",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [166.0, 44.0, 74.0],
+      "dependencies": [
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetCastIron",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_brick",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoSidewalkCurb/StaticMeshes/SM_Env_SohoSidewalkCurb",
+      "assetName": "SM_Env_SohoSidewalkCurb",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [268.0, 76.0, 28.0],
+      "dependencies": [
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetCastIron",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoEmbankmentParapet/StaticMeshes/SM_Env_SohoEmbankmentParapet",
+      "assetName": "SM_Env_SohoEmbankmentParapet",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [168.0, 52.0, 56.0],
+      "dependencies": [
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "new",
+      "packageName": "/Game/EnvKit/Soho/Arch/SM_Env_SohoWharfBridge/StaticMeshes/SM_Env_SohoWharfBridge",
+      "assetName": "SM_Env_SohoWharfBridge",
+      "assetClass": "StaticMesh",
+      "boundsSizeUU": [160.0, 37.0, 23.5],
+      "dependencies": [
+        "/Game/EnvKit/Soho/Materials/M_Soho_WetCastIron",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+        "/Game/EnvKit/Soho/PolyHaven/modular_wooden_pier/modular_wooden_pier_1k/Materials/modular_wooden_pier_planks",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05"
+      ]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB",
+      "assetName": "T_Soho_ConceptPlateB",
+      "assetClass": "Texture2D",
+      "dependencies": ["/Script/InterchangeEngine"]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptAnim",
+      "assetName": "T_Soho_ConceptAnim",
+      "assetClass": "Texture2D",
+      "dependencies": ["/Script/InterchangeEngine"]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater",
+      "assetName": "T_Soho_ConceptWater",
+      "assetClass": "Texture2D",
+      "dependencies": ["/Script/InterchangeEngine"]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvMaps/Soho/ConceptPaste/MI_Soho_ConceptPaste_Preview",
+      "assetName": "MI_Soho_ConceptPaste_Preview",
+      "assetClass": "MaterialInstanceConstant",
+      "dependencies": [
+        "/Game/EnvMaps/ConceptPaste/MI_ConceptPaste_Anim",
+        "/Game/EnvMaps/ConceptPaste/T_ConceptPaste_Noise",
+        "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptAnim",
+        "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB",
+        "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater"
+      ]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/MI_Env_SohoPillarBox",
+      "assetName": "MI_Env_SohoPillarBox",
+      "assetClass": "MaterialInstanceConstant",
+      "dependencies": [
+        "/Game/EnvKit/Soho/T_Env_SohoPillarBox_BC",
+        "/Game/EnvKit/Soho/T_Env_SohoPillarBox_N",
+        "/Game/EnvKit/Soho/T_Env_SohoPillarBox_ORM",
+        "/Game/UM/Materials/M_UM_Figure",
+        "/Game/UM/Materials/Textures/T_UM_Mask_Black"
+      ]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/Materials/M_Soho_WarmWindowGlow",
+      "assetName": "M_Soho_WarmWindowGlow",
+      "assetClass": "Material",
+      "dependencies": []
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/Materials/M_Soho_GasLampBulb",
+      "assetName": "M_Soho_GasLampBulb",
+      "assetClass": "Material",
+      "dependencies": []
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/Materials/M_Soho_AwningBurgundy",
+      "assetName": "M_Soho_AwningBurgundy",
+      "assetClass": "Material",
+      "dependencies": []
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/Materials/M_Soho_AwningCream",
+      "assetName": "M_Soho_AwningCream",
+      "assetClass": "Material",
+      "dependencies": []
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_brick",
+      "assetName": "modular_factory_facade_brick",
+      "assetClass": "MaterialInstanceConstant",
+      "dependencies": [
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_brick_diff",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_brick_nor_gl",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_brick_rough",
+        "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS"
+      ]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Materials/modular_factory_facade_trim_01",
+      "assetName": "modular_factory_facade_trim_01",
+      "assetClass": "MaterialInstanceConstant",
+      "dependencies": [
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_trim_01_diff",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_trim_01_nor_gl",
+        "/Game/EnvKit/Soho/PolyHaven/modular_factory_facade/soho_facade_subset_1k/Textures/modular_factory_facade_trim_01_rough",
+        "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS"
+      ]
+    },
+    {
+      "status": "updated",
+      "packageName": "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Materials/pavement_05",
+      "assetName": "pavement_05",
+      "assetClass": "MaterialInstanceConstant",
+      "dependencies": [
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Textures/pavement_05_diff",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Textures/pavement_05_nor_gl",
+        "/Game/EnvKit/Soho/PolyHaven/pavement_05/pavement_05_2k/Textures/pavement_05_rough",
+        "/InterchangeAssets/gltf/MaterialInstances/MI_Default_Opaque_DS"
+      ]
+    }
+  ],
+  "mcpCalls": [
+    {
+      "category": "import",
+      "tool": "EditorToolset.StaticMeshToolset.ImportFile",
+      "arguments": {
+        "folderPath": "/Game/EnvKit/Soho/Arch",
+        "assetName": "SM_Env_SohoWarehouseCornerW",
+        "sourceFile": "C:/tmp/wt-soho-unreal-assistant/scraped-data/derived/maps/soho/generated_meshes/SM_Env_SohoWarehouseCornerW.gltf",
+        "bImportMaterials": false,
+        "bImportTextures": false,
+        "bCombineMeshes": true,
+        "bReplaceExisting": true,
+        "bSave": true
+      },
+      "modifiedObject": "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerW/StaticMeshes/SM_Env_SohoWarehouseCornerW.SM_Env_SohoWarehouseCornerW",
+      "observedResult": "[{\"refPath\": \"/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerW/StaticMeshes/SM_Env_SohoWarehouseCornerW.SM_Env_SohoWarehouseCornerW\"}] (bounds 212x140x202 UU, base_z=0.0, 9 slots bound to Poly Haven + Soho PBR materials)"
+    },
+    {
+      "category": "material",
+      "tool": "EditorToolset.MaterialInstanceToolset.SetScalarParameter",
+      "arguments": {
+        "instance": {"refPath": "/Game/EnvKit/Soho/MI_Env_SohoPillarBox.MI_Env_SohoPillarBox"},
+        "name": "RoughnessMin",
+        "value": 0.72
+      },
+      "modifiedObject": "/Game/EnvKit/Soho/MI_Env_SohoPillarBox.MI_Env_SohoPillarBox",
+      "observedResult": "returnValue=null (success); post-reload verification confirmed RoughnessMin=0.72, RoughnessMax=0.94, Saturation=0.85, ValueLift=-0.14"
+    },
+    {
+      "category": "texture-verify",
+      "tool": "EditorToolset.TextureToolset.GetSize",
+      "arguments": {
+        "texture": {"refPath": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB.T_Soho_ConceptPlateB"}
+      },
+      "modifiedObject": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB.T_Soho_ConceptPlateB",
+      "observedResult": "{\"x\": 8064, \"y\": 4536}"
+    },
+    {
+      "category": "level-create",
+      "tool": "EditorToolset.LevelToolset.CreateLevel",
+      "arguments": {
+        "levelPath": "/Game/EnvMaps/Soho/L_Soho_Final",
+        "bWorldPartition": false
+      },
+      "modifiedObject": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final",
+      "observedResult": "returnValue=null (created and opened empty non-partitioned level /Game/EnvMaps/Soho/L_Soho_Final)"
+    },
+    {
+      "category": "placement",
+      "tool": "EditorToolset.LevelToolset.AddToSceneFromAsset",
+      "arguments": {
+        "assetPath": "/Game/EnvKit/Soho/Arch/SM_Env_SohoWarehouseCornerW/StaticMeshes/SM_Env_SohoWarehouseCornerW.SM_Env_SohoWarehouseCornerW",
+        "name": "SohoProp_warehouse-corner-w",
+        "xform": {
+          "translation": {"x": -548, "y": -422, "z": -3},
+          "rotation": {"pitch": 0, "yaw": 0, "roll": 0},
+          "scale3D": {"x": 0.94, "y": 0.94, "z": 0.94}
+        }
+      },
+      "modifiedObject": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final:PersistentLevel.StaticMeshActor_0",
+      "observedResult": "{\"refPath\": \"/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final:PersistentLevel.StaticMeshActor_0\"}; post-reload bounds [-647.64,-487.8,-3.0]..[-448.36,-356.2,186.88], intrusion=false"
+    },
+    {
+      "category": "lighting",
+      "tool": "EditorToolset.LevelToolset.AddToSceneFromClass + EditorToolset.ObjectToolset.SetProperties",
+      "arguments": {
+        "spawn": {
+          "actorType": {"refPath": "/Script/Engine.PointLight"},
+          "name": "SohoLight_lamp-market-north",
+          "xform": {"translation": {"x": -85, "y": -338, "z": 102}, "rotation": {"pitch": 0, "yaw": 0, "roll": 0}, "scale3D": {"x": 1, "y": 1, "z": 1}}
+        },
+        "setProperties": {
+          "instance": {"refPath": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final:PersistentLevel.PointLight_0.LightComponent0"},
+          "values": "{\"Mobility\": \"Movable\", \"IntensityUnits\": \"Candelas\", \"Intensity\": 36.0, \"AttenuationRadius\": 440.0, \"CastShadows\": false, \"LightColor\": {\"R\": 255, \"G\": 170, \"B\": 74, \"A\": 255}}"
+        }
+      },
+      "modifiedObject": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final:PersistentLevel.PointLight_0.LightComponent0",
+      "observedResult": "spawn returned PointLight_0; SetProperties returned true; post-reload confirmed loc=[-85,-338,102], intensityCd=36.0, radius=440.0, castShadows=false, units=CANDELAS"
+    },
+    {
+      "category": "reload-verify",
+      "tool": "EditorToolset.LevelToolset.LoadLevel",
+      "arguments": {
+        "levelPath": "/Game/EnvMaps/Soho/L_Soho_Final",
+        "unsavedChangesPolicy": "Fail"
+      },
+      "modifiedObject": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final",
+      "observedResult": "returnValue=null (reloaded cleanly with zero unsaved map changes; 56 actors verified: 29/29 props, 5/5 local lights + 1 cool profile point, 8/8 FX, 0 intrusions, 0 missing anchors)"
+    },
+    {
+      "category": "visual-capture",
+      "tool": "SceneCaptureToolset.SceneCaptureToolset.Capture",
+      "arguments": {
+        "world": {"refPath": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final"},
+        "mode": "Lit",
+        "options": {"width": 1280, "height": 720, "screenPercentage": 1.0, "visualizationSubMode": ""},
+        "views": ["K1 (dist=2340.195, focus=[0,0,0], fov=35)", "K2x1p6 (dist=1462.62, focus=[-375.67,0,0], fov=35)", "K2x2p5 (dist=936.08, focus=[-375.67,0,0], fov=35)"]
+      },
+      "modifiedObject": "C:/tmp/wt-soho-unreal-assistant/unreal/Unmatched/Saved/EnvMaps/soho-polish-final-{K1,K2x1p6,K2x2p5}.png",
+      "observedResult": "3 Lit 1280x720 captures saved with 0 warnings; visual inspection confirmed enclosed corner warehouses, grounded sidewalks/walls/parapets, softened brick/pillar-box glare, warm gaslight vs cool Thames contrast, and seamless wharf pier"
+    }
+  ],
+  "envLayoutIntegrity": {
+    "propsDeclared": 29,
+    "propsActual": 29,
+    "missingMeshes": 0,
+    "pivotsInsideMap": 0,
+    "intrusions": 0,
+    "outsideTray": 0,
+    "lightsDeclared": 5,
+    "lightsActual": 5,
+    "profileCoolPoints": 1,
+    "totalPointLights": 6,
+    "pointLightBudgetMax": 6,
+    "allPointLightsShadowless": true,
+    "fxDeclared": 8,
+    "fxActual": 8,
+    "missingAnchors": 0,
+    "fxInsideMap": 0
+  },
+  "anchorsAndFxVerification": [
+    {
+      "id": "flame-lamp-east",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame.NS_Env_LanternFlame",
+      "anchor": "lamp-east-gate",
+      "anchorResolved": true,
+      "expectedWorldLoc": [528.0, 22.0, 114.0],
+      "actualWorldLoc": [528.0, 22.0, 114.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "flame-lamp-west",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame.NS_Env_LanternFlame",
+      "anchor": "lamp-west-street",
+      "anchorResolved": true,
+      "expectedWorldLoc": [-524.0, -48.0, 100.0],
+      "actualWorldLoc": [-524.0, -48.0, 100.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "flame-lamp-quay",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame.NS_Env_LanternFlame",
+      "anchor": "lamp-quay-sw",
+      "anchorResolved": true,
+      "expectedWorldLoc": [-165.0, 355.0, 93.0],
+      "actualWorldLoc": [-165.0, 355.0, 93.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "flame-lamp-market",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_LanternFlame.NS_Env_LanternFlame",
+      "anchor": "lamp-wall-market-n",
+      "anchorResolved": true,
+      "expectedWorldLoc": [-58.0, -373.0, 110.0],
+      "actualWorldLoc": [-58.0, -373.0, 110.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "smoke-chimney-c",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_FireSmoke",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_FireSmoke.NS_Env_FireSmoke",
+      "anchor": "chimney-warehouse-c",
+      "anchorResolved": true,
+      "expectedWorldLoc": [68.0, -482.0, 224.0],
+      "actualWorldLoc": [68.0, -482.0, 224.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "smoke-chimney-nw",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_FireSmoke",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_FireSmoke.NS_Env_FireSmoke",
+      "anchor": "chimney-warehouse-nw",
+      "anchorResolved": true,
+      "expectedWorldLoc": [-345.0, -460.0, 208.0],
+      "actualWorldLoc": [-345.0, -460.0, 208.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "wharf-water-mist",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_FallsSpray.NS_Env_FallsSpray",
+      "anchor": null,
+      "anchorResolved": true,
+      "expectedWorldLoc": [8.0, 386.0, 4.0],
+      "actualWorldLoc": [8.0, 386.0, 4.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    },
+    {
+      "id": "market-gas-motes",
+      "declaredSystem": "/Game/EnvKit/FX/NS_Env_FirefliesDot",
+      "actualSystem": "/Game/EnvKit/FX/NS_Env_FirefliesDot.NS_Env_FirefliesDot",
+      "anchor": null,
+      "anchorResolved": true,
+      "expectedWorldLoc": [-38.0, -342.0, 42.0],
+      "actualWorldLoc": [-38.0, -342.0, 42.0],
+      "locDeltaUU": 0.0,
+      "outsideMap": true,
+      "autoActivate": true
+    }
+  ],
+  "t4AndT5": {
+    "T4": {
+      "method": "Re-rendered own T_Soho_ConceptPlateB directly at 8064x4536 (3x of rectB 2688x1512) without shifting rectB [-384,-216,2688,1512] or identity homography",
+      "firstBenchBaseline5376x3024": {
+        "K1_min": 1.99989,
+        "K2x1p6_min": 1.13064,
+        "K2x2p5_min": 0.70841,
+        "K2x2p5_pixelsUnder0p8": 152317
+      },
+      "polish8064x4536": {
+        "resolution": [8064, 4536],
+        "texelsPerC0Px": [3.0, 3.0],
+        "exactScaledFromFirstBench": {
+          "K1_min": 2.99984,
+          "K2x1p6_min": 1.69596,
+          "K2x2p5_min": 1.06262
+        },
+        "analyticalBand300Px": {
+          "K1": {"minimum": 3.0002, "p05": 3.00021, "median": 3.00024, "pixelsUnderThreshold0p8": 0},
+          "K2x1p6": {"minimum": 1.75574, "p05": 1.77096, "median": 1.91589, "pixelsUnderThreshold0p8": 0},
+          "K2x2p5": {"minimum": 1.08352, "p05": 1.09528, "median": 1.21251, "pixelsUnderThreshold0p8": 0}
+        },
+        "threshold": 0.8,
+        "pass": true
+      },
+      "ueTextureAndCookVerification": {
+        "asset": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB.T_Soho_ConceptPlateB",
+        "runtimeSizeX": 8064,
+        "runtimeSizeY": 4536,
+        "fitsWithin8192HardwareLimit": true,
+        "multipleOf4ForBC7": true,
+        "compression": "TC_BC7",
+        "srgb": true,
+        "addressXY": ["TA_CLAMP", "TA_CLAMP"],
+        "lodGroup": "TEXTUREGROUP_WORLD",
+        "maxTextureSizeOverride": 0,
+        "lodBias": 0,
+        "windowsDeviceProfileWorldMaxLODSize": 16384,
+        "projectIniClampOverrides": "None (DefaultEngine.ini and DefaultScalability.ini do not clamp TEXTUREGROUP_World below 16384; /Game/EnvMaps is in DirectoriesToAlwaysCook)"
+      }
+    },
+    "T5": {
+      "backdropMode": "paste",
+      "lit3dRecommended": false,
+      "k2x1p6SharedZoneGroundBoundsWorld": {"x": [-904.9, 153.5], "y": [-367.6, 278.9]},
+      "k2x1p6TopC0Y": 185.38,
+      "k2x1p6BottomC0Y": 863.16,
+      "paintedSkylineMaxC0Y": 120.0,
+      "skylineClearanceNorthOfK2x1p6Px": 65.38,
+      "maxPaintedShiftInSharedZonePx": 0.0,
+      "thresholdPx": 6.0,
+      "pass": true,
+      "detailPositions": [
+        {"id": "west-sidewalk-curb", "kind": "painted-ground", "world": [-510.0, -45.0, -6.0], "c0Px": [305.01, 497.08], "k1Px": [305.06, 497.08], "k2x1p6Px": [686.12, 471.86], "inSharedK1K2": true, "shiftPx": 0.0},
+        {"id": "west-alley-threshold", "kind": "painted-ground", "world": [-520.0, -210.0, -6.0], "c0Px": [317.8, 331.8], "k1Px": [317.85, 331.82], "k2x1p6Px": [683.27, 216.77], "inSharedK1K2": true, "shiftPx": 0.0},
+        {"id": "sw-curb-corner", "kind": "painted-ground", "world": [-510.0, 195.0, -6.0], "c0Px": [264.63, 762.49], "k1Px": [264.69, 762.47], "k2x1p6Px": [658.31, 906.48], "inSharedK1K2": true, "shiftPx": 0.0},
+        {"id": "north-market-curb", "kind": "painted-ground", "world": [-95.0, -332.0, -6.0], "c0Px": [845.91, 217.53], "k1Px": [845.92, 217.56], "k2x1p6Px": [1475.43, 46.89], "inSharedK1K2": true, "shiftPx": 0.0}
+      ],
+      "real3DTallObjectsInSharedZone": [
+        "warehouse-corner-w (SM_Env_SohoWarehouseCornerW)",
+        "warehouse-nw (SM_Env_SohoWarehouseNorth)",
+        "chimney-warehouse-nw (SM_Env_SohoChimneyStack)",
+        "sidewall-w (SM_Env_SohoWarehouseSideWall)",
+        "flank-link-nw (SM_Env_SohoFlankCurbWall)",
+        "pillar-box-west (SM_Env_SohoPillarBox)",
+        "lamp-west-street (SM_PH_StreetLamp01)"
+      ],
+      "note": "No tall painted objects exist inside the K1/K2x1.6 shared zone (painted skyline terminates at c0_y=120.0, 65.38 px north of K2x1.6 top edge 185.38). All tall roofs, chimneys, walls, and street furniture are real 3D StaticMeshes (0.0 px shift); ground paint lies on Z=-6 (0.0 px shift). Therefore paste mode satisfies T5 without requiring lit3d."
+    }
+  },
+  "preservationChecks": {
+    "gainLinearUnchanged": 0.34,
+    "heroLightUnchanged": false,
+    "heroLightScopeNote": "Updated ONLY soho-night.heroLight per Pass 2 T3 addendum authorization; all other profiles, field materials, masks, mapGrade, and L_Soho_Final remain preserved.",
+    "fieldMasksAndMaterialsUnchanged": true,
+    "sohoGraphAndBoardIdUnchanged": true,
+    "s08ArenaAndOtherMapsUnchanged": true,
+    "cppUnchanged": true,
+    "firstPassEvidenceUnchanged": true,
+    "gitCommittedByAssistant": false,
+    "cliChecks": {
+      "ue_concept_material_check": "CONCEPT-MATERIAL-RESULT ok mode=check (errors=[])",
+      "author_mapkit_boards_check": "soho: 29 spaces, 36 edges, graph valid"
+    }
+  },
+  "t3HeroLightAddendum": {
+    "updatedAt": "2026-11-27T19:22:30+05:00",
+    "reason": "First-pass T3 D4edge measured 1.0481 (K2x1.6) / 1.0390 (K2x2.5) on TabletopMetal miniatures (< 1.15 threshold). Orchestrator verified 32/12 lux with original cones/directions/colors/specularScale and litPedestal=false, achieving PASS on both K2 views.",
+    "modifiedFile": "unreal/Unmatched/Config/ArtBoards/S08ArtBoardProfiles.json",
+    "modifiedPointer": "/lightProfiles/soho-night/heroLight",
+    "before": {
+      "litPedestal": false,
+      "key": {"lux": 6.5, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1},
+      "rim": {"lux": 3.25, "colorSrgb": "#B8D0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.8}
+    },
+    "after": {
+      "litPedestal": false,
+      "key": {"lux": 32.0, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1},
+      "rim": {"lux": 12.0, "colorSrgb": "#B8D0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.8}
+    },
+    "orchestratorVerifiedMetrics": {
+      "D4edge_K2x1p6": 1.1899,
+      "D4edge_K2x2p5": 1.1811,
+      "D4edgeThreshold": 1.15,
+      "addedClippingPct_K2x1p6": 0.253,
+      "addedClippingPct_K2x2p5": 0.496,
+      "clippingThresholdPct": 0.5,
+      "pass": true
+    },
+    "parserValidation": "All fields match S08HeroLight::Parse allowlist and ranges (lux in (0,50], cones 0..80, radiusMul 1.05..4, specularScale 0..1, contactShadowLength 0..0.5, litPedestal=false)."
+  },
+  "runtimeOverlayFix": {
+    "updatedAt": "2026-11-27T19:22:30+05:00",
+    "file": "unreal/Unmatched/Config/ArtBoards/EnvLayouts/soho.concept.layout.json",
+    "issue": "Writing full unmatched.env-layout/1 schema into soho.concept.layout.json caused runtime S08EnvLayout to log overlay-invalid and disable paste.",
+    "fix": "Restored compact unmatched.env-layout-overlay/1 schema from 1d05bf24a (map='soho', variant='concept', boardId='cc92745cc858c94223a24c9be', props={}, fx={}); all 29 props and 8 FX remain in base soho.layout.json.",
+    "verifiedByOrchestratorLiveClient": "Restored paste with 29 props, 8 FX, and 5 conceptLights."
+  },
+  "reproductionCommands": [
+    "python -B C:/tmp/wt-soho-unreal-assistant/tools/art/map_surface/build_soho_polish_assets.py",
+    "# In Unreal Editor (via MCP StaticMeshToolset.ImportFile into /Game/EnvKit/Soho/Arch + execute_python):",
+    "#   import ue_soho_polish_import; ue_soho_polish_import.run()",
+    "#   import ue_build_soho_level; ue_build_soho_level.build_level(target_level='/Game/EnvMaps/Soho/L_Soho_Final')",
+    "python -B C:/tmp/wt-soho-unreal-assistant/tools/art/concept_paste/ue_concept_material.py --check",
+    "python -B C:/tmp/wt-soho-unreal-assistant/tools/art/map_surface/author_mapkit_boards.py --map soho --check"
+  ],
+  "handoffNoteForOrchestrator": "All Soho Pass 2 packages, configs, and L_Soho_Final are saved cleanly and verified post-reload. Ready for orchestrator git add -f/commit, fresh -Bench T1/T2/T3/T4/T5 capture, packaging, and match run."
+}

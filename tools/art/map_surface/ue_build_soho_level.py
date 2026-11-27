@@ -25,9 +25,19 @@ HALF_X = MAP_W * 0.5
 HALF_Y = MAP_H * 0.5
 
 
-def hex_to_srgb_color(code: str) -> u.Color:
+def hex_to_rgb_tuple(code: str) -> tuple[int, int, int]:
     c = code.lstrip("#")
-    return u.Color(int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), 255)
+    return int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
+
+
+def hex_to_linear_color(code: str) -> u.LinearColor:
+    r, g, b = hex_to_rgb_tuple(code)
+    return u.LinearColor(pow(r / 255.0, 2.2), pow(g / 255.0, 2.2), pow(b / 255.0, 2.2), 1.0)
+
+
+def hex_to_srgb_color(code: str) -> u.Color:
+    r, g, b = hex_to_rgb_tuple(code)
+    return u.Color(b=b, g=g, r=r, a=255)
 
 
 def linear_rgb(arr) -> u.LinearColor:
@@ -192,7 +202,7 @@ def spawn_niagara(label: str, sys_path: str, loc, yaw: float, scale: float, fold
     return actor
 
 
-def build_level(keep_existing_labels: set[str] | None = None):
+def build_level(keep_existing_labels: set[str] | None = None, target_level: str = LEVEL_PATH):
     keep_existing_labels = keep_existing_labels or set()
     profiles = json.loads(PROFILES_PATH.read_text(encoding="utf-8"))
     layout = json.loads(LAYOUT_PATH.read_text(encoding="utf-8"))
@@ -337,8 +347,7 @@ def build_level(keep_existing_labels: set[str] | None = None):
         if lbl in keep_existing_labels and find_actor_by_label(lbl) is not None:
             actors_summary.append({"label": lbl, "class": "PointLight", "role": "local-light-mcp-direct"})
             continue
-        c = hex_to_srgb_color(l["colorSrgb"])
-        lin = u.LinearColor(pow(c.r / 255.0, 2.2), pow(c.g / 255.0, 2.2), pow(c.b / 255.0, 2.2), 1.0)
+        lin = hex_to_linear_color(l["colorSrgb"])
         a_l = spawn_point_light(lbl, tuple(l["loc"]), lin, l["intensityCd"], l["radius"])
         actors_summary.append({"label": a_l.get_actor_label(), "class": "PointLight", "role": "local-gas-light"})
 
@@ -380,7 +389,7 @@ def build_level(keep_existing_labels: set[str] | None = None):
     lvl_sub = u.get_editor_subsystem(u.LevelEditorSubsystem)
     saved = lvl_sub.save_current_level()
     return {
-        "level": LEVEL_PATH,
+        "level": target_level,
         "saved": bool(saved),
         "actorCount": len(actors_summary),
         "actors": actors_summary,
