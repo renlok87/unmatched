@@ -1,0 +1,675 @@
+{
+  "schema": "unmatched.env-kit.build-report/1",
+  "runId": "20261127-p0-ue59",
+  "conventions": {
+    "normal": "DirectX; Blender export already flips the green channel"
+  },
+  "status": "technical-candidates",
+  "assets": {
+    "MK-BSK-DINING-TABLE": {
+      "key": "dining-table",
+      "ue": {
+        "folder": "/Game/EnvKit/Baskerville/",
+        "mesh": "SM_Env_BaskervilleDiningTable",
+        "material_instance": "MI_Env_BaskervilleDiningTable"
+      },
+      "fbx": {
+        "path": "export/SM_Env_BaskervilleDiningTable.fbx",
+        "sha256": "66089f664599d09547fa009662d07cd7354151fa659689b92aae6319e8ef28c2",
+        "bytes": 255468
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_BaskervilleDiningTable_BC.png",
+          "sha256": "896100027bf3eacc63b5bfe353d81e40653b023423126f3080792565166c19cc",
+          "bytes": 4774387,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_BaskervilleDiningTable_N.png",
+          "sha256": "bef3bb632cbe680d045942b9ebc36d1ae3bf7509307401dda479cff75692010d",
+          "bytes": 1882471,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_BaskervilleDiningTable_ORM.png",
+          "sha256": "51d17e466e51a08d0dc17da112bbeacbc434df05bf42c88d35aa2dbea21a336e",
+          "bytes": 2801856,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 24.0
+      },
+      "triangle_budget": 8000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 5010,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 20.292,
+          "Y_width": 51.022,
+          "Z_height": 24.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 698 in 48 loop(s): 11 zero-width crack(s), 37 hole(s) totalling 585.2 uu2 (largest 205.4 uu2, rim 173.1 uu, mean width 2.37 uu, at z 14 uu)",
+        "non-manifold edges 15",
+        "faces facing inward by ray escape 43 (0.3 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 187 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "isolated shells (gap > 0.5 uu) 2, off ground 2"
+      ],
+      "note": "Blender 5.2.2, 8 ракурсов: четыре ножки, дорожка лежит на столе. FBX прочитан, 5010 треугольников, высота 24 uu, pivot Z=0. Замечания геометрии: открытые границы, неманифолдные рёбра и два изолированных фрагмента. Сверить сетку под односторонним материалом перед переносом.",
+      "art_approved": false
+    },
+    "MK-BSK-LIBRARY-FIREPLACE": {
+      "key": "library-fireplace",
+      "ue": {
+        "folder": "/Game/EnvKit/Baskerville/",
+        "mesh": "SM_Env_BaskervilleLibraryFireplace",
+        "material_instance": "MI_Env_BaskervilleLibraryFireplace"
+      },
+      "fbx": {
+        "path": "export/SM_Env_BaskervilleLibraryFireplace.fbx",
+        "sha256": "a25f6548113557b478798af9653f777bf33c9ffb849714071d00187a2096631a",
+        "bytes": 243820
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_BaskervilleLibraryFireplace_BC.png",
+          "sha256": "b3d5a1ffc16f976c786dd26fccd80284614d729e05cffde0137a30d895edbbb7",
+          "bytes": 4547805,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_BaskervilleLibraryFireplace_N.png",
+          "sha256": "f9eda92de2b8c9504676061e9b64d39cf17b426545a937d3fc315f20b9e4e113",
+          "bytes": 2321463,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_BaskervilleLibraryFireplace_ORM.png",
+          "sha256": "65d2e5b5757b057df6ce68b46d111bb6ae0e5c6f38b41449f90a17ae92190c99",
+          "bytes": 3132086,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 45.0
+      },
+      "triangle_budget": 7000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 4763,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 20.9,
+          "Y_width": 56.967,
+          "Z_height": 45.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 739 in 78 loop(s): 5 zero-width crack(s), 73 hole(s) totalling 3221.9 uu2 (largest 1148.7 uu2, rim 187.1 uu, mean width 12.28 uu, at z 6 uu)",
+        "non-manifold edges 25",
+        "faces facing inward by ray escape 53 (2.5 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 56 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "isolated shells (gap > 0.5 uu) 27, off ground 27"
+      ],
+      "note": "Blender: проём открыт, решётка и поленья в топке. Выгружены 4K BC, normal и metallic/roughness.",
+      "art_approved": false
+    },
+    "MK-HEO-RUNE-STONE": {
+      "key": "rune-stone",
+      "ue": {
+        "folder": "/Game/EnvKit/Heorot/",
+        "mesh": "SM_Env_HeorotRuneStone",
+        "material_instance": "MI_Env_HeorotRuneStone"
+      },
+      "fbx": {
+        "path": "export/SM_Env_HeorotRuneStone.fbx",
+        "sha256": "2e9b0be2e0044e258f101ac33cce9a3138a75155dda22bd7016f612d813be762",
+        "bytes": 131196
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_HeorotRuneStone_BC.png",
+          "sha256": "d37c610ac99c144db243575587e5c035a39b926cc9f7dffb70aa38e6da7ebac6",
+          "bytes": 5405900,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_HeorotRuneStone_N.png",
+          "sha256": "062ef3b538c05a32e3b584cd2bf03c05a9fec8be9b1de0b07ee43c418482df4c",
+          "bytes": 5562739,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_HeorotRuneStone_ORM.png",
+          "sha256": "048de4bbe518177072f63079cb52f17b87b0c6ecbc9e132ce93648e775a1228f",
+          "bytes": 2619120,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 66.0
+      },
+      "triangle_budget": 4000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 3722,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 9.898,
+          "Y_width": 33.371,
+          "Z_height": 66.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 28 in 1 loop(s): 0 zero-width crack(s), 1 hole(s) totalling 175.3 uu2 (largest 175.3 uu2, rim 68.6 uu, mean width 5.11 uu, at z 0 uu)"
+      ],
+      "note": "Силуэт и плоскости читаются. Проверить красный пигмент и глубину резьбы на текстурном варианте.",
+      "art_approved": false
+    },
+    "MK-SHW-FALLEN-LOG": {
+      "key": "fallen-log",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodFallenLog",
+        "material_instance": "MI_Env_SherwoodFallenLog"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodFallenLog.fbx",
+        "sha256": "44199787aa8b30a47daf86ae6fb9763872d93e383a4ba51a76ad222ec2e4bcaa",
+        "bytes": 273468
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodFallenLog_BC.png",
+          "sha256": "ee34d825cc07d0802268a8a29a7be65c213c5cf4d199dce3a47b9889a94d48c3",
+          "bytes": 6298997,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodFallenLog_N.png",
+          "sha256": "a7813039dd5baf83267022ad49b89343764edce71edd916189ca1e58877858b3",
+          "bytes": 5156422,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodFallenLog_ORM.png",
+          "sha256": "a5bc720cb92d416d462821b170f9d6b9d4a504e8d91d6c483c02e9a0451b0a72",
+          "bytes": 3227920,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 30.0
+      },
+      "triangle_budget": 7000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 4986,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 35.418,
+          "Y_width": 81.554,
+          "Z_height": 30.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 835 in 74 loop(s): 2 zero-width crack(s), 72 hole(s) totalling 248.8 uu2 (largest 22.5 uu2, rim 18.5 uu, mean width 2.43 uu, at z 4 uu)",
+        "non-manifold edges 5",
+        "faces facing inward by ray escape 201 (0.5 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 194 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "isolated shells (gap > 0.5 uu) 36, off ground 35"
+      ],
+      "note": "Целое бревно с корнями, вход в ствол и отростки видны. Проверить цвет коры и мох.",
+      "art_approved": false
+    },
+    "MK-SHW-HOLLOW-STUMP": {
+      "key": "hollow-stump",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodHollowStump",
+        "material_instance": "MI_Env_SherwoodHollowStump"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodHollowStump.fbx",
+        "sha256": "2b1c60677398869df2f26b591558f9400ae399bf7e9cec9b535303048073fe81",
+        "bytes": 149708
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodHollowStump_BC.png",
+          "sha256": "8c4e1e84bf9c734b6862eda75bc9b358307eb804bdb0c8c7380a4f0e2c1fae54",
+          "bytes": 5624085,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodHollowStump_N.png",
+          "sha256": "3e1277e2a3518609b25a1245fb4d3f9eda99463a198619de483a2b3025f04ba5",
+          "bytes": 3904726,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodHollowStump_ORM.png",
+          "sha256": "e67f1c8754dee1ae96d63434a17facf90b647d46e85af914c87af62d1da172a1",
+          "bytes": 3098812,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 36.0
+      },
+      "triangle_budget": 4000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 3772,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 60.552,
+          "Y_width": 57.712,
+          "Z_height": 36.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 242 in 26 loop(s): 0 zero-width crack(s), 26 hole(s) totalling 612.2 uu2 (largest 531.2 uu2, rim 100.7 uu, mean width 10.55 uu, at z 9 uu)",
+        "faces facing inward by ray escape 16 (2.0 % of area; one-sided material culls them from outside)",
+        "isolated shells (gap > 0.5 uu) 6, off ground 6"
+      ],
+      "note": "Видна открытая полость и сплошная внутренняя стенка. Проверить кору и грибы с текстурой.",
+      "art_approved": false
+    },
+    "MK-SHW-OUTLAW-CAMPFIRE": {
+      "key": "outlaw-campfire",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodOutlawCampfire",
+        "material_instance": "MI_Env_SherwoodOutlawCampfire"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodOutlawCampfire.fbx",
+        "sha256": "68a77d71d466765a67a8f71dff74904a79a4a9bd41bb8e5c5a2168948de2d1ea",
+        "bytes": 146316
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodOutlawCampfire_BC.png",
+          "sha256": "e5ba8df0c46e387a673ed04eb46386f88b331cec292a412cb4173229d8c8391c",
+          "bytes": 4479369,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodOutlawCampfire_N.png",
+          "sha256": "c53c2bfd964401e939b03aece368d9388144d3049f813fee047327547fa89668",
+          "bytes": 2503869,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodOutlawCampfire_ORM.png",
+          "sha256": "91d861789f82091f97901d51f10d52b0ed3e9d345a4afb1542ea56c4b77e138c",
+          "bytes": 3178657,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 24.0
+      },
+      "triangle_budget": 4000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 3766,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 26.744,
+          "Y_width": 26.613,
+          "Z_height": 24.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 260 in 31 loop(s): 0 zero-width crack(s), 31 hole(s) totalling 113.7 uu2 (largest 28.6 uu2, rim 55.7 uu, mean width 1.03 uu, at z 6 uu)",
+        "faces facing inward by ray escape 77 (2.5 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 11 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)"
+      ],
+      "note": "Кольцо, поленья и котёл читаются; окончательно проверить свободную горловину и цвет огня сверху.",
+      "art_approved": false
+    },
+    "MK-SOHO-PILLAR-BOX": {
+      "key": "pillar-box",
+      "ue": {
+        "folder": "/Game/EnvKit/Soho/",
+        "mesh": "SM_Env_SohoPillarBox",
+        "material_instance": "MI_Env_SohoPillarBox"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SohoPillarBox.fbx",
+        "sha256": "395a802f2e5561961027115550c7acc02427b5fb7a59426f0e8e7ffa5dcb44cd",
+        "bytes": 95564
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SohoPillarBox_BC.png",
+          "sha256": "ba18a8121601da8c5c03a27da01fed758e77c37cdc76316960f5ab9779422333",
+          "bytes": 4430873,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SohoPillarBox_N.png",
+          "sha256": "4611380087ca5f4d6f95fefb7a01217520956b78ea6c0cc740c1b173b4fd4589",
+          "bytes": 1287375,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SohoPillarBox_ORM.png",
+          "sha256": "c3526a283784683b18f64f4cc650d3ce5998d71ee1f6e0122928adec877b9dd9",
+          "bytes": 2700607,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 48.0
+      },
+      "triangle_budget": 2500,
+      "two_sided": false,
+      "readback": {
+        "triangles": 2210,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 21.503,
+          "Y_width": 18.548,
+          "Z_height": 48.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 80 in 11 loop(s): 1 zero-width crack(s), 10 hole(s) totalling 66.9 uu2 (largest 58.7 uu2, rim 32.8 uu, mean width 3.58 uu, at z 12 uu)",
+        "isolated shells (gap > 0.5 uu) 6, off ground 6"
+      ],
+      "note": "Лицевая щель, задние грани закрыты. Проверить краску и маску металличности.",
+      "art_approved": false
+    },
+    "MK-SOHO-THAMES-ROWBOAT": {
+      "key": "thames-rowboat",
+      "ue": {
+        "folder": "/Game/EnvKit/Soho/",
+        "mesh": "SM_Env_SohoThamesRowboat",
+        "material_instance": "MI_Env_SohoThamesRowboat"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SohoThamesRowboat.fbx",
+        "sha256": "179e0ff17b5282ef62626250cf5365a8963784cc431e84914f3423bdb7be2fdc",
+        "bytes": 201756
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SohoThamesRowboat_BC.png",
+          "sha256": "8a1d1139ce9aaf960c03d64d011c381f0f208281c3fb90f987fb7cf1de84d6aa",
+          "bytes": 4626796,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SohoThamesRowboat_N.png",
+          "sha256": "877f67cb81e999e0df56643a4db78381a80daabc18d7a6d53fa8f62a9ab63abf",
+          "bytes": 2409817,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SohoThamesRowboat_ORM.png",
+          "sha256": "95a3cea80ddf0f6580283000906d6bff841d85e36cad4a2072a5db2801cdca90",
+          "bytes": 3614268,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 24.0
+      },
+      "triangle_budget": 5000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 4021,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 47.478,
+          "Y_width": 56.275,
+          "Z_height": 24.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 655 in 29 loop(s): 6 zero-width crack(s), 23 hole(s) totalling 561.2 uu2 (largest 199.5 uu2, rim 585.5 uu, mean width 0.68 uu, at z 9 uu)",
+        "non-manifold edges 50",
+        "recalc winding disagreements 1366 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "isolated shells (gap > 0.5 uu) 8, off ground 8"
+      ],
+      "note": "Корпус целый, проём и вёсла читаются. Проверить масштаб носа и кормы после импорта.",
+      "art_approved": false
+    },
+    "MK-SHW-FERN-CLUSTER": {
+      "key": "fern-cluster",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodFernCluster",
+        "material_instance": "MI_Env_SherwoodFernCluster"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodFernCluster.fbx",
+        "sha256": "309ae3b5c67226c1d114b701e25d90caafe591f5678246545ced6d7ff24faed0",
+        "bytes": 244860
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodFernCluster_BC.png",
+          "sha256": "e93bba07bd36b0569c86f6ab7e98e6dee1fee586714dc5637b8c0023dd02332f",
+          "bytes": 5393763,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodFernCluster_N.png",
+          "sha256": "933ff998fdeae08e2d4da49b59f2a437228620c3f255f93fc63badfe1df27beb",
+          "bytes": 59506,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodFernCluster_ORM.png",
+          "sha256": "894f2acef58c64919fa10ebcf8b6968ec9b8d505281c6bd1c87821bb881e161f",
+          "bytes": 59564,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 24.0
+      },
+      "triangle_budget": 4000,
+      "two_sided": true,
+      "readback": {
+        "triangles": 3520,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 49.421,
+          "Y_width": 45.557,
+          "Z_height": 24.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 2244 in 187 loop(s): 0 zero-width crack(s), 187 hole(s) totalling 2256.1 uu2 (largest 25.0 uu2, rim 24.4 uu, mean width 2.05 uu, at z 12 uu)",
+        "faces facing inward by ray escape 711 (32.4 % of area; one-sided material culls them from outside)",
+        "open sheet faces seen from both sides 762 (17.9 % of area)",
+        "isolated shells (gap > 0.5 uu) 40, off ground 40"
+      ],
+      "note": "В Blender собрана новая сетка с 11 раздельными вайями. Требуется двусторонний материал листвы в UE.",
+      "art_approved": false
+    },
+    "MK-SHW-MAJOR-OAK": {
+      "key": "major-oak",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodMajorOak",
+        "material_instance": "MI_Env_SherwoodMajorOak"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodMajorOak.fbx",
+        "sha256": "33f8c11cd39203452621046918f9ef4b0b1456707282a600ea00d03a85912555",
+        "bytes": 769340
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodMajorOak_BC.png",
+          "sha256": "ad209a78302c46373b2323aecbd6ed3c2f40fbecfefa2bbccd63a6bc52f9f509",
+          "bytes": 5180627,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodMajorOak_N.png",
+          "sha256": "933ff998fdeae08e2d4da49b59f2a437228620c3f255f93fc63badfe1df27beb",
+          "bytes": 59506,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodMajorOak_ORM.png",
+          "sha256": "53c1eb31c3e4dd1a19ac93515d359760f74487d778494cdf9e75919d08620897",
+          "bytes": 59564,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 225.0
+      },
+      "triangle_budget": 12000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 11939,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 232.475,
+          "Y_width": 333.099,
+          "Z_height": 225.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 75 in 25 loop(s): 8 zero-width crack(s), 17 hole(s) totalling 22.5 uu2 (largest 6.1 uu2, rim 11.4 uu, mean width 1.07 uu, at z 211 uu)",
+        "faces facing inward by ray escape 53 (0.2 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 8 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "isolated shells (gap > 0.5 uu) 28, off ground 26",
+        "UV overlap between islands 1 px at 1024"
+      ],
+      "note": "Крона и развилка читаются после упрощения. Материал 2K с локальной палитрой и нейтральной нормалью.",
+      "art_approved": false
+    },
+    "MK-SHW-OAK-TREE": {
+      "key": "oak-tree",
+      "ue": {
+        "folder": "/Game/EnvKit/Sherwood/",
+        "mesh": "SM_Env_SherwoodOakTree",
+        "material_instance": "MI_Env_SherwoodOakTree"
+      },
+      "fbx": {
+        "path": "export/SM_Env_SherwoodOakTree.fbx",
+        "sha256": "0b8e51268408bfad76de2e72924f088aa070c26dddc9cfadd5089e80acdda9c8",
+        "bytes": 534940
+      },
+      "textures": {
+        "BC": {
+          "path": "export/T_Env_SherwoodOakTree_BC.png",
+          "sha256": "ad209a78302c46373b2323aecbd6ed3c2f40fbecfefa2bbccd63a6bc52f9f509",
+          "bytes": 5180627,
+          "colorspace": "sRGB"
+        },
+        "N": {
+          "path": "export/T_Env_SherwoodOakTree_N.png",
+          "sha256": "933ff998fdeae08e2d4da49b59f2a437228620c3f255f93fc63badfe1df27beb",
+          "bytes": 59506,
+          "colorspace": "Linear (Non-Color)"
+        },
+        "ORM": {
+          "path": "export/T_Env_SherwoodOakTree_ORM.png",
+          "sha256": "53c1eb31c3e4dd1a19ac93515d359760f74487d778494cdf9e75919d08620897",
+          "bytes": 59564,
+          "colorspace": "Linear (Non-Color)"
+        }
+      },
+      "target": {
+        "dimension": "height",
+        "uu": 150.0
+      },
+      "triangle_budget": 8000,
+      "two_sided": false,
+      "readback": {
+        "triangles": 7948,
+        "dimensions_uu_ue": {
+          "X_depth_front_back": 98.506,
+          "Y_width": 196.27,
+          "Z_height": 150.0
+        }
+      },
+      "checks_passed": true,
+      "findings": [
+        "open edges 48 in 16 loop(s): 10 zero-width crack(s), 6 hole(s) totalling 5.7 uu2 (largest 1.4 uu2, rim 5.6 uu, mean width 0.50 uu, at z 96 uu)",
+        "faces facing inward by ray escape 52 (0.3 % of area; one-sided material culls them from outside)",
+        "recalc winding disagreements 17 (bmesh on welded mesh; unreliable on open/non-manifold meshes, ray escape is the measure)",
+        "closed shells with negative volume (inside-out) 1",
+        "isolated shells (gap > 0.5 uu) 18, off ground 17",
+        "UV overlap between islands 7 px at 1024"
+      ],
+      "note": "Читается наклон ствола и плотная крона после упрощения. Материал 2K с локальной палитрой и нейтральной нормалью.",
+      "art_approved": false
+    }
+  },
+  "pending_geometry": [
+    {
+      "key": "hound-statue",
+      "assetId": "MK-BSK-HOUND-STATUE",
+      "board": "baskerville-manor",
+      "note": "Первый вариант: лишняя петля у основания хвоста видна сзади. Второй: прямоугольная подпорка у задних лап. Оба в Blender, текстуры не начислялись. Геометрия требует правки."
+    },
+    {
+      "key": "secret-bookcase-door",
+      "assetId": "MK-BSK-SECRET-BOOKCASE-DOOR",
+      "board": "baskerville-manor",
+      "note": "Blender, вид сзади: вместо глухой деревянной панели сломанные полки и длинные пересекающиеся грани. Требуется доработка."
+    },
+    {
+      "key": "tall-bookcase",
+      "assetId": "MK-BSK-TALL-BOOKCASE",
+      "board": "baskerville-manor",
+      "note": "Blender: плоскость задника читается. На фасаде пересекающиеся грани и деформация дверок нижнего яруса. Требуется доработка."
+    },
+    {
+      "key": "iron-brazier",
+      "assetId": "MK-HEO-IRON-BRAZIER",
+      "board": "heorot",
+      "note": "Пламя читается, но число ножек по ракурсам неоднозначно. Проверить снизу до текстурирования."
+    },
+    {
+      "key": "longship-prow",
+      "assetId": "MK-HEO-LONGSHIP-PROW",
+      "board": "heorot",
+      "note": "Сгенерирован корпус по всей длине с кормой. Планируется только носовая секция."
+    },
+    {
+      "key": "archery-target",
+      "assetId": "MK-SHW-ARCHERY-TARGET",
+      "board": "sherwood-forest",
+      "note": "Кольца и выступы на тыльной стороне, проволочные артефакты возле A-рамы. Доработка сетки."
+    },
+    {
+      "key": "lean-to-shelter",
+      "assetId": "MK-SHW-LEAN-TO-SHELTER",
+      "board": "sherwood-forest",
+      "note": "Пол и лежанка читаются. Просвет с тыла и неоднородный тент требуют проверки односторонним материалом."
+    },
+    {
+      "key": "hansom-cab",
+      "assetId": "MK-SOHO-HANSOM-CAB",
+      "board": "soho",
+      "note": "Два колеса и оглобли. На фасаде и боковых панелях видны пересекающиеся грани и тёмные провалы."
+    }
+  ]
+}
