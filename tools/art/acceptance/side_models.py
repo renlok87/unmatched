@@ -35,7 +35,8 @@ OPUS = "Opus xhigh"                            # первый приёмщик (
 OPUS_HIGH = "Opus high"                        # второй приёмщик «другим профилем» (с 2026-10-21)
 SOL = "Sol 6.1 xhigh"
 ZCODE_FLASH = "Z-Code GLM-5.3-Flash"
-PROFILES = (OPUS, OPUS_HIGH, SOL, ZCODE_FLASH)  # enum acceptor.profile полной схемы карточки
+CODEX_INDEPENDENT = "Codex independent"        # отдельная сессия Codex для приёмки концептов
+PROFILES = (OPUS, OPUS_HIGH, SOL, ZCODE_FLASH, CODEX_INDEPENDENT)
 RETIRED_PROFILES = {SOL: RETIRED_ON,           # профиль → последний день, которым датируется его карточка
                     ZCODE_FLASH: "2026-10-21"}
 FIRST = OPUS

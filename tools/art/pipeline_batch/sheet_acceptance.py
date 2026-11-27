@@ -4,6 +4,10 @@
 `codex exec` больше не запускается. Команды прежней полосы Sol (accept, all, probe) и `--acceptor sol` падают с кодом 2
 и причиной; `--acceptor zcode` («Z-Code GLM-5.3-Flash») — тоже код 2: снят с приёмки 2026-10-21, калибровка не
 пройдена (tools/art/acceptance/side_models.py, ZCODE_GONE). По умолчанию — Opus-путь.
+Явный --acceptor codex готовит промпт и константы для отдельной внешней сессии Codex; скрипт её не запускает.
+Передай --acceptor-session-id и --executor-session-id при prepare и prepare-second. Запиши ответ рецензента
+в объект {asset, evidence, card}, затем вызови finish --acceptor codex или finish-second --acceptor codex. Обе карточки
+одного профиля требуют разных сессий и проверку пары с --same-profile-ok.
 
 concept-sheet.md §11 (рубрика 1c), acceptance-and-blender.md §8.3 (вызов Opus). На фигуру из списка «своих»
 (--owned, по умолчанию <work>/sheet-acceptance-owned.json: JSON-список [{"asset_id": "ASSET-BEOWULF-001", "key":
@@ -31,6 +35,7 @@ status "claimed"; без файла prepare/prepare-second одной фигур
     python tools/art/pipeline_batch/sheet_acceptance.py prepare <key> <cycle> --work <dir> --date YYYY-MM-DD
     python tools/art/pipeline_batch/sheet_acceptance.py finish <workflow-output.json> --work <dir>
     python tools/art/pipeline_batch/sheet_acceptance.py prepare-second <key> <cycle> --work <dir> --date YYYY-MM-DD
+    python tools/art/pipeline_batch/sheet_acceptance.py finish-second <result.json> --work <dir> --acceptor codex
     общие: [--owned <json>] [--log <jsonl>] [--acceptor opus] [--executor-session-id <id запускающего>]
            [--user-quote "дословная цитата задачи"]…
 
@@ -136,6 +141,7 @@ class Sheet:
         self.repo = Path(a.repo)
         self.work = Path(a.work)
         self.date = a.date
+        self.codex = getattr(a, "acceptor", "opus") == "codex"
         self.d8 = a.date.replace("-", "")
         self.log = Path(a.log) if a.log else self.work / "acceptance-log-1c.jsonl"
         # C9: фактический id запускающего (§11, F40); без флага — прежняя строка (обратная совместимость)
@@ -219,16 +225,31 @@ class Sheet:
 
     # ------------------------------------------------------------------------------------------------- 2. prompt
     def prepare(self, row: dict, cycle: int, second: bool = False):
-        """Промпт приёмщика (изображения — инструментом Read) и аргументы workflow second-acceptor.
+        """Промпт и константы для независимой приёмки листа.
         second=False — первый приёмщик «Opus xhigh» (acceptor-prompt.md, acceptor-args.json, effort xhigh);
         second=True — второй «Opus high», после первой карточки (acceptor-prompt-2.md, second-acceptor-args.json,
         effort high; C10)."""
+        sm = b.side_models()
+        profile = sm.CODEX_INDEPENDENT if self.codex else (sm.SECOND if second else sm.FIRST)
+        label = second_label(row["asset_id"], cycle) if second else first_label(row["asset_id"], cycle)
+        session = self.a.acceptor_session_id if self.codex else "workflow:" + label
+        if self.codex:
+            if not self.a.executor_session_id or not session or min(len(self.executor_session_id), len(session)) < 3:
+                raise RuntimeError("Codex: нужны явные --executor-session-id и --acceptor-session-id")
+            if self.executor_session_id == session:
+                raise RuntimeError("Codex: сессия приёмщика совпадает с сессией исполнителя")
         if second:
             e0 = self.ev_dir(row["asset_id"], cycle)
             if not (e0 / "card.json").is_file():
                 raise RuntimeError(f"нет первой карточки {self.rel(e0 / 'card.json')}: второй приёмщик — после неё")
             if (e0 / "card-2.json").exists():
                 raise RuntimeError(f"карточка второго приёмщика уже есть: {self.rel(e0 / 'card-2.json')}")
+            if self.codex:
+                first = data(e0 / "card.json")
+                if first["acceptor"]["profile"] != profile or first["executor_session_id"] != self.executor_session_id:
+                    raise RuntimeError("Codex: профиль или сессия исполнителя отличаются от первой карточки")
+                if first["acceptor"]["session_id"] == session:
+                    raise RuntimeError("Codex: сессии двух приёмщиков должны различаться")
         p, e, card, cardtext, gens, checks = self.preflight(row, cycle, "-2" if second else "")
         aid, key = row["asset_id"], row["key"]
         orthodirs = list((self.repo / "art/pipeline-candidates" / aid).glob("*-draft-tripo/orthos"))
@@ -242,10 +263,6 @@ class Sheet:
         if missing:
             raise RuntimeError(f"нет изображений {missing}")
         prev = (self.rel(e.parent / f"{self.d8}-sheet-r{cycle - 1}" / "card.json") if cycle > 1 else None)
-        sm = b.side_models()
-        profile = sm.SECOND if second else sm.FIRST
-        label = second_label(aid, cycle) if second else first_label(aid, cycle)
-        session = "workflow:" + label
         if second:
             who = (f"Ты — второй независимый приёмщик «{profile}», не исполнитель; первую карточку (card.json) ты не "
                    "видишь и не открываешь.")
@@ -253,6 +270,15 @@ class Sheet:
             who = f"Ты — отдельный приёмщик «{profile}», не исполнитель."
         how_images = ("Открой каждый файл как картинку инструментом Read, каждый целиком: к этому промпту "
                       "изображения не приложены. Список изображений:")
+        text_tool = "Read"
+        style_note = ""
+        if self.codex:
+            text_tool = "чтения файлов"
+            how_images = ("Открой каждый файл как изображение целиком инструментом просмотра картинок. "
+                          "Текстовые отчёты прочитай в UTF-8. Список изображений:")
+            style_note = ("Если пользователь задал стиль сатинового серебра, в Q используй эталон для сравнения "
+                          "скульптурной детализации, а в P — заданную одноцветную палитру и якоря. "
+                          "Оцени сохранность формы и деталей в металле.\n")
         session_line = (f"acceptor.session_id — ровно {session}. Пункт item в rework_fix_list и known_issues — только "
                         "S, C, Q, P или G-CHECKS; пустое необязательное поле — JSON null, не строка \"null\".")
         constants = dict(schema="unmatched.concept-acceptance/1", kind="concept", asset_id=aid, clip=None,
@@ -272,7 +298,7 @@ class Sheet:
         prompt = f"""# Приёмка 1c sheet {aid}, цикл r{cycle}
 {DELEGATION}
 {quotes}Траты на приёмке: нет. {who} Файлы не правишь, ничего не генерируешь, не запускаешь validate_card.py, Blender, git, Unreal, Tripo, SYNTX, Gemini, браузер или других агентов.
-Твоя единственная выдача — JSON-карточка (структурный вывод). Её сохраняет запускающий. Текстовые файлы открывай инструментом Read (UTF-8). Если кириллица всё равно пришла кракозябрами — это сбой окружения: не оценивай по догадкам, верни карточку, где verdict_reason начинается со слов «СБОЙ ОКРУЖЕНИЯ: кириллица не читается» (concept-sheet.md §11, RA-03). Не читай посторонние карточки, чаты или пакеты.
+Твоя единственная выдача — JSON-карточка (структурный вывод). Её сохраняет запускающий. Текстовые файлы открывай инструментом {text_tool} (UTF-8). Если кириллица всё равно пришла кракозябрами — это сбой окружения: не оценивай по догадкам, верни карточку, где verdict_reason начинается со слов «СБОЙ ОКРУЖЕНИЯ: кириллица не читается» (concept-sheet.md §11, RA-03). Не читай посторонние карточки, чаты или пакеты.
 Ты — приёмщик этапа 1 скилла 3d-model-pipeline (концепт-лист). Объект: 1c виды {key}-front/side/back.png и лист sheet-{key}.png пакета {self.rel(p)}.
 {how_images}
 {json.dumps([self.rel(f) for f in images], ensure_ascii=False, indent=2)}
@@ -283,7 +309,7 @@ class Sheet:
 Рубрика: concept-sheet.md §11, полный раздел:
 {rubric}
 Применяй рубрику 1c, четыре числовых измерения S,C,Q,P. C здесь оценивается по согласованности всех трёх видов; фиксированный C 1.5 относится только к 1a.
-T- или A-поза = S 0. Балл по якорям, шаг 0.5; обоснование с именами файлов из frames.files. G-CHECKS единственный гейт: checks-report.json#summary.FAIL = {checks['summary']['FAIL']}; source строго {self.rel(p / 'checks-report.json')}. WARN не гейт, учитывай их в C.
+{style_note}T- или A-поза = S 0. Балл по якорям, шаг 0.5; обоснование с именами файлов из frames.files. G-CHECKS единственный гейт: checks-report.json#summary.FAIL = {checks['summary']['FAIL']}; source строго {self.rel(p / 'checks-report.json')}. WARN не гейт, учитывай их в C.
 rework_fix_list — только измерения <2 и G-CHECKS при FAIL; пункт item, frame (имя вида из frames.files), fix (одна английская строка для CORRECTION), tool (Gemini 1c CORRECTION | Tripo 1b черновик | Gemini 1a). При не-pass список должен покрывать каждое измерение ниже 2 и FAIL гейта. При pass [] и замечания в known_issues. known_issues.item только S,C,Q,P,G-CHECKS.
 Причину, уже присутствующую в орто, направляй tool Tripo 1b черновик; ошибку в самом approved design — Gemini 1a. Для поверхностной детали, рамки или ракурса одного вида — Gemini 1c CORRECTION. Укажи конкретный дефектный вид, не назначай слепую перегенерацию.
 score half-up: sum(S,C,Q,P)/8*10. Гейт FAIL, любое значение <1 или score <8 => return_to_stage_1, иначе pass; r4 без pass => escalate_user. При не-pass заполни verdict_reason.
@@ -297,11 +323,19 @@ score half-up: sum(S,C,Q,P)/8*10. Гейт FAIL, любое значение <1 
             raise RuntimeError("незаполненный плейсхолдер")
         tag = "-2" if second else ""
         write(e / f"acceptor-prompt{tag}.md", prompt)
-        write(e / f"launcher-inputs{tag}.json", dict(images=[self.rel(f) for f in images], constants=constants))
+        inputs = dict(images=[self.rel(f) for f in images], constants=constants)
         item = dict(asset=aid, evidence=self.rel(e), label=label, prompt=self.rel(e / f"acceptor-prompt{tag}.md"))
-        name = "second-acceptor-args" if second else "acceptor-args"
-        write_ascii_json(e / f"{name}.json", workflow_args([item], first=not second))
-        merge_batch_args(self.work / f"{name}-{self.d8}.json", item, first=not second)
+        if self.codex:
+            references = images + [card, orthodirs[0] / "ortho-framing.json"]
+            inputs["review_hashes"] = {self.rel(f): b.sha256(f) for f in references}
+            if second and data(e / "launcher-inputs.json").get("review_hashes") != inputs["review_hashes"]:
+                raise RuntimeError("изображения и исходные отчёты изменились после первой приёмки")
+            write(e / f"codex-review{tag}.json", dict(item, profile=profile, session_id=session, schema=SCHEMA))
+        else:
+            name = "second-acceptor-args" if second else "acceptor-args"
+            write_ascii_json(e / f"{name}.json", workflow_args([item], first=not second))
+            merge_batch_args(self.work / f"{name}-{self.d8}.json", item, first=not second)
+        write(e / f"launcher-inputs{tag}.json", inputs)
         return e, p, prompt, images
 
     # ------------------------------------------------------------------------------------------------- 4. finish
@@ -314,50 +348,76 @@ score half-up: sum(S,C,Q,P)/8*10. Гейт FAIL, любое значение <1 
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rec
 
-    def finish(self, item: dict) -> dict:
-        """Карточка первого приёмщика из вывода workflow → card.json + validate_card --check-files + сверки (п.4)."""
+    def finish(self, item: dict, second: bool = False) -> dict:
+        """Сверка с подготовленным пакетом, затем валидация карточки или пары."""
+        tag = "-2" if second else ""
         e = self.repo / item["evidence"]
         m = re.search(r"-sheet-r(\d+)$", e.name)
         cycle = int(m[1]) if m else 0
         row = {"asset_id": item.get("asset") or e.parents[2].name}  # <aid>/evidence/acceptance-concept/<цикл>
-        out = e / "card.json"
+        out = e / f"card{tag}.json"
         try:
             if not m:
                 raise RuntimeError(f"каталог приёмки не <YYYYMMDD>-sheet-r<N>: {item['evidence']}")
             if out.exists():
                 raise RuntimeError(f"карточка уже есть: {self.rel(out)}")
-            if not (e / "launcher-inputs.json").is_file() or not (e / "launcher-preflight.json").is_file():
-                raise RuntimeError("нет launcher-inputs.json / launcher-preflight.json: сначала prepare")
-            const = data(e / "launcher-inputs.json")["constants"]
+            if not (e / f"launcher-inputs{tag}.json").is_file() or not (e / f"launcher-preflight{tag}.json").is_file():
+                raise RuntimeError(f"нет launcher-inputs{tag}.json / launcher-preflight{tag}.json: сначала prepare")
+            inputs = data(e / f"launcher-inputs{tag}.json")
+            const = inputs["constants"]
+            is_codex = const["acceptor"]["profile"] == b.side_models().CODEX_INDEPENDENT
+            if self.codex != is_codex:
+                raise RuntimeError("режим --acceptor не совпадает с подготовленной карточкой")
             obj = second_card(item["card"])
             if obj.get("acceptor") != const["acceptor"]:
                 raise RuntimeError(f"acceptor {obj.get('acceptor')} ≠ константе {const['acceptor']}")
             if obj.get("accepted_object") != const["accepted_object"] or obj.get("frames") != const["frames"]:
                 raise RuntimeError("объект или кадры отличаются от §11")
+            if is_codex:
+                differing = [field for field, expected in const.items() if obj.get(field) != expected]
+                if differing:
+                    raise RuntimeError(f"карточка отличается от констант: {', '.join(differing)}")
             p = self.repo / const["frames"]["dir"]
-            if data(e / "launcher-preflight.json")["package_hashes"] != self.package_hashes(p):
+            if data(e / f"launcher-preflight{tag}.json")["package_hashes"] != self.package_hashes(p):
                 raise RuntimeError("пакет изменился после prepare: приёмщик судил другие файлы")
+            for file, sha in inputs.get("review_hashes", {}).items():
+                if b.sha256(self.repo / file) != sha:
+                    raise RuntimeError(f"изображение или отчёт изменились после prepare: {file}")
+            gate = (obj.get("gates") or {}).get("G-CHECKS")
+            if isinstance(gate, dict):
+                expected = "PASS" if data(p / "checks-report.json")["summary"]["FAIL"] == 0 else "FAIL"
+                if gate.get("status") != expected or (is_codex and gate.get("source") != const["reports"][0]):
+                    raise RuntimeError("гейт G-CHECKS противоречит отчёту")
+            validator = [sys.executable, "-X", "utf8", "tools/art/acceptance/validate_card.py"]
+            if second:
+                validator += [self.rel(e / "card.json"), "--second", self.rel(out), "--same-profile-ok",
+                              "--final-json", self.rel(e / "final.json")]
+            else:
+                validator.append(self.rel(out))
             write(out, obj)
-            val = b.run([sys.executable, "-X", "utf8", "tools/art/acceptance/validate_card.py", self.rel(out),
-                         "--print-verdict", "--check-files"], self.repo)
-            write(e / "validate.txt", val.stdout + val.stderr)
-            if val.returncode not in (0, 3):
+            val = b.run(validator + ["--print-verdict", "--check-files"], self.repo)
+            write(e / f"validate{tag}.txt", val.stdout + val.stderr)
+            if val.returncode not in ((0,) if second else (0, 3)):
                 k = 1
-                while (e / f"card-invalid-{k}.json").exists():
+                while (e / f"card{tag}-invalid-{k}.json").exists():
                     k += 1
-                out.rename(e / f"card-invalid-{k}.json")
-                rec = self.append(row, cycle, obj.get("score"), "card_invalid", val.returncode, e / f"card-invalid-{k}.json",
-                                  "карточка невалидна: повтор workflow по acceptor-args.json; "
-                                  + ((val.stdout + val.stderr).strip().splitlines() or [""])[-1])
+                invalid = e / f"card{tag}-invalid-{k}.json"
+                out.rename(invalid)
+                rec = self.append(row, cycle, obj.get("score"), "card_invalid", val.returncode, invalid,
+                                  "карточка невалидна: " + ((val.stdout + val.stderr).strip().splitlines() or [""])[-1])
                 print("INVALID", json.dumps(rec, ensure_ascii=False), flush=True)
                 return rec
-            expected = "PASS" if data(p / "checks-report.json")["summary"]["FAIL"] == 0 else "FAIL"
-            if obj["gates"]["G-CHECKS"]["status"] != expected:
-                raise RuntimeError("гейт G-CHECKS противоречит отчёту")
             notes = ""
+            if second:
+                final = data(e / "final.json")
+                obj = dict(obj, score=final["score"], verdict=final["verdict"])
             if val.returncode == 3:
-                notes = ("нужен второй приёмщик: prepare-second → Workflow second-acceptor (Opus high, effort high, "
-                         "свежий контекст) → finish_second.py")
+                if is_codex:
+                    notes = ("нужен второй приёмщик: prepare-second --acceptor codex → отдельная сессия Codex → "
+                             "finish-second --acceptor codex")
+                else:
+                    notes = ("нужен второй приёмщик: prepare-second → Workflow second-acceptor (Opus high, effort high, "
+                             "свежий контекст) → finish_second.py")
                 write(e / "note.md", notes + "\n")
             elif obj["verdict"] == "return_to_stage_1" and (p / "README.md").is_file() \
                     and "unstability.ai" in read(p / "README.md").lower():
@@ -379,7 +439,7 @@ def main(argv=None) -> int:
     b.utf8_streams()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument("command", choices=("prepare", "finish", "prepare-second") + SOL_COMMANDS)
+    ap.add_argument("command", choices=("prepare", "finish", "prepare-second", "finish-second") + SOL_COMMANDS)
     ap.add_argument("key", nargs="?", help="content-key (prepare/prepare-second) или вывод workflow (finish)")
     ap.add_argument("cycle", nargs="?", type=int, help="номер цикла N (prepare/prepare-second)")
     ap.add_argument("--work", required=True, help="рабочий каталог пачки (журнал, перепроверки, аргументы workflow)")
@@ -388,9 +448,10 @@ def main(argv=None) -> int:
                          "<work>/sheet-acceptance-owned.json; для одной фигуры можно без файла)")
     ap.add_argument("--log", default=None, help="журнал приёмок (по умолчанию <work>/acceptance-log-1c.jsonl)")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="дата цикла YYYY-MM-DD (<YYYYMMDD>-sheet-rN)")
-    ap.add_argument("--acceptor", default="opus", choices=("opus", "zcode", "sol"),
-                    help="приёмщик: opus — «Opus xhigh» через Workflow (по умолчанию; prepare-second — «Opus "
-                         "high»); zcode — снят с приёмки 2026-10-21; sol — отключён 2026-10-20")
+    ap.add_argument("--acceptor", default="opus", choices=("opus", "codex", "zcode", "sol"),
+                    help="opus — Workflow (по умолчанию); codex — внешний независимый приёмщик концепта; "
+                         "zcode и sol отключены")
+    ap.add_argument("--acceptor-session-id", help="фактическая отдельная сессия приёмщика Codex")
     ap.add_argument("--executor-session-id", default=None,
                     help="фактическая сессия запускающего для executor_session_id карточки (§11, F40; "
                          "субагент — claude-code:<uuid>/agent:<name>)")
@@ -409,18 +470,22 @@ def main(argv=None) -> int:
         print(f"ERROR: {a.command}: {sm.ZCODE_GONE}.", file=sys.stderr)
         return 2
     s = Sheet(a)
-    if a.command == "finish":
+    if a.command in ("finish", "finish-second"):
+        second = a.command == "finish-second"
+        if second and not s.codex:
+            print("ERROR: finish-second: нужен --acceptor codex", file=sys.stderr)
+            return 2
         if not a.key:
-            print("ERROR: finish: нужен файл вывода workflow", file=sys.stderr)
+            print(f"ERROR: {a.command}: нужен JSON с карточкой приёмщика", file=sys.stderr)
             return 2
         try:
             res = results_of(json.loads(Path(a.key).read_text(encoding="utf-8-sig")))
         except (OSError, ValueError, KeyError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
-        recs = [s.finish(r) for r in res]
+        recs = [s.finish(r, second=second) for r in res]
         return 0 if all(r["verdict"] not in ("card_invalid", "launcher_blocked") for r in recs) else 1
-    if not a.executor_session_id:
+    if not a.executor_session_id and not s.codex:
         print(f"WARN: --executor-session-id не задан: executor_session_id = {s.executor_session_id} (§11 ждёт "
               "фактический id запускающего, F40)", file=sys.stderr)
     owned = Path(a.owned) if a.owned else Path(a.work) / "sheet-acceptance-owned.json"
@@ -442,11 +507,15 @@ def main(argv=None) -> int:
     except (RuntimeError, OSError, KeyError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
-    name = "second-acceptor-args" if second else "acceptor-args"
     tag = "-2" if second else ""
     out = {"evidence": s.rel(e), "images": len(images), "prompt_chars": len(prompt),
-           "prompt": s.rel(e / f"acceptor-prompt{tag}.md"), "args": s.rel(e / f"{name}.json"),
-           "batch_args": (Path(a.work) / f"{name}-{s.d8}.json").as_posix()}
+           "prompt": s.rel(e / f"acceptor-prompt{tag}.md")}
+    if s.codex:
+        out["review"] = s.rel(e / f"codex-review{tag}.json")
+    else:
+        name = "second-acceptor-args" if second else "acceptor-args"
+        out["args"] = s.rel(e / f"{name}.json")
+        out["batch_args"] = (Path(a.work) / f"{name}-{s.d8}.json").as_posix()
     print(json.dumps(out, ensure_ascii=False))
     return 0
 

@@ -283,6 +283,55 @@ def test_prepare_second_writes_opus_prompt_and_ascii_args(tmp_path, capsys):
         s.prepare(row, 1, second=True)
 
 
+def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path, capsys):
+    repo = make_repo(tmp_path)
+    work = tmp_path / "work"
+    validation_dir = repo / "tools/art/acceptance"
+    validation_dir.mkdir(parents=True)
+    for name in ("validate_card.py", "side_models.py", "asset-acceptance-2.schema.json"):
+        shutil.copy2(b.REPO / "tools/art/acceptance" / name, validation_dir / name)
+    common = args(repo, work, "--acceptor", "codex", "--executor-session-id", "codex:author")
+    first = ["--acceptor-session-id", "codex:reviewer-1"]
+    second = ["--acceptor-session-id", "codex:reviewer-2"]
+    assert S.main(["prepare", K, "1", *common]) == 2
+    assert "--acceptor-session-id" in capsys.readouterr().err
+    assert S.main(["prepare", K, "1", *common, *first]) == 0
+    prepared = json.loads(capsys.readouterr().out)
+    e = repo / prepared["evidence"]
+    review = S.data(repo / prepared["review"])
+    assert review["profile"] == "Codex independent" and review["session_id"] == first[-1]
+    assert not (e / "acceptor-args.json").exists()
+
+    def response(tag="", score=8.1):
+        const = S.data(e / f"launcher-inputs{tag}.json")["constants"]
+        values = (2, 1.5, 1.5, 1.5) if score == 8.1 else (2, 2, 2, 2)
+        card = dict(const, gates={"G-CHECKS": {"status": "PASS", "source": const["reports"][0]}},
+                    scores={d: {"value": v, "rationale": "Synthetic review", "frames": [f"{K}-front.png"]}
+                            for d, v in zip("SCQP", values)},
+                    score=score, verdict="pass", rework_fix_list=[], status_note="принято по делегированию")
+        result = tmp_path / f"review{tag}.json"
+        S.write(result, {"asset": AID, "evidence": prepared["evidence"], "card": card})
+        return result
+
+    result1 = response()
+    assert S.main(["finish", str(result1), *common]) == 0
+    assert "finish-second --acceptor codex" in S.read(e / "note.md")
+    assert S.main(["prepare-second", K, "1", *common, *first]) == 2
+    assert "сессии двух приёмщиков должны различаться" in capsys.readouterr().err
+    assert S.main(["prepare-second", K, "1", *common, *second]) == 0
+    result2 = response("-2", score=10.0)
+    ortho = repo / "art/pipeline-candidates" / AID / "20261014-draft-tripo/orthos/ortho-framing.json"
+    original = ortho.read_bytes()
+    ortho.write_text('{"changed":true}', encoding="utf-8")
+    assert S.main(["finish-second", str(result2), *common]) == 1
+    assert not (e / "card-2.json").exists() and "изменились после prepare" in S.read(e / "launcher-error.txt")
+    ortho.write_bytes(original)
+    assert S.main(["finish-second", str(result2), *common]) == 0
+    final = S.data(e / "final.json")
+    assert final["same_profile_fallback"] is True and final["score"] == 8.1 and final["verdict"] == "pass"
+    assert [c["session_id"] for c in final["cards"]] == [first[-1], second[-1]]
+
+
 def test_ledger_templates_after_codex_switch_off(tmp_path):
     """C11 — история: T-CODEX-ACCEPT остаётся в живом 07-prompt-templates.md (старые строки), но строка Codex больше не
     пишется (Sol и Codex отключены 2026-10-20); генерации Gemini пишутся шаблоном T-GEMINI-IMG."""

@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-MERLIN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-merlin-codex/design",
+    "files": [
+      "merlin-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-merlin-codex/design/checks-report.json",
+    "art/imagegen/concept-merlin-codex/generation-records.json",
+    "art/imagegen/concept-merlin-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-merlin-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Hood, tied beard, both feet and staff read distinctly with a clean gap above the right-hand grip. Free palm crosses the outer stole and its curled fingers overlap. Staff and viewer-left boot are close near the base.",
+      "frames": [
+        "merlin-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by the concept-sheet rubric.",
+      "frames": [
+        "merlin-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Modeled face, locks, crisp bevels, varied folds and raised stars approach the quality reference. The open palm and boot transitions are smoother with fewer distinct forms. Four gripping fingers and a thumb read.",
+      "frames": [
+        "merlin-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Satin silver throughout. Hood, tied beard, twin star stoles, belt, crooked forked staff and faceted finial match the brief. Both boots and staff meet the pedestal.",
+      "frames": [
+        "merlin-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "merlin-front.png",
+      "note": "The free palm and fingertips overlap in front projection. Preserve three ground contacts, preserve the staff side and verify the open hand in the profiles."
+    },
+    {
+      "item": "Q",
+      "frame": "merlin-front.png",
+      "note": "The narrow visible top of the pedestal indicates a slight elevation. Use strict level orthographic cameras for the matching view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/merlin_front_review"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Front accepted under the delegated visual rubric. Subject to the independent pair verdict."
+}
