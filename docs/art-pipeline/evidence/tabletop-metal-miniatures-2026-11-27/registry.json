@@ -6973,24 +6973,36 @@
       "asset_id": "ASSET-LOKI-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "нужен исходник",
-      "source_gate": "rights_pending",
+      "status": "ожидает приёмки",
+      "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-LOKI-001/asset-card.yaml",
       "concepts": [
-        "art/imagegen/concept-loki-codex/design/loki-front.png"
+        "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png"
       ],
       "source_meshes": [],
       "reports": [
-        "art/imagegen/concept-loki-codex/generation-records.json",
-        "art/imagegen/concept-loki-codex/verification.json",
-        "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r1/card.json",
-        "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r2/card.json"
+        "art/imagegen/concept-loki-norse-cast-codex/generation-records.json",
+        "art/imagegen/concept-loki-norse-cast-codex/design/checks-report.json",
+        "art/imagegen/concept-loki-norse-cast-codex/design/sheet-loki.png",
+        "art/imagegen/concept-loki-norse-cast-codex/design/acceptor-prompt.md"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": null,
       "Marmoreal": null,
       "Sarpedon": null,
-      "figure_id": "Loki/hero/loki"
+      "figure_id": "Loki/hero/loki",
+      "historical_local_prototype": {
+        "concepts": [
+          "art/imagegen/concept-loki-codex/design/loki-front.png"
+        ],
+        "reports": [
+          "art/imagegen/concept-loki-codex/generation-records.json",
+          "art/imagegen/concept-loki-codex/verification.json",
+          "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r2/card.json"
+        ]
+      },
+      "current_stage": "New Norse myth 1a design. Automated checks passed. Visual acceptance pending."
     },
     {
       "hero": "Pandora",
@@ -9593,7 +9605,10 @@
       "hero": "The Genie",
       "db_label": "Bess",
       "db_instances": 1,
-      "issue": "stale_record_has_no_gameplay_link"
+      "issue": "stale_named_record_wrong_owner",
+      "canonical_figure_id": "Harry Houdini/sidekick/bess-houdini",
+      "db_has_sidekick_flag": false,
+      "runtime_caveat": "The game initializer retains nonempty named entries even when hasSidekick is false."
     },
     {
       "hero": "Chupacabra",
@@ -9605,7 +9620,10 @@
       "hero": "Bloody Mary",
       "db_label": "Patroclus",
       "db_instances": 1,
-      "issue": "stale_record_has_no_gameplay_link"
+      "issue": "stale_named_record_wrong_owner",
+      "canonical_figure_id": "Achilles/sidekick/patroclus",
+      "db_has_sidekick_flag": false,
+      "runtime_caveat": "The game initializer retains nonempty named entries even when hasSidekick is false."
     },
     {
       "hero": "Tomoe Gozen",
@@ -9653,7 +9671,10 @@
       "hero": "Golden Bat",
       "db_label": "Daisy",
       "db_instances": 1,
-      "issue": "stale_record_has_no_gameplay_link"
+      "issue": "stale_named_record_wrong_owner",
+      "canonical_figure_id": "Dr. Jill Trent/sidekick/daisy",
+      "db_has_sidekick_flag": false,
+      "runtime_caveat": "The game initializer retains nonempty named entries even when hasSidekick is false."
     },
     {
       "hero": "Nikola Tesla",
@@ -9731,7 +9752,10 @@
       "hero": "Ms. Marvel",
       "db_label": null,
       "db_instances": 2,
-      "issue": "unnamed_slots_without_link"
+      "issue": "stale_seed_sidekick_counter_without_slots",
+      "db_instances_source": "Hero.properties.sidekickCount",
+      "db_sidekick_rows": 0,
+      "confirmed_sidekick_instances": 0
     },
     {
       "hero": "Hamlet",
