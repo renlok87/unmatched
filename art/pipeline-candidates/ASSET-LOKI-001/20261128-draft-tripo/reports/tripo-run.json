@@ -1,0 +1,131 @@
+{
+  "asset_id": "ASSET-LOKI-001",
+  "stage": "1b draft",
+  "status": "glb_received_and_orthos_checked",
+  "task_id": "3896d02b-f34e-4c81-a305-b55b2343fe14",
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/3896d02b-f34e-4c81-a305-b55b2343fe14",
+  "date": "2026-11-28",
+  "visual_card_id": "AN-79",
+  "studio_settings": {
+    "output": "Geometry & Texture",
+    "mode": "HD Model",
+    "model": "H3.1",
+    "input_slots": [
+      "front"
+    ],
+    "generate_parts": false,
+    "texture_8k": false,
+    "privacy": true
+  },
+  "front_input": {
+    "bytes": 1532151,
+    "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+    "pixels": [
+      1024,
+      1536
+    ],
+    "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+  },
+  "accepted_front": {
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-norse-cast-front-r1/final.json",
+    "sha256": "1702dd3c3c4e90a1b22b11a3428e7d47e5d6ebbbbad0c7bf209eb92cdccb5bfc",
+    "score": 8.1
+  },
+  "credits": {
+    "unit": "studio-credits",
+    "quoted": 30,
+    "observed_debit": 30,
+    "balance_before": 19475,
+    "balance_after": 19445
+  },
+  "generation_request": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/source/loki-draft-tripo-3896d02b.glb",
+    "sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
+    "bytes": 46886292,
+    "container": "OK",
+    "format": "glb",
+    "gltf_version": 2,
+    "generator": "Tripo",
+    "mesh_count": 1,
+    "triangles": 1953569,
+    "materials": 1,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "primitive_modes": [
+      4
+    ],
+    "meshes": [
+      {
+        "name": "meshes[0]",
+        "triangles": 1953569
+      }
+    ]
+  },
+  "orthos": {
+    "tool": "tools/art/concept/draft_orthos.py",
+    "exit": 0,
+    "framing": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json",
+    "sha256": "52301a240209ba7c69686dd76eadbb835929e5c0c33486dfd28f673ec3991048",
+    "images": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_front.png",
+        "sha256": "36cccfa18c8325edf10b807f066940af6ee6317367c5be5d8707405b4307f710",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "dc44254cfc4a32e9cf78cd0aeea3a73ec550607e7b40c90d4e84341fe57afc34",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_back.png",
+        "sha256": "765dacb895cc6bb9763af009c468ada15102e72ed85ef0bb7e18e1140e85e142",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_right.png",
+        "sha256": "7f322f35b5c85b38fda20189df555480add96a1246c88f1a642188914efe5eff",
+        "size": [
+          1152,
+          1536
+        ]
+      }
+    },
+    "comparison": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/ortho-inspection.jpg"
+  },
+  "source_spec": "art/pipeline-candidates/ASSET-LOKI-001/source-specs/tripo-3896d02b-draft.json",
+  "studio_form_restored": {
+    "model": "H3.5 Preview",
+    "generate_parts": true,
+    "texture_8k": false,
+    "privacy": true
+  },
+  "findings": [
+    "Single biped, one plinth, both soles meet the upper edge in projection. Ring headband, beard, brooch and slant cloak survived in the draft silhouette.",
+    "A single dagger remains in the figure’s own right hand, reaching down and forward. The right orthographic view exposes the near hand and handle; the left profile obscures the grip behind the body. The empty left palm remains visible as a protruding contour in both profiles.",
+    "The white orthographic render is geometric evidence. Restore the satin silver and detailed relief from the accepted front at 1c."
+  ],
+  "candidate_sheet": {
+    "views": [
+      "front",
+      "right",
+      "back"
+    ],
+    "side_view": "right",
+    "tripo_side_slot": "RIGHT",
+    "reason": "The weapon is held in the right hand and its gripping fingers are screened by the torso in the left orthographic view.",
+    "status": "awaiting_gemini_images"
+  },
+  "production_ready": false
+}

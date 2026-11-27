@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-3896d02b-draft",
+  "asset_id": "ASSET-LOKI-001",
+  "service": "tripo-studio",
+  "task_id": "3896d02b-f34e-4c81-a305-b55b2343fe14",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/3896d02b-f34e-4c81-a305-b55b2343fe14",
+  "date": "2026-11-28",
+  "iteration": "этап 1b 3d-model-pipeline: черновик для ортопроекций",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "подпись UI формы"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+        "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+    "concept_prompts": "art/imagegen/concept-loki-norse-cast-codex/prompts/loki-design-front-g2.txt",
+    "slot_note": "The input is the accepted front of the original Norse cast project.",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "форма HD модель по умолчанию, по частям выкл., 8K выкл., Приватный"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19475,
+        "balance_after": 19445
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/source/loki-draft-tripo-3896d02b.glb",
+      "expected_sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
+      "expected_bytes": 46886292,
+      "produced_by": "generate",
+      "origin": "Studio GLB export, unmodified",
+      "in_git": false
+    }
+  ],
+  "git_policy": "черновик не идёт в этап 3, GLB не коммитится (tripo3d-stages.md §5.2 п.10); восстанавливается по task_url",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1953569,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json",
+    "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-norse-cast-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+    "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json"
+  ]
+}
