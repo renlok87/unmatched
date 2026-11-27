@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HAMLET-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-front.png",
+      "sha256": "c684547ede3462f353c777dfc0ce4c68c3deed59e70878b95b84e7188a10d003"
+    },
+    {
+      "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-side.png",
+      "sha256": "e14323d7b8ea2c7ed5fee27bd8ead4b370d4c2afc2fbf5bc55424ad1971bd067"
+    },
+    {
+      "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-back.png",
+      "sha256": "abd37b19492084abebc39187881e076444b9196c0193d1780f41f061b5e4be85"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-hamlet-tabletop-metal-codex",
+    "files": [
+      "sheet-hamlet.png",
+      "hamlet-front.png",
+      "hamlet-side.png",
+      "hamlet-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5e-0e0d-7072-82ef-192f44d67d94",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-hamlet-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. RIGHT orientation also passed 13/13."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The skull and rapier dominate the front and rear outlines, with the blade clear of the cape and boots. The rings and openings of the guard remain readable. In the RIGHT view the skull silhouette meets the ruff and part of the rapier guard projects in front of the breeches.",
+      "frames": [
+        "hamlet-front.png",
+        "hamlet-side.png",
+        "hamlet-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Head turn, grip heights, blade angles, skull facing and the asymmetric cape agree with the corresponding 1b views. The back adds a conspicuous round medallion and chain over the right shoulder to the less decorated draft attachment. The rear fastening relief differs from the front left-shoulder clasp.",
+      "frames": [
+        "hamlet-front.png",
+        "hamlet-side.png",
+        "hamlet-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The ruff shows distinct rolled pleats and openings. The rapier cage, teeth and skull sutures, sleeve embroidery and raised metal fittings are separately sculpted. The embroidery and clean curled cape border retain the Medusa reference's detail level in silver.",
+      "frames": [
+        "sheet-hamlet.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The series silver carries the youthful face, Elizabethan ruff, doublet and one-shoulder mantle. The right hand keeps the only rapier and the left cups the only skull. Rear view shows the back of that skull and maintains both grounded boots.",
+      "frames": [
+        "hamlet-front.png",
+        "hamlet-side.png",
+        "hamlet-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "hamlet-side.png",
+      "note": "Check the depth clearance of the rear edge of the skull against the ruff and the cage guard against the trousers. The rapier point projects past the base in the front and rear frames."
+    },
+    {
+      "item": "C",
+      "frame": "hamlet-back.png",
+      "note": "Use the 1b attachment to resolve the back chain and right-shoulder medallion as surface relief. Keep the main cape closure on the own left shoulder as shown in Front."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

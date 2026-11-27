@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-f936006e-cast",
+  "asset_id": "ASSET-HAMLET-001",
+  "service": "tripo-studio",
+  "task_id": "f936006e-a22b-4be9-8227-64dbb60700dc",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/f936006e-a22b-4be9-8227-64dbb60700dc",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-front.png",
+        "sha256": "c684547ede3462f353c777dfc0ce4c68c3deed59e70878b95b84e7188a10d003"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-side.png",
+        "sha256": "e14323d7b8ea2c7ed5fee27bd8ead4b370d4c2afc2fbf5bc55424ad1971bd067"
+      },
+      "back": {
+        "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-back.png",
+        "sha256": "abd37b19492084abebc39187881e076444b9196c0193d1780f41f061b5e4be85"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/generation-request/generation-requests/c5b0c4ef546a5dcd.json",
+    "concept_prompts": "art/imagegen/concept-hamlet-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict RIGHT; LEFT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20525,
+        "balance_after": 20465
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/source/hamlet-h2-tripo-f936006e-parts13.glb",
+      "expected_sha256": "47b852cdb309f2d5686d3d0101bf51687072eb0fe89c50780c20f4201f78f712",
+      "expected_bytes": 47618684,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 13,
+      "glb_triangles": 1978304,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-HAMLET-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-NIKOLA-TESLA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-front.png",
+      "sha256": "a45b8089af5c869c1fd236cc570eccb0eec3cd036be9e4bcca1cdf79635d2eb3"
+    },
+    {
+      "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-side.png",
+      "sha256": "123c6469b1f4ac0c5da7501ffc23aea3da079c713cc3c2c45acb37011b61e3e9"
+    },
+    {
+      "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-back.png",
+      "sha256": "2a069a273540bf5a2bf4b34dffd8d32fd523aada4bea3bd7787c634a56b08c92"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex",
+    "files": [
+      "sheet-nikola-tesla.png",
+      "nikola-tesla-front.png",
+      "nikola-tesla-side.png",
+      "nikola-tesla-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary PASS=33, WARN=0, FAIL=0. The strict LEFT orientation report has 13 passes."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The raised coil, open left palm and coat tails read separately at the silhouette. Both shoes meet the original disc. The two coil tips remain thick, connected, and spaced in front and back.",
+      "frames": [
+        "nikola-tesla-front.png",
+        "nikola-tesla-side.png",
+        "nikola-tesla-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The strict left matches the draft for the open near palm, raised right grip and overlap of both tip prongs. The main coat seams and stance align. In the left treatment the coil turns are painted continuously over the small upright spine that remains distinct in the draft and in the front/rear cage.",
+      "frames": [
+        "nikola-tesla-front.png",
+        "nikola-tesla-side.png",
+        "nikola-tesla-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The reference-level relief is carried by the hair rows, moustache, chain links, ribbed coil and layered cuffs. Larger hems, lapels, coat pleats and shoe welts remain separated over the fine satin surface.",
+      "frames": [
+        "nikola-tesla-front.png",
+        "nikola-tesla-side.png",
+        "nikola-tesla-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The whole cast uses the same satin silver. Centre-parted hair, moustache, long coat, three-piece suit and right-hand coil remain legible. Two solid bent tips carry the electrical motif as specified by the approved design.",
+      "frames": [
+        "nikola-tesla-front.png",
+        "nikola-tesla-side.png",
+        "nikola-tesla-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "nikola-tesla-side.png",
+      "note": "The small upright support on the near side of the draft coil reads as uninterrupted coil ribs in the selected left image. Verify that the three-view mesh retains the visible supports and both attached tip prongs."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

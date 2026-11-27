@@ -1,0 +1,97 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ANNIE-CHRISTMAS-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-front.png",
+      "sha256": "95bdd3f586abcfb5ff2953a6135559ae72e9feb1975500ab9e1c6fd980f5d195"
+    },
+    {
+      "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-side.png",
+      "sha256": "473fa85bf4a728a6b8dd568a2328e98044ca55a2c3efc2b62d5764cb1109ef67"
+    },
+    {
+      "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-back.png",
+      "sha256": "83984aba84c49f80aaabf3c0c82940a61c3502c8a0fc12ec83ea246bc7993bcb"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-annie-christmas-tabletop-metal-codex",
+    "files": [
+      "sheet-annie-christmas.png",
+      "annie-christmas-front.png",
+      "annie-christmas-side.png",
+      "annie-christmas-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary PASS=33, WARN=0, FAIL=0. The strict LEFT orientation report has 13 passes."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Both boots and the single pole bear on the disc. The right grip, free left hand and staff are separately readable from front and back. On the left projection the forward knee and skirt cover much of the lower shaft, and the nose-to-pole gap is very narrow.",
+      "frames": [
+        "annie-christmas-front.png",
+        "annie-christmas-side.png",
+        "annie-christmas-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The ornament bands on the same pole repeat at the same elevations in front, strict left and back. The near empty left hand, far right grip, headwrap knot, layered skirt and its overlap of the pole follow the corresponding draft projections.",
+      "frames": [
+        "annie-christmas-front.png",
+        "annie-christmas-side.png",
+        "annie-christmas-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Sculpted rope twist, bead sizes, cloth hems, boot wraps and eyelid definition hold up to the quality reference. Large hanging skirt folds and the rolled sleeves stay legible beside the fine detail.",
+      "frames": [
+        "annie-christmas-front.png",
+        "annie-christmas-side.png",
+        "annie-christmas-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The locked satin silver finish is consistent across skin, wrap, dress, pole and base. The knotted headwrap, necklace strands, rolled cuffs and right-hand boat pole preserve the character anchors through relief.",
+      "frames": [
+        "annie-christmas-front.png",
+        "annie-christmas-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "annie-christmas-side.png",
+      "note": "The left draft and final projection partially hide the pole behind the gathered skirt and near boot. The rope band and shaft above still identify it. Preserve the physical pole-to-clothing gap at mesh readback."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-bd9bf674-cast",
+  "asset_id": "ASSET-MR-HYDE-001",
+  "service": "tripo-studio",
+  "task_id": "bd9bf674-ec71-4392-acc7-ca0aca840438",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/bd9bf674-ec71-4392-acc7-ca0aca840438",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-front.png",
+        "sha256": "79d914cbbeb13c98e3300e77a699d9767a46066167525420f3c332b939eebacf"
+      },
+      "left": {
+        "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-side.png",
+        "sha256": "d76076ab090a090ca8fc490ee2f52167c8a23640046f0d76038adc3649cd285c"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-back.png",
+        "sha256": "d6621c7a13e20fe18891249a88f0c61c1f04e06f5b65be10494ff0a4dfb85bbc"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/generation-request/generation-requests/f5eb846167dcfef5.json",
+    "concept_prompts": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20705,
+        "balance_after": 20645
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/source/mr-hyde-h2-tripo-bd9bf674-parts13.glb",
+      "expected_sha256": "09c1501821cf6ddc5f0e4df870243f34ec85f1676476527816e91fa5fc2f15e7",
+      "expected_bytes": 45008836,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 13,
+      "glb_triangles": 1869123,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-MR-HYDE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

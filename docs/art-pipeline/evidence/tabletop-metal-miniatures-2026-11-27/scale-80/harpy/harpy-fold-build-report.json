@@ -1,0 +1,160 @@
+{
+  "asset_id": "ASSET-HARPY-001",
+  "scope": "Blender trial only; UE stage must explicitly opt in after visual approval",
+  "source": {
+    "body": {
+      "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h3-lookdev/export/SK_Harpy_H3LD.fbx",
+      "sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300"
+    },
+    "pedestal_contact": {
+      "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h3-lookdev/export/SM_Harpy_H3LD_Base.fbx",
+      "sha256": "57197cc5a4e65052546363f2d013f4da596d727d9ff971f4226464075abf35e7"
+    },
+    "clips": {
+      "AM_Harpy_DeathSettle": {
+        "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/export/AM_Harpy_DeathSettle.fbx",
+        "sha256": "6472335ba334871abe6a5bc2e55de67ad8eefbf8683dd657e64baf72d58a72e7"
+      },
+      "AM_Harpy_HitReact": {
+        "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/export/AM_Harpy_HitReact.fbx",
+        "sha256": "26ca15dbd9d72a0ddf286f307fd37c474769150caa69e2b2ae4761dc9c72961c"
+      },
+      "AM_Harpy_Idle": {
+        "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/export/AM_Harpy_Idle.fbx",
+        "sha256": "c2924bfa03593ce7119a5c3119c6118da7abf9994d3398c2baa81104124c775b"
+      },
+      "AM_Harpy_LungeAttack": {
+        "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/export/AM_Harpy_LungeAttack.fbx",
+        "sha256": "574f37306edaf54c87bd45d017317f30c242ad7585a19b66e9a5a2cf56247e51"
+      }
+    }
+  },
+  "canonical_skeleton": {
+    "bones": [
+      "root",
+      "hips",
+      "spine",
+      "head",
+      "arm_upper.L",
+      "arm_lower.L",
+      "hand.L",
+      "arm_upper.R",
+      "arm_lower.R",
+      "hand.R",
+      "leg_upper.L",
+      "leg_lower.L",
+      "foot.L",
+      "leg_upper.R",
+      "leg_lower.R",
+      "foot.R"
+    ],
+    "parents": [
+      null,
+      "root",
+      "hips",
+      "spine",
+      "spine",
+      "arm_upper.L",
+      "arm_lower.L",
+      "spine",
+      "arm_upper.R",
+      "arm_lower.R",
+      "hips",
+      "leg_upper.L",
+      "leg_lower.L",
+      "hips",
+      "leg_upper.R",
+      "leg_lower.R"
+    ],
+    "max_world_matrix_drift": 5.960464477539063e-08
+  },
+  "readback": {
+    "vertices": 21932,
+    "triangles": 37177,
+    "mesh_vertex_max_drift_uu": 1.9042736312258057e-06,
+    "weight_max_drift": 0.0,
+    "uv_max_drift": 0.0
+  },
+  "fold": {
+    "pitch_degrees": 10,
+    "lateral_extent_relative_to_root": 0.48,
+    "longitudinal_wing_compression": 0.4,
+    "blend": "bilateral arm/hand weighted, smooth activation outside |Y|=5.5UU, torso/head/feet untouched"
+  },
+  "recommended_uniform_scale": 1.5,
+  "board_radius_limit_uu": 33.6,
+  "clip_sample_step_frames": 0.5,
+  "fps": 24,
+  "sampled_radii": {
+    "rest": {
+      "sample_count": 1,
+      "max_radius_uu": 19.40442619695171,
+      "scaled_max_radius_uu": 29.106639295427566,
+      "frame": 0.0,
+      "sampled_max_z_uu": 42.0,
+      "radius_extremum_point_blender_axes_uu": [
+        -7.590433120727539,
+        17.85824966430664,
+        27.497331619262695
+      ]
+    },
+    "DeathSettle": {
+      "sample_count": 43,
+      "max_radius_uu": 21.887790074120822,
+      "scaled_max_radius_uu": 32.83168511118123,
+      "frame": 22.0,
+      "sampled_max_z_uu": 42.96280199067212,
+      "radius_extremum_point_blender_axes_uu": [
+        21.873469683671694,
+        -0.7916301701409267,
+        20.73854162001043
+      ]
+    },
+    "HitReact": {
+      "sample_count": 21,
+      "max_radius_uu": 21.429917023117586,
+      "scaled_max_radius_uu": 32.14487553467638,
+      "frame": 3.0,
+      "sampled_max_z_uu": 42.96179406902543,
+      "radius_extremum_point_blender_axes_uu": [
+        -11.35890375836874,
+        18.171864214378814,
+        27.817906988686104
+      ]
+    },
+    "Idle": {
+      "sample_count": 97,
+      "max_radius_uu": 20.062067214977816,
+      "scaled_max_radius_uu": 30.093100822466724,
+      "frame": 37.0,
+      "sampled_max_z_uu": 42.29311984940624,
+      "radius_extremum_point_blender_axes_uu": [
+        -7.582315947811821,
+        18.57404171971858,
+        27.9747851662558
+      ]
+    },
+    "LungeAttack": {
+      "sample_count": 29,
+      "max_radius_uu": 19.48937969876403,
+      "scaled_max_radius_uu": 29.234069548146046,
+      "frame": 3.0,
+      "sampled_max_z_uu": 42.76423963088236,
+      "radius_extremum_point_blender_axes_uu": [
+        -8.55245725090515,
+        17.512606773808272,
+        28.496299733591172
+      ]
+    }
+  },
+  "output": {
+    "body": {
+      "file": "SK_Harpy_TabletopMetalFolded.fbx",
+      "sha256": "37e81e484c9da4ece90302c2c26465cc066be2497b9c74a3c269ffa60218e752"
+    },
+    "base": {
+      "file": "SM_Harpy_TabletopMetalFolded_Base.fbx",
+      "sha256": "f59f35ffb0d00d7d02258e1b3e7d8996725092beb21bb0c200456d91285685fa"
+    }
+  }
+}

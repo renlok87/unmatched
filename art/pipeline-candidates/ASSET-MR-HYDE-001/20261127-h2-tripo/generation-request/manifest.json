@@ -30,7 +30,223 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-bd9bf674-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "6eca5b2dcc643e5b9e47b05e8c2dc301b798df19f2d43a2d1c89741072537616"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "38017b4d3b52f3913f5ef41675f085936a91f46d28222a8d897636ed7a1f68b0"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "c50eba53c201c22050511b04ece7e8002a2a4198f93f0307d9d62a720510255d"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45008836,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/source/mr-hyde-h2-tripo-bd9bf674-parts13.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "09c1501821cf6ddc5f0e4df870243f34ec85f1676476527816e91fa5fc2f15e7",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 13,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 696556
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 42442
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 50102
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 4091
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 143865
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 147266
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 135477
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 129377
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 198212
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 120836
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 106794
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 51667
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 42438
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1869123
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-back.png",
+          "present": true,
+          "sha256": "d6621c7a13e20fe18891249a88f0c61c1f04e06f5b65be10494ff0a4dfb85bbc",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-front.png",
+          "present": true,
+          "sha256": "79d914cbbeb13c98e3300e77a699d9767a46066167525420f3c332b939eebacf",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-side.png",
+          "present": true,
+          "sha256": "d76076ab090a090ca8fc490ee2f52167c8a23640046f0d76038adc3649cd285c",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:46:01+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-MR-HYDE-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-MR-HYDE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 13,
+            "glb_skins": 0,
+            "glb_triangles": 1869123
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45008836,
+            "expected_sha256": "09c1501821cf6ddc5f0e4df870243f34ec85f1676476527816e91fa5fc2f15e7",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/source/mr-hyde-h2-tripo-bd9bf674-parts13.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/generation-request/generation-requests/f5eb846167dcfef5.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-back.png",
+              "sha256": "d6621c7a13e20fe18891249a88f0c61c1f04e06f5b65be10494ff0a4dfb85bbc"
+            },
+            "front": {
+              "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-front.png",
+              "sha256": "79d914cbbeb13c98e3300e77a699d9767a46066167525420f3c332b939eebacf"
+            },
+            "left": {
+              "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-side.png",
+              "sha256": "d76076ab090a090ca8fc490ee2f52167c8a23640046f0d76038adc3649cd285c"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20645,
+              "balance_before": 20705,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-bd9bf674-cast",
+        "task_id": "bd9bf674-ec71-4392-acc7-ca0aca840438",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/bd9bf674-ec71-4392-acc7-ca0aca840438"
+      },
+      "spec_sha256": "eb1548f35630225db98c2a3597dbf3e0e1ec35ab6dea3c341f4dbfa816fdd2ae"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

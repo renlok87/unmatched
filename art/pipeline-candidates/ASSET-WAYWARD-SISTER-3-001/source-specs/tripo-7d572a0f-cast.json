@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-7d572a0f-cast",
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "service": "tripo-studio",
+  "task_id": "7d572a0f-d368-48ee-ab6e-210d982bd44f",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/7d572a0f-d368-48ee-ab6e-210d982bd44f",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-front.png",
+        "sha256": "d38f84c756dbe8c762bcb627ed2064f0eb3656fe1a6a8387aacbe123eb98e347"
+      },
+      "left": {
+        "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-side.png",
+        "sha256": "446e785087440560422dc9c1803fe87208e86a5a4f903f247db5fc681ac8aa3d"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-back.png",
+        "sha256": "b4f1cb7445a815b22cc34d38cd9861fc792c9531072e8188bd68567f7daf3bb5"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-h2-tripo/generation-request/generation-requests/09a12d4b32d902f0.json",
+    "concept_prompts": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20225,
+        "balance_after": 20165
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-h2-tripo/source/wayward-sister-3-h2-tripo-7d572a0f-parts12.glb",
+      "expected_sha256": "28c1647fd15e3c29c2904b76c8885f5c07461ec73635ee45b9c747c488c4c81b",
+      "expected_bytes": 47232748,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 12,
+      "glb_triangles": 1962178,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

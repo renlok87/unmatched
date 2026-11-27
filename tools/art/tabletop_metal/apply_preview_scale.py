@@ -65,6 +65,8 @@ def scale_row(row, measurement):
         raise ValueError(f"{key} measurement fighterName does not match the registry")
     body = positive_number(measurement.get("bodyRadiusUU"), f"{key}.bodyRadiusUU")
     pedestal = positive_number(measurement.get("pedestalRadiusUU"), f"{key}.pedestalRadiusUU")
+    animated_body = positive_number(measurement.get("animatedBodyRadiusUU", body), f"{key}.animatedBodyRadiusUU")
+    reviewed_scale = positive_number(measurement.get("maxReviewedEngineScale", 2.0), f"{key}.maxReviewedEngineScale")
     top = positive_number(row.get("figureTopUU"), f"{key}.figureTopUU")
     budget = positive_number(row.get("budgetUU"), f"{key}.budgetUU")
     low = positive_number(row.get("budgetMinUU"), f"{key}.budgetMinUU")
@@ -73,9 +75,9 @@ def scale_row(row, measurement):
         raise ValueError(f"{key} budgetUU falls outside its original range")
 
     original = engine_scale(budget, top)
-    radius = max(body, pedestal)
+    radius = max(body, animated_body, pedestal)
     limit = CELL_FRACTION * min(CELL_RADII_UU.values())
-    scale_limit = min(MAX_SCALE_MULTIPLIER * original, limit / radius, 2.0)
+    scale_limit = min(MAX_SCALE_MULTIPLIER * original, limit / radius, reviewed_scale, 2.0)
     if scale_limit < 0.5:
         raise ValueError(f"{key} cannot fit within {limit} UU at the engine's minimum scale")
     # Round the nominal budget down, then check the engine's float32 division.
@@ -111,6 +113,11 @@ def scale_row(row, measurement):
         "scaledPedestalRadiusUU": pedestal * actual,
         "footprintRadiusUU": radius * actual,
     }
+    if "animatedBodyRadiusUU" in measurement:
+        proof["animatedBodyRadiusUU"] = animated_body
+        proof["scaledAnimatedBodyRadiusUU"] = animated_body * actual
+    if "maxReviewedEngineScale" in measurement:
+        proof["maxReviewedEngineScale"] = reviewed_scale
     return scaled, proof
 
 

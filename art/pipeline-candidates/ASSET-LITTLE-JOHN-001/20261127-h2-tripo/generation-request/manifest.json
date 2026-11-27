@@ -30,7 +30,227 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-96fafc3c-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "d1f129e74dcc6ace1b38c0642e18ac47f01caed7bee474f8a512f86967065b70"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "4223925c72258bfa3690255b38c8b15485f52a980b3d6defdcffaf750f3d7419"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "c50eba53c201c22050511b04ece7e8002a2a4198f93f0307d9d62a720510255d"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47611720,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/source/little-john-h2-tripo-96fafc3c-parts14.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "5441c11328dc2805f01730f1dacde6f0d6bedb41fadb1c60f6b0ceaf290b943c",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 416509
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 159743
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 116842
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 113113
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 56723
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 277369
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 190013
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 85612
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 140059
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 140765
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 169577
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 43531
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 39447
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 27140
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1976443
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-back.png",
+          "present": true,
+          "sha256": "ebd938e01ca42bcd2b95c132945331c1eecdc8019934ec1927e78f6300afb0c2",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-front.png",
+          "present": true,
+          "sha256": "495b74b7c8764a00972c8aeb61dcbbf3254cf936af006cc48c346ad522544d88",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-side.png",
+          "present": true,
+          "sha256": "2cce5c4e89d9ae9b074bb6586366b2c189436fedef784b2d2e00ef0dbeb1d335",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:46:02+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-LITTLE-JOHN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1976443
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47611720,
+            "expected_sha256": "5441c11328dc2805f01730f1dacde6f0d6bedb41fadb1c60f6b0ceaf290b943c",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/source/little-john-h2-tripo-96fafc3c-parts14.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-little-john-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/generation-request/generation-requests/6f81f0e0417e89cc.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-back.png",
+              "sha256": "ebd938e01ca42bcd2b95c132945331c1eecdc8019934ec1927e78f6300afb0c2"
+            },
+            "front": {
+              "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-front.png",
+              "sha256": "495b74b7c8764a00972c8aeb61dcbbf3254cf936af006cc48c346ad522544d88"
+            },
+            "left": {
+              "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-side.png",
+              "sha256": "2cce5c4e89d9ae9b074bb6586366b2c189436fedef784b2d2e00ef0dbeb1d335"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20585,
+              "balance_before": 20645,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-96fafc3c-cast",
+        "task_id": "96fafc3c-5e87-45c3-8005-7e90ded89ac8",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/96fafc3c-5e87-45c3-8005-7e90ded89ac8"
+      },
+      "spec_sha256": "ec6746d84c96b83d42e50752b1c087fb5c539f9ab95cda72a780bab2ce148ed0"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

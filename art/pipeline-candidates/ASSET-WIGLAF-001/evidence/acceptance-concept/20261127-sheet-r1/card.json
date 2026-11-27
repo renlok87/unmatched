@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WIGLAF-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/wiglaf-front.png",
+      "sha256": "a3f49fedc130f802ccceab1dda56d40570b7c04ad9dbffd3aa29f9c9fafc7ed3"
+    },
+    {
+      "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/wiglaf-side.png",
+      "sha256": "eb82c84cf8553b7e42588d64ac678fb0c1f7fdc35cfeca08eb63817a6a5065b7"
+    },
+    {
+      "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/wiglaf-back.png",
+      "sha256": "1514f28f3f981d7626637c2e0495768db27a8ae8522119e9ce92795d346c9428"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex",
+    "files": [
+      "sheet-wiglaf.png",
+      "wiglaf-front.png",
+      "wiglaf-side.png",
+      "wiglaf-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/checks-report.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/generation-records.json",
+    "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5e-0e0d-7072-82ef-192f44d67d94",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. RIGHT orientation also passed 13/13."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The conical helmet, low raised-edge axe and broad shield create clean front and rear silhouettes. The axe head stays clear of the cape in each view. In RIGHT the near fist is legible but the shaft and butt project across the front of the tunic.",
+      "frames": [
+        "wiglaf-front.png",
+        "wiglaf-side.png",
+        "wiglaf-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "All three views match the 1b outline, tucked shoulder wrap, both grounded boots, axe angle and shield placement. The native RIGHT profile shows the own right fist beside the axe and only the narrow far shield edge. The rear shows the same left shield from its plank interior with its rim and forearm fittings. Ground and crown lines match across the sheet.",
+      "frames": [
+        "wiglaf-front.png",
+        "wiglaf-side.png",
+        "wiglaf-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Raised boar musculature, tusk and mane read against the shield boards. Braids, riveted bands, hem embroidery, bundled cape folds and the wrapped axe shaft preserve clean depth and detail comparable to the Medusa quality reference in satin metal.",
+      "frames": [
+        "sheet-wiglaf.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The satin silver family holds over helmet, axe, mantle, shield and base. The own right hand retains one axe. The boar appears on the outward face of the own left shield, with undecorated planks and strap hardware inside.",
+      "frames": [
+        "wiglaf-front.png",
+        "wiglaf-side.png",
+        "wiglaf-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wiglaf-side.png",
+      "note": "The haft overlaps the tunic in the native projection. Check that the lower grip and shaft remain independently modeled in depth."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}
