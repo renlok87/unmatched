@@ -19,12 +19,13 @@ import ue_import_card_media as M  # noqa: E402
 REG = json.loads(M.REGISTRY.read_text(encoding="utf-8"))
 ENTRIES = REG["entries"]
 MVP_CARDS = json.loads((M.REPO / "art/imagegen/mvp-v1/reused-cardart.json").read_text(encoding="utf-8"))["cards"]
+ROSTER_ITEMS = M.plan_from_convert_report(M.ROSTER_CONVERT_REPORT)
 
 
 def test_schema_and_counts():
     assert REG["schema"] == M.REGISTRY_SCHEMA == "unmatched.s08-card-media/1"
-    assert REG["counts"] == {"card": 54, "back": 2, "portrait": 5}
-    assert len(ENTRIES) == 61
+    assert REG["counts"] == {"card": 160, "back": 6, "portrait": 11}
+    assert len(ENTRIES) == 177
     ids = [(e["key"], e.get("lang", "")) for e in ENTRIES]
     assert len(set(ids)) == len(ids)
     for e in ENTRIES:
@@ -57,11 +58,13 @@ def test_every_mvp_key_in_both_languages():
 
 def test_backs_and_portraits():
     backs = {e["key"]: e for e in ENTRIES if e["kind"] == "back"}
-    assert set(backs) == {"back:king-arthur", "back:medusa"}
-    assert all(b["src"] == [768, 1051] and b["pad"] == [1024, 2048] for b in backs.values())
+    assert set(backs) == {"back:" + hero for hero in (
+        "king-arthur", "medusa", "bruce-lee", "sherlock-holmes", "sinbad", "muhammad-ali")}
+    assert all(backs[k]["src"] == [768, 1051] and backs[k]["pad"] == [1024, 2048]
+               for k in ("back:king-arthur", "back:medusa"))
     assert backs["back:medusa"]["object"] == "/Game/S08/UI/CardBacks/T_CardBack_medusa.T_CardBack_medusa"
     ports = {e["key"]: e for e in ENTRIES if e["kind"] == "portrait"}
-    assert set(ports) == set(M.DISC_START)
+    assert set(ports) == set(M.DISC_START) | {item["key"] for item in ROSTER_ITEMS if item["kind"] == "portrait"}
     assert ports["portrait:king-arthur"]["pad"] == [1024, 1024]
     assert ports["portrait:medusa"]["pad"] == [512, 512]
     assert ports["portrait:medusa:harpies"]["object"].endswith("/T_Portrait_medusa_harpies.T_Portrait_medusa_harpies")
@@ -73,7 +76,7 @@ def test_backs_and_portraits():
     assert ports["portrait:medusa"]["disc"] == [0.44, 0.29, 0.5]
     assert ports["portrait:king-arthur:merlin"]["disc"] == [0.5, 0.48, 0.69]
     assert ports["portrait:medusa:harpies"]["disc"] == [0.5, 0.48, 0.69]
-    assert all(p["discSource"] == M.CROPS_SOURCE for k, p in ports.items() if k != "portrait:t-rex")
+    assert all(ports[k]["discSource"] == M.CROPS_SOURCE for k in M.DISC_START if k != "portrait:t-rex")
     # VC C4 (ВР-VC-20): the VS_AI bot T. Rex - the CP-07 B rule, its own record
     assert ports["portrait:t-rex"]["disc"] == [0.52, 0.36, 0.72]
     assert ports["portrait:t-rex"]["discSource"] == M.CROPS_EXTRA_SOURCE
@@ -114,11 +117,23 @@ def test_paths_only_under_cooked_s08_ui():
 
 
 def test_registry_matches_the_cp01_report():
-    items = M.plan_from_convert_report()
+    items = M.plan_from_convert_report() + ROSTER_ITEMS
     assert M.registry_text(M.build_registry(items)) == M.REGISTRY.read_text(encoding="utf-8")
-    conv = json.loads(M.CONVERT_REPORT.read_text(encoding="utf-8"))
-    out_sha = {f["out"]["sha256"] for f in conv["files"]}
-    assert {e["sha256"] for e in ENTRIES} == out_sha
+    assert {e["sha256"] for e in ENTRIES} == {i["sha256"] for i in items}
+
+
+def test_roster_card_language_coverage_and_local_portraits():
+    cards = {(e["key"], e["lang"]) for e in ENTRIES if e["kind"] == "card"}
+    for hero, count in {"bruce-lee": 17, "sherlock-holmes": 13, "sinbad": 16}.items():
+        language = lambda lang: {key for key, scan in cards if key.startswith(hero + ":") and scan == lang}
+        assert language("en") == language("ru")
+        assert len(language("en")) == count
+    ali_cards = {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "en"}
+    assert len(ali_cards) == 13
+    assert {key for key, scan in cards if key.startswith("muhammad-ali:") and scan == "ru"} == {"muhammad-ali:jab"}
+    for key in ("portrait:sherlock-holmes:dr-watson", "portrait:sinbad:the-porter"):
+        entry = next(e for e in ENTRIES if e["key"] == key)
+        assert entry["src"][0] == entry["src"][1]
 
 
 def test_modes_select():
@@ -145,7 +160,7 @@ def test_missing_png_names_the_key(tmp_path):
 @pytest.mark.skipif(not M.REPORT.is_file(), reason="UE import not run in this checkout")
 def test_ue_import_report_acceptance():
     rep = json.loads(M.REPORT.read_text(encoding="utf-8"))
-    assert rep["count"] == 61 and rep["allOk"] is True
+    assert rep["count"] == len(ENTRIES) and rep["allOk"] is True
     by = {(t["key"], t.get("lang", "")): t for t in rep["textures"]}
     for e in ENTRIES:
         t = by[(e["key"], e.get("lang", ""))]
@@ -156,6 +171,7 @@ def test_ue_import_report_acceptance():
         assert "TF_TRILINEAR" in s["filter"] and "TEXTUREGROUP_UI" in s["lodGroup"]
         assert s["srgb"] is True and "TC_BC7" in s["compression"] and s["neverStream"] is True
         assert s["size"] == e["pad"] and s["srcSize"] == e["src"]
-    assert t["asset"].startswith("/Game/S08/UI/")
+        assert t["asset"].startswith("/Game/S08/UI/")
     # budget of the card: ~21.5 MB in the pak
-    assert 20e6 < rep["resourceBytesBC7Total"] < 23e6
+    baseline = {(i["key"], i["lang"]) for i in M.plan_from_convert_report()}
+    assert 20e6 < sum(by[k]["settings"]["resourceBytesBC7"] for k in baseline) < 23e6

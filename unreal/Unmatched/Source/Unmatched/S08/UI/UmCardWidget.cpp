@@ -575,6 +575,7 @@ void UUmCardWidget::ResolveFace() {
     FaceKind = EUmCardFace::Fallback;
     return FallBack(FaceKey.IsEmpty() ? TEXT("no-key") : TEXT("no-registry-entry"));
   }
+  FaceKind = Entry->Lang == TEXT("en") ? EUmCardFace::En : EUmCardFace::Ru;
   LoadFace(*Entry);
 }
 

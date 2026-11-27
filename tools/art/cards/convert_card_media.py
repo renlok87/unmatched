@@ -35,6 +35,7 @@ decoded and compared) and leaves the report byte-identical.
   python tools/art/cards/convert_card_media.py [--scraped <dir>] [--out <dir>] [--report <json>] [--no-db]
                                                [--hero-api <graphql url>] [--force]
   python tools/art/cards/convert_card_media.py --check      (registry + source hashes only, nothing written)
+  python tools/art/cards/convert_card_media.py --roster     (additional hero media from local sources)
 Scrape directory order: --scraped, env UM_SCRAPED_DATA, <repo>/scraped-data (if it has images/), the main checkout
 C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data (a worktree has no scrape of its own).
 Status of the result: «технически импортировано» (original art as is; frame and display are accepted in CP-13 / CP-15).
@@ -60,6 +61,8 @@ REPO = HERE.parents[2]
 MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
 REGISTRY = REPO / "art/imagegen/mvp-v1/reused-cardart.json"
 REPORT = REPO / "art/cards-v1/media-convert-report.json"
+ROSTER_SOURCES = REPO / "art/cards-v1/roster-media-sources.json"
+ROSTER_REPORT = REPO / "art/cards-v1/roster-media-convert-report.json"
 OUT_SUBDIR = Path("derived/ue-media-v1")
 SCHEMA = "unmatched.card-media-convert/1"
 HERO_API = "http://127.0.0.1:3000/graphql"
@@ -190,6 +193,28 @@ def card_items(root: Path, registry_path: Path = REGISTRY) -> list[dict]:
     return items
 
 
+def roster_items(root: Path, manifest: Path = ROSTER_SOURCES) -> list[dict]:
+    items = []
+    for record in json.loads(manifest.read_text(encoding="utf-8"))["files"]:
+        key, kind, source = record["key"], record["kind"], record["path"]
+        if kind == "card":
+            card_key, lang = key.rsplit(".", 1)
+            if not KEY_RE.fullmatch(card_key) or lang not in ("en", "ru"):
+                raise ConvertError(f"{key}: invalid card key")
+            hero, name = card_key.split(":")
+            out = Path("cards") / hero / f"{name}.{lang}.png"
+        else:
+            parts = key.split(":")
+            expected = {"avatar": ("portrait", 2, "avatars"),
+                        "sidekick": ("portrait", 3, "sidekicks"), "back": ("back", 2, "backs")}[kind]
+            if parts[0] != expected[0] or len(parts) != expected[1] or any(slug(p) != p for p in parts[1:]):
+                raise ConvertError(f"{key}: invalid media key")
+            out = Path(expected[2]) / ("-".join(parts[1:]) + ".png")
+        path = scrape_path(root, source) if source.startswith("scraped-data/") else REPO / source
+        items.append({**record, "srcRel": source, "src": path, "out": out})
+    return items
+
+
 def hero_items(root: Path) -> tuple[list[dict], dict]:
     items, scrape = [], {}
     for hero, name in HEROES.items():
@@ -274,9 +299,17 @@ def convert_item(item: dict, out_root: Path, previous: dict | None, force: bool)
     size = (rgba.shape[1], rgba.shape[0])
     if tuple(item["size"]) != size:
         raise ConvertError(f"{key}: source is {size[0]}x{size[1]}, expected {item['size'][0]}x{item['size'][1]}")
+    crop = item.get("crop")
+    if crop:
+        x, y, side = crop
+        if item["kind"] != "sidekick" or not (0 <= x < x + side <= size[0] and 0 <= y < y + side <= size[1]):
+            raise ConvertError(f"{key}: invalid square portrait crop")
+        rgba = rgba[y:y + side, x:x + side]
+        size = (side, side)
     out = out_root / item["out"]
     action = "written"
     if (not force and previous and previous.get("in", {}).get("sha256") == got and out.is_file()
+            and previous.get("in", {}).get("crop") == crop
             and sha256_file(out) == previous.get("out", {}).get("sha256")):
         action = "unchanged"
     else:
@@ -296,6 +329,10 @@ def convert_item(item: dict, out_root: Path, previous: dict | None, force: bool)
              "out": {"path": item["out"].as_posix(), "sha256": sha256_file(out), "mode": out_mode},
              "size": list(size), "outSize": list(out_size), "pixelEqual": equal and tuple(out_size) == size,
              "maxAbsDelta": max_delta}
+    if crop:
+        entry["in"]["crop"] = crop
+    if "disc" in item:
+        entry["disc"] = item["disc"]
     return entry, action
 
 
@@ -336,7 +373,7 @@ def db_check(api: str, scrape: dict, timeout: float = 5.0) -> dict:
 
 # ------------------------------------------------------------------ run
 def run(scraped: Path, out_root: Path, report_path: Path | None, *, check: bool = False, force: bool = False,
-        db: bool = True, hero_api: str = HERO_API, registry_path: Path = REGISTRY) -> dict:
+        db: bool = True, hero_api: str = HERO_API, registry_path: Path = REGISTRY, roster: bool = False) -> dict:
     started = time.time()
     previous_report = {}
     if report_path is not None and report_path.is_file():
@@ -345,9 +382,14 @@ def run(scraped: Path, out_root: Path, report_path: Path | None, *, check: bool 
         except ValueError:
             previous_report = {}
     previous = {e["key"]: e for e in previous_report.get("files", [])}
-    items = card_items(scraped, registry_path)
-    heroes, scrape = hero_items(scraped)
-    items += heroes
+    if roster:
+        registry_path = ROSTER_SOURCES
+        items = roster_items(scraped, registry_path)
+        scrape = {}
+    else:
+        items = card_items(scraped, registry_path)
+        heroes, scrape = hero_items(scraped)
+        items += heroes
     keys = [i["key"] for i in items]
     if len(set(keys)) != len(keys):
         raise ConvertError("duplicate output keys in the plan")
@@ -364,7 +406,7 @@ def run(scraped: Path, out_root: Path, report_path: Path | None, *, check: bool 
         entry, action = convert_item(item, out_root, previous.get(item["key"]), force)
         entries.append(entry)
         actions[action] += 1
-    check_db = db_check(hero_api, scrape) if db else {"status": "skipped"}
+    check_db = db_check(hero_api, scrape) if db and not roster else {"status": "skipped"}
     old_db = previous_report.get("heroImageUrlCheck") or {}
     if check_db["status"] in ("skipped", "unreachable") and old_db.get("status") in ("match", "mismatch"):
         check_db = dict(old_db, kept="previous result kept: this run could not query the DB (" + check_db["status"] + ")")
@@ -401,9 +443,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--scraped", default=None, help="scrape root (with images/ and api/)")
     ap.add_argument("--out", default=None, help="output root (default <repo>/scraped-data/derived/ue-media-v1)")
-    ap.add_argument("--report", default=str(REPORT), help="report JSON (in git)")
+    ap.add_argument("--report", default=None, help="report JSON (in git)")
     ap.add_argument("--registry", default=str(REGISTRY), help="reused-cardart.json")
     ap.add_argument("--check", action="store_true", help="verify the sources only, write nothing")
+    ap.add_argument("--roster", action="store_true", help="convert the additional roster media")
     ap.add_argument("--force", action="store_true", help="rewrite every PNG")
     ap.add_argument("--no-db", action="store_true", help="skip the Hero.imageUrl check")
     ap.add_argument("--hero-api", default=HERO_API, help="backend GraphQL endpoint (read-only query `heroes`)")
@@ -411,8 +454,9 @@ def main(argv: list[str] | None = None) -> int:
     scraped = scraped_root(args.scraped)
     out_root = Path(args.out) if args.out else REPO / "scraped-data" / OUT_SUBDIR
     try:
-        res = run(scraped, out_root, Path(args.report) if args.report else None, check=args.check, force=args.force,
-                  db=not args.no_db, hero_api=args.hero_api, registry_path=Path(args.registry))
+        report_path = Path(args.report) if args.report is not None else (ROSTER_REPORT if args.roster else REPORT)
+        res = run(scraped, out_root, report_path, check=args.check, force=args.force,
+                  db=not args.no_db, hero_api=args.hero_api, registry_path=Path(args.registry), roster=args.roster)
     except ConvertError as exc:
         print(f"CARD-MEDIA-CONVERT error: {exc}")
         return 1
