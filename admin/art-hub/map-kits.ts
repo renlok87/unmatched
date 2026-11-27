@@ -5,7 +5,7 @@
  * a status entry is «listed». The hub never upgrades a stage on its own.
  *
  * Sources:
- *   docs/art-pipeline/map-kits/<map>/map.json     — the map: board, DE topology, heroes, mood, palette, concepts[]
+ *   docs/art-pipeline/map-kits/<map>/map.json     — board, reference topology, gameplay acceptance, heroes, mood, palette, concepts
  *   docs/art-pipeline/map-kits/<map>/props.json   — the prop list (key, names, role, zone, size, material, priority, symmetry)
  *   docs/art-pipeline/map-kits/<map>/status.json  — OPTIONAL progress per prop key (stage, views, tripo, preview, build, acceptance)
  *   art/imagegen/mapkit-<map>/                    — Gemini images (concepts, moodboards, bases, prop views)
@@ -187,7 +187,21 @@ function buildMap(h: OverviewHelpers, id: string, files: WalkEntry[]): MapKitVie
     if (file) concepts.push({ file, kind, title, status: asStr(o.status) });
   });
   const isImage = (c: MapKitConceptView) => c.file.kind === 'image' && c.file.servable;
-  const thumb = (concepts.find((c) => c.kind === 'concept' && isImage(c)) ?? concepts.find(isImage))?.file;
+  const gameplay = isObj(m.gameplay)
+    ? {
+        cells: asNum(m.gameplay.cells),
+        edges: asNum(m.gameplay.edges),
+        starts: asArr(m.gameplay.starts).map(asStr).filter((s): s is string => s !== undefined),
+        summaryRu: cut(asStr(m.gameplay.summaryRu), 1000),
+        frames: asArr(m.gameplay.frames)
+          .map((p) => refOf(p, 'кадр Win64 Development', 'кадр Win64 Development'))
+          .filter((f): f is FileRef => f?.kind === 'image'),
+        report: refOf(m.gameplay.report, 'отчёт о проверке карты', 'отчёт о проверке карты'),
+      }
+    : undefined;
+  const thumb =
+    gameplay?.frames.find((f) => f.servable) ??
+    (concepts.find((c) => c.kind === 'concept' && isImage(c)) ?? concepts.find(isImage))?.file;
 
   // ---- props.json
   const propsFile = h.makeRef(propsRel, { role: 'список пропсов' });
@@ -344,6 +358,7 @@ function buildMap(h: OverviewHelpers, id: string, files: WalkEntry[]): MapKitVie
     set: asStr(m.set),
     boardId: asStr(m.boardId),
     topology,
+    gameplay,
     heroes: asArr(m.heroes).map(asStr).filter((s): s is string => s !== undefined),
     whyChosenRu: cut(asStr(m.whyChosenRu), 1500),
     moodRu: cut(asStr(m.moodRu), 1500),
