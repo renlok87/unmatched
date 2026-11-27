@@ -3,6 +3,7 @@ import { s03Fixture, s03Engine } from '../../test/fixtures/s03-engine.fixture';
 import { AiDecisionService } from './ai-decision.service';
 import { AdjacencyService } from '../engine/adjacency.service';
 import { GameRulesValidator } from '../validators/game-rules.validator';
+import { GameStateService } from '../../games/game-state.service';
 
 const context = (state: GameState, userId = 'a') => ({ gameId: state.gameId, userId, currentState: state });
 
@@ -102,6 +103,28 @@ describe('GD-015: movement path rules via production executor', () => {
     const r = await service.executeManeuver({ gameId: state.gameId, maneuverId: pending.metadata.pendingManeuver!.id,
       moves: [{ fighterId: 'a', path: [{ x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }] }] }, context(pending));
     expect(r.success).toBe(false);
+  });
+
+  it.each([0, 1, 2])('uses %d Voyages for the Porter in both the draft and validation', async (voyages) => {
+    const base = fixture({ fighters: {
+      a: f => ({ ...f, heroSlug: 'sinbad' }),
+      helper: f => ({ ...f, name: 'The Porter', position: { x: 0, y: 1 }, movement: 2 }),
+    } });
+    const cards = Array.from({ length: voyages }, (_, i) => ({
+      ...base.handZones.a.cards[0], id: `voyage-${i}`, nameEn: 'Voyage',
+    }));
+    const state = { ...base, discardPiles: { ...base.discardPiles, a: cards } };
+    const pending = await begin(state);
+    const projector = new GameStateService({} as any, {} as any, {} as any);
+    const porter = (snapshot: GameState) => snapshot.fighters.find(f => f.id === 'helper')!;
+    expect(porter(projector.filterPrivateData(pending, 'a')).movement).toBe(2 + voyages);
+    expect(porter(pending).movement).toBe(2);
+
+    const path = [1, 2, 3, 4].map(x => ({ x, y: 1 }));
+    const r = await service.executeManeuver({ gameId: state.gameId, maneuverId: pending.metadata.pendingManeuver!.id,
+      moves: [{ fighterId: 'helper', path: path.slice(0, 2 + voyages) }] }, context(pending));
+    expect(r.success).toBe(true);
+    expect(porter(r.gameState).position).toEqual({ x: 2 + voyages, y: 1 });
   });
 
   it('rejects a path through a wall cell and non-step paths', async () => {

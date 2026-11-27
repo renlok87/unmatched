@@ -20,7 +20,8 @@ import type {
   HandCard,
   BoardState,
 } from '../game-engine/models';
-import { FighterType, CardType, createEmptyBoardState } from '../game-engine/models';
+import { FighterType, CardType, createEmptyBoardState, getFighterMovement } from '../game-engine/models';
+import { getManeuverMovement } from '../game-engine/abilities/ability-rules';
 import { projectLastCombat } from '../game-engine/effects/combat-effect-log';
 import { isRngState } from '../game-engine/engine/rng';
 import type { GameCommand } from '../game-engine/services/game-command';
@@ -1098,7 +1099,16 @@ export class GameStateService {
       publicMetadata.combatInfo = hiddenCombat as unknown as GameStateMetadata['combatInfo'];
     }
 
-    return { ...state, handZones, decks, discardPiles, metadata: publicMetadata };
+    const maneuver = publicMetadata.pendingManeuver;
+    const fighters = maneuver?.playerId === playerId
+      ? state.fighters.map(fighter => {
+          if (fighter.ownerId !== playerId) return fighter;
+          const movement = getManeuverMovement(state, fighter);
+          return movement === getFighterMovement(fighter) ? fighter : { ...fighter, movement };
+        })
+      : state.fighters;
+
+    return { ...state, fighters, handZones, decks, discardPiles, metadata: publicMetadata };
   }
 
   /**

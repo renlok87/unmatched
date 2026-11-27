@@ -1152,6 +1152,16 @@ export class CardEffectExecutorService {
         );
         return when.kind === 'ADJACENT_TO_OPPONENT' ? adjacent : !adjacent;
       }
+      case 'NAMED_ALLIES_ADJACENT': {
+        if (!when.allyNames) return false;
+        const allies = state.fighters.filter(f => f.ownerId === context.playerId && !f.isDefeated && f.health > 0);
+        const [firstName, secondName] = when.allyNames;
+        const first = allies.find(f => this.nameMatches(f.name, firstName));
+        const second = allies.find(f => this.nameMatches(f.name, secondName));
+        return first && second && first.id !== second.id
+          ? this.adjacencyService.isAdjacent(state, first.position, second.position)
+          : false;
+      }
       case 'SHARES_ZONE_WITH_OPPONENT':
       case 'NOT_SHARES_ZONE_WITH_OPPONENT': {
         // мультизонность (C1): пересечение зон клеток (Ms. Marvel
@@ -1509,7 +1519,7 @@ export class CardEffectExecutorService {
     };
   }
 
-  /** Вернуть ЭТУ карту из сброса в руку; лимит руки проверяется в конце хода. */
+  /** Return matching discard cards to hand; the hand limit applies at turn end. */
   private applyReturnToHand(
     state: GameState,
     effect: CardEffect,
@@ -1517,26 +1527,30 @@ export class CardEffectExecutorService {
   ): ApplyOutcome {
     const playerId = context.playerId;
     const pile = state.discardPiles[playerId] ?? [];
-    const idx = pile.findIndex((c) => c.id === context.card.id);
+    const prefix = effect.returnOtherCardsWithPrefix?.toLowerCase();
+    const returned = pile.filter(card => prefix
+      ? card.id !== context.card.id && (card.nameEn ?? card.name).toLowerCase().startsWith(prefix)
+      : card.id === context.card.id);
     const hand = state.handZones[playerId];
-    if (idx === -1 || !hand) {
+    if (returned.length === 0 || !hand) {
       return {
         state,
-        result: { success: false, effectId: effect.id, targetIds: [], message: 'Карта не в сбросе' },
+        result: { success: false, effectId: effect.id, targetIds: [],
+          message: prefix ? 'Подходящих карт в сбросе нет' : 'Карта не в сбросе' },
       };
     }
-    const card = pile[idx];
+    const returnedIds = new Set(returned.map(card => card.id));
     const next: GameState = {
       ...state,
       discardPiles: {
         ...state.discardPiles,
-        [playerId]: pile.filter((_, i) => i !== idx),
+        [playerId]: pile.filter(card => !returnedIds.has(card.id)),
       },
       handZones: {
         ...state.handZones,
         [playerId]: {
           ...hand,
-          cards: [...hand.cards, { ...card, isVisible: true }],
+          cards: [...hand.cards, ...returned.map(card => ({ ...card, isVisible: true }))],
         },
       },
     };
@@ -1546,7 +1560,8 @@ export class CardEffectExecutorService {
         success: true,
         effectId: effect.id,
         targetIds: [playerId],
-        message: `«${card.name}» возвращена в руку`,
+        message: prefix ? `В руку из сброса: ${returned.map(card => card.name).join(', ')}`
+          : `«${returned[0].name}» возвращена в руку`,
       },
     };
   }

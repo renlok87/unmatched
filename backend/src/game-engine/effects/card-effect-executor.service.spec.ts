@@ -10,6 +10,7 @@
 
 import { Test, TestingModule } from '@nestjs/testing';
 import { CardEffectExecutorService, CombatContext } from './card-effect-executor.service';
+import { parseCardEffectTexts } from './effect-text-parser';
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { AdjacencyService } from '../engine/adjacency.service';
 import { DeckManagementService } from '../services/deck-management.service';
@@ -245,6 +246,36 @@ describe('CardEffectExecutorService (A3)', () => {
       expect(any.attackerCardCancelled).toBe(true);
     });
 
+    it('keeps a named move legal after an opponent tries to cancel it', async () => {
+      const state = withHeroes({ name: 'Sherlock Holmes', heroSlug: 'sherlock-holmes' }, 'Dr. Watson');
+      const move = eff({ type: EffectType.MOVE, target: EffectTarget.NAMED_FIGHTER,
+        fighterName: 'Holmes', value: 3, optional: true });
+      const attack = card('atk', [move], { bannerName: 'Holmes' });
+      const reveal = await service.executeRevealEffects(state, attack, feint(), combat);
+      const after = await service.executeAfterCombatEffects(reveal.state, attack, feint(), combat,
+        { attackerWon: true, attackerDamage: 0, defenderDamage: 2 },
+        { attacker: reveal.attackerCardCancelled, defender: reveal.defenderCardCancelled });
+      expect(after.state.metadata.pendingEffects).toMatchObject([{ type: 'MOVE', fighterIds: ['f1'], value: 3 }]);
+    });
+
+    it.each([true, false])('keeps Watson’s healing protected and checks adjacency (%s)', async adjacent => {
+      const base = withHeroes({ name: 'Sherlock Holmes', heroSlug: 'sherlock-holmes' }, 'Dr. Watson');
+      const state = { ...base, fighters: base.fighters.map(fighter => fighter.id === 'f1-sk'
+        ? { ...fighter, position: { x: 1, y: adjacent ? 2 : 3 } } : fighter) };
+      const watsonCombat = { ...combat, attackerFighterId: 'f1-sk' };
+      const { effects, unsupported } = parseCardEffectTexts({
+        after: 'If Dr. Watson is adjacent to Holmes, they each recover 1 health.',
+      }, 'atk');
+      expect(unsupported).toEqual([]);
+      const attack = card('atk', effects, { bannerName: 'Dr. Watson' });
+      const reveal = await service.executeRevealEffects(state, attack, feint(), watsonCombat);
+      expect(reveal.attackerCardCancelled).toBe(false);
+      const after = await service.executeAfterCombatEffects(reveal.state, attack, feint(), watsonCombat,
+        { attackerWon: true, attackerDamage: 0, defenderDamage: 2 }, { attacker: false, defender: false });
+      expect(after.state.fighters.filter(f => f.ownerId === 'p1').map(f => f.health))
+        .toEqual(adjacent ? [11, 11] : [10, 10]);
+    });
+
     it('Winter Soldier: защищены только его карты; у обычного героя Feint отменяет', async () => {
       const ws = withHeroes({ name: 'Winter Soldier', heroSlug: 'winter-soldier' });
       const own = await service.executeRevealEffects(ws, card('atk', [], { bannerName: 'Winter Soldier' }), feint(), combat);
@@ -266,6 +297,26 @@ describe('CardEffectExecutorService (A3)', () => {
       );
       expect(after.state.handZones.p1.cards).toHaveLength(1); // только неотменяемый добор
     });
+  });
+
+  it('takes only other matching discard cards and excludes the played instance from the value bonus', async () => {
+    const { effects, unsupported } = parseCardEffectTexts({
+      during: "This card's value is +1 for each other VOYAGE card in your discard pile.",
+      after: 'Take all other VOYAGE cards from your discard pile and add them to your hand.',
+    }, 'atk');
+    expect(unsupported).toEqual([]);
+    const attack = card('atk', effects, { nameEn: 'Voyage Home' });
+    const state = makeState({ discardPiles: { p1: [
+      card('older-voyage', [], { nameEn: 'Voyage Overseas' }),
+      card('other-card', []),
+      attack,
+    ], p2: [] } });
+    const during = await service.executeCombatEffects(state, attack, null, combat);
+    expect(during.finalAttack).toBe(5);
+    const after = await service.executeAfterCombatEffects(during.state, attack, null, combat,
+      { attackerWon: true, attackerDamage: 0, defenderDamage: 3 });
+    expect(after.state.handZones.p1.cards.map(c => c.id)).toEqual(['older-voyage']);
+    expect(after.state.discardPiles.p1.map(c => c.id)).toEqual(['other-card', 'atk']);
   });
 
   describe('RULE-02 / RULE-03: «you may draw» и «Change size»', () => {

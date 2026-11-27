@@ -14,7 +14,8 @@ export function fighterNameMatches(fighterName: string, effectName: string): boo
     return base;
   };
   const f = fighterName.trim().toLowerCase();
-  const e = effectName.trim().toLowerCase();
+  const alias = effectName.trim().toLowerCase();
+  const e = alias === 'holmes' ? 'sherlock holmes' : alias;
   const fBase = fighterName.replace(/\s+\d+$/, '').trim().toLowerCase();
-  return fBase === e || f === e || stem(fighterName) === stem(effectName);
+  return fBase === e || f === e || stem(fighterName) === stem(alias);
 }

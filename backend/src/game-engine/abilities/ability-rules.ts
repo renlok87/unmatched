@@ -9,7 +9,7 @@
 
 import type { Card } from '../models/card.model';
 import type { GameState } from '../models/game-state.model';
-import { FighterType } from '../models/fighter.model';
+import { FighterType, getFighterMovement, type Fighter } from '../models/fighter.model';
 import { bannerAllows } from '../validators/game-rules.validator';
 import { isUncancellableCardText } from '../effects/effect-text-parser';
 import { ABILITY_CONFIGS, AbilityConfig } from './ability-config';
@@ -24,6 +24,15 @@ export function abilityConfigFor(slug: string | undefined): AbilityConfig | unde
 export function abilityConfigOfPlayer(state: GameState, playerId: string): AbilityConfig | undefined {
   const hero = state.fighters.find((f) => f.ownerId === playerId && f.type === FighterType.HERO);
   return abilityConfigFor(hero?.heroSlug ?? hero?.heroId);
+}
+
+/** Effective movement for a maneuver by any fighter owned by the player. */
+export function getManeuverMovement(state: GameState, fighter: Fighter): number {
+  const base = getFighterMovement(fighter);
+  const prefix = abilityConfigOfPlayer(state, fighter.ownerId)?.maneuverDiscardNamePrefix;
+  if (!prefix) return base;
+  const pile = state.discardPiles[fighter.ownerId] ?? [];
+  return base + pile.filter(card => (card.nameEn ?? card.name).toLowerCase().startsWith(prefix)).length;
 }
 
 /**
