@@ -41,17 +41,17 @@ VARIANTS = {
 # ID, mesh variant, location, yaw, scale. Existing IDs replace their earlier meshes.
 LIVE = {
     "baskerville-manor": (
-        ("hearth-chair", "UpholsteredChair", (-206, -367, 1), 21, 1.1),
-        ("hearth-chair-e", "UpholsteredChair", (-37, -379, 1), 149, 1),
+        ("hearth-chair", "UpholsteredChair", (-218, -352, 1), 21, 1.1),
+        ("hearth-chair-e", "UpholsteredChair", (-31, -353, 1), 149, 1),
         ("library-cabinet", "Cabinet", (-89, -512, 1), 0, 0.87),
         ("library-shelf-w", "Bookshelf", (-377, -474, 1), 0, 0.94),
         ("library-shelf-e", "Bookshelf", (-178, -485, 1), 0, 0.91),
-        ("hearth-tea-table", "CarvedTable", (-149, -354, 1), 0, 0.83),
+        ("hearth-tea-table", "CarvedTable", (-126, -348, 1), 0, 0.83),
         ("dining-sideboard", "Commode", (309, -490, 1), 0, 1.13),
         ("dining-chandelier", "Chandelier", (296, -424, 89), 18, 0.94),
         ("dining-wall-frame", "GiltFrame", (308, -556, 66), 0, 1.25),
-        ("parlor-screen-chair", "UpholsteredChair", (550, -74, 1), 225, 1.15),
-        ("parlor-coffee-table", "CarvedTable", (601, -125, 1), 85, 1.1),
+        ("parlor-screen-chair", "UpholsteredChair", (535, -28, 1), 225, 1.15),
+        ("parlor-coffee-table", "CarvedTable", (616, -128, 1), 85, 1.1),
         ("parlor-sofa", "VictorianSofa", (685, -94, 1), 90, 1.09),
         ("library-clock", "GrandfatherClock", (-245, -501, 1), 0, 1.02),
         ("parlor-clock", "GrandfatherClock", (751, -196, 1), 90, 0.86),
@@ -69,7 +69,7 @@ LIVE = {
         ("courtyard-border-e", "ShrubWide", (4, 460, -18), 125, 0.72),
         ("hall-walnut-door", "WalnutDoor", (96, -496, 70), 0, 0.95),
         ("library-carved-console", "CarvedConsole", (-305, -370, 1), 6, 1.01),
-        ("dining-carved-console", "CarvedConsole", (409, -427, 1), 267, 0.97),
+        ("dining-carved-console", "CarvedConsole", (418, -459, 1), 267, 0.97),
         ("parlor-walnut-door", "WalnutDoor", (666, -327, 1), 0, 0.90),
     ),
     "sherwood-forest": (
