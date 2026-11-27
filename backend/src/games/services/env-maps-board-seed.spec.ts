@@ -16,7 +16,7 @@ import {
   type TopologyFixture,
 } from '../../../prisma/seed-env-map-boards';
 
-import { ART_PREVIEW_BOARD_IDS, REAL_BOARD_IDS } from '../default-board';
+import { REAL_BOARD_IDS } from '../default-board';
 
 const [marmorealFile] = fixtureFiles();
 const pristine = (): TopologyFixture => JSON.parse(readFileSync(marmorealFile, 'utf8'));
@@ -28,14 +28,19 @@ describe('seed-env-map-boards: fixtures', () => {
     expect(loaded.map((f) => [f.map, f.boardId])).toEqual([
       ['marmoreal', topologyBoardId('marmoreal')],
       ['sarpedon', topologyBoardId('sarpedon')],
+      ['baskerville-manor', topologyBoardId('baskerville-manor')],
+      ['sherwood-forest', topologyBoardId('sherwood-forest')],
     ]);
     expect(REAL_BOARD_IDS).toEqual(loaded.map((f) => f.boardId));
     expect(topologyBoardId('marmoreal')).toBe('c121b47f8d6eb28daccb76d05');
   });
 
-  it('makes art preview fixtures available only to the opt-in offline tools', () => {
-    const artFixtures = fixtureFiles(undefined, true).filter((file) => !fixtureFiles().includes(file));
-    expect(artFixtures.map((file) => loadTopologyFixture(file).fixture.boardId)).toEqual(ART_PREVIEW_BOARD_IDS);
+  it.each(['baskerville-manor', 'sherwood-forest'])('seeds the approved graph and metadata for %s', (map) => {
+    const file = fixtureFiles().find((candidate) => candidate.endsWith(`${map}.topology.json`))!;
+    const { fixture, sha256 } = loadTopologyFixture(file);
+    const row = topologyBoardRow(fixture, sha256, file);
+    expect(row.cells).toEqual(fixture.cells);
+    expect(row.features).toMatchObject({ topology: true, status: 'authored', fixtureSha256: sha256 });
   });
 
   it('hashes the committed LF bytes even if a checkout rewrote them to CRLF', () => {

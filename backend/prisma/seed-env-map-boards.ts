@@ -181,6 +181,7 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
     errs.push('boardId is not the deterministic topology id');
   if (!SHA_RE.test(fx?.source?.sha256 || '')) errs.push('source.sha256');
   if (authoredSet) {
+    if (fx.status !== 'authored' && fx.status !== 'art-preview-only') errs.push('status');
     if (
       fx.source?.provenance?.kind !== 'authored' ||
       fx.source?.image !== `scraped-data/derived/maps/${fx.map}/authored-field.png`
@@ -389,8 +390,9 @@ function argValue(args: string[], name: string): string | undefined {
 }
 
 export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
-  const maps = TOPOLOGY_MAPS.filter((m) => m !== 'soho' && (includeArtPreviews || !AUTHORED_SETS.has(m)));
-  return maps.map((m) => path.join(dir, `${m}.topology.json`));
+  return TOPOLOGY_MAPS.filter((map) => map !== 'soho').map((map) => path.join(dir, `${map}.topology.json`)).filter(
+    (file) => includeArtPreviews || loadTopologyFixture(file).fixture.status !== 'art-preview-only',
+  );
 }
 
 /**
@@ -428,9 +430,11 @@ async function main(): Promise<void> {
   if (seedSoho && !isSohoTestBoardEnabled()) {
     throw new Error('REFUSED: --soho-test requires S08_SOHO_TEST_BOARD=1 and the dedicated Soho test database');
   }
-  const files = fixtureFiles();
+  const files = fixtureFiles(undefined, true);
   if (seedSoho) files.push(path.join(TOPOLOGY_FIXTURE_DIR, 'soho.topology.json'));
-  const loaded = files.map((file) => ({ file, ...loadTopologyFixture(file) }));
+  const loaded = files
+    .map((file) => ({ file, ...loadTopologyFixture(file) }))
+    .filter(({ fixture }) => fixture.map === 'soho' || fixture.status !== 'art-preview-only');
   const rows = loaded.map(({ file, fixture, sha256 }) => ({
     fixture,
     sha256,

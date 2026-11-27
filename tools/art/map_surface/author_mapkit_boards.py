@@ -53,6 +53,9 @@ def compile_graph(key, spec, graph):
     """Take positions and undirected edges as inputs. Derive the server cells and art links."""
     if graph.get("map", key) != key:
         raise ValueError(f"graph is for {graph['map']}, expected {key}")
+    status = graph.get("status", "art-preview-only")
+    if status not in ("authored", "art-preview-only"):
+        raise ValueError(f"invalid approval status {status!r}")
     width, height = graph["lattice"]["width"], graph["lattice"]["height"]
     if any(type(n) is not int or not 2 <= n <= 50 for n in (width, height)):
         raise ValueError("lattice dimensions must be integers from 2 to 50")
@@ -148,7 +151,7 @@ def compile_graph(key, spec, graph):
     counts = Counter(zone for space in spaces for zone in space["zones"])
     board_id = "c" + sha256(f"unmatched-board-topology:{key}:v1".encode()).hexdigest()[:24]
     return dict(schema="unmatched.board-topology/1", map=key, name=spec["title"], set=spec["set"],
-                boardId=board_id, status="art-preview-only", uuPerPx=2/3, spaceRadiusPx=RADIUS,
+                boardId=board_id, status=status, uuPerPx=2/3, spaceRadiusPx=RADIUS,
                 lattice=dict(width=width, height=height), zones=[dict(key=z, color=colors[z]) for z in sorted(colors)],
                 spaces=spaces, edges=[list(e) for e in sorted(edges)], cells=cells,
                 summary=dict(spaces=len(spaces), edges=len(edges), zoneCellCounts=dict(sorted(counts.items())),
@@ -218,7 +221,7 @@ def art(key, topo, *, technical=False, markers_only=False):
             else:
                 draw.pieslice(box(RADIUS-2), a, b, fill=colors[zone])
                 ray = (x + (RADIUS-2)*cos(radians(a)), y + (RADIUS-2)*sin(radians(a)))
-                vec["dividers"].setdefault(sid, []).append(dict(apex_px=(x,y), end_px=ray))
+                vec["dividers"].setdefault(sid, []).append(dict(apex_px=(x,y), end_px=ray, angle_deg=a))
         for ray in vec["dividers"].get(sid, []):
             draw.line((ray["apex_px"], ray["end_px"]), fill="#3E3731", width=4)
             wear.line((ray["apex_px"],ray["end_px"]),fill=0,width=7)
@@ -258,6 +261,8 @@ def build(key, spec, topo, *, technical=False):
                           size=[SRC_W, SRC_H], provenance={"kind": "authored"})
     if technical:
         topo["source"]["provenance"]["stage"] = "technical"
+    if key == "soho":
+        write_json(source.with_name("soho.vector-layer.json"), vec)
     layers = make_layers(vec)
     images = {"BC": image.resize((TEX, TEX), Image.Resampling.LANCZOS), "GameMask": Image.fromarray(layers["mask8"])}
     outputs = {}

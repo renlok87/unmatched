@@ -37,9 +37,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--reverse", action="store_true", help="give Medusa the first seat and King Arthur the second")
+    parser.add_argument("--accounts", nargs=2, choices=("pro", "newbie", "test2", "veteran"),
+                        default=("pro", "newbie"), help="two distinct local seed accounts")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    users = [login("pro"), login("newbie")]
+    if args.accounts[0] == args.accounts[1]:
+        parser.error("--accounts requires two distinct local seed accounts")
+    users = [login(name) for name in args.accounts]
     tokens = [u["accessToken"] for u in users]
     ids = [u["user"]["id"] for u in users]
     catalogue = gql("query { heroList(limit:100) { items { id name } } }", token=tokens[0])

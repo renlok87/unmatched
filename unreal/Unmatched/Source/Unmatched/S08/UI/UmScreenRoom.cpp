@@ -199,7 +199,7 @@ void UUmScreenRoom::BindParts() {
 
 void UUmScreenRoom::BuildBoards() {
   if (!BoardCards || !WidgetTree || !Boards.IsEmpty()) return;
-  for (int32 I = 0; I < UmLobby::AvailableBoardCount(); ++I) {
+  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
     UUmBoardCard* Card = WidgetTree->ConstructWidget<UUmBoardCard>(UUmBoardCard::StaticClass(), FName(*FString::Printf(TEXT("BoardCard%d"), I)));
     BoardCards->AddChild(Card);
     Boards.Add(Card);
@@ -296,7 +296,7 @@ bool UUmScreenRoom::HasAllParts(FString* OutMissing) const {
   Need(CountVeil, TEXT("CountVeil"));
   Need(CountPanel, TEXT("CountPanel"));
   Need(CountText, TEXT("CountText"));
-  if (Boards.Num() != UmLobby::AvailableBoardCount()) Missing.Add(TEXT("BoardCards"));
+  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardCards"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
 }
@@ -403,7 +403,7 @@ void UUmScreenRoom::Layout() {
       }
     }
   }
-  // ---- the board block: «Доска», the two cards, the locked reason (ВР-VS4-SC14-10)
+  // ---- the board block: «Доска», the available cards, the locked reason (ВР-VS4-SC14-10)
   const FUmRectSu& Bd = L.Board;
   const float BoardTitleW = MeasureW(BoardTitle ? BoardTitle->GetText() : FText(), TEXT("type.heading")) + 4.0f;
   float CardsX, CardsY;
@@ -422,11 +422,19 @@ void UUmScreenRoom::Layout() {
   }
   const float CardsW = 2.0f * CardW + 16.0f;
   constexpr float CardGap = 8.0f;
-  const float WPerCard = (CardsW - (UmLobby::AvailableBoardCount() - 1) * CardGap) / UmLobby::AvailableBoardCount();
+  int32 Available = 0;
+  for (const UUmBoardCard* Board : Boards) {
+    Available += UmLobby::IsBoardAvailable(Model.BoardNames, Board->GetBoardId()) ? 1 : 0;
+  }
+  const float WPerCard = Available > 0 ? (CardsW - (Available - 1) * CardGap) / Available : 0.0f;
   P(BoardCards, CardsX, CardsY, CardsW, CardH);
-  for (int32 I = 0; I < Boards.Num(); ++I) {
-    Place(Boards[I], FVector2D(I * (WPerCard + CardGap), 0.0f), FVector2D(WPerCard, CardH));
-    Boards[I]->Apply(FVector2D(WPerCard, CardH), Boards[I]->GetBoardId() == Model.BoardId);
+  int32 Column = 0;
+  for (UUmBoardCard* Board : Boards) {
+    const bool bAvailable = UmLobby::IsBoardAvailable(Model.BoardNames, Board->GetBoardId());
+    Board->SetVisibility(bAvailable ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    if (!bAvailable) continue;
+    Place(Board, FVector2D(Column++ * (WPerCard + CardGap), 0.0f), FVector2D(WPerCard, CardH));
+    Board->Apply(FVector2D(WPerCard, CardH), Board->GetBoardId() == Model.BoardId);
   }
   const float WhyX = CardsX + 2.0f * CardW + 16.0f + 24.0f;
   const float WhyW = FMath::Max(120.0f, Bd.X + Bd.W - 16.0f - WhyX);

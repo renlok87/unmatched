@@ -15,7 +15,11 @@
 
 В [матче cmwyz8s110043o267w7ayqzd0](live-ui/lobby-turn.json) хост выбрал [карточку Сохо](live-ui/lobby.png) в обычном лобби. Гость вошёл по коду комнаты. [Экран выбора поля](live-ui/board-selection.png) показал миниатюру Сохо. В матче оба клиента приняли Board ID `cc92745cc858c94223a24c9be`, профиль `soho-authored` и технический свет `soho-night`. После манёвров Артура SO01 → SO10 и SO10 → SO11 ход перешёл Медузе. Обе стороны получили последовательность 5 по WS. [Кадр хоста](live-ui/turn-passed.png) [Кадр гостя](live-ui/turn-received.png) [Журнал хоста](live-ui/host-trace.txt) [Журнал гостя](live-ui/join-trace.txt)
 
-Свежий технический `-Bench` снял один и тот же состав в трёх видах при 1920×1080, DX12/SM6, Lumen, High и 100% screen percentage. K1 использует общий вид. K2 в обоих приближениях фокусируется на Медузе на SO01. [K1](technical-bench/bench-K1-1920x1080.png) [K2 ×1,6](technical-bench/bench-K2x1p6-1920x1080.png) [K2 ×2,5](technical-bench/bench-K2x2p5-1920x1080.png) [Камеры и RENDER](technical-bench/render-trace.txt)
+Свежий технический `-Bench` снял один и тот же состав в трёх видах при 1920×1080, DX12/SM6, Lumen, High и 100% screen percentage. K1 использует общий вид. K2 в обоих приближениях фокусируется на Медузе на SO01. [K1](technical-bench/bench-K1-1920x1080.png) [K2 ×1,6](technical-bench/bench-K2x1p6-1920x1080.png) [K2 ×2,5](technical-bench/bench-K2x2p5-1920x1080.png) [Камеры и RENDER](technical-bench/bench.trace.txt)
+
+После обновления worktree от `b854bb77d` обычный посев включает четыре утверждённые карты и сохраняет Мармореаль по умолчанию. Сохо регистрируется отдельным тестовым флагом. Все 492 проверки backend прошли. Снимки обоих игроков повторного матча имеют исходный отпечаток графа. [Результаты Jest](after-upstream-jest.txt) [Повторный матч и посев](after-upstream-lobby.json)
+
+Замер T1 для технического поля выявил недостаточное различие коричневой и оранжевой зон на обоих K2. ΔE76 составила 18,969 и 19,303 при минимуме 23,2. На K1 самая близкая пара — синяя и серая с ΔE76 15,754. Это база для сравнения первого прохода с финалом. [Замер](technical-bench/zone-readability.json)
 
 ## Unreal Assistant и модели
 
