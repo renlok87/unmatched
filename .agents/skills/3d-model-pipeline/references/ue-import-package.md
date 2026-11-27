@@ -380,7 +380,12 @@ python tools/tripo-pipeline/anim/clip_manifest.py build      # → MANIFEST_CHEC
 - [ ] Клипы (`reports/ue-*.json` от `measure`): кадр 0 = ref pose, кость 0 неподвижна, масштаб 1,0, длительности по
       HANDBOOK §2.8 (Idle — IDLE_SECONDS заявки), сокеты `Weapon`/`Head` против цели ± 0,05 uu.
 - [ ] `ue_hero_lookdev.py verify`: `verify-v1.json` → `passed: true` (все checks, включая
-      `h2anim_clips_play_on_mesh` и `nothing_dirty`).
+      `h2anim_clips_play_on_mesh` и `nothing_dirty`). Команда возвращает код 1 при FAIL.
+- [ ] В UE 5.9 через MCP проверены пакеты из отчёта импорта, канонический скелет и клипы из `verify.clips_reference`,
+      если задан этот эталон. `mcp_asset_validation` хранит список отсутствующих пакетов и ошибки валидатора.
+      `mcp_mesh_previews` ссылается на два PNG `preview-<имя меша>-<tag>.png` рядом с отчётом. Оба кадра сняты
+      из слота героя под GPU-токеном и служат для быстрой диагностики меша фигуры и подставки. Кадры клипов и
+      кадры `-Bench` снимаются по §4.5 и §6.2.
 - [ ] Снимок после: `protected_unchanged: true`, добавлены только ассеты этого героя.
 - [ ] Папка совпадает с UE_NAMES заявки: `ls unreal/Unmatched/Content/PipelineCandidates/<Key>/<Stage>/{Meshes,Materials,Textures}`,
       `…/<Key>/Rig`, `…/<Key>/H2Anim`.

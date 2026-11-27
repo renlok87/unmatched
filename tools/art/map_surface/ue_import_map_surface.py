@@ -50,6 +50,8 @@ Run (the editor must be CLOSED - UnrealEditor-Cmd holds the project; never insid
   UnrealEditor-Cmd.exe <repo>/unreal/Unmatched/Unmatched.uproject -run=pythonscript
       -script="<repo>/tools/art/map_surface/ue_import_map_surface.py --maps marmoreal,sarpedon"
       -unattended -nosplash -nullrhi
+Post-import check with the UE 5.9 editor running on the same project:
+  python -B tools/art/map_surface/diagnose_map_materials.py --out <evidence-dir>
 Pre-check without UE (plain Python: sha256 of the sources against the manifests only, no import):
   python -B tools/art/map_surface/ue_import_map_surface.py --check
 Options: --maps a,b  --derived <dir with <key>/T_*.png>  --report <json path>  --force (re-import everything).

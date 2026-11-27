@@ -99,10 +99,13 @@ class Ue:
         self.native_toolsets = bool(version and tuple(map(int, version.groups())) >= (5, 9))
         expected = expected_project or os.environ.get("UE_MCP_EXPECT_PROJECT")
         if expected:
-            actual = self.instance.get("projectFile")
-            if not actual or os.path.normcase(os.path.realpath(actual)) != os.path.normcase(os.path.realpath(expected)):
-                raise UeError(f"MCP project mismatch: expected {expected!s}, got {actual!r}")
+            self.require_project(expected)
         self._post({"jsonrpc": "2.0", "method": "notifications/initialized"})
+
+    def require_project(self, expected):
+        actual = self.instance.get("projectFile")
+        if not actual or os.path.normcase(os.path.realpath(actual)) != os.path.normcase(os.path.realpath(expected)):
+            raise UeError(f"MCP project mismatch: expected {expected!s}, got {actual!r}")
 
     @staticmethod
     def _result(reply):

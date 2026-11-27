@@ -16,7 +16,7 @@
     python tools/art/material_library/ue_hero_lookdev.py concept --config <review json> --out <dir>
 
     # read-back of the H2LD import (skeleton, bones, LOD/triangles/UV, slots, textures, MIs, duplicates, H2Anim clips
-    # on the H2LD mesh) under the editor lock
+    # on the H2LD mesh) under the editor lock. UE 5.9 also validates the imported assets and captures mesh previews.
     python tools/art/material_library/ue_hero_lookdev.py verify --config <review json> --out <dir> --tag <tag>
 
     # RC-10: MI values and the LUT of the import profile onto the EXISTING MIs of the hero's import (no re-import of
@@ -720,8 +720,9 @@ def cmd_concept(a, cfg) -> dict:
 def cmd_verify(a, cfg) -> dict:
     """UE read-back under the editor lock: ue/ldc_verify_ue.py (mesh, skeleton, textures, MIs, duplicates, clips)
     and review/ue_py/measure_clips.py with the H2LD mesh (the H2Anim clips evaluated on it)."""
-    from ue_live import Ue
-    from ue_lock import ue_lock
+    from ue_asset_evidence import capture_asset_preview, validate_assets
+    from ue_live import Ue, UeError
+    from ue_lock import capture_gpu_token, ue_lock
     v = cfg["verify"]
     run = REPO / cfg["run_dir"]
     ue_rep = json.loads((run / "reports/ue-import-report.json").read_text(encoding="utf-8"))
@@ -737,8 +738,54 @@ def cmd_verify(a, cfg) -> dict:
     hero_arg = {"hero": cfg["hero"], "mesh": names["skeletal"], "base": names["base"], "skeleton": v["skeleton"],
                 "folder": v["folder"], "hero_root": v["hero_root"], "clips_folder": v["clips_folder"],
                 "textures": tex, "instances": inst, "params": params}
+    ref = {}
+    if v.get("clips_reference"):
+        for c in json.loads((REPO / v["clips_reference"]).read_text(encoding="utf-8"))["clips"]:
+            ref[c["anim"]] = {"peak_uu": c["peak_bone_displacement"]["uu"], "length_s": c["length_s"], "mesh": c["mesh"]}
+
+    checks = {}
+    res = {"schema": "unmatched.um-v2-hero-verify/1", "hero": cfg["hero"], "tag": a.tag, "at": now(),
+           "tool": "tools/art/material_library/ue_hero_lookdev.py verify", "checks": checks}
+
+    def check(name, ok, measured, expected=None):
+        checks[name] = {"passed": bool(ok), "measured": measured}
+        if expected is not None:
+            checks[name]["expected"] = expected
+
+    def finish():
+        res["passed"] = all(c["passed"] for c in checks.values())
+        write_json(out / f"verify-{a.tag}.json", res)
+        for name, entry in checks.items():
+            print("%-28s %s" % (name, "PASS" if entry["passed"] else "FAIL"))
+        return res
+
     ue = Ue()
     with ue_lock("ue_hero_lookdev verify %s %s" % (cfg["hero"], a.tag)) as lock:
+        res["editor_lock"] = {k: x for k, x in lock.items() if k != "waits"}
+        if ue.native_toolsets:
+            try:
+                ue.require_project(REPO / "unreal/Unmatched/Unmatched.uproject")
+                mcp_validation = validate_assets(ue, [*names.values(), v["skeleton"], *ref])
+            except UeError as exc:
+                mcp_validation = {"passed": False, "error": str(exc)}
+            check("mcp_asset_validation", mcp_validation["passed"], mcp_validation)
+
+            meshes = [(mesh, out / f"preview-{mesh.rsplit('/', 1)[-1]}-{a.tag}.png")
+                      for mesh in (names["skeletal"], names["base"])]
+            if not mcp_validation["passed"]:
+                for _, preview in meshes:
+                    preview.unlink(missing_ok=True)
+                return finish()
+
+            previews = {}
+            with capture_gpu_token(f"7a mesh previews {cfg['hero']} {a.tag}"):
+                for mesh, preview in meshes:
+                    try:
+                        previews[mesh] = capture_asset_preview(ue, mesh, preview)
+                    except UeError as exc:
+                        previews[mesh] = {"error": str(exc)}
+            check("mcp_mesh_previews", all("file" in item for item in previews.values()), previews)
+
         rb = ue.run_task(str(HERE / "ue" / "ldc_verify_ue.py"), str(out / "_task.json"), timeout=600, heroes=[hero_arg])
         rec = rb["heroes"][cfg["hero"]]
         clips = [{"anim": c["anim"], "mesh": names["skeletal"], "sample_frames": None} for c in rec["clips"]]
@@ -746,17 +793,9 @@ def cmd_verify(a, cfg) -> dict:
                          height_uu=float(v["height_uu"]), min_pose_change=0.02) if clips else {"clips": []}
         dirty = {p: ue.call("asset", "is_dirty", {"asset_path": p}, record=False)
                  for p in sorted(set(rec["folder_packages"]) | {v["skeleton"]})}
-        level = ue.call("scene", "get_current_level", record=False)
-    tmp = out / "_task.json"
-    if tmp.exists():
-        tmp.unlink()
+        res["current_level_after"] = ue.call("scene", "get_current_level", record=False)
+    (out / "_task.json").unlink(missing_ok=True)
     exp = v["expect"]
-    checks = {}
-
-    def check(name, ok, measured, expected=None):
-        checks[name] = {"passed": bool(ok), "measured": measured}
-        if expected is not None:
-            checks[name]["expected"] = expected
 
     bones = rec["skeleton_bones"]
     check("skeleton_is_canonical", rec["mesh_skeleton"] == v["skeleton"], rec["mesh_skeleton"], v["skeleton"])
@@ -811,12 +850,6 @@ def cmd_verify(a, cfg) -> dict:
     check("folder_packages_as_import", sorted(rec["folder_packages"]) == sorted(set(names.values())),
           {"extra": sorted(set(rec["folder_packages"]) - set(names.values())),
            "missing": sorted(set(names.values()) - set(rec["folder_packages"]))})
-    # reference: the H2Anim wave's measurement of the same clips on its preview mesh (same canonical skeleton, so the
-    # joint motion must be identical; the idle is a breathing loop below the 2 % "pose change" threshold by design)
-    ref = {}
-    if v.get("clips_reference"):
-        for c in json.loads((REPO / v["clips_reference"]).read_text(encoding="utf-8"))["clips"]:
-            ref[c["anim"]] = {"peak_uu": c["peak_bone_displacement"]["uu"], "length_s": c["length_s"], "mesh": c["mesh"]}
     cl = {}
     for c, m in zip(rec["clips"], mc.get("clips") or []):
         samples = m.get("samples") or []
@@ -835,15 +868,8 @@ def cmd_verify(a, cfg) -> dict:
     check("h2anim_clips_play_on_mesh", len(cl) == exp["clips"] and all(x["ok"] for x in cl.values()), cl,
           {"clips": exp["clips"]})
     check("nothing_dirty", not any(dirty.values()), dirty)
-    res = {"schema": "unmatched.um-v2-hero-verify/1", "hero": cfg["hero"], "tag": a.tag, "at": now(),
-           "tool": "tools/art/material_library/ue_hero_lookdev.py verify (ue/ldc_verify_ue.py + review/ue_py/"
-                   "measure_clips.py)", "editor_lock": {k: x for k, x in lock.items() if k != "waits"},
-           "current_level_after": level, "passed": all(c["passed"] for c in checks.values()), "checks": checks,
-           "read_back": rec, "clips_measure": mc}
-    write_json(out / ("verify-%s.json" % a.tag), res)
-    for k, c in checks.items():
-        print("%-28s %s" % (k, "PASS" if c["passed"] else "FAIL"))
-    return res
+    res.update(read_back=rec, clips_measure=mc)
+    return finish()
 
 
 # ------------------------------------------------------------------ apply-mi (RC-10)
@@ -1548,7 +1574,7 @@ def main() -> int:
     if a.command == "concept":
         cmd_concept(a, cfg)
     elif a.command == "verify":
-        cmd_verify(a, cfg)
+        return 0 if cmd_verify(a, cfg)["passed"] else 1
     elif a.command == "apply-mi":
         return 0 if cmd_apply_mi(a, cfg)["passed"] else 1
     elif a.command == "review":
