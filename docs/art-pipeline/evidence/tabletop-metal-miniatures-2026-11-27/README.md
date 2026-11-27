@@ -148,4 +148,6 @@ Studio дважды вернула по 60 кредитов за сбой ген
 
 Для Yennenga Archer сохранены черновой GLB, его ортопроекции и проверенный левый профиль 1c. ImageGen отклонил вход для фронта. Задача основной генерации Tripo ожидает полного принятого листа. [Отчёт об отказе](../../../../art/imagegen/concept-yennenga-archer-codex/checks/front-g1/moderation-receipt.json).
 
+Для Rosencrantz использован ранее принятый фронт с оценкой 9,4. Tripo Studio H3.1 списала 30 кредитов. Черновой GLB проверен и зарегистрирован, сохранены четыре ортопроекции. Он изображает одного придворного. Игровому слоту Rosencrantz & Guildenstern нужна парная скульптура, поэтому за ним сохранён статус «нужен исходник». [Отчёт Tripo](../../../../art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/reports/tripo-run.json) · [Ортопроекции](../../../../art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/orthos/ortho-framing.json).
+
 При повторной сборке Blender исходные GLB нужно восстановить по задаче Studio и сверить SHA-256 из source-spec. Повторный импорт Unreal использует сохранённые FBX и отчёты из каталогов партий.
