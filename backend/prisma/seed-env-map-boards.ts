@@ -386,8 +386,9 @@ function argValue(args: string[], name: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR): string[] {
-  return TOPOLOGY_MAPS.map((m) => path.join(dir, `${m}.topology.json`));
+export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
+  const maps = includeArtPreviews ? TOPOLOGY_MAPS : TOPOLOGY_MAPS.filter((m) => !AUTHORED_SETS.has(m));
+  return maps.map((m) => path.join(dir, `${m}.topology.json`));
 }
 
 /**

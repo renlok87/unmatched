@@ -5,6 +5,7 @@ import json
 from math import radians
 from pathlib import Path
 from random import Random
+import struct
 import sys
 
 import bpy
@@ -30,7 +31,29 @@ def texture_info(doc, slot):
                 scale=transform.get("scale", [1, 1]), offset=transform.get("offset", [0, 0]))
 
 
-def get_materials(doc):
+def read_model(path):
+    raw = path.read_bytes()
+    if path.suffix != ".glb":
+        return json.loads(raw)
+    magic, version, total, json_size, json_kind = struct.unpack_from("<4sIIII", raw)
+    offset = 20 + json_size
+    bin_size, bin_kind = struct.unpack_from("<II", raw, offset)
+    if (magic, version, total, json_kind, bin_kind, offset + 8 + bin_size) != (
+        b"glTF", 2, len(raw), 0x4E4F534A, 0x004E4942, len(raw)
+    ):
+        raise ValueError(f"Invalid GLB at {path}")
+    doc = json.loads(raw[20:offset])
+    payload = memoryview(raw)[offset + 8:]
+    for index, image in enumerate(doc.get("images", [])):
+        view = doc["bufferViews"][image["bufferView"]]
+        start = view.get("byteOffset", 0)
+        extension = {"image/png": "png", "image/jpeg": "jpg"}[image["mimeType"]]
+        image["uri"] = f"embedded_{index:02d}.{extension}"
+        path.with_name(image["uri"]).write_bytes(payload[start:start + view["byteLength"]])
+    return doc
+
+
+def get_materials(doc, alpha=None):
     result = {}
     for index, scene_mat in enumerate(doc["materials"]):
         pbr = scene_mat.get("pbrMetallicRoughness", {})
@@ -41,6 +64,8 @@ def get_materials(doc):
                            ("ORM", pbr.get("metallicRoughnessTexture")), ("E", scene_mat.get("occlusionTexture"))):
             if data:
                 textures[kind] = texture_info(doc, data)
+        if masks and alpha:
+            textures["A"] = {**textures["BC"], "uri": alpha}
         result[scene_mat["name"]] = dict(
             slot=f"PH_{index:02d}", label=scene_mat["name"], textures=textures,
             mask=masks, clip=scene_mat.get("alphaCutoff", 0.46),
@@ -96,12 +121,12 @@ def build_field_material(source, spec, uv_names):
                 tree.links.new(output, tint.inputs[1])
                 output = tint.outputs[0]
             tree.links.new(output, bsdf.inputs["Base Color"])
-            if spec["mask"]:
-                clip = tree.nodes.new("ShaderNodeMath")
-                clip.operation = "GREATER_THAN"
-                clip.inputs[1].default_value = spec["clip"]
-                tree.links.new(tex.outputs["Alpha"], clip.inputs[0])
-                tree.links.new(clip.outputs[0], bsdf.inputs["Alpha"])
+        if kind == "A" or (kind == "BC" and spec["mask"] and "A" not in spec["textures"]):
+            clip = tree.nodes.new("ShaderNodeMath")
+            clip.operation = "GREATER_THAN"
+            clip.inputs[1].default_value = spec["clip"]
+            tree.links.new(tex.outputs["Color" if kind == "A" else "Alpha"], clip.inputs[0])
+            tree.links.new(clip.outputs[0], bsdf.inputs["Alpha"])
         elif kind == "N":
             normal = tree.nodes.new("ShaderNodeNormalMap")
             normal.uv_map = uv.uv_map
@@ -207,7 +232,7 @@ def prepare(variant, record):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     source = LIBRARY / "source" / slug
     gltf = source / record["gltf"]
-    specs = get_materials(json.loads(gltf.read_bytes()))
+    specs = get_materials(read_model(gltf), record.get("alpha"))
     objects = load_source(slug, source, gltf, nodes)
     if slug == "large_iron_gate":
         objects = [obj for obj in objects if not obj.name.endswith("bolt")]
@@ -215,12 +240,13 @@ def prepare(variant, record):
             arrange_gate(obj)
     if not objects:
         raise ValueError(f"No mesh for {variant}")
-    if slug == "tree_small_02":
-        tree, = objects
-        bpy.context.view_layer.objects.active = tree
-        decimate = tree.modifiers.new("Board camera mesh budget", "DECIMATE")
-        decimate.ratio = 0.19
-        bpy.ops.object.modifier_apply(modifier=decimate.name)
+    budget = {"tree_small_02": 0.19, "pine_roots": 0.49, "root_cluster_02": 0.62}
+    if slug in budget:
+        for obj in objects:
+            bpy.context.view_layer.objects.active = obj
+            decimate = obj.modifiers.new("Board camera mesh budget", "DECIMATE")
+            decimate.ratio = budget[slug]
+            bpy.ops.object.modifier_apply(modifier=decimate.name)
 
     materials = {}
     transforms = [obj.matrix_world.copy() for obj in objects]
@@ -247,8 +273,9 @@ def prepare(variant, record):
     obj.data.transform(Matrix.Scale(scale, 4) @ Matrix.Translation(-pivot))
     if slug == "wooden_bookshelf_worn":
         dress_bookshelf(obj, materials)
-    if slug == "large_iron_gate":
-        obj.data.transform(Matrix.Diagonal((1, 1, 0.54, 1)))
+    height_scale = {"large_iron_gate": 0.54, "rock_face_02": 0.44, "moss_01": 0.26}.get(slug, 1)
+    if height_scale != 1:
+        obj.data.transform(Matrix.Diagonal((1, 1, height_scale, 1)))
     obj.name = asset_name(variant)
     obj.data.name = obj.name
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
@@ -267,8 +294,10 @@ def prepare(variant, record):
 def run():
     EXPORT.mkdir(parents=True, exist_ok=True)
     records = json.loads(CATALOG.read_text(encoding="utf8"))["assets"]
-    report = {}
-    for variant, (slug, _, _) in VARIANTS.items():
+    selected = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(VARIANTS)
+    report = json.loads(REPORT.read_text(encoding="utf8")) if REPORT.exists() else {}
+    for variant in selected:
+        slug = VARIANTS[variant][0]
         report[variant] = prepare(variant, records[slug])
     REPORT.write_text(json.dumps(report, indent=2), encoding="utf8")
 

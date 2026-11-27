@@ -79,7 +79,7 @@ interface Fighter {
 }
 
 async function serverStart(mapKey: string, cobbleState: any): Promise<any> {
-  const file = fixtureFiles().find((f: string) => f.endsWith(`${mapKey}.topology.json`));
+  const file = fixtureFiles(undefined, true).find((f: string) => f.endsWith(`${mapKey}.topology.json`));
   const { fixture, sha256 } = loadTopologyFixture(file);
   // Board row exactly as the seed writes it (Json column = plain JSON copy).
   const board = JSON.parse(JSON.stringify(topologyBoardRow(fixture, sha256, file)));

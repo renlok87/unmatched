@@ -48,7 +48,7 @@ int32 BoardIndex(const FString& Id) {
 }
 
 const TCHAR* BoardKey(const FString& Id) {
-  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville-manor"), TEXT("sherwood-forest")};
+  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon")};
   static_assert(UE_ARRAY_COUNT(Keys) == BoardCount);
   const int32 I = BoardIndex(Id);
   return I == INDEX_NONE ? TEXT("other") : Keys[I];

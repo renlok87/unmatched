@@ -90,12 +90,12 @@ FOREST_PROPS = (
 # Furniture and terrain details visible in the inlaid map illustration.
 # They are rendered from original project meshes, so they never cover live movement markers.
 MANOR_FIELD = (
-    ("library-hearth", "p0", "BaskervilleLibraryFireplace", (114,-249,6), 90, 1.62),
-    ("library-desk", "manor", "BaskervillePartnersDesk", (16,-155,1), 5, 1.63),
+    ("library-hearth", "p0", "BaskervilleLibraryFireplace", (-18,-215,6), 90, 1.42),
+    ("library-desk", "manor", "BaskervillePartnersDesk", (-71,48,5), 1, 1.52),
     ("library-clock", "manor", "BaskervilleGrandfatherClock", (150,-226,1), 180, 1.2),
     ("library-chair", "manor", "BaskervilleWingbackArmchair", (125,-155,5), 212, 1.6),
-    ("parlor-piano", "manor", "BaskervilleGrandPiano", (170,30,1), 110, 1.87),
-    ("parlor-sofa", "manor", "BaskervilleChesterfieldSofa", (131,130,1), 90, 1.72),
+    ("parlor-piano", "manor", "BaskervilleGrandPiano", (214,19,5), 110, 1.87),
+    ("parlor-sofa", "manor", "BaskervilleChesterfieldSofa", (343,125,5), 90, 1.72),
     ("dining-table", "p0", "BaskervilleDiningTable", (333,-190,1), 88, 2.22),
     ("dining-chair", "manor", "BaskervilleDiningChair", (377,-186,1), 180, 1.0),
     ("dining-chair-s", "manor", "BaskervilleDiningChair", (332,-142,1), -90, 1.0),
@@ -116,7 +116,7 @@ FOREST_FIELD = (
     ("forest-oak-se", "p0", "SherwoodOakTree", (420,225,-1), 22, 0.77),
     ("forest-rock-bank", "forest", "SherwoodRockCluster", (-265,-70,-1), 43, 1.51),
     ("forest-root", "p0", "SherwoodHollowStump", (-182,-223,0), 125, 1.27),
-    ("camp-log-bench", "forest", "SherwoodLogBench", (220,-151,1), 14, 1.11),
+    ("camp-log-bench", "forest", "SherwoodLogBench", (189,-151,2), 14, 1.11),
     ("camp-fire", "p0", "SherwoodOutlawCampfire", (246,-80,1), 35, 1.2),
     ("fern-ne", "p0", "SherwoodFernCluster", (72,-191,0), 16, 1.12),
     ("fern-se", "p0", "SherwoodFernCluster", (282,134,0), 46, 1.2),

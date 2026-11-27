@@ -1,4 +1,4 @@
-"""Author the original Baskerville and Sherwood map surfaces and topology fixtures.
+"""Author the Baskerville and Sherwood art previews and their offline display fixtures.
 
 Render scene-field.png with build_mapkit_scenes.py first. Then, using Pillow, NumPy and SciPy: python -B tools/art/map_surface/author_mapkit_boards.py
 Then import with ue_import_map_surface.py --maps baskerville-manor,sherwood-forest.
@@ -61,7 +61,8 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-def graph(key, spec):
+def preview_graph(key, spec):
+    """Lay out marks for offline camera tests while gameplay uses verified board data."""
     coords = {}
     for y, row in enumerate(spec["rows"]):
         for x, role in enumerate(row):
@@ -107,7 +108,7 @@ def graph(key, spec):
     counts = Counter(z for s in spaces for z in s["zones"])
     board_id = "c" + sha256(f"unmatched-board-topology:{key}:v1".encode()).hexdigest()[:24]
     return dict(schema="unmatched.board-topology/1", map=key, name=spec["title"], set=spec["set"],
-                boardId=board_id, status="authored", uuPerPx=2/3, spaceRadiusPx=RADIUS,
+                boardId=board_id, status="art-preview-only", uuPerPx=2/3, spaceRadiusPx=RADIUS,
                 lattice=dict(width=len(spec["rows"][0]), height=len(spec["rows"])),
                 zones=[dict(key=z, color=ZONES[z]) for z in sorted(counts)],
                 spaces=spaces, edges=edges, cells=cells,
@@ -184,7 +185,7 @@ def art(key, topo):
 
 
 def build(key, spec):
-    topo = graph(key, spec)
+    topo = preview_graph(key, spec)
     image, vec = art(key, topo)
     source_rel = f"scraped-data/derived/maps/{key}/authored-field.png"
     source = REPO / source_rel

@@ -143,13 +143,11 @@ bool FUmScreensLobbyTreeTest::RunTest(const FString& Parameters) {
     TestEqual(TEXT("«Повторить» asks again"), Refreshes, 1);
     // ---- SC-09 / SC-10 create
     TestEqual(TEXT("Marmoreal by default"), L->GetBoardId(), FString(UmLobby::MarmorealId));
-    TestTrue(TEXT("four playable boards, Marmoreal selected"),
-             L->GetBoardChip(0) && L->GetBoardChip(1) && L->GetBoardChip(2) && L->GetBoardChip(3) &&
-                 !L->GetBoardChip(4) && L->GetBoardChip(0)->IsSelected() && !L->GetBoardChip(1)->IsSelected());
+    TestTrue(TEXT("two verified playable boards, Marmoreal selected"),
+             L->GetBoardChip(0) && L->GetBoardChip(1) && !L->GetBoardChip(2) &&
+                 L->GetBoardChip(0)->IsSelected() && !L->GetBoardChip(1)->IsSelected());
     L->SimulatePress(FName(TEXT("screens.lobby.board.2")));
-    TestTrue(TEXT("Baskerville Manor selected"), L->GetBoardId() == UmLobby::BaskervilleId && L->GetBoardChip(2)->IsSelected());
-    L->SimulatePress(FName(TEXT("screens.lobby.board.3")));
-    TestTrue(TEXT("Sherwood Forest selected"), L->GetBoardId() == UmLobby::SherwoodId && L->GetBoardChip(3)->IsSelected());
+    TestEqual(TEXT("art previews cannot be selected"), L->GetBoardId(), FString(UmLobby::MarmorealId));
     TestEqual(TEXT("board names"), L->GetBoardChip(1) ? L->GetBoardChip(1)->GetNameText() : FString(), FString(UmLobby::SarpedonName()));
     L->SimulatePress(FName(TEXT("screens.lobby.board.1")));
     TestTrue(TEXT("Sarpedon selected"), L->GetBoardId() == UmLobby::SarpedonId && L->GetBoardChip(1)->IsSelected());

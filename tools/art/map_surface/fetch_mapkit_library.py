@@ -16,12 +16,18 @@ LIBRARY_ASSETS = {
     "baskerville-manor": (
         "GothicCabinet_01", "GothicCommode_01", "wooden_bookshelf_worn",
         "gothic_coffee_table", "Chandelier_03", "fancy_picture_frame_02", "large_iron_gate", "ArmChair_01",
+        "ClassicConsole_01", "arched_entry_door",
     ),
     "sherwood-forest": (
         "tree_small_02", "fern_02", "shrub_02", "dead_tree_trunk_02", "tree_stump_01",
-        "rock_moss_set_01", "stone_fire_pit", "wooden_crate_02",
+        "rock_moss_set_01", "stone_fire_pit", "wooden_crate_02", "pine_roots", "root_cluster_02",
+        "rock_face_02", "grass_medium_02", "moss_01",
     ),
 }
+DOOR_ASSET = "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b"
+DOOR_DOWNLOAD = "https://files.innerscene.com/library/arch-arched-entry-door-1c4aca9b/0f76749c54d7e5e5bff1/arched-entry-door.glb"
+ALPHA_MAPS = dict.fromkeys(("fern_02", "shrub_02", "grass_medium_02", "moss_01"), "Alpha")
+ALPHA_MAPS["tree_small_02"] = "leaves_alpha"
 
 
 def request(url):
@@ -30,9 +36,13 @@ def request(url):
 
 def source_record(pair):
     slug, board = pair
+    if slug == "arched_entry_door":
+        file = Path(urlsplit(DOOR_DOWNLOAD).path).name
+        return slug, dict(board=board, asset=DOOR_ASSET, resolution="embedded", gltf=file,
+                          files={file: dict(url=DOOR_DOWNLOAD, md5="361f85640de25d441c04f5075694bbff", size=991588)})
     with request(f"https://api.polyhaven.com/files/{slug}") as response:
         metadata = json.load(response)
-    level = "1k" if slug in {"tree_small_02", "shrub_02", "fern_02"} else "2k"
+    level = "1k" if slug in {"tree_small_02", "shrub_02", "fern_02", "grass_medium_02", "moss_01"} else "2k"
     model = metadata["gltf"][level]["gltf"]
     entry = dict(url=model["url"], md5=model["md5"], size=model["size"])
     files = {Path(urlsplit(model["url"]).path).name: entry}
@@ -41,15 +51,22 @@ def source_record(pair):
     if slug == "tree_small_02":
         blend = metadata["blend"][level]["blend"]
         files[Path(urlsplit(blend["url"]).path).name] = {k: blend[k] for k in ("url", "md5", "size")}
-    return slug, dict(board=board, asset=f"https://polyhaven.com/a/{slug}", resolution=level,
-                      gltf=next(iter(files)), files=files)
+    record = dict(board=board, asset=f"https://polyhaven.com/a/{slug}", resolution=level,
+                  gltf=next(iter(files)), files=files)
+    if slug in ALPHA_MAPS:
+        alpha = metadata[ALPHA_MAPS[slug]][level]["png"]
+        name = f"textures/{Path(urlsplit(alpha['url']).path).name}"
+        files[name] = {k: alpha[k] for k in ("url", "md5", "size")}
+        record["alpha"] = name
+    return slug, record
 
 
 def acquire(item):
     slug, name, record = item
     path = LIBRARY / "source" / slug / name
     source_root = (LIBRARY / "source" / slug).resolve()
-    if not path.resolve().is_relative_to(source_root) or urlsplit(record["url"]).hostname != "dl.polyhaven.org":
+    approved_url = record["url"] == DOOR_DOWNLOAD if slug == "arched_entry_door" else urlsplit(record["url"]).hostname == "dl.polyhaven.org"
+    if not path.resolve().is_relative_to(source_root) or not approved_url:
         raise ValueError(f"Unexpected source for {slug}/{name}")
     if path.is_file() and md5(path.read_bytes()).hexdigest() == record["md5"]:
         return
@@ -70,7 +87,7 @@ def run():
     with ThreadPoolExecutor(max_workers=6) as pool:
         if args.record:
             records = dict(pool.map(source_record, ((slug, board) for board, slugs in LIBRARY_ASSETS.items() for slug in slugs)))
-            head = '{\n "license": "CC0-1.0",\n "licenseUrl": "https://polyhaven.com/license",\n "assets": {\n'
+            head = '{\n "license": "CC0-1.0",\n "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",\n "assets": {\n'
             lines = ("  " + json.dumps(slug) + ": " + json.dumps(record) for slug, record in records.items())
             CATALOG.write_text(head + ",\n".join(lines) + "\n }\n}\n", encoding="utf8", newline="\n")
         else:

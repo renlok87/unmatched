@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 import unreal as u
@@ -22,14 +23,15 @@ def publish_texture(folder, slug, kind, info):
     source = LIBRARY / "source" / slug / info["uri"]
     texture_path = f"{folder}/T_{source.stem}_{kind}"
     env.import_texture(dict(abs=str(source), path=str(source.relative_to(ROOT)),
-                            sha256=sha256(source.read_bytes()).hexdigest()), texture_path, kind, "opengl", False)
+                            sha256=sha256(source.read_bytes()).hexdigest()), texture_path,
+                       "E" if kind == "A" else kind, "opengl", False)
     return u.load_asset(texture_path)
 
 
 def sample(mat, texture, kind, info, y):
     samplers = u.MaterialSamplerType
-    sampler = {"BC": samplers.SAMPLERTYPE_COLOR, "N": samplers.SAMPLERTYPE_NORMAL,
-               "ORM": samplers.SAMPLERTYPE_MASKS, "E": samplers.SAMPLERTYPE_MASKS}[kind]
+    sampler = {"BC": samplers.SAMPLERTYPE_COLOR, "N": samplers.SAMPLERTYPE_NORMAL}.get(
+        kind, samplers.SAMPLERTYPE_MASKS)
     node = expression(mat, u.MaterialExpressionTextureSample, -450, y, texture=texture, sampler_type=sampler)
     sx, sy = info["scale"]
     ox, oy = info["offset"]
@@ -59,7 +61,7 @@ def scalar_channel(mat, samples, kind, channel, factor, target, y):
 
 
 def material(folder, slug, spec):
-    name = "M_" + spec["label"]
+    name = "M_" + re.sub(r"[^A-Za-z0-9_]+", "_", spec["label"])
     path = f"{folder}/{name}"
     revision = sha256(Path(__file__).read_bytes() + json.dumps(spec).encode()).hexdigest()
     textures = {kind: publish_texture(folder, slug, kind, info) for kind, info in spec["textures"].items()}
@@ -95,7 +97,7 @@ def material(folder, slug, spec):
     scalar_channel(mat, samples, "ORM", "G", spec["roughness"], PROPERTY.MP_ROUGHNESS, 460)
     scalar_channel(mat, samples, "ORM", "B", spec["metallic"], PROPERTY.MP_METALLIC, 570)
     if spec["mask"]:
-        MEL.connect_material_property(bc, "A", PROPERTY.MP_OPACITY_MASK)
+        MEL.connect_material_property(samples.get("A", bc), "R" if "A" in samples else "A", PROPERTY.MP_OPACITY_MASK)
         scatter = expression(mat, u.MaterialExpressionMultiply, -170, 150, const_b=0.48)
         MEL.connect_material_expressions(color, output, scatter, "A")
         MEL.connect_material_property(scatter, "", PROPERTY.MP_SUBSURFACE_COLOR)
@@ -149,12 +151,13 @@ def import_model(variant, row, materials):
     return dict(path=path, size=expected, triangles=row["triangles"], materials=actual, sha256=digest)
 
 
-def run():
+def run(variants=None):
     if Path(u.Paths.project_dir()).resolve() != ROOT / "unreal/Unmatched":
         raise RuntimeError("Open the worktree project before importing the map library")
     rows = json.loads((EXPORT / "report.json").read_text(encoding="utf8"))
     cache, imported = {}, {}
-    for variant, row in rows.items():
+    for variant in variants if variants is not None else rows:
+        row = rows[variant]
         folder, _ = asset_package(variant).rsplit("/", 1)
         slug = row["slug"]
         materials = {}

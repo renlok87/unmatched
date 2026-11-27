@@ -16,7 +16,7 @@ import { GameActionType } from './models/game-action.model';
 import { GameStatus, GameMode } from './dto';
 import { GameResponse } from './models';
 import { GameAccessDeniedException, MaxActiveGamesException } from './exceptions/game.exceptions';
-import { DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, REAL_BOARD_IDS } from './default-board';
+import { ART_PREVIEW_BOARD_IDS, DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, REAL_BOARD_IDS } from './default-board';
 import * as crypto from 'node:crypto';
 
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -101,6 +101,11 @@ export class GameService {
       }
     }
 
+    const boardId = dto.boardId || DEFAULT_BOARD_ID;
+    if (ART_PREVIEW_BOARD_IDS.includes(boardId)) {
+      throw new BadRequestException('Доска доступна только в художественном превью');
+    }
+
     // Проверяем количество активных игр пользователя
     const activeGamesCount = await this.prisma.game.count({
       where: {
@@ -115,7 +120,6 @@ export class GameService {
 
     // НД-1: без boardId — Marmoreal · original map; доска обязана существовать
     // (у Game.boardId нет внешнего ключа — несуществующий id стал бы игрой без доски)
-    const boardId = dto.boardId || DEFAULT_BOARD_ID;
     const board = await this.prisma.board.findUnique({
       where: { id: boardId },
       select: { id: true },
@@ -687,6 +691,9 @@ export class GameService {
     // Проверяем статус
     if (game.status !== GameStatus.LOBBY) {
       throw new BadRequestException('Игру можно начать только из лобби');
+    }
+    if (ART_PREVIEW_BOARD_IDS.includes(game.boardId)) {
+      throw new BadRequestException('Выберите игровую доску в лобби');
     }
 
     // VS_AI: автодобавление бота вторым игроком (выбор героя + ready) перед стартом

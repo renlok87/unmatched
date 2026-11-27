@@ -124,9 +124,10 @@ def runner(g, x0, x1, y0, y1, z):
                     (x+w*.45,band+3,z+1.1)),"runnerbinding")
 
 def garden_bed(g, x, y, rx, ry, z, seed, clipped_hedge=True):
-    g.mound(x,y,z-2,rx,ry,10,"trim","earth",seed)
     if not clipped_hedge:
+        g.mound(x,y,z-2,rx,ry,3.5,"court","earth",seed,24)
         return
+    g.mound(x,y,z-2,rx,ry,10,"trim","earth",seed)
     rng=Random(seed)
     for i in range(7):
         a=i*2*pi/7
@@ -158,6 +159,56 @@ def drape(g, x, y, z, width, height):
     g.box("brass",x-3,x+width+3,y-3,y+3,z+height,z+height+3)
 
 
+def turned_post(g, x, y, low, height, radius):
+    profile = ((0, .95), (.12, .92), (.19, .59), (.30, .88), (.39, .48),
+               (.67, .43), (.78, .74), (.88, .62), (.96, .84), (1, .87))
+    for (a, ra), (b, rb) in zip(profile, profile[1:]):
+        for i in range(12):
+            p, q = 2*pi*i/12, 2*pi*(i+1)/12
+            g.face(tuple((x+cos(angle)*r*radius,y+sin(angle)*r*radius,low+height*h)
+                         for angle,r,h in ((p,ra,a),(q,ra,a),(q,rb,b),(p,rb,b))), "oak", "xz")
+
+
+def stair_hall(g, x, front, width, depth, rise, z, steps):
+    x0, x1 = x-width/2, x+width/2
+    segment = depth/steps
+    riser = rise/steps
+    for i in range(steps):
+        near, far = front-i*segment, front-(i+1)*segment
+        top = z+(i+1)*riser
+        g.box("oak",x0,x1,far,near,z,top-1)
+        g.box("wood",x0-1,x1+1,far,near+1.5,top-1,top)
+        g.box("runner",x0+width*.16,x1-width*.16,far,near+1,top,top+.45)
+        for side in (-1, 1):
+            xx=x+side*(width/2-4)
+            for xxr in (-1,1):
+                g.box("runnerbinding",x+side*width*.335+xxr*.7,x+side*width*.335+xxr*.7+.5,
+                      far,near+1,top+.46,top+.62)
+            if i % 2 == 0:
+                turned_post(g,xx,(near+far)/2,top,22,2.1)
+            g.face(((xx-2.4,near,top+21),(xx+2.4,near,top+21),
+                    (xx+2.4,far,top+21+riser),(xx-2.4,far,top+21+riser)),"oak")
+            g.face(((xx-2.9,near,top+20.4),(xx+2.9,near,top+20.4),
+                    (xx+2.9,far,top+20.4+riser),(xx-2.9,far,top+20.4+riser)),"wood")
+    landing = front-depth
+    g.box("wood",x0-6,x1+6,landing-43,landing,z,z+rise)
+    g.box("runner",x0+width*.16,x1-width*.16,landing-38,landing,z+rise,z+rise+.6)
+    for xx in (x0-1,x1+1):
+        for yy,zz in ((front,z),(landing,z+rise)):
+            g.box("oak",xx-4,xx+4,yy-4,yy+4,zz,zz+26)
+            turned_post(g,xx,yy,zz+26,5,5)
+
+
+def panelled_return(g, start, end, y, z, height):
+    g.box("oak",start,end,y-9,y,z,z+height)
+    g.box("wood",start-1,end+1,y-11,y+2,z+height-2,z+height+2)
+    g.box("trim",start,end,y-11,y+2,z,z+3.5)
+    for x in range(start+5,end-25,50):
+        g.box("wood",x,x+44,y,y+1.8,z+6,z+height-7)
+        g.box("oak",x+4,x+40,y+1.8,y+3,z+10,z+height-11)
+        g.box("wood",x+7,x+37,y+3,y+3.5,z+13,z+height-14)
+
+
 def manor_scene(g, field):
     """Warm rear/right cutaway, cool stone terraces from the side down to the gate."""
     if field:
@@ -177,27 +228,21 @@ def manor_scene(g, field):
         g.box("wood",-136,455,-294,153,-4,3)
         for material,x0,x1,y0,y1 in (
             ("oak",-132,197,-285,-48),("violet",220,447,-285,-48),
-            ("green",50,447,-25,145),("wood",-132,24,-23,143),
+            ("green",50,447,-25,145),("oak",-132,24,-23,143),
         ):
             g.box(material,x0,x1,y0,y1,3,5)
         for x0,x1,y0,y1 in ((-142,-128,-295,153),(-133,203,-297,-283),(219,452,-297,-283),
-                             (198,215,-289,-129),(-124,107,-49,-36),(227,448,-49,-36),
-                             (26,44,32,148),(327,447,144,156)):
+                             (198,215,-289,-129),(26,38,32,148),(327,447,144,156)):
             g.box("oak",x0,x1,y0,y1,5,34)
             g.box("wood",x0-1,x1+1,y0-1,y1+1,33,37)
-        doorway(g,138,-40,5,47,30,"oak")
-        for x in (-127,202,436):
-            g.box("trim",x-5,x+5,-47,-31,5,30)
-        runner(g,-21,176,-199,-81,5)
+        panelled_return(g,-123,25,-40,5,32)
+        panelled_return(g,151,448,-40,5,32)
+        panelled_return(g,232,437,145,5,24)
+        runner(g,-103,37,-206,-83,5)
+        runner(g,59,117,-284,-53,5)
         runner(g,255,412,-232,-122,5)
-        for i in range(11):
-            y = -24+i*15
-            g.box("wood",34,126,y,y+16,4,8+3*i)
-            g.box("runner",56,103,y,y+16,8+3*i,8.4+3*i)
-            g.box("brass",36,124,y+13,y+16,8+3*i,9+3*i)
-            if i % 2 == 0:
-                for x in (34,123):
-                    g.box("oak",x,x+3,y,y+3,8+3*i,28+3*i)
+        runner(g,-111,5,12,124,5)
+        stair_hall(g,88,124,109,149,35,5,11)
         return
     g.box("ashlar",-1110,1110,-880,824,-190,-52)
     g.box("court",-1100,1100,-857,807,-53,-21)
@@ -212,6 +257,9 @@ def manor_scene(g, field):
         y=362-step*18
         g.box("trim",-369+step*9,-74-step*9,y,y+19,-21,-10+step*3)
         g.box("ashlar",-374+step*9,-369+step*9,y,y+19,-11,-5+step*3)
+    approach=((-225,472),(-225,377),(-356,351),(-485,325),(-566,237),(-583,49),(-577,-165),(-565,-322))
+    g.path(approach,42,-13.2,"trim")
+    g.path(approach,38,-12.8,"stone")
     # Raised timber floor open toward the camera.
     g.box("stone",-468,801,-585,-309,-53,-14)
     g.box("wood",-466,797,-582,-312,-15,0)
@@ -240,11 +288,13 @@ def manor_scene(g, field):
         drape(g,x-50,-549,64,24,71)
         drape(g,x+21,-549,70,24,65)
     # Interior jambs and low partition walls keep the three areas legible in cutaway.
-    doorway(g,124,-488,1,85,60,"oak")
-    doorway(g,125,-352,1,81,35,"trim")
-    g.box("oak",101,115,-572,-515,0,56)
-    g.box("oak",153,168,-472,-323,0,41)
-    g.box("trim",147,175,-475,-321,39,45)
+    stair_hall(g,96,-321,106,142,69,1,11)
+    doorway(g,96,-502,70,63,121,"oak")
+    panelled_return(g,-449,31,-503,0,39)
+    panelled_return(g,158,446,-504,0,38)
+    panelled_return(g,475,624,-327,0,52)
+    panelled_return(g,697,776,-327,0,52)
+    doorway(g,666,-332,0,69,89,"oak")
     g.box("oak",465,480,-524,-319,0,58)
     g.box("oak",465,482,-273,-123,0,67)
     g.box("trim",462,485,-279,-122,65,71)
@@ -253,16 +303,10 @@ def manor_scene(g, field):
     g.box("wood",776,806,-571,181,110,124)
     for y in range(-530,161,93):
         g.box("wood",774,790,y,y+72,20,62)
-    # A staircase at the joint between parlor and dining wing.
-    for i in range(10):
-        y = -459-10*i
-        g.box("wood",431,516,y-11,y,0,7*(i+1))
-        g.box("brass",432,515,y-2,y+1,7*(i+1),7*(i+1)+1)
-    g.box("wood",427,521,-580,-559,0,70)
-    for i in range(6):
-        y=-457-17*i
-        for x in (422,520):
-            g.box("oak",x,x+3,y,y+3,5+i*10,34+i*10)
+    # Carved display plinth beside the hall landing.
+    for width,z in ((34,0),(31,5),(24,10),(27,54),(30,58)):
+        g.box("stone",459-width/2,459+width/2,-507-width/2,-507+width/2,z,
+              54 if z==10 else z+5)
     # Low stone garden wall, wrought-iron rail and hedges along the opening.
     for x0,x1 in ((-776,-395),(-66,725)):
         g.box("stone",x0,x1,432,466,-21,-4)
@@ -286,10 +330,12 @@ def forest_scene(g, field):
     def height(x,y):
         bump=6*sin(x/106)+5*cos(y/97)+3*sin((x+y)/56)
         if field:
-            return 1+bump*.64
+            grove = 12*exp(-((x+335)/125)**2-((y+30)/210)**2)
+            shelf = 11*exp(-((x+1.05*y-190)/62)**2-((y+85)/188)**2)
+            return 1+bump*.64+grove+shelf
         relief=0.0
-        for cx,cy,rx,ry,h in ((-676,-232,142,245,52),(-683,269,135,195,47),
-                              (688,89,132,256,41),(428,-556,217,134,46)):
+        for cx,cy,rx,ry,h in ((-687,-222,154,247,48),(-680,31,148,215,39),(-707,250,142,207,46),
+                              (688,89,145,295,43),(567,-200,138,210,37),(428,-556,217,134,46)):
             relief+=h*exp(-((x-cx)/rx)**2-((y-cy)/ry)**2)
         return -23+bump+relief
     for j in range(rows):
@@ -304,9 +350,7 @@ def forest_scene(g, field):
         (416,359,43,31),(-298,467,86,43),(-510,397,46,23))
     for i,(x,y,rx,ry) in enumerate(banks):
         z=height(x,y)-ry*.25-13
-        g.mound(x,y,z,rx,ry,ry*.58+14,"forestfloor","forestfloor",4400+i,16)
-        for j in (-1,1):
-            g.mound(x+rx*.49*j,y+ry*.25,z+8,rx*.51,ry*.4,ry*.33+12,"bankstone","forestfloor",5800+i*2+j,11)
+        g.mound(x,y,z,rx,ry,ry*.37+9,"forestfloor","forestfloor",4400+i,23)
     if field:
         return
     g.box("earth",-1285,1290,-967,970,-150,-37)
@@ -478,21 +522,24 @@ def render_field(key, spec, out, manor):
 
 
 def run():
-    selected=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else list(MAPS)
+    args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+    field_only="--field-only" in args
+    selected=[key for key in args if key!="--field-only"] or list(MAPS)
     for key in selected:
         spec=MAPS[key]
         manor=key=="baskerville-manor"
         shape=manor_scene if manor else forest_scene
         out=OUT/key
         out.mkdir(parents=True,exist_ok=True)
-        bpy.ops.wm.read_factory_settings(use_empty=True)
-        g=Geometry(scene_name(spec),SCENE_ANCHOR)
-        shape(g,False)
-        materials=[kit.flat_material(f"MapKit_{key}") for key in SURFACES]
-        kit.export(g.mesh.to_object(materials),out/f"{scene_name(spec)}.fbx")
-        bpy.ops.wm.read_factory_settings(use_empty=True)
-        run_key, source, variant = REFINED_PROPS[key]
-        export_variant(kit,source,variant,CANDIDATES/RUNS[run_key]/"export",out,manor)
+        if not field_only:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            g=Geometry(scene_name(spec),SCENE_ANCHOR)
+            shape(g,False)
+            materials=[kit.flat_material(f"MapKit_{key}") for key in SURFACES]
+            kit.export(g.mesh.to_object(materials),out/f"{scene_name(spec)}.fbx")
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            run_key, source, variant = REFINED_PROPS[key]
+            export_variant(kit,source,variant,CANDIDATES/RUNS[run_key]/"export",out,manor)
         bpy.ops.wm.read_factory_settings(use_empty=True)
         g=Geometry(spec["name"]+"Field",(0,0,0))
         shape(g,True)

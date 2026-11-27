@@ -79,7 +79,7 @@ inline const TCHAR* const MarmorealId = TEXT("c121b47f8d6eb28daccb76d05");  // A
 inline const TCHAR* const SarpedonId = TEXT("c7fa64a26c29a0835f2383e63");
 inline const TCHAR* const BaskervilleId = TEXT("c925f5c36344a7239262d4c44");
 inline const TCHAR* const SherwoodId = TEXT("c21e8cafc978d16d3f55accd4");
-inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId, BaskervilleId, SherwoodId};
+inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId};
 inline constexpr int32 BoardCount = UE_ARRAY_COUNT(BoardIds);
 
 UNMATCHED_API int32 BoardIndex(const FString& Id);
