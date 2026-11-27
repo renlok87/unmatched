@@ -1,4 +1,4 @@
-"""Record Gemini browser runs and validate their original downloads."""
+"""Record Gemini runs and validate their original downloads."""
 
 import argparse
 from datetime import datetime
@@ -17,7 +17,10 @@ cli.add_argument("--reason")
 cli.add_argument("--file", type=Path)
 cli.add_argument("--check-note")
 cli.add_argument("--retry", help="Record why the previous Gemini attempt is being retried")
+cli.add_argument("--client", choices=("chrome", "desktop"), help="Record which Gemini client submitted the variant")
 opts = cli.parse_args()
+if opts.client and opts.action != "submitted":
+    cli.error("--client is only used with submitted")
 plan_root = Path("docs/art-pipeline/animation-refs/tabletop-metal")
 plan = json.loads((plan_root / "video-plan.json").read_text(encoding="utf-8"))
 catalog = {fig["key"]: fig for fig in plan["figures"]}
@@ -125,6 +128,8 @@ def refresh():
         metadata = read(Path(v["meta"]))
         if metadata:
             row = {"id": v["id"], "status": metadata["status"], "meta": v["meta"]}
+            if "client" in metadata:
+                row["client"] = metadata["client"]
             if metadata["status"] in ("downloaded", "verified"):
                 row["video"] = v["video"]
             states.append(row)
@@ -180,12 +185,17 @@ if opts.action == "submitted":
         history.append({
             "submittedAt": data.pop("submittedAt", None),
             "conversationUrl": data.pop("conversationUrl", None),
+            "client": data.get("client", data.get("browser")),
             "reason": opts.retry,
             "status": data["status"],
             "blocker": data.get("blocker"),
         })
     data.pop("blockedAt", None)
     data.pop("blocker", None)
+    if opts.client == "desktop":
+        data.update(client="Gemini desktop app", browser=None)
+    elif opts.client == "chrome":
+        data.update(client="Google Chrome", browser="Google Chrome")
     write(meta, {**data, "status": "submitted", "submittedAt": data.get("submittedAt", now),
                  "conversationUrl": opts.url or data.get("conversationUrl")})
 elif opts.action == "block":
