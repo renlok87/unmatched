@@ -1,0 +1,361 @@
+"""Render authored map illustrations and export the lit surroundings from original MapKit assets.
+
+Run with Blender, then run author_mapkit_boards.py and import through the worktree editor.
+"""
+from math import cos, sin, pi, radians, exp
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path[:0] = [str(HERE), str(HERE.parent / "env_kit")]
+import k_blender as kit
+from mapkit_scene_data import MAPS, RUNS, SCENE_ANCHOR, SURFACES, scene_name
+
+OUT = REPO / "scraped-data/derived/maps"
+TEX = REPO / "art/material-library/cc0-raw"
+CANDIDATES = REPO / "art/pipeline-candidates"
+FIELD_W, FIELD_H = 1337, 866
+BASIS = 2 / 3
+SLOTS = {key: i for i, key in enumerate(SURFACES)}
+
+
+def blend_pos(p):
+    x, y, z = p
+    return Vector((-y/100, -x/100, z/100))
+
+
+def srgb(hex_code):
+    c = [int(hex_code[i:i+2],16)/255 for i in (0,2,4)]
+    return tuple(v/12.92 if v < .04045 else ((v+.055)/1.055)**2.4 for v in c)
+
+
+class Geometry:
+    def __init__(self, name, origin):
+        self.mesh = kit.MeshBuilder(name, n_uv=1)
+        self.origin = origin
+
+    def face(self, points, key, axis="xy"):
+        tiling = SURFACES[key][3]
+        axes = {"xy":(0,1), "xz":(0,2), "yz":(1,2)}[axis]
+        if key=="forestfloor":
+            uv=[((p[0]+1310)/2630,(p[1]+1000)/2000) for p in points]
+        else:
+            uv=[(p[axes[0]]/tiling,p[axes[1]]/tiling) for p in points]
+        base = self.mesh.add_verts(tuple(tuple(p[i]-self.origin[i] for i in range(3)) for p in points))
+        self.mesh.add_face(range(base,base+len(points)),uv,SLOTS[key])
+
+    def box(self, key, x0, x1, y0, y1, z0, z1):
+        a,b,c,d = (x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0)
+        A,B,C,D = (x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)
+        self.face((A,B,C,D),key)
+        self.face((d,c,b,a),key)
+        self.face((a,b,B,A),key,"xz")
+        self.face((b,c,C,B),key,"yz")
+        self.face((c,d,D,C),key,"xz")
+        self.face((d,a,A,D),key,"yz")
+
+    def ellipse(self,key,x,y,rx,ry,z,n=48):
+        ring = [(x+rx*cos(2*pi*i/n),y+ry*sin(2*pi*i/n),z) for i in range(n)]
+        for i,p in enumerate(ring):
+            self.face(((x,y,z),p,ring[(i+1)%n]),key)
+
+
+def runner(g, x0, x1, y0, y1, z):
+    g.box("runnerbinding",x0,x1,y0,y1,z,z+.4)
+    g.box("runner",x0+4,x1-4,y0+4,y1-4,z+.4,z+.8)
+    for y in (y0+10,y1-12):
+        g.box("runnerbinding",x0+4,x1-4,y,y+2,z+.8,z+1)
+
+
+def bookshelf(g, x, y, z, width, tiers):
+    g.box("oak",x,x+width,y,y+34,z,z+15+31*tiers)
+    for level in range(tiers):
+        shelf_z = z+16+31*level
+        g.box("wood",x-2,x+width+2,y-2,y+45,shelf_z,shelf_z+4)
+        for j in range((width-10)//8):
+            xx = x+5+8*j
+            hue = ("green","brass","violet","wood")[(j+level*3)%4]
+            g.box(hue,xx,xx+6,y+29,y+41,shelf_z+4,shelf_z+19+(j*7)%12)
+
+
+def manor_scene(g, field):
+    """Warm rear/right cutaway, cool stone terraces from the side down to the gate."""
+    if field:
+        g.box("court",-459,459,-300,300,-11,0)
+        g.box("stone",-440,-87,-275,-190,-2,2)
+        g.box("stone",-388,-295,-194,267,-2,2)
+        g.box("stone",-440,451,179,277,-3,2)
+        for y in (-142,44,129):
+            g.box("leaf",-438,-374,y,y+67,0,13)
+        g.box("wood",-136,455,-294,153,-4,3)
+        for material,x0,x1,y0,y1 in (
+            ("oak",-132,197,-285,-48),("violet",220,447,-285,-48),
+            ("green",50,447,-25,145),("wood",-132,24,-23,143),
+        ):
+            g.box(material,x0,x1,y0,y1,3,5)
+        for x0,x1,y0,y1 in ((-142,-128,-295,153),(-133,203,-297,-283),(219,452,-297,-283),
+                             (198,215,-289,-129),(-124,107,-49,-36),(227,448,-49,-36),
+                             (26,44,32,148),(327,447,144,156)):
+            g.box("oak",x0,x1,y0,y1,5,34)
+            g.box("wood",x0-1,x1+1,y0-1,y1+1,33,37)
+        bookshelf(g,-114,-279,6,74,2)
+        bookshelf(g,-30,-279,6,68,2)
+        runner(g,-21,176,-199,-81,5)
+        runner(g,255,412,-232,-122,5)
+        for i in range(8):
+            y = -26+i*20
+            g.box("wood",43,114,y,y+17,3,7+3*i)
+            g.box("brass",45,112,y+15,y+18,7+3*i,8+3*i)
+        return
+    g.box("stone",-1110,1110,-880,824,-190,-52)
+    g.box("court",-1100,1100,-857,807,-53,-21)
+    g.box("moss",-1110,-730,-860,823,-20,-15)
+    g.box("moss",740,1100,-830,809,-20,-14)
+    g.box("moss",-740,740,482,810,-20,-15)
+    g.box("stone",-760,750,369,508,-24,-16)
+    g.box("stone",-681,-491,-476,373,-24,-17)
+    g.box("stone",-760,806,-550,-465,-24,-15)
+    # Raised timber floor open toward the camera.
+    g.box("stone",-468,801,-585,-309,-53,-14)
+    g.box("wood",-466,797,-582,-312,-15,0)
+    g.box("green",472,790,-313,210,-20,0)
+    g.box("stone",472,791,208,242,-24,-11)
+    g.box("violet",190,447,-493,-321,-.2,1)
+    g.box("oak",-424,94,-493,-321,-.2,1)
+    g.box("wood",104,183,-582,-314,-1,1)
+    runner(g,-274,21,-455,-321,1)
+    runner(g,196,406,-455,-325,1)
+    # Solid wall segments, inset glass, cap moulding and panel rails.
+    g.box("stone",-477,805,-589,-579,-8,31)
+    g.box("oak",-475,801,-587,-571,31,146)
+    g.box("wood",-477,805,-597,-565,145,160)
+    for x in range(-429,762,123):
+        g.box("wood",x,x+102,-571,-565,12,56)
+        g.box("oak",x+7,x+95,-565,-561,18,47)
+        g.box("wood",x-7,x-1,-575,-561,8,146)
+    for x in (-337,39,472,676):
+        g.box("stone",x-45,x+45,-574,-560,64,140)
+        g.box("windows",x-36,x+36,-560,-556,71,133)
+        g.box("wood",x-2,x+2,-556,-550,70,136)
+        g.box("wood",x-37,x+37,-557,-551,100,104)
+    # Library shelving and a short return wall enclosing the parlor.
+    for x in (-443,-281,119):
+        bookshelf(g,x,-548,1,82,4)
+    g.box("oak",784,801,-572,172,0,115)
+    g.box("wood",776,806,-571,181,110,124)
+    for y in range(-530,161,93):
+        g.box("wood",774,790,y,y+72,20,62)
+    # A staircase at the joint between parlor and dining wing.
+    for i in range(10):
+        y = -459-10*i
+        g.box("wood",431,516,y-11,y,0,7*(i+1))
+        g.box("brass",432,515,y-2,y+1,7*(i+1),7*(i+1)+1)
+    g.box("wood",427,521,-580,-559,0,70)
+    # Low stone garden wall, wrought-iron rail and hedges along the opening.
+    for x0,x1 in ((-776,-395),(-66,725)):
+        g.box("stone",x0,x1,432,466,-21,-4)
+        g.box("iron",x0,x1,445,450,21,24)
+        for x in range(x0+12,x1-8,24):
+            g.box("iron",x,x+3,445,448,-4,32)
+        for x in range(x0,x1-25,110):
+            g.box("stone",x,x+15,437,463,-12,34)
+    for y in (-452,-312,-101,66,238,348):
+        g.box("leaf",-780,-711,y,y+74,-19,13)
+        g.ellipse("leaf",-741,y+40,52,59,13,18)
+    for x in (-678,-494,64,242,418,647):
+        g.box("leaf",x,x+92,501,550,-19,15)
+        g.ellipse("leaf",x+47,528,49,36,15,18)
+
+
+def forest_scene(g, field):
+    extent_x,extent_y = (470,310) if field else (1280,960)
+    step = 24 if field else 36
+    columns,rows = int(2*extent_x/step)+1,int(2*extent_y/step)+1
+    def height(x,y):
+        bump=6*sin(x/106)+5*cos(y/97)+3*sin((x+y)/56)
+        return (1 if field else -19)+bump*(0.36 if field else 1)
+    for j in range(rows):
+        for i in range(columns):
+            x,y=-extent_x+i*step,-extent_y+j*step
+            a,b,c,d=((u,v,height(u,v)) for u,v in ((x,y),(x+step,y),(x+step,y+step),(x,y+step)))
+            g.face((a,b,c),"forestfloor")
+            g.face((a,c,d),"forestfloor")
+    if field:
+        return
+    g.box("earth",-1285,1290,-967,970,-150,-37)
+
+
+def simple_material(key):
+    motif, tint, rough, _ = SURFACES[key]
+    m=kit.flat_material(f"MapKit_{key}",tint,rough,.65 if key=="brass" else 0)
+    nt=m.node_tree
+    if key=="forestfloor":
+        bsdf=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
+        tex=nt.nodes.new("ShaderNodeTexImage")
+        tex.image=bpy.data.images.load(str(OUT/"sherwood-forest/forest-albedo.png"),check_existing=True)
+        nt.links.new(tex.outputs["Color"],bsdf.inputs["Base Color"])
+        return m
+    if not motif:
+        return m
+    principled=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
+    for suffix,target in (("Color","Base Color"),("NormalGL","Normal")):
+        f=TEX/motif/f"{motif}_2K-JPG_{suffix}.jpg"
+        tex=nt.nodes.new("ShaderNodeTexImage")
+        tex.image=bpy.data.images.load(str(f),check_existing=True)
+        if suffix=="Color":
+            mix=nt.nodes.new("ShaderNodeMixRGB")
+            mix.blend_type="MULTIPLY"; mix.inputs[0].default_value=1
+            mix.inputs[2].default_value=(*tint,1)
+            nt.links.new(tex.outputs["Color"],mix.inputs[1])
+            nt.links.new(mix.outputs[0],principled.inputs[target])
+        else:
+            tex.image.colorspace_settings.name="Non-Color"
+            normal=nt.nodes.new("ShaderNodeNormalMap")
+            normal.inputs["Strength"].default_value=.7
+            nt.links.new(tex.outputs["Color"],normal.inputs["Color"])
+            nt.links.new(normal.outputs[0],principled.inputs[target])
+    return m
+
+
+def prop_material(mesh, export):
+    material=kit.flat_material("Field_"+mesh,(.55,.55,.55),.76)
+    nt=material.node_tree
+    bsdf=next(n for n in nt.nodes if n.type=="BSDF_PRINCIPLED")
+    for suffix,target in (("BC","Base Color"),("ORM","Roughness")):
+        tex=nt.nodes.new("ShaderNodeTexImage")
+        tex.image=bpy.data.images.load(str(export/f"T_Env_{mesh}_{suffix}.png"),check_existing=True)
+        if suffix=="BC":
+            nt.links.new(tex.outputs["Color"],bsdf.inputs[target])
+        else:
+            tex.image.colorspace_settings.name="Non-Color"
+            channels=nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(tex.outputs["Color"],channels.inputs["Color"])
+            nt.links.new(channels.outputs["Green"],bsdf.inputs["Roughness"])
+            nt.links.new(channels.outputs["Blue"],bsdf.inputs["Metallic"])
+            normal_tex=nt.nodes.new("ShaderNodeTexImage")
+            normal_tex.image=bpy.data.images.load(str(export/f"T_Env_{mesh}_N.png"),check_existing=True)
+            normal_tex.image.colorspace_settings.name="Non-Color"
+            sep=nt.nodes.new("ShaderNodeSeparateColor"); rgb=nt.nodes.new("ShaderNodeCombineColor")
+            inv=nt.nodes.new("ShaderNodeMath"); inv.operation="SUBTRACT"; inv.inputs[0].default_value=1
+            nt.links.new(normal_tex.outputs["Color"],sep.inputs["Color"])
+            nt.links.new(sep.outputs["Red"],rgb.inputs["Red"])
+            nt.links.new(sep.outputs["Green"],inv.inputs[1]); nt.links.new(inv.outputs[0],rgb.inputs["Green"])
+            nt.links.new(sep.outputs["Blue"],rgb.inputs["Blue"])
+            nor=nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(rgb.outputs["Color"],nor.inputs["Color"])
+            nt.links.new(nor.outputs[0],bsdf.inputs["Normal"])
+    return material
+
+
+def field_assets(spec):
+    cache={}
+    for ident,run,name,at,yaw,scale in spec["field"]:
+        if name not in cache:
+            export=CANDIDATES/RUNS[run]/"export"
+            old=set(bpy.data.objects)
+            bpy.ops.import_scene.fbx(filepath=str(export/f"SM_Env_{name}.fbx"))
+            objects=[o for o in set(bpy.data.objects)-old if o.type=="MESH"]
+            if len(objects)!=1:
+                raise ValueError(f"{name}: expected one mesh, found {len(objects)}")
+            src=objects[0]
+            mesh=src.data.copy()
+            mesh.transform(src.matrix_world)
+            mesh.materials.clear()
+            mesh.materials.append(prop_material(name,export))
+            for polygon in mesh.polygons:
+                polygon.material_index=0
+            cache[name]=mesh
+            bpy.data.objects.remove(src,do_unlink=True)
+        o=bpy.data.objects.new(ident,cache[name])
+        bpy.context.scene.collection.objects.link(o)
+        o.matrix_world=(Matrix.Translation(blend_pos(at)) @ Matrix.Rotation(radians(-90-yaw),4,"Z")
+                        @ Matrix.Scale(scale,4))
+
+
+def light(name, kind, at, energy, color, target=None, size=3):
+    data=bpy.data.lights.new(name,kind)
+    data.energy, data.color=energy,color
+    if kind=="AREA":
+        data.shape="DISK"; data.size=size
+    obj=bpy.data.objects.new(name,data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location=blend_pos(at)
+    if target:
+        obj.rotation_euler=(blend_pos(target)-obj.location).to_track_quat("-Z","Y").to_euler()
+
+
+def render_field(spec, out, manor):
+    field_assets(spec)
+    sc=bpy.context.scene
+    sc.render.engine="CYCLES"
+    sc.cycles.samples=44
+    sc.cycles.use_denoising=True
+    try:
+        prefs=bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type="OPTIX"
+        prefs.get_devices()
+        for device in prefs.devices:
+            device.use=device.type=="OPTIX"
+        if any(device.use for device in prefs.devices):
+            sc.cycles.device="GPU"
+    except (KeyError,TypeError,RuntimeError):
+        pass
+    sc.world=bpy.data.worlds.new("MapKitSky")
+    sc.world.use_nodes=True
+    ambient=sc.world.node_tree.nodes.get("Background")
+    ambient.inputs[0].default_value=(*srgb("B1C5E4"),1)
+    ambient.inputs[1].default_value=.43 if manor else .34
+    light("Key","AREA",(-300,-310,580),1750 if manor else 1930,srgb("D4DFFF" if manor else "ECF0DB"),(45,35,0),3.5)
+    if manor:
+        light("Library","AREA",(34,-178,245),1170,srgb("FFD198"),(54,-115,0),3)
+        light("Dining","AREA",(330,-159,213),1070,srgb("FFD8AC"),(310,-119,0),3)
+        light("Garden","AREA",(-428,201,240),690,srgb("91B9EF"),(-257,132,0),4)
+    else:
+        light("Canopy","AREA",(288,-181,490),1070,srgb("F8EAC8"),(84,-72,0),3)
+        light("Clearing","AREA",(-238,201,308),420,srgb("BBCF9E"),(-100,135,0),2.8)
+    cam=bpy.data.cameras.new("MapOrtho")
+    cam.type="ORTHO"
+    cam.ortho_scale=FIELD_W*BASIS/100
+    camera=bpy.data.objects.new("MapOrtho",cam)
+    sc.collection.objects.link(camera)
+    camera.location=blend_pos((0,0,1400))
+    camera.rotation_euler=(0,0,-pi/2)
+    sc.camera=camera
+    sc.render.resolution_x=FIELD_W*2
+    sc.render.resolution_y=FIELD_H*2
+    sc.render.resolution_percentage=100
+    sc.view_settings.exposure=-1.6 if manor else -1.2
+    sc.view_settings.view_transform="AgX"
+    sc.view_settings.look="AgX - Medium High Contrast"
+    sc.render.image_settings.file_format="PNG"
+    sc.render.image_settings.color_mode="RGB"
+    sc.render.filepath=str(out/"scene-field.png")
+    bpy.ops.render.render(write_still=True)
+
+
+def run():
+    selected=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else list(MAPS)
+    for key in selected:
+        spec=MAPS[key]
+        manor=key=="baskerville-manor"
+        shape=manor_scene if manor else forest_scene
+        out=OUT/key
+        out.mkdir(parents=True,exist_ok=True)
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        g=Geometry(scene_name(spec),SCENE_ANCHOR)
+        shape(g,False)
+        materials=[kit.flat_material(f"MapKit_{key}") for key in SURFACES]
+        kit.export(g.mesh.to_object(materials),out/f"{scene_name(spec)}.fbx")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        g=Geometry(spec["name"]+"Field",(0,0,0))
+        shape(g,True)
+        g.mesh.to_object([simple_material(key) for key in SURFACES])
+        render_field(spec,out,manor)
+
+
+if __name__=="__main__":
+    run()

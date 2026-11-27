@@ -1,6 +1,6 @@
 """Author the original Baskerville and Sherwood map surfaces and topology fixtures.
 
-Run from a checkout with Pillow, NumPy and SciPy: python -B tools/art/map_surface/author_mapkit_boards.py
+Render scene-field.png with build_mapkit_scenes.py first. Then, using Pillow, NumPy and SciPy: python -B tools/art/map_surface/author_mapkit_boards.py
 Then import with ue_import_map_surface.py --maps baskerville-manor,sherwood-forest.
 """
 from collections import Counter, defaultdict, deque
@@ -8,10 +8,9 @@ from hashlib import sha256
 from itertools import pairwise
 import json
 from pathlib import Path
-from random import Random
 from math import cos, sin, radians
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 from build_map_textures import SRC_W, SRC_H, TEX, make_layers, png16
 from paint_mapkit_surrounds import paint
@@ -115,63 +114,12 @@ def graph(key, spec):
                              multizoneCells=sum(len(s["zones"]) > 1 for s in spaces)))
 
 
-def manor_floor(draw, rng):
-    rooms = [(18, 20, 664, 352, "#4F362F"), (671, 20, 1319, 352, "#49394B"),
-             (18, 359, 440, 672, "#443732"), (443, 359, 1319, 672, "#423C40"),
-             (18, 678, 1319, 845, "#302F31")]
-    draw.rectangle((0, 0, SRC_W, SRC_H), fill="#292326")
-    for x0, y0, x1, y1, base in rooms:
-        draw.rectangle((x0, y0, x1, y1), fill=base, outline="#130F13", width=11)
-        draw.rectangle((x0+9, y0+9, x1-9, y1-9), outline="#8F735D", width=3)
-        for row, y in enumerate(range(y0+16, y1-14, 15)):
-            for x in range(x0+14, x1-14, 60):
-                x = max(x0+14, x-(row % 2)*23)
-                end = min(x+56, x1-14)
-                tone = rng.randrange(13, 32)
-                draw.line((x, y, end, y), fill=(tone+28, tone+16, tone+16), width=2)
-                draw.line((end, y, end, min(y+11, y1-14)), fill="#31252A")
-    for x0, y0, x1, y1, fill in [(67, 48, 471, 330, "#572F36"), (897, 50, 1271, 318, "#49344F"),
-                                 (112, 695, 1225, 819, "#394745")]:
-        draw.rounded_rectangle((x0, y0, x1, y1), 22, fill=fill, outline="#977051", width=4)
-        draw.rounded_rectangle((x0+9, y0+9, x1-9, y1-9), 16, outline="#795A54", width=2)
-        for x in range(x0+28, x1-18, 24):
-            for y in (y0+16, y1-16):
-                draw.polygon([(x-4,y), (x,y-3), (x+4,y), (x,y+3)], fill="#AD8662")
-    for x, y in [(494, 363), (639, 363), (865, 363), (132, 680), (773, 680), (1181, 680)]:
-        draw.rectangle((x-35, y-8, x+35, y+8), fill="#766056", outline="#392D2B", width=2)
-
-
-def forest_floor(draw, rng):
-    draw.rectangle((0, 0, SRC_W, SRC_H), fill="#354334")
-    for _ in range(920):
-        x, y = rng.randrange(SRC_W), rng.randrange(SRC_H)
-        r = rng.randrange(5, 25)
-        n = rng.randrange(22, 59)
-        draw.ellipse((x-r, y-r//2, x+r, y+r//2), fill=(n-1, n+9, n-3))
-    stream = [(836, -10), (831, 108), (896, 218), (941, 324), (903, 418), (845, 498), (853, 590),
-              (934, 677), (939, 776), (1020, 875)]
-    for width, col in [(67, "#464A38"), (50, "#344945"), (32, "#466163"), (14, "#5A7270")]:
-        draw.line(stream, col, width=width, joint="curve")
-    for x, y in [(443, 419), (634, 446), (666, 409), (683, 467), (1045, 361)]:
-        for dx, dy, r, k in [(0,0,35,1), (19,-17,25,2), (-25,18,19,3)]:
-            x1, y1 = x+dx, y+dy
-            draw.polygon([(x1-r,y1), (x1-r//2,y1-r//2), (x1+r//2,y1-r), (x1+r,y1+4),
-                          (x1+r//3,y1+r//2), (x1-r//2,y1+r//3)], fill=("#58604D", "#6D6E56", "#424F40")[k-1])
-
-
 def art(key, topo):
     forest = key == "sherwood-forest"
-    image = Image.new("RGB", (SRC_W, SRC_H))
+    source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
+    with Image.open(source) as rendered:
+        image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(image)
-    rng = Random(204 if forest else 303)
-    (forest_floor if forest else manor_floor)(draw, rng)
-    image = image.filter(ImageFilter.GaussianBlur(1.15))
-    draw = ImageDraw.Draw(image)
-    for i in range(10500):
-        x, y = rng.randrange(SRC_W), rng.randrange(SRC_H)
-        px = image.getpixel((x, y))
-        gain = rng.randint(-8, 7)
-        draw.point((x, y), fill=tuple(max(0, min(255, c+gain)) for c in px))
 
     positions = {s["id"]: tuple(s["layout"].values()) for s in topo["spaces"]}
     vec = dict(ring=dict(r_center_px=RADIUS, r_outer_px=RADIUS+4, width_fwhm_px=7),

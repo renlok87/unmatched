@@ -431,7 +431,7 @@
    },
    "conceptPaste": {
     "default": "on",
-    "mode": "paste",
+    "mode": "lit3d",
     "variant": "concept",
     "sheetMesh": "/Game/EnvMaps/ConceptPaste/SM_AuthoredBoardSurround",
     "plateB": "/Game/EnvMaps/BaskervilleManor/ConceptPaste/T_BaskervilleManor_Surround",
@@ -466,15 +466,127 @@
      "emissiveScale": 1.35
     },
     "shadowBlobs": [
-     {"id": "library-fireplace", "loc": [-214, -353, -3], "diameterUU": 100, "strength": 0.48, "softness": 0.65},
-     {"id": "dining-table", "loc": [211, -365, -3], "diameterUU": 116, "strength": 0.48, "softness": 0.65}
+     {
+      "id": "library-fireplace",
+      "loc": [
+       -214,
+       -353,
+       -3
+      ],
+      "diameterUU": 100,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "dining-table",
+      "loc": [
+       211,
+       -365,
+       -3
+      ],
+      "diameterUU": 116,
+      "strength": 0.48,
+      "softness": 0.65
+     }
     ],
     "hide": [
      "tray",
      "ground",
      "backdrop",
      "fog"
-    ]
+    ],
+    "lit3d": {
+     "variant": "scene",
+     "required": [
+      "/Game/EnvMaps/BaskervilleManor/Scene/SM_Env_BaskervilleManorScene"
+     ],
+     "sky": false,
+     "hide": [
+      "tray",
+      "ground",
+      "backdrop",
+      "fog",
+      "baseProps",
+      "baseFx",
+      "layoutLights"
+     ],
+     "lights": [
+      {
+       "id": "hearth",
+       "loc": [
+        -125,
+        -397,
+        78
+       ],
+       "colorSrgb": "#FFAB67",
+       "intensityCd": 63,
+       "radius": 385
+      },
+      {
+       "id": "dining",
+       "loc": [
+        305,
+        -363,
+        115
+       ],
+       "colorSrgb": "#FFCE9E",
+       "intensityCd": 50,
+       "radius": 395
+      },
+      {
+       "id": "parlor",
+       "loc": [
+        564,
+        -129,
+        115
+       ],
+       "colorSrgb": "#FFD6A0",
+       "intensityCd": 57,
+       "radius": 270
+      },
+      {
+       "id": "garden",
+       "loc": [
+        -593,
+        303,
+        111
+       ],
+       "colorSrgb": "#FFB67A",
+       "intensityCd": 65,
+       "radius": 315
+      },
+      {
+       "id": "garden-n",
+       "loc": [
+        -564,
+        -337,
+        110
+       ],
+       "colorSrgb": "#FFB46F",
+       "intensityCd": 55,
+       "radius": 300
+      }
+     ],
+     "casters": [
+      "hearth-chair",
+      "hearth-chair-e",
+      "library-desk",
+      "library-clock",
+      "chair-w",
+      "chair-e",
+      "chair-n",
+      "parlor-piano",
+      "parlor-sofa",
+      "landing-bust",
+      "garden-fountain",
+      "garden-lamp-n",
+      "garden-lamp-s",
+      "garden-lamp-e",
+      "moor-rock",
+      "moor-yew",
+      "garden-gate"
+     ]
+    }
    },
   "mapImage": {
     "name": "BaskervilleManor",
@@ -558,7 +670,7 @@
    },
    "conceptPaste": {
     "default": "on",
-    "mode": "paste",
+    "mode": "lit3d",
     "variant": "concept",
     "sheetMesh": "/Game/EnvMaps/ConceptPaste/SM_AuthoredBoardSurround",
     "plateB": "/Game/EnvMaps/SherwoodForest/ConceptPaste/T_SherwoodForest_Surround",
@@ -593,23 +705,209 @@
      "emissiveScale": 1.35
     },
     "shadowBlobs": [
-     {"id": "old-oak", "loc": [-385, -414, -3], "diameterUU": 94, "strength": 0.48, "softness": 0.65},
-     {"id": "camp-oak", "loc": [375, -380, -3], "diameterUU": 62, "strength": 0.48, "softness": 0.65},
-     {"id": "west-oak", "loc": [-559, -116, -3], "diameterUU": 62, "strength": 0.48, "softness": 0.65},
-     {"id": "campfire", "loc": [130, -359, -3], "diameterUU": 65, "strength": 0.48, "softness": 0.65},
-     {"id": "hollow-stump", "loc": [552, 133, -3], "diameterUU": 86, "strength": 0.48, "softness": 0.65},
-     {"id": "fallen-log", "loc": [-40, -365, -3], "diameterUU": 90, "strength": 0.48, "softness": 0.65},
-     {"id": "west-fern", "loc": [-530, 129, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
-     {"id": "camp-fern", "loc": [258, -329, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
-     {"id": "east-fern", "loc": [490, 248, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
-     {"id": "stump-fern", "loc": [513, 78, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65}
+     {
+      "id": "old-oak",
+      "loc": [
+       -385,
+       -414,
+       -3
+      ],
+      "diameterUU": 94,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "camp-oak",
+      "loc": [
+       375,
+       -380,
+       -3
+      ],
+      "diameterUU": 62,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "west-oak",
+      "loc": [
+       -559,
+       -116,
+       -3
+      ],
+      "diameterUU": 62,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "campfire",
+      "loc": [
+       130,
+       -359,
+       -3
+      ],
+      "diameterUU": 65,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "hollow-stump",
+      "loc": [
+       552,
+       133,
+       -3
+      ],
+      "diameterUU": 86,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "fallen-log",
+      "loc": [
+       -40,
+       -365,
+       -3
+      ],
+      "diameterUU": 90,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "west-fern",
+      "loc": [
+       -530,
+       129,
+       -3
+      ],
+      "diameterUU": 48,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "camp-fern",
+      "loc": [
+       258,
+       -329,
+       -3
+      ],
+      "diameterUU": 48,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "east-fern",
+      "loc": [
+       490,
+       248,
+       -3
+      ],
+      "diameterUU": 48,
+      "strength": 0.48,
+      "softness": 0.65
+     },
+     {
+      "id": "stump-fern",
+      "loc": [
+       513,
+       78,
+       -3
+      ],
+      "diameterUU": 48,
+      "strength": 0.48,
+      "softness": 0.65
+     }
     ],
     "hide": [
      "tray",
      "ground",
      "backdrop",
      "fog"
-    ]
+    ],
+    "lit3d": {
+     "variant": "scene",
+     "required": [
+      "/Game/EnvMaps/SherwoodForest/Scene/SM_Env_SherwoodForestScene"
+     ],
+     "sky": false,
+     "hide": [
+      "tray",
+      "ground",
+      "backdrop",
+      "fog",
+      "baseProps",
+      "baseFx",
+      "layoutLights"
+     ],
+     "lights": [
+      {
+       "id": "camp-fire",
+       "loc": [
+        122,
+        -381,
+        51
+       ],
+       "colorSrgb": "#FF9E51",
+       "intensityCd": 65,
+       "radius": 376
+      },
+      {
+       "id": "camp-lantern",
+       "loc": [
+        270,
+        -469,
+        93
+       ],
+       "colorSrgb": "#FFB76D",
+       "intensityCd": 36,
+       "radius": 244
+      },
+      {
+       "id": "canopy-w",
+       "loc": [
+        -439,
+        -120,
+        370
+       ],
+       "colorSrgb": "#CCDB9A",
+       "intensityCd": 110,
+       "radius": 585
+      },
+      {
+       "id": "canopy-e",
+       "loc": [
+        544,
+        148,
+        430
+       ],
+       "colorSrgb": "#C9D9A4",
+       "intensityCd": 86,
+       "radius": 590
+      }
+     ],
+     "casters": [
+      "forest-terrain",
+      "oak-near-left",
+      "oak-near-right",
+      "camp-fire",
+      "camp-bench",
+      "camp-pot",
+      "camp-rack",
+      "camp-lantern",
+      "camp-cart",
+      "trail-post",
+      "fallen-log",
+      "rock-clearing",
+      "rock-foot",
+      "rock-gully",
+      "stump-east",
+      "stump-front",
+      "fern-w",
+      "fern-nw",
+      "fern-ne",
+      "fern-e",
+      "fern-sw",
+      "fern-se"
+     ]
+    }
    },
   "mapImage": {
     "name": "SherwoodForest",

@@ -18,6 +18,7 @@ import ue_import_env_kit as env_kit
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path, help="Directory containing export/ and reports/build-report.json")
+    parser.add_argument("--mesh", action="append", default=[], help="Import only the named SM_Env_ mesh packages")
     parser.add_argument("--report", type=Path, help="Write the check or import result here")
     parser.add_argument("--check", action="store_true", help="Check source bytes without opening Unreal")
     args = parser.parse_args(argv)
@@ -26,9 +27,17 @@ def main(argv: list[str] | None = None) -> int:
     if report.get("schema") != env_kit.REPORT_SCHEMA or not report.get("assets"):
         raise ValueError("Expected a non-empty EnvKit build report")
 
+    assets = report["assets"]
+    if args.mesh:
+        wanted = set(args.mesh)
+        assets = {ident: item for ident, item in assets.items() if item["ue"]["mesh"] in wanted}
+        missing = wanted - {item["ue"]["mesh"] for item in assets.values()}
+        if missing:
+            raise ValueError(f"No build report entries for: {', '.join(sorted(missing))}")
+
     kit = {}
     two_sided = set()
-    for asset_id, asset in report["assets"].items():
+    for asset_id, asset in assets.items():
         ue = asset["ue"]
         folder = ue["folder"].removesuffix("/")
         name = ue["mesh"].removeprefix("SM_Env_")
