@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T01:23:35+05:00",
+  "updatedAt": "2026-11-28T01:33:10+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -65,7 +65,12 @@
   "verifiedPairs": 10,
   "lastCompletePair": "KingArthur-LungeAttack",
   "nextVariant": "KingArthur-HitReact-A",
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "KingArthur-HitReact-A",
+      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -190,8 +195,9 @@
     },
     {
       "id": "KingArthur-HitReact-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "KingArthur-HitReact-B",
