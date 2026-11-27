@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-27T19:27:23+05:00",
+  "updatedAt": "2026-11-27T19:28:06+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -65,7 +65,16 @@
   "verifiedPairs": 4,
   "lastCompletePair": "Medusa-DeathSettle",
   "nextVariant": "Merlin-Idle-A",
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "Merlin-Idle-A",
+      "message": "I couldn't do that because I'm getting a lot of requests right now. Please try again later."
+    },
+    {
+      "id": "Merlin-Idle-B",
+      "message": "I couldn't do that because I'm getting a lot of requests right now. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -117,12 +126,12 @@
     },
     {
       "id": "Merlin-Idle-A",
-      "status": "submitted",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/run.json"
     },
     {
       "id": "Merlin-Idle-B",
-      "status": "submitted",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/run.json"
     },
     {
