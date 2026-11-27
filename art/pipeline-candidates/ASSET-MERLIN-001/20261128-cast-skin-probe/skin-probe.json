@@ -1,0 +1,270 @@
+{
+  "status": "offline_prototype_unaccepted",
+  "source": {
+    "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-cast-preview/export/SK_Merlin_TabletopMetal.fbx",
+    "sha256": "e641ab8cf49309244a937d541e84b42946453e4d47a35b02adde78f5b9c7e744"
+  },
+  "base": {
+    "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-cast-preview/export/SM_Merlin_TabletopMetal_Base.fbx",
+    "sha256": "fca8a8bf9e1513251d07bfb27b6b636bf638716024281cd1e57ae1371e5f3cf0"
+  },
+  "candidate": {
+    "file": "export/SK_Merlin_TabletopMetalSkinProbe.fbx",
+    "sha256": "0685096b84fe90be9794ca3fa947b53daa861c977b927217eefc94b9e0540ba5"
+  },
+  "roundTrip": {
+    "rigMaxMatrixDriftM": 5.960464477539063e-08,
+    "restGeometryMaxDeltaM": 3.725290298461914e-08,
+    "weightsMaxDelta": 2.9792785682936085e-08,
+    "vertices": 24329,
+    "triangles": 48000,
+    "uvsPreserved": true,
+    "materialSlots": 1,
+    "maxInfluences": 4,
+    "unweighted": 0,
+    "weightedBones": [
+      "hips",
+      "spine",
+      "head",
+      "arm_upper.L",
+      "arm_lower.L",
+      "hand.L",
+      "arm_upper.R",
+      "arm_lower.R",
+      "hand.R",
+      "weapon.R",
+      "leg_upper.L",
+      "foot.L",
+      "leg_upper.R",
+      "foot.R"
+    ]
+  },
+  "restContact": {
+    "anchorsUU": {
+      "left_foot": [
+        1.6191,
+        -7.5683,
+        5.0055
+      ],
+      "right_foot": [
+        -0.2064,
+        3.4416,
+        5.0077
+      ],
+      "staff": [
+        5.4876,
+        8.3659,
+        5.0027
+      ]
+    },
+    "nearestVertexIndices": {
+      "left_foot": 22266,
+      "right_foot": 23301,
+      "staff": 17299
+    }
+  },
+  "staff": {
+    "rigidBone": "weapon.R",
+    "staffVertices": 3393,
+    "crossGripEdges": 68
+  },
+  "engineScale": 1.6004979610443115,
+  "boardFootprintLimitUU": 33.6,
+  "sampleStepSeconds": 0.020833333333333332,
+  "clips": {
+    "Idle": {
+      "source": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2anim/export/AM_Merlin_Idle.fbx",
+      "sha256": "dd3e09828dd28a4f8fcbd989cb46e7b4203bb177aec7f5c17048f97f8bf90744",
+      "samples": 145,
+      "maxScaledBodyRadiusUU": 21.13971710205078,
+      "maxRadiusAtSeconds": 0.7916666666666666,
+      "maxDeformationFromRestUU": 1.558945655822754,
+      "maxAnyEdgeStretchUU": 0.34528300166130066,
+      "maxAnyEdgeStretchAtSeconds": 1.625,
+      "edgesOverFiveTimesAnd09UU": 0,
+      "edgesOverStretchAtSeconds": 3.0,
+      "worstStretchRegions": {},
+      "maxGripSeamStretchUU": 5.075708031654358e-06,
+      "maxGripStretchAtSeconds": 2.4375,
+      "maxStaffEdgeLengthDriftUU": 9.499490261077881e-06,
+      "maxBelowPedestalTopUU": 0,
+      "maxBelowPedestalAtSeconds": 3.0,
+      "maxSoleAnchorDriftUU": 0.00010522543016122654,
+      "maxSoleAnchorDriftAtSeconds": 0.3541666666666667,
+      "maxStaffTipDriftDuringPinUU": 3.524683779687621e-05,
+      "maxStaffTipDriftDuringPinAtSeconds": 2.1458333333333335
+    },
+    "LungeAttack": {
+      "source": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2anim/export/AM_Merlin_LungeAttack.fbx",
+      "sha256": "dbc86fc3862468433781acd646ac18f92215d30ae9b8efa29a7cb3d9cc3098ea",
+      "samples": 29,
+      "maxScaledBodyRadiusUU": 35.8551139831543,
+      "maxRadiusAtSeconds": 0.375,
+      "maxDeformationFromRestUU": 15.938611030578613,
+      "maxAnyEdgeStretchUU": 3.1197803020477295,
+      "maxAnyEdgeStretchAtSeconds": 0.3333333333333333,
+      "edgesOverFiveTimesAnd09UU": 10,
+      "edgesOverStretchAtSeconds": 0.3333333333333333,
+      "worstStretchRegions": {
+        "tripo_part_0 + tripo_part_0": 4,
+        "tripo_part_5 + tripo_part_5": 6
+      },
+      "maxGripSeamStretchUU": 7.264316082000732e-06,
+      "maxGripStretchAtSeconds": 0.0625,
+      "maxStaffEdgeLengthDriftUU": 1.1385418474674225e-05,
+      "maxBelowPedestalTopUU": 0.6089506149291992,
+      "maxBelowPedestalAtSeconds": 0.4375,
+      "maxSoleAnchorDriftUU": 0.026941968128085136,
+      "maxSoleAnchorDriftAtSeconds": 0.2708333333333333,
+      "maxStaffTipDriftDuringPinUU": 1.5489792823791504,
+      "maxStaffTipDriftDuringPinAtSeconds": 0.125
+    },
+    "HitReact": {
+      "source": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2anim/export/AM_Merlin_HitReact.fbx",
+      "sha256": "f9ba01b5f90705bbe8cbbc7f62b0fcfd52bcb5b0abfcf840209c49621a42becb",
+      "samples": 21,
+      "maxScaledBodyRadiusUU": 22.789249420166016,
+      "maxRadiusAtSeconds": 0.08333333333333333,
+      "maxDeformationFromRestUU": 7.336389064788818,
+      "maxAnyEdgeStretchUU": 0.804217517375946,
+      "maxAnyEdgeStretchAtSeconds": 0.08333333333333333,
+      "edgesOverFiveTimesAnd09UU": 0,
+      "edgesOverStretchAtSeconds": 0.4166666666666667,
+      "worstStretchRegions": {},
+      "maxGripSeamStretchUU": 4.167668521404266e-06,
+      "maxGripStretchAtSeconds": 0.3541666666666667,
+      "maxStaffEdgeLengthDriftUU": 8.66129994392395e-06,
+      "maxBelowPedestalTopUU": 0.008467674255371094,
+      "maxBelowPedestalAtSeconds": 0.0625,
+      "maxSoleAnchorDriftUU": 0.04586712270975113,
+      "maxSoleAnchorDriftAtSeconds": 0.0625,
+      "maxStaffTipDriftDuringPinUU": 0.08118797838687897,
+      "maxStaffTipDriftDuringPinAtSeconds": 0.020833333333333332
+    },
+    "DeathSettle": {
+      "source": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2anim/export/AM_Merlin_DeathSettle.fbx",
+      "sha256": "272b1847fceea0074595261633aa835f213c89dcb8dcaa6a728e1597da8c489e",
+      "samples": 43,
+      "maxScaledBodyRadiusUU": 27.922500610351562,
+      "maxRadiusAtSeconds": 0.8333333333333334,
+      "maxDeformationFromRestUU": 23.44080924987793,
+      "maxAnyEdgeStretchUU": 4.821837425231934,
+      "maxAnyEdgeStretchAtSeconds": 0.8333333333333334,
+      "edgesOverFiveTimesAnd09UU": 0,
+      "edgesOverStretchAtSeconds": 0.875,
+      "worstStretchRegions": {},
+      "maxGripSeamStretchUU": 6.507616490125656e-06,
+      "maxGripStretchAtSeconds": 0.1875,
+      "maxStaffEdgeLengthDriftUU": 1.0407529771327972e-05,
+      "maxBelowPedestalTopUU": 0.017956256866455078,
+      "maxBelowPedestalAtSeconds": 0.3958333333333333,
+      "maxSoleAnchorDriftUU": 0.020420333370566368,
+      "maxSoleAnchorDriftAtSeconds": 0.10416666666666667,
+      "maxStaffTipDriftDuringPinUU": 0.049018923193216324,
+      "maxStaffTipDriftDuringPinAtSeconds": 0.3958333333333333
+    }
+  },
+  "blender": "5.2.2 LTS",
+  "scope": "Offline candidate test against four previously authored H2Anim clips, using the series production scale at a fixed cell pivot.",
+  "framesSampled": 238,
+  "skinVariant": "part masks; rigid staff and grip seam; weight smoothing over connected cloth edges",
+  "smoothing": {
+    "iterations": 45,
+    "originalWeightFraction": 0.14,
+    "cuffBlendUu": 4.75,
+    "guardedGripUu": 0.35,
+    "maxInfluences": 4
+  },
+  "partMapping": "part-mapping.json",
+  "comparison": {
+    "disjointGripWeights": {
+      "Idle": {
+        "maxGripSeamStretchUU": 0.34849080443382263,
+        "edgesOverFiveTimesAnd09UU": 0
+      },
+      "LungeAttack": {
+        "maxGripSeamStretchUU": 2.3744850158691406,
+        "edgesOverFiveTimesAnd09UU": 167
+      },
+      "HitReact": {
+        "maxGripSeamStretchUU": 1.1496882438659668,
+        "edgesOverFiveTimesAnd09UU": 1
+      },
+      "DeathSettle": {
+        "maxGripSeamStretchUU": 5.25334358215332,
+        "edgesOverFiveTimesAnd09UU": 57
+      }
+    },
+    "coupledGrip": {
+      "Idle": {
+        "maxGripSeamStretchUU": 5.075708031654358e-06,
+        "edgesOverFiveTimesAnd09UU": 0
+      },
+      "LungeAttack": {
+        "maxGripSeamStretchUU": 7.264316082000732e-06,
+        "edgesOverFiveTimesAnd09UU": 141
+      },
+      "HitReact": {
+        "maxGripSeamStretchUU": 4.167668521404266e-06,
+        "edgesOverFiveTimesAnd09UU": 0
+      },
+      "DeathSettle": {
+        "maxGripSeamStretchUU": 6.507616490125656e-06,
+        "edgesOverFiveTimesAnd09UU": 3
+      }
+    },
+    "coupledGripWithClothSmoothing": {
+      "Idle": {
+        "maxGripSeamStretchUU": 5.075708031654358e-06,
+        "edgesOverFiveTimesAnd09UU": 0
+      },
+      "LungeAttack": {
+        "maxGripSeamStretchUU": 7.264316082000732e-06,
+        "edgesOverFiveTimesAnd09UU": 10
+      },
+      "HitReact": {
+        "maxGripSeamStretchUU": 4.167668521404266e-06,
+        "edgesOverFiveTimesAnd09UU": 0
+      },
+      "DeathSettle": {
+        "maxGripSeamStretchUU": 6.507616490125656e-06,
+        "edgesOverFiveTimesAnd09UU": 0
+      }
+    }
+  },
+  "releaseChecks": [
+    {
+      "item": "figure_triangle_budget",
+      "status": "needs production LOD",
+      "actualTriangles": 48000,
+      "limitTriangles": 45000
+    },
+    {
+      "item": "legacy_LungeAttack_footprint",
+      "status": "needs clip reauthoring",
+      "actualUU": 35.8551139831543,
+      "limitUU": 33.6
+    },
+    {
+      "item": "legacy_LungeAttack_sleeve_and_mantle_stretch",
+      "status": "needs visual review",
+      "edgeCount": 10
+    },
+    {
+      "item": "legacy_LungeAttack_staff_lower_end",
+      "status": "needs fit to new rest point",
+      "driftUU": 1.5489792823791504,
+      "penetrationOnReturn": {
+        "atSeconds": 0.4375,
+        "depthBelowPedestalTopUU": 0.6089506149291992,
+        "radialDistanceUU": 5.546596050262451,
+        "part": "tripo_part_2",
+        "shaftVerticesBelowTopWithinPedestal": 97
+      }
+    },
+    {
+      "item": "production_review_and_UE_integration",
+      "status": "pending"
+    }
+  ]
+}
