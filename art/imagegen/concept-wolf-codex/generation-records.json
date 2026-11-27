@@ -1,0 +1,92 @@
+[
+  {
+    "id": "wolf-tabletop-metal-1a-design-front-g1",
+    "card_id": "ASSET-WOLF-001",
+    "figure_id": "Ancient Leshen/sidekick/wolf",
+    "stage": "1a",
+    "view": "design-front",
+    "attempt": 1,
+    "tool": "Google Gemini",
+    "mode": "generate",
+    "references": [
+      {
+        "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+        "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+      },
+      {
+        "path": "art/imagegen/limit-burst-20261015/heroes/wolf/concepts/wolf-profile-g1.png",
+        "sha256": "8f5f2b30af33d55695c8e63f8a407cb0537187f8327abf6953ee27df8214722b"
+      }
+    ],
+    "prompt": {
+      "path": "art/imagegen/concept-wolf-codex/prompts/wolf-design-front-g1.txt",
+      "sha256": "b4d88ea4d43d944755bd089d91e7d461fd7c39262ebbc0c98e2902660870f0f3"
+    },
+    "saved_path": "art/imagegen/concept-wolf-codex/checks/design-front-g1/wolf-front.png",
+    "sha256": "9d58ed49b63bcb0b7dce04d229d670e8e1733f1ea0ff4a9f4cf9e1faf50f8ba8",
+    "bytes": 5170679,
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-28",
+    "selected": false,
+    "gemini": {
+      "client": "Gemini desktop for Windows",
+      "modeLabel": "Neon",
+      "conversationUrl": "https://gemini.google.com/u/1/app/7fe4530207cc9f95",
+      "export": "Gemini Copy image, saved as PNG via Microsoft Paint at the exact 1752×2336 clipboard bitmap size",
+      "downloadObservation": "Download full size image displayed a confirmation toast; no new file surfaced in Downloads, Pictures or Desktop.",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-wolf-codex/checks/design-front-g1/checks-report.json",
+    "checkSummary": {
+      "PASS": 12,
+      "WARN": 0,
+      "FAIL": 1
+    },
+    "visualCheck": "Синеватый фон. Верхняя плоскость подставки видна, проекции передних и задних лап на разной высоте.",
+    "status": "retake"
+  },
+  {
+    "id": "wolf-tabletop-metal-1a-design-front-g2",
+    "card_id": "ASSET-WOLF-001",
+    "figure_id": "Ancient Leshen/sidekick/wolf",
+    "stage": "1a",
+    "view": "design-front",
+    "attempt": 2,
+    "tool": "Google Gemini",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-wolf-codex/checks/design-front-g1/wolf-front.png",
+        "sha256": "9d58ed49b63bcb0b7dce04d229d670e8e1733f1ea0ff4a9f4cf9e1faf50f8ba8",
+        "attachment": "previous result in the same chat"
+      }
+    ],
+    "prompt": {
+      "path": "art/imagegen/concept-wolf-codex/prompts/wolf-design-front-g2.txt",
+      "sha256": "5234e021631d2e075ba1f87bb5a9eb6843ee4c8b32a432cac4190d3beb5b71f0"
+    },
+    "saved_path": "art/imagegen/concept-wolf-codex/checks/design-front-g2/wolf-front.png",
+    "sha256": "cdee30823c3f4cb258fa4e3107446ffc5bc78b2a3fe871904981af1442f141bb",
+    "bytes": 4739445,
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-28",
+    "selected": false,
+    "gemini": {
+      "client": "Gemini desktop for Windows",
+      "modeLabel": "Neon",
+      "conversationUrl": "https://gemini.google.com/u/1/app/7fe4530207cc9f95",
+      "export": "Gemini Copy image, saved as PNG via Microsoft Paint at the exact 1752×2336 clipboard bitmap size",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-wolf-codex/checks/design-front-g2/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "Фон нейтральный. Вся фигура в кадре, заметны четыре лапы и просвет между передними. Верхняя плоскость подставки всё ещё видна, а проекции задних лап выше передних.",
+    "status": "retake"
+  }
+]
