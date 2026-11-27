@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SUN-WUKONG-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/sun-wukong-front.png",
+      "sha256": "79c15e5d14f29723ee9276a35cb8e93ba7c385ca1129d0def7add18a9cc83502"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design",
+    "files": [
+      "sun-wukong-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The upright staff is held away from the body with charcoal daylight along the shaft below the grip. The open left hand and the large crescent tail are separately readable but approach a tangent between fingertips and tail tip. The two grounded feet, circlet and simian muzzle remain clear.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The tiered vest scales, sculpted cloud curls, face, hand, and rolled staff caps read as modeled silver relief. Scale tiles and fur planes have less local variation than the quality reference, while the enlarged cloud shapes suit the game camera.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single capped staff is in his own right hand on viewer left, the hand on viewer right is empty, and the circlet, monkey face, cloud trousers, armor and one curled tail match the project design anchors. Both sandals and the staff butt appear seated on the satin-silver disc.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "sun-wukong-front.png",
+      "note": "The tail reaches roughly 50 pixels beyond the front-view right edge of the 690-pixel disc and its tip approaches the free hand. Preserve separate tips and verify lateral clearance at the game camera."
+    },
+    {
+      "item": "Q",
+      "frame": "sun-wukong-front.png",
+      "note": "A narrow strip of pedestal top is visible. Use level draft orthos to confirm the staff and both sandals share the contact plane, and keep the broad cloud curls perceptible in the board view."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Independent second stage 1a visual review passed with no veto. Validate the pair for the final score."
+}

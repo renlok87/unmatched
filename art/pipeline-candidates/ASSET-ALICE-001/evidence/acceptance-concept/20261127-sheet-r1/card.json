@@ -1,0 +1,104 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ALICE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-front.png",
+      "sha256": "07e1e3ee04aad6b2f7b8e8c44b722c6d56e89ac014c262d2290120f07fa8f48e"
+    },
+    {
+      "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-side.png",
+      "sha256": "f252bafd1918a6886802562c6f74d951540e0ddbf93528ea3db00ca65e5eb419"
+    },
+    {
+      "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-back.png",
+      "sha256": "f63f8d1cbe6e33b6e43c26e00ff6b2b287e2b62c6556c05c385ae62a508ee9ae"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-alice-tabletop-metal-codex",
+    "files": [
+      "sheet-alice.png",
+      "alice-front.png",
+      "alice-side.png",
+      "alice-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-alice-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_primary"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-alice-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL = 0. PASS 33, WARN 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Both forearm gaps, paired braids, free left palm and single downturned sword are readable front and back. In the right profile the upper blade overlaps the skirt and the boots superimpose, but grip, guard and tip remain legible.",
+      "frames": [
+        "alice-front.png",
+        "alice-side.png",
+        "alice-back.png"
+      ]
+    },
+    "C": {
+      "value": 2.0,
+      "rationale": "The face-right profile follows ortho_right. Front and rear put the one sword in the same anatomical right hand with the left palm open, and the front, right and rear agree in the crown, contact plane, cuffs, blade tip and skirt length. The blade pitch visible from the side is present in the draft.",
+      "frames": [
+        "sheet-alice.png",
+        "alice-front.png",
+        "alice-side.png",
+        "alice-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The hem panels, braided loops, folded sleeves, brooch, moulded boot seams and small blade bevel read as sculpted forms at reference scale. The broad back drapery and guard have less local sculptural definition than the reference.",
+      "frames": [
+        "alice-front.png",
+        "alice-side.png",
+        "alice-back.png"
+      ]
+    },
+    "P": {
+      "value": 2.0,
+      "rationale": "All three views use one satin-silver finish with one low pedestal. The approved Walker design retains the sword, looped braids, collar brooch and chess panels wherever visible.",
+      "frames": [
+        "sheet-alice.png",
+        "alice-front.png",
+        "alice-side.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "alice-side.png",
+      "note": "Check sword-to-skirt clearance in the resulting mesh because the upper blade is mostly superimposed in the side view."
+    },
+    {
+      "item": "Q",
+      "frame": "alice-back.png",
+      "note": "Broad, low-relief folds simplify the back. Preserve the split tails and cuff edges when reducing the mesh."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

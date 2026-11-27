@@ -1,0 +1,110 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-front.png",
+      "sha256": "9354d310a96e75431cf67c069c01fc78c9e47acbfca36300bb071aa8601c8c84"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-side.png",
+      "sha256": "a47a9bf94d4cd1d28d98560de7abcac30ed76cb0ada900f978cb2200fa6d35d6"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-back.png",
+      "sha256": "619e4db9ef5373ee5d9d52eb44981663ebc0d4f9bc556920a873c82e5877aae7"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-codex",
+    "files": [
+      "sheet-little-red.png",
+      "little-red-front.png",
+      "little-red-side.png",
+      "little-red-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_primary"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL = 0. PASS 33, WARN 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "В little-red-front.png и little-red-back.png силуэт капюшона и плаща, лезвие топора и корзина ясно разделены. В little-red-side.png ближняя кисть накладывается на дальний хват, нижняя часть рукояти уходит за корзину. Верх топора, обод и петля корзины различимы.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Три вида на sheet-little-red.png согласованы по капюшону, плащу, юбке, стойке и стороне реквизита. little-red-side.png повторяет левый профиль 1b. На нём хват дальней правой кисти читается по пальцам вокруг древка, а фаланги ближней левой кисти заканчиваются справа от древка. На фронте и спине стороны реквизита подтверждаются однозначно. В профиль кисти показаны почти на одной высоте, на фронте и со спины правая кисть заметно ниже левой.",
+      "frames": [
+        "sheet-little-red.png",
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "В little-red-front.png и little-red-side.png край фартука, шнуровка, ленты на древке и плетение корзины переданы рельефом. В little-red-back.png широкие складки плаща сохраняют форму, мелкая повторяющаяся фактура на них читается площе и менее выразительно, чем фактурные переходы у Medusa.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "На sheet-little-red.png фигура и низкая подставка выдержаны в одной гамме сатинового серебра, указан базовый свотч #B7B6B3. Сохранены остроконечный капюшон с плащом, выделенный рельефом фартук, топор в правой руке и корзина на левом предплечье.",
+      "frames": [
+        "sheet-little-red.png",
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-side.png",
+      "note": "В левом профиле проекции кистей сближены, а нижний конец древка частично закрывает корзина."
+    },
+    {
+      "item": "C",
+      "frame": "little-red-side.png",
+      "note": "Относительная высота кистей немного расходится с фронтом и спиной. В объёмной модели проверить, что правая кисть одна охватывает древко, а левая кисть и ручка корзины отделены от него."
+    },
+    {
+      "item": "Q",
+      "frame": "little-red-back.png",
+      "note": "На крупных участках плаща мелкий повторяющийся рисунок слабее по глубине, чем края и складки."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

@@ -203,9 +203,73 @@
           "k2": "batch-03/sarpedon/K2-Patroclus.png"
         }
       ]
+    },
+    {
+      "batch": "batch-04",
+      "map": "Marmoreal",
+      "result": "pass",
+      "profile": "marmoreal-original",
+      "fixtures": "batch-04/fixtures/S08BenchMarmoreal-TabletopMetalBatch04.json",
+      "trace": "batch-04/marmoreal/trace.txt",
+      "ready": "batch-04/marmoreal/ready.json",
+      "k1": "batch-04/marmoreal/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Alice/hero/alice",
+          "spaceId": "M17",
+          "k2": "batch-04/marmoreal/K2-Alice.png"
+        },
+        {
+          "figure_id": "Little Red/sidekick/huntsman",
+          "spaceId": "M14",
+          "k2": "batch-04/marmoreal/K2-Huntsman.png"
+        },
+        {
+          "figure_id": "The Genie/hero/the-genie",
+          "spaceId": "M18",
+          "k2": "batch-04/marmoreal/K2-TheGenie.png"
+        },
+        {
+          "figure_id": "King Arthur/sidekick/merlin",
+          "spaceId": "M19",
+          "k2": "batch-04/marmoreal/K2-Merlin.png"
+        }
+      ]
+    },
+    {
+      "batch": "batch-04",
+      "map": "Sarpedon",
+      "result": "pass",
+      "profile": "sarpedon-original",
+      "fixtures": "batch-04/fixtures/S08BenchSarpedon-TabletopMetalBatch04.json",
+      "trace": "batch-04/sarpedon/trace.txt",
+      "ready": "batch-04/sarpedon/ready.json",
+      "k1": "batch-04/sarpedon/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Alice/hero/alice",
+          "spaceId": "S31",
+          "k2": "batch-04/sarpedon/K2-Alice.png"
+        },
+        {
+          "figure_id": "Little Red/sidekick/huntsman",
+          "spaceId": "S24",
+          "k2": "batch-04/sarpedon/K2-Huntsman.png"
+        },
+        {
+          "figure_id": "The Genie/hero/the-genie",
+          "spaceId": "S32",
+          "k2": "batch-04/sarpedon/K2-TheGenie.png"
+        },
+        {
+          "figure_id": "King Arthur/sidekick/merlin",
+          "spaceId": "S22",
+          "k2": "batch-04/sarpedon/K2-Merlin.png"
+        }
+      ]
     }
   ],
-  "client_launches": 7,
+  "client_launches": 9,
   "batch_03_registry_sha256": "b22b28a3fe7c4680f7f959083cd5efc250311ab4b6b5c0d4676fab3e6b9b6485",
   "retry_without_client": [
     {
@@ -213,5 +277,6 @@
       "map": "Marmoreal",
       "reason": "The shared GPU lock belonged to a running Sherwood Forest package review. Retried after its release."
     }
-  ]
+  ],
+  "batch_04_registry_sha256": "af15aac7668d941732757d3d2a47c72ac650996338e5d65dfade61f3c7eabcb3"
 }

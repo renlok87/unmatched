@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BIGFOOT-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/design/bigfoot-front.png",
+      "sha256": "f35fa675be7ee2796d09991aa26339fbd9393062666741c89f76223062008c09"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bigfoot-tabletop-metal-codex/design",
+    "files": [
+      "bigfoot-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bigfoot-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bigfoot-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.522%, target >= 4.0 %",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "An oversize chest, heavy forehead, long low arms and thick bare feet preserve the cryptid's outline. Both hands and both forearms visibly clear the flank and thighs. The elbows bend slightly and both hands visibly hold nothing.",
+      "frames": [
+        "bigfoot-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "bigfoot-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Large, raised fur locks carry the original design into silver and remain distinguishable from the face, exposed knuckles and toes. The repeated leaf-like locks at the thighs and chest have less variation than the fine sculpting in the reference.",
+      "frames": [
+        "bigfoot-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The overt brow, shaggy mass, empty hands, tapered hips and oversize flat feet all read. Both foot pads appear flush with the thin disc. The sculpt and base share an opaque satin-silver finish.",
+      "frames": [
+        "bigfoot-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "bigfoot-front.png",
+      "note": "A narrow upper bevel shows at the feet, with very little if any flat pedestal top apparent. Confirm full heel and toe contact against a genuinely level orthographic camera."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "bigfoot-front.png",
+      "note": "Highest fur reaches 3.522% of frame height from the top against the 4% target. The crest is fully in frame. Allow at least 4% headroom in the draft views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto."
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-front.png",
+      "sha256": "86ae2e87d2300c32bab51ec22ced3e580c6fc96b856f8510a7ad84a82189f6e2"
+    },
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-side.png",
+      "sha256": "b8236d1e66b741933e5b324eafb3d6d281ed41c731edb3df485b72b72ab9591f"
+    },
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-back.png",
+      "sha256": "5966af2e661af0141c27ea97f3d5f0cea38d3f0bdd5cf2e101168db7aed2a57d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-huntsman-tabletop-metal-codex",
+    "files": [
+      "sheet-huntsman.png",
+      "huntsman-front.png",
+      "huntsman-side.png",
+      "huntsman-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_second"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-huntsman-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary: 32 PASS, 1 WARN, 0 FAIL. Front single-component warning recorded in C."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Cap, cloak, axe head and horn have clear profiles. The left fingertips overlap the horn in profile and the grounded haft projects close to the boot.",
+      "frames": [
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The strict profile agrees with ortho_left, and the front and back show the axe in the same right hand. The left fingers project over the horn in profile, with a gap in front and back. Base axis and axe-head height agree across the sheet. The front component report is WARN.",
+      "frames": [
+        "sheet-huntsman.png",
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png",
+        "checks-report.json"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Distinct fur, beard, coat, boot, hardware and wrapped haft textures read as cast relief. Folding and strap structures stay clear on all views at collectible-miniature detail.",
+      "frames": [
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The #B7B6B3 satin-silver swatch fits the one-metal figure and low disc. The cap and fur trim, right-hand woodsman's axe and left-hip hunting horn carry the anchors while visible.",
+      "frames": [
+        "sheet-huntsman.png",
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "huntsman-side.png",
+      "note": "Inspect the grounded haft and boot in 3D so the adjacent shapes stay distinct at board scale."
+    },
+    {
+      "item": "C",
+      "frame": "huntsman-side.png",
+      "note": "Check left fingertips clear the horn bowl in 3D. Their projected overlap differs from the front and back."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "Front single-component check reports 2.114% with zero FAILs. Confirm the front axe outline and handle stay continuous in the mesh."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

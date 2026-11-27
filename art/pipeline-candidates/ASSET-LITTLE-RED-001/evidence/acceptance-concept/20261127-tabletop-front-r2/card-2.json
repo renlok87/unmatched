@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "clip": null,
+  "cycle": "r2",
+  "date": "2026-11-27",
+  "previous_card": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/little-red-front.png",
+      "sha256": "322f8013563bee92f204c8798565442dcd3ac963a02f472e0f2dcb844ed22c7d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design",
+    "files": [
+      "little-red-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The raised right axe fist on viewer left and lowered left basket fist on viewer right are staggered by about 170 pixels, roughly 14% of visible figure height. Both grips, the pointed hood, face, and separate boots read clearly. The lower haft and inside of the hanging basket still overlap the flaring cape in the front projection.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Strong edges on the hatchet, closed basket lid, raised braid and weave, and distinct apron hem give broad satin relief. The smoother apron and longer exposed left forearm have simpler modeling than the reference.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original pointed hood, face, short cape, plain apron, boots and lidded basket remain recognizable. Her own right hand holds the sole hatchet and her own lowered left hand closes over the basket loop. One neutral satin silver finish extends over the figure, props and simple disc. Both boot soles appear seated.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-front.png",
+      "note": "The height stagger reads in front. Verify actual depth and hand separation at exact 90-degree angles in the new draft, along with basket-to-skirt and axe-to-cape clearance."
+    },
+    {
+      "item": "Q",
+      "frame": "little-red-front.png",
+      "note": "A thin upper bevel and a narrow strip of the pedestal top show. Verify both boot soles share a contact plane in the draft's level orthos."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Blind second stage 1a r2 visual review passed with no veto. Pair validation required."
+}

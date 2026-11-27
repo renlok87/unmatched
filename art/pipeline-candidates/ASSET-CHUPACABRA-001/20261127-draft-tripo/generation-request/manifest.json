@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-CHUPACABRA-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-CHUPACABRA-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:31:29+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/98089b2e17db1e85.json",
+      "request_key": "98089b2e17db1e85d59b013d67333f53002ef54d0d14e3a95f6840ee2243ace5",
+      "sha256": "6975e009889b00212316eb4b412f3c7a07dcb441c0bffde30aaadb2b2900938b",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-87728229-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "c80a5e7198f3c65482ec0d6e392259ecc77c7e09351bfe55eb1e0df2cf739756"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "e0197c76e4b8eee551826ab4820e61cdcfb4d9af4f85c5a38a7efd91f12023e2"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "95a1b1b5c9352a58ee4f122eda27ccd3f88da4ff86cf2823c42521cf37e8d876"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46282364,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/source/chupacabra-draft-tripo-87728229.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "2ad23d738bc6c0a5993019d8b562281d7cebccf9ac63f7a7e8afcd67b14cab50",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1928398
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1928398
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/design/chupacabra-front.png",
+          "present": true,
+          "sha256": "b3689bb746cb0d27efb980fe80e9cf6bfc253fa2abe8e154b8b33650e499009c",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:36:15+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-CHUPACABRA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-CHUPACABRA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1928398
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46282364,
+            "expected_sha256": "2ad23d738bc6c0a5993019d8b562281d7cebccf9ac63f7a7e8afcd67b14cab50",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/source/chupacabra-draft-tripo-87728229.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-chupacabra-tabletop-metal-codex/prompts/chupacabra-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/generation-request/generation-requests/98089b2e17db1e85.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/design/chupacabra-front.png",
+              "sha256": "b3689bb746cb0d27efb980fe80e9cf6bfc253fa2abe8e154b8b33650e499009c"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22655,
+              "balance_before": 22685,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-87728229-draft",
+        "task_id": "87728229-d306-4b20-9f91-44b3dd134551",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/87728229-d306-4b20-9f91-44b3dd134551"
+      },
+      "spec_sha256": "8002a8fa15369a2ec196f2b1bb9d2012b4c3e4eda16dc6e542d0056cea985a0d"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-BIGFOOT-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-BIGFOOT-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:31:26+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/7ae04b0d9ad03872.json",
+      "request_key": "7ae04b0d9ad038728a9299f00f1955b50aba7f9e7fde2311d243708995db8fa2",
+      "sha256": "38835f30077e7945a5d779bdd054d4c29e0a2b55397d8fb14e43f01785a7a521",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-d3bb55c7-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "ec26ae526a9938cbdcf7fc9bbc5ee25327dc38f39102f31a165b53c479c3cf2d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "5158f12eefe638506b1cd4aea697b242430c891bce291338b68b14e904cd3adc"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "15e4aaa6d5eec57576b92a62eda54ad7fce98cdeffcbde499a0d04dd119640bb"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47343068,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/source/bigfoot-draft-tripo-d3bb55c7.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "58a1e36a6ebc8e106c5cc3a6f96c7a19fa4f95987c993fa0a2ff562a02493c29",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1972586
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1972586
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/design/bigfoot-front.png",
+          "present": true,
+          "sha256": "f35fa675be7ee2796d09991aa26339fbd9393062666741c89f76223062008c09",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:35:00+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-BIGFOOT-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-BIGFOOT-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1972586
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47343068,
+            "expected_sha256": "58a1e36a6ebc8e106c5cc3a6f96c7a19fa4f95987c993fa0a2ff562a02493c29",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/source/bigfoot-draft-tripo-d3bb55c7.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-bigfoot-tabletop-metal-codex/prompts/bigfoot-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/generation-request/generation-requests/7ae04b0d9ad03872.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/design/bigfoot-front.png",
+              "sha256": "f35fa675be7ee2796d09991aa26339fbd9393062666741c89f76223062008c09"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22715,
+              "balance_before": 22745,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-d3bb55c7-draft",
+        "task_id": "d3bb55c7-d02c-4549-abee-f87dc03384ce",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/d3bb55c7-d02c-4549-abee-f87dc03384ce"
+      },
+      "spec_sha256": "8cb1f962b506e9bff32da40317b518d6d12265d98053842ddd9b3e700fc54b5b"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

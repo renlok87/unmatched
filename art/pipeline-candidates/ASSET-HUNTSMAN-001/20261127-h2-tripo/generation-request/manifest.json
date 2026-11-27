@@ -1,0 +1,265 @@
+{
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-HUNTSMAN-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:24:43+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/c70fbbec3f7295b1.json",
+      "request_key": "c70fbbec3f7295b189984bf5347776fa0d2bd40cc94a61bac3e3ba2430ebce99",
+      "sha256": "46e1a3ff9df6c9b2b55ec40586ea02f433dd4ca58c891edcf8b09d01e2ce8f39",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-196bc466-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "sha256": "ce82ae50c618c8940c132b2edc8620332e83caf43f603d8b0e0dac978672476b"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "fabb8d2f30efe434cbb648da801206612ad5bcbe8bfd44d3c06d8f4643b0ce42"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "c9bdb0d0aeb929c892f86cdb202622f29cb5ea491f1c4cbe6dcc4b142d69aa4c"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 48079796,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/source/huntsman-h2-tripo-196bc466-parts14.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "7583b1d6ea7853e28611742e16f55e8c063a4ee352f9c49b91e1429879012b5a",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 467560
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 34444
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 26444
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 17821
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 69359
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 348194
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 199626
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 174098
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 97674
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 130369
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 124646
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 124508
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 90738
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 90591
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1996072
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-back.png",
+          "present": true,
+          "sha256": "5966af2e661af0141c27ea97f3d5f0cea38d3f0bdd5cf2e101168db7aed2a57d",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-front.png",
+          "present": true,
+          "sha256": "86ae2e87d2300c32bab51ec22ced3e580c6fc96b856f8510a7ad84a82189f6e2",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-side.png",
+          "present": true,
+          "sha256": "b8236d1e66b741933e5b324eafb3d6d281ed41c731edb3df485b72b72ab9591f",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T10:31:17+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-HUNTSMAN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1996072
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 48079796,
+            "expected_sha256": "7583b1d6ea7853e28611742e16f55e8c063a4ee352f9c49b91e1429879012b5a",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/source/huntsman-h2-tripo-196bc466-parts14.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-huntsman-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/generation-request/generation-requests/c70fbbec3f7295b1.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The segmented GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-back.png",
+              "sha256": "5966af2e661af0141c27ea97f3d5f0cea38d3f0bdd5cf2e101168db7aed2a57d"
+            },
+            "front": {
+              "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-front.png",
+              "sha256": "86ae2e87d2300c32bab51ec22ced3e580c6fc96b856f8510a7ad84a82189f6e2"
+            },
+            "left": {
+              "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-side.png",
+              "sha256": "b8236d1e66b741933e5b324eafb3d6d281ed41c731edb3df485b72b72ab9591f"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22745,
+              "balance_before": 22805,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-196bc466-cast",
+        "task_id": "196bc466-15c0-4948-81a0-1db468fd48d5",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/196bc466-15c0-4948-81a0-1db468fd48d5"
+      },
+      "spec_sha256": "0a02807da6e5667610cb51de2954ad02efe241d4356716faf89e70608af19c1c"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

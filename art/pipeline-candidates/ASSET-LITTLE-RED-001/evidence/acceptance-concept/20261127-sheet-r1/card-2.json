@@ -1,0 +1,108 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-front.png",
+      "sha256": "9354d310a96e75431cf67c069c01fc78c9e47acbfca36300bb071aa8601c8c84"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-side.png",
+      "sha256": "a47a9bf94d4cd1d28d98560de7abcac30ed76cb0ada900f978cb2200fa6d35d6"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-codex/little-red-back.png",
+      "sha256": "619e4db9ef5373ee5d9d52eb44981663ebc0d4f9bc556920a873c82e5877aae7"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-codex",
+    "files": [
+      "sheet-little-red.png",
+      "little-red-front.png",
+      "little-red-side.png",
+      "little-red-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_second"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary: 33 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1,
+      "rationale": "The hood, blade, basket and low disc read at sheet size. In the left view the near left hand merges with the far grip and the lower axe haft runs into the projected basket-handle contour. The front and rear show a distinct right-hand hold and left basket, the two separate shapes the profile must communicate.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "C": {
+      "value": 1,
+      "rationale": "Front and rear retain the figure's right-hand axe, left-forearm basket, hood, layered hem and stance. Side facing matches the draft left ortho (0.9710 direct IoU versus 0.6952 mirrored). In the left profile the visible fingers cannot be assigned confidently to two distinct holds: the near left fingertips reach into the far right fingers and shaft at the same height. The draft left ortho already projects the hands together. The opposite ortho and both straight-on views support the intended separation.",
+      "frames": [
+        "sheet-little-red.png",
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Individual basket strands, rope twists, boot eyelets, corset lacing, hair and the layered cape have distinct sculpted relief. The small hardware and finger modeling retain the scale of detail of the Medusa reference in the specified silver finish.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The neutral satin silver matches the single swatch across the figure and base. The hood and cape, apron, single axe and wicker basket remain recognizable through modeled shape and relief. The axe and basket are on the prescribed sides in front and rear.",
+      "frames": [
+        "sheet-little-red.png",
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Score 7.5 is below 8.0. The left profile merges the designated right-hand axe grip with the near left basket hand and obscures the lower haft at the basket handle, leaving ambiguous input for the 3D generation.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "little-red-side.png",
+      "fix": "Separate the lower axe haft from the basket rim and handle in the exact left projection while preserving the hood, stance and base.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "C",
+      "frame": "little-red-side.png",
+      "fix": "Adjust the draft hand spacing so the exact left ortho shows the far right hand alone around the axe shaft and a visible gap to the near left hand holding the basket handle, then regenerate the left view from that ortho.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "known_issues": [],
+  "status_note": "На доработку этапа 1 по второй независимой оценке"
+}

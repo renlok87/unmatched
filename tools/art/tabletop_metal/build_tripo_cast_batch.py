@@ -1,0 +1,332 @@
+"""Build batch 04 tabletop casts from checksummed H2 parts GLBs.
+
+Run with Blender in background mode. The standard cast exporter supplies the
+dedicated root, neutral Idle, and round hero or sidekick base used by the viewer.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import bmesh
+import numpy as np
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_source_cast_batch as exporter  # noqa: E402
+
+preview = exporter.preview
+CASTS = {
+    "Alice": {
+        "asset_id": "ASSET-ALICE-001",
+        "filename": "alice-h2-tripo-ea4da65a-parts11.glb",
+        "sha256": "117688c8dfd5273d4386238dcfeca06e0142ea4a744dace5d87d4e0c3ca6672f",
+        "base": 3,
+        "head": 2,
+        "contacts": {"left_foot": (7,), "right_foot": (6,)},
+        "weapon": {"sword": (8,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Huntsman": {
+        "asset_id": "ASSET-HUNTSMAN-001",
+        "filename": "huntsman-h2-tripo-196bc466-parts14.glb",
+        "sha256": "7583b1d6ea7853e28611742e16f55e8c063a4ee352f9c49b91e1429879012b5a",
+        "base": 5,
+        "head": 3,
+        "contacts": {"left_foot": (8,), "right_foot": (9,)},
+        "weapon": {"axe": (4, 13)},
+        "axe": (4,),
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "TheGenie": {
+        "asset_id": "ASSET-THE-GENIE-001",
+        "filename": "the-genie-h2-tripo-c6feec77-parts1.glb",
+        "sha256": "686070bf5d5d1c22abc4daca3424c99d4e91402ffea510f7efe6ad300b09930d",
+        "single_mesh": True,
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+}
+SOURCE_CONTACT_TOLERANCE_UU = 0.3
+LAMP_CONTACT_BAND_M = 0.00018
+
+
+def part_name(number):
+    return f"tripo_part_{number}"
+
+
+def vertices_for(parts, numbers):
+    return np.concatenate([parts[part_name(number)] for number in numbers])
+
+
+def load_source(args, spec, scene):
+    relative = (Path("art/pipeline-candidates") / spec["asset_id"]
+                / "20261127-h2-tripo/source" / spec["filename"])
+    path = args.source or preview.REPO / relative
+    sha = preview.core.sha256(path)
+    if sha != spec["sha256"]:
+        raise ValueError(f"{path.name} SHA-256 {sha} does not match the approved H2 source")
+    parts = preview.import_parts(scene, path)
+    source = {"path": relative.as_posix(), "sha256": sha, "bytes": path.stat().st_size}
+    return parts, source
+
+
+def make_lamp_anchors(vertices):
+    low = vertices[np.abs(vertices[:, 2] - vertices[:, 2].min()) <= LAMP_CONTACT_BAND_M]
+    if len(low) < 3:
+        raise ValueError("The lamp bottom has fewer than three contact vertices")
+    minimum = low[:, :2].min(axis=0)
+    span = low[:, :2].max(axis=0) - minimum
+    if (span <= 0).any():
+        raise ValueError("The lamp bottom does not span both axes")
+    # Choose points near the centre of each edge of the contact patch. Bare
+    # X/Y extrema can be the same corner on a slightly rotated lamp.
+    xy = (low[:, :2] - minimum) / span
+    left = int(np.argmin(np.linalg.norm(xy - [1.0, 0.5], axis=1)))
+    right = int(np.argmin(np.linalg.norm(xy - [0.0, 0.5], axis=1)))
+    axis = low[left, :2] - low[right, :2]
+    offset = low[:, :2] - low[right, :2]
+    area_uu2 = abs(axis[0] * offset[:, 1] - axis[1] * offset[:, 0]) * 5_000
+    front_candidates = np.flatnonzero(area_uu2 >= 0.3)
+    if not len(front_candidates):
+        raise ValueError("The lamp bottom has no broad three-point contact")
+    front = int(front_candidates[np.argmin(np.linalg.norm(xy[front_candidates] - [0.5, 0.0], axis=1))])
+    anchors = {
+        "lamp_left": low[left].copy(),
+        "lamp_right": low[right].copy(),
+        "lamp_front": low[front].copy(),
+    }
+    check_lamp_span(anchors)
+    return anchors
+
+
+def check_lamp_span(anchors):
+    left, right, front = [anchors[name][:2] for name in ("lamp_left", "lamp_right", "lamp_front")]
+    width = float(np.linalg.norm(left - right)) * 100
+    side, depth = left - right, front - right
+    area = abs(float(side[0] * depth[1] - side[1] * depth[0])) * 5_000
+    if width < 1.0 or area < 0.3:
+        raise ValueError(f"Lamp contact is not broad: width {width:.3f} UU, triangle area {area:.3f} UU²")
+    return {"span_uu": round(width, 4), "contact_triangle_uu2": round(area, 4)}
+
+
+def connected_vertices(mesh, seed):
+    for vertex in mesh.verts:
+        vertex.tag = False
+    group = [seed]
+    seed.tag = True
+    for vertex in group:
+        for edge in vertex.link_edges:
+            other = edge.other_vert(vertex)
+            if not other.tag:
+                other.tag = True
+                group.append(other)
+    return group
+
+
+def source_contact_plane(obj, points, pedestal_bounds):
+    """Measure the broad, upward-facing factory base shoulder on a single mesh."""
+    count = len(obj.data.polygons)
+    centers = np.empty(count * 3, dtype=np.float32)
+    normals = centers.copy()
+    areas = np.empty(count, dtype=np.float32)
+    obj.data.polygons.foreach_get("center", centers)
+    obj.data.polygons.foreach_get("normal", normals)
+    obj.data.polygons.foreach_get("area", areas)
+    centers, normals = centers.reshape(-1, 3), normals.reshape(-1, 3)
+    shape = preview.bounds(points)
+    height = float(shape[1, 2] - shape[0, 2])
+    floor = float(shape[0, 2])
+    center = pedestal_bounds.mean(axis=0)[:2]
+    radii = (pedestal_bounds[1, :2] - pedestal_bounds[0, :2]) / 2
+    relative_z = (centers[:, 2] - floor) / height
+    radial = np.linalg.norm((centers[:, :2] - center) / radii, axis=1)
+    candidates = ((normals[:, 2] > 0.85) & (radial > 0.68)
+                  & (relative_z > 0.015) & (relative_z < 0.11))
+    z, weight = centers[candidates, 2], areas[candidates]
+    if not len(z) or float(weight.sum()) < float(np.prod(radii)) * 0.3:
+        raise ValueError("No broad upward factory pedestal plane was measured")
+    intervals = np.linspace(floor + 0.015 * height, floor + 0.11 * height, 39)
+    weighted_area, _ = np.histogram(z, bins=intervals, weights=weight)
+    peak = int(np.argmax(weighted_area))
+    nearby = (z >= intervals[max(0, peak - 1)]) & (z <= intervals[min(len(intervals) - 1, peak + 2)])
+    shoulder = float(np.quantile(z[nearby], 0.995))
+    return shoulder + 0.0012 * height, {
+        "factory_shoulder_z_m": round(shoulder, 6),
+        "factory_shoulder_sample_area_m2": round(float(weight[nearby].sum()), 6),
+    }
+
+
+def separate_factory_pedestal(obj):
+    """Prefer deleting a loose factory island. Cut only a fused factory disc."""
+    points = preview.points(obj)
+    body_bounds = preview.bounds(points)
+    floor, top = (float(v) for v in body_bounds[:, 2])
+    height = top - floor
+    foot = points[points[:, 2] < floor + 0.02 * height]
+    pedestal_bounds = preview.bounds(foot)
+    factory_center = pedestal_bounds.mean(axis=0)[:2]
+    plane, metrics = source_contact_plane(obj, points, pedestal_bounds)
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(obj.data)
+        weld = 0.000022 * height
+        bmesh.ops.remove_doubles(mesh, verts=mesh.verts[:], dist=weld)
+        pedestal = connected_vertices(mesh, min(mesh.verts, key=lambda v: v.co.z))
+        ceiling = max(vertex.co.z for vertex in pedestal)
+        if ceiling < floor + 0.11 * height:
+            bmesh.ops.delete(mesh, geom=pedestal, context="VERTS")
+            metrics.update({"factory_extraction": "detached pedestal island", "detached_vertices": len(pedestal)})
+        else:
+            cut = bmesh.ops.bisect_plane(
+                mesh, geom=mesh.verts[:] + mesh.edges[:] + mesh.faces[:], dist=1e-7,
+                plane_co=(0, 0, plane), plane_no=(0, 0, 1), clear_inner=True, clear_outer=False,
+            )
+            boundary = [edge for edge in cut["geom_cut"] if isinstance(edge, bmesh.types.BMEdge)
+                        and edge.is_valid and edge.is_boundary]
+            capped = bmesh.ops.holes_fill(mesh, edges=boundary)["faces"]
+            metrics.update({"factory_extraction": "planar cut of fused factory base",
+                            "cut_z_m": round(plane, 6), "hidden_contact_cap_faces": len(capped)})
+        mesh.normal_update()
+        mesh.to_mesh(obj.data)
+        obj.data.update()
+    finally:
+        mesh.free()
+    points = preview.points(obj)
+    contact = points[points[:, 2] <= float(points[:, 2].min()) + 0.0016 * height]
+    ratio = (np.ptp(contact[:, :2], axis=0) / np.ptp(foot[:, :2], axis=0)).max()
+    if not 0.15 <= ratio < 0.72:
+        raise ValueError(f"Factory separation did not leave the lamp contact footprint: ratio={ratio:.4f}")
+    metrics["retained_to_factory_contact_width_ratio"] = round(float(ratio), 5)
+    return factory_center, metrics
+
+
+def seat_single_lamp(obj, center, spec):
+    data = preview.points(obj)
+    body_bounds = preview.bounds(data)
+    floor, top = (float(v) for v in body_bounds[:, 2])
+    base_top = spec["base_top_uu"] / 100
+    scale = (spec["figure_top_uu"] / 100 - base_top) / (top - floor)
+    if not 0.35 <= scale <= 0.7:
+        raise ValueError(f"H2 lamp figure scale is outside the expected range: {scale}")
+    data[:, :2] = (data[:, :2] - center) * scale
+    data[:, 2] = (data[:, 2] - floor) * scale + base_top
+    obj.data.vertices.foreach_set("co", data.ravel())
+    obj.data.update()
+    return make_lamp_anchors(data), scale
+
+
+def check_lamp_connected(body, contacts):
+    data = preview.points(body)
+    indices = [int(np.argmin(np.linalg.norm(data - point, axis=1))) for point in contacts.values()]
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(body.data)
+        mesh.verts.ensure_lookup_table()
+        group = connected_vertices(mesh, mesh.verts[indices[0]])
+        if not all(mesh.verts[index].tag for index in indices) or max(v.co.z for v in group) < data[:, 2].max() - 0.001:
+            raise ValueError("The reduced mesh does not connect the broad lamp foot through the smoke to the head")
+        return {"contact_to_head_connected": True, "component_vertices": len(group),
+                "component_max_z_uu": round(max(v.co.z for v in group) * 100, 4), **check_lamp_span(contacts)}
+    finally:
+        mesh.free()
+
+
+def seat_h2(parts, center, spec):
+    positions = {name: preview.points(obj) for name, obj in parts.items()}
+    groups = spec["contacts"].copy()
+    source_lows = {name: float(vertices_for(positions, group)[:, 2].min()) for name, group in groups.items()}
+    lowest = min(source_lows.values())
+    base_top = spec["base_top_uu"] / 100
+    source_top = float(positions[part_name(spec["head"])][:, 2].max())
+    scale = (spec["figure_top_uu"] / 100 - base_top) / (source_top - lowest)
+    if not 0.35 <= scale <= 0.7:
+        raise ValueError(f"H2 sizing is outside the board-figure range: {scale}")
+    if "axe" in spec:
+        axe = float(vertices_for(positions, spec["axe"])[:, 2].min())
+        if abs(axe - lowest) * scale * 100 <= SOURCE_CONTACT_TOLERANCE_UU:
+            groups["axe"] = spec["axe"]
+            source_lows["axe"] = axe
+    for vertices in positions.values():
+        vertices[:, :2] = (vertices[:, :2] - center) * scale
+        vertices[:, 2] = (vertices[:, 2] - lowest) * scale + base_top
+    contacts, shifts = {}, {}
+    for name, numbers in groups.items():
+        support_z = (source_lows[name] - lowest) * scale + base_top
+        adjustment = base_top - support_z
+        if abs(adjustment) * 100 > SOURCE_CONTACT_TOLERANCE_UU:
+            raise ValueError(f"{name} contact misses pedestal by {adjustment * 100:.4f} UU")
+        for number in numbers:
+            coords = positions[part_name(number)]
+            weights = np.clip(1 - (coords[:, 2] - support_z) / preview.CONTACT_BLEND_M, 0, 1)
+            coords[:, 2] += adjustment * weights * weights * (3 - 2 * weights)
+        contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
+        shifts[name] = round(adjustment * 100, 6)
+    if "weapon" in spec:
+        for name, numbers in spec["weapon"].items():
+            if np.median(vertices_for(positions, numbers)[:, 0]) >= 0:
+                raise ValueError(f"{name} is not on the figure's authored right")
+    for name, obj in parts.items():
+        obj.data.vertices.foreach_set("co", positions[name].ravel())
+        obj.data.update()
+    diagnostics = {"factory_pedestal": part_name(spec["base"]), "source_support_min_z_m": source_lows}
+    return contacts, shifts, scale, diagnostics
+
+
+def prepare_geometry(args, spec, scene, _rotation):
+    parts, source = load_source(args, spec, scene)
+    inventory = preview.part_inventory(parts)
+    if spec.get("single_mesh"):
+        if len(parts) != 1:
+            raise ValueError(f"Expected one source mesh for the lamp cast, found {len(parts)}")
+        body = next(iter(parts.values()))
+        center, diagnostics = separate_factory_pedestal(body)
+        contacts, scale = seat_single_lamp(body, center, spec)
+        args.lamp_diagnostics = diagnostics
+        return {"parts": parts, "sources": {"body": source}, "inventory": inventory,
+                "contacts": contacts, "shifts": {"lamp": 0.0}, "scale": scale,
+                "diagnostics": {"h2_geometry": diagnostics}}
+    pedestal = parts.pop(part_name(spec["base"]))
+    center = preview.bounds(preview.points(pedestal)).mean(axis=0)[:2]
+    contacts, shifts, scale, diagnostics = seat_h2(parts, center, spec)
+    return {"parts": parts, "sources": {"body": source}, "inventory": inventory,
+            "contacts": contacts, "shifts": shifts, "scale": scale,
+            "diagnostics": {"h2_geometry": diagnostics}}
+
+
+def check_contacts(args, body, expected, radius_uu, base_top):
+    if "lamp_left" not in expected:
+        return exporter.contacts_on_cast(body, expected, radius_uu, base_top)
+    vertices = preview.points(body)
+    near_plane = vertices[np.abs(vertices[:, 2] - base_top) <= LAMP_CONTACT_BAND_M]
+    source_span = check_lamp_span(expected)
+    # QEM may remove the particular source landmark on a continuous contact
+    # patch. Verify the retained patch itself without moving any geometry.
+    actual = make_lamp_anchors(near_plane)
+    measured = check_lamp_connected(body, actual)
+    if (vertices[:, 2].min() < base_top - LAMP_CONTACT_BAND_M
+            or max(np.linalg.norm(point[:2]) * 100 for point in actual.values()) > radius_uu - 1.1
+            or measured["span_uu"] < source_span["span_uu"] * 0.8
+            or measured["contact_triangle_uu2"] < source_span["contact_triangle_uu2"] * 0.5):
+        raise ValueError(f"Lamp feet or footprint fell outside the retained source support: {measured}")
+    args.lamp_diagnostics.update({"before_reduction": source_span, **measured})
+    return actual
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--key", choices=CASTS, required=True)
+    parser.add_argument("--source", type=Path, help="Explicit approved source path before relocation")
+    parser.add_argument("--out-dir", type=Path, required=True)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    def inspect_contacts(body, expected, radius_uu, base_top):
+        return check_contacts(args, body, expected, radius_uu, base_top)
+
+    exporter.build_cast(args, args.key, CASTS[args.key], prepare=prepare_geometry, check_contacts=inspect_contacts)
+
+
+if __name__ == "__main__":
+    main()

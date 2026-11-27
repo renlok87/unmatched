@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-CHUPACABRA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/design/chupacabra-front.png",
+      "sha256": "b3689bb746cb0d27efb980fe80e9cf6bfc253fa2abe8e154b8b33650e499009c"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-chupacabra-tabletop-metal-codex/design",
+    "files": [
+      "chupacabra-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-chupacabra-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-chupacabra-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The big recessed eyes, toothy head, serrated dorsal silhouette and two clawed hands identify the upright cryptid. Both hand gaps read against the background. Spines overlap the upper flank in the front projection, and the tail crosses behind one leg, leaving that separation for the profiles.",
+      "frames": [
+        "chupacabra-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "chupacabra-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Distinct chest scutes, changing scale patterns on the shins and forearms, shaped eye sockets and solid claws create sculpted detail on par with the reference. Fur-free relief is strong and the fangs and individual grounded toes remain readable.",
+      "frames": [
+        "chupacabra-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The silver casting preserves the original pointed muzzle, inset eyes, fangs, broad scale relief, spines, claws and tail. Both hind feet appear planted. The cast is consistently opaque silver and contains no accessories.",
+      "frames": [
+        "chupacabra-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "chupacabra-front.png",
+      "note": "Verify the tail remains distinct from the viewer-right hind leg in depth, keeps its root continuous with the torso and clears the pedestal. Check that the spines and fangs survive the draft as substantial volumes."
+    },
+    {
+      "item": "Q",
+      "frame": "chupacabra-front.png",
+      "note": "The front reveals a shallow strip of the pedestal top. Use level 1b orthos to check both feet sit flat and the tail does not become an unintended support."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto."
+}

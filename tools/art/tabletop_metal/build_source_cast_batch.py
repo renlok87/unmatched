@@ -280,20 +280,26 @@ def verify_reimports(body_path, base_path, idle_path, expected_rest, body_top, r
             "idle_frames": list(action.frame_range)}
 
 
-def build_cast(args, key, spec):
+def prepare_geometry(args, spec, scene, rotation):
+    parts, center, head, sources = load_geometry(args, spec, scene, rotation)
+    inventory = preview.part_inventory(parts)
+    contacts, shifts, scale = seat(parts, center, head, spec)
+    return {"parts": parts, "sources": sources, "inventory": inventory,
+            "contacts": contacts, "shifts": shifts, "scale": scale}
+
+
+def build_cast(args, key, spec, *, prepare=prepare_geometry, check_contacts=contacts_on_cast):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     preset = preview.core.load_preset(PRESET)
     rotation = preview.core.export_rotation(preset)
-    parts, center, head, sources = load_geometry(args, spec, scene, rotation)
-    inventory = preview.part_inventory(parts)
-    contacts, shifts, scale = seat(parts, center, head, spec)
+    prepared = prepare(args, spec, scene, rotation)
     body_name = f"SK_{key}_TabletopMetal"
     base_name = f"SM_{key}_TabletopMetal_Base"
-    body, triangles = reduce_body(scene, parts, body_name)
+    body, triangles = reduce_body(scene, prepared["parts"], body_name)
     base_top = spec["base_top_uu"] / 100
     radius_uu = 20.8 * (0.78 if spec["base_top_uu"] == 5 else 1)
-    contacts = contacts_on_cast(body, contacts, radius_uu, base_top)
+    contacts = check_contacts(body, prepared["contacts"], radius_uu, base_top)
     body_top = float(preview.points(body)[:, 2].max())
 
     # The Merlin pedestal function defines the shared 64-sided bevel. Uniformly
@@ -338,14 +344,15 @@ def build_cast(args, key, spec):
         "schema": "unmatched.tabletop-metal-source-cast/1",
         "asset_id": spec["asset_id"],
         "scope": "Rigid tabletop visual candidate, dedicated root and neutral board Idle",
-        "sources": sources,
-        "source_parts": inventory,
-        "scale": scale,
+        "sources": prepared["sources"],
+        "source_parts": prepared["inventory"],
+        "scale": prepared["scale"],
         "mesh": triangles,
-        "contact_shifts_uu": shifts,
+        "contact_shifts_uu": prepared["shifts"],
         "readback": readback,
         "ue_import_contract": contract,
     }
+    report.update(prepared.get("diagnostics", {}))
     (out / "build-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"figure": key, "mesh": triangles, "ue_import_contract": contract}, indent=2), flush=True)
 
