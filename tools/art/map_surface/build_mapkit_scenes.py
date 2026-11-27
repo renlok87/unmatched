@@ -1,10 +1,12 @@
 """Render authored map illustrations and export the lit surroundings from original MapKit assets.
 
 Run with Blender, then run author_mapkit_boards.py and import through the worktree editor.
+Use --live-field-only to export runtime terrain without rebuilding the baked illustration.
 """
-from math import cos, sin, pi, radians, exp, hypot
+from math import ceil, cos, sin, pi, radians, exp, hypot
 from pathlib import Path
 from random import Random
+import json
 import sys
 
 import bpy
@@ -17,7 +19,7 @@ import k_blender as kit
 from build_mapkit_library import EXPORT as LIBRARY_EXPORT
 from mapkit_library_data import FIELD as CC0_FIELD, asset_name as library_asset_name
 from mapkit_prop_refinement import export_variant, smooth_oak
-from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SCENE_ANCHOR, SURFACES, scene_name
+from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SCENE_ANCHOR, SURFACES, field_name, scene_name
 
 OUT = REPO / "scraped-data/derived/maps"
 TEX = REPO / "art/material-library/cc0-raw"
@@ -99,7 +101,7 @@ class Geometry:
                 side_axis = "yz" if abs(ring[j][1]-ring[k][1]) > abs(ring[j][0]-ring[k][0]) else "xy"
                 self.face((back[j],front[j],front[k],back[k]),material,side_axis)
 
-    def path(self, points, half_width, height, material):
+    def path(self, points, half_width, height, material, thickness=0):
         strips=[]
         for i,(x,y) in enumerate(points):
             before=points[max(0,i-1)]
@@ -109,6 +111,18 @@ class Geometry:
             strips.append(((x-dy*width,y+dx*width,height),(x+dy*width,y-dx*width,height)))
         for (a,b),(d,c) in zip(strips,strips[1:]):
             self.face((a,b,c,d),material)
+            if thickness:
+                self.path_side(b, c, thickness, material)
+                self.path_side(d, a, thickness, material)
+        if thickness:
+            self.path_side(*strips[0], thickness, material)
+            self.path_side(*reversed(strips[-1]), thickness, material)
+
+    def path_side(self, a, b, thickness, material):
+        x, y, z = a
+        xx, yy, zz = b
+        axis = "xz" if abs(xx-x) >= abs(yy-y) else "yz"
+        self.face(((x, y, z-thickness), (xx, yy, zz-thickness), b, a), material, axis)
 
 
 def runner(g, x0, x1, y0, y1, z):
@@ -169,7 +183,7 @@ def turned_post(g, x, y, low, height, radius):
                          for angle,r,h in ((p,ra,a),(q,ra,a),(q,rb,b),(p,rb,b))), "oak", "xz")
 
 
-def stair_hall(g, x, front, width, depth, rise, z, steps):
+def stair_hall(g, x, front, width, depth, rise, z, steps, solid_rails=False):
     x0, x1 = x-width/2, x+width/2
     segment = depth/steps
     riser = rise/steps
@@ -186,10 +200,17 @@ def stair_hall(g, x, front, width, depth, rise, z, steps):
                       far,near+1,top+.46,top+.62)
             if i % 2 == 0:
                 turned_post(g,xx,(near+far)/2,top,22,2.1)
-            g.face(((xx-2.4,near,top+21),(xx+2.4,near,top+21),
-                    (xx+2.4,far,top+21+riser),(xx-2.4,far,top+21+riser)),"oak")
-            g.face(((xx-2.9,near,top+20.4),(xx+2.9,near,top+20.4),
-                    (xx+2.9,far,top+20.4+riser),(xx-2.9,far,top+20.4+riser)),"wood")
+            rail_top = ((xx-2.4,near,top+21),(xx+2.4,near,top+21),
+                        (xx+2.4,far,top+21+riser),(xx-2.4,far,top+21+riser))
+            if solid_rails:
+                rail_top = rail_top[::-1]
+                g.face(rail_top, "oak")
+                for a, b in zip(rail_top, rail_top[1:] + rail_top[:1]):
+                    g.path_side(a, b, 2.4, "wood")
+            else:
+                g.face(rail_top, "oak")
+                g.face(((xx-2.9,near,top+20.4),(xx+2.9,near,top+20.4),
+                        (xx+2.9,far,top+20.4+riser),(xx-2.9,far,top+20.4+riser)),"wood")
     landing = front-depth
     g.box("wood",x0-6,x1+6,landing-43,landing,z,z+rise)
     g.box("runner",x0+width*.16,x1-width*.16,landing-38,landing,z+rise,z+rise+.6)
@@ -321,6 +342,127 @@ def manor_scene(g, field):
         garden_bed(g,x+42,530,59,42,-16,2400+x)
     for x,y,rx,ry in ((-703,258,48,47),(-663,-304,59,31),(545,266,62,42),(706,186,74,47),(638,346,55,34)):
         garden_bed(g,x,y,rx,ry,-17,1600+x+y)
+
+
+def manor_live_field(g):
+    """Zero-origin cutaway garden and room floors with a stair clear of the movement graph."""
+    half_x, half_y = FIELD_W * BASIS / 2, FIELD_H * BASIS / 2
+    g.box("court", -half_x, half_x, -half_y, half_y, -11, -2.85)
+
+    # Paving with a contrasting stone border separates the carriage loop and stair approach.
+    loop = ((-365, -half_y), (-365, 104), (-338, 149), (-283, 191), (-220, 215), (half_x, 215))
+    passage = ((-407, -214), (-278, -214), (-128, -214))
+    stair_approach = ((-283, 191), (-216, 186), (-170, 155), (-150, 112), (-150, 65))
+    for route, half_width, grade in ((loop, 39, -1.85), (passage, 27, -1.82), (stair_approach, 27, -1.80)):
+        g.path(route, half_width + 3, grade - .52, "trim", thickness=1.2)
+        g.path(route, half_width, grade, "stone", thickness=1.0)
+
+    # The beds sit between the two west columns and outside the east-west links.
+    for y, seed in ((-46, 8433), (47, 9563)):
+        g.box("trim", -331, -254, y - 18, y + 18, -3, 3.4)
+        g.box("ashlar", -328, -257, y - 19, y + 19, 3.4, 4.5)
+        g.mound(-292, y, 4.45, 35, 14, 4, "earth", "moss", seed, 15)
+
+    # The three inset wood finishes leave all movement lines and pieces above the floors.
+    g.box("wood", -116, half_x, -half_y, 161, -4, -2.28)
+    for material, x0, x1, y0, y1 in (
+        ("oak", -113, 45, -half_y, -43),
+        ("violet", 126, half_x, -half_y, -43),
+        ("green", 126, half_x, -35, 152),
+    ):
+        g.box(material, x0, x1, y0, y1, -2.29, -2.02)
+    g.box("trim", -118, -115, -half_y, 161, -2.9, -1.84)
+    g.box("trim", -117, half_x, 159, 164, -2.9, -1.82)
+    runner(g, 43, 101, -half_y + 8, 154, -1.88)
+    runner(g, 251, 325, -182, -138, -1.88)
+
+    # The narrow stair fits the offset strip between the courtyard and nearest room space.
+    stair_hall(g, -150, 65, 50, 130, 34, -2.35, 9, solid_rails=True)
+    panelled_return(g, -110, 19, -52, -2.02, 16)
+    panelled_return(g, 146, 175, -52, -2.02, 16)
+    panelled_return(g, 263, 310, -52, -2.02, 16)
+
+
+FOREST_FIELD_BASE_Z = -2.65
+FOREST_FIELD_GRID_UU = 9.0
+
+
+def terrain_blend(t):
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def forest_live_height(half_x, half_y, grid_diagonal):
+    """Return height in board UU. Reserve the flat, playable core of the preview graph."""
+    path = REPO / "backend/prisma/fixtures/boards/sherwood-forest.topology.json"
+    topology = json.loads(path.read_text(encoding="utf-8"))
+    centres = {space["id"]: (space["layout"]["x"] * BASIS - half_x,
+                            space["layout"]["y"] * BASIS - half_y)
+               for space in topology["spaces"]}
+    marker_radius = topology["spaceRadiusPx"] * BASIS + 8
+    links = []
+    for a, b in topology["edges"]:
+        x, y = centres[a]
+        dx, dy = centres[b][0] - x, centres[b][1] - y
+        links.append((x, y, dx, dy, 1.0 / (dx * dx + dy * dy)))
+
+    def height(x, y):
+        clearance = min(hypot(x - cx, y - cy) for cx, cy in centres.values()) - marker_radius
+        for lx, ly, dx, dy, inverse_length_sq in links:
+            t = min(1.0, max(0.0, ((x - lx) * dx + (y - ly) * dy) * inverse_length_sq))
+            clearance = min(clearance, hypot(x - lx - t * dx, y - ly - t * dy) - 14)
+        # The extra grid diagonal keeps entire triangle interiors out of marker and link reserves.
+        rise_mask = terrain_blend((clearance - grid_diagonal) / 26)
+        edge_mask = terrain_blend(min(half_x - abs(x), half_y - abs(y)) / 30)
+        grove = 19 * exp(-((x + 389) / 86) ** 2 - ((y + 40) / 179) ** 2)
+        clearing = 15 * exp(-((x + 62) / 108) ** 2 - ((y - 43) / 124) ** 2)
+        east_bank = 21 * exp(-((x - 406) / 73) ** 2 - ((y - 18) / 189) ** 2)
+        ridge = 16 * exp(-((x + 0.92 * y - 222) / 75) ** 2 - ((y - 35) / 188) ** 2)
+        verge = 9 * exp(-((x + 140) / 137) ** 2 - ((y - 253) / 58) ** 2)
+        micro = 3 + 1.5 * sin(x / 23 + y / 39) + 1.5 * cos(y / 31 - x / 63)
+        return FOREST_FIELD_BASE_Z + (grove + clearing + east_bank + ridge + verge + micro) * rise_mask * edge_mask
+
+    return height
+
+
+def forest_live_field(g):
+    """Continuous mossy forest floor with smooth contours and the existing world-aligned albedo."""
+    half_x, half_y = FIELD_W * BASIS / 2, FIELD_H * BASIS / 2
+    g.box("earth", -half_x, half_x, -half_y, half_y, -12, -3.2)
+    nx, ny = ceil(2 * half_x / FOREST_FIELD_GRID_UU), ceil(2 * half_y / FOREST_FIELD_GRID_UU)
+    dx, dy = 2 * half_x / nx, 2 * half_y / ny
+    height = forest_live_height(half_x, half_y, hypot(dx, dy))
+    positions = [(i * dx - half_x, j * dy - half_y) for j in range(ny + 1) for i in range(nx + 1)]
+    uv = [((x + 1310) / 2630, (y + 1000) / 2000) for x, y in positions]
+    base = g.mesh.add_verts((x, y, height(x, y)) for x, y in positions)
+    stride = nx + 1
+    for j in range(ny):
+        for i in range(nx):
+            a = j * stride + i
+            for face in ((a, a + 1, a + stride + 1), (a, a + stride + 1, a + stride)):
+                g.mesh.add_face([base + index for index in face],
+                                [uv[index] for index in face], SLOTS["forestfloor"])
+
+
+LIVE_FIELD_BUILDERS = {
+    "baskerville-manor": manor_live_field,
+    "sherwood-forest": forest_live_field,
+}
+
+
+def export_live_field(key):
+    spec = MAPS[key]
+    path = OUT / key / f"{field_name(spec)}.fbx"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    geometry = Geometry(field_name(spec), (0, 0, 0))
+    LIVE_FIELD_BUILDERS[key](geometry)
+    materials = [kit.flat_material(f"MapKit_{surface}") for surface in SURFACES]
+    terrain = geometry.mesh.to_object(materials)
+    for polygon in terrain.data.polygons:
+        if polygon.material_index == SLOTS["forestfloor"]:
+            polygon.use_smooth = True
+    kit.export(terrain, path)
 
 
 def forest_scene(g, field):
@@ -524,9 +666,15 @@ def render_field(key, spec, out, manor):
 
 def run():
     args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+    selected = [key for key in args if key not in {"--field-only", "--live-field-only"}]
+    if "--live-field-only" in args:
+        for key in selected or LIVE_FIELD_BUILDERS:
+            if key not in LIVE_FIELD_BUILDERS:
+                raise ValueError(f"{key}: no live field has been authored")
+            export_live_field(key)
+        return
     field_only="--field-only" in args
-    selected=[key for key in args if key!="--field-only"] or list(MAPS)
-    for key in selected:
+    for key in selected or MAPS:
         spec=MAPS[key]
         manor=key=="baskerville-manor"
         shape=manor_scene if manor else forest_scene
