@@ -86,7 +86,7 @@ def skeleton_version_verdict(skel_key, skel, clip_sha256):
 
 
 def armature_name_verdict(name, rule, external=False):
-    """Имя объекта арматуры = кость 0 в UE. external — BVH или клип с картой ретаргета (имя задаётся при перекладке)."""
+    """Проверяет имя объекта арматуры. Для BVH и внешних клипов имя задаётся при ретаргете."""
     want = (rule or {}).get("name")
     if external:
         return "info", {"value": name, "expected": want, "note": "BVH/внешний скелет: имя задаётся при перекладке в контракт"}
@@ -101,13 +101,13 @@ def armature_name_verdict(name, rule, external=False):
     return "fail", {"value": name, "expected": want}
 
 
-def skeleton_contract_verdict(bones, required, optional):
-    """bones: {name: parent} клипа. Нет обязательной кости или неверный родитель — FAIL; лишние — WARN."""
+def skeleton_contract_verdict(bones, required, optional, *, strict_bones=False):
+    """Лишние кости — WARN по умолчанию или FAIL у строгого скелета."""
     missing = sorted(set(required) - set(bones))
     parent_bad = sorted(n for n in required if n in bones and bones[n] != required[n])
     parent_bad += sorted(n for n in optional if n in bones and bones[n] != optional[n])
     extra = sorted(set(bones) - set(required) - set(optional))
-    if missing or parent_bad:
+    if missing or parent_bad or (strict_bones and extra):
         status = "fail"
     elif extra:
         status = "warn"
@@ -124,7 +124,7 @@ def weapon_verdict(bones, skel, character=None):
     """
     wb = weapon_bones(skel)
     if not wb:
-        return "info", {"note": "в скелете нет weapon_bones (контракт v1): сторона оружия не проверяется"}
+        return "info", {"note": "в скелете нет weapon_bones: сторона оружия не проверяется"}
     legacy = [n for n in skel.get("weapon_legacy_names", ["weapon"]) if n in bones]
     present = sorted(n for n in bones if n in wb)
     detail = {"present": present, "legacy_present": legacy}

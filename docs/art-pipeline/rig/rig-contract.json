@@ -175,6 +175,63 @@
       "max_influences": 4,
       "measured_influences_medusa": 2,
       "leaf_bones": false
+    },
+    "UM_ANCHORED_SPIRIT_10_v1": {
+      "revision": "anchored-spirit-v1-2026-11-28",
+      "status": "предложено, проверен импорт меша",
+      "status_note": "Техническая проба со статичной лампой на root и подвижными торсом, головой и руками.",
+      "strict_bones": true,
+      "measured_rig": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/rig-probe.json",
+      "reference_fbx": {"path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx", "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a"},
+      "armature_object": {"name": "Armature"},
+      "ue_root_bone": "root",
+      "bones": [
+        {"name": "root", "parent": null},
+        {"name": "smoke", "parent": "root"},
+        {"name": "spine", "parent": "smoke"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"}
+      ],
+      "characters": {"TheGenie": {"asset_id": "ASSET-THE-GENIE-001", "weapon_bone": null}},
+      "ref_pose": {"expected_facing_yaw_deg": 0, "facing_tolerance_deg": 10, "root_bone_x_axis_yaw_deg": 90}
+    },
+    "UM_TAILED_BIPED_19_v1": {
+      "revision": "tailed-biped-v1-2026-11-28",
+      "status": "предложено, проверен импорт меша",
+      "status_note": "Техническая проба со сгибом обеих задних ног и тремя костями хвоста.",
+      "strict_bones": true,
+      "measured_rig": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/rig-probe.json",
+      "reference_fbx": {"path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/SK_Chupacabra_TabletopMetalRigProbe.fbx", "sha256": "2b2a07c1bb1c5bfa5961ca755091651f44c7184651282fd247c2327736d484ed"},
+      "armature_object": {"name": "Armature"},
+      "ue_root_bone": "root",
+      "bones": [
+        {"name": "root", "parent": null},
+        {"name": "hips", "parent": "root"},
+        {"name": "spine", "parent": "hips"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "leg_upper.L", "parent": "hips"},
+        {"name": "leg_lower.L", "parent": "leg_upper.L"},
+        {"name": "foot.L", "parent": "leg_lower.L"},
+        {"name": "leg_upper.R", "parent": "hips"},
+        {"name": "leg_lower.R", "parent": "leg_upper.R"},
+        {"name": "foot.R", "parent": "leg_lower.R"},
+        {"name": "tail_01", "parent": "hips"},
+        {"name": "tail_02", "parent": "tail_01"},
+        {"name": "tail_03", "parent": "tail_02"}
+      ],
+      "characters": {"Chupacabra": {"asset_id": "ASSET-CHUPACABRA-001", "weapon_bone": null}},
+      "ref_pose": {"expected_facing_yaw_deg": 0, "facing_tolerance_deg": 10, "root_bone_x_axis_yaw_deg": 90}
     }
   },
   "optional_extensions": {

@@ -150,6 +150,17 @@ class VerdictTests(unittest.TestCase):
         st, d = rr.skeleton_contract_verdict(v2_bones("weapon.L", head="hips"), req, opt)
         self.assertEqual((st, d["parent_mismatch"]), ("fail", ["head"]))
 
+    def test_strict_skeleton_contract_rejects_only_undeclared_extra_bones(self):
+        required = {"root": None, "smoke": "root"}
+        optional = {"head": "smoke"}
+        bones = {**required, **optional}
+        self.assertEqual(rr.skeleton_contract_verdict(bones, required, optional, strict_bones=True)[0], "pass")
+        bones["extra_leaf"] = "head"
+        loose_status, loose_details = rr.skeleton_contract_verdict(bones, required, optional)
+        strict_status, strict_details = rr.skeleton_contract_verdict(bones, required, optional, strict_bones=True)
+        self.assertEqual((loose_status, loose_details["extra"]), ("warn", ["extra_leaf"]))
+        self.assertEqual((strict_status, strict_details["extra"]), ("fail", ["extra_leaf"]))
+
     def test_weapon_verdict(self):
         self.assertEqual(rr.weapon_verdict(v2_bones("weapon.L"), V2, "Medusa")[0], "pass")
         self.assertEqual(rr.weapon_verdict(v2_bones("weapon.R"), V2, "Arthur")[0], "pass")

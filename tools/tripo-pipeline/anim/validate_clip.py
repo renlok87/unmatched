@@ -16,7 +16,7 @@ Exception аддона). Остальные SystemExit ниже достижим
   --contract=docs/art-pipeline/rig/rig-contract.json
   --skeleton=UM_HUMANOID_17_v2       ключ skeletons (по умолчанию contract.default_skeleton);
                                      UM_HUMANOID_17_v1 закрыт: WARN только для старых файлов по sha256
-  --character=Medusa|Arthur|Merlin|Harpy  персонаж скелета: его кость оружия (weapon.L/weapon.R/нет)
+  --character=<key>                 ключ персонажа в characters выбранного скелета
   --kind=clip|skeletal-mesh          skeletal-mesh: только арматура, кости, оружие и ref-поза (без action)
   --clip-role=idle|oneshot|terminal  граница клипа: кадр 0 и последний = rest (terminal — только кадр 0);
                                      по умолчанию idle при --loop=true, иначе oneshot
@@ -143,7 +143,8 @@ def main():
     report = {"schema": "unmatched.clip-validation/2", "clip": clip_rel.replace("\\", "/"),
               "clip_bytes": os.path.getsize(src), "clip_sha256": rig_rules.sha256_file(src),
               "contract": os.path.relpath(contract_path, REPO).replace("\\", "/"),
-              "contract_revision": contract.get("revision"), "skeleton": sk_key, "character": character,
+              "contract_revision": skel.get("revision", contract.get("revision")),
+              "skeleton": sk_key, "character": character,
               "kind": kind, "clip_role": role if kind == "clip" else None,
               "blender": bpy.app.version_string, "checks": [], "bones": {}}
     try:
@@ -162,7 +163,7 @@ def main():
     ext = os.path.splitext(src)[1].lower()
     external = ext == ".bvh" or bool(opts.get("retarget-map"))
     verdict(report, "skeleton_version", rig_rules.skeleton_version_verdict(sk_key, skel, report["clip_sha256"]))
-    # Имя объекта арматуры = имя кости 0 в UE (legacy FBX) и носителя root motion.
+    # Проверяем имя FBX-объекта арматуры. UE может убрать его узел при импорте.
     verdict(report, "armature_object_name",
             rig_rules.armature_name_verdict(arm.name, skel.get("armature_object", {}), external))
 
@@ -181,7 +182,8 @@ def main():
               map=opts["retarget-map"], covered=len(covered), missing=missing,
               source_bones=len(names))
     else:
-        verdict(report, "skeleton_contract", rig_rules.skeleton_contract_verdict(names, required, optional))
+        verdict(report, "skeleton_contract", rig_rules.skeleton_contract_verdict(
+            names, required, optional, strict_bones=skel.get("strict_bones") is True))
         verdict(report, "weapon_side", rig_rules.weapon_verdict(names, skel, character))
 
     # --- ref-поза: направление лица и ось root -----------------------------------

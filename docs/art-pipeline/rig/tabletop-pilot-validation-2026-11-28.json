@@ -1,0 +1,114 @@
+{
+  "mode": "skeletal-mesh",
+  "validator": "tools/tripo-pipeline/anim/validate_clip.py",
+  "contract": "docs/art-pipeline/rig/rig-contract.json",
+  "blender": "5.2.2 LTS",
+  "legacyDefaultCase": "merlin",
+  "cases": [
+    {
+      "run": "genie",
+      "fbx": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+      "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+      "character": "TheGenie",
+      "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+      "revision": "anchored-spirit-v1-2026-11-28",
+      "boneCount": 10,
+      "facingYawDegrees": -0.924,
+      "rootXAxisYawDegrees": 90.0,
+      "result": "pass",
+      "warnings": []
+    },
+    {
+      "run": "chupa",
+      "fbx": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/SK_Chupacabra_TabletopMetalRigProbe.fbx",
+      "sha256": "2b2a07c1bb1c5bfa5961ca755091651f44c7184651282fd247c2327736d484ed",
+      "character": "Chupacabra",
+      "skeleton": "UM_TAILED_BIPED_19_v1",
+      "revision": "tailed-biped-v1-2026-11-28",
+      "boneCount": 19,
+      "facingYawDegrees": 3.044,
+      "rootXAxisYawDegrees": 90.0,
+      "result": "pass",
+      "warnings": []
+    },
+    {
+      "run": "merlin",
+      "fbx": "art/pipeline-candidates/ASSET-MERLIN-001/20261128-cast-skin-probe/lod45/SK_Merlin_TabletopMetalSkin45k.fbx",
+      "sha256": "2976f79001d8eccd6e13226266e24bb63d03556f678e3ed71788e2ad1df96e12",
+      "character": "Merlin",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "revision": "v2-2026-10-21",
+      "boneCount": 17,
+      "facingYawDegrees": -7.441,
+      "rootXAxisYawDegrees": 90.0,
+      "result": "pass",
+      "warnings": []
+    },
+    {
+      "run": "genie-as-biped",
+      "fbx": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+      "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+      "character": null,
+      "skeleton": "UM_TAILED_BIPED_19_v1",
+      "revision": "tailed-biped-v1-2026-11-28",
+      "boneCount": 10,
+      "facingYawDegrees": -0.924,
+      "rootXAxisYawDegrees": 90.0,
+      "result": "fail",
+      "warnings": [],
+      "skeletonDifferences": {
+        "missing": [
+          "foot.L",
+          "foot.R",
+          "hips",
+          "leg_lower.L",
+          "leg_lower.R",
+          "leg_upper.L",
+          "leg_upper.R",
+          "tail_01",
+          "tail_02",
+          "tail_03"
+        ],
+        "extra": [
+          "smoke"
+        ],
+        "parent_mismatch": [
+          "spine"
+        ]
+      }
+    },
+    {
+      "run": "chupa-as-spirit",
+      "fbx": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/SK_Chupacabra_TabletopMetalRigProbe.fbx",
+      "sha256": "2b2a07c1bb1c5bfa5961ca755091651f44c7184651282fd247c2327736d484ed",
+      "character": null,
+      "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+      "revision": "anchored-spirit-v1-2026-11-28",
+      "boneCount": 19,
+      "facingYawDegrees": 3.044,
+      "rootXAxisYawDegrees": 90.0,
+      "result": "fail",
+      "warnings": [],
+      "skeletonDifferences": {
+        "missing": [
+          "smoke"
+        ],
+        "extra": [
+          "foot.L",
+          "foot.R",
+          "hips",
+          "leg_lower.L",
+          "leg_lower.R",
+          "leg_upper.L",
+          "leg_upper.R",
+          "tail_01",
+          "tail_02",
+          "tail_03"
+        ],
+        "parent_mismatch": [
+          "spine"
+        ]
+      }
+    }
+  ]
+}
