@@ -87,7 +87,7 @@ def topology(body):
     return sorted(components, reverse=True)
 
 
-def render_trials(scene, arm, base, output, poses, camera_axis=(1, -0.38, 0.20)):
+def render_trials(scene, arm, base, output, poses, camera_axis=(1, -0.38, 0.20), apply_pose=pose):
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.resolution_x = scene.render.resolution_y = 520
     scene.render.resolution_percentage = 100
@@ -112,6 +112,6 @@ def render_trials(scene, arm, base, output, poses, camera_axis=(1, -0.38, 0.20))
     camera.location = Vector((0, 0, 0.27)) + 2 * axis
     camera.rotation_euler = (-axis).to_track_quat("-Z", "Y").to_euler()
     for name, rotations in poses.items():
-        pose(arm, rotations)
+        apply_pose(arm, rotations)
         scene.render.filepath = str(output / f"{name}.png")
         bpy.ops.render.render(write_still=True)

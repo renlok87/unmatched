@@ -26,6 +26,13 @@ EXPORTS = ROOT / "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-2
 PRESET = ROOT / "blender/_tools/presets/UM_FBX_v1.json"
 REGISTRY = ROOT / "unreal/Unmatched/Config/Heroes/S08HeroesV2.json"
 BOARD_LIMIT_UU = 33.6
+# Local refinement of the left thigh seam found by the planted-IK crouch probe.
+HIP_REFINEMENT = {
+    "centerUU": (-1.24, 4.9, 26.2),
+    "falloffUU": (1.4, 3.6),
+    "neighborMix": 0.82,
+    "passes": 9,
+}
 # Joints are measured in the reimported cast's +X-facing axes, using UU.
 UPPER = [(-1.8, 0.0, 27.9), (-0.1, 0.0, 34.2), (1.5624, -0.0485, 43.4080), (10.6, 0.0, 47.0)]
 TAIL = [
@@ -161,6 +168,23 @@ def strongest(weights):
     return {name: weight / total for name, weight in valid}
 
 
+def smooth_neighbors(weights, neighbors, mix, passes):
+    for _ in range(passes):
+        result = []
+        for i, current in enumerate(weights):
+            adjacent = neighbors[i]
+            amount = mix[i]
+            if not adjacent or not amount:
+                result.append(current)
+                continue
+            blend = Counter({name: weight * (1.0 - amount) for name, weight in current.items()})
+            for index in adjacent:
+                blend.update({name: amount * weight / len(adjacent) for name, weight in weights[index].items()})
+            result.append(strongest(blend))
+        weights = result
+    return weights
+
+
 def skin_weights(body, rest, tree, labels, chains):
     assignments, distances = [], []
     for point in rest:
@@ -180,18 +204,14 @@ def skin_weights(body, rest, tree, labels, chains):
         a, b = edge.vertices
         neighbors[a].append(b)
         neighbors[b].append(a)
-    for _ in range(3):
-        smoothed = []
-        for i, current in enumerate(weights):
-            adjacent = neighbors[i]
-            if i in feet or not adjacent:
-                smoothed.append(current)
-                continue
-            blend = Counter({name: weight * .65 for name, weight in current.items()})
-            for index in adjacent:
-                blend.update({name: .35 * weight / len(adjacent) for name, weight in weights[index].items()})
-            smoothed.append(strongest(blend))
-        weights = smoothed
+    weights = smooth_neighbors(weights, neighbors, [0.0 if i in feet else 0.35 for i in range(len(rest))], 3)
+    center = Vector(HIP_REFINEMENT["centerUU"])
+    inner, outer = HIP_REFINEMENT["falloffUU"]
+    hip_mix = [
+        HIP_REFINEMENT["neighborMix"] * (1.0 - smoothstep(inner, outer, (point - center).length))
+        for point in rest
+    ]
+    weights = smooth_neighbors(weights, neighbors, hip_mix, HIP_REFINEMENT["passes"])
     return [strongest(entry) for entry in weights], feet, assignments, distances
 
 
@@ -359,6 +379,7 @@ def main():
             "restDriftUU": rest_drift, "boneHeadDriftUU": joints_delta,
             "maxWeightRoundtripDrift": weight_delta, "maxWeightsPerVertex": max(map(len, imported_weights)),
         },
+        "leftHipWeightRefinement": HIP_REFINEMENT,
         "nearestSourcePartVertices": dict(sorted(Counter(assignments).items())),
         "distanceToNearestSourceVertexP99UU": round(float(np.quantile(distances, .99)), 6),
         "boneParents": parents,

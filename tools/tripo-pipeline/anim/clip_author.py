@@ -835,11 +835,12 @@ def main():
     os._exit(0 if all(rep["passed"] for rep in reports.values()) else 1)
 
 
-try:
-    main()
-except Exception as exc:  # noqa: BLE001 - код 2 = ошибка запуска/спеки
-    import traceback
-    traceback.print_exc()
-    print("CLIP_AUTHOR ERROR", exc)
-    sys.stdout.flush()
-    os._exit(2)
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # noqa: BLE001 - код 2 = ошибка запуска/спеки
+        import traceback
+        traceback.print_exc()
+        print("CLIP_AUTHOR ERROR", exc)
+        sys.stdout.flush()
+        os._exit(2)

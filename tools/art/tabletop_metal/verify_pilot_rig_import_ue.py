@@ -66,6 +66,29 @@ def sources(repo):
     wrapper = merlin_rig["armature_object"]["name"]
     merlin_parents["root"] = wrapper
     merlin_parents[wrapper] = None
+
+    chupacabra_probe = repo / "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe"
+    chupacabra_batch = repo / "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05"
+    chupacabra = read_json(chupacabra_probe / "rig-probe.json")
+    if len(chupacabra["boneParents"]) != 19 or chupacabra["mesh"]["triangles"] != 45_000:
+        raise RuntimeError("Chupacabra probe must have 19 bones and 45,000 triangles.")
+    published = read_json(chupacabra_batch / "ue-source-cast-verify.json")["figures"]["Chupacabra"]
+    published_body_bounds = published["bodyBoundsUU"]
+    center, half_size = published_body_bounds["center"], published_body_bounds["halfSize"]
+    chupa_spec = path_record(
+        repo, chupacabra_probe / chupacabra["candidateFbx"]["file"], chupacabra["candidateFbx"]["sha256"],
+        chupacabra["publishedBase"]["path"],
+        read_json(chupacabra_batch / "exports/Chupacabra/build-report.json")["ue_import_contract"],
+        chupacabra["boneParents"], chupacabra["mesh"]["triangles"],
+    )
+    chupa_spec["publishedBounds"] = {
+        "bodyBoundsUU": {
+            "minimum": [c - h for c, h in zip(center, half_size)],
+            "maximum": [c + h for c, h in zip(center, half_size)],
+        },
+        "pedestalBoundsUU": published["pedestalBoundsUU"],
+    }
+    chupa_spec["contactPointToleranceUU"] = 0.001
     return {
         "TheGenie": path_record(
             repo, genesis / genie["candidateFbx"]["path"], genie["candidateFbx"]["sha256"],
@@ -79,6 +102,7 @@ def sources(repo):
             read_json(merlin_cast / "blender-build.json")["ue_import_contract"],
             merlin_parents, merlin["triangles"]["candidate"],
         ),
+        "Chupacabra": chupa_spec,
     }
 
 
@@ -157,12 +181,12 @@ def xyz(points, fn):
     return [round(fn(point[i] for point in points), 5) for i in range(3)]
 
 
-def close_contacts(points, anchors, base_top):
+def close_contacts(points, anchors, base_top, point_tolerance):
     contacts = {}
     for label, expected in anchors.items():
         nearest = min(points, key=lambda p: math.dist(p, expected))
         distance = math.dist(nearest, expected)
-        same(distance, 0.0, 0.35, f"{label} rest contact")
+        same(distance, 0.0, point_tolerance, f"{label} rest contact")
         same(nearest[2], base_top, 0.35, f"{label} relative to pedestal top")
         contacts[label] = {"positionUU": list(nearest), "distanceUU": round(distance, 6)}
     return contacts
@@ -194,7 +218,17 @@ def verify(body, base, spec, skeleton):
     same(base_max[2], pedestal["top_uu"], 0.15, "Pedestal top")
     for axis in range(2):
         same(base_max[axis] - base_min[axis], pedestal["diameter_uu"], 0.15, "Pedestal diameter")
-    contacts = close_contacts(points, contract["anchors_uu"], base_max[2])
+    bounds = {
+        "bodyBoundsUU": {"minimum": body_min, "maximum": body_max},
+        "pedestalBoundsUU": {"minimum": base_min, "maximum": base_max},
+    }
+    for role, reference in spec.get("publishedBounds", {}).items():
+        for limit in ("minimum", "maximum"):
+            for axis, actual, expected in zip("XYZ", bounds[role][limit], reference[limit]):
+                same(actual, expected, 0.001, f"{role} {limit} {axis}")
+    contacts = close_contacts(
+        points, contract["anchors_uu"], base_max[2], spec.get("contactPointToleranceUU", 0.35),
+    )
     materials = [str(m.material_slot_name) for m in body.get_editor_property("materials")]
     if materials != ["TabletopCast"]:
         raise RuntimeError(f"Unexpected material slots on {body.get_path_name()}: {materials}")
@@ -206,8 +240,7 @@ def verify(body, base, spec, skeleton):
         "boneParents": bones,
         "lod0Triangles": triangles,
         "pedestalTriangles": base_triangles,
-        "bodyBoundsUU": {"minimum": body_min, "maximum": body_max},
-        "pedestalBoundsUU": {"minimum": base_min, "maximum": base_max},
+        **bounds,
         "contacts": contacts,
         "materialSlots": materials,
     }
@@ -261,7 +294,7 @@ def run():
         if phase == "import" and skeleton is None:
             new_skeleton = assets["body"].get_editor_property("skeleton")
             if not ue.EditorAssetLibrary.save_loaded_asset(new_skeleton, only_if_is_dirty=False):
-                raise RuntimeError("Could not save the generated Genie skeleton.")
+                raise RuntimeError(f"Could not save the generated {name} skeleton.")
         figures[name] = verify(assets["body"], assets["base"], spec, skeleton)
     if digest(canonical_file) != expected_hash or reference_transforms(canonical) != canonical_rest:
         raise RuntimeError("Import changed the isolated canonical Merlin skeleton.")
