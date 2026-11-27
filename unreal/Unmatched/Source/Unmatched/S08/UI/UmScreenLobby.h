@@ -79,10 +79,11 @@ inline const TCHAR* const MarmorealId = TEXT("c121b47f8d6eb28daccb76d05");  // A
 inline const TCHAR* const SarpedonId = TEXT("c7fa64a26c29a0835f2383e63");
 inline const TCHAR* const BaskervilleId = TEXT("c925f5c36344a7239262d4c44");
 inline const TCHAR* const SherwoodId = TEXT("c21e8cafc978d16d3f55accd4");
-inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId};
+inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId, BaskervilleId, SherwoodId};
 inline constexpr int32 BoardCount = UE_ARRAY_COUNT(BoardIds);
 
 UNMATCHED_API int32 BoardIndex(const FString& Id);
+UNMATCHED_API bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id);
 UNMATCHED_API const TCHAR* BoardKey(const FString& Id);
 UNMATCHED_API FString BoardName(const FString& Id);
 UNMATCHED_API FString BoardName(const TMap<FString, FString>& Names, const FString& Id);
@@ -280,6 +281,7 @@ class UNMATCHED_API UUmScreenLobby : public UUmScreenBase {
   EUmLobbyMode Mode = EUmLobbyMode::OneVOne;
   FString BoardId = FString(UmLobby::MarmorealId);
   FString BoardNames[UmLobby::BoardCount];
+  bool BoardAvailable[UmLobby::BoardCount] = {true, true};
   bool bCreateTouched = false;
   bool bCreateBusy = false;
   bool bCreateError = false;

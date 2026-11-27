@@ -3,7 +3,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { GameService } from './game.service';
-import { ART_PREVIEW_BOARD_IDS } from './default-board';
+import { AUTHORED_BOARD_IDS } from './default-board';
 import { GameStatus } from './dto';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -26,7 +26,7 @@ describe('GameService selectBoard (SEL)', () => {
         {
           provide: PrismaService,
           useValue: {
-            game: { findUnique: jest.fn(), update: jest.fn().mockReturnValue('game.update') },
+            game: { count: jest.fn().mockResolvedValue(0), findUnique: jest.fn(), update: jest.fn().mockReturnValue('game.update') },
             board: { findUnique: jest.fn() },
             gamePlayer: { updateMany: jest.fn().mockReturnValue('players.unready') },
             $transaction: jest.fn().mockResolvedValue([]),
@@ -87,19 +87,27 @@ describe('GameService selectBoard (SEL)', () => {
     await expect(service.selectBoard('g1', 'host', SARPEDON)).rejects.toBeInstanceOf(BadRequestException);
   });
 
-  it('синтетическая доска (не Marmoreal/Sarpedon) отклоняется без запроса к БД', async () => {
+  it('синтетическая доска отклоняется без запроса к БД', async () => {
     prisma.game.findUnique.mockResolvedValue(lobby());
     await expect(service.selectBoard('g1', 'host', 'cobble-city-5x6')).rejects.toBeInstanceOf(BadRequestException);
     expect(prisma.board.findUnique).not.toHaveBeenCalled();
   });
 
-  it.each(ART_PREVIEW_BOARD_IDS)('закрывает художественное превью %s для игровых команд', async (boardId) => {
+  it.each(AUTHORED_BOARD_IDS)('отклоняет старую черновую запись %s для игровых команд', async (boardId) => {
     prisma.game.findUnique.mockResolvedValue(lobby({ boardId }));
-    await expect(service.createGame({ boardId }, 'host')).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.selectBoard('g1', 'host', boardId)).rejects.toBeInstanceOf(BadRequestException);
-    await expect(service.startGame('g1', 'host')).rejects.toBeInstanceOf(BadRequestException);
-    expect(prisma.board.findUnique).not.toHaveBeenCalled();
+    prisma.board.findUnique.mockResolvedValue({ id: boardId, features: { topology: true, status: 'art-preview-only' } });
+    const error = 'На сервере отсутствует утверждённая раскладка этой доски';
+    await expect(service.createGame({ boardId }, 'host')).rejects.toThrow(error);
+    await expect(service.selectBoard('g1', 'host', boardId)).rejects.toThrow(error);
+    await expect(service.startGame('g1', 'host')).rejects.toThrow(error);
     expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it.each(AUTHORED_BOARD_IDS)('позволяет выбрать утверждённую карту %s', async (boardId) => {
+    prisma.game.findUnique.mockResolvedValue(lobby());
+    prisma.board.findUnique.mockResolvedValue({ id: boardId, features: { topology: true, status: 'authored' } });
+    await service.selectBoard('g1', 'host', boardId);
+    expect(prisma.game.update).toHaveBeenCalledWith({ where: { id: 'g1' }, data: { boardId } });
   });
 
   it('реальная карта, которой нет в БД, отклоняется', async () => {

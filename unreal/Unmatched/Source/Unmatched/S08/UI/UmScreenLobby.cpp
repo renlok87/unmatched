@@ -47,8 +47,12 @@ int32 BoardIndex(const FString& Id) {
   return INDEX_NONE;
 }
 
+bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id) {
+  return Id == MarmorealId || Id == SarpedonId || Names.Contains(Id);
+}
+
 const TCHAR* BoardKey(const FString& Id) {
-  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon")};
+  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville_manor"), TEXT("sherwood_forest")};
   static_assert(UE_ARRAY_COUNT(Keys) == BoardCount);
   const int32 I = BoardIndex(Id);
   return I == INDEX_NONE ? TEXT("other") : Keys[I];
@@ -537,11 +541,18 @@ void UUmScreenLobby::Layout() {
   P(CreateNote, Cr.X + 16.0f, NoteY, Iw, 22.0f);
   P(BoardLabel, Cr.X + 16.0f, LabelY, Iw, 22.0f);
   constexpr float Gap = 8.0f;
-  const float TileW = (Iw - (UmLobby::BoardCount - 1) * Gap) / UmLobby::BoardCount;
+  int32 Available = 0;
+  for (const bool bAvailable : BoardAvailable) Available += bAvailable ? 1 : 0;
+  const float TileW = Available > 0 ? (Iw - (Available - 1) * Gap) / Available : 0.0f;
   P(BoardChips, Cr.X + 16.0f, TilesY, Iw, TilesH);
+  int32 Column = 0;
   for (int32 I = 0; I < Boards.Num(); ++I) {
-    UmLbPlace(Boards[I], FVector2D(I * (TileW + Gap), 0.0f), FVector2D(TileW, TilesH));
-    Boards[I]->Apply(FVector2D(TileW, TilesH), BoardId == Boards[I]->GetBoardId(), false, true);  // busy keeps the selection look
+    UUmBoardChip* Board = Boards[I];
+    const bool bAvailable = BoardAvailable[I];
+    Board->SetVisibility(bAvailable ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    if (!bAvailable) continue;
+    UmLbPlace(Board, FVector2D(Column++ * (TileW + Gap), 0.0f), FVector2D(TileW, TilesH));
+    Board->Apply(FVector2D(TileW, TilesH), BoardId == Board->GetBoardId(), false, true);  // busy keeps the selection look
   }
   const float CreateY = bClassS ? TilesY + TilesH + 12.0f : Cr.Y + Cr.H - 64.0f;
   P(CreateButton, Cr.X + 16.0f, CreateY, Iw, 48.0f);
@@ -611,12 +622,19 @@ void UUmScreenLobby::SetNickname(const FString& Name) {
 }
 
 void UUmScreenLobby::SetBoardNames(const TMap<FString, FString>& Names) {
+  if (!UmLobby::IsBoardAvailable(Names, BoardId)) BoardId = UmLobby::MarmorealId;
+  bool bLayoutChanged = false;
   for (int32 I = 0; I < Boards.Num(); ++I) {
-    const FString Name = UmLobby::BoardName(Names, UmLobby::BoardIds[I]);
+    const TCHAR* Id = UmLobby::BoardIds[I];
+    const bool bAvailable = UmLobby::IsBoardAvailable(Names, Id);
+    bLayoutChanged |= BoardAvailable[I] != bAvailable;
+    BoardAvailable[I] = bAvailable;
+    const FString Name = UmLobby::BoardName(Names, Id);
     if (Name == BoardNames[I]) continue;
     BoardNames[I] = Name;
-    Boards[I]->Setup(UmLobby::BoardIds[I], FText::FromString(Name));
+    Boards[I]->Setup(Id, FText::FromString(Name));
   }
+  if (bLayoutChanged) Layout();
 }
 
 void UUmScreenLobby::SetList(EUmLobbyList InList, const TArray<FUmLobbyRowModel>& InRows) {
@@ -917,7 +935,7 @@ void UUmScreenLobby::OnPressOutcome(FName Id, const FS09HudPressOutcome& Outcome
     Layout();
   } else if (S.StartsWith(TEXT("screens.lobby.board."))) {
     const int32 I = FCString::Atoi(*S.RightChop(20));
-    if (Boards.IsValidIndex(I)) {
+    if (Boards.IsValidIndex(I) && BoardAvailable[I]) {
       Sound(TEXT("UI-TOGGLE"));
       bCreateTouched = true;
       bCreateError = false;

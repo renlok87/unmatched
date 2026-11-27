@@ -180,6 +180,7 @@ export function validateTopologyFixture(fx: TopologyFixture, expectedMap?: strin
     errs.push('boardId is not the deterministic topology id');
   if (!SHA_RE.test(fx?.source?.sha256 || '')) errs.push('source.sha256');
   if (authoredSet) {
+    if (fx.status !== 'authored' && fx.status !== 'art-preview-only') errs.push('status');
     if (
       fx.source?.provenance?.kind !== 'authored' ||
       fx.source?.image !== `scraped-data/derived/maps/${fx.map}/authored-field.png`
@@ -387,8 +388,9 @@ function argValue(args: string[], name: string): string | undefined {
 }
 
 export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
-  const maps = includeArtPreviews ? TOPOLOGY_MAPS : TOPOLOGY_MAPS.filter((m) => !AUTHORED_SETS.has(m));
-  return maps.map((m) => path.join(dir, `${m}.topology.json`));
+  return TOPOLOGY_MAPS.map((map) => path.join(dir, `${map}.topology.json`)).filter(
+    (file) => includeArtPreviews || loadTopologyFixture(file).fixture.status !== 'art-preview-only',
+  );
 }
 
 /**
@@ -422,7 +424,9 @@ async function main(): Promise<void> {
   });
 
   const guard: DbGuardOptions = { allowMainDevDb: args.includes('--allow-main-dev-db') };
-  const loaded = fixtureFiles().map((file) => ({ file, ...loadTopologyFixture(file) }));
+  const loaded = fixtureFiles(undefined, true)
+    .map((file) => ({ file, ...loadTopologyFixture(file) }))
+    .filter(({ fixture }) => fixture.status !== 'art-preview-only');
   const rows = loaded.map(({ file, fixture, sha256 }) => ({
     fixture,
     sha256,

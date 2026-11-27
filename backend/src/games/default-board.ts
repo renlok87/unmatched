@@ -14,10 +14,18 @@ export const DEFAULT_BOARD_NAME = 'Marmoreal · original map';
  * boards with verified gameplay topology, keyed separately from imported admin entries.
  */
 export const SARPEDON_BOARD_ID = 'c7fa64a26c29a0835f2383e63';
-export const REAL_BOARD_IDS: readonly string[] = [DEFAULT_BOARD_ID, SARPEDON_BOARD_ID];
+export const AUTHORED_BOARD_IDS: readonly string[] = ['c925f5c36344a7239262d4c44', 'c21e8cafc978d16d3f55accd4'];
+export const REAL_BOARD_IDS: readonly string[] = [DEFAULT_BOARD_ID, SARPEDON_BOARD_ID, ...AUTHORED_BOARD_IDS];
 
-/** Offline Unreal fixtures with placeholder rule data. Existing DB rows may predate this guard. */
-export const ART_PREVIEW_BOARD_IDS: readonly string[] = [
-  'c925f5c36344a7239262d4c44',
-  'c21e8cafc978d16d3f55accd4',
-];
+/** A row for one of the authored maps can predate approval of its topology. */
+export function hasApprovedBoardTopology(boardId: string, features: unknown): boolean {
+  return (
+    !AUTHORED_BOARD_IDS.includes(boardId) ||
+    (features !== null &&
+      typeof features === 'object' &&
+      'status' in features &&
+      features.status === 'authored' &&
+      'topology' in features &&
+      features.topology === true)
+  );
+}
