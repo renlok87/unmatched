@@ -1,0 +1,112 @@
+{
+  "graph": {
+    "sourceSha256": "c3f526f3c23445a3b6cd0a6d961211c59d926d45e72420e8ef020d0a6663769c",
+    "fixtureSha256": "f3c01ebe0338dd419f75b98cb853e36894fce68018ec0df9489ae019d7aa9983",
+    "normalizedGameplaySha256": "0944caa9b0840f1cd4fb7ec7dad28a857a6cb98c5edc88024d969ebc938ddda3",
+    "compared": [
+      "source",
+      "fixture-spaces",
+      "fixture-cells"
+    ],
+    "routeLengths": {
+      "market": 8,
+      "warehouse": 9,
+      "quay": 10
+    },
+    "blockedCrossing": 9,
+    "crossingFromStarts": [
+      4,
+      4
+    ],
+    "wharfFromStarts": [
+      5,
+      5
+    ],
+    "reachableWithinTwo": [
+      6,
+      6
+    ],
+    "diagonalControl": [
+      1,
+      2
+    ]
+  },
+  "protectedIdentical": {
+    "docs/art-pipeline/map-kits/soho/soho.graph.json": "c3f526f3c23445a3b6cd0a6d961211c59d926d45e72420e8ef020d0a6663769c",
+    "unreal/Unmatched/Config/Bench/S08BenchSoho.json": "cd535fc1077731e15a3c2bb6fe61cd25971aba963912c8913403515c09e73b86",
+    "scraped-data/derived/maps/soho/T_Soho_Map_GameMask_4K.png": "b732671073799da8504792b3b197a6373db40b9238eaa51a8a6f58e23fab79a4",
+    "scraped-data/derived/maps/soho/T_Soho_Map_GameSDF_4K.png": "5ca4b84e22a386bc4b8bf40a76c074bdf76b5feb7318b900684e6dd53d00db5d",
+    "scraped-data/derived/maps/soho/T_Soho_Map_SpaceID_4K.png": "a4c813fea4fffb2325c4e4bf01340cd933e8ea54fe1bf20a20bb13e9cd8c8e26"
+  },
+  "matchingCameraFightersReference": true,
+  "profilesSha256": "26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd",
+  "layoutSha256": "4ee7a1c71106781f5599f56ee8eed9c9ccb8082b0106460a047e08deb9daafc0",
+  "raw": [
+    {
+      "file": "bench-K1-1920x1080.png",
+      "before": "d6ba7ab7d80cc171fbec49960397db8dca7c57d23844a8c2f239ee49842c4c6f",
+      "after": "b170f2f9ac939e785c0fb46340e0882847ef96d8137dd7aa073300879d5e0b2c"
+    },
+    {
+      "file": "bench-K2x1p6-1920x1080.png",
+      "before": "69849fd9ba94f4af55b379bd70523d650fe9694dc1e81bb83b26fa796d82ba06",
+      "after": "16b59781e201ea3fa375afe9860ad7f1422c1577c2357a6b252d326d5fa89e81"
+    },
+    {
+      "file": "bench-K2x2p5-1920x1080.png",
+      "before": "a04110bca12de91b86857c2b84b4ce14305592b29bbb84e368a685cc6dd3704c",
+      "after": "84a3109f677a13d4ee235673e73795e7deee692aa395f1d908499dec1a7822ed"
+    }
+  ],
+  "layoutTrace": "2026.11.27-20.41.47 ARTPREVIEW envlayout map=soho props=46 lights=5 missingMeshes=0 layoutProps=46 layoutLights=5 skippedMissing=0 skippedInsideMap=0 intrusions=0 outsideTray=0 outsideKit=0 shadowCasters=42 profilePoints=1 combinedPoints=6 combinedBudgetOk=1 tray=layout trayApronMismatch=0 profile=soho-authored boardId=cc92745cc858c94223a24c9be file=Config/ArtBoards/EnvLayouts/soho.layout.json sha256=4ee7a1c71106781f5599f56ee8eed9c9ccb8082b0106460a047e08deb9daafc0 source=pak status=ok",
+  "fxTrace": "2026.11.27-20.41.47 ARTPREVIEW envlayout fx map=soho fx=6 layoutFx=6 missingSystems=0 skippedMissing=0 skippedDisabled=0 skippedAnchor=0 skippedInsideMap=0 skippedLightRenderer=0 nearBand=1 gpuEmitters=0 nonDeterministic=0 particles=255 userSet=5 userMissing=0 mode=frozen still=6 reducedOff=0 reason=bench",
+  "pasteTrace": "2026.11.27-20.41.47 ARTPREVIEW concept-paste status=ok profile=soho-authored sheet=1 sea=0 lights=5 blobs=6 flows=1 seaFlow=0 flowFrozen=1 water=1 grade=aces-inverse gainLinear=0.3400 emissiveScale=1.0000(block) devignette=0.400 fit=(3.0302,2.8923,3.1758)^(1.0578,1.0701,1.0398) calib=0 camera=(-0.0,1342.2,1916.8) pitch=-55 yaw=-90 hfov=35 size=1920x1080 homography=identity rectA=(0.0,0.0,1920.0,1080.0) rectB=(-384.0,-216.0,2688.0,1512.0) cut=(467.67,310.67) lit=0 lumenGI=0 shadow=0",
+  "budgetTrace": "2026.11.27-20.41.47 ARTPREVIEW concept-paste budget profile=soho-authored profilePoints=1 conceptLights=5 layoutLightsVisible=0 combinedPoints=6 combinedBudgetOk=1",
+  "variantTrace": "2026.11.27-20.41.46 ARTPREVIEW envlayout variant=concept map=soho status=ok file=soho.concept.layout.json sha256=ef99da5e1fe7bad4b4eec89ef8d0a065780be3e3fcb58bc028a6c65075b0f585 propsRemoved=0 propsReplaced=0 propsAdded=0 fxRemoved=0 fxRemovedWithAnchor=0 fxReplaced=0 fxAdded=0 errors=0",
+  "gates": {
+    "run": "C:\\tmp\\soho-review-final-cooked",
+    "G5measure": {
+      "K1": {
+        "mapY": 59.3,
+        "surroundY": 45.2,
+        "surround/map": 0.762,
+        "warm": 0.055,
+        "ringDL50": 49.7
+      },
+      "K2x1p6": {
+        "mapY": 59.0,
+        "surroundY": 53.2,
+        "surround/map": 0.902,
+        "warm": 0.095,
+        "ringDL50": 47.1
+      },
+      "K2x2p5": {
+        "mapY": 58.3,
+        "surroundY": 65.1,
+        "surround/map": 1.117,
+        "warm": 0.206,
+        "ringDL50": 45.2
+      }
+    },
+    "G5zones": {
+      "view": "K1",
+      "map": "soho",
+      "pair": "blue-gray",
+      "dE76": 24.116
+    },
+    "G5zonesK2": {
+      "K2x1p6": {
+        "view": "K2x1p6",
+        "map": "soho",
+        "pair": "orange-yellow",
+        "dE76": 25.437
+      },
+      "K2x2p5": {
+        "view": "K2x2p5",
+        "map": "soho",
+        "pair": "brown-green",
+        "dE76": 30.38
+      }
+    }
+  }
+}
