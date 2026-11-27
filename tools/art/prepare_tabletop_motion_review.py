@@ -73,6 +73,15 @@ def write_json(path, data):
 def verified_pairs(plan, selected):
     known = set()
     for figure in plan["figures"]:
+        superseded_by = figure.get("input", {}).get("supersededForProductionBy")
+        if isinstance(superseded_by, str) and superseded_by.strip():
+            reason = (f"{figure['key']} is superseded for production by {superseded_by.strip()}; "
+                      "excluded from blind comparison")
+            if selected.intersection(clip["id"] for clip in figure["clips"]):
+                raise ValueError(reason)
+            if not selected:
+                print(reason, file=sys.stderr)
+            continue
         for clip in figure["clips"]:
             key = clip["id"]
             known.add(key)
@@ -130,12 +139,13 @@ def make_packet(figure, clip, runs, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path, help="A new directory for the review package")
+    parser.add_argument("--plan", type=Path, default=PLAN, help="Review plan path relative to the project root, or an absolute path")
     parser.add_argument("--clip", action="append", default=[], help="Only include this clip ID. Repeat to select more.")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists():
         parser.error(f"Output already exists: {output}")
-    pairs = list(verified_pairs(read_json(PLAN), set(args.clip)))
+    pairs = list(verified_pairs(read_json(REPO / args.plan), set(args.clip)))
     if not pairs:
         parser.error("No complete, visually checked pairs selected")
     if args.clip and {clip["id"] for _, clip, _ in pairs} != set(args.clip):

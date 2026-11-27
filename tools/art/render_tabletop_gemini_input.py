@@ -11,13 +11,15 @@ from mathutils import Vector
 
 args = argparse.ArgumentParser()
 args.add_argument("--workspace", type=Path, default=Path.cwd())
+args.add_argument("--plan", type=Path, default=Path("docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"),
+                  help="Render plan path relative to --workspace, or an absolute path")
 args.add_argument("--main", type=Path, help="Project checkout containing source FBX files")
 args.add_argument("--metal-worktree", type=Path, help="Override the geometry cache path from the plan")
 args.add_argument("--landscape", action="store_true", help="Render the 16:9 frame for Gemini")
 args.add_argument("--keys", nargs="+", required=True)
 options = args.parse_args(sys.argv[sys.argv.index("--")+1:])
 repo = options.workspace
-plan = json.loads((repo / "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json").read_text(encoding="utf-8"))
+plan = json.loads((repo / options.plan).read_text(encoding="utf-8"))
 figures = {figure["key"]: figure for figure in plan["figures"]}
 roots = {
     "main": options.main or repo,

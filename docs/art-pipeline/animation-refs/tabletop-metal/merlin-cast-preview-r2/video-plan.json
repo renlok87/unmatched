@@ -1,0 +1,237 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "registryCommit": "47286ef6d66bfff0d9699b73bb50ea771fc7f802",
+  "geometryRoots": {
+    "main": "Основная копия проекта на fix/admin-panel",
+    "metalWorktree": "C:/tmp/wt-tabletop-metal-miniatures"
+  },
+  "counts": {
+    "figures": 1,
+    "gamePrimary": 1,
+    "gameVariants": 0,
+    "owners": 1,
+    "clips": 4,
+    "candidateVideos": 8,
+    "pilotVideos": 8,
+    "existingFullRig": 0,
+    "rigRequired": 1
+  },
+  "generation": {
+    "provider": "Google Gemini",
+    "browser": "Google Chrome",
+    "entryPoint": "existing_tab",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "pilotSettings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    }
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "one current satin silver miniature and base on a neutral studio background",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "pilotKeys": [
+      "Merlin"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ]
+  },
+  "figures": [
+    {
+      "key": "Merlin",
+      "assetId": "ASSET-MERLIN-001",
+      "ownerHeroSlug": "king-arthur",
+      "fighterName": "Merlin",
+      "displayName": "Merlin",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SK_Merlin_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SM_Merlin_TabletopMetal_Base",
+        "scale": 1.600498,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-Merlin.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Merlin",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-cast-preview/export/SK_Merlin_TabletopMetal.fbx",
+            "sha256": "e641ab8cf49309244a937d541e84b42946453e4d47a35b02adde78f5b9c7e744"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-cast-preview/export/SM_Merlin_TabletopMetal_Base.fbx",
+            "sha256": "fca8a8bf9e1513251d07bfb27b6b636bf638716024281cd1e57ae1371e5f3cf0"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/input/side.png",
+        "sha256": null,
+        "status": "awaiting_neutral_still",
+        "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
+        "appearanceAnchors": "Посох в правой руке, обе стопы и наконечник на подставке в стойке"
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "skin_to_existing_rig",
+        "notes": "Отливка привязана к root. До переноса движений привязать подвижные части к существующему скелету и проверить хват и опору посоха."
+      },
+      "clips": [
+        {
+          "id": "Merlin-CastR2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 72,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Merlin-CastR2-Idle-A",
+              "letter": "A",
+              "direction": "Мягко переносит вес к посоху, сохраняя точку опоры",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/A/run.json"
+            },
+            {
+              "id": "Merlin-CastR2-Idle-B",
+              "letter": "B",
+              "direction": "Свободная ладонь раскрывается, голова поворачивается к ней и возвращается",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "Merlin-CastR2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 8
+          },
+          "variants": [
+            {
+              "id": "Merlin-CastR2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Левая ладонь толкает вперёд, правая оставляет посох на опоре",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/A/run.json"
+            },
+            {
+              "id": "Merlin-CastR2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Поднимает и один раз опускает посох, корпус даёт короткий ответный импульс",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "Merlin-CastR2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Merlin-CastR2-HitReact-A",
+              "letter": "A",
+              "direction": "Сжимается к опоре и расправляет плечи",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/A/run.json"
+            },
+            {
+              "id": "Merlin-CastR2-HitReact-B",
+              "letter": "B",
+              "direction": "Левая ладонь закрывает корпус, посох удерживает вертикаль",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "Merlin-CastR2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Merlin-CastR2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Сгибает колени и опускает голову, посох стабилизирует позу",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/A/run.json"
+            },
+            {
+              "id": "Merlin-CastR2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Приседает асимметрично, ладонь сползает по древку без потери хвата",
+              "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    }
+  ]
+}

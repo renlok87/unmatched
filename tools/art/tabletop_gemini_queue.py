@@ -12,6 +12,8 @@ import subprocess
 cli = argparse.ArgumentParser()
 cli.add_argument("action", choices=("queue", "prepare", "prepare-all", "submitted", "block", "ingest"), help="Use from the project root")
 cli.add_argument("variant", nargs="?")
+cli.add_argument("--plan", type=Path, default=Path("docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"),
+                 help="Plan relative to the project root or absolute. Progress is stored alongside it.")
 cli.add_argument("--url")
 cli.add_argument("--reason")
 cli.add_argument("--file", type=Path)
@@ -24,8 +26,8 @@ if opts.mode_label is not None and (opts.action != "submitted" or not opts.mode_
     cli.error("--mode-label requires submitted and a nonempty label")
 if opts.client and opts.action != "submitted":
     cli.error("--client is only used with submitted")
-plan_root = Path("docs/art-pipeline/animation-refs/tabletop-metal")
-plan = json.loads((plan_root / "video-plan.json").read_text(encoding="utf-8"))
+plan = json.loads(opts.plan.read_text(encoding="utf-8"))
+progress_name = "gemini-progress.json" if opts.plan.name == "video-plan.json" else f"{opts.plan.stem}-gemini-progress.json"
 catalog = {fig["key"]: fig for fig in plan["figures"]}
 pilot = plan["comparison"]["pilotKeys"]
 settings = plan["generation"]["pilotSettings"]
@@ -153,7 +155,7 @@ def refresh():
         "nextVariant": next_variant, "blockers": [{"id": k, "message": reason} for k, reason in blocked],
         "attempts": states,
     }
-    write(plan_root / "gemini-progress.json", progress)
+    write(opts.plan.with_name(progress_name), progress)
     print(json.dumps(progress, ensure_ascii=False))
 
 if opts.action in ("queue", "prepare-all"):
