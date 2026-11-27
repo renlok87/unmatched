@@ -20,6 +20,7 @@ BATCH_02 = {"KingArthur": ("H2LD", True), "Beowulf": ("H2LD", True),
             "DrWatson": ("H2LD", False), "Harpy": ("H3LD", False)}
 METAL_STAGE = "TabletopMetal"
 MASTER = "/Game/UM/Materials/TabletopMetal/M_UM_TabletopSatinSilver"
+PEDESTAL_MASTER = "/Game/UM/Materials/TabletopMetal/M_UM_TabletopPedestal"
 FLAT_NORMAL = "/Engine/EngineMaterials/FlatNormal"
 SILVER = (0.62, 0.63, 0.64)
 METALLIC = 1.0
@@ -230,9 +231,13 @@ def read_materials(name, master, body, base):
         for team in ("P1", "P2"):
             path = material_path(name, team, pedestal)
             instance = required_asset(path, u.MaterialInstanceConstant)
-            detail = MATERIALS.get_material_instance_texture_parameter_value(instance, "SculptNormal")
-            if instance.get_editor_property("parent") != master or not detail:
-                raise RuntimeError(f"{path} material or normal did not persist")
+            parent = instance.get_editor_property("parent")
+            if pedestal and parent and parent.get_path_name().split(".")[0] == PEDESTAL_MASTER:
+                detail = None  # The pedestal material uses an untextured team band and a flat normal.
+            else:
+                detail = MATERIALS.get_material_instance_texture_parameter_value(instance, "SculptNormal")
+                if parent != master or not detail:
+                    raise RuntimeError(f"{path} material or normal did not persist")
             instances[(pedestal, team)] = (instance, detail)
     for pedestal in (False, True):
         if instances[(pedestal, "P1")][1] != instances[(pedestal, "P2")][1]:
@@ -243,7 +248,8 @@ def read_materials(name, master, body, base):
         raise RuntimeError(f"{name} body does not default to the tabletop material")
     if not default_base or any(mi != instances[(True, "P1")][0] for mi in default_base):
         raise RuntimeError(f"{name} pedestal does not default to the tabletop material")
-    return {mi.get_name(): {"path": mi.get_path_name(), "normal": detail.get_path_name()}
+    return {mi.get_name(): {"path": mi.get_path_name(), **(
+                {"normal": detail.get_path_name()} if detail else {"paintedTeamRim": True})}
             for mi, detail in instances.values()}
 
 

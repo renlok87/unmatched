@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.tabletop-metal/scale-check/1",
+  "engine": "Unreal 5.9 ArtView uncooked",
+  "metrics": "Yaw-invariant XY radial envelope about the cell center. Separate same-camera K1/K2 readback.",
+  "registryBaselineSha256": "37f41854ab6b22fda7407b88b4e594f4f2fd878f86bbee5ef7f1ad4a77d19327",
+  "clientLaunches": 4,
+  "runs": [
+    {
+      "batch": "batch-08",
+      "map": "marmoreal",
+      "phase": "trial",
+      "session": "marmoreal-20261127-163838",
+      "expectedScale": 1.55,
+      "k2FighterIds": [
+        "f-0-hero",
+        "f-0-sk0",
+        "f-1-hero",
+        "f-1-sk0",
+        "f-1-sk1"
+      ],
+      "reason": "Проверить рост фигуры и перекрытие штатного ободка",
+      "evidence": "scale-80/trial/marmoreal",
+      "sha256": {
+        "K1.png": "4aae9350fa48b895e564f17bb1275dcca7f685621821efcfd4ca5095d03a2a15"
+      }
+    },
+    {
+      "batch": "batch-08",
+      "map": "sarpedon",
+      "phase": "trial",
+      "session": "sarpedon-20261127-163913",
+      "expectedScale": 1.55,
+      "k2FighterIds": [
+        "f-0-hero",
+        "f-0-sk0",
+        "f-1-hero",
+        "f-1-sk0",
+        "f-1-sk1"
+      ],
+      "reason": "Проверить рост фигуры и перекрытие штатного ободка",
+      "evidence": "scale-80/trial/sarpedon",
+      "sha256": {
+        "K1.png": "f13c7f7f351581f51b6647a7f14a4c6d67e61dace3b1dec37e85bd7d64a86afb"
+      }
+    },
+    {
+      "batch": "batch-08",
+      "map": "marmoreal",
+      "phase": "verified",
+      "session": "marmoreal-20261127-164101",
+      "expectedScale": 1.6,
+      "k2FighterIds": [
+        "f-0-hero",
+        "f-0-sk0",
+        "f-1-hero",
+        "f-1-sk0",
+        "f-1-sk1"
+      ],
+      "reason": "Перепроверить увеличенную фигуру и физический командный ободок",
+      "evidence": "scale-80/batch-08/marmoreal",
+      "sha256": {
+        "K1.png": "fca1959bb0a3f133e3a03ec0019567ce1f1b1b3796b1033c832c15229606161d",
+        "K2-BessHoudini.png": "3542d9240b3fc053873977d740b13b1e4c44fb49060fd74a474b5415658c45c2",
+        "K2-Blackbeard.png": "9e7b632483343c91375081ac0fa47fbd5561a7512411b6b63e90ff16d0adc0a3",
+        "K2-HarryHoudini.png": "f8face6642825cd199234d8746ea3fce6fad4415266bfba0a4ccb249d04c1b83",
+        "K2-PirateCrewman-2.png": "35ab1aab573718413cdae59f6459a67de95961b5be9ca18b734049487bf0b6f3",
+        "K2-PirateCrewman.png": "f17c6d50e6f011d591efb9e9c1fe6e7b8730f7532a3ca7b2b479b07a37726193"
+      }
+    },
+    {
+      "batch": "batch-08",
+      "map": "sarpedon",
+      "phase": "verified",
+      "session": "sarpedon-20261127-164136",
+      "expectedScale": 1.6,
+      "k2FighterIds": [
+        "f-0-hero",
+        "f-0-sk0",
+        "f-1-hero",
+        "f-1-sk0",
+        "f-1-sk1"
+      ],
+      "reason": "Перепроверить увеличенную фигуру и физический командный ободок",
+      "evidence": "scale-80/batch-08/sarpedon",
+      "sha256": {
+        "K1.png": "e8900400aeb3bd08aecbd63783ae82a1ae937e3d646cd4eb4b7f94b6bfdcc7ed",
+        "K2-BessHoudini.png": "cb95caf22f47d6bba8c690f81358056929c59a23534891af9c80ec9e105346b9",
+        "K2-Blackbeard.png": "07290f3d9a86dd36b97540d32091001c1a6e6eb8ef852653b7c7623563c1a6ee",
+        "K2-HarryHoudini.png": "7b4d4091e25382cadd6fc42be57c9827e8814c4a0e31052512906e01fd2d9b5b",
+        "K2-PirateCrewman-2.png": "1a1430c1f86cc9a45a447e64fb82b9c335072863af2eabaa7d12788e5b660ebb",
+        "K2-PirateCrewman.png": "1716e8bcaec400b1107fb352d1e564768370d9105d133c9ae96e2e3069ff8e51"
+      }
+    }
+  ]
+}
