@@ -16,7 +16,13 @@ import { GameActionType } from './models/game-action.model';
 import { GameStatus, GameMode } from './dto';
 import { GameResponse } from './models';
 import { GameAccessDeniedException, MaxActiveGamesException } from './exceptions/game.exceptions';
-import { ART_PREVIEW_BOARD_IDS, DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, REAL_BOARD_IDS } from './default-board';
+import {
+  AUTHORED_BOARD_IDS,
+  DEFAULT_BOARD_ID,
+  DEFAULT_BOARD_NAME,
+  REAL_BOARD_IDS,
+  hasApprovedBoardTopology,
+} from './default-board';
 import * as crypto from 'node:crypto';
 
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -102,9 +108,6 @@ export class GameService {
     }
 
     const boardId = dto.boardId || DEFAULT_BOARD_ID;
-    if (ART_PREVIEW_BOARD_IDS.includes(boardId)) {
-      throw new BadRequestException('Доска доступна только в художественном превью');
-    }
 
     // Проверяем количество активных игр пользователя
     const activeGamesCount = await this.prisma.game.count({
@@ -122,7 +125,7 @@ export class GameService {
     // (у Game.boardId нет внешнего ключа — несуществующий id стал бы игрой без доски)
     const board = await this.prisma.board.findUnique({
       where: { id: boardId },
-      select: { id: true },
+      select: { id: true, features: true },
     });
     if (!board) {
       throw new BadRequestException(
@@ -131,6 +134,9 @@ export class GameService {
           : `Доска по умолчанию «${DEFAULT_BOARD_NAME}» (${DEFAULT_BOARD_ID}) отсутствует в БД: ` +
             'засейте её prisma/seed-env-map-boards.ts',
       );
+    }
+    if (!hasApprovedBoardTopology(boardId, board.features)) {
+      throw new BadRequestException('На сервере отсутствует утверждённая раскладка этой доски');
     }
 
     // Генерируем уникальный код для приглашения
@@ -692,8 +698,11 @@ export class GameService {
     if (game.status !== GameStatus.LOBBY) {
       throw new BadRequestException('Игру можно начать только из лобби');
     }
-    if (ART_PREVIEW_BOARD_IDS.includes(game.boardId)) {
-      throw new BadRequestException('Выберите игровую доску в лобби');
+    if (AUTHORED_BOARD_IDS.includes(game.boardId)) {
+      const board = await this.prisma.board.findUnique({ where: { id: game.boardId }, select: { features: true } });
+      if (!hasApprovedBoardTopology(game.boardId, board?.features)) {
+        throw new BadRequestException('На сервере отсутствует утверждённая раскладка этой доски');
+      }
     }
 
     // VS_AI: автодобавление бота вторым игроком (выбор героя + ready) перед стартом
@@ -992,11 +1001,14 @@ export class GameService {
       throw new ForbiddenException('Поле выбирает хост');
     }
     if (!REAL_BOARD_IDS.includes(boardId)) {
-      throw new BadRequestException('Выбрать можно только оригинальные карты Marmoreal и Sarpedon');
+      throw new BadRequestException('Выбрать можно только утверждённые игровые доски');
     }
-    const board = await this.prisma.board.findUnique({ where: { id: boardId }, select: { id: true } });
+    const board = await this.prisma.board.findUnique({ where: { id: boardId }, select: { id: true, features: true } });
     if (!board) {
       throw new BadRequestException(`Доска ${boardId} не найдена`);
+    }
+    if (!hasApprovedBoardTopology(boardId, board.features)) {
+      throw new BadRequestException('На сервере отсутствует утверждённая раскладка этой доски');
     }
     if (game.boardId !== boardId) {
       await this.prisma.$transaction([

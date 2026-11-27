@@ -1308,7 +1308,7 @@ bool FS08BoardArtMapProfilesTest::RunTest(const FString&) {
       TestTrue(Name + TEXT(": start slot matches the fixture"), Cell && Cell->StartSlot == static_cast<int32>(Slot));
     }
     TestEqual(Name + TEXT(": start spaces"), S.Starts, FixtureStarts);
-    if (Root->GetStringField(TEXT("status")) == TEXT("art-preview-only")) {
+    if (Name.StartsWith(TEXT("baskerville")) || Name.StartsWith(TEXT("sherwood"))) {
       const FIntPoint From(1, 1);
       const FIntPoint Refused = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(2, 2) : FIntPoint(1, 2);
       const FIntPoint Legal = Name.StartsWith(TEXT("baskerville")) ? FIntPoint(1, 0) : FIntPoint(2, 1);

@@ -1,4 +1,4 @@
-"""Author the Baskerville and Sherwood art previews and their offline display fixtures.
+"""Build the Baskerville and Sherwood terrain markers and gameplay topology.
 
 Edit lattice, zones, spaces and edges in the topology JSON, or supply --map KEY --graph PATH.
 Use --check for validation only. To rebuild, render scene-field.png with build_mapkit_scenes.py,
@@ -48,6 +48,9 @@ def compile_graph(key, spec, graph):
     """Take positions and undirected edges as inputs. Derive the server cells and art links."""
     if graph.get("map", key) != key:
         raise ValueError(f"graph is for {graph['map']}, expected {key}")
+    status = graph.get("status", "art-preview-only")
+    if status not in ("authored", "art-preview-only"):
+        raise ValueError(f"invalid approval status {status!r}")
     width, height = graph["lattice"]["width"], graph["lattice"]["height"]
     if any(type(n) is not int or not 2 <= n <= 50 for n in (width, height)):
         raise ValueError("lattice dimensions must be integers from 2 to 50")
@@ -143,7 +146,7 @@ def compile_graph(key, spec, graph):
     counts = Counter(zone for space in spaces for zone in space["zones"])
     board_id = "c" + sha256(f"unmatched-board-topology:{key}:v1".encode()).hexdigest()[:24]
     return dict(schema="unmatched.board-topology/1", map=key, name=spec["title"], set=spec["set"],
-                boardId=board_id, status="art-preview-only", uuPerPx=2/3, spaceRadiusPx=RADIUS,
+                boardId=board_id, status=status, uuPerPx=2/3, spaceRadiusPx=RADIUS,
                 lattice=dict(width=width, height=height), zones=[dict(key=z, color=colors[z]) for z in sorted(colors)],
                 spaces=spaces, edges=[list(e) for e in sorted(edges)], cells=cells,
                 summary=dict(spaces=len(spaces), edges=len(edges), zoneCellCounts=dict(sorted(counts.items())),
