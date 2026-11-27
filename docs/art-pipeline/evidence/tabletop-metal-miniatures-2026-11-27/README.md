@@ -111,6 +111,8 @@ python tools/art/tabletop_metal/recapture_tabletop_scale.py --worktree . --publi
 
 Семь ранее анимированных фигур используют свои четыре клипа. У 43 скульптур есть нейтральный Idle и общие игровые реакции на попадание и исчезновение. Основные цвета команды и измеренные габариты сохраняются. [Прочитанные параметры материалов UE](game-primary/ue-materials-verify.json).
 
+В упакованной игре штатный реестр загрузил все восемь фигур двух тестовых матчей с их материалами и проверенным масштабом. В пакете найдены реестр, меши, материалы и клипы всех 50 фигур. Прошли 28 тестов Unreal и 155 тестов ArtHub. Все четыре кадра соответствуют эталону High. [Проверка пакета](game-primary/packaged-readback.json), [Marmoreal K1](game-primary/marmoreal/K1.png), [Marmoreal K2](game-primary/marmoreal/K2.png), [Sarpedon K1](game-primary/sarpedon/K1.png), [Sarpedon K2](game-primary/sarpedon/K2.png).
+
 ## Новые фигуры в работе
 
 У Little Red, Huntsman, The Genie и Alice фронты прошли по 13 автоматических проверок. Две независимые проверки Codex подтвердили 8,1 у первых трёх фигур и 8,8 у Alice. Tripo списала по 30 кредитов за черновики. Сохранены GLB, хэши, четыре ортопроекции на фигуру и параметры задания. В реестре эти операции указаны как этап 1b. [Журнал кредитов](../../../game-design/visual/credits-ledger.json).
