@@ -1,0 +1,91 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LOKI-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+      "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-loki-norse-cast-codex/design",
+    "files": [
+      "loki-front.png"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-loki-norse-cast-codex/design/checks-report.json",
+    "art/imagegen/concept-loki-norse-cast-codex/generation-records.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-loki-norse-cast-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. Верхний отступ 6,706% при минимуме 4%."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На loki-front.png между правым предплечьем, опущенным клинком и плащом виден просвет. Обе подошвы визуально опираются на низкую подставку. Открытая левая ладонь развёрнута к зрителю, но укороченные ракурсом пальцы при высоте изображения 110 px сливаются со светлым краем пряжки и драпировкой. В этом масштабе брошь читается лучше разрыва кольца и плетения бороды.",
+      "frames": [
+        "loki-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается. Фиксированное значение по concept-sheet.md §11.",
+      "frames": [
+        "loki-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На loki-front.png штрихи волос, рельеф круглой броши, орнамент обруча и грань кинжала имеют ясную форму. По сравнению с medusa-quality-reference.png гладкие поверхности плаща и сапог проработаны проще: в них меньше различимых уровней рельефа на стыках ткани, ранта и подошвы. Сравнение опирается на геометрию и отделку деталей.",
+      "frames": [
+        "loki-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "На loki-front.png лицо, одежда, нож и подставка выдержаны в монохромном сатиновом серебре. Видны низкий обруч с разомкнутым кольцом, короткая плетёная борода, круглая застёжка плаща, опущенный кинжал в собственной правой руке и раскрытая пустая левая кисть у ремня.",
+      "frames": [
+        "loki-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "loki-front.png",
+      "fix": "Move the open left palm slightly outboard of the buckle and deepen the gaps between the fingertips, keeping the hand inside the base width and retaining the waist-height gesture.",
+      "tool": "Gemini 1a CORRECTION"
+    },
+    {
+      "item": "Q",
+      "frame": "loki-front.png",
+      "fix": "Give the cloak hem and boot welts a clearer double-level relief with sharply defined edges while retaining the single satin-silver finish and the existing silhouette.",
+      "tool": "Gemini 1a CORRECTION"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "loki-front.png",
+      "note": "На ортопроекциях 1b проверить зазор между ладонью и поясом в глубину, контакт обеих подошв и круглый контур подставки."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/loki_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Пограничный pass по делегированию. Для окончательного решения требуется независимое подтверждение того же SHA-256."
+}

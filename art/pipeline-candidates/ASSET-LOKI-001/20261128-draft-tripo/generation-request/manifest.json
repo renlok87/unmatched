@@ -1,0 +1,205 @@
+{
+  "asset_id": "ASSET-LOKI-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-LOKI-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T23:38:58+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/8e2b0c1c30ad6fcf.json",
+      "request_key": "8e2b0c1c30ad6fcf3dea5f162ba7f327215bdd6a6d3b04cb058e0b7c452a7cda",
+      "sha256": "e0cd02483ca5583241125ee0ef17a67bfbcbc9d4030ec6398d4a40b34653e03e",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-3896d02b-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+          "sha256": "42ffae3e032db2846024b0b710a5fa89183027144ffcf4e15c8abdc5b4708a34"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "febc32b0f50ff1c154a68c7d94ce65a2bac97f0f4dd44af503f2ffeb4709e322"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-norse-cast-front-r1/final.json",
+          "sha256": "1702dd3c3c4e90a1b22b11a3428e7d47e5d6ebbbbad0c7bf209eb92cdccb5bfc"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+          "sha256": "e0cd02483ca5583241125ee0ef17a67bfbcbc9d4030ec6398d4a40b34653e03e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "52301a240209ba7c69686dd76eadbb835929e5c0c33486dfd28f673ec3991048"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46886292,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export, unmodified",
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/source/loki-draft-tripo-3896d02b.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1953569
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1953569
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "present": true,
+          "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T23:43:24+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-LOKI-001",
+        "date": "2026-11-28",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json",
+          "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-norse-cast-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+          "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1953569
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46886292,
+            "expected_sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
+            "in_git": false,
+            "origin": "Studio GLB export, unmodified",
+            "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/source/loki-draft-tripo-3896d02b.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-loki-norse-cast-codex/prompts/loki-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/generation-request/generation-requests/8e2b0c1c30ad6fcf.json",
+          "mode": "single-image",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "форма HD модель по умолчанию, по частям выкл., 8K выкл., Приватный",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The input is the accepted front of the original Norse cast project.",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+              "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "черновик не идёт в этап 3, GLB не коммитится (tripo3d-stages.md §5.2 п.10); восстанавливается по task_url",
+        "iteration": "этап 1b 3d-model-pipeline: черновик для ортопроекций",
+        "model_version": {
+          "backend": null,
+          "note": "подпись UI формы",
+          "ui_label": "H3.1 – Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19445,
+              "balance_before": 19475,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-3896d02b-draft",
+        "task_id": "3896d02b-f34e-4c81-a305-b55b2343fe14",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/3896d02b-f34e-4c81-a305-b55b2343fe14"
+      },
+      "spec_sha256": "3a78c3f912939e424601c2b16f5cf41c665c318a9c792af29bcece8be087d989"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

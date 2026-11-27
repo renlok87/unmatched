@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
+      "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jackalope-codex/design",
+    "files": [
+      "the-jackalope-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jackalope-codex/design/checks-report.json",
+    "art/imagegen/concept-the-jackalope-codex/generation-records.json",
+    "art/imagegen/concept-the-jackalope-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jackalope-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. SHA-256 фронта совпал с выбранным результатом Gemini и отчётом."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На the-jackalope-front.png видны широкие бёдра, четыре лапы на общей горизонтали и просвет между передними лапами. При уменьшении до 120 × 160 пикселей широкие уши, верхние концы рогов и обращённые к центру отростки различимы. Внешний отросток каждого рога на большей части длины ложится на плоскость соответствующего уха и в миниатюре читается в основном по светлому краю.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается. Фиксированное значение по concept-sheet.md §11.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "По сравнению с medusa-quality-reference.png фронт the-jackalope-front.png близок к уровню коллекционного скульпта по чёткости кромок век, пальцев и рельефа груди. На лбу и морде широкие блики сглаживают переходы, а в низком тоне груди и бёдер часть рельефа теряется. Эталон сохраняет различимость чешуи, складок и орнамента и в светлых, и в тёмных участках.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "The-jackalope-front.png держит единый серебряный материал фигуры и подставки. Уши, парные рога, широкие бёдра и четыре опоры на месте. В рендере заметен тёплый сдвиг относительно холодных серебряных свотчей карточки (#ABB1B6, #757D84, #D2D7DC): медиана RGB на левой голени (166, 162, 153), в углублении левого уха (92, 88, 80), на лбу (223, 220, 212). Хвост предстоит проверить в профиль.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Итог 7,5 ниже порога 8,0 при G-CHECKS PASS. Балл снизили наложение внешних отростков на уши, менее читаемый рельеф под резкими бликами и тёплый сдвиг палитры.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "the-jackalope-front.png",
+      "fix": "Move the short outer antler tines forward and slightly inward so their tips clear the ear contours against charcoal at thumbnail size, preserving the wide ears, low hare silhouette, and four-paw stance.",
+      "tool": "Gemini 1a"
+    },
+    {
+      "item": "Q",
+      "frame": "the-jackalope-front.png",
+      "fix": "Use broader, softer specular gradients over the brow and cheeks and lift the chest shadows enough to retain crisp eyelid, muzzle, and fur relief without adding fine noise.",
+      "tool": "Gemini 1a"
+    },
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "fix": "Match the cool silver swatches #ABB1B6, #757D84 and #D2D7DC across the hare and pedestal, using a neutral key and restrained satin highlights.",
+      "tool": "Gemini 1a"
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/jackalope_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Фронт r1 возвращён на доработку 1a по итогам независимой визуальной оценки."
+}
