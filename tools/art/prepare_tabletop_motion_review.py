@@ -1,0 +1,149 @@
+"""Prepare anonymous copies of complete tabletop video pairs."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import random
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+
+REPO = Path(__file__).resolve().parents[2]
+PLAN = REPO / "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"
+BRIEF = """## Задание для рецензентов
+
+Откройте оба MP4 и просмотрите движение целиком. В файле figure.png показана
+исходная фигурка, в profile.png вид сбоку. На листах кадров показаны начало,
+30%, 60% и конец ролика. Укажите собственные таймкоды ключевых поз, если акцент
+между этими кадрами.
+
+Первый рецензент выбирает X, Y или retake. Сверьте узнаваемость фигурки,
+характер движения, читаемость силуэта и реквизита, контакт с подставкой
+и возможность поставить те же позы на риге. Укажите момент акцента,
+замечания с таймкодами и опорные точки для аниматора.
+
+Второй рецензент сначала независимо проверяет оба ролика по тем же критериям.
+Затем проверяет выбор первого рецензента и указывает, какие кадры его
+подтверждают или опровергают. Основания для отклонения варианта включают
+подмену анатомии или реквизита, потерю хвата или опоры, скрытую решающую
+позу и движение камеры. Если оба варианта отклонены, выберите retake.
+"""
+ACTION = {
+    "Idle": "Один цикл покоя с коротким акцентом и возвратом в исходную стойку.",
+    "LungeAttack": "Один читаемый акцент атаки с подготовкой и возвратом в исходную стойку.",
+    "HitReact": "Одна краткая реакция на попадание и восстановление исходной стойки.",
+    "DeathSettle": "Отчётливое снижение корпуса и устойчивая конечная поза.",
+}
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha256(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def checked_file(path, expected):
+    if sha256(path) != expected:
+        raise ValueError(f"Checksum mismatch: {path}")
+    return path
+
+
+def copy_media(source, destination):
+    subprocess.run(
+        [
+            "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(source),
+            "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "-1", "-map_chapters", "-1",
+            "-c", "copy", "-metadata:s:v:0", "handler_name=VideoHandler",
+            "-metadata:s:a:0", "handler_name=SoundHandler", str(destination),
+        ],
+        check=True,
+    )
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def verified_pairs(plan, selected):
+    known = set()
+    for figure in plan["figures"]:
+        for clip in figure["clips"]:
+            key = clip["id"]
+            known.add(key)
+            if selected and key not in selected:
+                continue
+            paths = [REPO / variant["meta"] for variant in clip["variants"]]
+            receipts = [read_json(path) for path in paths if path.is_file()]
+            finished = [run for run in receipts if run.get("status") == "verified" and run.get("visualCheck")]
+            if {run["variant"] for run in finished} != {"A", "B"}:
+                continue
+            if len(finished) != 2 or any(run["clip"] != key for run in finished):
+                raise ValueError(f"Invalid run receipts for {key}")
+            if finished[0]["input"] != finished[1]["input"] or finished[0]["settings"] != finished[1]["settings"]:
+                raise ValueError(f"Different input or settings in {key}")
+            if finished[0]["output"]["sha256"] == finished[1]["output"]["sha256"]:
+                raise ValueError(f"Identical output in {key}")
+            yield figure, clip, finished
+    if selected - known:
+        raise ValueError(f"Unknown clip IDs: {', '.join(sorted(selected - known))}")
+
+
+def make_packet(figure, clip, runs, destination):
+    destination.mkdir()
+    start = runs[0]["input"]
+    shutil.copyfile(checked_file(REPO / start["path"], start["sha256"]), destination / "figure.png")
+    profile = REPO / figure["input"]["sideCheck"]
+    geometry = read_json(profile.with_name("geometry.json"))
+    shutil.copyfile(checked_file(profile, geometry["renderedFrames"][profile.name]), destination / "profile.png")
+    (destination / "brief.md").write_text(
+        f"# {clip['id']}\n\n{ACTION[clip['type']]}\n\n{BRIEF}", encoding="utf-8", newline="\n"
+    )
+    random.SystemRandom().shuffle(runs)
+    mapping = {}
+    for label, run in zip(("X", "Y"), runs):
+        source = run["output"]
+        video = checked_file(REPO / source["path"], source["sha256"])
+        copy_media(video, destination / f"{label}.mp4")
+        shutil.copyfile(REPO / source["contactSheet"], destination / f"{label}-frames.jpg")
+        mapping[label] = {"variant": run["variant"], "video": source["path"], "sha256": source["sha256"]}
+    write_json(destination / "review-form.json", {
+        "choice": None,
+        "accentSeconds": None,
+        "evidence": [],
+        "rigNotes": [],
+    })
+    return mapping
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path, help="A new directory for the review package")
+    parser.add_argument("--clip", action="append", default=[], help="Only include this clip ID. Repeat to select more.")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output.exists():
+        parser.error(f"Output already exists: {output}")
+    pairs = list(verified_pairs(read_json(PLAN), set(args.clip)))
+    if not pairs:
+        parser.error("No complete, visually checked pairs selected")
+    if args.clip and {clip["id"] for _, clip, _ in pairs} != set(args.clip):
+        parser.error("At least one selected pair is still incomplete")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent, prefix=".tabletop-motion-review-") as temp:
+        staging = Path(temp) / "package"
+        packets = staging / "review"
+        packets.mkdir(parents=True)
+        key = {clip["id"]: make_packet(figure, clip, runs, packets / clip["id"])
+               for figure, clip, runs in pairs}
+        write_json(staging / "variant-map.json", key)
+        staging.rename(output)
+    print(f"{len(pairs)} anonymous review packets at {output / 'review'}")
+
+
+if __name__ == "__main__":
+    main()
