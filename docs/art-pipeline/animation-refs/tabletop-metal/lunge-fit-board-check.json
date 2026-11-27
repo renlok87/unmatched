@@ -1,0 +1,2275 @@
+{
+  "scope": "Offline fit and isolated uncooked board captures of two existing LungeAttack clips",
+  "status": "technical-proof",
+  "production": {
+    "installed": false,
+    "packagedClientVerified": false,
+    "adversarialReviewDone": false
+  },
+  "fps": 24,
+  "intervals": 14,
+  "radiusLimitUU": 33.6,
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "reimport": {
+    "method": "Private in-place legacy FbxFactory reimport and fresh-process readback",
+    "matchingReceipts": true,
+    "commandletStartupEnsure": "The private project reports GameFeatureData AssetManager startup ensure. Both Python proofs complete and the board clients exit zero.",
+    "protectedSHA256": {
+      "Config/Heroes/S08HeroesV2.json": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+      "Content/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.uasset": "5e43307b71fe38e5a24e435d48e5c0dbf72cd116736df8cb7cb858b539a6fd80",
+      "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.uasset": "6868422645d274b0944908a8602b5b943bbf8b2af4c33373c28c99653aa67fff",
+      "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base.uasset": "1829b5500023a19e68345f866544f75f6c443c90f4f5344f3c04f54d23516fe8",
+      "Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c",
+      "Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c",
+      "Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+    }
+  },
+  "engineModuleSHA256": "578fb2d7a4a76fb59068a4de5338c4919aa9683b03fbd1014de99d5feb3b0030",
+  "boardMapPackageSHA256": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+  "clips": {
+    "Medusa": {
+      "candidateFBX": "art/pipeline-candidates/ASSET-MEDUSA-001/20261128-tabletop-reach-proof/AM_Medusa_LungeAttack_CompactR2.fbx",
+      "candidateUEPackage": "art/pipeline-candidates/ASSET-MEDUSA-001/20261128-tabletop-reach-proof/ue-candidate/AM_Medusa_LungeAttack.uasset",
+      "gameTarget": "unreal/Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_LungeAttack.uasset",
+      "geometry": {
+        "scale": 1.5997201204299927,
+        "maxSourceRadiusUU": 36.887702195924206,
+        "maxCandidateRadiusUU": 33.35810638838583,
+        "sampleRateHz": 96,
+        "sampleCount": 57,
+        "parameters": {
+          "wristHorizontalOffsetDegrees": 18.0,
+          "wristVerticalShiftPerHorizontalRetraction": 0.5,
+          "maximumElbowPoleRotationDegrees": 12.0,
+          "maximumUpperArmTwistDegrees": 0.0,
+          "maximumForearmTwistDegrees": -12.0,
+          "elbowEnvelopeLiftAtFrame7": 0.3
+        },
+        "maxBowAngleDegrees": 0.47146794808614617,
+        "maxBowAngleAtKeysDegrees": 0.0,
+        "maxGripMatrixDelta": 1.6927719116210938e-05,
+        "newStretchWarningEdges": 0,
+        "inputSHA256": {
+          "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+          "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SM_Medusa_H2LD_Base.fbx": "9c776780ae1b9df1cd5ee025cb3b6f309367cc557301053bd0b38fe98667a133",
+          "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2anim/export/AM_Medusa_LungeAttack.fbx": "cfc3daeb6867f6a2bab8b1a7028b25fbf31a484afa64fcac09c42b6e1bdabba5"
+        },
+        "quarterFrameSamples": [
+          {
+            "frame": 0.0,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.9141387939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4925667384242556
+          },
+          {
+            "frame": 0.25,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.3039021701262829,
+            "gripMatrixDelta": 4.887580871582031e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4614266557388834
+          },
+          {
+            "frame": 0.5,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.4054175642128899,
+            "gripMatrixDelta": 5.4836273193359375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.42403778654060265
+          },
+          {
+            "frame": 0.75,
+            "sourceRadiusUU": 33.5879632000445,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.3013157162258166,
+            "gripMatrixDelta": 5.4836273193359375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.35419773916461883
+          },
+          {
+            "frame": 1.0,
+            "sourceRadiusUU": 34.49994052116347,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 5.9604644775390625e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.2828061388940874
+          },
+          {
+            "frame": 1.25,
+            "sourceRadiusUU": 35.11207332273556,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.34034837970258824,
+            "gripMatrixDelta": 5.125999450683594e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.25067615390350123
+          },
+          {
+            "frame": 1.5,
+            "sourceRadiusUU": 35.602092944690526,
+            "radiusUU": 33.35810638838583,
+            "bowAngleDegrees": 0.45283876720749505,
+            "gripMatrixDelta": 5.4836273193359375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.21855790200725222
+          },
+          {
+            "frame": 1.75,
+            "sourceRadiusUU": 35.960465999716035,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.3380409230214611,
+            "gripMatrixDelta": 7.62939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1867857139484092
+          },
+          {
+            "frame": 2.0,
+            "sourceRadiusUU": 36.18093469666601,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.9141387939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15564926297313142
+          },
+          {
+            "frame": 2.25,
+            "sourceRadiusUU": 36.32889924492344,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 8.463859558105469e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.14705067349321482
+          },
+          {
+            "frame": 2.5,
+            "sourceRadiusUU": 36.451341524229775,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.616115570068359e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1384465455759124
+          },
+          {
+            "frame": 2.75,
+            "sourceRadiusUU": 36.564271339608034,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.152557373046875e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.12983305479491136
+          },
+          {
+            "frame": 3.0,
+            "sourceRadiusUU": 36.658684743455225,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 4.0531158447265625e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.12120873964984963
+          },
+          {
+            "frame": 3.25,
+            "sourceRadiusUU": 36.29351389849984,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.23406786145283956,
+            "gripMatrixDelta": 8.702278137207031e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.12960621893907603
+          },
+          {
+            "frame": 3.5,
+            "sourceRadiusUU": 35.92387631481209,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.31403502256426125,
+            "gripMatrixDelta": 1.1324882507324219e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.13838125228880982
+          },
+          {
+            "frame": 3.75,
+            "sourceRadiusUU": 35.55678384123886,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.23406786145283956,
+            "gripMatrixDelta": 9.298324584960938e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.14748119746548655
+          },
+          {
+            "frame": 4.0,
+            "sourceRadiusUU": 35.17884498806898,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.748603820800781e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15687229223293325
+          },
+          {
+            "frame": 4.25,
+            "sourceRadiusUU": 34.8520969112309,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.25944302807564185,
+            "gripMatrixDelta": 4.649162292480469e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1574416138355087
+          },
+          {
+            "frame": 4.5,
+            "sourceRadiusUU": 34.5026382858352,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.3494259412333732,
+            "gripMatrixDelta": 6.556510925292969e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15796940394737752
+          },
+          {
+            "frame": 4.75,
+            "sourceRadiusUU": 34.13212720438936,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.2624424682970559,
+            "gripMatrixDelta": 9.059906005859375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15845465391561903
+          },
+          {
+            "frame": 5.0,
+            "sourceRadiusUU": 33.74247102741512,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 1.537799835205078e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15889166809996697
+          },
+          {
+            "frame": 5.25,
+            "sourceRadiusUU": 33.7603286346898,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 1.6927719116210938e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1566416201575599
+          },
+          {
+            "frame": 5.5,
+            "sourceRadiusUU": 33.77808129285944,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 1.2278556823730469e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15438127801380147
+          },
+          {
+            "frame": 5.75,
+            "sourceRadiusUU": 33.79572688880885,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 5.9604644775390625e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15210302007936977
+          },
+          {
+            "frame": 6.0,
+            "sourceRadiusUU": 33.81327413721409,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 1.1682510375976562e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.14981694465966955
+          },
+          {
+            "frame": 6.25,
+            "sourceRadiusUU": 33.83208853143718,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 9.775161743164062e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15446653438719649
+          },
+          {
+            "frame": 6.5,
+            "sourceRadiusUU": 33.850947817845416,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 5.185604095458984e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.15872987453481507
+          },
+          {
+            "frame": 6.75,
+            "sourceRadiusUU": 33.869839460043615,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 4.649162292480469e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.16257411258880627
+          },
+          {
+            "frame": 7.0,
+            "sourceRadiusUU": 33.888760635359176,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.62939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1659963366642363
+          },
+          {
+            "frame": 7.25,
+            "sourceRadiusUU": 34.4373758213882,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.35165871940087984,
+            "gripMatrixDelta": 8.106231689453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.1429429595678442
+          },
+          {
+            "frame": 7.5,
+            "sourceRadiusUU": 34.97294717312692,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.47146794808614617,
+            "gripMatrixDelta": 5.0067901611328125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.12042472288937628
+          },
+          {
+            "frame": 7.75,
+            "sourceRadiusUU": 35.4948890179936,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.356082280744668,
+            "gripMatrixDelta": 6.0498714447021484e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.09856724580735277
+          },
+          {
+            "frame": 8.0,
+            "sourceRadiusUU": 36.00269072480909,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 9.98377799987793e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.0774660042621036
+          },
+          {
+            "frame": 8.25,
+            "sourceRadiusUU": 36.16863920414516,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 5.21540641784668e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.06978391511027188
+          },
+          {
+            "frame": 8.5,
+            "sourceRadiusUU": 36.304529207212354,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.033348083496094e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.061975163502420993
+          },
+          {
+            "frame": 8.75,
+            "sourceRadiusUU": 36.42107819075938,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 9.059906005859375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.05394991543280725
+          },
+          {
+            "frame": 9.0,
+            "sourceRadiusUU": 36.501771179840034,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.748603820800781e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.04458302885366583
+          },
+          {
+            "frame": 9.25,
+            "sourceRadiusUU": 36.77858373453411,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.12511451142200766,
+            "gripMatrixDelta": 8.463859558105469e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.06531220260712889
+          },
+          {
+            "frame": 9.5,
+            "sourceRadiusUU": 36.887702195924206,
+            "radiusUU": 33.28925197768492,
+            "bowAngleDegrees": 0.16785874238244658,
+            "gripMatrixDelta": 6.9141387939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.08625533741657199
+          },
+          {
+            "frame": 9.75,
+            "sourceRadiusUU": 36.83268829959803,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.11869405356091633,
+            "gripMatrixDelta": 7.271766662597656e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.10737350524088485
+          },
+          {
+            "frame": 10.0,
+            "sourceRadiusUU": 36.621833640270665,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.67572021484375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.12861852166791293
+          },
+          {
+            "frame": 10.25,
+            "sourceRadiusUU": 36.41388238449412,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.07912936237050427,
+            "gripMatrixDelta": 8.821487426757812e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.17616055082538
+          },
+          {
+            "frame": 10.5,
+            "sourceRadiusUU": 36.134625098116835,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.09691328732904647,
+            "gripMatrixDelta": 7.331371307373047e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.223227564541145
+          },
+          {
+            "frame": 10.75,
+            "sourceRadiusUU": 35.787858510454434,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.06852804166478502,
+            "gripMatrixDelta": 6.67572021484375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.2441978449097334
+          },
+          {
+            "frame": 11.0,
+            "sourceRadiusUU": 35.378715803985585,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.198883056640625e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.25433007603676894
+          },
+          {
+            "frame": 11.25,
+            "sourceRadiusUU": 35.0449396333743,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.20935665058234332,
+            "gripMatrixDelta": 1.0013580322265625e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.3064268362417331
+          },
+          {
+            "frame": 11.5,
+            "sourceRadiusUU": 34.697474003459206,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.2825484107794578,
+            "gripMatrixDelta": 3.814697265625e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.34837718012293306
+          },
+          {
+            "frame": 11.75,
+            "sourceRadiusUU": 34.33691672666212,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.20935665058234332,
+            "gripMatrixDelta": 8.106231689453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.3915341602185971
+          },
+          {
+            "frame": 12.0,
+            "sourceRadiusUU": 33.96396527753157,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 1.1205673217773438e-05,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4309774622892137
+          },
+          {
+            "frame": 12.25,
+            "sourceRadiusUU": 33.531489859408794,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.055952909680744456,
+            "gripMatrixDelta": 7.867813110351562e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.42509829966938184
+          },
+          {
+            "frame": 12.5,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.06852804166478502,
+            "gripMatrixDelta": 4.76837158203125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4053827499108204
+          },
+          {
+            "frame": 12.75,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.03956468118525214,
+            "gripMatrixDelta": 7.3909759521484375e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.3704157679675596
+          },
+          {
+            "frame": 13.0,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 8.344650268554688e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.3167437743420787
+          },
+          {
+            "frame": 13.25,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 8.106231689453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.3631837670498561
+          },
+          {
+            "frame": 13.5,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 6.9141387939453125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4085258891359583
+          },
+          {
+            "frame": 13.75,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 4.291534423828125e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4520722472539691
+          },
+          {
+            "frame": 14.0,
+            "sourceRadiusUU": 33.27417984792506,
+            "radiusUU": 33.27417984792506,
+            "bowAngleDegrees": 0.0,
+            "gripMatrixDelta": 7.867813110351562e-06,
+            "warn": 0,
+            "fail": 0,
+            "addedWarn": 0,
+            "addedFail": 0,
+            "worstNewExcessCm": 0.0,
+            "leastWarnMarginCm": 0.4925656028432515
+          }
+        ]
+      },
+      "contactCheck": {
+        "validator": "tools/tripo-pipeline/anim/clip_contact_check.py",
+        "result": "pass",
+        "failures": [],
+        "checks": [
+          {
+            "check": "foot_slide_L",
+            "status": "pass",
+            "max_of_height": 0.000222,
+            "frame": 5,
+            "pinned_frames": 15,
+            "tol": 0.005,
+            "foot_vertices": 844
+          },
+          {
+            "check": "foot_slide_R",
+            "status": "pass",
+            "max_of_height": 0.000141,
+            "frame": 5,
+            "pinned_frames": 15,
+            "tol": 0.005,
+            "foot_vertices": 893
+          },
+          {
+            "check": "weapon_body",
+            "status": "pass",
+            "soft_violations": [],
+            "soft_frames": 0,
+            "rest_pairs": 0,
+            "rest_bones": {},
+            "max_pairs": 0,
+            "frame": 0,
+            "body_bones": {},
+            "violations": [],
+            "violating_frames": 0,
+            "excluded_grip_bones": [
+              "arm_lower.L",
+              "hand.L"
+            ]
+          },
+          {
+            "check": "limb_body_L",
+            "status": "pass",
+            "rest_regions": {},
+            "max_pairs": 0,
+            "frame": 0,
+            "regions": {},
+            "new_region_frames": 0,
+            "pair_violations": [],
+            "soft_violations": [],
+            "wings": false,
+            "level": "fail"
+          },
+          {
+            "check": "limb_body_R",
+            "status": "pass",
+            "rest_regions": {
+              "spine": 248
+            },
+            "max_pairs": 248,
+            "frame": 0,
+            "regions": {
+              "spine": 248
+            },
+            "new_region_frames": 0,
+            "pair_violations": [],
+            "soft_violations": [],
+            "wings": false,
+            "level": "fail"
+          },
+          {
+            "check": "skin_weight_bleed",
+            "status": "info",
+            "frames": [],
+            "frame": 0,
+            "max_bleed_fail_edges": 0,
+            "bleed_vertices": 0,
+            "bleed_regions": {},
+            "radius_of_height": 0.1,
+            "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+          },
+          {
+            "check": "skin_stretch",
+            "status": "warn",
+            "fail_frames": [],
+            "torn_frames": [],
+            "warn_frames": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "frame": 8,
+            "visible_torn_edges": 0,
+            "visible_regions": {},
+            "visible_xyz_cm": [],
+            "fail_edges": 0,
+            "fail_regions": {},
+            "fail_z_of_height": null,
+            "warn_edges": 19,
+            "warn_regions": {
+              "arm_lower.R|arm_upper.R": 10,
+              "head|spine": 8,
+              "spine|spine": 1
+            },
+            "warn_z_of_height": 0.749,
+            "max_ratio": 7.821,
+            "max_growth_of_height": 0.06479,
+            "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+            "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+            "warn_rule": "ребро > 3× rest и > 1.0 % H"
+          },
+          {
+            "check": "weapon_tip",
+            "status": "info",
+            "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+          },
+          {
+            "check": "weapon_below_base_top_outside",
+            "status": "pass",
+            "max_of_height": 0.0,
+            "frame": 0,
+            "tol": 0.002,
+            "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки"
+          },
+          {
+            "check": "below_base_top",
+            "status": "pass",
+            "rest_penetration_of_height": 0.0,
+            "max_penetration_of_height": 0.000433,
+            "frame": 5,
+            "worst_bone": "foot.L",
+            "tol": 0.002,
+            "base_top_cm": 5.764,
+            "base_radius_cm": 14.702,
+            "base_top_max_vertex_cm": 5.924
+          },
+          {
+            "check": "hem_below_base_top",
+            "status": "pass",
+            "rest_penetration_of_height": 0.000234,
+            "max_penetration_of_height": 0.00201,
+            "frame": 5,
+            "warn_above": 0.002234,
+            "fail_above": 0.015,
+            "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+          },
+          {
+            "check": "below_ground",
+            "status": "pass",
+            "max_of_height": 0.0,
+            "frame": 0
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "note": "не петля (oneshot)"
+          }
+        ],
+        "worstSkinStretchFrame": 8,
+        "maxWarnings": {
+          "edges": 19,
+          "bleed_edges": 0,
+          "visible_edges": 0,
+          "visible_regions": {},
+          "visible_xyz_cm": [],
+          "regions": {
+            "arm_lower.R|arm_upper.R": 10,
+            "head|spine": 8,
+            "spine|spine": 1
+          },
+          "z_of_height": 0.749
+        },
+        "maxNewOverlap": 0,
+        "prevIterationMaxWarningEdges": 30,
+        "originalMaxWarningEdges": 19
+      },
+      "ueReadback": {
+        "objectPath": "/Game/PipelineCandidates/Medusa/H2Anim/AM_Medusa_LungeAttack.AM_Medusa_LungeAttack",
+        "installedOriginalSHA256": "dd766276221f4cbdb2bc1137abc0440c3bfb7852b3f5c96d17d76f1e0b38fb4b",
+        "candidateFBXSHA256": "12c7fb4e509c447c35e8a2f8804e524012a792afe0b96c1d7b4289f63b7e0730",
+        "privatePackageSHA256": "fc1c763608509c787d2bc8d6f1cc9678526e5a8345d8d76e85a468ffd3806b38",
+        "contactFrame": 8,
+        "contactSeconds": 0.3333333432674408,
+        "keyCount": 15,
+        "durationSeconds": 0.5833333134651184,
+        "metadata": {
+          "properties": {
+            "force_root_lock": true,
+            "enable_root_motion": false,
+            "rate_scale": 1.0,
+            "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+            "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings",
+            "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton"
+          },
+          "notifies": [
+            {
+              "name": "Contact",
+              "triggerSeconds": 0.3333333432674408,
+              "class": "S08ContactAnimNotify"
+            }
+          ],
+          "notifyTracks": [
+            "1",
+            "Contact"
+          ]
+        },
+        "preservedPoseMaxDelta": {
+          "translationUU": 1.4088285715484481e-05,
+          "rotationDegrees": 0.00017194585789490283,
+          "scale": 6.769788858220462e-07
+        },
+        "contactPoseDelta": {
+          "root": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "SKEL_UM_Humanoid": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "hips": {
+            "translationUU": 1.9073486328125042e-06,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "spine": {
+            "translationUU": 3.81469726562508e-06,
+            "rotationDegrees": 2.4148365394514667e-06,
+            "scale": 0.0
+          },
+          "head": {
+            "translationUU": 1.1422459264070843e-07,
+            "rotationDegrees": 1.9318692315611754e-05,
+            "scale": 0.0
+          },
+          "foot_L": {
+            "translationUU": 6.747735364579886e-06,
+            "rotationDegrees": 1.145457546249854e-05,
+            "scale": 2.1490759215468898e-07
+          },
+          "foot_R": {
+            "translationUU": 8.385196665537354e-06,
+            "rotationDegrees": 8.365239156607494e-06,
+            "scale": 1.9768475996492322e-07
+          },
+          "arm_upper_L": {
+            "translationUU": 4.964449823464233e-07,
+            "rotationDegrees": 5.461217648185201,
+            "scale": 1.4600096599955427e-07
+          },
+          "arm_lower_L": {
+            "translationUU": 0.6563278031040187,
+            "rotationDegrees": 38.99077969572302,
+            "scale": 3.816558884762911e-07
+          },
+          "hand_L": {
+            "translationUU": 2.2581760111015603,
+            "rotationDegrees": 0.0001333637068786906,
+            "scale": 3.5262574265575445e-07
+          },
+          "arm_upper_R": {
+            "translationUU": 2.5973780051088044e-07,
+            "rotationDegrees": 1.5742808176163252e-05,
+            "scale": 2.9200193199910854e-07
+          },
+          "arm_lower_R": {
+            "translationUU": 1.1584088938788638e-06,
+            "rotationDegrees": 2.4087918828135828e-05,
+            "scale": 6.769788858220462e-07
+          },
+          "hand_R": {
+            "translationUU": 3.2778215795767187e-06,
+            "rotationDegrees": 2.4148365394514708e-05,
+            "scale": 6.769788858220462e-07
+          },
+          "weapon_L": {
+            "translationUU": 2.258166955713837,
+            "rotationDegrees": 0.0001403204974591449,
+            "scale": 3.5262572884383594e-07
+          },
+          "local_grip": {
+            "translationUU": 8.588816546561952e-06,
+            "rotationDegrees": 1.9839906680179257e-05,
+            "scale": 0.0
+          }
+        }
+      },
+      "boards": {
+        "marmoreal": {
+          "validatedCandidatePackageSHA256": "fc1c763608509c787d2bc8d6f1cc9678526e5a8345d8d76e85a468ffd3806b38",
+          "fixture": "S08BenchMarmoreal-TabletopMetalPilot.json",
+          "fixtureSHA256": "7d7f9169376cd37e963c038794516e82f74c5ea886d563a52db20ce66147c19f",
+          "clientExit": "exit=0 seconds=52",
+          "skipOptionalSdkSetup": false,
+          "gameplayTraceSHA256": "9aca1503619ff4bdd35ab357a6b90a18a06cbf6022f7266cb0b4e3bb8b3a8510",
+          "gameplayModelTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "sceneTrace": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalPilot.json board=7x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+          "poseTrace": [
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=8 t=0.333 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=10 t=0.417 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+          ],
+          "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "K2FigureRectXYWH": {
+            "0": [
+              872,
+              398,
+              175,
+              244
+            ],
+            "8": [
+              872,
+              398,
+              175,
+              244
+            ],
+            "10": [
+              872,
+              398,
+              175,
+              244
+            ],
+            "14": [
+              872,
+              398,
+              175,
+              244
+            ]
+          },
+          "nativePngSHA256": {
+            "bench-K1-LungeAttack-f00-1920x1080.png": "a72aeb6fdddcb6bfe517d02208bc84837c74b571ad431d5f6d7bb4277137ee74",
+            "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "17583045a248beaa412e8574d10f29bb8d058e650b9e9c3ca95cea3b0ad00789",
+            "bench-K1-LungeAttack-f08-1920x1080.png": "f8a7afe3314819f85ebb7a2ac26e11d8a3abfa252435ce00c17889a17077392b",
+            "bench-K2x1.6-LungeAttack-f08-1920x1080.png": "f74fc3097ed6069134cddb850d2acc926dbec76ad22143e871caf05ced7a9f1f",
+            "bench-K1-LungeAttack-f10-1920x1080.png": "1c58cc79b2165fcac60dc745af9acf9ab03e955d70b3fbcd4d0b190826b20821",
+            "bench-K2x1.6-LungeAttack-f10-1920x1080.png": "1489bb446e650e9bc66b07e6bdfd8c3c4e4821faf9507493a100da6b3de92831",
+            "bench-K1-LungeAttack-f14-1920x1080.png": "4a6915787faaa098259d69061d1efd024fc33b4eb3e0bda0d66bfdcc2e09a36d",
+            "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "551294b1788c28f2519cc7246e9c2aa0e19c7b2a3315891756a2f22c3c97bcb1"
+          },
+          "review": {
+            "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-LungeAttack-contact-marmoreal.jpg",
+            "sha256": "9feaf2357cc2b4b893c678e9f8e5374d5383dfcd585c2d5bfd54a3b9c7e621ba"
+          }
+        },
+        "sarpedon": {
+          "validatedCandidatePackageSHA256": "fc1c763608509c787d2bc8d6f1cc9678526e5a8345d8d76e85a468ffd3806b38",
+          "fixture": "S08BenchSarpedon-TabletopMetalPilot.json",
+          "fixtureSHA256": "19151d490fdde2d59ba91b6eb09ee0809d386e38a52ffb16f3cc95fcd87ee9d6",
+          "clientExit": "exit=0 seconds=56",
+          "skipOptionalSdkSetup": true,
+          "gameplayTraceSHA256": "e03059aebba18b3a8fca0d5c08f9b108ebe0a0d5cf4039e3915d154412995fcc",
+          "gameplayModelTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "sceneTrace": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalPilot.json board=9x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+          "poseTrace": [
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=8 t=0.333 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=10 t=0.417 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+          ],
+          "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "K2FigureRectXYWH": {
+            "0": [
+              869,
+              395,
+              182,
+              249
+            ],
+            "8": [
+              869,
+              395,
+              182,
+              249
+            ],
+            "10": [
+              869,
+              395,
+              182,
+              249
+            ],
+            "14": [
+              869,
+              395,
+              182,
+              249
+            ]
+          },
+          "nativePngSHA256": {
+            "bench-K1-LungeAttack-f00-1920x1080.png": "235bd86d4914fb3089548e13d4125f44dbb60f3f6d871838e525fe8457731d71",
+            "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "179d3773ce995e541b0783b98d2209159581a85bb0c7f8d40fa2aad4ccf34b5c",
+            "bench-K1-LungeAttack-f08-1920x1080.png": "d0c0a4421a15d741fd3a2b7db55199d67df93db456ae31e988952b5550e2ad87",
+            "bench-K2x1.6-LungeAttack-f08-1920x1080.png": "ae713fb907c515e89d1aa7dee2816152fc01e4ce046934cb23a576a6304174ad",
+            "bench-K1-LungeAttack-f10-1920x1080.png": "1269c8454d6493e07a5a909527de6c7a1632816aac3bf21661ab58f2cab3eef4",
+            "bench-K2x1.6-LungeAttack-f10-1920x1080.png": "3200605ea1eb5f2c7c76eb8ae6da67ebb0c05f5a7bbe912aa51e3fd7e078e88b",
+            "bench-K1-LungeAttack-f14-1920x1080.png": "dc0fb27628a398112722c6394b63b1685157f69124fff067ebd913027776833f",
+            "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "b86d4f1ec786b66cf4e69f2d100ade0baf22202182ae7fef7fe01290eeb6310c"
+          },
+          "review": {
+            "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-LungeAttack-contact-sarpedon.jpg",
+            "sha256": "dfb952b5a831d5296b2b146716a6fa0973f48982728aec57d2fd487cfa214a08"
+          }
+        }
+      }
+    },
+    "Beowulf": {
+      "candidateFBX": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-lunge-fit-proof/AM_Beowulf_LungeAttack_TabletopFitProbe.fbx",
+      "candidateUEPackage": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-lunge-fit-proof/ue-candidate/AM_Beowulf_LungeAttack.uasset",
+      "gameTarget": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.uasset",
+      "geometry": {
+        "scale": 1.5999817848205566,
+        "maxSourceRadiusUU": 40.266486741576045,
+        "maxCandidateRadiusUU": 33.453190168717256,
+        "sampleRateHz": 192,
+        "sampleCount": 113,
+        "originalOverLimit": 66,
+        "candidateOverLimit": 0,
+        "candidatePeakTime24fps": 6.125,
+        "curveAudit": {
+          "onlyChangedKeys": {
+            "arm_upper.L/Z": {
+              "5": -3.0,
+              "6": -8.0,
+              "7": -11.200000762939453,
+              "8": -13.0,
+              "9": -12.099998474121094,
+              "10": -5.799999237060547,
+              "11": -1.7999992370605469
+            },
+            "hand.R/Y": {
+              "1": -0.5,
+              "2": -1.7000007629394531,
+              "3": -8.499999821186066,
+              "4": -12.600000143051147,
+              "5": -4.5,
+              "6": -10.799999952316284,
+              "10": -0.5
+            },
+            "hand.R/Z": {
+              "8": -10.999999046325684,
+              "9": -11.0
+            }
+          },
+          "otherParsedFbxDataPreserved": true
+        },
+        "sourceFbxSHA256": "01e689d072cb55bb529eb4bfc361b312f01ae0f0706d6368c15b62baebf91013",
+        "sourceBodySHA256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a",
+        "sourceContactRadiusUU": 36.23857075401036,
+        "candidateContactRadiusUU": 33.27962246746846,
+        "contactRightChainDelta": 0.0,
+        "contactSwordDirectionDeltaDegrees": 0.0,
+        "sampledRadiiUU": [
+          {
+            "frame": 0.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.125,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.25,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.375,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.5,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.625,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.75,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 0.875,
+            "source": 33.403672419390894,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.0,
+            "source": 33.582958511664955,
+            "candidate": 33.398512066366195
+          },
+          {
+            "frame": 1.125,
+            "source": 33.557176787967975,
+            "candidate": 33.313881783264904
+          },
+          {
+            "frame": 1.25,
+            "source": 33.54300566457842,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.375,
+            "source": 33.54066330840446,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.5,
+            "source": 33.550305868362436,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.625,
+            "source": 33.57209880471408,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.75,
+            "source": 33.60615376919209,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 1.875,
+            "source": 33.652551066137754,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.0,
+            "source": 33.71135630337586,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.125,
+            "source": 33.677732260693745,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.25,
+            "source": 33.80816227815004,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.375,
+            "source": 34.105539772190774,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.5,
+            "source": 34.566360221609095,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.625,
+            "source": 35.181056253060184,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.75,
+            "source": 35.93485701464411,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 2.875,
+            "source": 36.8089746482471,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.0,
+            "source": 37.78193488053043,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.125,
+            "source": 38.04645914812314,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.25,
+            "source": 38.3265822734714,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.375,
+            "source": 38.62115633290293,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.5,
+            "source": 38.92894495914622,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.625,
+            "source": 39.24867872889804,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.75,
+            "source": 39.57904645945514,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 3.875,
+            "source": 39.918768251279765,
+            "candidate": 33.300696880584795
+          },
+          {
+            "frame": 4.0,
+            "source": 40.266486741576045,
+            "candidate": 33.38437230096717
+          },
+          {
+            "frame": 4.125,
+            "source": 38.600194935111546,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.25,
+            "source": 36.958449713573984,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.375,
+            "source": 35.395073112897144,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.5,
+            "source": 33.965092297230456,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.625,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.75,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 4.875,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.125,
+            "source": 33.41279801972543,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.25,
+            "source": 33.736515326941586,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.375,
+            "source": 34.04766318330007,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.5,
+            "source": 34.34489116647075,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.625,
+            "source": 34.62666965688554,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.75,
+            "source": 35.10223451228167,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 5.875,
+            "source": 35.969319289505286,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.0,
+            "source": 36.548618026881456,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.125,
+            "source": 36.5678256378929,
+            "candidate": 33.453190168717256
+          },
+          {
+            "frame": 6.25,
+            "source": 36.32908023840398,
+            "candidate": 33.452489874914534
+          },
+          {
+            "frame": 6.375,
+            "source": 35.8065009470067,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.5,
+            "source": 35.85191889729604,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.625,
+            "source": 35.95624355903356,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.75,
+            "source": 36.055620433810795,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 6.875,
+            "source": 36.14981299063395,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 7.0,
+            "source": 36.23857075401036,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 7.125,
+            "source": 36.22220680935216,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 7.25,
+            "source": 36.20573061140899,
+            "candidate": 33.28660266412227
+          },
+          {
+            "frame": 7.375,
+            "source": 36.1891413740834,
+            "candidate": 33.335724738826094
+          },
+          {
+            "frame": 7.5,
+            "source": 36.17243637881716,
+            "candidate": 33.359097599606415
+          },
+          {
+            "frame": 7.625,
+            "source": 36.155633105349764,
+            "candidate": 33.3731256536618
+          },
+          {
+            "frame": 7.75,
+            "source": 36.13870718153269,
+            "candidate": 33.372424399627164
+          },
+          {
+            "frame": 7.875,
+            "source": 36.1216800318667,
+            "candidate": 33.34915268858592
+          },
+          {
+            "frame": 8.0,
+            "source": 36.10453769742183,
+            "candidate": 33.30420718428851
+          },
+          {
+            "frame": 8.125,
+            "source": 36.05314976114254,
+            "candidate": 33.33263831456455
+          },
+          {
+            "frame": 8.25,
+            "source": 36.00151751892213,
+            "candidate": 33.35582047288615
+          },
+          {
+            "frame": 8.375,
+            "source": 35.94963434038673,
+            "candidate": 33.37396128928747
+          },
+          {
+            "frame": 8.5,
+            "source": 35.89750766405267,
+            "candidate": 33.38725989334569
+          },
+          {
+            "frame": 8.625,
+            "source": 35.845138441699966,
+            "candidate": 33.39597719119687
+          },
+          {
+            "frame": 8.75,
+            "source": 35.79252189504636,
+            "candidate": 33.40036514516931
+          },
+          {
+            "frame": 8.875,
+            "source": 35.73966225822247,
+            "candidate": 33.404880067817885
+          },
+          {
+            "frame": 9.0,
+            "source": 35.68656907122424,
+            "candidate": 33.41338532218144
+          },
+          {
+            "frame": 9.125,
+            "source": 35.54332030389646,
+            "candidate": 33.402692053846195
+          },
+          {
+            "frame": 9.25,
+            "source": 35.39817690207798,
+            "candidate": 33.34223482549641
+          },
+          {
+            "frame": 9.375,
+            "source": 35.25114441819953,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 9.5,
+            "source": 35.10224887568343,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 9.625,
+            "source": 34.954401563923646,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 9.75,
+            "source": 34.828177882630456,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 9.875,
+            "source": 34.70005434331055,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.0,
+            "source": 34.57003765904645,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.125,
+            "source": 34.3830505224839,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.25,
+            "source": 34.19115815400279,
+            "candidate": 33.43461484846039
+          },
+          {
+            "frame": 10.375,
+            "source": 33.99440600172534,
+            "candidate": 33.430064931692506
+          },
+          {
+            "frame": 10.5,
+            "source": 33.79285161798164,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.625,
+            "source": 33.586547009755506,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.75,
+            "source": 33.37556977802424,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 10.875,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.125,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.25,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.375,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.5,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.625,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.75,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 11.875,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.125,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.25,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.375,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.5,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.625,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.75,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 12.875,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.125,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.25,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.375,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.5,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.625,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.75,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 13.875,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          },
+          {
+            "frame": 14.0,
+            "source": 33.27962246746846,
+            "candidate": 33.27962246746846
+          }
+        ]
+      },
+      "contactCheck": {
+        "validator": "tools/tripo-pipeline/anim/clip_contact_check.py",
+        "result": "pass",
+        "failures": [],
+        "checks": [
+          {
+            "check": "foot_slide_L",
+            "status": "pass",
+            "max_of_height": 0.001996,
+            "frame": 7,
+            "pinned_frames": 15,
+            "tol": 0.005,
+            "foot_vertices": 352
+          },
+          {
+            "check": "foot_slide_R",
+            "status": "pass",
+            "max_of_height": 0.001055,
+            "frame": 7,
+            "pinned_frames": 15,
+            "tol": 0.005,
+            "foot_vertices": 364
+          },
+          {
+            "check": "weapon_body",
+            "status": "pass",
+            "soft_violations": [],
+            "soft_frames": 0,
+            "rest_pairs": 0,
+            "rest_bones": {},
+            "max_pairs": 0,
+            "frame": 0,
+            "body_bones": {},
+            "violations": [],
+            "violating_frames": 0,
+            "excluded_grip_bones": [
+              "arm_lower.R",
+              "hand.R"
+            ],
+            "parts": [
+              {
+                "part": "SK_Beowulf_H2_Sword",
+                "kind": "mesh",
+                "triangles": 1399
+              },
+              {
+                "part": "weapon.R",
+                "kind": "body_bone",
+                "bone": "weapon.R",
+                "islands": false,
+                "triangles": 499,
+                "vertices": 276,
+                "excluded_attach_bones": [
+                  "weapon.R"
+                ]
+              },
+              {
+                "part": "arm_lower.L#islands",
+                "kind": "body_bone",
+                "bone": "arm_lower.L",
+                "islands": true,
+                "triangles": 2699,
+                "vertices": 1475,
+                "excluded_attach_bones": [
+                  "arm_lower.L",
+                  "hand.L"
+                ]
+              }
+            ],
+            "rest_parts_bones": {
+              "SK_Beowulf_H2_Sword": {},
+              "weapon.R": {},
+              "arm_lower.L#islands": {}
+            },
+            "parts_bones": {
+              "SK_Beowulf_H2_Sword": {},
+              "weapon.R": {},
+              "arm_lower.L#islands": {}
+            }
+          },
+          {
+            "check": "limb_body_L",
+            "status": "pass",
+            "rest_regions": {},
+            "max_pairs": 0,
+            "frame": 0,
+            "regions": {},
+            "new_region_frames": 0,
+            "pair_violations": [],
+            "soft_violations": [],
+            "wings": false,
+            "level": "fail"
+          },
+          {
+            "check": "limb_body_R",
+            "status": "pass",
+            "rest_regions": {},
+            "max_pairs": 0,
+            "frame": 0,
+            "regions": {},
+            "new_region_frames": 0,
+            "pair_violations": [],
+            "soft_violations": [],
+            "wings": false,
+            "level": "fail"
+          },
+          {
+            "check": "skin_weight_bleed",
+            "status": "info",
+            "frames": [],
+            "frame": 0,
+            "max_bleed_fail_edges": 0,
+            "bleed_vertices": 0,
+            "bleed_regions": {},
+            "radius_of_height": 0.1,
+            "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+          },
+          {
+            "check": "skin_stretch",
+            "status": "warn",
+            "fail_frames": [],
+            "torn_frames": [
+              7,
+              8,
+              9
+            ],
+            "warn_frames": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "frame": 9,
+            "visible_torn_edges": 0,
+            "visible_regions": {},
+            "visible_xyz_cm": [],
+            "fail_edges": 1,
+            "fail_regions": {},
+            "fail_z_of_height": 0.073,
+            "warn_edges": 8,
+            "warn_regions": {
+              "foot.L|leg_lower.L": 8
+            },
+            "warn_z_of_height": 0.072,
+            "max_ratio": 5.612,
+            "max_growth_of_height": 0.0396,
+            "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+            "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+            "warn_rule": "ребро > 3× rest и > 1.0 % H"
+          },
+          {
+            "check": "weapon_tip",
+            "status": "info",
+            "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+          },
+          {
+            "check": "weapon_below_base_top_outside",
+            "status": "pass",
+            "max_of_height": 0.0,
+            "frame": 0,
+            "tol": 0.002,
+            "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки",
+            "parts": [
+              "SK_Beowulf_H2_Sword",
+              "weapon.R",
+              "arm_lower.L#islands"
+            ]
+          },
+          {
+            "check": "below_base_top",
+            "status": "pass",
+            "rest_penetration_of_height": 0.00034,
+            "max_penetration_of_height": 0.00034,
+            "frame": 0,
+            "worst_bone": "foot.L",
+            "tol": 0.002,
+            "base_top_cm": 5.687,
+            "base_radius_cm": 14.7,
+            "base_top_max_vertex_cm": 6.0
+          },
+          {
+            "check": "hem_below_base_top",
+            "status": "pass",
+            "rest_penetration_of_height": 0.0,
+            "max_penetration_of_height": 0.0,
+            "frame": 0,
+            "warn_above": 0.002,
+            "fail_above": 0.015,
+            "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+          },
+          {
+            "check": "below_ground",
+            "status": "pass",
+            "max_of_height": 0.0,
+            "frame": 0
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "note": "не петля (oneshot)"
+          }
+        ],
+        "worstSkinStretchFrame": 6,
+        "maxWarnings": {
+          "edges": 8,
+          "bleed_edges": 0,
+          "visible_edges": 0,
+          "visible_regions": {},
+          "visible_xyz_cm": [],
+          "regions": {
+            "foot.L|leg_lower.L": 7,
+            "foot.R|leg_lower.R": 1
+          },
+          "z_of_height": 0.072
+        },
+        "maxNewOverlap": 0,
+        "rigValidator": {
+          "result": "pass",
+          "warnings": []
+        }
+      },
+      "ueReadback": {
+        "objectPath": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.AM_Beowulf_LungeAttack",
+        "installedOriginalSHA256": "b034500309418b340d4e7398680c41ce498cb200eeef0c76f7208b634fde74f2",
+        "candidateFBXSHA256": "42cce6aa3edcf19f701722fc8afc15900270ee393e32c0d221ceb93e4a5b24a9",
+        "privatePackageSHA256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc",
+        "contactFrame": 7,
+        "contactSeconds": 0.2916666567325592,
+        "keyCount": 15,
+        "durationSeconds": 0.5833333134651184,
+        "metadata": {
+          "properties": {
+            "force_root_lock": true,
+            "enable_root_motion": false,
+            "rate_scale": 1.0,
+            "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+            "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings",
+            "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton"
+          },
+          "notifies": [
+            {
+              "name": "Contact",
+              "triggerSeconds": 0.2916666567325592,
+              "class": "S08ContactAnimNotify"
+            }
+          ],
+          "notifyTracks": [
+            "1",
+            "Contact"
+          ]
+        },
+        "preservedPoseMaxDelta": {
+          "translationUU": 0.0,
+          "rotationDegrees": 2.4148365394514667e-06,
+          "scale": 0.0
+        },
+        "contactPoseDelta": {
+          "root": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "SKEL_UM_Humanoid": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "hips": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "spine": {
+            "translationUU": 0.0,
+            "rotationDegrees": 2.4148365394514667e-06,
+            "scale": 0.0
+          },
+          "head": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "foot_L": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "foot_R": {
+            "translationUU": 0.0,
+            "rotationDegrees": 1.7075472925031877e-06,
+            "scale": 0.0
+          },
+          "arm_upper_L": {
+            "translationUU": 0.0,
+            "rotationDegrees": 11.200016021734305,
+            "scale": 0.0
+          },
+          "arm_lower_L": {
+            "translationUU": 1.2200282873505504,
+            "rotationDegrees": 11.200014630424183,
+            "scale": 0.0
+          },
+          "hand_L": {
+            "translationUU": 1.9676915650178692,
+            "rotationDegrees": 11.200014630424183,
+            "scale": 0.0
+          },
+          "arm_upper_R": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "arm_lower_R": {
+            "translationUU": 0.0,
+            "rotationDegrees": 2.4148365394514667e-06,
+            "scale": 0.0
+          },
+          "hand_R": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "weapon_R": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          },
+          "local_grip": {
+            "translationUU": 0.0,
+            "rotationDegrees": 0.0,
+            "scale": 0.0
+          }
+        }
+      },
+      "boards": {
+        "marmoreal": {
+          "validatedCandidatePackageSHA256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc",
+          "fixture": "S08BenchMarmoreal-TabletopMetalBatch10.json",
+          "fixtureSHA256": "01399491927f8215e934ac9b680e38d76015901da57008545e98bbbcd1d979ef",
+          "clientExit": "exit=0 seconds=54",
+          "skipOptionalSdkSetup": true,
+          "gameplayTraceSHA256": "d102419fe89a9ae3f45373674d1dc76bec5dd6056b695d22b4905fbc3ac2d435",
+          "gameplayModelTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Beowulf hero=1 look=P1 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4 boundsTop=88.02 figureTop=88.00 budget=88.0",
+          "sceneTrace": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalBatch10.json board=7x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+          "poseTrace": [
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=6 t=0.250 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+          ],
+          "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "K2FigureRectXYWH": {
+            "0": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "6": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "7": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "14": [
+              857,
+              386,
+              206,
+              268
+            ]
+          },
+          "nativePngSHA256": {
+            "bench-K1-LungeAttack-f00-1920x1080.png": "fd4e48ea89fad0dae53123661d59983adad8c180d6f3829bf0b3ac079301c311",
+            "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "d14739cda1e02eaa8a0b594657b1583f8282fbb5144a2f48bd56dd1c026c14c1",
+            "bench-K1-LungeAttack-f06-1920x1080.png": "9632f67ade601741fd4ac915c53c2b4b519445f4525e9aeec266dcd10a9b0a43",
+            "bench-K2x1.6-LungeAttack-f06-1920x1080.png": "de8203693464082d8fe426e600f1f892411a43630f4fdef90f7f6b3133436d57",
+            "bench-K1-LungeAttack-f07-1920x1080.png": "f9bdc401d4432cacaf7e1a804eedcd01cf029e22ef866bbb8619c8afa2b99356",
+            "bench-K2x1.6-LungeAttack-f07-1920x1080.png": "fac0758374c45b73248c1f355ded9713adca9eabf6b4ae935d5df50cd513f800",
+            "bench-K1-LungeAttack-f14-1920x1080.png": "7d6feb32389fdfd31782b08a698e74dac6c6299b09a4355d5f2d270b2cdc26e9",
+            "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "63875d97610a4b72670ad1d5cd4df8b607266ab2be26fc17961549ee431e52b7"
+          },
+          "review": {
+            "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Beowulf-LungeAttack-contact-marmoreal.jpg",
+            "sha256": "76282b98726f059a57abe7e1625bdf324dd00ac9d5e38e8144e01d623462799b"
+          }
+        },
+        "sarpedon": {
+          "validatedCandidatePackageSHA256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc",
+          "fixture": "S08BenchSarpedon-TabletopMetalBatch10.json",
+          "fixtureSHA256": "7410c3faa7396ef0f05974be1564736b1d9ef9ead03c20e1e8c536642cdb0336",
+          "clientExit": "exit=0 seconds=54",
+          "skipOptionalSdkSetup": true,
+          "gameplayTraceSHA256": "fb6c33c271f7fcbfd41af210fcd03830101bf6803dcf180181aee5fb0a2152a2",
+          "gameplayModelTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Beowulf hero=1 look=P1 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4 boundsTop=88.02 figureTop=88.00 budget=88.0",
+          "sceneTrace": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalBatch10.json board=9x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+          "poseTrace": [
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=6 t=0.250 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "ARTPREVIEW clippose fighter=f-0-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+          ],
+          "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "K2FigureRectXYWH": {
+            "0": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "6": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "7": [
+              857,
+              386,
+              206,
+              268
+            ],
+            "14": [
+              857,
+              386,
+              206,
+              268
+            ]
+          },
+          "nativePngSHA256": {
+            "bench-K1-LungeAttack-f00-1920x1080.png": "0e12e01c79b3a0b9def7722d4ad4e99303257d535dddab9af6dc80a585584899",
+            "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "2261592906d00991ec474719147604e84bc42c93626805736eb722d72c462c94",
+            "bench-K1-LungeAttack-f06-1920x1080.png": "81283a022b7555792bbaa69af33dc88ecb27f9a3c788fe924fbee400427e553a",
+            "bench-K2x1.6-LungeAttack-f06-1920x1080.png": "cc8defbe09f57fc4b1dd3c89f7599d8d1e5d5d37cedb6b497038e3b8f6ec1d18",
+            "bench-K1-LungeAttack-f07-1920x1080.png": "413dac26d9934ec2ef694bba119d3ecd8384062d6202d48b02333f1f410b35a9",
+            "bench-K2x1.6-LungeAttack-f07-1920x1080.png": "64cb0add856d2ca1984485e6bad556a445d26a885d76ae41c1ec3cbd5b972ccd",
+            "bench-K1-LungeAttack-f14-1920x1080.png": "7d34d17fb8da9a043b4e975869461c33112c85369a5707e24d669003a6af3fc7",
+            "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "c59f4a14b99f6489c75735427ed9d68f0db92cbf8861b8e2fcc58a581e387549"
+          },
+          "review": {
+            "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Beowulf-LungeAttack-contact-sarpedon.jpg",
+            "sha256": "e55d5604270cf78baaf885d38c586b4bbc3f2822757db5efb1c7e87c3b7946b3"
+          }
+        }
+      }
+    }
+  }
+}

@@ -76,6 +76,8 @@ $script = (Resolve-Path 'tools/art/tabletop_metal/verify_genie_idle_ue.py').Path
 
 Покой Beowulf теперь также проверен на Marmoreal и Sarpedon в отдельной копии клиента. На каждой доске сняты K1 и K2 на кадрах 0 и 15 исходного и исправленного клипов. Трасса подтверждает штатный `AM_Beowulf_Idle`, командный ободок, масштаб 1,6000 и кадр 15 на 0,625 с. Все четыре клиента завершились штатно. Сохранён точный пакет, прошедший проверку. Установка в основную игру и проверка упакованного клиента ещё впереди. [Отчёт двух досок](beowulf-idle-board-check.json) · [Marmoreal](timing-samples/Beowulf-Idle-f15-marmoreal.jpg) · [Sarpedon](timing-samples/Beowulf-Idle-f15-sarpedon.jpg).
 
+У выпада Medusa новая поправка локтя убрала 11 дополнительных предупреждений о растяжении. При прежнем масштабе радиус уменьшился с 36,89 до 33,36 UU. У выпада Beowulf радиус уменьшился с 40,27 до 33,45 UU. На игровом кадре контакта щит убран ближе к корпусу, а поза меча и правой руки сохранена. После повторного открытия в UE 5.9 оба клипа сохранили `S08ContactAnimNotify` на штатных кадрах 8 и 7. Позы сняты на Marmoreal и Sarpedon в отдельной копии клиента. Пакеты сохранены для установки и приёмки в основной игре. [Замеры и проверка UE](lunge-fit-board-check.json) · [Medusa на Marmoreal](timing-samples/Medusa-LungeAttack-contact-marmoreal.jpg) · [Beowulf на Sarpedon](timing-samples/Beowulf-LungeAttack-contact-sarpedon.jpg).
+
 ## Передача в Unreal Assistant
 
 - По каждому победителю передать выбранный MP4, стартовый кадр, ключевые кадры и их таймкоды, ключи фигурки и скелета, точки опоры и хват. Поставить фазы движения ключами на целевом риге. Итоговый AnimSequence именуется по контракту AM_<Key>_<Clip>. [Библиотека анимаций](../../animation-library/README.md).
