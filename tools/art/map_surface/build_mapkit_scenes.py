@@ -495,7 +495,8 @@ def render_field(key, spec, out, manor):
     light("Key","AREA",(-300,-310,580),1750 if manor else 1930,srgb("D4DFFF" if manor else "ECF0DB"),(45,35,0),3.5)
     if manor:
         light("Library","AREA",(34,-178,245),1170,srgb("FFD198"),(54,-115,0),3)
-        light("Dining","AREA",(330,-159,213),1070,srgb("FFD8AC"),(310,-119,0),3)
+        light("Dining","AREA",(330,-159,230),960,srgb("FFD8AC"),(310,-119,0),3.25)
+        light("Stair landing","AREA",(79,-25,225),385,srgb("E9C8A9"),(88,45,0),2.5)
         light("Garden","AREA",(-428,201,240),690,srgb("91B9EF"),(-257,132,0),4)
     else:
         light("Canopy","AREA",(288,-181,490),1230,srgb("F8EAC8"),(84,-72,0),3)

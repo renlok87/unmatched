@@ -16,7 +16,8 @@ LIBRARY_ASSETS = {
     "baskerville-manor": (
         "GothicCabinet_01", "GothicCommode_01", "wooden_bookshelf_worn",
         "gothic_coffee_table", "Chandelier_03", "fancy_picture_frame_02", "large_iron_gate", "ArmChair_01",
-        "ClassicConsole_01", "arched_entry_door",
+        "ClassicConsole_01", "arched_entry_door", "sofa_03", "WoodenChair_01", "vintage_grandfather_clock_01",
+        "stone_garden_fountain",
     ),
     "sherwood-forest": (
         "tree_small_02", "fern_02", "shrub_02", "dead_tree_trunk_02", "tree_stump_01",
@@ -24,10 +25,22 @@ LIBRARY_ASSETS = {
         "rock_face_02", "grass_medium_02", "moss_01",
     ),
 }
-DOOR_ASSET = "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b"
-DOOR_DOWNLOAD = "https://files.innerscene.com/library/arch-arched-entry-door-1c4aca9b/0f76749c54d7e5e5bff1/arched-entry-door.glb"
+EMBEDDED_ASSETS = {
+    "arched_entry_door": (
+        "https://www.innerscene.com/tools/library/3d-parts/arch-arched-entry-door-1c4aca9b",
+        "https://files.innerscene.com/library/arch-arched-entry-door-1c4aca9b/0f76749c54d7e5e5bff1/arched-entry-door.glb",
+        "arched-entry-door.glb", "361f85640de25d441c04f5075694bbff", 991588,
+    ),
+    "stone_garden_fountain": (
+        "https://mint.gg/free-3d-models/stone-garden-fountain",
+        "https://cdn.mint.gg/owned-artifacts/27f47c5ad78a138bd48c16f0c6d3c4dab7b22b1e46e916f840cc876d43daf695",
+        "stone-garden-fountain.glb", "72908b4d01e6a821b9ca9d59d8d69c80", 4416480,
+    ),
+}
 ALPHA_MAPS = dict.fromkeys(("fern_02", "shrub_02", "grass_medium_02", "moss_01"), "Alpha")
 ALPHA_MAPS["tree_small_02"] = "leaves_alpha"
+ALPHA_MAPS["sofa_03"] = "opacity"
+ALPHA_MAPS["vintage_grandfather_clock_01"] = "Alpha"
 
 
 def request(url):
@@ -36,10 +49,10 @@ def request(url):
 
 def source_record(pair):
     slug, board = pair
-    if slug == "arched_entry_door":
-        file = Path(urlsplit(DOOR_DOWNLOAD).path).name
-        return slug, dict(board=board, asset=DOOR_ASSET, resolution="embedded", gltf=file,
-                          files={file: dict(url=DOOR_DOWNLOAD, md5="361f85640de25d441c04f5075694bbff", size=991588)})
+    if slug in EMBEDDED_ASSETS:
+        page, url, file, checksum, size = EMBEDDED_ASSETS[slug]
+        return slug, dict(board=board, asset=page, resolution="embedded", gltf=file,
+                          files={file: dict(url=url, md5=checksum, size=size)})
     with request(f"https://api.polyhaven.com/files/{slug}") as response:
         metadata = json.load(response)
     level = "1k" if slug in {"tree_small_02", "shrub_02", "fern_02", "grass_medium_02", "moss_01"} else "2k"
@@ -65,7 +78,10 @@ def acquire(item):
     slug, name, record = item
     path = LIBRARY / "source" / slug / name
     source_root = (LIBRARY / "source" / slug).resolve()
-    approved_url = record["url"] == DOOR_DOWNLOAD if slug == "arched_entry_door" else urlsplit(record["url"]).hostname == "dl.polyhaven.org"
+    if slug in EMBEDDED_ASSETS:
+        approved_url = record["url"] == EMBEDDED_ASSETS[slug][1]
+    else:
+        approved_url = urlsplit(record["url"]).hostname == "dl.polyhaven.org"
     if not path.resolve().is_relative_to(source_root) or not approved_url:
         raise ValueError(f"Unexpected source for {slug}/{name}")
     if path.is_file() and md5(path.read_bytes()).hexdigest() == record["md5"]:

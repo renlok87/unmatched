@@ -1,4 +1,4 @@
-"""Import verified board-scale Poly Haven meshes into the worktree's Unreal project."""
+"""Import verified board-scale CC0 meshes into the worktree's Unreal project."""
 
 from hashlib import sha256
 import json
@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "env_kit")]
 from fetch_mapkit_library import LIBRARY, ROOT
 from mapkit_library_data import asset_package
-from ue_import_mapkit_scenes import EAL, MEL, SCENE_CLOCK, custom_output, env, expression, save_animated
+from ue_import_mapkit_scenes import EAL, MEL, SCENE_CLOCK, custom_output, env, expression, fountain_water, save_animated
 
 EXPORT = LIBRARY / "export"
 TAG = "MapKitSceneSource"
@@ -61,6 +61,8 @@ def scalar_channel(mat, samples, kind, channel, factor, target, y):
 
 
 def material(folder, slug, spec):
+    if spec["slot"] == "PH_Fountain_Water":
+        return fountain_water()
     name = "M_" + re.sub(r"[^A-Za-z0-9_]+", "_", spec["label"])
     path = f"{folder}/{name}"
     revision = sha256(Path(__file__).read_bytes() + json.dumps(spec).encode()).hexdigest()

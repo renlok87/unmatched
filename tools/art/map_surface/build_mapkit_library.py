@@ -1,8 +1,8 @@
-"""Prepare the selected Poly Haven models with board-scale pivots for Blender and Unreal."""
+"""Prepare the selected CC0 models with board-scale pivots for Blender and Unreal."""
 
 from hashlib import sha256
 import json
-from math import radians
+from math import cos, radians, sin, tau
 from pathlib import Path
 from random import Random
 import struct
@@ -57,7 +57,8 @@ def get_materials(doc, alpha=None):
     result = {}
     for index, scene_mat in enumerate(doc["materials"]):
         pbr = scene_mat.get("pbrMetallicRoughness", {})
-        crystal = scene_mat["name"] == "Chandelier_03_glass"
+        name = scene_mat.get("name") or f"Material_{index}"
+        crystal = name == "Chandelier_03_glass"
         masks = scene_mat.get("alphaMode") in {"MASK", "BLEND"} and not crystal
         textures = {}
         for kind, data in (("BC", pbr.get("baseColorTexture")), ("N", scene_mat.get("normalTexture")),
@@ -66,8 +67,8 @@ def get_materials(doc, alpha=None):
                 textures[kind] = texture_info(doc, data)
         if masks and alpha:
             textures["A"] = {**textures["BC"], "uri": alpha}
-        result[scene_mat["name"]] = dict(
-            slot=f"PH_{index:02d}", label=scene_mat["name"], textures=textures,
+        result[name] = dict(
+            slot=f"PH_{index:02d}", label=name, textures=textures,
             mask=masks, clip=scene_mat.get("alphaCutoff", 0.46),
             tint=([0.40, 0.49, 0.53, 1] if crystal else pbr.get("baseColorFactor", [1, 1, 1, 1])),
             roughness=(0.21 if crystal else pbr.get("roughnessFactor", 1)),
@@ -227,12 +228,41 @@ def dress_bookshelf(obj, materials):
     bpy.ops.object.join()
 
 
+def fill_fountain(obj, materials):
+    slot = "PH_Fountain_Water"
+    water = bpy.data.materials.new(slot)
+    water.diffuse_color = (0.019, 0.067, 0.077, 1.0)
+    materials[slot] = (water, {"slot": slot, "label": "MapKit_FountainWater"})
+    vertices, faces = [], []
+    segments = 96
+    # The two levels meet the inner rims after the board-scale transform.
+    for radius, elevation in ((1.04, 0.872), (0.42, 1.333)):
+        centre = len(vertices)
+        vertices.append((0, 0, elevation))
+        for segment in range(segments):
+            angle = tau * segment / segments
+            vertices.append((radius * cos(angle), radius * sin(angle), elevation))
+        faces.extend((centre, centre + 1 + i, centre + 1 + (i + 1) % segments)
+                     for i in range(segments))
+    mesh = bpy.data.meshes.new("Water in the two bowls")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(water)
+    basins = bpy.data.objects.new("Fountain water", mesh)
+    bpy.context.collection.objects.link(basins)
+    basins.select_set(True)
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.join()
+
+
 def prepare(variant, record):
     slug, nodes, dimension = VARIANTS[variant]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     source = LIBRARY / "source" / slug
     gltf = source / record["gltf"]
     specs = get_materials(read_model(gltf), record.get("alpha"))
+    if slug == "stone_garden_fountain":
+        specs["Material_0"]["tint"] = [0.72, 0.62, 0.47, 1]
     objects = load_source(slug, source, gltf, nodes)
     if slug == "large_iron_gate":
         objects = [obj for obj in objects if not obj.name.endswith("bolt")]
@@ -273,9 +303,11 @@ def prepare(variant, record):
     obj.data.transform(Matrix.Scale(scale, 4) @ Matrix.Translation(-pivot))
     if slug == "wooden_bookshelf_worn":
         dress_bookshelf(obj, materials)
-    height_scale = {"large_iron_gate": 0.54, "rock_face_02": 0.44, "moss_01": 0.26}.get(slug, 1)
+    height_scale = {"large_iron_gate": 0.54, "rock_face_02": 0.44, "moss_01": 0.26, "stone_garden_fountain": 0.49}.get(slug, 1)
     if height_scale != 1:
         obj.data.transform(Matrix.Diagonal((1, 1, height_scale, 1)))
+    if slug == "stone_garden_fountain":
+        fill_fountain(obj, materials)
     obj.name = asset_name(variant)
     obj.data.name = obj.name
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
