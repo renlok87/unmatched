@@ -1,0 +1,191 @@
+"""Record Gemini browser runs and validate their original downloads."""
+
+import argparse
+from datetime import datetime
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+cli = argparse.ArgumentParser()
+cli.add_argument("action", choices=("queue", "prepare", "submitted", "block", "ingest"), help="Use from the project root")
+cli.add_argument("variant", nargs="?")
+cli.add_argument("--url")
+cli.add_argument("--reason")
+cli.add_argument("--file", type=Path)
+cli.add_argument("--check-note")
+cli.add_argument("--retry", help="Record why the previous Gemini attempt is being retried")
+opts = cli.parse_args()
+plan_root = Path("docs/art-pipeline/animation-refs/tabletop-metal")
+plan = json.loads((plan_root / "video-plan.json").read_text(encoding="utf-8"))
+catalog = {fig["key"]: fig for fig in plan["figures"]}
+pilot = plan["comparison"]["pilotKeys"]
+settings = plan["generation"]["pilotSettings"]
+figures = [catalog[key] for key in pilot] + [fig for fig in plan["figures"] if fig["key"] not in pilot]
+items = [(fig, clip, variant) for fig in figures for clip in fig["clips"] for variant in clip["variants"]]
+now = datetime.now().astimezone().isoformat(timespec="seconds")
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".pending.json")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    tmp.replace(path)
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def start_image(fig):
+    return Path(fig["input"]["image"]).with_name("gemini-landscape.png")
+
+def input_paths(fig):
+    image = start_image(fig)
+    receipt = image.with_suffix(".json")
+    if not image.is_file() or not receipt.is_file():
+        return None
+    info = read(receipt)
+    geometry = fig["figure"]["offlineGeometry"]
+    if (info["bodySha256"] != geometry["body"]["sha256"]
+            or info["baseSha256"] != geometry["base"]["sha256"]
+            or info["renderedFrames"][image.name] != digest(image)):
+        raise RuntimeError(f"Gemini start-frame hash mismatch: {image}")
+    return image
+
+def make_prompt(fig, clip, v):
+    prompt = (f"Create a {settings['durationSeconds']}-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. "
+              "Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. "
+              "One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. "
+              "The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. ")
+    motions = {
+        "Medusa-Idle-A": ("Medusa holds the bow in her left hand throughout, with both feet planted. Show a weighted, very subtle inhale, "
+                         "then a small coordinated turn of her head and the bow around the fixed left grip. Keep the bow rigid and the "
+                         "same sculpted snake crown. Complete one continuous idle cycle by returning exactly to the initial stance. Hold the final rest pose."),
+        "Medusa-Idle-B": ("Medusa holds the bow in her left hand throughout, with both feet planted. Hold a brief alert pause first, then "
+                         "rotate her shoulders a little as if sensing something off screen. Her head follows after a short delay while "
+                         "the left grip remains stable. Keep the bow rigid and the same sculpted snake crown. Return exactly to the initial "
+                         "stance to complete one idle cycle, then hold the final rest pose."),
+    }
+    return prompt + motions.get(v["id"], f"{fig['input']['appearanceAnchors']}. {v['direction']}. Begin in the original pose and show one continuous action.")
+
+def refresh():
+    states = []
+    by_pair = {}
+    for fig, clip, v in items:
+        metadata = read(Path(v["meta"]))
+        if metadata:
+            row = {"id": v["id"], "status": metadata["status"], "meta": v["meta"]}
+            if metadata["status"] == "verified":
+                row["video"] = v["video"]
+            states.append(row)
+            by_pair.setdefault(clip["id"], []).append((v["letter"], metadata))
+    pilots_ready = [f["key"] for f in figures if start_image(f).is_file() and start_image(f).with_suffix(".json").is_file()]
+    complete = [(pair, max(x[1]["verifiedAt"] for x in results))
+                for pair, results in by_pair.items() if {x[0] for x in results if x[1]["status"] == "verified"} == {"A","B"}]
+    status_by_id = {x["id"]: x["status"] for x in states}
+    next_item = next(((f,c,v) for f,c,v in items if status_by_id.get(v["id"]) != "verified"), None)
+    next_variant = next_item[2]["id"] if next_item else None
+    blocked = [(v["id"], read(Path(v["meta"])).get("blocker"))
+               for f,c,v in items if status_by_id.get(v["id"]) == "blocked"]
+    progress = {
+        "provider": "Google Gemini", "browser": "Google Chrome",
+        "updatedAt": now, "pilotOrder": pilot, "preparedInputs": pilots_ready,
+        "verifiedVariants": sum(s["status"] == "verified" for s in states),
+        "verifiedPairs": len(complete), "lastCompletePair": max(complete, key=lambda x: x[1])[0] if complete else None,
+        "nextVariant": next_variant, "blockers": [{"id": k, "message": reason} for k, reason in blocked],
+        "attempts": states,
+    }
+    write(plan_root / "gemini-progress.json", progress)
+    print(json.dumps(progress, ensure_ascii=False))
+
+if opts.action == "queue":
+    refresh()
+    raise SystemExit
+
+fig, clip, v = next(it for it in items if it[2]["id"] == opts.variant)
+meta, video = Path(v["meta"]), Path(v["video"])
+data = read(meta)
+if opts.action == "prepare":
+    image = input_paths(fig)
+    if image is None:
+        raise RuntimeError(f"Missing neutral frame for {fig['key']}")
+    if not data:
+        data = {
+            "id": v["id"], "clip": clip["id"], "variant": v["letter"], "status": "prepared",
+            "provider": "Google Gemini", "browser": "Google Chrome", "preparedAt": now,
+            "input": {"path": image.as_posix(), "sha256": digest(image), "profileCheck": fig["input"]["sideCheck"]},
+            "settings": settings,
+            "prompt": make_prompt(fig, clip, v),
+        }
+        write(meta, data)
+    elif data["input"]["sha256"] != digest(image):
+        raise RuntimeError(f"Prepared variant uses a different first frame: {opts.variant}")
+    print(data["prompt"])
+elif opts.action == "submitted":
+    if data.get("status") not in ("prepared", "submitted", "blocked"):
+        raise RuntimeError(opts.variant)
+    if opts.retry:
+        history = data.setdefault("previousAttempts", [])
+        history.append({
+            "submittedAt": data.pop("submittedAt", None),
+            "conversationUrl": data.pop("conversationUrl", None),
+            "reason": opts.retry,
+            "status": data["status"],
+            "blocker": data.get("blocker"),
+        })
+    data.pop("blockedAt", None)
+    data.pop("blocker", None)
+    write(meta, {**data, "status": "submitted", "submittedAt": data.get("submittedAt", now),
+                 "conversationUrl": opts.url or data.get("conversationUrl")})
+elif opts.action == "block":
+    if data.get("status") not in ("prepared", "submitted", "blocked") or not opts.reason:
+        raise RuntimeError(opts.variant)
+    write(meta, {**data, "status": "blocked", "blockedAt": now, "blocker": opts.reason,
+                 "conversationUrl": opts.url or data.get("conversationUrl")})
+elif opts.action == "ingest":
+    if not data or data["status"] not in ("submitted", "prepared", "verified") or opts.file is None:
+        raise RuntimeError(opts.variant)
+    source = opts.file.resolve()
+    if video.is_file() and source != video.resolve() and digest(source) != digest(video):
+        raise RuntimeError(f"Refusing to replace existing result {video}")
+    download = video
+    if not video.is_file():
+        download = video.with_name("ref.pending.mp4")
+        shutil.copyfile(source, download)
+    actual = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries",
+        "format=duration,size,format_name:stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames",
+        "-of", "json", str(download)
+    ], text=True))
+    vid = [s for s in actual["streams"] if s["codec_type"] == "video"]
+    if len(vid) != 1 or vid[0]["width"] < 400 or float(actual["format"]["duration"]) <= 0 or "mp4" not in actual["format"]["format_name"]:
+        raise RuntimeError(f"Unexpected source video: {actual}")
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(download),"-map","0:v:0","-f","null","-"], check=True)
+    frame_count = int(vid[0]["nb_frames"])
+    fps = Fraction(vid[0]["avg_frame_rate"])
+    if frame_count < 4 or fps <= 0:
+        raise RuntimeError(f"Invalid MP4 frame count or frame rate: {vid[0]}")
+    last_frame = frame_count - 1
+    indices = [0, round(last_frame * 0.3), round(last_frame * 0.6), last_frame]
+    keyframes = [{"frame": n, "seconds": round(float(n / fps), 3)} for n in indices]
+    output = video.with_name("keyframes.jpg")
+    if not output.is_file():
+        sample = "+".join(fr"eq(n\,{n})" for n in indices)
+        filters = f"select={sample},scale=480:-1,tile=2x2:padding=6:margin=6"
+        subprocess.run([
+            "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(download),
+            "-vf", filters, "-frames:v", "1", "-q:v", "3", str(output)
+        ], check=True)
+    if not output.is_file():
+        raise RuntimeError(f"Missing contact sheet: {output}")
+    if download != video:
+        download.replace(video)
+    write(meta, {**data, "status": "verified", "verifiedAt": data.get("verifiedAt", now), "conversationUrl": opts.url or data.get("conversationUrl"),
+                 "output": {"path": video.as_posix(), "sha256": digest(video), "format": actual["format"],
+                            "streams": actual["streams"], "decode": "pass", "contactSheet": output.as_posix(),
+                            "keyframes": keyframes},
+                 "visualCheck": opts.check_note or data.get("visualCheck")})
+refresh()
