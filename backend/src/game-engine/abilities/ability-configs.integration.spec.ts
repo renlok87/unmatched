@@ -866,6 +866,17 @@ describe('bullseye (passive attackRange:5, rules empty)', () => {
 // ===================== PENDING-MOVE own-hero (BRUCE LEE) =====================
 
 describe('bruce-lee (turn-end: pending-move own-hero, maxSpaces 1)', () => {
+  it('gives separate turn-end choices different IDs', async () => {
+    const handler = handlerFor('bruce-lee');
+    const state = makeState();
+    const first = await handler.onTurnEnd(state, 'player1');
+    const second = await handler.onTurnEnd({ ...state, sequenceNumber: state.sequenceNumber + 4 }, 'player1');
+
+    expect(first.metadata.pendingEffects?.[0]?.id).toBeDefined();
+    expect(second.metadata.pendingEffects?.[0]?.id).toBeDefined();
+    expect(first.metadata.pendingEffects?.[0]?.id).not.toBe(second.metadata.pendingEffects?.[0]?.id);
+  });
+
   it('в конце хода добавляет MOVE pending для своего героя (value 1, fighterName=имя героя, playerId, targetsOpponent false)', async () => {
     const handler = handlerFor('bruce-lee');
     const state = makeState();
@@ -880,6 +891,7 @@ describe('bruce-lee (turn-end: pending-move own-hero, maxSpaces 1)', () => {
       value: 1,
       fighterName: 'Hero', // own-hero → имя HERO-бойца игрока (makeFighter().name === 'Hero')
       targetsOpponent: false,
+      optional: true,
     });
     // pendingEffects никогда не двигают seq; исходный state не мутирован
     expect(next.sequenceNumber).toBe(state.sequenceNumber);
