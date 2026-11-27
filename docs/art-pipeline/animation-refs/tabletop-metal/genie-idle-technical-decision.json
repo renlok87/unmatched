@@ -377,7 +377,7 @@
         ]
       }
     },
-    "authoring": "awaiting_project_capable_assistant_provider",
+    "authoring": "awaiting_external_agent_approval",
     "panel": {
       "opened": true,
       "engine": "5.9.0-60738873",
@@ -394,7 +394,66 @@
       "observedCustomProviderAvailable": false,
       "antigravityListed": false,
       "submission": "not_sent",
-      "promptPath": "C:/tmp/tabletop-genie-assistant-seeded-20261128/assistant-prompt.md"
+      "promptPath": "C:/tmp/tabletop-genie-assistant-seeded-20261128/assistant-prompt.md",
+      "externalProvider": {
+        "name": "Google Antigravity",
+        "selectedProvider": "Custom",
+        "command": "C:/Users/ren/AppData/Local/agy/bin/agy.exe",
+        "arguments": [
+          "acp",
+          "--process-per-session"
+        ],
+        "approvalPrompt": "Run this agent in the assistant panel for this project?",
+        "approvalStatus": "requested_by_editor",
+        "submission": "not_sent"
+      }
+    },
+    "clipValidation": {
+      "scope": "technical_controls",
+      "script": "tools/art/tabletop_metal/verify_genie_idle_ue.py",
+      "mode": "disposable_project_nullrhi_raw_pose_readback",
+      "timeSeconds": 2.5,
+      "fps": 24,
+      "sampleCount": 61,
+      "unchangedPackageSHA256": {
+        "body": "a2a0a47f5c942f821b4cf70de2c3714449fc111d55ff8d5b25da3028812a5ba8",
+        "base": "eb531339925956fb637f5c74f7cf36410ce80664091b2738eb38644a0abc99a9",
+        "skeleton": "7d7fdbc5a275d467b86ed3d71032e9f8f8b306ec0332115ed97c1e7b38ee46a7"
+      },
+      "controls": [
+        {
+          "case": "neutral-control",
+          "status": "failed",
+          "errors": [
+            "No measurable non-root motion between the rest endpoints (neutral seed or static bake)"
+          ],
+          "assetSHA256": "b7755a84e9eab18adf65d1b0cc928e3b32078ecc144c706cbf8b633eda6747e8",
+          "peakRawRootTranslationUU": 0.0,
+          "peakSpineRotationDeg": null
+        },
+        {
+          "case": "synthetic-spine-positive",
+          "status": "pass",
+          "errors": [],
+          "assetSHA256": "5d97bc60d6da2e385b5568c45845465016d8b3ac86946033ec98aa8dedb5fb0c",
+          "peakRawRootTranslationUU": 0.0,
+          "peakSpineRotationDeg": 1.999992
+        },
+        {
+          "case": "synthetic-root-negative",
+          "status": "failed",
+          "errors": [
+            "Root drifted relative to rest despite the playback root lock setting"
+          ],
+          "assetSHA256": "c3492de2384028c124104c704bf1bc6674f933075860522e6d609a0cff45a32b",
+          "peakRawRootTranslationUU": 0.25,
+          "peakSpineRotationDeg": 1.999992
+        }
+      ],
+      "startupDiagnostics": [
+        "fx.GPUSimulationTextureSizeX",
+        "fx.GPUSimulationTextureSizeY"
+      ]
     }
   }
 }
