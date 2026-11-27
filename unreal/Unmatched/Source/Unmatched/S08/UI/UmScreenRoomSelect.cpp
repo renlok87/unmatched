@@ -197,16 +197,16 @@ void UUmScreenRoom::SelBuild() {
   BoardRow = Tree.ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("BoardRow")));
   BoardRow->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
   Sel->AddChild(BoardRow);
-  BoardThumbs.SetNum(UmLobby::BoardCount);
-  BoardPreviews.SetNum(UmLobby::BoardCount);
-  for (int32 I = 0; I <= UmLobby::BoardCount; ++I) {
+  BoardThumbs.SetNum(UmLobby::AvailableBoardCount());
+  BoardPreviews.SetNum(UmLobby::AvailableBoardCount());
+  for (int32 I = 0; I <= UmLobby::AvailableBoardCount(); ++I) {
     UUmSelectTile* T = CreateWidget<UUmSelectTile>(this, UUmSelectTile::StaticClass());
     if (!T) continue;
     BoardRow->AddChild(T);
     T->OnClick = [this, I]() { SelBoardClick(I); };
     T->OnHover = [this, I](bool bOn) { SelBoardHover(I, bOn); };
     BoardTiles.Add(T);
-    if (I < UmLobby::BoardCount) {
+    if (I < UmLobby::AvailableBoardCount()) {
       const FString Id = UmLobby::BoardIds[I];
       BoardThumbs[I] = SelLoadTexture(*UmBoardChip::ThumbPath(Id));
       BoardPreviews[I] = SelLoadOptionalTexture(FString::Printf(TEXT("/Game/S08/UI/Boards/T_BoardPreview_%s"), UmLobby::BoardKey(Id)));
@@ -310,8 +310,8 @@ void UUmScreenRoom::SelTileHover(int32 Index, bool bOn) {
 
 void UUmScreenRoom::SelBoardClick(int32 Index) {
   if (Phase != EUmRoomPhase::Room || !Model.bHost || Model.bBusy) return;
-  if (Index < 0 || Index > UmLobby::BoardCount) return;
-  const int32 Pick = Index == UmLobby::BoardCount ? FMath::RandRange(0, UmLobby::BoardCount - 1) : Index;
+  if (Index < 0 || Index > UmLobby::AvailableBoardCount()) return;
+  const int32 Pick = Index == UmLobby::AvailableBoardCount() ? FMath::RandRange(0, UmLobby::AvailableBoardCount() - 1) : Index;
   const FString Id = UmLobby::BoardIds[Pick];
   if (Id == Model.BoardId) return;
   Sound(TEXT("UI-SELECT"));
@@ -366,7 +366,7 @@ UUmSelectTile* UUmScreenRoom::GetTile(int32 Index) const { return Index >= 0 && 
 UUmSelectTile* UUmScreenRoom::GetBoardTile(int32 Index) const { return BoardTiles.IsValidIndex(Index) ? BoardTiles[Index].Get() : nullptr; }
 
 FString UUmScreenRoom::GetPreviewBoardId() const {
-  if (HoverBoard >= 0 && HoverBoard < UmLobby::BoardCount) return UmLobby::BoardIds[HoverBoard];
+  if (HoverBoard >= 0 && HoverBoard < UmLobby::AvailableBoardCount()) return UmLobby::BoardIds[HoverBoard];
   return Model.BoardId;
 }
 
@@ -513,7 +513,7 @@ void UUmScreenRoom::SelRefresh() {
     PreviewHint->SetText(Hint);
     for (int32 I = 0; I < BoardTiles.Num(); ++I) {
       FUmSelectTileModel M;
-      if (I < UmLobby::BoardCount) {
+      if (I < UmLobby::AvailableBoardCount()) {
         M.Id = UmLobby::BoardIds[I];
         M.Label = UmLobby::BoardName(Model.BoardNames, M.Id);
         M.Image = BoardThumbs[I];
@@ -656,8 +656,9 @@ void UUmScreenRoom::SelLayout() {
     P(Preview, PX, PY, PW, PHh);
     P(PreviewName, CX0, PY + PHh + 16.0f * K, CW, 40.0f);
     P(PreviewHint, CX0, PY + PHh + 58.0f * K, CW, 24.0f);
-    const float BW = SelBoardTileW * K, BH = SelBoardTileH * K, G = SelGap * K;
     const int32 N = BoardTiles.Num();
+    const float G = SelGap * K, BH = SelBoardTileH * K;
+    const float BW = N > 0 ? FMath::Min(SelBoardTileW * K, (CW - (N - 1) * G) / N) : 0.0f;
     const float RowW = N * BW + (N - 1) * G;
     const float RowY = PY + PHh + 100.0f * K;
     P(BoardRow, Mid - 0.5f * RowW, RowY, RowW, BH + 8.0f);

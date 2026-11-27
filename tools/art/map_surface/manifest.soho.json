@@ -1,0 +1,64 @@
+{
+ "schema": "unmatched.map-surface-manifest/1",
+ "map": "soho",
+ "inputs": {
+  "image": {
+   "image": "scraped-data/derived/maps/soho/authored-field.png",
+   "sha256": "72cab074ecdb2a8deb057307567f69890919500406a41ba1750831afeb1fba1f",
+   "size": [
+    1337,
+    866
+   ],
+   "provenance": {
+    "kind": "authored",
+    "stage": "technical"
+   }
+  }
+ },
+ "k1": {
+  "grade_b_c": {
+   "ev": -0.16,
+   "saturation": 0.94,
+   "lift": 1.2,
+   "tint_lin": [
+    1.03,
+    1.0,
+    0.97
+   ]
+  }
+ },
+ "outputs": {
+  "bc": {
+   "path": "scraped-data/derived/maps/soho/T_Soho_Map_BC_4K.png",
+   "sha256": "25caed92261e8cf2818d1e7a82271fad9f03f0108c68b8308c24b426f9e8f665",
+   "bytes": 2719357,
+   "width": 4096,
+   "height": 4096,
+   "format": "PNG RGB8 sRGB"
+  },
+  "mask": {
+   "path": "scraped-data/derived/maps/soho/T_Soho_Map_GameMask_4K.png",
+   "sha256": "b732671073799da8504792b3b197a6373db40b9238eaa51a8a6f58e23fab79a4",
+   "bytes": 269952,
+   "width": 4096,
+   "height": 4096,
+   "format": "PNG Gray8 linear"
+  },
+  "sdf": {
+   "path": "scraped-data/derived/maps/soho/T_Soho_Map_GameSDF_4K.png",
+   "sha256": "5ca4b84e22a386bc4b8bf40a76c074bdf76b5feb7318b900684e6dd53d00db5d",
+   "bytes": 23535938,
+   "width": 4096,
+   "height": 4096,
+   "format": "PNG RGBA16 linear"
+  },
+  "id": {
+   "path": "scraped-data/derived/maps/soho/T_Soho_Map_SpaceID_4K.png",
+   "sha256": "a4c813fea4fffb2325c4e4bf01340cd933e8ea54fe1bf20a20bb13e9cd8c8e26",
+   "bytes": 84303,
+   "width": 4096,
+   "height": 4096,
+   "format": "PNG Gray16 linear"
+  }
+ }
+}

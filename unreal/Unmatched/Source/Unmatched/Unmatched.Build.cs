@@ -48,6 +48,7 @@ public class Unmatched : ModuleRules {
     RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSarpedon.json", StagedFileType.UFS);
     RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchBaskervilleManor.json", StagedFileType.UFS);
     RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSherwoodForest.json", StagedFileType.UFS);
+    RuntimeDependencies.Add("$(ProjectDir)/Config/Bench/S08BenchSoho.json", StagedFileType.UFS);
     // Art Tuner (docs/art-pipeline/ART-TUNER-PLAN.md): the rows of the -ArtTuner panel (S08ArtTuner.h).
     RuntimeDependencies.Add("$(ProjectDir)/Config/ArtTuner/S08ArtTunerParams.json", StagedFileType.UFS);
     // W4-C: the art HUD string table (LOCTABLE_FROMFILE_GAME, Content-relative)

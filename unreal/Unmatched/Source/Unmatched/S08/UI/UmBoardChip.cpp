@@ -15,6 +15,7 @@
 
 namespace UmBoardChip {
 FString ThumbPath(const FString& BoardId) {
+  if (BoardId == UmLobby::SohoId) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_soho");
   // Each playable board has a full-field thumbnail.
   if (BoardId == TEXT("c121b47f8d6eb28daccb76d05")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_marmoreal.T_BoardThumb_marmoreal");
   if (BoardId == TEXT("c7fa64a26c29a0835f2383e63")) return TEXT("/Game/S08/UI/Boards/T_BoardThumb_sarpedon.T_BoardThumb_sarpedon");

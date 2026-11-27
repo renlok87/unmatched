@@ -1,4 +1,4 @@
-"""Author the Baskerville and Sherwood art previews and their offline display fixtures.
+"""Compile authored map graphs and export their gameplay surface layers.
 
 Edit lattice, zones, spaces and edges in the topology JSON, or supply --map KEY --graph PATH.
 Use --check for validation only. To rebuild, render scene-field.png with build_mapkit_scenes.py,
@@ -32,7 +32,12 @@ MAPS = {
         "asset": "SherwoodForest", "title": "Sherwood Forest", "set": "robin-hood-vs-bigfoot",
         "grade": {"ev": -0.10, "saturation": 0.93, "lift": 1.16, "tint_lin": [1.0, 1.02, 0.93]},
     },
+    "soho": {
+        "asset": "Soho", "title": "Soho", "set": "cobble-and-fog",
+        "grade": {"ev": -0.16, "saturation": 0.94, "lift": 1.20, "tint_lin": [1.03, 1.0, 0.97]},
+    },
 }
+DEFAULT_MAPS = ("baskerville-manor", "sherwood-forest")
 
 
 def fixture_path(key):
@@ -164,11 +169,14 @@ def wear_markers(image, ink, forest):
     return Image.fromarray(np.rint(colors*multiplier[...,None]).clip(0,255).astype(np.uint8))
 
 
-def art(key, topo):
+def art(key, topo, technical=False):
     forest = key == "sherwood-forest"
     source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
-    with Image.open(source) as rendered:
-        image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
+    if technical:
+        image = Image.new("RGB", (SRC_W, SRC_H), "#292D35")
+    else:
+        with Image.open(source) as rendered:
+            image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(image)
     ink = Image.new("L",image.size)
     wear = ImageDraw.Draw(ink)
@@ -215,19 +223,22 @@ def art(key, topo):
         if space["start"]:
             draw.text((x, y+2), str(space["start"]), fill="#252020", anchor="mm", font_size=33, stroke_width=1)
             wear.ellipse((x-13,y-14,x+13,y+18),fill=0)
-    return wear_markers(image,ink,forest), vec
+    return (image if technical else wear_markers(image, ink, forest)), vec
 
 
-def build(key, spec, topo):
-    image, vec = art(key, topo)
+def build(key, spec, topo, technical=False):
+    image, vec = art(key, topo, technical)
     source_rel = f"scraped-data/derived/maps/{key}/authored-field.png"
     source = REPO / source_rel
     source.parent.mkdir(parents=True, exist_ok=True)
     image.save(source)
     image.resize((384, 249), Image.Resampling.LANCZOS).save(source.with_name("authored-thumb.png"))
-    paint(key, source.with_name("authored-surround.png"))
+    if key in DEFAULT_MAPS:
+        paint(key, source.with_name("authored-surround.png"))
     topo["source"] = dict(image=source_rel, sha256=sha256(source.read_bytes()).hexdigest(),
                           size=[SRC_W, SRC_H], provenance={"kind": "authored"})
+    if technical:
+        topo["source"]["provenance"]["stage"] = "technical"
     layers = make_layers(vec)
     images = {"BC": image.resize((TEX, TEX), Image.Resampling.LANCZOS), "GameMask": Image.fromarray(layers["mask8"])}
     outputs = {}
@@ -250,21 +261,27 @@ def build(key, spec, topo):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--map", action="append", choices=MAPS, help="map key (default: both maps)")
+    parser.add_argument("--map", action="append", choices=MAPS, help="map key (default: Baskerville and Sherwood)")
     parser.add_argument("--graph", type=Path, help="read explicit graph values from a JSON file for one selected map")
     parser.add_argument("--check", action="store_true", help="validate graph data without rendering or writing files")
+    parser.add_argument("--technical", action="store_true", help="render Soho's technical field without scene artwork")
     args = parser.parse_args(argv)
-    keys = args.map or MAPS
+    keys = args.map or DEFAULT_MAPS
+    if args.technical and keys != ["soho"]:
+        parser.error("--technical requires --map soho")
     if args.graph and (not args.map or len(args.map) != 1):
         parser.error("--graph requires exactly one --map")
     compiled = []
     for key in keys:
-        source = args.graph or fixture_path(key)
+        source = args.graph or (
+            REPO / "docs/art-pipeline/map-kits/soho/soho.graph.json" if key == "soho" else fixture_path(key)
+        )
         try:
             graph = json.loads(source.read_text(encoding="utf-8"))
             topo = compile_graph(key, MAPS[key], graph)
             if args.check and not args.graph:
-                drift = [field for field, value in topo.items() if graph.get(field) != value]
+                fixture = json.loads(fixture_path(key).read_text(encoding="utf-8")) if key == "soho" else graph
+                drift = [field for field, value in topo.items() if fixture.get(field) != value]
                 if drift:
                     raise ValueError(f"generated fields are out of sync: {', '.join(drift)}")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
@@ -274,7 +291,7 @@ def main(argv=None):
         if args.check:
             print(f"{key}: {len(topo['spaces'])} spaces, {len(topo['edges'])} edges, graph valid")
         else:
-            build(key, MAPS[key], topo)
+            build(key, MAPS[key], topo, args.technical)
 
 
 if __name__ == "__main__":

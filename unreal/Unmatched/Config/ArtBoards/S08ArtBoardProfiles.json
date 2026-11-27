@@ -1057,6 +1057,35 @@
      "yellow": 5
     }
    }
+  },
+  {
+   "id": "soho-authored",
+   "label": "Soho",
+   "fixture": "backend/prisma/fixtures/boards/soho.topology.json",
+   "match": {"boardIds": ["cc92745cc858c94223a24c9be"]},
+   "surface": "map-image",
+   "light": "sarpedon-night",
+   "k1DistanceMul": 1.25,
+   "mapImage": {
+    "name": "Soho",
+    "bc": "/Game/EnvMaps/Soho/T_Soho_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Soho/T_Soho_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Soho/T_Soho_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Soho/T_Soho_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Soho/MI_Soho_MapBoard",
+    "manifest": "tools/art/map_surface/manifest.soho.json",
+    "srcSize": [1337, 866],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [0, 0]
+   },
+   "expect": {
+    "spaces": 29,
+    "links": 36,
+    "zones": ["blue", "brown", "gray", "green", "orange", "violet", "yellow"],
+    "multizoneCells": 12,
+    "zoneCellCounts": {"blue": 8, "brown": 7, "gray": 7, "green": 5, "orange": 5, "violet": 5, "yellow": 4}
+   }
   }
  ]
 }

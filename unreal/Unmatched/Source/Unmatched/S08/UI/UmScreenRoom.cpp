@@ -199,7 +199,7 @@ void UUmScreenRoom::BindParts() {
 
 void UUmScreenRoom::BuildBoards() {
   if (!BoardCards || !WidgetTree || !Boards.IsEmpty()) return;
-  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
+  for (int32 I = 0; I < UmLobby::AvailableBoardCount(); ++I) {
     UUmBoardCard* Card = WidgetTree->ConstructWidget<UUmBoardCard>(UUmBoardCard::StaticClass(), FName(*FString::Printf(TEXT("BoardCard%d"), I)));
     BoardCards->AddChild(Card);
     Boards.Add(Card);
@@ -296,7 +296,7 @@ bool UUmScreenRoom::HasAllParts(FString* OutMissing) const {
   Need(CountVeil, TEXT("CountVeil"));
   Need(CountPanel, TEXT("CountPanel"));
   Need(CountText, TEXT("CountText"));
-  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardCards"));
+  if (Boards.Num() != UmLobby::AvailableBoardCount()) Missing.Add(TEXT("BoardCards"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
 }
@@ -422,7 +422,7 @@ void UUmScreenRoom::Layout() {
   }
   const float CardsW = 2.0f * CardW + 16.0f;
   constexpr float CardGap = 8.0f;
-  const float WPerCard = (CardsW - (UmLobby::BoardCount - 1) * CardGap) / UmLobby::BoardCount;
+  const float WPerCard = (CardsW - (UmLobby::AvailableBoardCount() - 1) * CardGap) / UmLobby::AvailableBoardCount();
   P(BoardCards, CardsX, CardsY, CardsW, CardH);
   for (int32 I = 0; I < Boards.Num(); ++I) {
     Place(Boards[I], FVector2D(I * (WPerCard + CardGap), 0.0f), FVector2D(WPerCard, CardH));

@@ -3,7 +3,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { GameService } from './game.service';
-import { ART_PREVIEW_BOARD_IDS } from './default-board';
+import { ART_PREVIEW_BOARD_IDS, SOHO_TEST_BOARD_ID } from './default-board';
 import { GameStatus } from './dto';
 import { PrismaService } from '../database/prisma.service';
 import { RedisService } from '../redis/redis.service';
@@ -100,6 +100,24 @@ describe('GameService selectBoard (SEL)', () => {
     await expect(service.startGame('g1', 'host')).rejects.toBeInstanceOf(BadRequestException);
     expect(prisma.board.findUnique).not.toHaveBeenCalled();
     expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['disabled opt-in', '0', 'postgresql://soho-postgres:5432/unmatched_soho_test'],
+    ['main database', '1', 'postgresql://127.0.0.1:5433/unmatched'],
+  ])('refuses Soho with %s, even if the board was seeded earlier', async (_name, flag, databaseUrl) => {
+    const env = jest.replaceProperty(process, 'env', {
+      ...process.env, S08_SOHO_TEST_BOARD: flag, DATABASE_URL: databaseUrl,
+    });
+    try {
+      prisma.game.findUnique.mockResolvedValue(lobby({ boardId: SOHO_TEST_BOARD_ID }));
+      await expect(service.createGame({ boardId: SOHO_TEST_BOARD_ID }, 'host')).rejects.toBeInstanceOf(BadRequestException);
+      await expect(service.selectBoard('g1', 'host', SOHO_TEST_BOARD_ID)).rejects.toBeInstanceOf(BadRequestException);
+      await expect(service.startGame('g1', 'host')).rejects.toBeInstanceOf(BadRequestException);
+      expect(prisma.board.findUnique).not.toHaveBeenCalled();
+    } finally {
+      env.restore();
+    }
   });
 
   it('реальная карта, которой нет в БД, отклоняется', async () => {

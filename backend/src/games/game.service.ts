@@ -16,7 +16,14 @@ import { GameActionType } from './models/game-action.model';
 import { GameStatus, GameMode } from './dto';
 import { GameResponse } from './models';
 import { GameAccessDeniedException, MaxActiveGamesException } from './exceptions/game.exceptions';
-import { ART_PREVIEW_BOARD_IDS, DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, REAL_BOARD_IDS } from './default-board';
+import {
+  DEFAULT_BOARD_ID,
+  DEFAULT_BOARD_NAME,
+  REAL_BOARD_IDS,
+  SOHO_TEST_BOARD_ID,
+  isMatchBoardBlocked,
+  isSohoTestBoardEnabled,
+} from './default-board';
 import * as crypto from 'node:crypto';
 
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -102,7 +109,7 @@ export class GameService {
     }
 
     const boardId = dto.boardId || DEFAULT_BOARD_ID;
-    if (ART_PREVIEW_BOARD_IDS.includes(boardId)) {
+    if (isMatchBoardBlocked(boardId)) {
       throw new BadRequestException('Доска доступна только в художественном превью');
     }
 
@@ -692,7 +699,7 @@ export class GameService {
     if (game.status !== GameStatus.LOBBY) {
       throw new BadRequestException('Игру можно начать только из лобби');
     }
-    if (ART_PREVIEW_BOARD_IDS.includes(game.boardId)) {
+    if (isMatchBoardBlocked(game.boardId)) {
       throw new BadRequestException('Выберите игровую доску в лобби');
     }
 
@@ -734,10 +741,13 @@ export class GameService {
       await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
       const locked = await tx.game.findUnique({
         where: { id: gameId },
-        select: { status: true },
+        select: { status: true, boardId: true },
       });
       if (!locked || locked.status !== GameStatus.LOBBY) {
         throw new BadRequestException('Игру можно начать только из лобби');
+      }
+      if (isMatchBoardBlocked(locked.boardId)) {
+        throw new BadRequestException('Выберите игровую доску в лобби');
       }
       const roster = await tx.gamePlayer.findMany({
         where: { gameId },
@@ -991,7 +1001,7 @@ export class GameService {
     if (game.hostId !== userId) {
       throw new ForbiddenException('Поле выбирает хост');
     }
-    if (!REAL_BOARD_IDS.includes(boardId)) {
+    if (!REAL_BOARD_IDS.includes(boardId) && !(boardId === SOHO_TEST_BOARD_ID && isSohoTestBoardEnabled())) {
       throw new BadRequestException('Выбрать можно только оригинальные карты Marmoreal и Sarpedon');
     }
     const board = await this.prisma.board.findUnique({ where: { id: boardId }, select: { id: true } });

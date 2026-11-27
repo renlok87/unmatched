@@ -56,6 +56,7 @@ FIXTURES = {
     "marmoreal": "S08BenchMarmoreal.json",
     "baskerville-manor": "S08BenchBaskervilleManor.json",
     "sherwood-forest": "S08BenchSherwoodForest.json",
+    "soho": "S08BenchSoho.json",
 }
 BENCH_DIR = REPO / "unreal/Unmatched/Config/Bench"
 # the packaged client's cwd is Binaries/Win64: this relative path is read from the pak (RuntimeDependencies UFS)

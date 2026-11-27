@@ -81,7 +81,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
 MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon",
-        "baskerville-manor": "BaskervilleManor", "sherwood-forest": "SherwoodForest"}
+        "baskerville-manor": "BaskervilleManor", "sherwood-forest": "SherwoodForest", "soho": "Soho"}
 ROOT = "/Game/EnvMaps"
 MATERIAL_NAME = "M_MapBoard"
 MATERIAL_PATH = f"{ROOT}/{MATERIAL_NAME}"
