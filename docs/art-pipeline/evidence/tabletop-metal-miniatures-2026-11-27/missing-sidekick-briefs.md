@@ -1,6 +1,6 @@
 # Брифы фронтальных концептов трёх помощников
 
-Брифы предназначены для стадии 1a. Игровые ключи и число экземпляров взяты из реестра серебряной серии. Фронтальные изображения, ASSET_ID и меши для этих трёх строк ещё не зарегистрированы. [Реестр](registry.json) · [Эталон качества](../../../../art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png).
+Брифы предназначены для стадии 1a. Игровые ключи и число экземпляров взяты из реестра серебряной серии. [Реестр](registry.json) · [Эталон качества](../../../../art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png).
 
 Для каждого запроса приложить эталон в Gemini. Общие требования к кадру — одна оригинальная литая фигурка целиком, низкая круглая подставка, фронтальная ортография, серебристый сатин, ровный контрастный фон и мягкий свет. Сводить мелкий рельеф к крупным формам. При проверке в игре сверить крайние выступы с границами одной клетки. Сохранить оригинальный PNG, промпт, хэш и отчёт проверки в штатном каталоге концепта. [Порядок стадии 1a](../../../../.agents/skills/3d-model-pipeline/references/concept-sheet.md).
 
@@ -13,6 +13,8 @@ Alice · A02 · `the-jabberwock` · 1 экземпляр. У Alice уже чит
 ## The Jackalope
 
 Bigfoot · A03 · `the-jackalope` · 1 экземпляр. Низкий силуэт зайца должен выделяться рядом с вертикальной массивной фигурой Bigfoot. Использовать по две толстые ветви каждого рога с чёткой развилкой и просветом вокруг обоих ушей. Передние лапы стоят раздельно, задние собраны под корпусом. Короткий хвост читается сбоку. [Кадр Bigfoot на Marmoreal](batch-05/marmoreal/K2-Bigfoot.png) · [Игровая роль](../../../backend-api/08-heroes-abilities.md).
+
+Gemini вывел фронт с подставкой, показанной ребром, в повторной генерации. Автоматические проверки прошли. Кандидат ждёт визуальной приёмки. [Фронт](../../../../art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png) · [Проверка](../../../../art/imagegen/concept-the-jackalope-codex/verification.json).
 
 > Original jackalope tabletop sculpture from a strict orthographic front view. A compact hare leans forward on four supported paws with thick haunches and separate front feet. Put two upright ears behind a pair of short, stout antlers. Give each antler one clear fork and keep open spaces between antlers and ears. Add a small rounded tail behind the body and use broad fur planes, suitable for cast satin silver. Use a low round pedestal, soft lighting and a solid contrasting background. Show all limbs, antler tips and the complete pedestal.
 
