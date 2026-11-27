@@ -1,12 +1,12 @@
 """SEL showcase: the Tripo H2 high-poly of a hero with the IN-GAME look (docs/game-design/select-screens/06-HIPOLY-LOOKDEV.md).
 
-    blender -b --factory-startup --python tools/art/showcase/hp_lookdev_bake.py -- <arthur|medusa> [--quick]
+    blender -b --factory-startup --python tools/art/showcase/hp_lookdev_bake.py -- <arthur|medusa|muhammad-ali> [--quick]
 
 1. Geometry (the artifacts of the raw source):
    - King Arthur: the textured GLB imported and repaired exactly as the H2 pipeline does it (h2_bake_arthur bl / repairs,
      profile king-arthur-skeletal-um-fbx-v1-h2.json): phantom parts dropped, the head (part 6) symmetrized at x = -0.0077 m
      (the second face profile), the holes the phantoms cut in the cloak (0) and the forearm (12) filled.
-   - Medusa: the textured high-poly HPT_* of the H2 bake (hp.blend, the final frame of the game mesh).
+   - Medusa and Muhammad Ali: the textured high-poly HPT_* of the H2 bake (hp.blend, the frame of the game mesh).
    - Both: the Tripo base dropped (the showcase uses the game pedestal); every part welded at 1e-6 m, custom split normals
      cleared and shaded smooth (the hard shading lines of the glTF split normals).
 2. Look: per kept part, the game look-dev maps (BaseColor, ORM, MatID, EdgeMask, TeamAccent on the game UV0) are baked
@@ -15,7 +15,7 @@
    from Arthur's face hit the sword and painted gold stripes on the cheek): a tight cage (p99 low/high deviation is
    ~0.4 mm) with a hit mask, the texels it missed from a wide cage; Arthur bakes part to part (LP_<part> only). In UE the parts take the game master M_UM_Figure_v2 through MIs
    of the game MIs (tools/art/showcase/import_hipoly_lookdev.py).
-Output: art/pipeline-candidates/<ASSET>/20261016-hp-showcase/{textures,export,reports}.
+Output: art/pipeline-candidates/<ASSET>/<showcase package>/{textures,export,reports}.
 """
 
 import json
@@ -63,6 +63,24 @@ HEROES = {
             "MatID": ("20260929-h2-lookdev/textures/T_Medusa_H2LD_MatID.png", "Non-Color"),
             "EdgeMask": ("20260929-h2-lookdev/textures/T_Medusa_H2LD_Edge.png", "Non-Color"),
             "TeamAccent": ("20260929-h2-lookdev/textures/T_Medusa_H2LD_TeamAccent_4K.png", "Non-Color"),
+        },
+        "height_m": 0.55,
+    },
+    "muhammad-ali": {
+        "key": "MuhammadAli",
+        "asset": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001",
+        "package": "20261128-hp-showcase",
+        "high_blend": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/work/hp.blend",
+        "high_prefix": "HPT_",
+        "low_blend": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/work/sk_authored.blend",
+        "low_names": ["SK_MuhammadAli_H2_Body"],
+        "base_part": "tripo_part_0",
+        "maps": {
+            "BC": ("20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_BC.png", "sRGB"),
+            "ORM": ("20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_ORM.png", "Non-Color"),
+            "MatID": ("20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png", "Non-Color"),
+            "EdgeMask": ("20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_Edge.png", "Non-Color"),
+            "TeamAccent": ("20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_TeamAccent_2K.png", "Non-Color"),
         },
         "height_m": 0.55,
     },
@@ -173,7 +191,7 @@ def fix_mirror_seam(obj, plane_x, snap_m=3e-4, smooth_m=1.5e-3):
     return {"before": before, "after": after, "fill_faces": filled, "snapped": len(near), "relaxed": len(band)}
 
 
-def high_medusa(cfg):
+def high_from_blend(cfg):
     objs = append_objects(REPO / cfg["high_blend"], prefix=cfg["high_prefix"])
     return {o.name[len(cfg["high_prefix"]):]: o for o in objs}, {}
 
@@ -250,10 +268,10 @@ def main():
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     device = enable_gpu()
-    out = REPO / cfg["asset"] / "20261016-hp-showcase"
+    out = REPO / cfg["asset"] / cfg.get("package", "20261016-hp-showcase")
     for sub in ("textures", "export", "reports"):
         (out / sub).mkdir(parents=True, exist_ok=True)
-    high, repair = high_arthur(cfg) if hero == "arthur" else high_medusa(cfg)
+    high, repair = high_arthur(cfg) if hero == "arthur" else high_from_blend(cfg)
     base = high.pop(cfg["base_part"], None)
     if base:
         bpy.data.objects.remove(base)
