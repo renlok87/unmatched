@@ -1,0 +1,145 @@
+{
+  "schema": "unmatched.tabletop-metal-artview-runs/1",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "cooked": false,
+  "camera_sequence": [
+    "One → K1",
+    "Tab → next fighter",
+    "Four → K2x2.5"
+  ],
+  "temporary_stage": "TabletopMetal",
+  "registry_sha256_during_capture": "28b2ebc59077889bc415dbd4f00f189dd1d3ae1c716e134bee8fd8af518ac41c",
+  "registry_sha256_restored": "37f41854ab6b22fda7407b88b4e594f4f2fd878f86bbee5ef7f1ad4a77d19327",
+  "runs": [
+    {
+      "batch": "pilot",
+      "map": "Marmoreal",
+      "result": "baseline_only",
+      "repeat_reason": "The copied editor binary preceded the JSON hero registry. Rebuilt the worktree editor and reran Marmoreal to select the TabletopMetal registrations.",
+      "k1": "pilot/baseline/marmoreal-K1-original.png",
+      "trace": "pilot/baseline/marmoreal-trace.txt"
+    },
+    {
+      "batch": "pilot",
+      "map": "Marmoreal",
+      "result": "pass",
+      "profile": "marmoreal-original",
+      "fixtures": "pilot/fixtures/S08BenchMarmoreal-TabletopMetalPilot.json",
+      "trace": "pilot/marmoreal/trace.txt",
+      "ready": "pilot/marmoreal/ready.json",
+      "k1": "pilot/marmoreal/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Medusa/hero/medusa",
+          "spaceId": "M17",
+          "k2": "pilot/marmoreal/K2-Medusa.png"
+        },
+        {
+          "figure_id": "Achilles/hero/achilles",
+          "spaceId": "M22",
+          "k2": "pilot/marmoreal/K2-Achilles.png"
+        },
+        {
+          "figure_id": "King Arthur/sidekick/merlin",
+          "spaceId": "M18",
+          "k2": "pilot/marmoreal/K2-Merlin.png"
+        }
+      ]
+    },
+    {
+      "batch": "pilot",
+      "map": "Sarpedon",
+      "result": "pass",
+      "profile": "sarpedon-original",
+      "fixtures": "pilot/fixtures/S08BenchSarpedon-TabletopMetalPilot.json",
+      "trace": "pilot/sarpedon/trace.txt",
+      "ready": "pilot/sarpedon/ready.json",
+      "k1": "pilot/sarpedon/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Medusa/hero/medusa",
+          "spaceId": "S24",
+          "k2": "pilot/sarpedon/K2-Medusa.png"
+        },
+        {
+          "figure_id": "Achilles/hero/achilles",
+          "spaceId": "S31",
+          "k2": "pilot/sarpedon/K2-Achilles.png"
+        },
+        {
+          "figure_id": "King Arthur/sidekick/merlin",
+          "spaceId": "S32",
+          "k2": "pilot/sarpedon/K2-Merlin.png"
+        }
+      ]
+    },
+    {
+      "batch": "batch-02",
+      "map": "Marmoreal",
+      "result": "pass",
+      "profile": "marmoreal-original",
+      "fixtures": "batch-02/fixtures/S08BenchMarmoreal-TabletopMetalBatch02.json",
+      "trace": "batch-02/marmoreal/trace.txt",
+      "ready": "batch-02/marmoreal/ready.json",
+      "k1": "batch-02/marmoreal/K1.png",
+      "fighters": [
+        {
+          "figure_id": "King Arthur/hero/king-arthur",
+          "spaceId": "M17",
+          "k2": "batch-02/marmoreal/K2-KingArthur.png"
+        },
+        {
+          "figure_id": "Sherlock Holmes/sidekick/dr-watson",
+          "spaceId": "M14",
+          "k2": "batch-02/marmoreal/K2-DrWatson.png"
+        },
+        {
+          "figure_id": "Beowulf/hero/beowulf",
+          "spaceId": "M18",
+          "k2": "batch-02/marmoreal/K2-Beowulf.png"
+        },
+        {
+          "figure_id": "Medusa/sidekick/harpy",
+          "spaceId": "M19",
+          "k2": "batch-02/marmoreal/K2-Harpy.png"
+        }
+      ]
+    },
+    {
+      "batch": "batch-02",
+      "map": "Sarpedon",
+      "result": "pass",
+      "profile": "sarpedon-original",
+      "fixtures": "batch-02/fixtures/S08BenchSarpedon-TabletopMetalBatch02.json",
+      "trace": "batch-02/sarpedon/trace.txt",
+      "ready": "batch-02/sarpedon/ready.json",
+      "k1": "batch-02/sarpedon/K1.png",
+      "fighters": [
+        {
+          "figure_id": "King Arthur/hero/king-arthur",
+          "spaceId": "S31",
+          "k2": "batch-02/sarpedon/K2-KingArthur.png"
+        },
+        {
+          "figure_id": "Sherlock Holmes/sidekick/dr-watson",
+          "spaceId": "S24",
+          "k2": "batch-02/sarpedon/K2-DrWatson.png"
+        },
+        {
+          "figure_id": "Beowulf/hero/beowulf",
+          "spaceId": "S32",
+          "k2": "batch-02/sarpedon/K2-Beowulf.png"
+        },
+        {
+          "figure_id": "Medusa/sidekick/harpy",
+          "spaceId": "S22",
+          "k2": "batch-02/sarpedon/K2-Harpy.png"
+        }
+      ]
+    }
+  ],
+  "client_launches": 5
+}

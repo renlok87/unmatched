@@ -1,0 +1,138 @@
+{
+  "previewOnly": true,
+  "mode": "verify",
+  "sourceReport": "C:/tmp/tabletop-metal-merlin-preview/build-report.json",
+  "sourceContract": {
+    "body": {
+      "file": "C:/tmp/tabletop-metal-merlin-preview/SK_Merlin_TabletopMetal.fbx",
+      "sha256": "e641ab8cf49309244a937d541e84b42946453e4d47a35b02adde78f5b9c7e744",
+      "top_uu": 46.4813
+    },
+    "base": {
+      "file": "C:/tmp/tabletop-metal-merlin-preview/SM_Merlin_TabletopMetal_Base.fbx",
+      "sha256": "fca8a8bf9e1513251d07bfb27b6b636bf638716024281cd1e57ae1371e5f3cf0",
+      "bottom_uu": 0.0,
+      "top_uu": 5.0,
+      "diameter_uu": 32.448
+    },
+    "figure_top_uu": 45.0,
+    "anchors_uu": {
+      "left_foot": [
+        1.6191,
+        -7.5683,
+        5.0055
+      ],
+      "right_foot": [
+        -0.2064,
+        3.4416,
+        5.0077
+      ],
+      "staff": [
+        5.4876,
+        8.3659,
+        5.0027
+      ]
+    }
+  },
+  "body": "/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SK_Merlin_TabletopMetal.SK_Merlin_TabletopMetal",
+  "bodyBoundsUU": {
+    "center": [
+      -0.0297,
+      0.8714,
+      25.7409
+    ],
+    "halfSize": [
+      9.7401,
+      11.9263,
+      20.7404
+    ]
+  },
+  "pedestal": "/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SM_Merlin_TabletopMetal_Base.SM_Merlin_TabletopMetal_Base",
+  "pedestalBoundsUU": {
+    "minimum": [
+      -16.224,
+      -16.224,
+      0.0
+    ],
+    "maximum": [
+      16.224,
+      16.224,
+      5.0
+    ],
+    "size": [
+      32.448,
+      32.448,
+      5.0
+    ]
+  },
+  "contacts": {
+    "left_foot": {
+      "expectedUU": [
+        1.6191,
+        -7.5683,
+        5.0055
+      ],
+      "importedUU": [
+        1.6190921068191528,
+        -7.568253517150879,
+        5.00546932220459
+      ],
+      "errorUU": 6e-05
+    },
+    "right_foot": {
+      "expectedUU": [
+        -0.2064,
+        3.4416,
+        5.0077
+      ],
+      "importedUU": [
+        -0.20639191567897797,
+        3.441560983657837,
+        5.007657051086426
+      ],
+      "errorUU": 6e-05
+    },
+    "staff": {
+      "expectedUU": [
+        5.4876,
+        8.3659,
+        5.0027
+      ],
+      "importedUU": [
+        5.4876203536987305,
+        8.365860939025879,
+        5.002708911895752
+      ],
+      "errorUU": 4e-05
+    }
+  },
+  "figureTopUU": 45.0,
+  "canonicalSkeleton": "/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton",
+  "canonicalSkeletonSha256": "7a920115670aa039403c8e4af0276c6b8e43be2ec9d0674a79197f832e0f9c2f",
+  "canonicalRestPoseUnchanged": true,
+  "materialMaster": "/Game/UM/Materials/TabletopMetal/M_UM_TabletopSatinSilver.M_UM_TabletopSatinSilver",
+  "materials": {
+    "MI_Merlin_TabletopMetal_P1": {
+      "path": "/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P1.MI_Merlin_TabletopMetal_P1",
+      "normal": "/Engine/EngineMaterials/FlatNormal.FlatNormal"
+    },
+    "MI_Merlin_TabletopMetal_P2": {
+      "path": "/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P2.MI_Merlin_TabletopMetal_P2",
+      "normal": "/Engine/EngineMaterials/FlatNormal.FlatNormal"
+    },
+    "MI_Merlin_TabletopMetal_Base_P1": {
+      "path": "/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P1.MI_Merlin_TabletopMetal_Base_P1",
+      "normal": "/Engine/EngineMaterials/FlatNormal.FlatNormal"
+    },
+    "MI_Merlin_TabletopMetal_Base_P2": {
+      "path": "/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P2.MI_Merlin_TabletopMetal_Base_P2",
+      "normal": "/Engine/EngineMaterials/FlatNormal.FlatNormal"
+    }
+  },
+  "animations": [
+    "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_Idle.AM_Merlin_Idle",
+    "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_LungeAttack.AM_Merlin_LungeAttack",
+    "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_HitReact.AM_Merlin_HitReact",
+    "/Game/PipelineCandidates/Merlin/H2Anim/AM_Merlin_DeathSettle.AM_Merlin_DeathSettle"
+  ]
+}
