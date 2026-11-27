@@ -1,0 +1,123 @@
+{
+ "schema": "unmatched.registration-check/1",
+ "repo": "C:/tmp/wt-tabletop-animation-plan",
+ "items": [
+  "specs",
+  "audio",
+  "cue",
+  "cook",
+  "names",
+  "de010",
+  "de011",
+  "manifest",
+  "sheet",
+  "rig",
+  "bench",
+  "registry",
+  "card"
+ ],
+ "heroes": {
+  "MuhammadAli": {
+   "identity": {
+    "key": "MuhammadAli",
+    "fighter": "Muhammad Ali",
+    "stage": "TabletopMetal",
+    "character": "MuhammadAli",
+    "asset_id": "ASSET-MUHAMMAD-ALI-001",
+    "audio_key": "MUHAMMADALI",
+    "hit_type": "BLUNT",
+    "slug": "muhammad-ali",
+    "owner_slug": null,
+    "game_role": "hero",
+    "card": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/asset-card.yaml"
+   },
+   "checks": {
+    "specs": {
+     "status": "PASS",
+     "messages": [
+      "'Muhammad Ali' TabletopMetal, Idle 2.5 с, контакт к.7"
+     ]
+    },
+    "audio": {
+     "status": "PASS",
+     "messages": [
+      "'Muhammad Ali' → MUHAMMADALI, удар BLUNT"
+     ]
+    },
+    "cue": {
+     "status": "PASS",
+     "messages": [
+      "CUE-011, CUE-013"
+     ]
+    },
+    "cook": {
+     "status": "PASS",
+     "messages": [
+      "/Game/PipelineCandidates/MuhammadAli/TabletopMetal, /Game/PipelineCandidates/MuhammadAli/Rig, /Game/PipelineCandidates/MuhammadAli/H2Anim"
+     ]
+    },
+    "names": {
+     "status": "PASS",
+     "messages": [
+      "muhammad-ali.hero = 'Мухаммед Али'"
+     ]
+    },
+    "de010": {
+     "status": "PASS",
+     "messages": [
+      "H2LD, к.7, muhammad-ali-h2anim.json"
+     ]
+    },
+    "de011": {
+     "status": "PASS",
+     "messages": [
+      "P1"
+     ]
+    },
+    "manifest": {
+     "status": "PASS",
+     "messages": [
+      "MuhammadAli: 4 клипа, спеки и FBX на месте"
+     ]
+    },
+    "sheet": {
+     "status": "PASS",
+     "messages": [
+      "ALI, AN-176, AN-177, AN-178, AN-179"
+     ]
+    },
+    "rig": {
+     "status": "PASS",
+     "messages": [
+      "UM_HUMANOID_17_v2: без оружия"
+     ]
+    },
+    "bench": {
+     "status": "PASS",
+     "messages": [
+      "S08BenchMarmoreal-MuhammadAli.json, S08BenchSarpedon-MuhammadAli.json"
+     ]
+    },
+    "registry": {
+     "status": "PASS",
+     "messages": [
+      "технически импортировано, ue-editor-frames"
+     ]
+    },
+    "card": {
+     "status": "PASS",
+     "messages": [
+      "блоки STAGE6, STAGE7A, STAGE7B",
+      "нет STAGE3 (заявка пилота, до RA-22)"
+     ]
+    }
+   }
+  }
+ },
+ "summary": {
+  "PASS": 13,
+  "SKIP": 0,
+  "FAIL": 0
+ },
+ "verdict": "PASS"
+}
