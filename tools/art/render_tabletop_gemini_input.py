@@ -23,10 +23,32 @@ roots = {
     "main": options.main or repo,
     "metalWorktree": options.metal_worktree or Path(plan["geometryRoots"]["metalWorktree"]),
 }
-camera_on_right = {"Medusa", "TheGenie"}
+camera_on_right = {"Medusa", "TheGenie", "PirateCrewman"}
 
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def pending_frame(path):
+    return path.with_suffix(".pending.png")
+
+def receipt_matches(data, key, route, ready_frames):
+    return (data.get("key") == key
+            and data.get("bodySha256") == route["body"]["sha256"]
+            and data.get("baseSha256") == route["base"]["sha256"]
+            and data.get("renderedFrames") == {target.name: fingerprint(source)
+                                                for target, source in ready_frames.items()})
+
+def finish_inputs(key, route, frames, receipt):
+    pending = receipt.with_suffix(".pending.json")
+    ready_frames = {path: path if path.is_file() else pending_frame(path) for path in frames}
+    data = json.loads(pending.read_text(encoding="utf-8"))
+    if not all(source.is_file() for source in ready_frames.values()) or not receipt_matches(data, key, route, ready_frames):
+        raise RuntimeError(f"Incomplete or modified render checkpoint for {key}: {receipt.parent}")
+    for target, source in ready_frames.items():
+        if source != target:
+            source.replace(target)
+        print("TABLETOP_STILL", target, data["renderedFrames"][target.name], flush=True)
+    pending.replace(receipt)
 
 def material(name, color, roughness, metallic):
     mat = bpy.data.materials.new(name)
@@ -83,11 +105,9 @@ def render(scene, camera, points, direction, destination):
     camera.location = center + direction * 4.0 * camera.data.ortho_scale
     camera.data.clip_end = max(10.0, 8.0 * camera.data.ortho_scale)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    incoming = destination.with_name(destination.stem + ".pending.png")
+    incoming = pending_frame(destination)
     scene.render.filepath = str(incoming)
     bpy.ops.render.render(write_still=True)
-    incoming.replace(destination)
-    print("TABLETOP_STILL", destination, fingerprint(destination), flush=True)
 
 for key in options.keys:
     figure = figures[key]
@@ -99,12 +119,14 @@ for key in options.keys:
         anchor = anchor.with_name("gemini-landscape.png")
         receipt = anchor.with_suffix(".json")
     frames = [anchor] if options.landscape else [anchor, side]
+    pending = receipt.with_suffix(".pending.json")
+    if pending.is_file() and not receipt.is_file():
+        finish_inputs(key, route, frames, receipt)
+        continue
     if receipt.is_file() or any(path.is_file() for path in frames):
         if receipt.is_file() and all(path.is_file() for path in frames):
             previous = json.loads(receipt.read_text(encoding="utf-8"))
-            if (previous.get("renderedFrames") == {path.name: fingerprint(path) for path in frames}
-                    and previous.get("bodySha256") == route["body"]["sha256"]
-                    and previous.get("baseSha256") == route["base"]["sha256"]):
+            if receipt_matches(previous, key, route, {path: path for path in frames}):
                 print("TABLETOP_STILL_REUSE", key, flush=True)
                 continue
         raise RuntimeError(f"Incomplete or modified input for {key}: {receipt.parent}")
@@ -160,9 +182,10 @@ for key in options.keys:
         "bodySha256": route["body"]["sha256"],
         "baseSha256": route["base"]["sha256"],
         "viewDirections": {"neutral": list(front_axis), "profile": list(profile_axis)},
-        "renderedFrames": {path.name: fingerprint(path) for path in frames},
+        "renderedFrames": {path.name: fingerprint(pending_frame(path)) for path in frames},
         "render": f"Blender {bpy.app.version_string} Cycles CPU",
     }
-    pending = receipt.with_suffix(".pending.json")
-    pending.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
-    pending.replace(receipt)
+    writing = pending.with_suffix(".writing")
+    writing.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
+    writing.replace(pending)
+    finish_inputs(key, route, frames, receipt)
