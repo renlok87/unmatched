@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "clip": null,
+  "cycle": "r2",
+  "date": "2026-11-27",
+  "previous_card": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/little-red-front.png",
+      "sha256": "322f8013563bee92f204c8798565442dcd3ac963a02f472e0f2dcb844ed22c7d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design",
+    "files": [
+      "little-red-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The right axe grip at viewer-left sits around y560 and the left basket grip around y730. That is about 170 pixels over a roughly 1200-pixel body height, an appreciable separation from r1. The basket stays beside the knee and its loop opening reads. The axe haft and lower left basket still cross folds of the cape or skirt in front projection.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has a single front view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The intact braid, clasp, plain apron, boot laces and thick woven basket bands retain the original medium relief. The revised fingers read around the handle and the axe blade and haft remain substantial. The large cloth surfaces remain simpler than the fine relief standard.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The adult face and pointed hood, apron and tall boots keep the prior silhouette cues. One axe remains in the right hand and the original lidded wicker basket is now carried lower by the left hand. Both soles look seated on the plain satin silver disc.",
+      "frames": [
+        "little-red-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-front.png",
+      "note": "The lowered basket grip visibly separates in height. Check true depth clearance of both fists, the axe lower haft and the basket loop at exact left 90 degrees. Check the lower basket against the skirt in an angled draft view."
+    },
+    {
+      "item": "Q",
+      "frame": "little-red-front.png",
+      "note": "The shallow bright line at the top of the disc reads largely as a bevel. Verify both boot soles and use a level orthographic camera for the draft."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent r2 front review. Pair review and physical clearance checks are pending."
+}

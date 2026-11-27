@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-LITTLE-RED-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:38:27+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/4a4d1793895fef75.json",
+      "request_key": "4a4d1793895fef75965044e55478f417bc25e80e56c890547cccb78f5df84aab",
+      "sha256": "39b619822949ec5bbaa4c7c5a817422e3f46231c5a9f32c59922572cbc595578",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-eac3b796-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "sha256": "e0aff90acb8fc9186e7373c68015348aa0ffe2154468627ef32973958d2fb042"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r2/final.json",
+          "sha256": "d9770d7f9f35c9d2d48c75224dfc05452ae7934cf7f5d16ceb2e87836fe67dc5"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "a37a1f7a19c95c2998dbcba00a776d8efd6dcbbd707ace5678649edf5a51ab99"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46838636,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/source/little-red-draft-tripo-eac3b796.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "bf8a2bb7953ada60207e19bb1ac0be366021a3b265b6c4747f464f923475134b",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1951596
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1951596
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/little-red-front.png",
+          "present": true,
+          "sha256": "322f8013563bee92f204c8798565442dcd3ac963a02f472e0f2dcb844ed22c7d",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:42:01+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-LITTLE-RED-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r2/final.json",
+          "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1951596
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46838636,
+            "expected_sha256": "bf8a2bb7953ada60207e19bb1ac0be366021a3b265b6c4747f464f923475134b",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/source/little-red-draft-tripo-eac3b796.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/prompts/little-red-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/generation-request/generation-requests/4a4d1793895fef75.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/design/little-red-front.png",
+              "sha256": "322f8013563bee92f204c8798565442dcd3ac963a02f472e0f2dcb844ed22c7d"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22505,
+              "balance_before": 22535,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-eac3b796-draft",
+        "task_id": "eac3b796-de76-4532-8519-af7c2f47a2ea",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/eac3b796-de76-4532-8519-af7c2f47a2ea"
+      },
+      "spec_sha256": "cd0eec71ba4f4f1426d5abd40708b12bc89f968e85ea957c6e81cff3bb9fc2c8"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

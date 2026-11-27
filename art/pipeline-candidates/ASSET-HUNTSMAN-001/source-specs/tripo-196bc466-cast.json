@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-196bc466-cast",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "service": "tripo-studio",
+  "task_id": "196bc466-15c0-4948-81a0-1db468fd48d5",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/196bc466-15c0-4948-81a0-1db468fd48d5",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-front.png",
+        "sha256": "86ae2e87d2300c32bab51ec22ced3e580c6fc96b856f8510a7ad84a82189f6e2"
+      },
+      "left": {
+        "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-side.png",
+        "sha256": "b8236d1e66b741933e5b324eafb3d6d281ed41c731edb3df485b72b72ab9591f"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-back.png",
+        "sha256": "5966af2e661af0141c27ea97f3d5f0cea38d3f0bdd5cf2e101168db7aed2a57d"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/generation-request/generation-requests/c70fbbec3f7295b1.json",
+    "concept_prompts": "art/imagegen/concept-huntsman-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The segmented GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22805,
+        "balance_after": 22745
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/source/huntsman-h2-tripo-196bc466-parts14.glb",
+      "expected_sha256": "7583b1d6ea7853e28611742e16f55e8c063a4ee352f9c49b91e1429879012b5a",
+      "expected_bytes": 48079796,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1996072,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+    "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

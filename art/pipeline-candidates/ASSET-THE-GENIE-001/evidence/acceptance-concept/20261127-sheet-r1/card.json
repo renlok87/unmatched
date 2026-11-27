@@ -1,0 +1,104 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-front.png",
+      "sha256": "065b3d26eb99a35c0740e57578b01a2074246cc4c6bc82087099d740d5b14a2f"
+    },
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-side.png",
+      "sha256": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85"
+    },
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-back.png",
+      "sha256": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-genie-tabletop-metal-codex",
+    "files": [
+      "sheet-the-genie.png",
+      "the-genie-front.png",
+      "the-genie-side.png",
+      "the-genie-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_primary"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-genie-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL = 0. PASS 33, WARN 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The asymmetric open palms and turban and the rising S-shaped smoke above the lamp read immediately front and rear. The low hand overlaps the coat in profile and the end-on lamp obscures the spout under the smoke contact.",
+      "frames": [
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The raised right palm, free left palm, hem, continuous smoke, and lamp loop are on corresponding sides front and rear. The selected left profile looks left and follows ortho_left. Its end-on lamp body is somewhat narrower and the lower smoke and overlap around the near lamp feature are more tightly curved.",
+      "frames": [
+        "sheet-the-genie.png",
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Restored edge highlights keep the face, beard strands, turban folds, cuff bands, vest ornament and lamp casting distinct. The smoke grooves and broad coat panels have less local sculpt detail than the reference.",
+      "frames": [
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "P": {
+      "value": 2.0,
+      "rationale": "The approved silver front supplies a consistent single-metal finish, turban, open hand pose, solid smoke column and loop-handled lamp on the one low circular base. The profile retains clear lamp support and the front and rear show the spout connection.",
+      "frames": [
+        "sheet-the-genie.png",
+        "the-genie-front.png",
+        "the-genie-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "the-genie-side.png",
+      "note": "The end-on lamp is narrower than the draft. Check that the near projected feature is part of the same handle and does not become a third support or an extra wall."
+    },
+    {
+      "item": "S",
+      "frame": "the-genie-front.png",
+      "note": "Check a continuous solid smoke-to-spout junction and lamp-foot-to-pedestal contact after Tripo."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

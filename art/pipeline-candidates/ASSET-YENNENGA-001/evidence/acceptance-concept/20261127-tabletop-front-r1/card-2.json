@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-YENNENGA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/design/yennenga-front.png",
+      "sha256": "b40b8bc5cdf47de8ee44d757baad96ac91426a7cb21009e26075d8228ca77684"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-yennenga-tabletop-metal-codex/design",
+    "files": [
+      "yennenga-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-yennenga-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.867%, target >= 4.0 %",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The short upright spear and round shield are clear and outside the face and chest silhouette. Both sandalled feet can be counted. The upright spear butt closely meets the viewer-left sandal in projection, while the angled shield partly occludes its forearm.",
+      "frames": [
+        "yennenga-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "yennenga-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The modeled face, head beads, necklaces, wrap folds, shield edge and boss retain the silhouette's craftsmanship. Some large wrap patterns read as low tonal insets with less evident modeled depth than the scale and metal detail on the quality reference.",
+      "frames": [
+        "yennenga-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The spear is in her own right hand on viewer left and the round shield is carried on her left arm on viewer right. The wrap motifs, shell and bead relief are visible in one opaque satin-silver cast. The two sandal soles and spear end appear to reach the disc.",
+      "frames": [
+        "yennenga-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "yennenga-front.png",
+      "note": "Check genuine clearance between the right sandal and spear butt in the draft profiles. Preserve round shield volume and connection to the left forearm."
+    },
+    {
+      "item": "Q",
+      "frame": "yennenga-front.png",
+      "note": "The upper bevel and a slim band of top are visible. Set level orthos and verify all three contacts and the geometric bands as molded depth."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "yennenga-front.png",
+      "note": "The highest point is 3.867% of the frame from the top against the 4% target, with the whole coiffure in frame. Restore at least 4% headroom in draft framing."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Independent second stage 1a visual review passed with no veto. Validate the pair for the final score."
+}

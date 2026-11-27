@@ -3,24 +3,36 @@
 Use mode="build" to create packages or mode="verify" for independent readback.
 Supply expected_project_dir and source_dir. Each confirmed figure has its own
 <Key>/build-report.json beneath source_dir. No registry or production clips are
-written by this recipe.
+written by this recipe. Batch 03 is the default. Set batch="batch-04" to import
+Alice, Huntsman and The Genie.
 """
 
 import hashlib
 import importlib.util
 import json
 import math
+from itertools import combinations
 from pathlib import Path
 
 import unreal as u
 
 
-FIGURES = {"Patroclus": ("ASSET-PATROCLUS-001", False), "Sinbad": ("ASSET-SINBAD-001", True),
-           "ThePorter": ("ASSET-THE-PORTER-001", False), "SherlockHolmes": ("ASSET-SHERLOCK-HOLMES-001", True)}
+BATCHES = {
+    "batch-03": {
+        "Patroclus": ("ASSET-PATROCLUS-001", False), "Sinbad": ("ASSET-SINBAD-001", True),
+        "ThePorter": ("ASSET-THE-PORTER-001", False), "SherlockHolmes": ("ASSET-SHERLOCK-HOLMES-001", True),
+    },
+    "batch-04": {
+        "Alice": ("ASSET-ALICE-001", True), "Huntsman": ("ASSET-HUNTSMAN-001", False),
+        "TheGenie": ("ASSET-THE-GENIE-001", True),
+    },
+}
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35
 EXTENT_TOLERANCE_UU = 0.15
 IDLE_FPS = 24
+FEET = {"left_foot", "right_foot"}
+LAMP_ANCHORS = {"lamp_left", "lamp_right", "lamp_front"}
 
 
 def shared_recipe(script):
@@ -31,10 +43,39 @@ def shared_recipe(script):
     return recipe
 
 
-def read_contract(source_dir, name, expected_diameter):
+def check_export_contacts(name, anchors, base):
+    if name == "TheGenie":
+        required, optional = LAMP_ANCHORS, {"lamp_back"}
+    else:
+        required = FEET
+        optional = {"axe"} if name == "Huntsman" else set()
+    if not required <= anchors.keys() <= required | optional or any(len(xyz) != 3 for xyz in anchors.values()):
+        raise RuntimeError(f"{name} needs XYZ contacts for {sorted(required)}; optional {sorted(optional)}")
+    if any(abs(xyz[2] - base["top_uu"]) > CONTACT_TOLERANCE_UU for xyz in anchors.values()):
+        raise RuntimeError(f"{name} exported contacts do not meet the pedestal top")
+    if name not in BATCHES["batch-04"]:
+        return
+
+    radius = base["diameter_uu"] / 2
+    if any(not all(math.isfinite(v) for v in xyz) or math.hypot(*xyz[:2]) > radius
+           for xyz in anchors.values()):
+        raise RuntimeError(f"{name} exported contact is outside the round pedestal")
+    if name == "TheGenie":
+        xy_points = [xyz[:2] for xyz in anchors.values()]
+        if any(math.dist(a, b) <= 2 * CONTACT_TOLERANCE_UU for a, b in combinations(xy_points, 2)):
+            raise RuntimeError(f"{name} lamp contacts coincide within the import tolerance")
+        largest_area_twice = max(
+            abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
+            for a, b, c in combinations(xy_points, 3)
+        )
+        if largest_area_twice <= (2 * CONTACT_TOLERANCE_UU) ** 2:
+            raise RuntimeError(f"{name} lamp contacts do not span its footprint")
+
+
+def read_contract(source_dir, name, asset_id, expected_diameter):
     report_path = source_dir / name / "build-report.json"
     report = json.loads(report_path.read_text(encoding="utf-8-sig"))
-    if report["schema"] != "unmatched.tabletop-metal-source-cast/1" or report["asset_id"] != FIGURES[name][0]:
+    if report["schema"] != "unmatched.tabletop-metal-source-cast/1" or report["asset_id"] != asset_id:
         raise RuntimeError(f"Unexpected project source report for {name}")
     contract = report["ue_import_contract"]
     root_bone = contract.get("root_bone", "root")
@@ -52,14 +93,10 @@ def read_contract(source_dir, name, expected_diameter):
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
             raise RuntimeError(f"{name} {role} FBX does not match the source report")
         item["file"] = path.as_posix()
-    anchors = contract["anchors_uu"]
-    if set(anchors) != {"left_foot", "right_foot"} or any(len(xyz) != 3 for xyz in anchors.values()):
-        raise RuntimeError(f"{name} needs two XYZ foot contacts")
     base = contract["base"]
-    if any(abs(xyz[2] - base["top_uu"]) > CONTACT_TOLERANCE_UU for xyz in anchors.values()):
-        raise RuntimeError(f"{name} exported foot contacts do not meet the pedestal top")
     if abs(base["diameter_uu"] - expected_diameter) > EXTENT_TOLERANCE_UU:
         raise RuntimeError(f"{name} exported pedestal does not fit its team ring")
+    check_export_contacts(name, contract["anchors_uu"], base)
     if abs(contract["idle"]["duration_s"] - 1.0) > 0.5 / IDLE_FPS:
         raise RuntimeError(f"{name} exported idle does not match the 1 s preview contract")
     contract["root_bone"] = root_bone
@@ -222,14 +259,17 @@ def run(args):
     mode = args["mode"]
     if mode not in {"build", "verify"}:
         raise ValueError(f"Unknown mode {mode}")
+    batch = args.get("batch", "batch-03")
+    if batch not in BATCHES:
+        raise ValueError(f"Unknown batch {batch}")
     source_dir = Path(args["source_dir"]).resolve()
     contracts = {}
-    for name, (_, is_hero) in FIGURES.items():
+    for name, (asset_id, is_hero) in BATCHES[batch].items():
         scale = 1 if is_hero else recipe.SIDEKICK_PEDESTAL_SCALE
-        contracts[name] = read_contract(source_dir, name, 2 * recipe.PEDESTAL_RADIUS_UU * scale)
+        contracts[name] = read_contract(source_dir, name, asset_id, 2 * recipe.PEDESTAL_RADIUS_UU * scale)
     master = recipe.required_asset(recipe.MASTER, u.Material)
     report = {
-        "batch": "batch-03", "mode": mode, "previewOnly": True, "materialMaster": master.get_path_name(),
+        "batch": batch, "mode": mode, "previewOnly": True, "materialMaster": master.get_path_name(),
         "figures": {name: verify_source_cast(recipe, name, master, contract, mode)
                     for name, contract in contracts.items()},
     }

@@ -1,0 +1,105 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-front.png",
+      "sha256": "065b3d26eb99a35c0740e57578b01a2074246cc4c6bc82087099d740d5b14a2f"
+    },
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-side.png",
+      "sha256": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85"
+    },
+    {
+      "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-back.png",
+      "sha256": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-genie-tabletop-metal-codex",
+    "files": [
+      "sheet-the-genie.png",
+      "the-genie-front.png",
+      "the-genie-side.png",
+      "the-genie-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-the-genie-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_second"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-genie-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary: 33 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The low circular disc, lamp loop and tapering smoke give the hovering figure a readable contour. Front and back separate both palms from the coat. The selected left projection overlaps the lowered palm with the coat hem and compresses the lamp handle, so those smaller shapes read most clearly in the other views.",
+      "frames": [
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The approved front and corresponding sheet view keep the turban, split beard, asymmetric palms, sash, and smoke attaching at the lamp spout. The rear reverses those prop and arm positions correctly. The left view reproduces the arm occlusion and end-on lamp seen in the draft left ortho, which the F8 direct and mirrored IoUs of 0.9417 and 0.6381 also distinguish. Its lamp body is a little slimmer in projection and the lower palm comes closer to the coat edge.",
+      "frames": [
+        "sheet-the-genie.png",
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The beard lobes, rolled lapels, sash, rear coat relief and lamp ornaments are individually modeled and remain readable in silver. The large smooth zones on the cuffs, coat and smoke give this design a coarser hierarchy of surface details than the Medusa quality reference.",
+      "frames": [
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The uniform satin silver of the approved front and all three sheet views matches the single metallic swatch. Depth comes from bevel highlights and shadowed folds, including at the lamp, cuffs and forehead ornament.",
+      "frames": [
+        "sheet-the-genie.png",
+        "the-genie-front.png",
+        "the-genie-side.png",
+        "the-genie-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "the-genie-side.png",
+      "note": "The lowered fingertips project onto the lapel or hem in the left view. Confirm wrist and finger clearance from the coat in the generated mesh."
+    },
+    {
+      "item": "C",
+      "frame": "the-genie-side.png",
+      "note": "The end-on lamp compresses the spout assembly. Confirm the smoke-to-spout and lamp-foot-to-disc connections on the generated mesh."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

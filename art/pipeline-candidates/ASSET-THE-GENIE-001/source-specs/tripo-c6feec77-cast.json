@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-c6feec77-cast",
+  "asset_id": "ASSET-THE-GENIE-001",
+  "service": "tripo-studio",
+  "task_id": "c6feec77-41c2-4af2-b4aa-1da39c179395",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/c6feec77-41c2-4af2-b4aa-1da39c179395",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-front.png",
+        "sha256": "065b3d26eb99a35c0740e57578b01a2074246cc4c6bc82087099d740d5b14a2f"
+      },
+      "left": {
+        "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-side.png",
+        "sha256": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-back.png",
+        "sha256": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/generation-request/generation-requests/b17197b59234fba4.json",
+    "concept_prompts": "art/imagegen/concept-the-genie-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, parts off",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22625,
+        "balance_after": 22595
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/source/the-genie-h2-tripo-c6feec77-parts1.glb",
+      "expected_sha256": "686070bf5d5d1c22abc4daca3424c99d4e91402ffea510f7efe6ad300b09930d",
+      "expected_bytes": 46251216,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1927096,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-THE-GENIE-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+    "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

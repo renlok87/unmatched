@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BLOODY-MARY-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design/bloody-mary-front.png",
+      "sha256": "d6e51eba25de48b5ee57e83841326d365bdd1588f357707bb7f45ddfcd2864fd"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design",
+    "files": [
+      "bloody-mary-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The gaunt face remains unobstructed above one oval mirror with both hands visible. The mantle, separate locks and gown train make a coherent tall profile. Dark recesses outline parts of both arms, but the draped cuffs, hair and upper gown overlap around the elbow gaps.",
+      "frames": [
+        "bloody-mary-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md \u00a711.",
+      "frames": [
+        "bloody-mary-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The mirror bevel, rose crown, pleated train and distinct raised hair strands retain believable sculpted depth. Some tears and lower cuff tips are visually thin relative to the broad silver drapery and may merge or disappear in the draft.",
+      "frames": [
+        "bloody-mary-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "A single satin-silver finish unifies the veil, long hair, mirror, two bare feet and low round disc. Both hands grip the one mirror handle, and the feet and broad train read as seated on the pedestal. The dark recesses preserve the ghost silhouette without a painted accent.",
+      "frames": [
+        "bloody-mary-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "bloody-mary-front.png",
+      "note": "Use the draft profile to test clear gaps between arms, cuff drapes and torso. Verify that the mirror face, rim and the two hands do not fuse to the gown."
+    },
+    {
+      "item": "Q",
+      "frame": "bloody-mary-front.png",
+      "note": "Inspect the contact across both feet and the train under a level camera. Check that veil perforations and cuff tips survive as cast relief."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "bloody-mary-front.png",
+      "note": "The highest rose reaches 3.798% of frame height. The top remains intact and the check reports WARN with no FAIL. Give the crown at least 4% clearance on matching views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Independent stage 1a visual review. This card covers the front view."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-front.png",
+      "sha256": "86ae2e87d2300c32bab51ec22ced3e580c6fc96b856f8510a7ad84a82189f6e2"
+    },
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-side.png",
+      "sha256": "b8236d1e66b741933e5b324eafb3d6d281ed41c731edb3df485b72b72ab9591f"
+    },
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/huntsman-back.png",
+      "sha256": "5966af2e661af0141c27ea97f3d5f0cea38d3f0bdd5cf2e101168db7aed2a57d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-huntsman-tabletop-metal-codex",
+    "files": [
+      "sheet-huntsman.png",
+      "huntsman-front.png",
+      "huntsman-side.png",
+      "huntsman-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wave_sheet_primary"
+  },
+  "executor_session_id": "codex:/root",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-huntsman-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL = 0. PASS 32, WARN 1 (front view.single_component)."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The heavy head and long haft remain recognizable in front, left and rear view. The boots and base read as planted. At the left profile the lower haft overlaps the coat hem and boot toe and the near hand overlaps the horn, with contours still apparent.",
+      "frames": [
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile has the same projected forearm and axe location as ortho_left. Front and back agree on the anatomical right grip, planted haft, horn on the left hip, coat height and split tails. Minor drift is visible in the horn and finger overlaps plus the fore cuff detail. The separate-mask warning in front merits a continuity check.",
+      "frames": [
+        "sheet-huntsman.png",
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Large fur tufts, leather straps, wrapped haft and crisp shallow trims separate clearly in silver. The rear coat panels and boots carry largely repeated relief and less local surface complexity than the reference.",
+      "frames": [
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    },
+    "P": {
+      "value": 2.0,
+      "rationale": "The satin-silver surface and low pedestal agree across views. The fur cap and collar, grounded right-hand axe, and left-hip curved horn on its strap follow the approved silver design.",
+      "frames": [
+        "sheet-huntsman.png",
+        "huntsman-front.png",
+        "huntsman-side.png",
+        "huntsman-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "huntsman-side.png",
+      "note": "Check that the lower haft stays separate from the coat and boot and keeps its contact with the podium."
+    },
+    {
+      "item": "C",
+      "frame": "huntsman-side.png",
+      "note": "The left hand projects across the horn. In the mesh check that its relaxed fingers stay distinct from the horn on its strap."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "huntsman-front.png",
+      "note": "The component mask detected a 2.114 percent secondary region. No disconnected large element is apparent by eye. Inspect the axe grip, haft and contacts in 3D."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

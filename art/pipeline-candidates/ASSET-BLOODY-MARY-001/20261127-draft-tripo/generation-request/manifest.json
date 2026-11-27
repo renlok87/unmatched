@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-BLOODY-MARY-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-BLOODY-MARY-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:31:30+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/1acc4af44710bd3e.json",
+      "request_key": "1acc4af44710bd3e00142e8f6b26f620530e7246a53fd5d6bd74f9ba89be69a9",
+      "sha256": "cfcb58fa3233846ec61345a95033c7602c9a48ccc60625a684124931bdc4f238",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-9ce67456-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "7d094f1b00babb44f42acc214a57b2180b2f148a3e21c7298cc6a8fb9ee98bf6"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "e3e9899e418197f250241d63abcb38351548d84d568ea5f65ec111d9fa96146e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "4c55ef7cef23b0d4e89045f0fe82a824c095b24ffb752e27207c086df831fdd5"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45228624,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/source/bloody-mary-draft-tripo-9ce67456.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "d651a6a246d4aa28f9d95eb80ea37cda26fcae8d98c3ff2c01ea6d036f523674",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1884530
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1884530
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design/bloody-mary-front.png",
+          "present": true,
+          "sha256": "d6e51eba25de48b5ee57e83841326d365bdd1588f357707bb7f45ddfcd2864fd",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:35:13+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-BLOODY-MARY-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-BLOODY-MARY-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1884530
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45228624,
+            "expected_sha256": "d651a6a246d4aa28f9d95eb80ea37cda26fcae8d98c3ff2c01ea6d036f523674",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/source/bloody-mary-draft-tripo-9ce67456.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/prompts/bloody-mary-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/generation-request/generation-requests/1acc4af44710bd3e.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/design/bloody-mary-front.png",
+              "sha256": "d6e51eba25de48b5ee57e83841326d365bdd1588f357707bb7f45ddfcd2864fd"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22625,
+              "balance_before": 22655,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-9ce67456-draft",
+        "task_id": "9ce67456-9d0e-497d-8daf-1e24a1cab6b6",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/9ce67456-9d0e-497d-8daf-1e24a1cab6b6"
+      },
+      "spec_sha256": "a1bab134af5f7ed56c159bb8c910213883797932e793ead8109e8b852c35c7c0"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

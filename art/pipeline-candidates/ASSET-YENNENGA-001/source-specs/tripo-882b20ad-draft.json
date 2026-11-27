@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-882b20ad-draft",
+  "asset_id": "ASSET-YENNENGA-001",
+  "service": "tripo-studio",
+  "task_id": "882b20ad-ecac-4b8b-a3ec-0e400b3dfc6f",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/882b20ad-ecac-4b8b-a3ec-0e400b3dfc6f",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/design/yennenga-front.png",
+        "sha256": "b40b8bc5cdf47de8ee44d757baad96ac91426a7cb21009e26075d8228ca77684"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/generation-request/generation-requests/615b6e7642ca6b6c.json",
+    "concept_prompts": "art/imagegen/concept-yennenga-tabletop-metal-codex/prompts/yennenga-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22565,
+        "balance_after": 22535
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/source/yennenga-draft-tripo-882b20ad.glb",
+      "expected_sha256": "75120824ccd77a3bca94303d956b70d267004cb7dbd8548e902244263911c463",
+      "expected_bytes": 46295700,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1928971,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

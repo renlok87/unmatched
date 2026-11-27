@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SUN-WUKONG-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/sun-wukong-front.png",
+      "sha256": "79c15e5d14f29723ee9276a35cb8e93ba7c385ca1129d0def7add18a9cc83502"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design",
+    "files": [
+      "sun-wukong-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sun-wukong-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The Monkey King's simian brow, double-scroll circlet, upright capped staff and single outward curl read immediately. The free hand clears the hip. The tail extends outside the disc silhouette at viewer-right and turns up close to the free hand.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Raised cloud motifs, layered scales, separated fur locks and the carved staff caps communicate depth well in satin silver. The lion shoulder relief retains the earlier design. The repeated fur channels and flat staff shaft are less finely varied than the quality reference.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The circlet and expressive face remain visible. One capped staff is in the figure's right hand, with the butt and both sandalled soles apparently seated. The raised clouds and curled tail carry the original identity into one soft silver finish.",
+      "frames": [
+        "sun-wukong-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "sun-wukong-front.png",
+      "note": "Check the tail clearance against the hero ring and adjacent pieces in ArtView. In draft profile, keep the tail readable and separate from the open left hand."
+    },
+    {
+      "item": "Q",
+      "frame": "sun-wukong-front.png",
+      "note": "A narrow strip of disc surface is visible behind the bevel. Under a level orthographic camera verify the staff cap and both soles at the same contact plane."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review. Pair review is pending."
+}

@@ -1,0 +1,213 @@
+{
+  "asset_id": "ASSET-THE-GENIE-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-THE-GENIE-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:24:43+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/b17197b59234fba4.json",
+      "request_key": "b17197b59234fba4fd58d9abb3ca45957337eae6fe3d65f564653842196a5498",
+      "sha256": "4c2f2bd7a2cfdad2822537846fbb6b289a8fe7b3d678c2e158221e24eaab200e",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-c6feec77-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "sha256": "8d45c6780471d5f6e7ba5718f9a3d9d9e3bc31dab9456a9340c9b709c43a3c55"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "2bf700504afecbdc71ca32897ddb3c5bd4059ef617c9c23b2ce1624af1419ff9"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "c9bdb0d0aeb929c892f86cdb202622f29cb5ea491f1c4cbe6dcc4b142d69aa4c"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46251216,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/source/the-genie-h2-tripo-c6feec77-parts1.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "686070bf5d5d1c22abc4daca3424c99d4e91402ffea510f7efe6ad300b09930d",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1927096
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1927096
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-back.png",
+          "present": true,
+          "sha256": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-front.png",
+          "present": true,
+          "sha256": "065b3d26eb99a35c0740e57578b01a2074246cc4c6bc82087099d740d5b14a2f",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-side.png",
+          "present": true,
+          "sha256": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:35:05+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-THE-GENIE-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-THE-GENIE-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1927096
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46251216,
+            "expected_sha256": "686070bf5d5d1c22abc4daca3424c99d4e91402ffea510f7efe6ad300b09930d",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/source/the-genie-h2-tripo-c6feec77-parts1.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-the-genie-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/generation-request/generation-requests/b17197b59234fba4.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": false,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": null,
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-back.png",
+              "sha256": "c1352c3ec6f31e466ae641d90f880178b8bc118b1e42b9d9348d90e3b68690e8"
+            },
+            "front": {
+              "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-front.png",
+              "sha256": "065b3d26eb99a35c0740e57578b01a2074246cc4c6bc82087099d740d5b14a2f"
+            },
+            "left": {
+              "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/the-genie-side.png",
+              "sha256": "520ccc4f90c07335b7094342c9a8e0fae61dc5cb7ebbf6a8739c0bcf5ab0ea85"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22595,
+              "balance_before": 22625,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, parts off",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-c6feec77-cast",
+        "task_id": "c6feec77-41c2-4af2-b4aa-1da39c179395",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/c6feec77-41c2-4af2-b4aa-1da39c179395"
+      },
+      "spec_sha256": "78e10b6364f1942a60a7c3acbf79ef3f51d010d60c26862517e9683266fefcb1"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

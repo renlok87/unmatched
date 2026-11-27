@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ROBIN-HOOD-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-robin-hood-tabletop-metal-codex/design/robin-hood-front.png",
+      "sha256": "02ffdf37301b1252047943b6443062a8660fd0220cb8a9c34546649f597ca2ec"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-robin-hood-tabletop-metal-codex/design",
+    "files": [
+      "robin-hood-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-robin-hood-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-robin-hood-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The raised hood, shoulder quiver, boots and longbow each read at once. The bow stave sits clear of cloak and forearm. The bowstring crosses the gripping-side bracer in the projection, and the free right fingertips sit close to the cloak edge.",
+      "frames": [
+        "robin-hood-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "robin-hood-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The laced forearm guards, fletchings, pouch seams and hood folds provide strong cast details. The bowstring remains thinner than the other sculpted lines even in this front view, and cloak surfaces and boots have fewer detail changes than the quality reference.",
+      "frames": [
+        "robin-hood-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One longbow is in his left hand on viewer right, the quiver rises over his right shoulder on viewer left, and the hood, beard and belt pouch read in one contiguous silver cast. The free hand is empty, and both boots appear planted on the disc.",
+      "frames": [
+        "robin-hood-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "robin-hood-front.png",
+      "note": "Verify string clearance from the bracer and bow-tip attachment in a side draft. Preserve the left-hand grip and keep the string thick enough to survive the mesh conversion."
+    },
+    {
+      "item": "Q",
+      "frame": "robin-hood-front.png",
+      "note": "A thin strip of pedestal top is visible in front. Use truly level orthographics to verify both boot soles meet the top plane."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto. The 8.1 score requires an independent second card."
+}

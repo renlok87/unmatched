@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-ea4da65a-cast",
+  "asset_id": "ASSET-ALICE-001",
+  "service": "tripo-studio",
+  "task_id": "ea4da65a-758f-4c37-be04-48a76572aa17",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/ea4da65a-758f-4c37-be04-48a76572aa17",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-front.png",
+        "sha256": "07e1e3ee04aad6b2f7b8e8c44b722c6d56e89ac014c262d2290120f07fa8f48e"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-side.png",
+        "sha256": "f252bafd1918a6886802562c6f74d951540e0ddbf93528ea3db00ca65e5eb419"
+      },
+      "back": {
+        "path": "art/imagegen/concept-alice-tabletop-metal-codex/alice-back.png",
+        "sha256": "f63f8d1cbe6e33b6e43c26e00ff6b2b287e2b62c6556c05c385ae62a508ee9ae"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/generation-request/generation-requests/c6beadf51caa6261.json",
+    "concept_prompts": "art/imagegen/concept-alice-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict RIGHT; LEFT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The segmented GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22865,
+        "balance_after": 22805
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/source/alice-h2-tripo-ea4da65a-parts11.glb",
+      "expected_sha256": "117688c8dfd5273d4386238dcfeca06e0142ea4a744dace5d87d4e0c3ca6672f",
+      "expected_bytes": 47845652,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 11,
+      "glb_triangles": 1988712,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ALICE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}
