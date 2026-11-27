@@ -18,7 +18,10 @@ cli.add_argument("--file", type=Path)
 cli.add_argument("--check-note")
 cli.add_argument("--retry", help="Record why the previous Gemini attempt is being retried")
 cli.add_argument("--client", choices=("chrome", "desktop"), help="Record which Gemini client submitted the variant")
+cli.add_argument("--mode-label", help="Gemini mode label shown when the variant was submitted")
 opts = cli.parse_args()
+if opts.mode_label is not None and (opts.action != "submitted" or not opts.mode_label.strip()):
+    cli.error("--mode-label requires submitted and a nonempty label")
 if opts.client and opts.action != "submitted":
     cli.error("--client is only used with submitted")
 plan_root = Path("docs/art-pipeline/animation-refs/tabletop-metal")
@@ -186,6 +189,7 @@ if opts.action == "submitted":
             "submittedAt": data.pop("submittedAt", None),
             "conversationUrl": data.pop("conversationUrl", None),
             "client": data.get("client", data.get("browser")),
+            "settings": data["settings"],
             "reason": opts.retry,
             "status": data["status"],
             "blocker": data.get("blocker"),
@@ -196,6 +200,8 @@ if opts.action == "submitted":
         data.update(client="Gemini desktop app", browser=None)
     elif opts.client == "chrome":
         data.update(client="Google Chrome", browser="Google Chrome")
+    if opts.mode_label is not None:
+        data["settings"] = {**data["settings"], "modeLabel": opts.mode_label.strip()}
     write(meta, {**data, "status": "submitted", "submittedAt": data.get("submittedAt", now),
                  "conversationUrl": opts.url or data.get("conversationUrl")})
 elif opts.action == "block":

@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
@@ -84,8 +85,14 @@ def verified_pairs(plan, selected):
                 continue
             if len(finished) != 2 or any(run["clip"] != key for run in finished):
                 raise ValueError(f"Invalid run receipts for {key}")
-            if finished[0]["input"] != finished[1]["input"] or finished[0]["settings"] != finished[1]["settings"]:
-                raise ValueError(f"Different input or settings in {key}")
+            if finished[0]["input"] != finished[1]["input"]:
+                raise ValueError(f"Different input in {key}")
+            if finished[0]["settings"] != finished[1]["settings"]:
+                message = f"Different Gemini settings in {key}; excluded from blind comparison"
+                if selected:
+                    raise ValueError(message)
+                print(message, file=sys.stderr)
+                continue
             if finished[0]["output"]["sha256"] == finished[1]["output"]["sha256"]:
                 raise ValueError(f"Identical output in {key}")
             yield figure, clip, finished
