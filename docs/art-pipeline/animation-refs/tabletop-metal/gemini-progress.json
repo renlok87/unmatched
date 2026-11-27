@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-27T20:02:04+05:00",
+  "updatedAt": "2026-11-27T20:05:51+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -61,11 +61,16 @@
     "Charlie",
     "Daisy"
   ],
-  "verifiedVariants": 12,
-  "verifiedPairs": 6,
-  "lastCompletePair": "Merlin-LungeAttack",
-  "nextVariant": "Merlin-HitReact-A",
-  "blockers": [],
+  "verifiedVariants": 14,
+  "verifiedPairs": 7,
+  "lastCompletePair": "Merlin-HitReact",
+  "nextVariant": "Merlin-DeathSettle-A",
+  "blockers": [
+    {
+      "id": "Merlin-DeathSettle-A",
+      "message": "Gemini показывает Create video как отключённое действие в меню Upload & tools. В разделе Videos отключены Upload & tools, Duration, Aspect ratio и Format. Сообщения о квоте или времени восстановления интерфейс не показал."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -141,17 +146,19 @@
     },
     {
       "id": "Merlin-HitReact-A",
-      "status": "submitted",
-      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/run.json"
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/run.json",
+      "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/A/ref.mp4"
     },
     {
       "id": "Merlin-HitReact-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/run.json"
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/run.json",
+      "video": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/HitReact/B/ref.mp4"
     },
     {
       "id": "Merlin-DeathSettle-A",
-      "status": "prepared",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/DeathSettle/A/run.json"
     },
     {
