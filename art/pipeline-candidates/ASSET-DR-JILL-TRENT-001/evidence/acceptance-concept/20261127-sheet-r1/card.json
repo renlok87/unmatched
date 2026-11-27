@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-front.png",
+      "sha256": "b6ce8ade79247150737bb6abf25bd14f2a5a0a7f6972c5c683f5aa18eeefc42c"
+    },
+    {
+      "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-side.png",
+      "sha256": "c4614032cd1899f2f24179edce50410d3a8bdccc34aa58c57740fb1d12c8b534"
+    },
+    {
+      "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-back.png",
+      "sha256": "4bff1457527a4f8bf5733fc8f6829ae3edd6a82a412344f3e04f325f2ec999a2"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex",
+    "files": [
+      "sheet-dr-jill-trent.png",
+      "dr-jill-trent-front.png",
+      "dr-jill-trent-side.png",
+      "dr-jill-trent-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary PASS=33, WARN=0, FAIL=0. The strict LEFT orientation report has 13 passes."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1,
+      "rationale": "The scientific demonstrator and clipboard are distinct on the front and rear, and both heels and toe soles stay on the disc. The main demonstrator shell merges with the nose and mouth profile in the strict left projection, compromising a main silhouette anchor even though the ball and concentric rings remain clear.",
+      "frames": [
+        "dr-jill-trent-front.png",
+        "dr-jill-trent-side.png",
+        "dr-jill-trent-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The left overlay of the far raised right-hand prop on the lower face already exists in the draft. The near left clipboard, grip heights, pocket pair, rolled hair and broad coat-over-skirt layers sit consistently across the exact cameras and follow the approved front.",
+      "frames": [
+        "dr-jill-trent-front.png",
+        "dr-jill-trent-side.png",
+        "dr-jill-trent-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Layered lens and strap rings, riveted shell, heavy clipboard clip, buckles and coat folds give reference-level sculptural detail. Clothing layers and prop bodies remain broad enough to read when reduced.",
+      "frames": [
+        "dr-jill-trent-front.png",
+        "dr-jill-trent-side.png",
+        "dr-jill-trent-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The satin silver prescription matches across the figure, equipment and single disc. Victory rolls, goggles above the forehead, dress under a lab coat, clipboard and right-hand fictional demonstrator remain recognizable in relief.",
+      "frames": [
+        "dr-jill-trent-front.png",
+        "dr-jill-trent-side.png",
+        "dr-jill-trent-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dr-jill-trent-side.png",
+      "note": "The shell crosses the nose and mouth in the left draft and final image. Check separate physical volumes at mesh readback, plus contact of the heel columns and toe soles with the disc."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

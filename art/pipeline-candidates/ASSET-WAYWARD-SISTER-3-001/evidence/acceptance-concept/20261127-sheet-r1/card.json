@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-front.png",
+      "sha256": "d38f84c756dbe8c762bcb627ed2064f0eb3656fe1a6a8387aacbe123eb98e347"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-side.png",
+      "sha256": "446e785087440560422dc9c1803fe87208e86a5a4f903f247db5fc681ac8aa3d"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/wayward-sister-3-back.png",
+      "sha256": "b4f1cb7445a815b22cc34d38cd9861fc792c9531072e8188bd68567f7daf3bb5"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex",
+    "files": [
+      "sheet-wayward-sister-3.png",
+      "wayward-sister-3-front.png",
+      "wayward-sister-3-side.png",
+      "wayward-sister-3-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wayward_accept"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. Дополнительная проверка LEFT: 13 PASS; IoU 0.9345 прямой и 0.7083 зеркальный."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Низкая широкая фигура держит один котёл двумя руками. Изгиб капюшона, опора на две стопы и дым читаются. Верхний завиток дыма в левом профиле почти касается контура подбородка.",
+      "frames": [
+        "wayward-sister-3-front.png",
+        "wayward-sister-3-side.png",
+        "wayward-sister-3-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "Фронт и левый профиль удерживают одинаковую высоту котла, направление дымного завитка и положение кистей. Задник сохраняет тот же изгиб колпака, форму плеч и положение стоп. Ширина подставки в ракурсах отличается лишь на 0,3 п.п. кадра.",
+      "frames": [
+        "wayward-sister-3-front.png",
+        "wayward-sister-3-side.png",
+        "wayward-sister-3-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Крупные складки и объём котла различимы вместе с тканым рельефом заплат, верёвочной перевязью, кольцом и прядями, сопоставимыми с эталоном по скульптурной проработке.",
+      "frames": [
+        "wayward-sister-3-front.png",
+        "wayward-sister-3-side.png",
+        "wayward-sister-3-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро последовательно объединяет котёл, дым и одежду. Сохранены двуручный хват, остроконечный колпак, заплаты и завиток дыма.",
+      "frames": [
+        "wayward-sister-3-front.png",
+        "wayward-sister-3-side.png",
+        "wayward-sister-3-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-3-side.png",
+      "note": "Верхний завиток дыма почти касается контура подбородка. В меше проверить физический зазор и связность дыма с котлом."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

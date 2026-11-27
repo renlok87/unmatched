@@ -1,0 +1,103 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-2-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/wayward-sister-2-front.png",
+      "sha256": "d064a40e772bdc92bf2dd24f99424a5f5d2463f7dff4902aa4644d5a49a9e346"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/wayward-sister-2-side.png",
+      "sha256": "089807227a6bdebab10bfe29b83eafcc44c9a6e0e84ca872e41c161234932114"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/wayward-sister-2-back.png",
+      "sha256": "5ad6a2b56f95d9c4243d8a0ae57a792cee90c3da0dad3b584e802878ba9cb7fe"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex",
+    "files": [
+      "sheet-wayward-sister-2.png",
+      "wayward-sister-2-front.png",
+      "wayward-sister-2-side.png",
+      "wayward-sister-2-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wayward_accept"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-2-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. Дополнительная проверка LEFT: 13 PASS; IoU 0.9655 прямой и 0.8071 зеркальный."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Узнаются высокая тонкая фигура, поднятая кисть и посох с птичьим навершием. В левом профиле навершие и древко закрывают контур носа, хотя нос открыт на фронте.",
+      "frames": [
+        "wayward-sister-2-front.png",
+        "wayward-sister-2-side.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Фронт и спина подтверждают левый хват, а профиль совпадает с левой ортопроекцией по носу, локтям и выносу посоха. Ширина подставки у профиля 50,1% кадра против 60,2% спереди при сопоставимой высоте фигуры.",
+      "frames": [
+        "wayward-sister-2-front.png",
+        "wayward-sister-2-side.png",
+        "wayward-sister-2-back.png",
+        "sheet-wayward-sister-2.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Перья, птичий череп, перевязь, насечки и отдельные листья различаются на фоне крупных складок и рваной кромки ткани.",
+      "frames": [
+        "wayward-sister-2-front.png",
+        "wayward-sister-2-side.png",
+        "wayward-sister-2-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Все видимые формы выдержаны в сатиновом серебре. Сохранены левый хват сучковатого посоха, поясные пучки трав и рваная многослойная одежда.",
+      "frames": [
+        "wayward-sister-2-front.png",
+        "wayward-sister-2-side.png",
+        "wayward-sister-2-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-2-side.png",
+      "note": "Посох закрывает нос в проекции LEFT. В меше проверить отдельное чтение лица и посоха с косого ракурса при сохранённом левом хвате."
+    },
+    {
+      "item": "C",
+      "frame": "wayward-sister-2-side.png",
+      "note": "Подставка в LEFT уже фронта примерно на 17% при равной высоте кадра. На этапе сборки проверить круговой контур подставки по осям и контакты стоп и посоха."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

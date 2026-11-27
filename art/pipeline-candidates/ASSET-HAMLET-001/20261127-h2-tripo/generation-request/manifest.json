@@ -1,0 +1,261 @@
+{
+  "asset_id": "ASSET-HAMLET-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-HAMLET-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T11:35:05+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/c5b0c4ef546a5dcd.json",
+      "request_key": "c5b0c4ef546a5dcdd8e3969dfed648e4bbed41a21a75b9b9df2cdddd2aaacff7",
+      "sha256": "51be67fb653246552ef14642cb0168734ce291624d8b1359fd6d56b99e82e02a",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-f936006e-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-HAMLET-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "eb36cc3457efe97a19118a89f56a5c578c3ae457b60e412e338527f43af6f599"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "86c79c5f3f66cc4252e6eb752c1c522e8d58c29f8872f6ae537aab35adcce915"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "c50eba53c201c22050511b04ece7e8002a2a4198f93f0307d9d62a720510255d"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47618684,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/source/hamlet-h2-tripo-f936006e-parts13.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "47b852cdb309f2d5686d3d0101bf51687072eb0fe89c50780c20f4201f78f712",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 13,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 581143
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 24867
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 22968
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 1
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 391981
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 227884
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 136277
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 123300
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 97491
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 73205
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 47431
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 139663
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 112093
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1978304
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-back.png",
+          "present": true,
+          "sha256": "abd37b19492084abebc39187881e076444b9196c0193d1780f41f061b5e4be85",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-front.png",
+          "present": true,
+          "sha256": "c684547ede3462f353c777dfc0ce4c68c3deed59e70878b95b84e7188a10d003",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-side.png",
+          "present": true,
+          "sha256": "e14323d7b8ea2c7ed5fee27bd8ead4b370d4c2afc2fbf5bc55424ad1971bd067",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:46:02+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-HAMLET-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-HAMLET-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 13,
+            "glb_skins": 0,
+            "glb_triangles": 1978304
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47618684,
+            "expected_sha256": "47b852cdb309f2d5686d3d0101bf51687072eb0fe89c50780c20f4201f78f712",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/source/hamlet-h2-tripo-f936006e-parts13.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-hamlet-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/generation-request/generation-requests/c5b0c4ef546a5dcd.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-back.png",
+              "sha256": "abd37b19492084abebc39187881e076444b9196c0193d1780f41f061b5e4be85"
+            },
+            "front": {
+              "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-front.png",
+              "sha256": "c684547ede3462f353c777dfc0ce4c68c3deed59e70878b95b84e7188a10d003"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/hamlet-side.png",
+              "sha256": "e14323d7b8ea2c7ed5fee27bd8ead4b370d4c2afc2fbf5bc55424ad1971bd067"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20465,
+              "balance_before": 20525,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-HAMLET-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-f936006e-cast",
+        "task_id": "f936006e-a22b-4be9-8227-64dbb60700dc",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/f936006e-a22b-4be9-8227-64dbb60700dc"
+      },
+      "spec_sha256": "b5a52d5f4d7bcd5a791444cadaeacee35a0659661b6f052690544a8a759c5f60"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

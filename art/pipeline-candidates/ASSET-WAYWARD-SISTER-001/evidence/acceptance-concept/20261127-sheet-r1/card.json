@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/wayward-sister-front.png",
+      "sha256": "7d3331c3f7434402ffb638cd91778b4d4c26b364a8ad5c67752f503820feb0ad"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/wayward-sister-side.png",
+      "sha256": "7e8619288fadbbac7b036dfa5e7fe974f561b79bc6cb091bd682ac61800b5945"
+    },
+    {
+      "path": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/wayward-sister-back.png",
+      "sha256": "d72dc190b2363a4d04e5d6091dcfb7462a9214d6f643239f7b0bd8f1679d1ba1"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-tabletop-metal-codex",
+    "files": [
+      "sheet-wayward-sister.png",
+      "wayward-sister-front.png",
+      "wayward-sister-side.png",
+      "wayward-sister-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/wayward_accept"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. Дополнительная проверка LEFT: 13 PASS; IoU 0.976 прямой и 0.7465 зеркальный."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Обе стопы и посох опираются на подставку. Видны открытая рука, крюк посоха и чёткий край капюшона. В левом профиле древко проходит у лица и локально сокращает просвет.",
+      "frames": [
+        "wayward-sister-front.png",
+        "wayward-sister-side.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "Кисть на посохе неизменно анатомически правая. Левая кисть раскрыта. Контур капюшона, наклон передней полы и опоры совпадают с черновыми ортопроекциями. Ширина подставки в трёх ракурсах расходится на 2,2 п.п. кадра.",
+      "frames": [
+        "wayward-sister-front.png",
+        "wayward-sister-side.png",
+        "wayward-sister-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "На уровне эталона читаются отдельные пряди кос, стежки, края слоёв ткани, витки дерева и отливка небольшого котелка.",
+      "frames": [
+        "wayward-sister-front.png",
+        "wayward-sister-side.png",
+        "wayward-sister-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро одинаково используется на одежде, лице, посохе, котелке и подставке. По рельефу различимы лоскутная накидка, косы, правый посох и поясной котелок.",
+      "frames": [
+        "wayward-sister-front.png",
+        "wayward-sister-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-side.png",
+      "note": "Левый профиль даёт малый просвет между древком и лицом. После генерации проверить, что древко держится кистью и не срастается с носом или подбородком."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

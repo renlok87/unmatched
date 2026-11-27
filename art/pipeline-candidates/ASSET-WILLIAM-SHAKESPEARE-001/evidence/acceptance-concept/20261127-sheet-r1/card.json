@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WILLIAM-SHAKESPEARE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-front.png",
+      "sha256": "b3189aa49a21e340778c2a0ce6036dde1900489e95bf554572c57696427e647f"
+    },
+    {
+      "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-side.png",
+      "sha256": "91b57e59052b7fb4d850191e9c58d502b8df833988e157e8af8561cff6c8907c"
+    },
+    {
+      "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-back.png",
+      "sha256": "860a3eba73ef8229d87265bf3fa4ac292e5e1d99beaec1ce3a5a0d39c2d9ee2d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex",
+    "files": [
+      "sheet-william-shakespeare.png",
+      "william-shakespeare-front.png",
+      "william-shakespeare-side.png",
+      "william-shakespeare-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5e-0e0d-7072-82ef-192f44d67d94",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. RIGHT orientation also passed 13/13."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The spread feather, open book, broad collar and long cape read clearly from front and rear. The native RIGHT view exposes the near fist and quill shaft, with some overlap between that hand and the far book. Both pages remain recognizable above the hand.",
+      "frames": [
+        "william-shakespeare-front.png",
+        "william-shakespeare-side.png",
+        "william-shakespeare-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "Height, stance, bent elbows, quill angle and book spread follow the 1b views and approved design. The feather projects ahead of the face in RIGHT and emerges on the right of the back. The book stays in the far left hand, with the correct back-facing page block. Cape rolls, hem and feet agree across the sheet.",
+      "frames": [
+        "william-shakespeare-front.png",
+        "william-shakespeare-side.png",
+        "william-shakespeare-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The quill has a cast rib and broad barbs, the book a solid open spine with separate page edges, and the sleeves and cape have strong layered relief. Fine embroidery and clear beard and hair relief reach the craft level of the Medusa reference in one metal.",
+      "frames": [
+        "sheet-william-shakespeare.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Every view uses uniform satin silver and preserves the own right quill, left open book, high forehead, pointed beard and broad falling collar wherever visible. The back retains the open page block without added marks.",
+      "frames": [
+        "william-shakespeare-front.png",
+        "william-shakespeare-side.png",
+        "william-shakespeare-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "william-shakespeare-side.png",
+      "note": "Preserve the gap in depth between the near quill grip and the far volume where the two overlap in strict RIGHT projection."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

@@ -1,0 +1,273 @@
+{
+  "asset_id": "ASSET-WILLIAM-SHAKESPEARE-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-WILLIAM-SHAKESPEARE-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T11:35:06+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/a7b1ee2f0e083f62.json",
+      "request_key": "a7b1ee2f0e083f628ddbc3fa0923ac64e9707fbb36ace98cba56c34eb2e927cd",
+      "sha256": "6a170a2befebbdb87e854f800ff28e7a80308d55d9343c19a8a186d3787e5ba2",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-ec11338e-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "eefeaafcc4b9cd86235a7d419dc1d1570d38b383f16d7dedddc30ef6077ba4ff"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "c054632bdd2296b648ab8ed0f178e47acf4817a3a9d3adcc1cc1f09cc93bfdd8"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "eb1c2e77ebd28cc079dbbf69f15ea5c5f8563501912ff0ef59711e91ff0713e9"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47523284,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/source/william-shakespeare-h2-tripo-ec11338e-parts16.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "0765e73ea98176ddd8f25c1e50b1e17401affd9d53dc4a29ebb8f5886e081bca",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 16,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 283568
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 85109
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 66672
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 61120
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 45159
+              },
+              {
+                "name": "meshes[14]",
+                "triangles": 35486
+              },
+              {
+                "name": "meshes[15]",
+                "triangles": 66512
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 327349
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 188494
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 148707
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 119835
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 128240
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 116772
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 116050
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 92649
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 91408
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1973130
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-back.png",
+          "present": true,
+          "sha256": "860a3eba73ef8229d87265bf3fa4ac292e5e1d99beaec1ce3a5a0d39c2d9ee2d",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-front.png",
+          "present": true,
+          "sha256": "b3189aa49a21e340778c2a0ce6036dde1900489e95bf554572c57696427e647f",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-side.png",
+          "present": true,
+          "sha256": "91b57e59052b7fb4d850191e9c58d502b8df833988e157e8af8561cff6c8907c",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:53:22+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-WILLIAM-SHAKESPEARE-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 16,
+            "glb_skins": 0,
+            "glb_triangles": 1973130
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47523284,
+            "expected_sha256": "0765e73ea98176ddd8f25c1e50b1e17401affd9d53dc4a29ebb8f5886e081bca",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/source/william-shakespeare-h2-tripo-ec11338e-parts16.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/generation-request/generation-requests/a7b1ee2f0e083f62.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-back.png",
+              "sha256": "860a3eba73ef8229d87265bf3fa4ac292e5e1d99beaec1ce3a5a0d39c2d9ee2d"
+            },
+            "front": {
+              "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-front.png",
+              "sha256": "b3189aa49a21e340778c2a0ce6036dde1900489e95bf554572c57696427e647f"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/william-shakespeare-side.png",
+              "sha256": "91b57e59052b7fb4d850191e9c58d502b8df833988e157e8af8561cff6c8907c"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20405,
+              "balance_before": 20465,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-ec11338e-cast",
+        "task_id": "ec11338e-ff25-4759-be9e-0f7518c061e8",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/ec11338e-ff25-4759-be9e-0f7518c061e8"
+      },
+      "spec_sha256": "320bb114f1d0bc2e2ff1ab97fdc87d28013295777959618ac7297209ba740bda"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-PANDORA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-pandora-tabletop-metal-codex/pandora-front.png",
+      "sha256": "e9c486e3bebb8268b0f6b60f4a649122517785f1b1771c925f15f783562abc9d"
+    },
+    {
+      "path": "art/imagegen/concept-pandora-tabletop-metal-codex/pandora-side.png",
+      "sha256": "09fcaf2c39834bb6805454d72a425ec0496293032ff1d346088c04aaa6161c20"
+    },
+    {
+      "path": "art/imagegen/concept-pandora-tabletop-metal-codex/pandora-back.png",
+      "sha256": "bdf1d0fa68025897e44a8601964721b6ce66eaa4c797c8f3d4f6f5e2d66cf1c6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-pandora-tabletop-metal-codex",
+    "files": [
+      "sheet-pandora.png",
+      "pandora-front.png",
+      "pandora-side.png",
+      "pandora-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-pandora-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-pandora-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-pandora-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-pandora-tabletop-metal-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS=33, WARN=0, FAIL=0. The independent side orientation report also clears strict LEFT."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Pandora has a grounded two-handed presentation with clear elbows, a broad draped hem and a single disc. The case rim, open lid and curled plume separate on the front. The plume tip meets the underside of the chin in the left projection, where the smallest part of its silhouette loses the gap.",
+      "frames": [
+        "pandora-front.png",
+        "pandora-side.png",
+        "sheet-pandora.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The left profile matches the left draft projection for the nose direction, offset rear sash, forearm bend and case depth. Front and rear retain the same anatomical-left plume. The box tucks behind the back with the near edge showing under the left arm. Pedestal width, contacts, braided shoulder masses, and layered chiton read consistently across the sheet.",
+      "frames": [
+        "pandora-front.png",
+        "pandora-side.png",
+        "pandora-back.png",
+        "sheet-pandora.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The sun-face medallion, leaf trim, braid strands and sandal bands have the sculptural fidelity of the quality reference. The relief remains distinct from the large layered cloth folds and smooth connected plume across the three views.",
+      "frames": [
+        "pandora-front.png",
+        "pandora-side.png",
+        "pandora-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The requested satin silver is consistent in the figure, case, wisp and base. The original chiton trim and braids retain their form in relief. Both hands support the same ornate, half-open box and the wisp rises directly from its opening.",
+      "frames": [
+        "pandora-front.png",
+        "pandora-side.png",
+        "pandora-back.png",
+        "sheet-pandora.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "pandora-side.png",
+      "note": "The plume tip is tangent to the underside of the chin in the left projection. Check that the generated model retains a physical gap between the plume and face."
+    }
+  ],
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

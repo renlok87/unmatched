@@ -2,7 +2,7 @@
   "date": "2026-11-27",
   "card_id": "ASSET-WILLIAM-SHAKESPEARE-001",
   "stage": "1a",
-  "status": "1a front accepted",
+  "status": "1c views generated and automatically checked",
   "source_unchanged": true,
   "source_checks": [
     {
@@ -28,7 +28,7 @@
   ],
   "brief": {
     "role": "original asset brief",
-    "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/asset-card.yaml",
+    "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/briefs/asset-card-1a.yaml",
     "sha256": "2d9698765377500ce3f8fcc7a1854f8cc4dfb98725bc2b94d613bb1608645104"
   },
   "historical_evidence": [
@@ -57,7 +57,7 @@
   "game_figure": "Shakespeare",
   "instances": 1,
   "weapon_hand": "right",
-  "planned_side_view": "left",
+  "planned_side_view": "right",
   "selected": {
     "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/design/william-shakespeare-front.png",
     "sha256": "f97d149b222cba10dc51b089572c0574ac9b672b17893961fb08f354640e016f"
@@ -69,5 +69,24 @@
     "fail": 0
   },
   "visual_acceptance_card": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
-  "tripo_jobs": []
+  "tripo_jobs": [],
+  "plannedSideView": {
+    "name": "right",
+    "reason": "In native LEFT the feather is visible while the nearer book and fingers obscure the right quill hand and lower stem. RIGHT shows the near cuff, quill fist and stem distinctly.",
+    "source": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-draft-tripo/orthos/ortho_right.png"
+  },
+  "draft": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "right",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-william-shakespeare.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
 }

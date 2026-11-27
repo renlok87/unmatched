@@ -46,6 +46,14 @@ BATCHES = {
         "HarryHoudini": ("ASSET-HARRY-HOUDINI-001", True), "BessHoudini": ("ASSET-BESS-HOUDINI-001", False),
         "PirateCrewman": ("ASSET-PIRATE-CREWMAN-001", False),
     },
+    "batch-09": {
+        "Dracula": ("ASSET-DRACULA-001", True), "SisterWife": ("ASSET-SISTER-WIFE-001", False),
+        "InvisibleMan": ("ASSET-INVISIBLE-MAN-001", True), "DrJekyll": ("ASSET-DR-JEKYLL-001", True),
+    },
+    "batch-10": {
+        "MrHyde": ("ASSET-MR-HYDE-001", True), "LittleJohn": ("ASSET-LITTLE-JOHN-001", False),
+        "Wiglaf": ("ASSET-WIGLAF-001", False), "Hamlet": ("ASSET-HAMLET-001", True),
+    },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35
@@ -53,11 +61,14 @@ EXTENT_TOLERANCE_UU = 0.15
 IDLE_FPS = 24
 FEET = {"left_foot", "right_foot"}
 LAMP_ANCHORS = {"lamp_left", "lamp_right", "lamp_front"}
+TRAIN_ANCHORS = {"gown_left", "gown_right", "gown_rear"}
 GROUNDED_PROPS = {
     "SunWukong": {"staff"}, "Yennenga": {"spear"},
     "TomoeGozen": {"naginata"}, "Ashigaru": {"yari"},
+    "LittleJohn": {"staff"},
 }
-STRICT_CAST_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"] | BATCHES["batch-07"] | BATCHES["batch-08"]
+STRICT_CAST_SPECS = {name: spec for batch, figures in BATCHES.items() if batch >= "batch-05"
+                     for name, spec in figures.items()}
 
 
 def shared_recipe(script):
@@ -71,6 +82,8 @@ def shared_recipe(script):
 def check_export_contacts(name, anchors, base):
     if name == "TheGenie":
         required, optional = LAMP_ANCHORS, {"lamp_back"}
+    elif name == "SisterWife":
+        required, optional = TRAIN_ANCHORS, set()
     else:
         required = FEET | GROUNDED_PROPS.get(name, set())
         optional = {"axe"} if name == "Huntsman" else set()
@@ -88,16 +101,16 @@ def check_export_contacts(name, anchors, base):
     if name in STRICT_CAST_SPECS and any(math.dist(a[:2], b[:2]) <= 2 * CONTACT_TOLERANCE_UU
                                         for a, b in combinations(anchors.values(), 2)):
         raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
-    if name == "TheGenie":
+    if name in {"TheGenie", "SisterWife"}:
         xy_points = [xyz[:2] for xyz in anchors.values()]
         if any(math.dist(a, b) <= 2 * CONTACT_TOLERANCE_UU for a, b in combinations(xy_points, 2)):
-            raise RuntimeError(f"{name} lamp contacts coincide within the import tolerance")
+            raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
         largest_area_twice = max(
             abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
             for a, b, c in combinations(xy_points, 3)
         )
         if largest_area_twice <= (2 * CONTACT_TOLERANCE_UU) ** 2:
-            raise RuntimeError(f"{name} lamp contacts do not span its footprint")
+            raise RuntimeError(f"{name} pedestal contacts do not span its footprint")
 
 
 def read_contract(source_dir, name, asset_id, expected_diameter):

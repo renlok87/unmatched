@@ -1,0 +1,538 @@
+{
+  "note": "Exact FBX reimport. Part labels are inferred from the nearest normalized source vertices. Part bounds and front depths use Blender axes: X figure left, Y back, Z up.",
+  "figures": {
+    "Dracula": {
+      "bounds_ue_uu": [
+        [
+          -6.123697,
+          -17.448538,
+          5.970514
+        ],
+        [
+          10.823173,
+          17.629999,
+          54.99947
+        ]
+      ],
+      "base_shape_uu": [
+        41.6,
+        41.6,
+        6.0
+      ],
+      "anchors_ue_uu": {
+        "left_foot": [
+          1.5051,
+          -6.7163,
+          6.0076
+        ],
+        "right_foot": [
+          1.5022,
+          6.9548,
+          5.9731
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 6.19e-05,
+        "right_foot": 4.58e-05
+      },
+      "geometry": {
+        "parts_bounds_blender_uu": {
+          "cape_and_collar": [
+            [
+              -17.63,
+              -3.97547,
+              6.93315
+            ],
+            [
+              17.44854,
+              6.1237,
+              52.12501
+            ]
+          ],
+          "torso": [
+            [
+              -6.91278,
+              -4.1982,
+              23.12956
+            ],
+            [
+              6.95442,
+              3.32237,
+              49.42027
+            ]
+          ],
+          "right_open_hand": [
+            [
+              -15.51881,
+              -10.82317,
+              35.09291
+            ],
+            [
+              -8.4954,
+              -3.04715,
+              42.12627
+            ]
+          ],
+          "left_open_hand": [
+            [
+              7.59337,
+              -7.70395,
+              29.93439
+            ],
+            [
+              13.30884,
+              -0.40314,
+              35.33956
+            ]
+          ],
+          "right_sleeve": [
+            [
+              -10.70496,
+              -4.36252,
+              36.63893
+            ],
+            [
+              -4.54521,
+              2.68976,
+              43.88187
+            ]
+          ],
+          "left_sleeve": [
+            [
+              4.4923,
+              -2.88929,
+              33.5024
+            ],
+            [
+              10.47178,
+              2.99319,
+              44.21479
+            ]
+          ]
+        },
+        "relations": {
+          "cape_and_collar__torso": {
+            "nearest_vertices_uu": 0.03816,
+            "shared_components": 1,
+            "cross_label_edges": 413
+          },
+          "right_open_hand__right_sleeve": {
+            "nearest_vertices_uu": 0.12531,
+            "shared_components": 1,
+            "cross_label_edges": 53
+          },
+          "left_open_hand__left_sleeve": {
+            "nearest_vertices_uu": 0.14891,
+            "shared_components": 1,
+            "cross_label_edges": 58
+          }
+        }
+      },
+      "triangle_count": 44999,
+      "views": {
+        "path": "Dracula/visual-check.png",
+        "sha256": "e9e39d47450c62c643cb334fb24b658359bbddd3d49f675c61e78baca25da9f8"
+      }
+    },
+    "InvisibleMan": {
+      "bounds_ue_uu": [
+        [
+          -6.710809,
+          -12.728582,
+          5.989183
+        ],
+        [
+          10.044109,
+          11.822508,
+          54.994743
+        ]
+      ],
+      "base_shape_uu": [
+        41.6,
+        41.6,
+        6.0
+      ],
+      "anchors_ue_uu": {
+        "left_foot": [
+          0.6455,
+          -7.1156,
+          5.9987
+        ],
+        "right_foot": [
+          0.7271,
+          6.7194,
+          5.9946
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 3.95e-05,
+        "right_foot": 4.8e-05
+      },
+      "geometry": {
+        "parts_bounds_blender_uu": {
+          "coat_and_collar": [
+            [
+              -11.25817,
+              -5.77921,
+              11.50987
+            ],
+            [
+              10.67763,
+              6.71081,
+              49.07074
+            ]
+          ],
+          "hat": [
+            [
+              -4.64678,
+              -5.42093,
+              49.59136
+            ],
+            [
+              4.64952,
+              5.02612,
+              54.99474
+            ]
+          ],
+          "bandaged_head": [
+            [
+              -2.87452,
+              -4.16048,
+              41.60365
+            ],
+            [
+              2.85877,
+              3.18708,
+              51.10969
+            ]
+          ],
+          "cravat": [
+            [
+              -1.11525,
+              -3.6948,
+              39.56518
+            ],
+            [
+              1.10084,
+              -0.8728,
+              44.95477
+            ]
+          ],
+          "vest": [
+            [
+              -2.19639,
+              -3.85123,
+              30.55606
+            ],
+            [
+              2.30609,
+              -0.68219,
+              44.01067
+            ]
+          ],
+          "round_goggle_front": [
+            [
+              -2.51603,
+              -3.58113,
+              48.59832
+            ],
+            [
+              2.50811,
+              -1.61208,
+              50.50054
+            ]
+          ],
+          "goggle_ribbon_back": [
+            [
+              -2.72716,
+              -0.03967,
+              48.41877
+            ],
+            [
+              2.84165,
+              2.92974,
+              49.77078
+            ]
+          ]
+        },
+        "relations": {
+          "bandaged_head__coat_and_collar": {
+            "nearest_vertices_uu": 0.03363,
+            "shared_components": 1,
+            "cross_label_edges": 105
+          },
+          "hat__bandaged_head": {
+            "nearest_vertices_uu": 0.05761,
+            "shared_components": 1,
+            "cross_label_edges": 148
+          },
+          "round_goggle_front__bandaged_head": {
+            "nearest_vertices_uu": 0.07577,
+            "shared_components": 1,
+            "cross_label_edges": 152
+          },
+          "goggle_ribbon_back__bandaged_head": {
+            "nearest_vertices_uu": 0.09024,
+            "shared_components": 1,
+            "cross_label_edges": 83
+          }
+        },
+        "centerline_front_depth_blender_y_uu_by_z": {
+          "41.0": -3.6106,
+          "41.25": -3.5202,
+          "41.5": -3.3965,
+          "41.75": -3.2667,
+          "42.0": -3.1145,
+          "42.25": -2.9349,
+          "42.5": -2.7183,
+          "42.75": -2.4706,
+          "43.0": -2.371,
+          "43.25": -2.4059,
+          "43.5": -2.3942,
+          "43.75": -2.353,
+          "44.0": -2.3078,
+          "44.25": -2.2103,
+          "44.5": -2.0513,
+          "44.75": -1.7227,
+          "45.0": -0.7969,
+          "45.25": -1.0782,
+          "45.5": -1.1803,
+          "45.75": -2.826,
+          "46.0": -2.9419
+        },
+        "head_to_coat_transition_edge_bounds_blender_uu": [
+          [
+            -2.25182,
+            -1.1187,
+            43.80485
+          ],
+          [
+            2.20492,
+            1.51861,
+            48.28584
+          ]
+        ],
+        "head_to_coat_transition_edge_y_median_blender_uu": 0.87786
+      },
+      "triangle_count": 44999,
+      "views": {
+        "path": "InvisibleMan/visual-check.png",
+        "sha256": "ff274332a63502bcc5582907ddda696df6b37b11e1bf33456e5139969872e6d0"
+      }
+    },
+    "DrJekyll": {
+      "bounds_ue_uu": [
+        [
+          -5.639946,
+          -12.509447,
+          5.985835
+        ],
+        [
+          6.908054,
+          14.859324,
+          55.00515
+        ]
+      ],
+      "base_shape_uu": [
+        41.6,
+        41.6,
+        6.0
+      ],
+      "anchors_ue_uu": {
+        "left_foot": [
+          0.9482,
+          -6.1333,
+          6.0076
+        ],
+        "right_foot": [
+          1.5725,
+          5.2439,
+          5.9935
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 4.7e-05,
+        "right_foot": 4.32e-05
+      },
+      "geometry": {
+        "parts_bounds_blender_uu": {
+          "vial": [
+            [
+              8.34485,
+              -6.10988,
+              45.37037
+            ],
+            [
+              11.40869,
+              -3.10015,
+              50.12001
+            ]
+          ],
+          "left_grip": [
+            [
+              9.43144,
+              -6.90805,
+              41.65525
+            ],
+            [
+              12.4774,
+              -2.59457,
+              47.79794
+            ]
+          ],
+          "case": [
+            [
+              -14.85932,
+              -6.7384,
+              19.03802
+            ],
+            [
+              -5.37453,
+              2.27309,
+              28.59765
+            ]
+          ],
+          "right_grip": [
+            [
+              -11.25526,
+              -3.47277,
+              26.84879
+            ],
+            [
+              -7.2666,
+              0.05076,
+              31.41046
+            ]
+          ]
+        },
+        "relations": {
+          "vial__left_grip": {
+            "nearest_vertices_uu": 0.08303,
+            "shared_components": 1,
+            "cross_label_edges": 128
+          },
+          "case__right_grip": {
+            "nearest_vertices_uu": 0.10318,
+            "shared_components": 1,
+            "cross_label_edges": 143
+          }
+        }
+      },
+      "triangle_count": 44999,
+      "views": {
+        "path": "DrJekyll/visual-check.png",
+        "sha256": "99944db7172c88de3bdbcec7942979f49e754f7674e26cad5ea19607ba43e88e"
+      }
+    },
+    "SisterWife": {
+      "bounds_ue_uu": [
+        [
+          -10.361517,
+          -12.118876,
+          4.996249
+        ],
+        [
+          9.514073,
+          12.287014,
+          45.017952
+        ]
+      ],
+      "base_shape_uu": [
+        32.448,
+        32.448,
+        5.0
+      ],
+      "anchors_ue_uu": {
+        "gown_left": [
+          0.6731,
+          -10.4309,
+          5.0016
+        ],
+        "gown_right": [
+          -1.2174,
+          10.3367,
+          4.9983
+        ],
+        "gown_rear": [
+          -10.0632,
+          3.5449,
+          5.0058
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "gown_left": 5.89e-05,
+        "gown_right": 5.25e-05,
+        "gown_rear": 4.19e-05
+      },
+      "geometry": {
+        "parts_bounds_blender_uu": {
+          "gown": [
+            [
+              -11.27211,
+              -9.51407,
+              4.99625
+            ],
+            [
+              11.46091,
+              10.36152,
+              35.78384
+            ]
+          ],
+          "veil_and_hair": [
+            [
+              -6.6302,
+              -3.71491,
+              22.86793
+            ],
+            [
+              6.62937,
+              4.35465,
+              45.01795
+            ]
+          ],
+          "figure_right_claw": [
+            [
+              -12.28701,
+              -7.1192,
+              30.9821
+            ],
+            [
+              -5.96461,
+              -2.4633,
+              38.35639
+            ]
+          ],
+          "figure_left_claw": [
+            [
+              5.85111,
+              -6.98163,
+              24.48549
+            ],
+            [
+              12.11888,
+              -1.03439,
+              30.70253
+            ]
+          ]
+        },
+        "relations": {
+          "gown__veil_and_hair": {
+            "nearest_vertices_uu": 0.07744,
+            "shared_components": 1,
+            "cross_label_edges": 336
+          }
+        },
+        "gown_contact": {
+          "contact_triangle_uu2": 98.2721,
+          "plane_vertex_count": 1265,
+          "connected_vertices": 22811
+        }
+      },
+      "triangle_count": 45000,
+      "views": {
+        "path": "SisterWife/visual-check.png",
+        "sha256": "b04b5535027e1ab42fbbeb8611096b45886f722daee2552e79c7c78df3490d57"
+      }
+    }
+  }
+}
