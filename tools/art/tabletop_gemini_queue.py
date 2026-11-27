@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 cli = argparse.ArgumentParser()
-cli.add_argument("action", choices=("queue", "prepare", "submitted", "block", "ingest"), help="Use from the project root")
+cli.add_argument("action", choices=("queue", "prepare", "prepare-all", "submitted", "block", "ingest"), help="Use from the project root")
 cli.add_argument("variant", nargs="?")
 cli.add_argument("--url")
 cli.add_argument("--reason")
@@ -80,7 +80,43 @@ def make_prompt(fig, clip, v):
                          "the left grip remains stable. Keep the bow rigid and the same sculpted snake crown. Return exactly to the initial "
                          "stance to complete one idle cycle, then hold the final rest pose."),
     }
-    return prompt + motions.get(v["id"], f"{fig['input']['appearanceAnchors']}. {v['direction']}. Begin in the original pose and show one continuous action.")
+    if v["id"] in motions:
+        return prompt + motions[v["id"]]
+
+    appearance = fig["input"]
+    ending = {
+        "rest": "Return to the exact starting pose, then hold that pose through the last frame.",
+        "terminal": "Settle into the specified stable low pose and hold it through the last frame.",
+    }[clip["gameTiming"]["lastPose"]]
+    anchors = appearance["appearanceAnchors"].rstrip(".") + "."
+    if appearance.get("geminiConstraints"):
+        anchors += " " + appearance["geminiConstraints"]
+    direction = v["direction"].rstrip(".") + "."
+    return (
+        prompt
+        + "Show one continuous action by this single tabletop miniature. Do not mirror it. "
+        + "Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. "
+        + f"{anchors} {direction} {ending}"
+    )
+
+
+def prepare_variant(fig, clip, variant, image, image_hash):
+    meta = Path(variant["meta"])
+    data = read(meta)
+    if data:
+        if data["input"]["path"] != image.as_posix() or data["input"]["sha256"] != image_hash:
+            raise RuntimeError(f"Prepared variant uses a different first frame: {variant['id']}")
+        return data
+
+    data = {
+        "id": variant["id"], "clip": clip["id"], "variant": variant["letter"], "status": "prepared",
+        "provider": "Google Gemini", "browser": "Google Chrome", "preparedAt": now,
+        "input": {"path": image.as_posix(), "sha256": image_hash, "profileCheck": fig["input"]["sideCheck"]},
+        "settings": settings,
+        "prompt": make_prompt(fig, clip, variant),
+    }
+    write(meta, data)
+    return data
 
 def refresh():
     states = []
@@ -112,30 +148,31 @@ def refresh():
     write(plan_root / "gemini-progress.json", progress)
     print(json.dumps(progress, ensure_ascii=False))
 
-if opts.action == "queue":
+if opts.action in ("queue", "prepare-all"):
+    if opts.action == "prepare-all":
+        start_images = {}
+        for figure in figures:
+            image = checked_start_image(figure)
+            if image is not None:
+                start_images[figure["key"]] = (image, digest(image))
+        for figure, clip, variant in items:
+            if figure["key"] in start_images:
+                prepare_variant(figure, clip, variant, *start_images[figure["key"]])
     refresh()
     raise SystemExit
 
 fig, clip, v = next(it for it in items if it[2]["id"] == opts.variant)
-meta, video = Path(v["meta"]), Path(v["video"])
-data = read(meta)
 if opts.action == "prepare":
     image = checked_start_image(fig)
     if image is None:
         raise RuntimeError(f"Missing an input frame or geometry receipt for {fig['key']}")
-    if not data:
-        data = {
-            "id": v["id"], "clip": clip["id"], "variant": v["letter"], "status": "prepared",
-            "provider": "Google Gemini", "browser": "Google Chrome", "preparedAt": now,
-            "input": {"path": image.as_posix(), "sha256": digest(image), "profileCheck": fig["input"]["sideCheck"]},
-            "settings": settings,
-            "prompt": make_prompt(fig, clip, v),
-        }
-        write(meta, data)
-    elif data["input"]["sha256"] != digest(image):
-        raise RuntimeError(f"Prepared variant uses a different first frame: {opts.variant}")
-    print(data["prompt"])
-elif opts.action == "submitted":
+    print(prepare_variant(fig, clip, v, image, digest(image))["prompt"])
+    refresh()
+    raise SystemExit
+
+meta, video = Path(v["meta"]), Path(v["video"])
+data = read(meta)
+if opts.action == "submitted":
     if data.get("status") not in ("prepared", "submitted", "blocked"):
         raise RuntimeError(opts.variant)
     if opts.retry:
