@@ -83,5 +83,43 @@
     "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/asset-card.yaml",
     "sha256": "1914437cf811a0174da7c7840ff94a1e05b3ebc832ab5bc662de9eca8f2be1f3"
   },
-  "formal_acceptor_prompt": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261127-tabletop-front-r1/acceptor-prompt.md"
+  "formal_acceptor_prompt": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261127-tabletop-front-r1/acceptor-prompt.md",
+  "stage_1c": {
+    "status": "partial_sheet",
+    "ortho_source": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/orthos/ortho-framing.json",
+    "front": {
+      "status": "generation_blocked",
+      "receipt": "art/imagegen/concept-yennenga-archer-codex/checks/front-g1/moderation-receipt.json"
+    },
+    "side": {
+      "status": "automated_checks_passed",
+      "view": "left",
+      "selected": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/yennenga-archer-side.png",
+        "sha256": "0996b3641bb6494c68103e133b2910f714d9a5759cab9b3cad3446af7d21001d"
+      }
+    },
+    "back": {
+      "status": "automated_checks_passed",
+      "selected": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/yennenga-archer-back.png",
+        "sha256": "6e7864cd542c7a187b7cb8fea1450f0d7844cba29ec1f27f1430d5d153476c0d"
+      },
+      "checks": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/checks/back-g1/checks-report.json",
+        "pass": 12,
+        "warn": 0,
+        "fail": 0
+      },
+      "visual_readback": "Strict rear view. The left hand holds the bow on image left, the quiver remains separate from the right hand, and both sandal soles rest on the disc."
+    },
+    "side_back": {
+      "checks": "art/imagegen/concept-yennenga-archer-codex/checks/side-back/checks-report.json",
+      "sheet": "art/imagegen/concept-yennenga-archer-codex/checks/side-back/sheet-yennenga-archer.png",
+      "pass": 25,
+      "warn": 0,
+      "fail": 0
+    },
+    "production_eligible": false
+  }
 }
