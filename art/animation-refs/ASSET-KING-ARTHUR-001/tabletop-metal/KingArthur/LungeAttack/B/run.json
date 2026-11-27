@@ -2,9 +2,9 @@
   "id": "KingArthur-LungeAttack-B",
   "clip": "KingArthur-LungeAttack",
   "variant": "B",
-  "status": "prepared",
+  "status": "verified",
   "provider": "Google Gemini",
-  "browser": "Google Chrome",
+  "browser": null,
   "preparedAt": "2026-11-27T19:10:18+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
@@ -12,10 +12,77 @@
     "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png"
   },
   "settings": {
-    "modeLabel": "Neon",
+    "modeLabel": "Neon Высокий",
     "durationSeconds": 10,
     "aspectRatio": "16:9",
     "format": "Video"
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Меч в правой руке, меч и плащ читаются отдельно. Сдержанный диагональный срез после малого отвода локтя. Begin in the original pose and show one continuous action. The uploaded figure is an original tabletop sculpture of the legendary fictional King Arthur. Preserve its crown, armour and cloak. Keep the same rigid sword in Arthur’s right hand, on the viewer’s left in the initial frame. Do not mirror the figure or switch hands. Begin with one small elbow draw and one controlled diagonal sword cut. Keep a support foot on the pedestal and return to the original stance."
+  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Меч в правой руке, меч и плащ читаются отдельно. Сдержанный диагональный срез после малого отвода локтя. Begin in the original pose and show one continuous action. The uploaded figure is an original tabletop sculpture of the legendary fictional King Arthur. Preserve its crown, armour and cloak. Keep the same rigid sword in Arthur’s right hand, on the viewer’s left in the initial frame. Do not mirror the figure or switch hands. Begin with one small elbow draw and one controlled diagonal sword cut. Keep a support foot on the pedestal and return to the original stance.",
+  "previousAttempts": [
+    {
+      "submittedAt": null,
+      "conversationUrl": null,
+      "client": "Google Chrome",
+      "settings": {
+        "modeLabel": "Neon",
+        "durationSeconds": 10,
+        "aspectRatio": "16:9",
+        "format": "Video"
+      },
+      "reason": "После ошибки загрузки в Chrome точный промпт и подтверждённый контрольный кадр отправлены из открытого пользователем настольного Gemini.",
+      "status": "blocked",
+      "blocker": "Gemini twice rejected the control-frame upload before submission (Error code = 7, HTTP status = 0, XHR Error Code: 6). On 2026-11-28 at 01:06 Yekaterinburg time, on reloading the same Gemini tab, Google redirected to a traffic warning: «Мы зарегистрировали подозрительный трафик, исходящий из вашей сети. Повторите запрос позднее.» No generation request was sent."
+    }
+  ],
+  "client": "Gemini desktop app",
+  "submittedAt": "2026-11-28T01:19:41+05:00",
+  "conversationUrl": "https://gemini.google.com/app/fcab1c9b327fa5da",
+  "downloadedAt": "2026-11-28T01:23:27+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4",
+    "sha256": "0813fe6b7250d1191c5dbe4bc4f312cb13dc5d0a605e6bda6da5c7493f05c94e",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "10.026667",
+      "size": "2439528"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "240"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "470"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 143,
+        "seconds": 5.958
+      },
+      {
+        "frame": 239,
+        "seconds": 9.958
+      }
+    ]
+  },
+  "verifiedAt": "2026-11-28T01:23:35+05:00",
+  "visualCheck": "Кадры 0.000, 3.000, 5.958 и 9.958 с: приблизительно на 3-й секунде корпус повёрнут и меч вынесен по диагонали вправо в кадре. Доминирующая правая кисть остаётся у рукояти. К 5.958 с клинок снова вертикален, к концу положение кисти и клинка немного отличается от старта. Стопы и подставка выглядят стабильными на контрольных кадрах. В оригинальном AAC средний уровень −42.6 dB, пик −10.4 dB. Ролик создан в настольном Gemini, оригинальный MP4 сохранён через веб-версию той же беседы."
 }
