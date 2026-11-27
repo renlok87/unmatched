@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T02:10:04+05:00",
+  "updatedAt": "2026-11-28T02:18:07+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -65,7 +65,16 @@
   "verifiedPairs": 13,
   "lastCompletePair": "TheGenie-Idle",
   "nextVariant": "TheGenie-LungeAttack-A",
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "TheGenie-LungeAttack-A",
+      "message": "Video is ready in the Gemini desktop app. Its Download video button ran without creating an MP4 in the checked local download locations. Chrome showed: Мы зарегистрировали подозрительный трафик, исходящий из вашей сети. Повторите запрос позднее. The same page remained after a later check. Resume by exporting this existing conversation."
+    },
+    {
+      "id": "TheGenie-LungeAttack-B",
+      "message": "Video is ready in the Gemini desktop app. Its Download video button ran without creating an MP4 in the checked local download locations. Chrome showed: Мы зарегистрировали подозрительный трафик, исходящий из вашей сети. Повторите запрос позднее. The same page remained after a later check. Resume by exporting this existing conversation."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -232,13 +241,15 @@
     },
     {
       "id": "TheGenie-LungeAttack-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/LungeAttack/A/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/LungeAttack/A/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "TheGenie-LungeAttack-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/LungeAttack/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/LungeAttack/B/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "TheGenie-HitReact-A",
