@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HUNTSMAN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/design/huntsman-front.png",
+      "sha256": "cfdb85e89161c6660965e1ac94bba1a223f456436daa2f12a08b5a216fe27e33"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-huntsman-tabletop-metal-codex/design",
+    "files": [
+      "huntsman-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-huntsman-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-huntsman-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The fur-shaped cap, broad square shoulders, curled horn at viewer-right and upright axe at viewer-left remain distinct. The lower haft runs close to the coat hem and boot, so the outline has a small tangent below the grip.",
+      "frames": [
+        "huntsman-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. Use the fixed C value of 1.5 from concept-sheet.md \u00a711.",
+      "frames": [
+        "huntsman-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The fur edge, separated coat panels, horn lip, creased scarf and thick raised laces provide legible relief in satin metal. Repeated fur grooves and smooth coat panels are simpler than the fine depth changes in the Medusa reference.",
+      "frames": [
+        "huntsman-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One satin-silver finish covers the figure and beveled low disc. The axe is in his own right hand, the curved horn hangs at his own left hip and both boots and the axe butt appear seated. The cap, beard and heavy coat carry the project design into silver.",
+      "frames": [
+        "huntsman-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "huntsman-front.png",
+      "note": "Inspect the orthographic side and three-quarter views for a clear gap between the axe haft, coat hem and right boot. Check both soles and the haft butt at the same base plane."
+    },
+    {
+      "item": "Q",
+      "frame": "huntsman-front.png",
+      "note": "A narrow highlight follows the upper edge of the disc. Use a level draft inspection to distinguish the bevel from a barely visible top face."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "user instruction of 2026-11-27 to continue without Opus",
+  "status_note": "Independent stage 1a visual review. This card covers the front view."
+}

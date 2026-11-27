@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ALICE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-alice-tabletop-metal-codex/design/alice-front.png",
+      "sha256": "79f46140233889b0de09fe78e524175159c0c6e829064083eed24fce697d664c"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-alice-tabletop-metal-codex/design",
+    "files": [
+      "alice-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-alice-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-alice-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-alice-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The braided loops, high collar, varied layers of the walking skirt and two boots form a clear silhouette. Both elbows bend with visible gaps. The right-hand sword is distinct from the skirt and the open left hand is outside the dress contour.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "One view at 1a. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Braided strands, cuffs, lapels, oval brooch, boot laces and alternating heights of the chess panels read as cast relief. The simple blade and the large smooth skirt planes have less local texture and ornament than the quality reference.",
+      "frames": [
+        "alice-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Satin silver is consistent across clothing, two low braid loops, chess-panel relief, mirror brooch, oval guard and low pedestal. The lowered sword is in her right hand on viewer left, and both boots visibly meet the disc. The mirror and chess cues establish the independent Looking-Glass identity.",
+      "frames": [
+        "alice-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "alice-front.png",
+      "note": "The blade tip runs near the edge of the split skirt without visually touching it. Preserve the gap and the right-hand grip in the draft and side profiles."
+    },
+    {
+      "item": "Q",
+      "frame": "alice-front.png",
+      "note": "The pedestal's slim visible top indicates slight elevation. Use an orthographic level camera to check both boot soles share the top plane."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Stage 1a visual review passed with no veto."
+}

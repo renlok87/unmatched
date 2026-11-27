@@ -1,0 +1,105 @@
+{
+  "schema": "unmatched.tabletop-metal-source-cast/1",
+  "asset_id": "ASSET-SHERLOCK-HOLMES-001",
+  "scope": "Rigid tabletop visual candidate, dedicated root and neutral board Idle",
+  "sources": {
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261021-h2-lookdev-r4/export/SK_SherlockHolmes_H2LD.fbx",
+      "sha256": "9a3a35f8d6563c65af7820bfb5763cf0bef5a7267c82d50860c90f585f5be0e7",
+      "bytes": 1694476
+    },
+    "base": {
+      "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261021-h2-lookdev-r4/export/SM_SherlockHolmes_H2LD_Base.fbx",
+      "sha256": "0bfb8853c4be9132f126be7c19bb8c1b92ad123202e894b41cb802aeb3fe0fe6",
+      "bytes": 85484
+    }
+  },
+  "source_parts": {
+    "SK_SherlockHolmes_H2_Body": {
+      "bounds_m": [
+        [
+          -0.125043,
+          -0.113693,
+          0.055345
+        ],
+        [
+          0.130909,
+          0.069847,
+          0.549844
+        ]
+      ],
+      "triangles": 35691
+    }
+  },
+  "scale": 0.9909016829407781,
+  "mesh": {
+    "source_triangles": 35691,
+    "source_vertices": 20291,
+    "welded_triangles": 35646,
+    "welded_vertices": 19536,
+    "cast_triangles": 35646,
+    "cast_boundary_edges": 3764
+  },
+  "contact_shifts_uu": {
+    "left_foot": -5e-05,
+    "right_foot": 0.0
+  },
+  "readback": {
+    "rig": {
+      "max_bone_rest_drift_m": 2.0663206035109736e-09,
+      "bones": [
+        "root"
+      ],
+      "all_vertices_weighted_to": "root"
+    },
+    "base_bounds_uu": [
+      [
+        -20.8,
+        -20.8,
+        0.0
+      ],
+      [
+        20.8,
+        20.8,
+        6.0
+      ]
+    ],
+    "idle_frames": [
+      2.0,
+      26.0
+    ]
+  },
+  "ue_import_contract": {
+    "body": {
+      "file": "SK_SherlockHolmes_TabletopMetal.fbx",
+      "sha256": "9778fceb46a2e29d28331c433161e663a8bce1330bc79063c3ed2a6186afe69e",
+      "top_uu": 55.0
+    },
+    "base": {
+      "file": "SM_SherlockHolmes_TabletopMetal_Base.fbx",
+      "sha256": "434a653768389c6d61ee69e4e15350100adb062e72a284b55d9d4eb3c4f5f2e3",
+      "bottom_uu": 0,
+      "top_uu": 6,
+      "diameter_uu": 41.6
+    },
+    "idle": {
+      "file": "AM_SherlockHolmes_Idle.fbx",
+      "sha256": "77696df3559740ca91d349e46e6f81de574b7011ccdd8128dcb01eb86cd9a3d4",
+      "duration_s": 1.0
+    },
+    "root_bone": "root",
+    "figure_top_uu": 55,
+    "anchors_uu": {
+      "left_foot": [
+        0.4771,
+        -5.3544,
+        6.0041
+      ],
+      "right_foot": [
+        1.5104,
+        7.3021,
+        6.0
+      ]
+    }
+  }
+}

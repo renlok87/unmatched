@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-THE-GENIE-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+      "use": "Image 1. Sculpt craft and framing reference only."
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62",
+      "use": "Image 2. Satin metal finish and relief reference only."
+    }
+  ],
+  "brief": {
+    "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/asset-card.yaml",
+    "sha256": "3654f206787168d0555ffa0260f6c8b8ccca08757129791849132c40fe271352",
+    "use": "Earlier project role and design brief."
+  },
+  "historical_evidence": [
+    {
+      "path": "art/imagegen/concept-the-genie-codex/verification.json",
+      "sha256": "ca3113624e2e6e08dc830b7c4c3d16454fe9ea8bc83e86da0c5860ec79112056",
+      "use": "Earlier color front verification."
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/evidence/acceptance-concept/20261013-front-r1/card.json",
+      "sha256": "032d018d3e336b95dd01de3dada35b78f62c386f9c16a18e3cbfad2d33cdff41",
+      "use": "Historical score, outside new silver front acceptance."
+    }
+  ],
+  "literary_sources": [
+    {
+      "title": "Andrew Lang, Aladdin and the Wonderful Lamp",
+      "url": "https://www.gutenberg.org/files/128/128-h/128-h.htm",
+      "designMotifs": "Supernatural lamp spirit summoned by rubbing the lamp."
+    }
+  ],
+  "design_source_decision": "The prior brief references a commercial game edition and bears blue skin, topknot and folded-arm motifs. Its selected front records a failed arm-gap checklist item despite historical pass, as well as the feet/smoke contradiction. Use only the internal style references for this new text-based design. The lamp and solid smoke spiral provide physical support. ArtView is a static cast scope. An animated rig would need a separate anatomy decision.",
+  "game_role": "hero",
+  "series_targets": {
+    "figureTopUU": 55,
+    "baseDiameterUU": 41.6,
+    "designPalette": "satin silver #B7B6B3"
+  },
+  "selected": {
+    "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/the-genie-front.png",
+    "sha256": "e72118a724c11521d35ea2ebc4945577ec1fa6734d862f0074c83ea1374733d3"
+  },
+  "checks": {
+    "path": "art/imagegen/concept-the-genie-tabletop-metal-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-THE-GENIE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "draft": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "left",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-the-genie.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  }
+}

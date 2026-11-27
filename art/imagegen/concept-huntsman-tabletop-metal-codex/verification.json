@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-HUNTSMAN-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+      "use": "Image 1. Sculpt craft and framing reference only."
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62",
+      "use": "Image 2. Satin metal finish and relief reference only."
+    },
+    {
+      "path": "art/imagegen/concept-huntsman-codex/design/huntsman-front.png",
+      "sha256": "cb371ceaeadd9455f249578baeeaa3b9829099f206a76aed21382ef94f571204",
+      "use": "Image 3. Earlier project-generated silhouette and prop placement."
+    }
+  ],
+  "brief": {
+    "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/asset-card.yaml",
+    "sha256": "f43a809bd6ef62e3c0bedb97eb6a059a62db5f6725832ebba494a8e5e1fa678d",
+    "use": "Earlier project role and design brief."
+  },
+  "historical_evidence": [
+    {
+      "path": "art/imagegen/concept-huntsman-codex/verification.json",
+      "sha256": "f4bfe12337ee878fc8e21e250b58541d20279785d17d8a4b60e7245e781026cd",
+      "use": "Earlier color front verification."
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261013-front-r1/card.json",
+      "sha256": "56263a39294279f72cade0861b7846786e57063b9cb5718593630f3467c26284",
+      "use": "Historical score, outside new silver front acceptance."
+    }
+  ],
+  "literary_sources": [
+    {
+      "title": "Brothers Grimm, Little Red-Cap",
+      "url": "https://www.gutenberg.org/cache/epub/2591/pg2591-images.html",
+      "designMotifs": "The huntsman who investigates the grandmother's house and intervenes."
+    }
+  ],
+  "design_source_decision": "Historical project-generated front carries the design identity. Keep right-hand axe, left-hip horn and fur cap. ROLE=hero is the humanoid pipeline class. GAME_ROLE=sidekick is the board role and sets dimensions.",
+  "game_role": "sidekick",
+  "series_targets": {
+    "figureTopUU": 45,
+    "baseDiameterUU": 32.448,
+    "designPalette": "satin silver #B7B6B3"
+  },
+  "selected": {
+    "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/design/huntsman-front.png",
+    "sha256": "cfdb85e89161c6660965e1ac94bba1a223f456436daa2f12a08b5a216fe27e33"
+  },
+  "checks": {
+    "path": "art/imagegen/concept-huntsman-tabletop-metal-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-HUNTSMAN-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "draft": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "left",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-huntsman.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 32,
+      "WARN": 1,
+      "FAIL": 0
+    }
+  }
+}

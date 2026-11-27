@@ -1,0 +1,239 @@
+"""Import one batch of standalone rigid tabletop previews via the UE runner.
+
+Use mode="build" to create packages or mode="verify" for independent readback.
+Supply expected_project_dir and source_dir. Each confirmed figure has its own
+<Key>/build-report.json beneath source_dir. No registry or production clips are
+written by this recipe.
+"""
+
+import hashlib
+import importlib.util
+import json
+import math
+from pathlib import Path
+
+import unreal as u
+
+
+FIGURES = {"Patroclus": ("ASSET-PATROCLUS-001", False), "Sinbad": ("ASSET-SINBAD-001", True),
+           "ThePorter": ("ASSET-THE-PORTER-001", False), "SherlockHolmes": ("ASSET-SHERLOCK-HOLMES-001", True)}
+SOURCE_TAG = "UM_SourceFbxSha256"
+CONTACT_TOLERANCE_UU = 0.35
+EXTENT_TOLERANCE_UU = 0.15
+IDLE_FPS = 24
+
+
+def shared_recipe(script):
+    path = Path(script).with_name("adapt_pilot_ue.py")
+    spec = importlib.util.spec_from_file_location("tabletop_metal_adaptation", path)
+    recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recipe)
+    return recipe
+
+
+def read_contract(source_dir, name, expected_diameter):
+    report_path = source_dir / name / "build-report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8-sig"))
+    if report["schema"] != "unmatched.tabletop-metal-source-cast/1" or report["asset_id"] != FIGURES[name][0]:
+        raise RuntimeError(f"Unexpected project source report for {name}")
+    contract = report["ue_import_contract"]
+    root_bone = contract.get("root_bone", "root")
+    rig = report["readback"]["rig"]
+    idle_frames = report["readback"]["idle_frames"]
+    if (rig["bones"] != [root_bone] or rig["all_vertices_weighted_to"] != root_bone
+            or rig["max_bone_rest_drift_m"] > 0.00001 or len(idle_frames) != 2
+            or abs(idle_frames[1] - idle_frames[0] - IDLE_FPS) > 0.01):
+        raise RuntimeError(f"Blender rigid-body or idle readback failed for {name}")
+    for role in ("body", "base", "idle"):
+        item = contract[role]
+        path = (report_path.parent / item["file"]).resolve()
+        if not path.is_relative_to(report_path.parent) or path.suffix.lower() != ".fbx":
+            raise RuntimeError(f"{name} {role} is outside its source package: {path}")
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+            raise RuntimeError(f"{name} {role} FBX does not match the source report")
+        item["file"] = path.as_posix()
+    anchors = contract["anchors_uu"]
+    if set(anchors) != {"left_foot", "right_foot"} or any(len(xyz) != 3 for xyz in anchors.values()):
+        raise RuntimeError(f"{name} needs two XYZ foot contacts")
+    base = contract["base"]
+    if any(abs(xyz[2] - base["top_uu"]) > CONTACT_TOLERANCE_UU for xyz in anchors.values()):
+        raise RuntimeError(f"{name} exported foot contacts do not meet the pedestal top")
+    if abs(base["diameter_uu"] - expected_diameter) > EXTENT_TOLERANCE_UU:
+        raise RuntimeError(f"{name} exported pedestal does not fit its team ring")
+    if abs(contract["idle"]["duration_s"] - 1.0) > 0.5 / IDLE_FPS:
+        raise RuntimeError(f"{name} exported idle does not match the 1 s preview contract")
+    contract["root_bone"] = root_bone
+    contract["projectSources"] = report["sources"]
+    return contract
+
+
+def import_options(role, skeleton):
+    kind = {
+        "body": u.FBXImportType.FBXIT_SKELETAL_MESH,
+        "base": u.FBXImportType.FBXIT_STATIC_MESH,
+        "idle": u.FBXImportType.FBXIT_ANIMATION,
+    }[role]
+    options = u.FbxImportUI()
+    for key, value in {
+        "automated_import_should_detect_type": False, "import_mesh": role != "idle",
+        "import_as_skeletal": role != "base", "mesh_type_to_import": kind, "original_import_type": kind,
+        "import_materials": False, "import_textures": False, "import_animations": role == "idle",
+        "create_physics_asset": False,
+    }.items():
+        options.set_editor_property(key, value)
+    if role == "idle":
+        options.set_editor_property("skeleton", skeleton)
+        settings = options.get_editor_property("anim_sequence_import_data")
+        settings.set_editor_property("animation_length", u.FBXAnimationLengthImportType.FBXALIT_EXPORTED_TIME)
+        settings.set_editor_property("use_default_sample_rate", False)
+        settings.set_editor_property("custom_sample_rate", IDLE_FPS)
+    else:
+        data = "skeletal_mesh_import_data" if role == "body" else "static_mesh_import_data"
+        settings = options.get_editor_property(data)
+        settings.set_editor_property("normal_import_method", u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+        if role == "body":
+            settings.set_editor_property("import_morph_targets", False)
+            settings.set_editor_property("use_t0_as_ref_pose", False)
+        else:
+            settings.set_editor_property("auto_generate_collision", False)
+            settings.set_editor_property("combine_meshes", True)
+    settings.set_editor_property("import_uniform_scale", 1.0)
+    return options
+
+
+def load_source_asset(recipe, source, destination, asset_class, role, mode, skeleton=None, allowed_extra=None):
+    if mode == "build" and not recipe.ASSETS.does_asset_exist(destination):
+        folder, asset_name = destination.rsplit("/", 1)
+        task = u.AssetImportTask()
+        for key, value in {
+            "filename": source["file"], "destination_path": folder, "destination_name": asset_name,
+            "replace_existing": False, "automated": True, "save": False, "factory": u.FbxFactory(),
+            "options": import_options(role, skeleton),
+        }.items():
+            task.set_editor_property(key, value)
+        recipe.FACTORY.import_asset_tasks([task])
+        imported = {str(path).split(".")[0] for path in task.get_editor_property("imported_object_paths")}
+        allowed = {destination, allowed_extra} if allowed_extra else {destination}
+        if destination not in imported or imported - allowed:
+            raise RuntimeError(f"Unexpected imports for {destination}: {sorted(imported)}")
+        asset = recipe.required_asset(destination, asset_class)
+        recipe.ASSETS.set_metadata_tag(asset, SOURCE_TAG, source["sha256"])
+        return asset
+    asset = recipe.required_asset(destination, asset_class)
+    if str(recipe.ASSETS.get_metadata_tag(asset, SOURCE_TAG)) != source["sha256"]:
+        raise RuntimeError(f"Another source occupies {destination}")
+    return asset
+
+
+def verify_geometry(recipe, name, body, base, contract):
+    body_bounds = recipe.skeletal_bounds(body)
+    base_bounds = recipe.pedestal_bounds(base)
+    body_top = body_bounds["center"][2] + body_bounds["halfSize"][2]
+    base_contract = contract["base"]
+    if abs(body_top - contract["body"]["top_uu"]) > EXTENT_TOLERANCE_UU:
+        raise RuntimeError(f"{name} imported body top differs: {body_top:.4f} UU")
+    if any(abs(d - base_contract["diameter_uu"]) > EXTENT_TOLERANCE_UU for d in base_bounds["size"][:2]):
+        raise RuntimeError(f"{name} imported pedestal diameter differs: {base_bounds['size']}")
+    if (abs(base_bounds["minimum"][2] - base_contract["bottom_uu"]) > EXTENT_TOLERANCE_UU
+            or abs(base_bounds["maximum"][2] - base_contract["top_uu"]) > EXTENT_TOLERANCE_UU):
+        raise RuntimeError(f"{name} imported pedestal floor or upper plane differs: {base_bounds}")
+    if any(abs(base_bounds["minimum"][i] + base_bounds["maximum"][i]) > EXTENT_TOLERANCE_UU for i in range(2)):
+        raise RuntimeError(f"{name} imported pedestal moved off its origin")
+
+    mesh = u.DynamicMesh()
+    _, outcome = u.GeometryScript_AssetUtils.copy_mesh_from_skeletal_mesh(
+        body, mesh, u.GeometryScriptCopyMeshFromAssetOptions(), u.GeometryScriptMeshReadLOD())
+    if "SUCCESS" not in str(outcome).upper():
+        raise RuntimeError(f"{name} LOD0 readback failed: {outcome}")
+    _, vertex_list, _ = u.GeometryScript_MeshQueries.get_all_vertex_positions(mesh, True)
+    vertices = [(p.x, p.y, p.z) for p in u.GeometryScript_List.convert_vector_list_to_array(vertex_list)]
+    contacts = {}
+    for label, point in contract["anchors_uu"].items():
+        nearest = min(vertices, key=lambda vertex: math.dist(vertex, point))
+        error = math.dist(nearest, point)
+        if error > CONTACT_TOLERANCE_UU or abs(nearest[2] - base_bounds["maximum"][2]) > CONTACT_TOLERANCE_UU:
+            raise RuntimeError(f"{name} imported {label} contact differs: {nearest}, expected {point}")
+        contacts[label] = {"expectedUU": point, "importedUU": nearest, "errorUU": round(error, 5)}
+    return {"bodyBoundsUU": body_bounds, "pedestalBoundsUU": base_bounds, "contacts": contacts}
+
+
+def neutral_pose_matches(expected, actual):
+    def components(vector):
+        return (vector.x, vector.y, vector.z)
+
+    rotation_dot = sum(getattr(expected.rotation, axis) * getattr(actual.rotation, axis) for axis in "xyzw")
+    return (math.dist(components(expected.translation), components(actual.translation)) <= 0.01
+            and abs(abs(rotation_dot) - 1) <= 0.001
+            and math.dist(components(expected.scale3d), components(actual.scale3d)) <= 0.001)
+
+
+def verify_idle(name, skeleton, idle, contract):
+    rt = contract["root_bone"]
+    pose = u.AnimPoseExtensions.get_reference_pose(skeleton)
+    bones = [str(bone) for bone in u.AnimPoseExtensions.get_bone_names(pose)]
+    if bones != [rt] or idle.get_editor_property("skeleton") != skeleton:
+        raise RuntimeError(f"{name} requires its own one-bone skeleton, got {bones}")
+    duration = idle.get_play_length()
+    if abs(duration - contract["idle"]["duration_s"]) > 0.5 / IDLE_FPS:
+        raise RuntimeError(f"{name} imported idle lasts {duration:.4f} s")
+    frames = u.AnimationLibrary.get_num_frames(idle)
+    origin = u.AnimPoseExtensions.get_ref_bone_pose(pose, rt, u.AnimPoseSpaces.WORLD)
+    for frame in (0, frames // 2, max(0, frames - 1)):
+        sampled = u.AnimationLibrary.get_bone_pose_for_frame(idle, rt, frame, False)
+        if not neutral_pose_matches(origin, sampled):
+            raise RuntimeError(f"{name} preview idle moves the root")
+    return {"path": idle.get_path_name(), "durationSeconds": duration, "frames": frames, "rootBone": rt}
+
+
+def verify_source_cast(recipe, name, master, contract, mode):
+    body_path, base_path = recipe.mesh_paths(name, recipe.METAL_STAGE)
+    skeleton_path = body_path + "_Skeleton"
+    idle_path = f"/Game/PipelineCandidates/{name}/H2Anim/AM_{name}_Idle"
+    body = load_source_asset(recipe, contract["body"], body_path, u.SkeletalMesh, "body", mode,
+                             allowed_extra=skeleton_path)
+    skeleton = recipe.required_asset(skeleton_path, u.Skeleton)
+    if body.get_editor_property("skeleton") != skeleton:
+        raise RuntimeError(f"{name} mesh uses a skeleton outside its isolated stage")
+    base = load_source_asset(recipe, contract["base"], base_path, u.StaticMesh, "base", mode)
+    idle = load_source_asset(recipe, contract["idle"], idle_path, u.AnimSequence, "idle", mode, skeleton)
+    geometry = verify_geometry(recipe, name, body, base, contract)
+    idle_readback = verify_idle(name, skeleton, idle, contract)
+    if mode == "build":
+        flat = recipe.required_asset(recipe.FLAT_NORMAL, u.Texture2D)
+        for team in ("P1", "P2"):
+            body_material = recipe.make_instance(recipe.material_path(name, team), master, flat)
+            base_material = recipe.make_instance(recipe.material_path(name, team, pedestal=True), master, flat)
+            if team == "P1":
+                recipe.set_body_material(body, body_material)
+                for index in range(len(base.get_editor_property("static_materials"))):
+                    base.set_material(index, base_material)
+        for asset in (skeleton, body, base, idle):
+            recipe.save(asset)
+    return {
+        "previewOnly": True, "sourceContract": contract, "figureTopUU": contract["figure_top_uu"],
+        "body": body.get_path_name(), "skeleton": skeleton.get_path_name(), "pedestal": base.get_path_name(),
+        "idleOnly": idle_readback, "materials": recipe.read_materials(name, master, body, base), **geometry,
+    }
+
+
+def run(args):
+    recipe = shared_recipe(args["script"])
+    recipe.checked_project(args["expected_project_dir"])
+    mode = args["mode"]
+    if mode not in {"build", "verify"}:
+        raise ValueError(f"Unknown mode {mode}")
+    source_dir = Path(args["source_dir"]).resolve()
+    contracts = {}
+    for name, (_, is_hero) in FIGURES.items():
+        scale = 1 if is_hero else recipe.SIDEKICK_PEDESTAL_SCALE
+        contracts[name] = read_contract(source_dir, name, 2 * recipe.PEDESTAL_RADIUS_UU * scale)
+    master = recipe.required_asset(recipe.MASTER, u.Material)
+    report = {
+        "batch": "batch-03", "mode": mode, "previewOnly": True, "materialMaster": master.get_path_name(),
+        "figures": {name: verify_source_cast(recipe, name, master, contract, mode)
+                    for name, contract in contracts.items()},
+    }
+    Path(args["out"]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+run(ARGS)

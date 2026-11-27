@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-ALICE-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+      "use": "Image 1. Sculpt craft and framing reference only."
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62",
+      "use": "Image 2. Satin metal finish and relief reference only."
+    }
+  ],
+  "brief": {
+    "path": "art/imagegen/concept-alice-tabletop-metal-codex/briefs/asset-card-1a.yaml",
+    "sha256": "38efe51d3cc7d8e3148cb963a3d18ae24b69b37f553fbaa490fc90c5c33e5faa",
+    "use": "Earlier project role and design brief."
+  },
+  "historical_evidence": [
+    {
+      "path": "art/imagegen/concept-alice-codex/verification.json",
+      "sha256": "fe07dcb3ad29b503b2845d697f457bceba0edf4d2e08c80ede538c097583a674",
+      "use": "Earlier color front verification."
+    }
+  ],
+  "literary_sources": [
+    {
+      "title": "Lewis Carroll, Alice's Adventures in Wonderland",
+      "url": "https://www.gutenberg.org/ebooks/11",
+      "designMotifs": "Curiosity and exploration."
+    },
+    {
+      "title": "Lewis Carroll, Through the Looking-Glass",
+      "url": "https://www.gutenberg.org/cache/epub/12/pg12-images.html",
+      "designMotifs": "Chess, mirrors and the vorpal sword in Jabberwocky."
+    }
+  ],
+  "design_source_decision": "The commercial-edition brief specifies a pale-blue dress, pale apron, black hairband and striped stockings. Historical verification records no image selected after two provider rejections. Use original adult explorer costume and sword design based on Carroll's works. Giving the vorpal sword from the poem to Alice is a new design choice.",
+  "game_role": "hero",
+  "series_targets": {
+    "figureTopUU": 55,
+    "baseDiameterUU": 41.6,
+    "designPalette": "satin silver #B7B6B3"
+  },
+  "selected": {
+    "path": "art/imagegen/concept-alice-tabletop-metal-codex/design/alice-front.png",
+    "sha256": "79f46140233889b0de09fe78e524175159c0c6e829064083eed24fce697d664c"
+  },
+  "checks": {
+    "path": "art/imagegen/concept-alice-tabletop-metal-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-ALICE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "plannedSideView": {
+    "name": "right",
+    "reason": "The weapon grip is obscured by the torso/skirt in the left projection. The right projection shows the grip and blade.",
+    "source": "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/orthos/ortho_right.png"
+  },
+  "draft": "art/pipeline-candidates/ASSET-ALICE-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "right",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-alice.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  }
+}

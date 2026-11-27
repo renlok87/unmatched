@@ -139,7 +139,79 @@
           "k2": "batch-02/sarpedon/K2-Harpy.png"
         }
       ]
+    },
+    {
+      "batch": "batch-03",
+      "map": "Marmoreal",
+      "result": "pass",
+      "profile": "marmoreal-original",
+      "fixtures": "batch-03/fixtures/S08BenchMarmoreal-TabletopMetalBatch03.json",
+      "trace": "batch-03/marmoreal/trace.txt",
+      "ready": "batch-03/marmoreal/ready.json",
+      "k1": "batch-03/marmoreal/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Sinbad/hero/sinbad",
+          "spaceId": "M17",
+          "k2": "batch-03/marmoreal/K2-Sinbad.png"
+        },
+        {
+          "figure_id": "Sinbad/sidekick/the-porter",
+          "spaceId": "M14",
+          "k2": "batch-03/marmoreal/K2-ThePorter.png"
+        },
+        {
+          "figure_id": "Sherlock Holmes/hero/sherlock-holmes",
+          "spaceId": "M18",
+          "k2": "batch-03/marmoreal/K2-SherlockHolmes.png"
+        },
+        {
+          "figure_id": "Achilles/sidekick/patroclus",
+          "spaceId": "M19",
+          "k2": "batch-03/marmoreal/K2-Patroclus.png"
+        }
+      ]
+    },
+    {
+      "batch": "batch-03",
+      "map": "Sarpedon",
+      "result": "pass",
+      "profile": "sarpedon-original",
+      "fixtures": "batch-03/fixtures/S08BenchSarpedon-TabletopMetalBatch03.json",
+      "trace": "batch-03/sarpedon/trace.txt",
+      "ready": "batch-03/sarpedon/ready.json",
+      "k1": "batch-03/sarpedon/K1.png",
+      "fighters": [
+        {
+          "figure_id": "Sinbad/hero/sinbad",
+          "spaceId": "S31",
+          "k2": "batch-03/sarpedon/K2-Sinbad.png"
+        },
+        {
+          "figure_id": "Sinbad/sidekick/the-porter",
+          "spaceId": "S24",
+          "k2": "batch-03/sarpedon/K2-ThePorter.png"
+        },
+        {
+          "figure_id": "Sherlock Holmes/hero/sherlock-holmes",
+          "spaceId": "S32",
+          "k2": "batch-03/sarpedon/K2-SherlockHolmes.png"
+        },
+        {
+          "figure_id": "Achilles/sidekick/patroclus",
+          "spaceId": "S22",
+          "k2": "batch-03/sarpedon/K2-Patroclus.png"
+        }
+      ]
     }
   ],
-  "client_launches": 5
+  "client_launches": 7,
+  "batch_03_registry_sha256": "b22b28a3fe7c4680f7f959083cd5efc250311ab4b6b5c0d4676fab3e6b9b6485",
+  "retry_without_client": [
+    {
+      "batch": "batch-03",
+      "map": "Marmoreal",
+      "reason": "The shared GPU lock belonged to a running Sherwood Forest package review. Retried after its release."
+    }
+  ]
 }

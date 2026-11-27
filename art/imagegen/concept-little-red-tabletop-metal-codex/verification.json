@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-LITTLE-RED-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+      "use": "Image 1. Sculpt craft and framing reference only."
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62",
+      "use": "Image 2. Satin metal finish and relief reference only."
+    },
+    {
+      "path": "art/imagegen/concept-little-red-codex/design/little-red-front.png",
+      "sha256": "dcde1157cecf4a6d233ecbbb5bcf814f50524c5386a549609478eb28cfc2f85d",
+      "use": "Image 3. Earlier project-generated silhouette and prop placement."
+    }
+  ],
+  "brief": {
+    "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/asset-card.yaml",
+    "sha256": "7e6642d22b3e5802e3cbb97312bf1fbef3b899d2cfd399e7b3a0af5d159291ca",
+    "use": "Earlier project role and design brief."
+  },
+  "historical_evidence": [
+    {
+      "path": "art/imagegen/concept-little-red-codex/verification.json",
+      "sha256": "89fe73e9d483f7da3ab488d3f57a66885b8260db16da40250dd7549427e2a210",
+      "use": "Earlier color front verification."
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261013-front-r1/card.json",
+      "sha256": "3f97264a1784244039418ee097001446a40805f2289b2d25162dd51f4487551e",
+      "use": "Historical score, outside new silver front acceptance."
+    }
+  ],
+  "literary_sources": [
+    {
+      "title": "Brothers Grimm, Little Red-Cap",
+      "url": "https://www.gutenberg.org/cache/epub/2591/pg2591-images.html",
+      "designMotifs": "Traveler in a distinctive hood carrying provisions to her grandmother."
+    }
+  ],
+  "design_source_decision": "Historical project-generated front carries the design identity. Translate prior colored hood, apron and wicker tones into geometry. Keep right-hand axe and left-forearm basket.",
+  "game_role": "hero",
+  "series_targets": {
+    "figureTopUU": 55,
+    "baseDiameterUU": 41.6,
+    "designPalette": "satin silver #B7B6B3"
+  },
+  "selected": {
+    "path": "art/imagegen/concept-little-red-tabletop-metal-codex/design/little-red-front.png",
+    "sha256": "23a1239fed0c186e961ff3ab823a1e96c8a113e55d8709cf19b64a3e04dfb2e9"
+  },
+  "checks": {
+    "path": "art/imagegen/concept-little-red-tabletop-metal-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "draft": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-draft-tripo/reports/tripo-run.json",
+  "stage_1c": {
+    "side_view": "left",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-little-red.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "limit_reached": [
+    {
+      "view": "side",
+      "item": "The far axe grip and the near basket hand still nearly touch in projection after one correction; verify the exact left profile and separate objects before approving."
+    }
+  ]
+}
