@@ -1,0 +1,249 @@
+{
+  "asset_id": "ASSET-MERLIN-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-MERLIN-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T09:53:30+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/890b750cddfab05f.json",
+      "request_key": "890b750cddfab05fe780624f56d7e00ac46f1d8698282f9320479998269311d0",
+      "sha256": "969765bac983d46d2488f4e26511c00fab463ff80b2af48cd77d802b1ea44f8e",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-223281bc-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-MERLIN-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "sha256": "58cc85b9ab49cbb92cf4b62e0c3f25451f268e8c0be247a538ba35dec87d83ab"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "66fe0bc2e3be73906e6bbb7cdb9a857bdfa38c8f151dc9f9f3378073f3826afd"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "cf256220b2ae8f59b73ddc0d57cee0ba6a4a2d17c122571d91ce0bf920a95e93"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47684376,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export from the private geometry job, unmodified",
+          "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/source/merlin-h2-tripo-223281bc-parts10.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "c72b439a442e1e4b0452b5a13ece823472248c0162f82fa61c92d7d53aa6e6e1",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 10,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 906276
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 223661
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 220427
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 168741
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 146410
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 140849
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 58732
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 47865
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 55591
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 13404
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1981956
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-merlin-codex/merlin-back.png",
+          "present": true,
+          "sha256": "4052ebd492ef19da7339b30f315bc841a1f207a7dc4fb15c5eb01f6edfe1e8a2",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-merlin-codex/merlin-front.png",
+          "present": true,
+          "sha256": "dd731e74dbf0c39322495122fce436236aee7564a2c8fa53d32d492428ba1740",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-merlin-codex/merlin-side.png",
+          "present": true,
+          "sha256": "46630a80c31b4e3ee24f7ef8674cfd514d5e710adb48724b658c62ed271ccb52",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T09:57:06+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-MERLIN-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-MERLIN-001/evidence/acceptance-concept/20261127-sheet-r1/final.json",
+          "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 10,
+            "glb_skins": 0,
+            "glb_triangles": 1981956
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47684376,
+            "expected_sha256": "c72b439a442e1e4b0452b5a13ece823472248c0162f82fa61c92d7d53aa6e6e1",
+            "in_git": false,
+            "origin": "Studio GLB export from the private geometry job, unmodified",
+            "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/source/merlin-h2-tripo-223281bc-parts10.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-merlin-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/generation-request/generation-requests/890b750cddfab05f.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "HD Model, H3.1, three uploaded views. Exact generated triangle count is verified in the exported GLB.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The selected side is a strict LEFT profile, matching ortho_left. RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-merlin-codex/merlin-back.png",
+              "sha256": "4052ebd492ef19da7339b30f315bc841a1f207a7dc4fb15c5eb01f6edfe1e8a2"
+            },
+            "front": {
+              "path": "art/imagegen/concept-merlin-codex/merlin-front.png",
+              "sha256": "dd731e74dbf0c39322495122fce436236aee7564a2c8fa53d32d492428ba1740"
+            },
+            "left": {
+              "path": "art/imagegen/concept-merlin-codex/merlin-side.png",
+              "sha256": "46630a80c31b4e3ee24f7ef8674cfd514d5e710adb48724b658c62ed271ccb52"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22985,
+              "balance_before": 23045,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-223281bc-cast",
+        "task_id": "223281bc-bf53-48fd-9e40-b7e1d440ca4e",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/223281bc-bf53-48fd-9e40-b7e1d440ca4e"
+      },
+      "spec_sha256": "fc4068acccc7d916e1afecd2053098f02c4217eaf8ee53da8ddac353f4e9fb48"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

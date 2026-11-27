@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 import _output_schema as osch  # noqa: E402
 import side_models as sm  # noqa: E402
 import validate_card as vc  # noqa: E402
-from test_validate_card import model_card  # noqa: E402
+from test_validate_card import concept_card, model_card  # noqa: E402
 
 FULL = json.loads(vc.SCHEMA_PATH.read_text(encoding="utf-8"))
 
@@ -39,9 +39,21 @@ def test_full_schema_lists_every_profile():
 @pytest.mark.parametrize("kind", osch.KINDS)
 def test_output_schemas_drop_the_retired_profiles(kind):
     enum = osch.build(kind)["properties"]["acceptor"]["properties"]["profile"]["enum"]
-    assert enum == [sm.OPUS, sm.OPUS_HIGH] and sm.SOL not in enum and sm.ZCODE_FLASH not in enum
+    expected = [sm.OPUS, sm.OPUS_HIGH] + ([sm.CODEX_INDEPENDENT] if kind == "concept" else [])
+    assert enum == expected and sm.SOL not in enum and sm.ZCODE_FLASH not in enum
     text = osch.path_for(kind).read_text(encoding="utf-8")
     assert "codex exec" not in text and sm.ZCODE_FLASH not in text and '"Opus high"' in text
+
+
+def test_codex_concept_profile_does_not_apply_to_model():
+    acceptor = {"profile": sm.CODEX_INDEPENDENT, "session_id": "codex:independent-concept"}
+    card = dict(concept_card(), acceptor=acceptor)
+    errs, allowed, *_ = vc.validate(card, FULL)
+    assert errs == [] and allowed == {"pass"}
+    model = dict(model_card(), acceptor=acceptor)
+    assert any("$.kind:" in err for err in vc.schema_errors(model, FULL))
+    with pytest.raises(ValueError):
+        sm.effort_of(sm.CODEX_INDEPENDENT)
 
 
 def test_old_sol_card_stays_valid_and_new_one_fails():

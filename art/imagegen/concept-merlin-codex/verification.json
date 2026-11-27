@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-MERLIN-001",
+  "stage": "1a",
+  "status": "1a pass",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    {
+      "path": "art/imagegen/hero-quality-v1/merlin/merlin-front.png",
+      "sha256": "25856808d165affebc0ad26fd774ef589b725d7a92d3fa3c6cdd4757e76db0bf"
+    }
+  ],
+  "selected": {
+    "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+    "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62"
+  },
+  "checks": {
+    "path": "art/imagegen/concept-merlin-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-MERLIN-001/evidence/acceptance-concept/20261127-front-r1/final.json",
+  "tripo_jobs": [
+    {
+      "stage": "1b",
+      "job_id": "1fc1b403-858b-41af-a0cc-64d16cbbcf74",
+      "model": "H3.1",
+      "balance_before": 23075,
+      "balance_after": 23045,
+      "observed_cost": 30,
+      "input_slots": [
+        "front"
+      ],
+      "generate_parts": false,
+      "texture_8k": false,
+      "privacy": "Private",
+      "status": "GLB received",
+      "glb": {
+        "path": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-draft-tripo/source/merlin-draft-tripo-1fc1b403.glb",
+        "sha256": "0291e379d76084b92038045e0510a96db8d5c1182d0aa7a6b4250d986b824f38",
+        "bytes": 47128412
+      },
+      "source_spec": "art/pipeline-candidates/ASSET-MERLIN-001/source-specs/tripo-1fc1b403-draft.json"
+    }
+  ],
+  "sheet": {
+    "status": "awaiting independent visual review",
+    "path": "art/imagegen/concept-merlin-codex/sheet-merlin.png",
+    "checks": {
+      "path": "art/imagegen/concept-merlin-codex/checks-report.json",
+      "summary": {
+        "PASS": 33,
+        "WARN": 0,
+        "FAIL": 0
+      }
+    },
+    "orientation_checks": {
+      "path": "art/imagegen/concept-merlin-codex/checks/side-orientation/checks-report.json",
+      "summary": {
+        "PASS": 34,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "slot": "left"
+    },
+    "selected_views": [
+      {
+        "path": "art/imagegen/concept-merlin-codex/merlin-front.png",
+        "sha256": "dd731e74dbf0c39322495122fce436236aee7564a2c8fa53d32d492428ba1740",
+        "bytes": 1780889
+      },
+      {
+        "path": "art/imagegen/concept-merlin-codex/merlin-side.png",
+        "sha256": "46630a80c31b4e3ee24f7ef8674cfd514d5e710adb48724b658c62ed271ccb52",
+        "bytes": 1694578
+      },
+      {
+        "path": "art/imagegen/concept-merlin-codex/merlin-back.png",
+        "sha256": "4052ebd492ef19da7339b30f315bc841a1f207a7dc4fb15c5eb01f6edfe1e8a2",
+        "bytes": 1795374
+      }
+    ]
+  }
+}

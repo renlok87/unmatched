@@ -23,7 +23,8 @@ gates.*.source_defect): null = поля нет (`validate_card.strip_output_null
     python tools/art/acceptance/_output_schema.py --workflow-args <model|concept|anim> \
         [--item <ASSET_ID>=<каталог приёмки>[=<label>]]… [--out <args.json>]
 
-Профиль acceptor.profile в схеме вывода — только действующие профили («Opus xhigh», «Opus high»): отключённые
+Схемы вывода включают действующие профили «Opus xhigh» и «Opus high». Для kind=concept доступен также
+«Codex independent» для внешней независимой сессии. Отключённые профили
 «Sol 6.1 xhigh» (2026-10-20) и «Z-Code GLM-5.3-Flash» (2026-10-21, калибровка не пройдена) остаются в полной схеме
 (старые карточки валидны), но новую карточку ими не подписать (side_models.RETIRED_PROFILES).
 
@@ -131,7 +132,8 @@ def build(kind: str, full: dict | None = None) -> dict:
         "known_issues": arr(obj({"item": s(item_pat), "frame": s(), "note": s()})),
         "acceptor": obj({"profile": {"type": "string",
                                      "enum": [x for x in P["acceptor"]["properties"]["profile"]["enum"]
-                                              if x not in side_models.RETIRED_PROFILES]},
+                                              if x not in side_models.RETIRED_PROFILES
+                                              and (kind == "concept" or x != side_models.CODEX_INDEPENDENT)]},
                          "session_id": s()}),
         "executor_session_id": s(),
         "decided_by": s(),

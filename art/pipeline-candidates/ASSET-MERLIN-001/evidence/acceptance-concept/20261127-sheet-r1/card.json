@@ -1,0 +1,110 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-MERLIN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-merlin-codex/merlin-front.png",
+      "sha256": "dd731e74dbf0c39322495122fce436236aee7564a2c8fa53d32d492428ba1740"
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/merlin-side.png",
+      "sha256": "46630a80c31b4e3ee24f7ef8674cfd514d5e710adb48724b658c62ed271ccb52"
+    },
+    {
+      "path": "art/imagegen/concept-merlin-codex/merlin-back.png",
+      "sha256": "4052ebd492ef19da7339b30f315bc841a1f207a7dc4fb15c5eb01f6edfe1e8a2"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-merlin-codex",
+    "files": [
+      "sheet-merlin.png",
+      "merlin-front.png",
+      "merlin-side.png",
+      "merlin-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-merlin-codex/checks-report.json",
+    "art/imagegen/concept-merlin-codex/generation-records.json",
+    "art/imagegen/concept-merlin-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-merlin-codex/checks-report.json",
+      "note": "checks-report.json#summary.PASS = 33, WARN = 0, FAIL = 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На merlin-front.png и merlin-back.png ясно читаются капюшон, низкая круглая подставка и посох с гранёным навершием. Поза естественная, локти согнуты, раскрытая левая кисть читается спереди. На merlin-side.png контур навершия почти касается кромки капюшона, а раскрытая кисть проходит перед древком, как и на левой ортопроекции. Оба пересечения в проекции локальны, основные контуры остаются различимы.",
+      "frames": [
+        "merlin-front.png",
+        "merlin-side.png",
+        "merlin-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На sheet-merlin.png совпадают высота, ось подставки, положение пояса и общая геометрия позы. merlin-front.png сохраняет утверждённый дизайн, посох остаётся в правой руке на всех видах. merlin-side.png совпадает с левой, а merlin-back.png с задней ортопроекцией по ракурсу и основным объёмам. Высота и рисунок отдельных складок по низу мантии расходятся, а верхний изгиб древка немного меняет профиль.",
+      "frames": [
+        "sheet-merlin.png",
+        "merlin-front.png",
+        "merlin-side.png",
+        "merlin-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На merlin-front.png хорошо проработаны лицо, пряди связанной бороды, звёзды, узлы древесины и плоскости навершия. На merlin-side.png и merlin-back.png края ткани читаются, однако лепка кончиков пальцев в профиль и широких складок сзади мягче и однообразнее, чем проработка мелкого рельефа у medusa-quality-reference.png. Сатиновое серебро и средняя глубина рельефа соответствуют назначению фигурки.",
+      "frames": [
+        "merlin-front.png",
+        "merlin-side.png",
+        "merlin-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро на трёх видах соответствует свотчу #B7B6B3 на sheet-merlin.png. На merlin-front.png на месте капюшон, связанная борода, две полосы со звёздами, пояс и посох в правой руке. Оба сапога и конец посоха стоят на подставке спереди и сзади. На merlin-side.png видимая полоса со звёздами и пояс совпадают, дальний сапог перекрыт ближним по ракурсу.",
+      "frames": [
+        "sheet-merlin.png",
+        "merlin-front.png",
+        "merlin-side.png",
+        "merlin-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "merlin-side.png",
+      "note": "Древко в проекции перекрывается с раскрытой левой кистью, а навершие проходит близко к капюшону. На объёмной модели стоит сохранить зазоры между кистью, капюшоном и посохом."
+    },
+    {
+      "item": "C",
+      "frame": "merlin-back.png",
+      "note": "Рисунок нескольких складок по нижней кромке и верхний изгиб древка слегка меняются между видами. Пояс, руки, опоры и пропорции согласованы."
+    },
+    {
+      "item": "Q",
+      "frame": "merlin-back.png",
+      "note": "Широкие складки мантии мягче по рельефу, чем детали на эталоне. Звёзды, ободки ткани и плоскости навершия скульптурно читаются."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/merlin_sheet_review"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}
