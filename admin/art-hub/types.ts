@@ -882,6 +882,14 @@ export interface MapKitView {
   set?: string;
   boardId?: string;
   topology?: { field?: string; cells?: number; edges?: number };
+  gameplay?: {
+    cells?: number;
+    edges?: number;
+    starts: string[];
+    summaryRu?: string;
+    frames: FileRef[];
+    report?: FileRef;
+  };
   heroes: string[];
   whyChosenRu?: string;
   moodRu?: string;
@@ -898,7 +906,7 @@ export interface MapKitView {
   concepts: MapKitConceptView[];
   /** art/imagegen/mapkit-<map>/: all images on disk, and those that neither map.json nor status.json mention (first 48) */
   images: { dir: string; exists: boolean; total: number; unlisted: FileRef[]; unlistedTotal: number };
-  /** first servable concept image, for the landing card */
+  /** first servable gameplay frame or concept image, for the landing card */
   thumb?: FileRef;
   /** sorted by priority (P0, P1, P2, others), then key */
   props: MapKitPropView[];

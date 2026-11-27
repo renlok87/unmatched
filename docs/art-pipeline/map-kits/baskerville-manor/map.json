@@ -4,11 +4,22 @@
   "boardName": "Baskerville Manor",
   "boardNameRu": "Баскервиль-холл",
   "set": "Cobble & Fog",
-  "boardId": "cmq7d5h3r0003wios7qxr84z5",
+  "boardId": "c925f5c36344a7239262d4c44",
   "deTopology": {
     "field": "BaskervilleManor",
     "cells": 32,
     "edges": 52
+  },
+  "gameplay": {
+    "cells": 26,
+    "edges": 34,
+    "starts": ["B07", "B16"],
+    "summaryRu": "В UE 5.9 собраны объёмный двор, лестница и комнаты. Внутри поля размещены 12 пропсов. Проверены свет, тени и читаемость поля при повороте. В матче Win64 Development принят шаг B08 → B02, отклонён B08 → B13, ход передан сопернику.",
+    "frames": [
+      "docs/game-design/evidence/ENV-MAPS/2026-11-27-mapkit-boards/baskerville-k1.jpg",
+      "docs/game-design/evidence/ENV-MAPS/2026-11-27-mapkit-boards/baskerville-turn-2.jpg"
+    ],
+    "report": "docs/game-design/evidence/ENV-MAPS/2026-11-27-mapkit-boards/README.md"
   },
   "heroes": [
     "Sherlock Holmes",
@@ -16,7 +27,7 @@
     "Invisible Man",
     "Jekyll & Hyde"
   ],
-  "whyChosenRu": "Набор Cobble & Fog — волны A и D ростера (Sherlock Holmes и Dr. Watson уже в работе, затем Dracula, Invisible Man, Jekyll & Hyde). Поле есть в топологии DE (32 клетки, 52 ребра) — кандидат в третью игровую доску. Богатый интерьер усадьбы даёт много разных пропсов.",
+  "whyChosenRu": "Набор Cobble & Fog относится к волнам A и D ростера. Интерьеры и двор викторианской усадьбы дают набор пропсов для разных зон поля.",
   "moodRu": "Викторианская усадьба на Дартмурских болотах ночью: кабинет и библиотека красного дерева, зелёная гостиная с роялем, сиреневая столовая, парадная лестница с бюстами; снаружи стриженый сад, туман и вересковые пустоши.",
   "paletteHex": [
     "#1d3a52",
@@ -28,7 +39,7 @@
   ],
   "lightingRu": "Холодная синяя луна сквозь туман снаружи, тёплый свет ламп, камина и канделябров внутри; контраст тёплого дома и холодных болот.",
   "backdropRu": "Нарисованный задник (правило ENV-BACKDROP-RULES для новых карт): болота, туман, ограда и силуэт усадьбы; 3D — живые детали (огонь камина, фонари, вода фонтана, маятник часов).",
-  "scopeNoteRu": "Подготовка ассетов: доска в игру не включается, дефолты игры и раскладки EnvLayouts не меняются (AGENTS.md «Board scenes and heroes»).",
+  "scopeNoteRu": "Утверждённая доска проверена в режиме 1×1 из штатного лобби с тестовым сервером S09. Изменения в fix/admin-panel, проверенный пакет собран из b854bb77d.",
   "concepts": [
     {
       "kind": "base",

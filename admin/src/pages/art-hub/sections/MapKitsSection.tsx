@@ -10,7 +10,7 @@ import { Alert, Button, Card, Col, Collapse, Descriptions, Empty, Row, Space, St
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import type { MapKitConceptView, MapKitsOverview, MapKitView } from '../../../../art-hub/types';
 import { fileUrl } from '../api';
-import { FileTable, Gallery, LongText } from '../components/common';
+import { FileTable, Gallery, LongText, useArtHubUi } from '../components/common';
 import { MAP_KIT_STAGE, MapKitPropsTable, MapKitStageTag } from '../components/MapKitProps';
 import { formatNumber, formatTime } from '../format';
 
@@ -43,7 +43,9 @@ const Swatches: React.FC<{ colors: string[] }> = ({ colors }) =>
   );
 
 const Topology: React.FC<{ map: MapKitView }> = ({ map }) =>
-  map.topology ? (
+  map.gameplay ? (
+    <Tag color="green">UE · клеток {map.gameplay.cells ?? '—'} · рёбер {map.gameplay.edges ?? '—'}</Tag>
+  ) : map.topology ? (
     <Tooltip title={map.topology.field ? `поле DE: ${map.topology.field}` : undefined}>
       <Tag color="geekblue">
         клеток {map.topology.cells ?? '—'} · рёбер {map.topology.edges ?? '—'}
@@ -136,8 +138,7 @@ const Landing: React.FC<{ kits: MapKitsOverview; onOpen: (id: string) => void }>
       description={
         <span>
           Данные — <Text code>{kits.root}/&lt;карта&gt;/&#123;map,props,status&#125;.json</Text> и картинки в <Text code>art/imagegen/mapkit-&lt;карта&gt;/</Text>.
-          Пропс без записи в <Text code>status.json</Text> считается «в списке». Объём работы — подготовка ассетов: доски в игру этим разделом не
-          включаются.
+          На карточках карт доступны стадии пропсов и результаты игровых проверок. Пропс без записи в <Text code>status.json</Text> считается «в списке».
         </span>
       }
     />
@@ -225,7 +226,10 @@ const ConceptGroups: React.FC<{ concepts: MapKitConceptView[] }> = ({ concepts }
 };
 
 const MapDetail: React.FC<{ map: MapKitView; onBack: () => void }> = ({ map, onBack }) => {
+  const { previewText } = useArtHubUi();
+  const report = map.gameplay?.report;
   const files = [map.files.map, map.files.props, ...(map.files.status.exists ? [map.files.status] : [])];
+  if (report) files.unshift(report);
   return (
     <Space direction="vertical" size={16} style={{ width: '100%' }} data-testid={`art-hub-map-${map.id}`}>
       <Card size="small">
@@ -269,6 +273,17 @@ const MapDetail: React.FC<{ map: MapKitView; onBack: () => void }> = ({ map, onB
             </ul>
           }
         />
+      ) : null}
+
+      {map.gameplay ? (
+        <Card size="small" title="Проверка в игровом клиенте" data-testid="art-hub-map-gameplay">
+          <Space direction="vertical" size={8}>
+            <LongText text={map.gameplay.summaryRu} />
+            {map.gameplay.starts.length ? <Text>Стартовые клетки {map.gameplay.starts.join(', ')}</Text> : null}
+            <Gallery images={map.gameplay.frames} size={280} aspect={9 / 16} fit="contain" />
+            {report?.servable ? <Button size="small" onClick={() => previewText(report)}>Открыть отчёт</Button> : null}
+          </Space>
+        </Card>
       ) : null}
 
       <Card size="small" title="Описание карты">
