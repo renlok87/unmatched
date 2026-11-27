@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-CHARLIE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/charlie-front.png",
+      "sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-charlie-tabletop-metal-codex/design",
+    "files": [
+      "charlie-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-charlie-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-charlie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-charlie-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-charlie-tabletop-metal-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The deck cap, feet and arms read immediately. The right hand connects to one down-and-out period prop with continuous dark clearance to the thigh. The open left hand is clearly empty and separate. Both broad boot soles meet one low disc in the frontal view.",
+      "frames": [
+        "charlie-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a uses one front view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "charlie-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The cap seam, rolled cuffs, knots of the neckerchief, waistcoat buttonholes and boot bands stay readable in satin silver. Lower trouser folds and the broad cap panels have flatter local modeling and less variation than the Medusa craftsmanship benchmark.",
+      "frames": [
+        "charlie-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One neutral satin silver finish matches the series. Charlie retains the original low deck cap, knotted neckerchief, open buttoned waistcoat, rolled shirt and sturdy deck boots. The period prop stays low on his own right, with the same open left hand.",
+      "frames": [
+        "charlie-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "charlie-front.png",
+      "note": "The lower edge is at 88.674% of frame height versus the correction prompt's roughly 92.5% target. The full centered disc and figure remain visible. Verify the thin period prop details and grip against the new side orthos."
+    }
+  ],
+  "status_note": "Independent stage 1a front review. Eligible for stage 1b."
+}

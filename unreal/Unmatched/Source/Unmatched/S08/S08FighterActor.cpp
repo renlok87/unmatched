@@ -3,6 +3,7 @@
 #include "S08ArtHud.h"
 #include "S08ArtLook.h"
 #include "S08ArtPreviewMedusa.h"
+#include "S08ArtView.h"
 #include "S08BoardActor.h"
 #include "S08Facing.h"
 #include "Fx/S08CueFx.h"
@@ -33,6 +34,11 @@
 #include "UObject/ConstructorHelpers.h"
 
 namespace {
+S08HeroesV2::EDissolveStyle FighterDissolveStyle(const S08HeroesV2::FHeroSpec* Spec) {
+  return Spec && Spec->Stage == TEXT("TabletopMetal") ? S08HeroesV2::EDissolveStyle::Fade
+                                                       : S08HeroesV2::DissolveStyle();
+}
+
 // W4-A game layer: the unlit EyeAdaptationInverse material (or the pre-W4
 // M_S08_Solid under -S08LegacyRender); both carry the "Tint" parameter.
 UMaterialInterface* LoadSolidMaterial() {
@@ -280,8 +286,9 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
   // Wave 5c-B heroes v2 (the default since ART-DEFAULT): the look-dev C figure replaces the Medusa candidate / ART-003
   // blockout of a mapped fighter; a missing asset falls back to the legacy path (traced). With -S08HeroesLegacy (or the
   // -ArtPreview -ArtPreviewAllMedusa review) and on the grey board V2Spec is null.
+  const FString& RosterSlug = S08ArtView::Enabled() ? FString() : Fighter.HeroSlug;
   const S08HeroesV2::FHeroSpec* V2Spec =
-      S08HeroesV2::Find(bArtPreview, S08HeroesV2::FlagEnabled(), Fighter.Name);
+      S08HeroesV2::Find(bArtPreview, S08HeroesV2::FlagEnabled(), Fighter.Name, RosterSlug);
   USkeletalMesh* V2Mesh = nullptr;
   const bool bHeroV2 = V2Spec && ApplyHeroV2(*V2Spec, CellCenter, V2Mesh);
   // The candidate is a Medusa sculpt, not a substitute for Arthur, Merlin or
@@ -832,16 +839,17 @@ void AS08FighterActor::ApplyBenchDissolve() {
   const float Progress = BenchDissolveProgress();
   if (Progress < 0.0f || !HeroV2Spec || !ArtBody) return;
   const FString Path = DissolveMaterialPath(*HeroV2Spec, Look);
+  const EDissolveStyle Style = FighterDissolveStyle(HeroV2Spec);
   UMaterialInterface* Mic = LoadObject<UMaterialInterface>(nullptr, *Path);
   if (Mic) {
     for (int32 Slot = 0; Slot < ArtBody->GetNumMaterials(); ++Slot) ArtBody->SetMaterial(Slot, Mic);
     ApplyHeroMaterialMids();  // AN-32: the fix rides the dissolve MIC too
-    SetDissolve(ArtBody, ArtBase, Progress, DissolveStyle());
+    SetDissolve(ArtBody, ArtBase, Progress, Style);
   }
   if (!bBenchDissolveTraced) {
     bBenchDissolveTraced = true;
     FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW dissolve bench fighter=%s progress=%.2f style=%s mi=%s"),
-                                     *Fighter.Id, Progress, DissolveStyleName(DissolveStyle()),
+                                     *Fighter.Id, Progress, DissolveStyleName(Style),
                                      Mic ? *Mic->GetName() : TEXT("missing")));
   }
 }
@@ -868,6 +876,10 @@ bool AS08FighterActor::ApplyHeroV2(const S08HeroesV2::FHeroSpec& Spec, const FVe
   if (Missing.IsEmpty()) {
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
       TObjectPtr<UAnimSequenceBase>& Slot = HeroClips[static_cast<int32>(Clip)];
+      if (Spec.bIdleOnly && Clip != EClip::Idle) {
+        Slot = nullptr;
+        continue;
+      }
       if (!Slot) Slot = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(Spec, Clip));
       // A clip on another skeleton would not pose this mesh: dropped (traced as missing when it is Idle).
       if (Slot && Slot->GetSkeleton() != Mesh->GetSkeleton()) Slot = nullptr;
@@ -1277,7 +1289,7 @@ void AS08FighterActor::BeginHeroDeath() {
     DeathPlan = FDeathPlan();
     DeathPlan.SettleSeconds = Anim ? Anim->GetPlayLength() : 0.0f;
   }
-  DeathStyle = DissolveStyle();
+  DeathStyle = FighterDissolveStyle(HeroV2Spec);
   bDissolving = false;
   DissolveValue = 0.0f;
   UWorld* World = GetWorld();

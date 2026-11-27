@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-8c6f594e-draft",
+  "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+  "service": "tripo-studio",
+  "task_id": "8c6f594e-0ba6-4290-b477-cce77479bf52",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/8c6f594e-0ba6-4290-b477-cce77479bf52",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b r1 silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-actor-tabletop-metal-codex/design/actor-front.png",
+        "sha256": "747b2a7b38af233ea75d9db31765f1f6756cfeb42a383887321f27544417a5b2"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/generation-request/generation-requests/17d6ce2bb51ae38c.json",
+    "concept_prompts": "art/imagegen/concept-actor-tabletop-metal-codex/prompts/actor-design-front-g2.txt",
+    "slot_note": "Front only from accepted actor r1 silver cast design",
+    "settings": {
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "output": null,
+      "topology": null,
+      "settings_note": "Observed Studio H3.1 private, single Front, Parts and 8K off. Export primitives are triangles."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": null,
+        "observed_debit": 30,
+        "balance_before": 19925,
+        "balance_after": 19895
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/source/actor-draft-tripo-8c6f594e.glb",
+      "expected_sha256": "9baa5fa1962fc14cd7d82c6fd3ca1b67e7cdd9a8b81ef2d538dc0a69e875fca5",
+      "expected_bytes": 46832580,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Local raw draft GLB. Recover via the task URL and verify the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1951325,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/orthos/ortho-framing.json",
+    "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+    "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json"
+  ]
+}

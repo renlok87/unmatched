@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-0ea44a63-draft",
+  "asset_id": "ASSET-TITANIA-001",
+  "service": "tripo-studio",
+  "task_id": "0ea44a63-61c2-446e-a91d-1634fb4ff916",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/0ea44a63-61c2-446e-a91d-1634fb4ff916",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b r2 silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-titania-tabletop-metal-r2-codex/design/titania-front.png",
+        "sha256": "c4175866490e7efd49c32826ffbe63922272202335ecb45710269191d4a816b0"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/generation-request/generation-requests/1f9cf7b510ab1252.json",
+    "concept_prompts": "art/imagegen/concept-titania-tabletop-metal-r2-codex/prompts/titania-design-front-g2.txt",
+    "slot_note": "Front only from the accepted Titania r2 silver cast design",
+    "settings": {
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "output": null,
+      "topology": null,
+      "settings_note": "Observed Studio settings: H3.1 private, single Front, Parts and 8K off. Output and topology dropdown selections were not separately recorded. Export primitives are triangles."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": null,
+        "observed_debit": 30,
+        "balance_before": 20165,
+        "balance_after": 20135
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/source/titania-draft-tripo-0ea44a63.glb",
+      "expected_sha256": "47f79bdf4348174e0548d3b69f7e803ec9ee664ad24d435fff3caf8946c1337f",
+      "expected_bytes": 45889320,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Local raw draft. Recover with the task_url and verify the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1912122,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+    "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

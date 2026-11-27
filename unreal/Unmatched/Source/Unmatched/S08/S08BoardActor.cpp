@@ -5,6 +5,7 @@
 #include "S08ArtHudText.h"
 #include "S08ArtLook.h"
 #include "S08ArtPreviewMedusa.h"
+#include "S08ArtView.h"
 #include "S08Diorama.h"
 #include "S08Facing.h"
 #include "S08FighterActor.h"
@@ -1907,9 +1908,11 @@ void AS08BoardActor::SyncFighters(const FS08BoardModel& Board,
   // Wave 5c-B: one summary per change of the v2 roster (default since ART-DEFAULT; none with -S08HeroesLegacy).
   if (bArtActive && S08HeroesV2::FlagEnabled() && FighterActors.Num() > 0) {
     int32 Mapped = 0, V2 = 0;
+    const bool bArtView = S08ArtView::Enabled();
     for (const AS08FighterActor* Actor : FighterActors) {
       if (!Actor) continue;
-      if (S08HeroesV2::Find(true, true, Actor->GetFighter().Name)) ++Mapped;
+      const FS08BoardFighter& Fighter = Actor->GetFighter();
+      if (S08HeroesV2::Find(true, true, Fighter.Name, bArtView ? FString() : Fighter.HeroSlug)) ++Mapped;
       if (Actor->IsHeroV2()) ++V2;
     }
     const FString Key = FString::Printf(TEXT("fighters=%d mapped=%d v2=%d"), FighterActors.Num(), Mapped, V2);

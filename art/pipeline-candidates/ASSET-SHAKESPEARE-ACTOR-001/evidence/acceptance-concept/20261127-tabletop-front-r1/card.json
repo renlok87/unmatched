@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-actor-tabletop-metal-codex/design/actor-front.png",
+      "sha256": "747b2a7b38af233ea75d9db31765f1f6756cfeb42a383887321f27544417a5b2"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-actor-tabletop-metal-codex/design",
+    "files": [
+      "actor-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-actor-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-actor-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-actor-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-actor-tabletop-metal-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "13 PASS, 0 WARN, 0 FAIL. Foreground top 13.536%, plinth bottom 89.157%, one retained figure component."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The character’s own left hand pinches the asymmetric half-mask clear of the thigh, with both eye openings and the distinctive nose readable. The other hand is empty, wrists stay clear, and both heels and toes visibly seat on the low disc. The framing has 13.536% headroom and a plinth bottom at 89.157%, appreciably looser than the correction’s 7–8% and near-92.5% targets.",
+      "frames": [
+        "actor-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a contains one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "actor-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Curls, accordion folds in the ruff, cuff edges, jacket piping and blunt relief on the mask are sculpted at the Medusa craftsmanship level. The eye openings and nose read independently of the gown panels and shoes.",
+      "frames": [
+        "actor-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original soft cap, restrained smile, round ruff, short paneled doublet, hose, soft shoes and one left-side half-mask are retained. The lower unmarked single disc and opaque satin-silver material match the tabletop series.",
+      "frames": [
+        "actor-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "actor-front.png",
+      "note": "The framing correction achieved the minimum with 13.536% headroom, leaving a smaller figure on the canvas than the prompt target. Confirm the background clearances and closed mesh pinch in the native left profile before 1c."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. Accepted for a draft and orthographic checks."
+}

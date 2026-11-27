@@ -99,7 +99,7 @@ inline float FigureYawDeg(double CellY) { return LegacyFigureYawDeg(CellY) + Fac
 struct FHeroSpec {
   FString FighterName;  // FS08BoardFighter::Name (server data), case-insensitive
   FString Key;          // asset key: KingArthur / Merlin / Medusa / Harpy
-  FString Stage;        // H2LD / H3LD (look-dev C folder)
+  FString Stage;        // asset folder, e.g. TabletopMetal or H2LD
   bool bHero = false;   // hero (true) or sidekick
   // Height budget (uu): the build profile figure_height_m (art/pipeline-candidates/ASSET-*/build-profiles/
   // *-ue-import.json), inside the card range of 17 §4.2 (BudgetMinUU..BudgetMaxUU, proposal until GD-058).
@@ -120,6 +120,9 @@ struct FHeroSpec {
   FString HitType;
   FString LegacyAudioMatch;  // alias for already shipped names such as "Harpies 2"
   FString ShowcaseMeshPath;  // optional static high-poly mesh for the selection screens
+  FString GameplayAlias;     // optional exact server name for a figure with a distinct ArtView name
+  FString OwnerHeroSlug;     // optional roster owner, used when a snapshot supplies heroSlug
+  bool bIdleOnly = false;    // tabletop rigid casts keep the neutral Idle and use normal cue fallbacks
 };
 
 /** The stored fighter registry. References are stable for the life of the process. */
@@ -127,9 +130,10 @@ UNMATCHED_API const TArray<FHeroSpec>& Specs();
 UNMATCHED_API FString RegistryPath();
 /** Reads a complete registry and only updates Out on success. */
 UNMATCHED_API bool TryParseRegistry(const FString& Text, TArray<FHeroSpec>& Out, FString& OutError);
-/** Spec for a fighter name, or nullptr (unmapped hero / v2 off / no art board: the grey board or a board without a
- *  registered profile - bArtBoard is the board actor's bArtActive). */
-UNMATCHED_API const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName);
+/** Spec for a fighter name or its configured gameplay alias. An available owner slug must match a scoped spec.
+ *  Name-only callers and old snapshots without a slug keep their existing lookup. */
+UNMATCHED_API const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName,
+                                  const FString& OwnerHeroSlug = FString());
 
 /** Scale that brings the measured figure top to the budget: BudgetUU / FigureTopUU, clamped to [0.5, 2]. */
 UNMATCHED_API float FigureScale(const FHeroSpec& Spec);
@@ -242,11 +246,10 @@ UNMATCHED_API EDissolveStyle DissolveStyle();
 /** The ARTLOOK field: death=ash | death=legacy(-S08DissolveFade) | death=fade(reduced). */
 UNMATCHED_API FString DeathLookField();
 UNMATCHED_API const TCHAR* DissolveStyleName(EDissolveStyle Style);
-/** /Game/UM/Materials/v2/Dissolve/MI_<Key>_<Stage>_<Look>_Dissolve (the dissolve MIC of BodyMaterialPath). */
+/** The material that reads dissolve CPD. Tabletop metal uses its normal team material. */
 UNMATCHED_API FString DissolveMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look);
 /** One dissolve frame: CPD_Dissolve = Progress (clamped to 0..1) and CPD_DissolveStyle on Body, CPD_Fade = Progress on
- *  Pedestal. Either component may be null. Body must already carry the dissolve MIC (on a hero MI the slots are not
- *  compiled and nothing changes). */
+ *  Pedestal. Either component may be null. The body must carry the material from DissolveMaterialPath. */
 UNMATCHED_API void SetDissolve(UPrimitiveComponent* Body, UPrimitiveComponent* Pedestal, float Progress,
                                EDissolveStyle Style);
 

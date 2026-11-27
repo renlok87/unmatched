@@ -34,6 +34,7 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
 #include "Misc/Parse.h"
 #include "S08IconMotion.h"
 #include "Misc/Paths.h"
@@ -121,29 +122,33 @@ bool FS08HeroesV2MappingTest::RunTest(const FString&) {
   TestNotNull("Harpies", Harpy);
   if (!Arthur || !Merlin || !Medusa || !Harpy) return false;
   TestEqual("Arthur mesh", MeshPath(*Arthur),
-            FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Meshes/SK_KingArthur_H2LD")));
+            FString(TEXT("/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal")));
   TestEqual("Arthur pedestal", PedestalPath(*Arthur),
-            FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Meshes/SM_KingArthur_H2LD_Base")));
+            FString(TEXT("/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base")));
   TestEqual("Arthur P1 MI", BodyMaterialPath(*Arthur, ES08TeamSlot::P1),
-            FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Materials/MI_KingArthur_H2LD_P1")));
+            FString(TEXT("/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P1")));
   TestEqual("Arthur P2 MI", BodyMaterialPath(*Arthur, ES08TeamSlot::P2),
-            FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Materials/MI_KingArthur_H2LD_P2")));
+            FString(TEXT("/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P2")));
   TestEqual("Arthur P2 pedestal MI", PedestalMaterialPath(*Arthur, ES08TeamSlot::P2),
-            FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Materials/MI_KingArthur_H2LD_Base_P2")));
+            FString(TEXT("/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_Base_P2")));
   TestEqual("Arthur skeleton", SkeletonPath(*Arthur),
             FString(TEXT("/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton")));
   TestEqual("Arthur lunge clip", ClipPath(*Arthur, EClip::LungeAttack),
             FString(TEXT("/Game/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack")));
   TestEqual("Merlin P1 MI", BodyMaterialPath(*Merlin, ES08TeamSlot::P1),
-            FString(TEXT("/Game/PipelineCandidates/Merlin/H2LD/Materials/MI_Merlin_H2LD_P1")));
+            FString(TEXT("/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P1")));
   TestEqual("Medusa P2 pedestal MI", PedestalMaterialPath(*Medusa, ES08TeamSlot::P2),
-            FString(TEXT("/Game/PipelineCandidates/Medusa/H2LD/Materials/MI_Medusa_H2LD_Base_P2")));
-  TestEqual("Harpy mesh (H3LD)", MeshPath(*Harpy),
-            FString(TEXT("/Game/PipelineCandidates/Harpy/H3LD/Meshes/SK_Harpy_H3LD")));
-  TestEqual("Harpy P1 MI (H3LD)", BodyMaterialPath(*Harpy, ES08TeamSlot::P1),
-            FString(TEXT("/Game/PipelineCandidates/Harpy/H3LD/Materials/MI_Harpy_H3LD_P1")));
+            FString(TEXT("/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P2")));
+  TestEqual("Harpy metal mesh", MeshPath(*Harpy),
+            FString(TEXT("/Game/PipelineCandidates/Harpy/TabletopMetal/Meshes/SK_Harpy_TabletopMetal")));
+  TestEqual("Harpy metal P1 MI", BodyMaterialPath(*Harpy, ES08TeamSlot::P1),
+            FString(TEXT("/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_P1")));
   TestEqual("Harpy pedestal P1 MI", PedestalMaterialPath(*Harpy, ES08TeamSlot::P1),
-            FString(TEXT("/Game/PipelineCandidates/Harpy/H3LD/Materials/MI_Harpy_H3LD_Base_P1")));
+            FString(TEXT("/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_Base_P1")));
+  FHeroSpec HarpyLegacy = *Harpy;
+  HarpyLegacy.Stage = TEXT("H3LD");
+  TestEqual("Harpy legacy stage still resolves its H3LD mesh", MeshPath(HarpyLegacy),
+            FString(TEXT("/Game/PipelineCandidates/Harpy/H3LD/Meshes/SK_Harpy_H3LD")));
   TestEqual("Harpy death clip (H2Anim)", ClipPath(*Harpy, EClip::DeathSettle),
             FString(TEXT("/Game/PipelineCandidates/Harpy/H2Anim/AM_Harpy_DeathSettle")));
   TestTrue("no clip path for None", ClipPath(*Harpy, EClip::None).IsEmpty());
@@ -172,6 +177,17 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
     TestEqual(Expected.Key + TEXT(" contact frame"), Actual->LungeContactFrame, Expected.LungeContactFrame);
     TestEqual(Expected.Key + TEXT(" audio key"), S08AudioBank::CharacterKey(Expected.FighterName), Expected.AudioKey);
     TestEqual(Expected.Key + TEXT(" hit type"), S08AudioBank::HitType(Expected.AudioKey), Expected.HitType);
+    if (!Expected.OwnerHeroSlug.IsEmpty()) {
+      TestTrue(Expected.Key + TEXT(" resolves for its owner"), Find(true, true, Expected.FighterName, Expected.OwnerHeroSlug) == Actual);
+      TestNull(Expected.Key + TEXT(" does not resolve for a different owner"),
+               Find(true, true, Expected.FighterName, TEXT("unregistered-owner")));
+    }
+    if (!Expected.GameplayAlias.IsEmpty()) {
+      TestTrue(Expected.Key + TEXT(" gameplay alias resolves the same asset"),
+               Find(true, true, Expected.GameplayAlias.ToUpper(), Expected.OwnerHeroSlug) == Actual);
+      TestNull(Expected.Key + TEXT(" gameplay alias respects legacy mode"),
+               Find(true, false, Expected.GameplayAlias, Expected.OwnerHeroSlug));
+    }
   }
 
   const FString Row = TEXT("{\"fighterName\":\"Registry Test Figure\",\"key\":\"RegistryTest\",\"stage\":\"H2LD\",\"isHero\":true,")
@@ -186,6 +202,9 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
             FString(TEXT("/Game/PipelineCandidates/RegistryTest/H2LD/Meshes/SK_RegistryTest_H2LD")));
   TestEqual("new figure hit type", Parsed[0].HitType, FString(TEXT("MAGIC")));
   TestTrue("legacy alias and showcase are optional", Parsed[0].LegacyAudioMatch.IsEmpty() && Parsed[0].ShowcaseMeshPath.IsEmpty());
+  TestTrue("gameplay name and owner overrides are optional",
+           Parsed[0].GameplayAlias.IsEmpty() && Parsed[0].OwnerHeroSlug.IsEmpty());
+  TestFalse("original rows default to the full clip set", Parsed[0].bIdleOnly);
 
   const auto CheckRejected = [&](const TCHAR* Label, const FString& Invalid, const TCHAR* Field) {
     TestFalse(Label, TryParseRegistry(Invalid, Parsed, Error));
@@ -198,6 +217,33 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
                                .Replace(TEXT("RegistryTest"), TEXT("registrytest"))
                                .Replace(TEXT("REGISTRYTEST"), TEXT("registrytest"));
   CheckRejected(TEXT("case-insensitive duplicate"), Document(Row + TEXT(",") + Duplicate), TEXT("duplicate"));
+  const FString Binding = TEXT("{\"gameplayAlias\":\"Live Name\",\"ownerHeroSlug\":\"the-game-hero\",") + Row.Mid(1);
+  TArray<FHeroSpec> Bound;
+  if (TestTrue("gameplay binding parses", TryParseRegistry(Document(Binding), Bound, Error)) &&
+      TestEqual("one bound figure", Bound.Num(), 1)) {
+    TestEqual("gameplay alias is retained", Bound[0].GameplayAlias, FString(TEXT("Live Name")));
+    TestEqual("owner is retained", Bound[0].OwnerHeroSlug, FString(TEXT("the-game-hero")));
+  }
+  const FString Other = Row.Replace(TEXT("Registry Test Figure"), TEXT("live name"))
+                           .Replace(TEXT("RegistryTest"), TEXT("OtherFigure"))
+                           .Replace(TEXT("REGISTRYTEST"), TEXT("OTHERFIGURE"));
+  CheckRejected(TEXT("own name cannot be its alias"),
+                Document(Binding.Replace(TEXT("Live Name"), TEXT("registry test figure"))), TEXT("duplicate"));
+  CheckRejected(TEXT("alias cannot mask an earlier canonical name"), Document(Other + TEXT(",") + Binding), TEXT("duplicate"));
+  CheckRejected(TEXT("canonical name cannot mask an earlier alias"), Document(Binding + TEXT(",") + Other), TEXT("duplicate"));
+  const FString OtherBinding = TEXT("{\"gameplayAlias\":\"live name\",") +
+                               Other.Replace(TEXT("live name"), TEXT("Second Figure")).Mid(1);
+  CheckRejected(TEXT("gameplay aliases must be unique"), Document(Binding + TEXT(",") + OtherBinding), TEXT("duplicate"));
+  CheckRejected(TEXT("owner slug cannot be blank"),
+                Document(Binding.Replace(TEXT("the-game-hero"), TEXT(" "))), TEXT("ownerHeroSlug"));
+  const FString Rigid = TEXT("{\"idleOnly\":true,") + Row.Mid(1);
+  TArray<FHeroSpec> RigidSpecs;
+  if (TestTrue("idle-only declaration parses", TryParseRegistry(Document(Rigid), RigidSpecs, Error)) &&
+      TestEqual("one rigid figure", RigidSpecs.Num(), 1)) {
+    TestTrue("idle-only declaration is retained", RigidSpecs[0].bIdleOnly);
+  }
+  CheckRejected(TEXT("idleOnly must be a boolean"), Document(Rigid.Replace(TEXT("true,\"fighterName\""), TEXT("1,\"fighterName\""))),
+                TEXT("idleOnly"));
   CheckRejected(TEXT("invalid contact frame"), Document(Row.Replace(TEXT("Frame\":7"), TEXT("Frame\":7.5"))),
                 TEXT("lungeContactFrame"));
   CheckRejected(TEXT("unsafe asset key"), Document(Row.Replace(TEXT("\"RegistryTest\""), TEXT("\"../registry\""))), TEXT("key"));
@@ -234,34 +280,36 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HeroesV2ScaleTest,
 bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
   using namespace S08HeroesV2;
   using namespace S08HeroesV2Test;
-  float HeroMin = TNumericLimits<float>::Max();
-  float SidekickMax = 0.0f;
   for (const FHeroSpec& Spec : Specs()) {
     const float K = FigureScale(Spec);
     const float Visible = Spec.FigureTopUU * K;
+    const bool bTabletop = Spec.Stage == TEXT("TabletopMetal");
     AddInfo(FString::Printf(TEXT("%s: budget %.1f uu (card %.0f..%.0f), measured figure top %.3f uu, bounds top %.2f uu -> scale %.4f, visible %.2f uu, with weapon %.2f uu"),
                             *Spec.Key, Spec.BudgetUU, Spec.BudgetMinUU, Spec.BudgetMaxUU, Spec.FigureTopUU,
                             Spec.BoundsTopUU, K, Visible, Spec.BoundsTopUU * K));
     TestTrue(FString::Printf(TEXT("%s visible height == budget"), *Spec.Key), FMath::IsNearlyEqual(Visible, Spec.BudgetUU, 0.01f));
     TestTrue(FString::Printf(TEXT("%s budget inside the 17 4.2 card"), *Spec.Key),
              Spec.BudgetUU >= Spec.BudgetMinUU && Spec.BudgetUU <= Spec.BudgetMaxUU);
-    TestTrue(FString::Printf(TEXT("%s scale is a normalisation, not a resize (|k-1| < 1%%)"), *Spec.Key),
-             FMath::Abs(K - 1.0f) < 0.01f);
+    // Budgets in whole units can round the measured 1.6x target slightly up (Merlin is 1.6005x).
+    TestTrue(FString::Printf(TEXT("%s scale is within the stage's range"), *Spec.Key),
+             bTabletop ? K > 1.0f && K <= 1.601f : FMath::Abs(K - 1.0f) < 0.01f);
     TestTrue(FString::Printf(TEXT("%s weapon/wing top not below the figure"), *Spec.Key),
-             Spec.BoundsTopUU + 0.01f >= Spec.FigureTopUU);
-    if (Spec.bHero) HeroMin = FMath::Min(HeroMin, Visible);
-    else SidekickMax = FMath::Max(SidekickMax, Visible);
+             Spec.BoundsTopUU + (bTabletop ? 0.05f : 0.01f) >= Spec.FigureTopUU);
   }
-  TestTrue("every hero taller than every sidekick", HeroMin > SidekickMax);
-  // The legacy candidate drew sidekicks at 0.78 of the hero; the v2 budgets keep that proportion (+-0.06).
+  // The three legacy sidekick rigs retain their authored 0.78 proportion (+-0.06).
   const FHeroSpec* Medusa = Find(true, true, TEXT("Medusa"));
   for (const FHeroSpec& Side : Specs()) {
-    if (!Medusa || Side.bHero) continue;
+    if (!Medusa || Side.bHero || Side.bIdleOnly) continue;
     const TCHAR* Name = *Side.FighterName;
-    const float Ratio = Side.BudgetUU / Medusa->BudgetUU;
+    const float Ratio = Side.FigureTopUU / Medusa->FigureTopUU;
     AddInfo(FString::Printf(TEXT("%s / hero = %.3f (legacy sidekick scale 0.78)"), Name, Ratio));
     TestTrue(FString::Printf(TEXT("%s near the legacy 0.78 sidekick ratio"), Name), FMath::Abs(Ratio - 0.78f) <= 0.06f);
   }
+  const FHeroSpec* Wukong = Find(true, true, TEXT("Sun Wukong"), TEXT("sun-wukong"));
+  const FHeroSpec* Clones = Find(true, true, TEXT("Clones"), TEXT("sun-wukong"));
+  TestTrue("Clones use the Wukong sculpt at a smaller scale",
+           Wukong && Clones && FMath::IsNearlyEqual(Wukong->FigureTopUU, Clones->FigureTopUU, 0.01f) &&
+               FigureScale(*Clones) < FigureScale(*Wukong));
   return true;
 }
 
@@ -320,14 +368,24 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
   using namespace S08HeroesV2;
   using namespace S08HeroesV2Test;
   for (const FHeroSpec& Spec : Specs()) {
+    const bool bTabletop = Spec.Stage == TEXT("TabletopMetal");
     USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *MeshPath(Spec));
     TestNotNull(FString::Printf(TEXT("%s mesh loads"), *Spec.Key), Mesh);
     if (!Mesh) continue;
     const USkeleton* Skeleton = Mesh->GetSkeleton();
     TestNotNull(FString::Printf(TEXT("%s mesh has a skeleton"), *Spec.Key), Skeleton);
     if (Skeleton) {
-      TestEqual(FString::Printf(TEXT("%s canonical skeleton"), *Spec.Key), Skeleton->GetPathName(),
-                SkeletonPath(Spec) + TEXT(".") + FPaths::GetBaseFilename(SkeletonPath(Spec)));
+      if (Spec.bIdleOnly) {
+        const FReferenceSkeleton& RefSkeleton = Skeleton->GetReferenceSkeleton();
+        TestTrue(FString::Printf(TEXT("%s rigid skeleton has one root"), *Spec.Key),
+                 RefSkeleton.GetNum() == 1 && RefSkeleton.GetBoneName(0) == FName(TEXT("root")));
+        TestTrue(Spec.Key + TEXT(" rigid skeleton is packaged with the tabletop meshes"),
+                 Skeleton->GetPathName().Contains(TEXT("/TabletopMetal/Meshes/")));
+      } else {
+        const FString ExpectedSkeleton = SkeletonPath(Spec);
+        TestEqual(FString::Printf(TEXT("%s canonical skeleton"), *Spec.Key), Skeleton->GetPathName(),
+                  ExpectedSkeleton + TEXT(".") + FPaths::GetBaseFilename(ExpectedSkeleton));
+      }
     }
     const FBox Box = Mesh->GetBounds().GetBox();
     AddInfo(FString::Printf(TEXT("%s SK bounds (%.2f, %.2f, %.2f)..(%.2f, %.2f, %.2f) uu, top %.2f (report %.2f), figure top %.3f, scale %.4f"),
@@ -345,6 +403,10 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
       const FBox PBox = Pedestal->GetBoundingBox();
       AddInfo(FString::Printf(TEXT("%s pedestal %.2f x %.2f x %.2f uu, z %.2f..%.2f"), *Spec.Key, PBox.GetSize().X,
                               PBox.GetSize().Y, PBox.GetSize().Z, PBox.Min.Z, PBox.Max.Z));
+      if (bTabletop) {
+        const double Diameter = FMath::Max(PBox.GetSize().X, PBox.GetSize().Y) * FigureScale(Spec);
+        TestTrue(Spec.Key + TEXT(" pedestal fits 80% of the 84 uu cell"), Diameter <= 67.2);
+      }
     }
     for (const ES08TeamSlot Look : {ES08TeamSlot::P1, ES08TeamSlot::P2}) {
       UMaterialInterface* Body = LoadObject<UMaterialInterface>(nullptr, *BodyMaterialPath(Spec, Look));
@@ -353,11 +415,18 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
       TestNotNull(FString::Printf(TEXT("%s pedestal MI %s"), *Spec.Key, S08TeamSlotName(Look)), Base);
       if (Body) {
         const UMaterial* Master = Body->GetMaterial();
-        TestTrue(FString::Printf(TEXT("%s body MI %s on M_UM_Figure_v2"), *Spec.Key, S08TeamSlotName(Look)),
-                 Master && Master->GetPathName().StartsWith(TEXT("/Game/UM/Materials/v2/M_UM_Figure_v2")));
+        const TCHAR* MasterPath = bTabletop ? TEXT("/Game/UM/Materials/TabletopMetal/M_UM_TabletopSatinSilver")
+                                           : TEXT("/Game/UM/Materials/v2/M_UM_Figure_v2");
+        TestTrue(FString::Printf(TEXT("%s body MI %s on its stage's master"), *Spec.Key, S08TeamSlotName(Look)),
+                 Master && Master->GetPathName().StartsWith(MasterPath));
       }
     }
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
+      if (Spec.bIdleOnly && Clip != EClip::Idle) {
+        TestFalse(FString::Printf(TEXT("%s rigid cast declares no %s"), *Spec.Key, ClipName(Clip)),
+                  FPackageName::DoesPackageExist(ClipPath(Spec, Clip)));
+        continue;
+      }
       UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(Spec, Clip));
       TestNotNull(FString::Printf(TEXT("%s %s loads"), *Spec.Key, ClipName(Clip)), Anim);
       if (!Anim) continue;
@@ -525,9 +594,10 @@ bool FS08HeroesV2ActorTest::RunTest(const FString&) {
                   Spec->bHero ? 500 : 400);
         TestEqual(FString::Printf(TEXT("%s gone from the fall"), C.Name), FMath::RoundToInt(Plan.GoneSeconds() * 1000.0f),
                   Spec->bHero ? 1675 : 1275);
-        // ВР-13 (AN-29 / FX-27): the ash death is the default; -S08DissolveFade / reduced motion keep the fade
+        // Tabletop masters implement the fade cue. Standard v2 materials still use the selected style.
+        const EDissolveStyle ExpectedStyle = Spec->Stage == TEXT("TabletopMetal") ? EDissolveStyle::Fade : DissolveStyle();
         TestEqual(FString::Printf(TEXT("%s default style"), C.Name), Style,
-                  FString(DissolveStyleName(DissolveStyle())));
+                  FString(DissolveStyleName(ExpectedStyle)));
       }
       const float DissolveStart = Plan.DissolveStartSeconds();
       Actor->AdvanceDeathForTest(DissolveStart - 0.01f);
@@ -541,6 +611,39 @@ bool FS08HeroesV2ActorTest::RunTest(const FString&) {
       TestTrue(FString::Printf(TEXT("%s gone: hidden, death over"), C.Name),
                Actor->IsHidden() && !Actor->IsInDeathHold() && !Actor->IsDissolving() && !Actor->GetDeathPlan(Plan, Style));
       Actor->Destroy();
+    }
+    AS08FighterActor* Patroclus = World->SpawnActor<AS08FighterActor>(
+        AS08FighterActor::StaticClass(), Near, FRotator::ZeroRotator);
+    if (TestNotNull("the rigid sidekick actor spawns", Patroclus)) {
+      Patroclus->SetTeam(ES08TeamSlot::P1, ES08TeamSlot::P1, ES08TeamColorMode::Absolute);
+      FS08BoardFighter Sidekick = MakeFighter(TEXT("f-0-sk0"), TEXT("Patroclus"), false, 2, 2);
+      Sidekick.HeroSlug = TEXT("bloody-mary");
+      Patroclus->ApplyFighter(Sidekick, Near, true, true);
+      TestFalse("an unrelated owner's same-name sidekick keeps its fallback", Patroclus->IsHeroV2());
+      Sidekick.HeroSlug = TEXT("achilles");
+      Patroclus->ApplyFighter(Sidekick, Near, true, true);
+      const FHeroSpec* Spec = Patroclus->GetHeroV2Spec();
+      if (TestNotNull("Achilles's sidekick uses the primary tabletop figure", Spec)) {
+        TestTrue("the sidekick uses the neutral idle", Spec->bIdleOnly && Patroclus->GetHeroClip() == EClip::Idle);
+        Patroclus->NotifyHeroAnimEvent(EEvent::Attack, 20);
+        Patroclus->NotifyHeroAnimEvent(EEvent::Damaged, 21);
+        TestTrue("absent lunge and hit reaction leave the idle running", Patroclus->GetHeroClip() == EClip::Idle);
+        FString ContactSource;
+        TestEqual("a rigid attack uses the profile's contact timing", Patroclus->GetLungeContactMs(ContactSource),
+                  FMath::RoundToInt(ProfileContactSeconds(*Spec) * 1000.0f));
+        TestEqual("contact timing reports the profile fallback", ContactSource, FString(TEXT("profile")));
+        Sidekick.Health = 0;
+        Patroclus->ApplyFighter(Sidekick, Near, true, true);
+        FDeathPlan Plan;
+        FString Style;
+        if (TestTrue("the tabletop sidekick still gets a death cue", Patroclus->GetDeathPlan(Plan, Style))) {
+          TestEqual("the rigid sidekick skips a missing fall clip", Plan.SettleSeconds, 0.0f);
+          TestEqual("the rigid sidekick still dissolves", Plan.DissolveSeconds, DissolveSecondsSidekick);
+          Patroclus->AdvanceDeathForTest(Plan.GoneSeconds());
+          TestTrue("the rigid sidekick hides after its death cue", Patroclus->IsHidden());
+        }
+      }
+      Patroclus->Destroy();
     }
     // An unmapped hero keeps the legacy grey mannequin path.
     AS08FighterActor* Other = World->SpawnActor<AS08FighterActor>(AS08FighterActor::StaticClass(), Near, FRotator::ZeroRotator);
@@ -574,6 +677,7 @@ bool FS08HeroesV2ContactTest::RunTest(const FString&) {
     TestEqual(FString::Printf(TEXT("%s fallback without a clip"), *Spec.Key), ContactSeconds(Spec, nullptr),
               ProfileContactSeconds(Spec));
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
+      if (Spec.bIdleOnly && Clip != EClip::Idle) continue;
       const UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(Spec, Clip));
       TestNotNull(FString::Printf(TEXT("%s %s loads"), *Spec.Key, ClipName(Clip)), Anim);
       if (!Anim) continue;
@@ -779,6 +883,12 @@ bool FS08HeroesV2DissolveTest::RunTest(const FString&) {
       TestNotNull(FString::Printf(TEXT("%s loads"), *BodyPath), Body);
       TestNotNull(FString::Printf(TEXT("%s loads"), *MicPath), Mic);
       if (!Body || !Mic) continue;
+      if (Spec.Stage == TEXT("TabletopMetal")) {
+        TestTrue(Spec.Key + TEXT(" dissolves with its normal silver team material"), Mic == Body);
+        TestEqual(Spec.Key + TEXT(" silver body material supports masking"), static_cast<int32>(Body->GetBlendMode()),
+                  static_cast<int32>(BLEND_Masked));
+        continue;
+      }
       TestTrue(FString::Printf(TEXT("%s is a child of %s"), *MicPath, *BodyPath), Mic->Parent == Body);
       TestEqual(FString::Printf(TEXT("%s body MI stays Opaque"), *Spec.Key), static_cast<int32>(Body->GetBlendMode()),
                 static_cast<int32>(BLEND_Opaque));

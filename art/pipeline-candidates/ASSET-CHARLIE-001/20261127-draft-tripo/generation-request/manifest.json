@@ -1,0 +1,194 @@
+{
+  "asset_id": "ASSET-CHARLIE-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-CHARLIE-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:02:55+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/fa69b235045b6e6a.json",
+      "request_key": "fa69b235045b6e6a06af74e60455427ebc86e15c3efb3e2e05b8bb0e9f3819f1",
+      "sha256": "1d0cc4479128300023351be7ca2847ee2c858428295ac83faa65b3924bca1dfb",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-892e990b-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "8550745f7d70288db0cdda1401d05d313b402855d8741511057df6502196db0e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "687dfe285a829181d686e9df6616dc0583bb8a86751d3f45c412662021e59090"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+          "sha256": "538e6a5a7e99a286d517f816a3d00a6eccce4c18c40f3ea8313f330e7c88a0af"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "29d5c3774b554d59069ba6043f6f8f0049cb92ce45919b24d7f9933a5fb0c6d4"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46717436,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/source/charlie-draft-tripo-892e990b.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "961a32603ce53667994e45097ea41cd0d18d417b66a3b59e45b301767e17d39a",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1946544
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1946544
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/charlie-front.png",
+          "present": true,
+          "sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T12:06:55+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-CHARLIE-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+          "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1946544
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46717436,
+            "expected_sha256": "961a32603ce53667994e45097ea41cd0d18d417b66a3b59e45b301767e17d39a",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/source/charlie-draft-tripo-892e990b.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-charlie-tabletop-metal-codex/prompts/charlie-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/generation-request/generation-requests/fa69b235045b6e6a.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": null,
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "Observed Studio H3.1 private, single Front, Parts and 8K off. Export primitives are triangles.",
+            "texture_8k": false,
+            "topology": null
+          },
+          "slot_note": "Front only from accepted charlie r1 silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/charlie-front.png",
+              "sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Local raw draft GLB. Recover via the task URL and verify the recorded SHA-256.",
+        "iteration": "Stage 1b r1 silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19835,
+              "balance_before": 19865,
+              "observed_debit": 30,
+              "quoted": null,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-892e990b-draft",
+        "task_id": "892e990b-aecc-40cd-ace5-deca29a2d826",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/892e990b-aecc-40cd-ace5-deca29a2d826"
+      },
+      "spec_sha256": "db4d10c1ab54a82464632524a102fe68384f5fdb5eb31a59855a987e95f8988d"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

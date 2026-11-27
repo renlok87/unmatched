@@ -178,6 +178,19 @@ def test_parse_specs_reads_registry_values():
     assert rows[1]["idle_s"] == pytest.approx(56 / 24) and rows[1]["contact_frame"] == 8
 
 
+def test_preserved_animation_source_can_differ_from_active_mesh(repo):
+    spec_path = repo / R.PATHS["specs"]
+    data = json.loads(spec_path.read_bytes())
+    data["fighters"][1].update(stage="TabletopMetal", animationSourceStage="H2LD")
+    _wj(repo, R.PATHS["specs"], data)
+    report = R.check_all(repo)
+    assert status(report)["de010"] == "PASS"
+    assert status(report)["cook"] == "FAIL"  # the active visual still has to be cooked
+    data["fighters"][1]["animationSourceStage"] = "H3LD"
+    _wj(repo, R.PATHS["specs"], data)
+    assert status(R.check_all(repo))["de010"] == "FAIL"
+
+
 def test_module_constants_without_import():
     c = R.module_constants(CLIP_MANIFEST_PY + "\nH2ANIM_CLIP[\"Testo\", \"Idle\"] = \"x.json\"\n",
                            {"CHARS", "H2ANIM", "H2ANIM_CLIP"})

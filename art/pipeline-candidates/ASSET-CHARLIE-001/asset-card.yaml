@@ -1,0 +1,54 @@
+# Stage 0 intake for the tabletop metal miniature series.
+ASSET_ID: ASSET-CHARLIE-001
+CONTENT_KEY: charlie
+KEY: Charlie
+CHARACTER: Charlie
+FIGHTER_NAME: "Charlie"
+FIGHTER_NAME_RU: "Чарли"
+HERO_SLUG: annie-christmas
+OWNER_HERO_SLUG: null
+ROLE: hero
+GAME_ROLE: sidekick
+ANATOMY: humanoid
+GAME_HERO: "Annie Christmas"
+GAME_FIGURE: "Charlie"
+GAME_INSTANCES: 1
+WEAPON_HAND: right
+WEAPON_BONE: weapon.R
+WEAPON_SOCKET_BONE: null
+FIGURE_HEIGHT_M: 0.45
+FIGURE_BOUNDS_TOP_M: null
+FIGURE_HEIGHT_RANGE_M: [0.40, 0.48]
+POLY_BUDGET: {figure_tris_max: 45000, base_tris_max: 2500}
+SIDE_VIEW: right  # decided_by: codex:/root/next_front_primary, native RIGHT shows prop grip, LEFT overlaps the idle hand
+SIDE_VIEW_DECISION: "Provisional intake slot. Confirm the native profile and prop grip from 1b orthos."
+DESCRIPTION_EN: "An original adult riverboat helper with a low deck cap, open work waistcoat, rolled-sleeve shirt, short tied neckerchief, work trousers and stout boots. Own right hand holds a single compact period pistol low and angled down, clear of the thigh. Left hand is open and empty."
+ANCHORS_EN: "deck cap, waistcoat and neckerchief as broad relief; one compact period pistol in own RIGHT hand; open empty left hand; two deck boots on base"
+PALETTE:
+  main:
+    - {name: satin silver, hex: "#B7B6B3"}
+  accent: null
+QUALITY_REFERENCE:
+  - art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png
+  - art/imagegen/concept-merlin-codex/design/merlin-front.png
+SOURCE_DESIGN:
+  path: art/imagegen/limit-burst-20261015/heroes-wave2/charlie/design/charlie-front.png
+  sha256: b5ffe9d3f2485dc062ffad80a79af1f40f429c81fd2f2f5ec9f0a18f0d6b6da6
+  status: historical original design reference
+ASSET_DIR: art/pipeline-candidates/ASSET-CHARLIE-001
+NOTES: "Chosen g2 historical auto-checks 12 PASS, 1 WARN (view.frame_top at 2.555%), 0 FAIL. The exact period pistol and costume are proposed visual interpretations of the range role."
+
+CONCEPT_DIR: art/imagegen/concept-charlie-codex
+VISUAL_CARD_ID: AN-174
+ACCEPTOR_PROFILE: "Codex independent"
+UE_NAMES:
+  stage: TabletopMetal
+  skeletal_mesh: SK_Charlie_TabletopMetal
+  base: SM_Charlie_TabletopMetal_Base
+CLIP_PREFIX: "CHAR"
+CREDITS:
+  ledger: docs/game-design/visual/credits-ledger.json
+  tripo_limit: "See the project credit ledger and current Studio balance."
+  planned: "No generation at intake. Draft and H2 require the corresponding concept acceptance."
+decided_by: "2026-11-27 tabletop metal miniature series. Intake links verified against the live roster. Concept side slot is provisional."
+REGISTRY_VALIDATION: "Stage 0 retained 5 pre-existing errors unrelated to these helpers."

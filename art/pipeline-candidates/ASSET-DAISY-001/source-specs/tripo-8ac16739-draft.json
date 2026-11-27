@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-8ac16739-draft",
+  "asset_id": "ASSET-DAISY-001",
+  "service": "tripo-studio",
+  "task_id": "8ac16739-364b-4a37-88ea-3fbcd7e7bae1",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/8ac16739-364b-4a37-88ea-3fbcd7e7bae1",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b r1 silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-daisy-tabletop-metal-codex/design/daisy-front.png",
+        "sha256": "a099819c71eac6f6d0e57e7fcbe946fbdab190cab28a1d408330ab66ec20fb8c"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/generation-request/generation-requests/c859def3afcc1e1e.json",
+    "concept_prompts": "art/imagegen/concept-daisy-tabletop-metal-codex/prompts/daisy-design-front-g2.txt",
+    "slot_note": "Front only from accepted daisy r1 silver cast design",
+    "settings": {
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "output": null,
+      "topology": null,
+      "settings_note": "Observed Studio H3.1 private, single Front, Parts and 8K off. Export primitives are triangles."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": null,
+        "observed_debit": 30,
+        "balance_before": 19835,
+        "balance_after": 19805
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/source/daisy-draft-tripo-8ac16739.glb",
+      "expected_sha256": "5096d481e7bf7b2630cfe0e6965ca00317a043861b8c86795966269504aa1002",
+      "expected_bytes": 47818608,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Local raw draft GLB. Recover via the task URL and verify the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1992414,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/orthos/ortho-framing.json",
+    "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+    "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json"
+  ]
+}

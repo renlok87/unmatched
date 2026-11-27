@@ -1,0 +1,55 @@
+{
+  "schema": "unmatched.tabletop-metal.tripo-dry-run-receipt/1",
+  "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+  "visual_card_id": "AN-172",
+  "status": "dry-run prepared, unsubmitted",
+  "date": "2026-11-27",
+  "stage": "1b draft request",
+  "accepted_front": {
+    "path": "art/imagegen/concept-actor-tabletop-metal-codex/design/actor-front.png",
+    "sha256": "747b2a7b38af233ea75d9db31765f1f6756cfeb42a383887321f27544417a5b2"
+  },
+  "acceptance": [
+    {
+      "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+      "sha256": "7a91add46032f889f70c5715e755ec567b2eb85438a7d9763b2bb50ce09ed129",
+      "score": 8.8
+    }
+  ],
+  "accepted_score": 8.8,
+  "check_report": {
+    "path": "art/imagegen/concept-actor-tabletop-metal-codex/design/checks-report.json",
+    "sha256": "8b190b82bd5bd1be1d38b369aa163e69270434a57878d469359afbf51b4bd8e2",
+    "summary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "request": {
+    "path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/generation-request/generation-requests/17d6ce2bb51ae38c.json",
+    "sha256": "22c75ad61540c2a7e4a63b662f9736e1cd1fd8eaa429260c5dea8044ec43da6e",
+    "key": "17d6ce2bb51ae38c6d47f7826516482e9c7c9a6b54acbedc904dcad015c94fcf"
+  },
+  "duplicate_preflight": {
+    "scope": "local generation request, Tripo run and source-spec evidence across repository",
+    "exact_front_sha256": "747b2a7b38af233ea75d9db31765f1f6756cfeb42a383887321f27544417a5b2",
+    "matches_before_prepare": [],
+    "checked_without_network": true
+  },
+  "submission": {
+    "service": "tripo-studio",
+    "mode": "single-image",
+    "model_label": "H3.1",
+    "slots": [
+      "front"
+    ],
+    "dry_run": true,
+    "submitted": false,
+    "task_id": null,
+    "network_calls": 0,
+    "paid_tasks_created": 0,
+    "quoted_cost": null,
+    "observed_debit": 0
+  }
+}

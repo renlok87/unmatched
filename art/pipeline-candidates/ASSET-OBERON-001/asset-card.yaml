@@ -1,0 +1,54 @@
+# Stage 0 intake for the tabletop metal miniature series.
+ASSET_ID: ASSET-OBERON-001
+CONTENT_KEY: oberon
+KEY: Oberon
+CHARACTER: Oberon
+FIGHTER_NAME: "Oberon"
+FIGHTER_NAME_RU: "Оберон"
+HERO_SLUG: titania
+OWNER_HERO_SLUG: null
+ROLE: hero
+GAME_ROLE: sidekick
+ANATOMY: humanoid
+GAME_HERO: "Titania"
+GAME_FIGURE: "Oberon"
+GAME_INSTANCES: 1
+WEAPON_HAND: right
+WEAPON_BONE: weapon.R
+WEAPON_SOCKET_BONE: null
+FIGURE_HEIGHT_M: 0.45
+FIGURE_BOUNDS_TOP_M: null
+FIGURE_HEIGHT_RANGE_M: [0.40, 0.48]
+POLY_BUDGET: {figure_tris_max: 45000, base_tris_max: 2500}
+SIDE_VIEW: right
+SIDE_VIEW_DECISION: "Provisional intake slot. Confirm the native profile and prop grip from 1b orthos."
+DESCRIPTION_EN: "An original adult fae king with pointed ears, a compact branch coronet, shoulder-length hair, a tailored high-collared coat with split tails and broad leaf relief and simple tall boots. His own right hand carries a single wood staff and his left hand is empty. Grounded wingless biped."
+ANCHORS_EN: "branch coronet and pointed ears; segmented coat tails and low leaf relief; robust single staff in own RIGHT hand; both boot soles on base"
+PALETTE:
+  main:
+    - {name: satin silver, hex: "#B7B6B3"}
+  accent: null
+QUALITY_REFERENCE:
+  - art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png
+  - art/imagegen/concept-merlin-codex/design/merlin-front.png
+SOURCE_DESIGN:
+  path: art/imagegen/limit-burst-20261015/helpers-wave6/oberon/design-front.png
+  sha256: b7274384401ead5234a16e8ef0387906824fa4dafb96bb9064aec0c76401445c
+  status: historical original design reference
+ASSET_DIR: art/pipeline-candidates/ASSET-OBERON-001
+NOTES: "Chosen g2 historical top 6.510% and base bottom 86.849%, outside exact 6%/90% target. Staff projects close to the outer coat edge; preserve visible separation and castable grip."
+
+CONCEPT_DIR: art/imagegen/concept-oberon-codex
+VISUAL_CARD_ID: AN-173
+ACCEPTOR_PROFILE: "Codex independent"
+UE_NAMES:
+  stage: TabletopMetal
+  skeletal_mesh: SK_Oberon_TabletopMetal
+  base: SM_Oberon_TabletopMetal_Base
+CLIP_PREFIX: "OBER"
+CREDITS:
+  ledger: docs/game-design/visual/credits-ledger.json
+  tripo_limit: "See the project credit ledger and current Studio balance."
+  planned: "No generation at intake. Draft and H2 require the corresponding concept acceptance."
+decided_by: "2026-11-27 tabletop metal miniature series. Intake links verified against the live roster. Concept side slot is provisional."
+REGISTRY_VALIDATION: "Stage 0 retained 5 pre-existing errors unrelated to these helpers."

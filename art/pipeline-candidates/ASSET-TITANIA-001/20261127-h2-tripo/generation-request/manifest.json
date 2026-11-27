@@ -1,0 +1,285 @@
+{
+  "asset_id": "ASSET-TITANIA-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-TITANIA-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:12:25+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/fa7f8bf172b61f33.json",
+      "request_key": "fa7f8bf172b61f3337f14283cf405b04790d7a19cacfa02106ab211e93928642",
+      "sha256": "d58335f2abe8642f21252f973271d84f3a567d7826e01d932642794100e6fb7c",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-e67f5d7d-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "b0d4946849b95d96e80acad6c97405f8a57f8e1fc681a5e891c2245cc2bbb4d6"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "f5fb9317dc3874ff4126bc61dc5d7d83a1d45b6f8012ac4c954dba016408de58"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "2e3d2f79827fded247841a0b6eb6a2f96c420ebb01eceaa45eb492b4245419b8"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45903080,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/source/titania-h2-tripo-e67f5d7d-parts19.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "11c7a22c57c5a763ddf13788356c55278702ee320ce802abf00335d769101e27",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 19,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 837429
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 23320
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 19387
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 16552
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 91129
+              },
+              {
+                "name": "meshes[14]",
+                "triangles": 30090
+              },
+              {
+                "name": "meshes[15]",
+                "triangles": 20096
+              },
+              {
+                "name": "meshes[16]",
+                "triangles": 14515
+              },
+              {
+                "name": "meshes[17]",
+                "triangles": 4148
+              },
+              {
+                "name": "meshes[18]",
+                "triangles": 3586
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 302263
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 99157
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 90310
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 95194
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 59654
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 52128
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 56608
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 60132
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 31037
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1906735
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-back.png",
+          "present": true,
+          "sha256": "35a28dc2a5dbd6519eb47f0781d59e15cef23facf1fb3199730b7c6880b4502a",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-front.png",
+          "present": true,
+          "sha256": "5ada36e9d4c89e5b36f1366be374b1d36ea83303148160f2cebb263d540d0a90",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-side.png",
+          "present": true,
+          "sha256": "3d1c62b62a8dfa8bfb4f12c9a636752e6c2d38ac7de60b831a9dfc7d46242ba1",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T12:16:03+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-TITANIA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 19,
+            "glb_skins": 0,
+            "glb_triangles": 1906735
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45903080,
+            "expected_sha256": "11c7a22c57c5a763ddf13788356c55278702ee320ce802abf00335d769101e27",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/source/titania-h2-tripo-e67f5d7d-parts19.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-titania-tabletop-metal-r3-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/generation-request/generation-requests/fa7f8bf172b61f33.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-back.png",
+              "sha256": "35a28dc2a5dbd6519eb47f0781d59e15cef23facf1fb3199730b7c6880b4502a"
+            },
+            "front": {
+              "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-front.png",
+              "sha256": "5ada36e9d4c89e5b36f1366be374b1d36ea83303148160f2cebb263d540d0a90"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-side.png",
+              "sha256": "3d1c62b62a8dfa8bfb4f12c9a636752e6c2d38ac7de60b831a9dfc7d46242ba1"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19745,
+              "balance_before": 19805,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-e67f5d7d-cast",
+        "task_id": "e67f5d7d-45c8-4dc4-ac6a-fc6067ea8656",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/e67f5d7d-45c8-4dc4-ac6a-fc6067ea8656"
+      },
+      "spec_sha256": "a52fb82908a4629ad3303f8639f5026b55654624271b1cb980237874a0ef1a39"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

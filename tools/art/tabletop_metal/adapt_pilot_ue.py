@@ -7,6 +7,7 @@ figures in the next group fixture.
 """
 
 import json
+import runpy
 from pathlib import Path
 
 import unreal as u
@@ -67,6 +68,12 @@ def connect_property(node, target):
         raise RuntimeError(f"Could not connect {target}")
 
 
+def add_gameplay_cues(material, *, body):
+    script = Path(globals().get("__file__") or ARGS["script"])
+    install = runpy.run_path(str(script.with_name("gameplay_material_ue.py")))["install"]
+    install(material, body)
+
+
 def build_master():
     if ASSETS.does_asset_exist(MASTER):
         material = required_asset(MASTER, u.Material)
@@ -97,6 +104,7 @@ def build_master():
     if not MATERIALS.connect_material_expressions(detail, "RGB", normal, "B"):
         raise RuntimeError("Could not connect the sculpt normal")
     connect_property(normal, u.MaterialProperty.MP_NORMAL)
+    add_gameplay_cues(material, body=True)
     MATERIALS.recompile_material(material)
     save(material)
     return material

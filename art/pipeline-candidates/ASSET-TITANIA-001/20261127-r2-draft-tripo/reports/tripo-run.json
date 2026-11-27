@@ -1,0 +1,136 @@
+{
+  "asset_id": "ASSET-TITANIA-001",
+  "stage": "1b draft",
+  "task_id": "0ea44a63-61c2-446e-a91d-1634fb4ff916",
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/0ea44a63-61c2-446e-a91d-1634fb4ff916",
+  "date": "2026-11-27",
+  "visual_card_id": "AN-113",
+  "studio_settings": {
+    "model": "H3.1",
+    "mode": "single-image",
+    "input_slots": [
+      "front"
+    ],
+    "generate_parts": false,
+    "parts_mode": null,
+    "texture_8k": false,
+    "privacy": true,
+    "output": null,
+    "topology": null,
+    "settings_note": "Observed Studio settings: H3.1 private, single Front, Parts and 8K off. Output and topology dropdown selections were not separately recorded. Export primitives are triangles."
+  },
+  "prepared_request": {
+    "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/generation-request/generation-requests/1f9cf7b510ab1252.json",
+    "sha256": "f035b2f7c01156abb7ba427a087b954dc160356efc42d0922d96561149385ac6",
+    "submitted": false
+  },
+  "front_input": {
+    "path": "art/imagegen/concept-titania-tabletop-metal-r2-codex/design/titania-front.png",
+    "sha256": "c4175866490e7efd49c32826ffbe63922272202335ecb45710269191d4a816b0"
+  },
+  "accepted_front": {
+    "path": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+    "sha256": "4773d8bbf93e0d2993b57bcb2653810ef29a296d43c1fe7957894afcdca558ad",
+    "score": 9.4
+  },
+  "credits": {
+    "unit": "studio-credits",
+    "quoted": null,
+    "observed_debit": 30,
+    "balance_before": 20165,
+    "balance_after": 20135
+  },
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/source/titania-draft-tripo-0ea44a63.glb",
+    "sha256": "47f79bdf4348174e0548d3b69f7e803ec9ee664ad24d435fff3caf8946c1337f",
+    "bytes": 45889320,
+    "container": "OK",
+    "format": "glb",
+    "gltf_version": 2,
+    "generator": "Tripo",
+    "mesh_count": 1,
+    "triangles": 1912122,
+    "materials": 1,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "primitive_modes": [
+      4
+    ],
+    "meshes": [
+      {
+        "name": "meshes[0]",
+        "triangles": 1912122
+      }
+    ]
+  },
+  "download_equivalence": {
+    "path": "C:/Users/ren/Downloads/titania-draft-tripo-0ea44a63.glb",
+    "same_bytes_sha256": "47f79bdf4348174e0548d3b69f7e803ec9ee664ad24d435fff3caf8946c1337f",
+    "ui_triangle_count": 1912122,
+    "ui_count_matches": true
+  },
+  "orthos": {
+    "tool": "tools/art/concept/draft_orthos.py",
+    "exit": 0,
+    "resolution": [
+      1152,
+      1536
+    ],
+    "framing_path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho-framing.json",
+    "framing_sha256": "4c3929ce2debc2bf5584c89fe5b4cc9ae00c15a868b0ce5984fd3d7887e77804",
+    "outputs": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_front.png",
+        "sha256": "c2414e215ca396ff2744c3dca794971fddeaca29da02e35fa0ce4ce3e26fbbe3",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_left.png",
+        "sha256": "4e6fc4fb6d03c87b6158479969fa443eef0bfaf03caff2b9f11e6d5ae48d46e9",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_back.png",
+        "sha256": "aa02faf6e7108bb0c44f2c52cc67040d5b5cd9646cfe200a28d96ec2a183f704",
+        "size": [
+          1152,
+          1536
+        ]
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_right.png",
+        "sha256": "0761a391167e4a92e68ee22ae9a2b0d64677a0d6f37febdbcb8a8939a5e11009",
+        "size": [
+          1152,
+          1536
+        ]
+      }
+    }
+  },
+  "findings": [
+    {
+      "scope": "four native orthographic views",
+      "result": "identity retained",
+      "detail": "The four dragonfly wings, flower crown, long hair, leaf-layered train and both feet on one base are recognizable."
+    },
+    {
+      "scope": "raised right palm and floral sprig",
+      "result": "1c hold",
+      "detail": "The accepted front shows the stalk rooted in the raised right palm and distinct from the wing. In the draft, front and back align the blossom/stalk with the upper right wing. LEFT and RIGHT show the raised palm open with no rising stem. The palm-to-stalk connection needed to carry the exact draft geometry into 1c cannot be confirmed.",
+      "evidence": [
+        "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_front.png",
+        "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_left.png",
+        "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_back.png",
+        "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho_right.png"
+      ]
+    }
+  ],
+  "stage_1c_readiness": "hold: sprig/palm geometry requires disposition"
+}

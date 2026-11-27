@@ -3,10 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Alert, Button, Card, Col, Collapse, Empty, Image, Input, Row, Space, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { ArrowLeftOutlined, LeftOutlined, RightOutlined, UserOutlined } from '@ant-design/icons';
-import type { HeroLink, LookdevHeroView, LookdevOverview, LookdevSheet } from '../../../../art-hub/types';
+import type { GameFigureAssignment, HeroLink, LookdevHeroView, LookdevOverview, LookdevSheet } from '../../../../art-hub/types';
 import { DocList } from '../components/DocList';
 import { FileActions, Gallery, useArtHubUi } from '../components/common';
 import { fileUrl } from '../api';
+import { formatNumber } from '../format';
 import { AcceptanceCards, ChecksTag, ConceptPackage } from './ConceptPackage';
 import { lookdevStage, lookdevThumb, needsSecondAcceptor } from '../../../../art-hub/lookdev-row';
 
@@ -28,6 +29,27 @@ export const HeroLinkButton: React.FC<{ link: HeroLink }> = ({ link }) => (
         {link.note}
       </Text>
     ) : null}
+  </Space>
+);
+
+const GameAssignments: React.FC<{ assignments: GameFigureAssignment[] }> = ({ assignments }) => (
+  <Space direction="vertical" size={4}>
+    {assignments.map((assignment) => (
+      <Space key={assignment.key} size={4} wrap>
+        {assignment.gameplayVariantOf ? <Tag>Вариант фигуры</Tag> : <Tag color="green">Основная в игре</Tag>}
+        <Text>{assignment.fighterName}</Text>
+        {assignment.gameplayAlias ? <Text type="secondary">({assignment.gameplayAlias} в матче)</Text> : null}
+        <Text type="secondary">{assignment.stage} · {formatNumber(assignment.scale)}×</Text>
+        {assignment.preview ? (
+          <Button
+            type="link" size="small" href={fileUrl(assignment.preview)} target="_blank" rel="noreferrer"
+            aria-label={`Кадр на доске · ${assignment.fighterName}`} onClick={(event) => event.stopPropagation()}
+          >
+            Кадр на доске
+          </Button>
+        ) : null}
+      </Space>
+    ))}
   </Space>
 );
 
@@ -88,6 +110,11 @@ export const HeroLookdev: React.FC<{ hero: LookdevHeroView; showTitle?: boolean 
         ) : undefined
       }
     >
+      {hero.gameAssignments?.length ? (
+        <div style={{ marginBottom: 12 }}>
+          <GameAssignments assignments={hero.gameAssignments} />
+        </div>
+      ) : null}
       {hero.conceptPackage ? (
         <div style={{ marginBottom: 12 }}>
           <ConceptPackage pkg={hero.conceptPackage} />
@@ -191,7 +218,12 @@ const HeroTable: React.FC<{ rows: HeroRow[]; onOpen: (key: string) => void }> = 
   const [query, setQuery] = useState('');
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? rows.filter((r) => r.hero.name.toLowerCase().includes(q) || r.hero.key.toLowerCase().includes(q)) : rows;
+    if (!q) return rows;
+    return rows.filter(({ hero }) => [
+      hero.name,
+      hero.key,
+      ...(hero.gameAssignments?.flatMap(({ fighterName, gameplayAlias }) => [fighterName, gameplayAlias ?? '']) ?? []),
+    ].some((value) => value.toLowerCase().includes(q)));
   }, [rows, query]);
   const uniq = (xs: (string | undefined)[]) => [...new Set(xs.map((x) => x ?? '—'))].sort().map((x) => ({ text: x, value: x }));
   const columns: ColumnsType<HeroRow> = [
@@ -245,6 +277,20 @@ const HeroTable: React.FC<{ rows: HeroRow[]; onOpen: (key: string) => void }> = 
       filters: uniq(rows.map((r) => r.stage)),
       onFilter: (v, r) => r.stage === v,
       render: (_, r) => <Tag color="blue">{r.stage}</Tag>,
+    },
+    {
+      title: 'Модель в игре',
+      key: 'gameAssignment',
+      filters: [
+        { text: 'Основная в игре', value: 'primary' },
+        { text: 'Вариант фигуры', value: 'variant' },
+      ],
+      onFilter: (value, row) => row.hero.gameAssignments?.some((assignment) =>
+        value === 'primary' ? !assignment.gameplayVariantOf : !!assignment.gameplayVariantOf,
+      ) ?? false,
+      render: (_, row) => row.hero.gameAssignments?.length
+        ? <GameAssignments assignments={row.hero.gameAssignments} />
+        : <Text type="secondary">—</Text>,
     },
     {
       title: 'Приёмка',

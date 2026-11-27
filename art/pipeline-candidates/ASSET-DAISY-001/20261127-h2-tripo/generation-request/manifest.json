@@ -1,0 +1,249 @@
+{
+  "asset_id": "ASSET-DAISY-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-DAISY-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:13:47+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/5d9bc8c7cf6ccc28.json",
+      "request_key": "5d9bc8c7cf6ccc28d2fc9695151b0c138e60d7ebf3070e399d2027956da62428",
+      "sha256": "c0aa954d992e6139be8818de1c704058f0f33e18615f709b8c1a6b35ce40216d",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-31ab447e-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "2688c74496b4bb00ea008a815638014fcc61f41a64feefb2a6beaa09b7a1b090"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "dbbe2a4d534d56734bbb0623dc266a2c157e5aaaae5ca0672c14e60a5ccf49f1"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "2e3d2f79827fded247841a0b6eb6a2f96c420ebb01eceaa45eb492b4245419b8"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46248260,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/source/daisy-h2-tripo-31ab447e-parts10.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "595d99769b588b26f00a62af352be022371a748e06f98441b4a0f1b30a14afea",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 10,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 742716
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 301134
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 341701
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 114837
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 97810
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 97213
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 124014
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 40822
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 31509
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 30626
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1922382
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-back.png",
+          "present": true,
+          "sha256": "7352addbdfef951971a60bf60b6825a76901dbba13a3820127d34c2f43d2f8dc",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-front.png",
+          "present": true,
+          "sha256": "7763d92e657a8f63aa3607a61c73c604c91b640183e688ea9f916b84b04ed199",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-side.png",
+          "present": true,
+          "sha256": "8ba7e8fe2f6817406cde31d0ca6d8f423afdda8b7103320f3d35d20db7636110",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T12:17:36+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-DAISY-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 10,
+            "glb_skins": 0,
+            "glb_triangles": 1922382
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46248260,
+            "expected_sha256": "595d99769b588b26f00a62af352be022371a748e06f98441b4a0f1b30a14afea",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/source/daisy-h2-tripo-31ab447e-parts10.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-daisy-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/generation-request/generation-requests/5d9bc8c7cf6ccc28.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-back.png",
+              "sha256": "7352addbdfef951971a60bf60b6825a76901dbba13a3820127d34c2f43d2f8dc"
+            },
+            "front": {
+              "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-front.png",
+              "sha256": "7763d92e657a8f63aa3607a61c73c604c91b640183e688ea9f916b84b04ed199"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-side.png",
+              "sha256": "8ba7e8fe2f6817406cde31d0ca6d8f423afdda8b7103320f3d35d20db7636110"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19625,
+              "balance_before": 19685,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-31ab447e-cast",
+        "task_id": "31ab447e-3b80-4521-a93b-a241aa7fa6e3",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/31ab447e-3b80-4521-a93b-a241aa7fa6e3"
+      },
+      "spec_sha256": "ac080f8034d9fe3b430598596466d853ab0b6d07a4a21d1dd0f9bc6ef9125746"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

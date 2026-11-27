@@ -162,7 +162,8 @@ def parse_specs(data) -> list[dict]:
         raise InputError(f"{PATHS['specs']}: fighters должен быть непустым массивом")
     text_fields = {"fighterName": "fighter", "key": "key", "stage": "stage", "audioKey": "audio_key",
                    "hitType": "hit_type"}
-    optional_fields = {"legacyAudioMatch": "legacy_audio_match", "showcaseMeshPath": "showcase_mesh_path"}
+    optional_fields = {"legacyAudioMatch": "legacy_audio_match", "showcaseMeshPath": "showcase_mesh_path",
+                       "animationSourceStage": "animation_source_stage"}
     numbers = {"budgetUU": "budget_uu", "budgetMinUU": "min_uu", "budgetMaxUU": "max_uu",
                "figureTopUU": "figure_top_uu", "boundsTopUU": "bounds_top_uu", "idleSeconds": "idle_s"}
     unique_fields = {key: set() for key in ("fighter", "key", "audio_key")}
@@ -179,8 +180,8 @@ def parse_specs(data) -> list[dict]:
             if not isinstance(value, str) or not value or value != value.strip():
                 raise InputError(f"{prefix}: {field} должен быть непустой строкой без пробелов по краям")
             row[key] = value
-        for token in ("key", "stage", "audio_key"):
-            if not re.fullmatch(r"[A-Za-z0-9_]+", row[token]):
+        for token in ("key", "stage", "audio_key", "animation_source_stage"):
+            if token in row and not re.fullmatch(r"[A-Za-z0-9_]+", row[token]):
                 raise InputError(f"{prefix}: {token} допускает только латиницу, цифры и подчёркивания")
         row["audio_key"] = row["audio_key"].upper()
         row["hit_type"] = row["hit_type"].upper()
@@ -495,8 +496,10 @@ def check_de010(repo: Repo, ident, spec_row, consts) -> dict:
                              "и MIC растворения"])
     f = []
     _key, stage, prof, contact = (tuple(row) + (None,) * 4)[:4]
-    if spec_row and stage != spec_row["stage"]:
-        f.append(f"Stage {stage!r} != Specs() {spec_row['stage']!r}")
+    if spec_row:
+        source_stage = spec_row.get("animation_source_stage", spec_row["stage"])
+        if stage != source_stage:
+            f.append(f"Stage {stage!r} != стадия источника анимации {source_stage!r}")
     if spec_row and contact != spec_row["contact_frame"]:
         f.append(f"кадр контакта {contact} != Specs() {spec_row['contact_frame']}")
     spec = ident["de010_spec"]

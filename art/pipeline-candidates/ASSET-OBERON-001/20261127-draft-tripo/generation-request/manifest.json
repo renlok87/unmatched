@@ -1,0 +1,194 @@
+{
+  "asset_id": "ASSET-OBERON-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-OBERON-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:02:55+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/1344794d02743c57.json",
+      "request_key": "1344794d02743c57548b593c9e15771a88b84bc359699a2c1cf5359090143b28",
+      "sha256": "293e5c7da7dbf40b20d24f46bc9f2ef705c53232d4c1fecfd990f2ee3e5647a1",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-c66bbe62-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "9ebe0c14fb64a46146b20f85d2192b0b3f3b099a909d51540ff5f275342b5d23"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "fcfa08e3a9f0c2d1ccfcbb60564a8e463fdd37a5dc0ed62b54e7d9102c86751d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+          "sha256": "6b8745f8570815ce0384455a7d854bdcf2080de733c833190ffc7e6611391c06"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "1022b8c81fef1cc5b93ce42d6acbcf1ccda176e8d3df3bfb440e7dfc6a9f4ca4"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45787428,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/source/oberon-draft-tripo-c66bbe62.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "a0dfab79f9deda3696171afcac5e3c81764e2c36d78115f5251ccf6d88bd335e",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1907809
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1907809
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-oberon-tabletop-metal-codex/design/oberon-front.png",
+          "present": true,
+          "sha256": "881af3ea523d441efc717df15e576bf422548083a604a3f221afc7cd15df02fe",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T12:06:47+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-OBERON-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/reports/dry-run-preflight.json",
+          "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1907809
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45787428,
+            "expected_sha256": "a0dfab79f9deda3696171afcac5e3c81764e2c36d78115f5251ccf6d88bd335e",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/source/oberon-draft-tripo-c66bbe62.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-oberon-tabletop-metal-codex/prompts/oberon-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/generation-request/generation-requests/1344794d02743c57.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": null,
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "Observed Studio H3.1 private, single Front, Parts and 8K off. Export primitives are triangles.",
+            "texture_8k": false,
+            "topology": null
+          },
+          "slot_note": "Front only from accepted oberon r1 silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-oberon-tabletop-metal-codex/design/oberon-front.png",
+              "sha256": "881af3ea523d441efc717df15e576bf422548083a604a3f221afc7cd15df02fe"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Local raw draft GLB. Recover via the task URL and verify the recorded SHA-256.",
+        "iteration": "Stage 1b r1 silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19865,
+              "balance_before": 19895,
+              "observed_debit": 30,
+              "quoted": null,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-c66bbe62-draft",
+        "task_id": "c66bbe62-c771-4bfd-8079-9501da6e4d54",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/c66bbe62-c771-4bfd-8079-9501da6e4d54"
+      },
+      "spec_sha256": "84abeb55b34e58975bd590e0d0942a75ee496b1f7d4988f225ab119c16ffcb90"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

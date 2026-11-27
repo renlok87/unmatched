@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-OBERON-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-oberon-tabletop-metal-codex/design/oberon-front.png",
+      "sha256": "881af3ea523d441efc717df15e576bf422548083a604a3f221afc7cd15df02fe"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-oberon-tabletop-metal-codex/design",
+    "files": [
+      "oberon-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-oberon-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-oberon-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-oberon-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-oberon-tabletop-metal-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "13 PASS, 0 WARN, 0 FAIL. Foreground top 5.110%, plinth bottom 92.403%, one retained figure component."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The compact branch coronet, ears, split coat tails, boots, and separate arms read in direct front. The figure’s own right hand wraps firmly around a single stout shaft. A continuous charcoal channel separates the shaft from the coat and boot, with the round tip above the disc. Both heels and the fronts of the boots visibly seat on the one plinth.",
+      "frames": [
+        "oberon-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a contains one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "oberon-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Broad coat panels, patterned leaves, distinct collar edges and folds, and relief along the twisted staff read in a single satin finish. The ear, coronet, hair and face have collection-miniature detail comparable to the Medusa reference.",
+      "frames": [
+        "oberon-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The stern elongated face, long hair, pointed ears, attached branched coronet, tailored foliage coat, two boots, wingless silhouette and one low own-right staff preserve the same original Oberon. The other hand remains empty and the plain silver pedestal matches the series.",
+      "frames": [
+        "oberon-front.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "oberon-front.png",
+      "note": "In the native right-profile draft, confirm that staff meets only the closed grip and stays clear of the coat, boot, and pedestal in depth. Verify the attachment of the fine coronet tips."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. Accepted for a draft and orthographic checks."
+}

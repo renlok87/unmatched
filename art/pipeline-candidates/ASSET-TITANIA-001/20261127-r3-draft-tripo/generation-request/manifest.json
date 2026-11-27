@@ -1,0 +1,194 @@
+{
+  "asset_id": "ASSET-TITANIA-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-TITANIA-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:02:27+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/56bd3487ee0dee19.json",
+      "request_key": "56bd3487ee0dee19e16e6788d5f5d905ac2cf026e2cf92507cc2867b3a685113",
+      "sha256": "5cfd5f1a2e9f10755882231cafa6dbe344967301743fb0f9eba5033d4f191d08",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-aac08cd8-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/reports/tripo-run.json",
+          "sha256": "49c01828118b18d6a5a37aee9e1a857b419983f30449711764f0c6c6dd3bc784"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "3e58e5d6fe9e5ed792250cfe03bf9d9697d56dba1e2b07cb5ebed8986a06fd60"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/reports/dry-run-preflight.json",
+          "sha256": "963a16be712478dde0477c7fd1976197b96b14a2a14f98c4a85ee8a7a25a0598"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r3/card.json",
+          "sha256": "8ae2cdeb28b9b8110cc4bd4aa4af17d4526acac60762ebb85a8227e8d1c76683"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46269104,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/source/titania-draft-tripo-aac08cd8.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "1eaca4149cdca6b917a9e399ef14b47b0776a8a2ccbbd0bee2d79917f760c6a4",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1927951
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1927951
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/titania-front.png",
+          "present": true,
+          "sha256": "96475ad8d8468acf29633a749f6c102e1fb21dd86d503bf27ad6a39b6303680a",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T12:06:19+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-TITANIA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/orthos/ortho-framing.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/reports/dry-run-preflight.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r3/card.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1927951
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46269104,
+            "expected_sha256": "1eaca4149cdca6b917a9e399ef14b47b0776a8a2ccbbd0bee2d79917f760c6a4",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/source/titania-draft-tripo-aac08cd8.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-titania-tabletop-metal-r3-codex/prompts/titania-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/generation-request/generation-requests/56bd3487ee0dee19.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": null,
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "Observed Studio H3.1 private, single Front, Parts and 8K off. Export primitives are triangles.",
+            "texture_8k": false,
+            "topology": null
+          },
+          "slot_note": "Front only from accepted titania r3 silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/titania-front.png",
+              "sha256": "96475ad8d8468acf29633a749f6c102e1fb21dd86d503bf27ad6a39b6303680a"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Local raw draft GLB. Recover via the task URL and verify the recorded SHA-256.",
+        "iteration": "Stage 1b r3 silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19925,
+              "balance_before": 19955,
+              "observed_debit": 30,
+              "quoted": null,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-aac08cd8-draft",
+        "task_id": "aac08cd8-3a16-4723-a766-dc58107c1be7",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/aac08cd8-3a16-4723-a766-dc58107c1be7"
+      },
+      "spec_sha256": "961526b66587e53babe86a2b27c0c8163ce616599339f72c9d97d219e1615b5e"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

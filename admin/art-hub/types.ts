@@ -734,6 +734,18 @@ export interface LookdevHeroView {
   acceptance: AcceptanceCardView[];
   /** admin Heroes record this figure belongs to (docs/art-pipeline/hero-links.json) */
   heroLink?: HeroLink;
+  /** Game registry rows for this asset. A single sculpt can serve multiple fighters. */
+  gameAssignments?: GameFigureAssignment[];
+}
+
+export interface GameFigureAssignment {
+  key: string;
+  fighterName: string;
+  stage: string;
+  scale: number;
+  gameplayAlias?: string;
+  gameplayVariantOf?: string;
+  preview?: FileRef;
 }
 
 /** Link of an art-hub figure to the admin Heroes collection, by the unique Hero.name. */
@@ -754,6 +766,7 @@ export interface HeroFigureSummary {
   score?: number;
   secondAcceptor: boolean;
   thumb?: FileRef;
+  gameAssignments?: GameFigureAssignment[];
 }
 
 export interface LookdevOverview {
