@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from apply_preview_scale import CELL_FRACTION, CELL_RADII_UU, TABLETOP_STAGE, engine_scale, indexed_rows, positive_number
+
 
 REPO = Path(__file__).resolve().parents[3]
 EVIDENCE = Path("docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27")
@@ -65,6 +67,38 @@ def evidence_file(root, relative):
     return path
 
 
+def published_registry(worktree, baseline):
+    root = worktree / EVIDENCE / "scale-80"
+    rows = indexed_rows(baseline["fighters"])
+    published = indexed_rows(json_read(root / "scaled-preview-rows.json"))
+    proof = json_read(root / "scale-proof.json")
+    checked = proof["fighters"]
+    limit = CELL_FRACTION * min(CELL_RADII_UU.values())
+    if (baseline.get("schemaVersion") != 1 or proof["maxFootprintRadiusUU"] != limit
+            or set(checked) != {row["key"] for row in published.values()}):
+        raise ValueError("The published preview rows and footprint proof must have matching keys")
+    for lookup, row in published.items():
+        key = row["key"]
+        measured = checked[key]
+        previous = rows.get(lookup)
+        identity = ("key", "fighterName", "isHero")
+        if previous and any(previous[field] != row[field] for field in identity):
+            raise ValueError(f"Published row changes the identity of {key}")
+        scale = engine_scale(row["budgetUU"], row["figureTopUU"])
+        body = positive_number(measured["bodyRadiusUU"], f"{key}.bodyRadiusUU")
+        pedestal = positive_number(measured["pedestalRadiusUU"], f"{key}.pedestalRadiusUU")
+        animated = positive_number(measured.get("animatedBodyRadiusUU", body), f"{key}.animatedBodyRadiusUU")
+        source_radius = max(body, pedestal, animated)
+        radius = source_radius * scale
+        if (row["stage"] != TABLETOP_STAGE or row["fighterName"] != measured["fighterName"]
+                or scale != measured["engineScale"] or scale > measured.get("maxReviewedEngineScale", 2.0)
+                or radius != measured["footprintRadiusUU"] or radius > limit):
+            raise ValueError(f"Published row disagrees with its footprint proof for {key}")
+        rows[lookup] = row
+    indexed_rows(list(rows.values()))
+    return {**baseline, "fighters": list(rows.values())}
+
+
 def make_plan(worktree, registry, batches, maps):
     if registry.get("schemaVersion") != 1:
         raise ValueError("The scaled registry must use schemaVersion 1")
@@ -107,7 +141,7 @@ def make_plan(worktree, registry, batches, maps):
             targets.append({
                 "id": fighter_id, "key": key, "figureId": capture["figure_id"], "spaceId": space,
                 "role": role, "look": look, "previousScale": float(old_scale),
-                "expectedScale": max(0.5, min(2.0, budget / top)),
+                "expectedScale": engine_scale(budget, top),
                 "file": evidence_file(root, capture["k2"]).name,
             })
         k1 = evidence_file(root, previous["k1"]).name
@@ -121,7 +155,7 @@ def make_plan(worktree, registry, batches, maps):
         }
     if desired != plans.keys():
         raise ValueError(f"Missing previous passes for {sorted(desired - plans.keys())}")
-    return [plans[pair] for pair in sorted(plans, key=lambda pair: (BATCHES.index(pair[0]), MAPS.index(pair[1])))]
+    return [plans[batch, board] for batch in batches for board in maps]
 
 
 def editor_processes(worktree):
@@ -310,8 +344,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worktree", type=Path, required=True)
     parser.add_argument("--baseline-sha", required=True, help="SHA-256 of the unchanged worktree registry")
-    parser.add_argument("--registry", type=Path, required=True, help="Complete, separately staged scaled registry")
-    parser.add_argument("--batch", action="append", choices=BATCHES, help="Repeat to select batches. Default: all")
+    registry_source = parser.add_mutually_exclusive_group(required=True)
+    registry_source.add_argument("--registry", type=Path, help="Complete, separately staged scaled registry")
+    registry_source.add_argument("--published", action="store_true", help="Use the verified rows in the series evidence")
+    parser.add_argument("--batch", action="append", help="Repeat to select batches. Default: all verified batches")
     parser.add_argument("--map", action="append", choices=MAPS, help="Repeat to select maps. Default: both")
     parser.add_argument("--output", type=Path, required=True, help="New directory for recapture evidence")
     parser.add_argument("--dry-run", action="store_true", help="Print resolved fixtures and camera targets using read-only checks")
@@ -319,13 +355,27 @@ def main():
     try:
         worktree, output = args.worktree.resolve(), args.output.resolve()
         check_worktree(worktree)
-        registry, source = worktree / REGISTRY, args.registry.resolve()
-        if registry.samefile(source) or output.exists():
-            raise ValueError("Supply a separate scaled registry and a new output directory")
-        baseline, overlay = registry.read_bytes(), source.read_bytes()
+        registry = worktree / REGISTRY
+        if output.exists():
+            raise ValueError("Supply a new output directory")
+        baseline = registry.read_bytes()
         if sha256(baseline) != args.baseline_sha.lower():
             raise ValueError("Worktree registry SHA-256 does not match the supplied baseline")
-        plans = make_plan(worktree, json.loads(overlay.decode("utf-8-sig")), args.batch or BATCHES, args.map or MAPS)
+        if args.published:
+            scaled = published_registry(worktree, json.loads(baseline.decode("utf-8-sig")))
+            overlay = (json.dumps(scaled, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            runs = json_read(worktree / EVIDENCE / "artview-runs.json")["runs"]
+            defaults = dict.fromkeys(run["batch"] for run in runs if run["result"] == "pass")
+        else:
+            source = args.registry.resolve()
+            if registry.samefile(source):
+                raise ValueError("Supply a separate scaled registry")
+            overlay = source.read_bytes()
+            scaled = json.loads(overlay.decode("utf-8-sig"))
+            defaults = BATCHES
+        batches = list(dict.fromkeys(args.batch or defaults))
+        maps = list(dict.fromkeys(args.map or MAPS))
+        plans = make_plan(worktree, scaled, batches, maps)
         if args.dry_run:
             print(json.dumps({"dryRun": True, "output": output.as_posix(), "runs": plans},
                              indent=2, ensure_ascii=False))

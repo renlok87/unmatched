@@ -84,6 +84,15 @@ Harpy получила более собранные крылья. Высота 
 
 Для следующей партии `measure_preview_footprints_ue.py` читает вершины сценических мешей через MCP. `apply_preview_scale.py` на их основе сохраняет отдельный реестр ArtView и таблицу расчётов. `paint_pedestal_rims_ue.py` наносит ободок и в режиме `verify` повторно считывает сохранённые параметры обеих команд. Камера и размеры клеток в этих прогонах совпадают со старыми фикстурами.
 
+Для повторной съёмки партии 08 запустите из рабочей копии серии с собранным UnmatchedEditor. Команда создаст K1 и K2 на обеих досках в новом каталоге. Реестр ArtView применяется на время прогона и восстанавливается после выхода клиента.
+
+```powershell
+$sha = (Get-FileHash unreal/Unmatched/Config/Heroes/S08HeroesV2.json).Hash
+python tools/art/tabletop_metal/recapture_tabletop_scale.py --worktree . --published --baseline-sha $sha --batch batch-08 --output C:/tmp/tabletop-metal-batch08-replay
+```
+
+Параметр `--batch` выбирает любую прошедшую приёмку партию из таблицы, `--map` оставляет одну доску, а `--dry-run` показывает план съёмки без запуска Unreal.
+
 ## Новые фигуры в работе
 
 У Little Red, Huntsman, The Genie и Alice фронты прошли по 13 автоматических проверок. Две независимые проверки Codex подтвердили 8,1 у первых трёх фигур и 8,8 у Alice. Tripo списала по 30 кредитов за черновики. Сохранены GLB, хэши, четыре ортопроекции на фигуру и параметры задания. В реестре эти операции указаны как этап 1b. [Журнал кредитов](../../../game-design/visual/credits-ledger.json).
