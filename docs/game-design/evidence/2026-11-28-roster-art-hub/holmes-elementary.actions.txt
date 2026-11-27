@@ -1,0 +1,87 @@
+ROOM rosterhub-holmes-elementary 49BTNX
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Sherlock Holmes', True], ['King Arthur', True]]}
+49BTNX seq=1 turn=1 seat=0 begin maneuver
+49BTNX seq=2 turn=1 seat=0 draw without moving
+49BTNX seq=3 turn=1 seat=0 begin maneuver
+49BTNX seq=4 turn=1 seat=0 draw without moving
+49BTNX seq=5 turn=2 seat=1 begin maneuver
+49BTNX seq=6 turn=2 seat=1 Merlin -> M25
+49BTNX seq=7 turn=2 seat=1 begin maneuver
+49BTNX seq=8 turn=2 seat=1 Merlin -> M21
+49BTNX seq=9 turn=3 seat=0 begin maneuver
+49BTNX seq=10 turn=3 seat=0 draw without moving
+49BTNX seq=11 turn=3 seat=0 begin maneuver
+49BTNX seq=12 turn=3 seat=0 draw without moving
+49BTNX seq=13 turn=3 seat=0 hand limit
+49BTNX seq=14 turn=4 seat=1 Merlin: Aid the Chosen One against Sherlock Holmes
+49BTNX seq=15 turn=4 seat=0 defend with Elementary
+NUMBER 0 16 PREDICT_ATTACK value 4 Предскажите напечатанное значение атаки соперника
+49BTNX seq=16 turn=4 seat=0 cmq7d7bbw0118wi7415q8b8o9::1-predict-15
+COMBAT 18 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Aid the Chosen One', 2, ['cmq7d4b5s000lwi2085yo8l01'])]
+49BTNX seq=18 turn=4 seat=1 Merlin: Swift Strike against Sherlock Holmes
+49BTNX seq=19 turn=4 seat=0 defend with Elementary
+NUMBER 0 20 PREDICT_ATTACK value 3 Предскажите напечатанное значение атаки соперника
+49BTNX seq=20 turn=4 seat=0 cmq7d7bbw0118wi7415q8b8o9::0-predict-19
+COMBAT 22 cancelled attacker=True defender=False [('CANCEL_EFFECTS', 'APPLIED', 'Elementary', None, []), ('SET_OPPONENT_CARD_VALUE', 'APPLIED', 'Elementary', 0, [])]
+49BTNX seq=22 turn=5 seat=0 scheme Confirm Suspicion
+49BTNX seq=22 turn=5 seat=0 scheme Confirm Suspicion
+NUMBER 0 23 CALL_OPPONENT_CARD_VALUE value 2 Назовите напечатанное значение атаки или защиты
+49BTNX seq=23 turn=5 seat=0 cmq7d7bbu0116wi74l1c9pfog-fullText-0-s22-p0
+REVEAL DISCARD_OWN_AND_DAMAGE_HERO ['Noble Sacrifice', 'Feint']
+49BTNX seq=24 turn=5 seat=1 cmq7d7bbu0116wi74l1c9pfog-fullText-0-s22-p0#2
+49BTNX seq=25 turn=5 seat=0 scheme Eliminate the Impossible
+REVEAL DISCARD_FROM_OPPONENT_HAND ['Bewilderment', 'Bewilderment', 'Feint', 'Regroup', 'Command the Storms', 'Excalibur']
+49BTNX seq=26 turn=5 seat=0 cmq7d7bbs0112wi74coph77b9-fullText-0-s25-p0
+49BTNX seq=27 turn=6 seat=1 Merlin: Feint against Sherlock Holmes
+49BTNX seq=28 turn=6 seat=0 no defense
+COMBAT 29 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+49BTNX seq=29 turn=6 seat=1 Merlin: Regroup against Sherlock Holmes
+49BTNX seq=30 turn=6 seat=0 no defense
+COMBAT 31 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Regroup', 2, ['cmq7d4b5s000lwi2085yo8l01'])]
+49BTNX seq=31 turn=7 seat=0 scheme Administer Aid
+49BTNX seq=32 turn=7 seat=0 cmq7d7bbz011ewi749lrg1rjl-fullText-0-p0
+49BTNX seq=33 turn=7 seat=0 Dr. Watson: Service Revolver against Merlin
+49BTNX seq=34 turn=7 seat=1 no defense
+COMBAT 35 cancelled attacker=False defender=False []
+49BTNX seq=35 turn=8 seat=1 begin maneuver
+49BTNX seq=36 turn=8 seat=1 King Arthur -> M26
+49BTNX seq=37 turn=8 seat=1 begin maneuver
+49BTNX seq=38 turn=8 seat=1 King Arthur -> M25
+49BTNX seq=39 turn=9 seat=0 begin maneuver
+49BTNX seq=40 turn=9 seat=0 Sherlock Holmes -> M20
+49BTNX seq=41 turn=9 seat=0 Sherlock Holmes: The Game is Afoot against Merlin
+49BTNX seq=42 turn=9 seat=1 no defense
+49BTNX seq=43 turn=9 seat=0 cmq7d7bc1011iwi74c51nuwzw-after-0-p0
+COMBAT 44 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'The Game is Afoot', None, ['f-0-hero'])]
+49BTNX seq=44 turn=10 seat=1 begin maneuver
+49BTNX seq=45 turn=10 seat=1 King Arthur -> M20
+49BTNX seq=46 turn=10 seat=1 King Arthur: Excalibur against Sherlock Holmes
+49BTNX seq=47 turn=10 seat=0 no defense
+COMBAT 48 cancelled attacker=False defender=False []
+49BTNX seq=48 turn=11 seat=0 Sherlock Holmes: Counterpunch against King Arthur
+49BTNX seq=49 turn=11 seat=1 no defense
+COMBAT 50 cancelled attacker=False defender=False [('DAMAGE', 'APPLIED', 'Counterpunch', 2, ['f-1-hero'])]
+49BTNX seq=50 turn=11 seat=0 Sherlock Holmes: Counterpunch against King Arthur
+49BTNX seq=51 turn=11 seat=1 no defense
+COMBAT 52 cancelled attacker=False defender=False [('DAMAGE', 'APPLIED', 'Counterpunch', 2, ['f-1-hero'])]
+49BTNX seq=52 turn=12 seat=1 King Arthur: Divine Intervention against Sherlock Holmes
+49BTNX seq=53 turn=12 seat=0 no defense
+49BTNX seq=54 turn=12 seat=1 cmq7d7b1e00o5wi74xmy8zb0v-after-0-p0
+COMBAT 55 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Divine Intervention', None, ['f-1-hero'])]
+49BTNX seq=55 turn=12 seat=1 King Arthur: Noble Sacrifice against Sherlock Holmes
+49BTNX seq=55 turn=12 seat=1 King Arthur: Noble Sacrifice against Sherlock Holmes
+49BTNX seq=56 turn=12 seat=0 no defense
+49BTNX seq=57 turn=12 seat=1 cmq7d7b1h00o9wi7467rrgo3a-during-0-boost-56
+COMBAT 58 cancelled attacker=False defender=False [('BOOST', 'CHOICE', 'Noble Sacrifice', None, ['cmq7d4b5s000lwi2085yo8l01'])]
+49BTNX seq=58 turn=13 seat=0 begin maneuver
+49BTNX seq=59 turn=13 seat=0 draw without moving
+49BTNX seq=60 turn=13 seat=0 scheme Confirm Suspicion
+NUMBER 0 61 CALL_OPPONENT_CARD_VALUE value 1 Назовите напечатанное значение атаки или защиты
+49BTNX seq=61 turn=13 seat=0 cmq7d7bbu0116wi74l1c9pfog-fullText-0-s60-p0
+REVEAL INSPECT_OPPONENT_HAND ['Bewilderment', 'Command the Storms', 'Command the Storms', 'Restless Spirits', 'The Holy Grail']
+49BTNX seq=62 turn=13 seat=0 cmq7d7bbu0116wi74l1c9pfog-fullText-0-s60-p0#2
+49BTNX seq=63 turn=14 seat=1 begin maneuver
+49BTNX seq=64 turn=14 seat=1 draw without moving
+49BTNX seq=65 turn=14 seat=1 King Arthur: Skirmish against Sherlock Holmes
+49BTNX seq=66 turn=14 seat=0 no defense
+FINAL FINISHED cmwzm93br0093l44m9081eyr2 turn=14 winner=cmq7d4b5s000lwi2085yo8l01

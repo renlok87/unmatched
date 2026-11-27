@@ -1,0 +1,369 @@
+{
+  "checks": {
+    "dress_keeps_concept_colour_per_part": {
+      "expected": "<= 0.2 of the dress cloth (3D area of the core texels) carries the accent >= 0.5",
+      "measured": {
+        "trunks": {
+          "accent_ge_0_5_share": 0.0734,
+          "accent_ge_0_5_share_3d": 0.0674,
+          "core_texels_4k": 1325556,
+          "part": 1
+        }
+      },
+      "note": "the dress stays plum-charcoal as in the concept; the accent is a hem strip",
+      "passed": true
+    },
+    "geometry_rig_uv_unchanged": {
+      "expected": "the FBX pair = the ld_fbx read-back bytes (positions / UV0 per loop and bones = H2.1); mask on UV0 of the atlas",
+      "measured": {
+        "fbx": {
+          "base_fbx": {
+            "file": "SM_MuhammadAli_H2LD_Base.fbx",
+            "sha256_equals_ld_fbx_readback": true
+          },
+          "skeletal_fbx": {
+            "file": "SK_MuhammadAli_H2LD.fbx",
+            "sha256_equals_ld_fbx_readback": true
+          }
+        },
+        "ld_fbx_checks": [
+          "bone_heads_tails_as_h21",
+          "bones_and_parents_as_h21",
+          "export_frame_face_points_along_rotated_front_ue_plus_x",
+          "positions_and_uv0_per_loop_as_h21",
+          "triangles_as_h21",
+          "uv1_metres_density_readback",
+          "uv_layers_order"
+        ],
+        "ld_fbx_passed": true,
+        "mask_px_4k": [
+          4096,
+          4096
+        ],
+        "matid_px_4k": [
+          4096,
+          4096
+        ]
+      },
+      "note": "",
+      "passed": true
+    },
+    "old_teammask_unchanged": {
+      "expected": "T_Medusa_H2LD_{,2K_}TeamMask.png of the look-dev run byte-identical (deprecated, not rewritten)",
+      "measured": {
+        "2K_TeamMask": true,
+        "TeamMask": true
+      },
+      "note": "",
+      "passed": true
+    },
+    "team_accent_2k_readback": {
+      "expected": "L8 2048 x 2048, bytes = the box of the 4K float mask",
+      "measured": {
+        "mode": "L",
+        "px": [
+          2048,
+          2048
+        ]
+      },
+      "note": "",
+      "passed": true
+    },
+    "team_accent_area_share": {
+      "expected": [
+        0.025,
+        0.12
+      ],
+      "measured": {
+        "share_3d_hem": 0.0141,
+        "share_3d_ribbon": 0.0284,
+        "share_3d_total": 0.0439
+      },
+      "note": "share of the figure's 3D surface (all parts but the base)",
+      "passed": true
+    },
+    "team_accent_only_on_dye_allowed_classes": {
+      "expected": "0: the accent only on classes with teamDyeAllowed (linen, leather_smooth)",
+      "measured": {
+        "accent_classes": [
+          "silk",
+          "wool_coarse"
+        ],
+        "texels_4k_with_accent_on_classes_without_teamDyeAllowed": 0
+      },
+      "note": "",
+      "passed": true
+    },
+    "team_accent_zero_on_never_classes_2k": {
+      "expected": "0 (8 bit) on the 2K core texels (class interior eroded 2 px of the 2K MatID)",
+      "measured": {
+        "leather_smooth": 0,
+        "leather_worn": 0,
+        "legacy_bake": 0,
+        "skin": 0,
+        "stone_base": 0
+      },
+      "note": "",
+      "passed": true
+    },
+    "team_accent_zero_on_never_classes_4k": {
+      "expected": "0 (8 bit) on the core texels of ['skin', 'legacy_bake', 'stone_base', 'leather_smooth', 'leather_worn']",
+      "measured": {
+        "leather_smooth": 0,
+        "leather_worn": 0,
+        "legacy_bake": 0,
+        "skin": 0,
+        "stone_base": 0
+      },
+      "note": "",
+      "passed": true
+    }
+  },
+  "conventions": {
+    "TeamAccent": "L8 linear (UE TC_Grayscale, sRGB off, mips normal): 0 = concept colour, 1 = full team dye; UV0 of the atlas; gutter = nearest covered texel; team-accent.md",
+    "TeamMask": "T_Medusa_H2LD_{,2K_}TeamMask.png (R = the whole dress cloth, G base band): DEPRECATED, kept byte-identical for compatibility (v1 MIs, the LD-medusa-ue import of 2026-09-29)"
+  },
+  "dress_core_by_part": {
+    "trunks": {
+      "accent_ge_0_5_share": 0.0734,
+      "accent_ge_0_5_share_3d": 0.0674,
+      "core_texels_4k": 1325556,
+      "part": 1
+    }
+  },
+  "labels_in_coverage": [
+    7,
+    8,
+    9,
+    11,
+    13,
+    14
+  ],
+  "mi_parameters": {
+    "TeamDye": 1.0,
+    "TeamDyeGain": 1.0,
+    "TeamMaskTexture": "T_MuhammadAli_H2LD_TeamAccent (textures/T_MuhammadAli_H2LD_TeamAccent_2K.png)",
+    "note": "M_UM_Figure_v2 без изменения графа: слот TeamMaskTexture MI героя = TeamAccent (вместо T_Medusa_H2LD_2K_TeamMask, W4-B, deprecated). Маска ненулевая только на классах с teamDyeAllowed (проверка team_accent_only_on_dye_allowed_classes), поэтому TeamAccent x teamDyeAllowed = TeamAccent: красится ровно акцент."
+  },
+  "outputs": {
+    "T_MuhammadAli_H2LD_TeamAccent_2K.png": {
+      "bytes": 63987,
+      "mode": "L",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "c57eca69707fe71b1b4649aa521d675c2ea820bd38b89be780dc5e177a03086f"
+    },
+    "T_MuhammadAli_H2LD_TeamAccent_4K.png": {
+      "bytes": 142051,
+      "mode": "L",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "140468ddb85751af41068e3f03ec762def9ed60e8c076f725979aafd50023ef2"
+    },
+    "preview/ld_teamaccent_1K.png": {
+      "bytes": 1088626,
+      "mode": "RGB",
+      "px": [
+        1024,
+        1024
+      ],
+      "sha256": "cc950331bdbc831334075d50aa5a958045be8426b887bb23f43b28c4f80252e1"
+    }
+  },
+  "passed": true,
+  "pins": {
+    "lookdev_profile": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json",
+      "sha256": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c"
+    },
+    "lookdev_run:2K_MatID": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png",
+      "sha256": "26f5e83a9d83d48e185960184618f3d097ab6d059d28c6251d187c76a3d924df"
+    },
+    "lookdev_run:2K_TeamMask": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_TeamMask.png",
+      "sha256": "0a0dc71042911f928e2f6f58f721d40d5770e12ad7d07c5bfa10b0a3b0b56d64"
+    },
+    "lookdev_run:BC": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_BC.png",
+      "sha256": "959a45243009b78ce2ad106a3bd7d844bb6e193aa93c186f3d5f0c04b80a55be"
+    },
+    "lookdev_run:LUT_dds": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_UM_MatLUT_MuhammadAli.dds",
+      "sha256": "c83cbbc41fa64cce31c9967b0b6b3a5638ffa587506d3efd54a7ff0777ca2696"
+    },
+    "lookdev_run:MatID": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_MatID.png",
+      "sha256": "2bbc6f59ddc39ac1ab41c05b4f34d28247688e67f6c52dd573dea5c588f3d4b5"
+    },
+    "lookdev_run:N_OpenGL": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_N_OpenGL.png",
+      "sha256": "bfa8794e32a21c82fba4f90bdcc97f3b3dcaed509344fb6007f039b8013cc273"
+    },
+    "lookdev_run:ORM": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_ORM.png",
+      "sha256": "435b9bcb63154005d30b38d5a087d48159bcbe0fff666bfa3b8969d8c7ca91d1"
+    },
+    "lookdev_run:TeamMask": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_TeamMask.png",
+      "sha256": "56ebe8e80ccc10a80bd8aa092b2046cf7df5789b8e9b68d12aa9e1835e0fd3b9"
+    },
+    "source_run:part_ids": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/work/uv/part_ids.npy",
+      "sha256": "c9da027999a0a0dac7c4f87dea860515ae2bfcba54404c4513fab58077b1c677"
+    },
+    "source_run:position": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/work/uv/position.npy",
+      "sha256": "0a47c44b451e3a8491ae252d09e694a8fd23035b14d61d90694d8ebe7967ea4e"
+    }
+  },
+  "profile_id": "muhammad-ali-h2-lookdev-teamaccent/4",
+  "render_sets": {
+    "id": {
+      "bytes": 268473,
+      "file": "work/ta/id/id_accent.png",
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "6ba8f1889a930c79f464d0d3152b9bb03e639ddd86f4fa28e11262831e0b171a"
+    },
+    "ld_p1": {
+      "bytes": 11844807,
+      "file": "work/ta/sets/ld_p1/BC.png",
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "7e67712b9148a49c8b2a93349b226dd1036945640a29842f00927eeafb5e1134"
+    },
+    "ld_p2": {
+      "bytes": 11869128,
+      "file": "work/ta/sets/ld_p2/BC.png",
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "312e93b3f7969f7270c2cff77144a07f0f7b02de36bc230163e2ac03104bebea"
+    },
+    "lut_exr": {
+      "file": "work/ta/T_UM_MatLUT_MuhammadAli.exr",
+      "from": "the pinned DDS of the look-dev run (lookdev.write_exr, HALF)"
+    }
+  },
+  "stage": "ta_maps",
+  "status": "измерено",
+  "team_accent": {
+    "area_method": "texel area = |dPOS/drow x dPOS/dcol| of the H2.1 position bake (authored frame, metres), clipped at 8 x median against island-edge jumps; figure = all parts but [0] (the base)",
+    "figure_area_m2": 0.236711,
+    "hem": {
+      "band_excluded_texels_4k (belt, sash panel)": 0,
+      "band_texels_4k": 186857,
+      "cloth_texels_4k": 1340512,
+      "cloth_with_agreeing_band_within_search": 124324,
+      "feather_m": 0.0015,
+      "gold_texels_of_parts_4k": 186857,
+      "width_m": 0.0052
+    },
+    "ribbon": {
+      "candidate_texels_4k": 186857,
+      "components_3d": 5,
+      "dropped_leather_above_z_texels_4k": 3231,
+      "kept_components": [
+        {
+          "max_m": [
+            0.0271,
+            0.0005,
+            0.3663
+          ],
+          "min_m": [
+            -0.0746,
+            -0.031,
+            0.2583
+          ],
+          "opened_texels": 70959
+        },
+        {
+          "max_m": [
+            -0.0129,
+            0.035,
+            0.2534
+          ],
+          "min_m": [
+            -0.0519,
+            -0.0312,
+            0.2489
+          ],
+          "opened_texels": 23528
+        },
+        {
+          "max_m": [
+            0.0391,
+            0.0354,
+            0.254
+          ],
+          "min_m": [
+            0.0035,
+            -0.031,
+            0.2488
+          ],
+          "opened_texels": 28048
+        },
+        {
+          "max_m": [
+            0.0652,
+            0.024,
+            0.3673
+          ],
+          "min_m": [
+            0.0281,
+            -0.0181,
+            0.2589
+          ],
+          "opened_texels": 59256
+        }
+      ],
+      "opened_texels_4k": 182046,
+      "ribbon_texels_4k": 183626
+    },
+    "share_3d_hem": 0.0141,
+    "share_3d_ribbon": 0.0284,
+    "share_3d_total": 0.0439,
+    "texels_4k_ge_0_5": 295532
+  },
+  "team_dye_gain": {
+    "TeamDyeGain": 1.0,
+    "accent_Y_p50_p95": [
+      0.09275,
+      0.8
+    ],
+    "accent_Y_p50_p95_by_zone": {
+      "hem": [
+        0.82654,
+        0.84808
+      ],
+      "ribbon": [
+        0.02859,
+        0.1145
+      ]
+    },
+    "dyed_accent_albedo_median_over_team": 0.0928,
+    "dyed_accent_albedo_p95_max_channel": 0.6456,
+    "gain_for_median": 8.625,
+    "gain_for_p95": 1.394,
+    "palette_max_channel_linear": 0.807,
+    "preview_team_dye": {
+      "TeamDyeCeiling": 1.125,
+      "TeamDyeGain": 8.6252
+    },
+    "previous_MI_value": null,
+    "rule": "team-accent.md: TeamDyeGain героя = min(0,8 / Y_p50, 0,9 / (макс. канал палитры x Y_p95)) по текселям акцента (>= 0,5) BC look-dev, Y в [0,02; 0,8], вниз до шага 0,5"
+  }
+}

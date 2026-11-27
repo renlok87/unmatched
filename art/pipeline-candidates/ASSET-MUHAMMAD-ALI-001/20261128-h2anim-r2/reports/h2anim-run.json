@@ -1,0 +1,780 @@
+{
+ "clips": {
+  "Idle": {
+   "validate": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "warnings": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/validation/AM_MuhammadAli_Idle.validation.json",
+    "peak_joint_shift_of_height": 0.02166
+   },
+   "contact": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/contact-Idle.json",
+    "summary": {
+     "foot_slide_L": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 542
+     },
+     "foot_slide_R": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 557
+     },
+     "weapon_body": {
+      "status": "info",
+      "note": "у героя нет меша оружия"
+     },
+     "limb_body_L": {
+      "status": "pass",
+      "rest_regions": {
+       "spine": 9,
+       "hips": 1
+      },
+      "max_pairs": 12,
+      "frame": 2,
+      "regions": {
+       "spine": 12
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "limb_body_R": {
+      "status": "warn",
+      "rest_regions": {
+       "spine": 4
+      },
+      "max_pairs": 10,
+      "frame": 3,
+      "regions": {
+       "spine": 6,
+       "hips": 4
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [
+       {
+        "f": 2,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 3,
+        "bone": "hips",
+        "pairs": 4,
+        "rest_pairs": 0
+       },
+       {
+        "f": 5,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 6,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 8,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 11,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       }
+      ],
+      "wings": false,
+      "level": "fail"
+     },
+     "skin_weight_bleed": {
+      "status": "info",
+      "frames": [],
+      "frame": 0,
+      "max_bleed_fail_edges": 0,
+      "bleed_vertices": 82,
+      "bleed_regions": {
+       "arm_upper.L->spine": 36,
+       "arm_upper.R->spine": 30,
+       "arm_lower.L->spine": 5,
+       "arm_lower.R->spine": 5,
+       "arm_upper.L->hips": 4,
+       "arm_lower.L->hips": 3,
+       "hand.L->spine": 3,
+       "arm_upper.R->hips": 1
+      },
+      "radius_of_height": 0.1,
+      "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+     },
+     "skin_stretch": {
+      "status": "pass",
+      "fail_frames": [],
+      "torn_frames": [],
+      "warn_frames": [],
+      "frame": 45,
+      "visible_torn_edges": 0,
+      "visible_regions": {},
+      "visible_xyz_cm": [],
+      "fail_edges": 0,
+      "fail_regions": {},
+      "fail_z_of_height": null,
+      "warn_edges": 0,
+      "warn_regions": {},
+      "warn_z_of_height": null,
+      "max_ratio": 1.137,
+      "max_growth_of_height": 0.0018,
+      "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+      "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+      "warn_rule": "ребро > 3× rest и > 1.0 % H"
+     },
+     "weapon_tip": {
+      "status": "info",
+      "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+     },
+     "below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.001413,
+      "max_penetration_of_height": 0.001413,
+      "frame": 0,
+      "worst_bone": "foot.R",
+      "tol": 0.002,
+      "base_top_cm": 5.795,
+      "base_radius_cm": 14.705,
+      "base_top_max_vertex_cm": 5.992
+     },
+     "hem_below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "warn_above": 0.002,
+      "fail_above": 0.015,
+      "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+     },
+     "below_ground": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0
+     },
+     "loop_seam": {
+      "status": "pass",
+      "position_of_height": 0.0,
+      "velocity_of_height": 0.000133,
+      "tol": 0.005
+     }
+    }
+   },
+   "probe": {
+    "code": 0,
+    "overlay_code": 0,
+    "sheet": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/preview/MuhammadAli-Idle-blender-sheet.jpg"
+   },
+   "passed": true
+  },
+  "LungeAttack": {
+   "validate": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "warnings": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/validation/AM_MuhammadAli_LungeAttack.validation.json",
+    "peak_joint_shift_of_height": 0.08536
+   },
+   "contact": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/contact-LungeAttack.json",
+    "summary": {
+     "foot_slide_L": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 542
+     },
+     "foot_slide_R": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 557
+     },
+     "weapon_body": {
+      "status": "info",
+      "note": "у героя нет меша оружия"
+     },
+     "limb_body_L": {
+      "status": "pass",
+      "rest_regions": {
+       "spine": 9,
+       "hips": 1
+      },
+      "max_pairs": 13,
+      "frame": 8,
+      "regions": {
+       "spine": 12,
+       "hips": 1
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "limb_body_R": {
+      "status": "warn",
+      "rest_regions": {
+       "spine": 4
+      },
+      "max_pairs": 11,
+      "frame": 2,
+      "regions": {
+       "spine": 8,
+       "hips": 3
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [
+       {
+        "f": 2,
+        "bone": "hips",
+        "pairs": 3,
+        "rest_pairs": 0
+       },
+       {
+        "f": 6,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 8,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 9,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 11,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 12,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       }
+      ],
+      "wings": false,
+      "level": "fail"
+     },
+     "skin_weight_bleed": {
+      "status": "info",
+      "frames": [],
+      "frame": 0,
+      "max_bleed_fail_edges": 0,
+      "bleed_vertices": 82,
+      "bleed_regions": {
+       "arm_upper.L->spine": 36,
+       "arm_upper.R->spine": 30,
+       "arm_lower.L->spine": 5,
+       "arm_lower.R->spine": 5,
+       "arm_upper.L->hips": 4,
+       "arm_lower.L->hips": 3,
+       "hand.L->spine": 3,
+       "arm_upper.R->hips": 1
+      },
+      "radius_of_height": 0.1,
+      "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+     },
+     "skin_stretch": {
+      "status": "warn",
+      "fail_frames": [],
+      "torn_frames": [],
+      "warn_frames": [
+       6,
+       7,
+       8,
+       9
+      ],
+      "frame": 7,
+      "visible_torn_edges": 0,
+      "visible_regions": {},
+      "visible_xyz_cm": [],
+      "fail_edges": 0,
+      "fail_regions": {},
+      "fail_z_of_height": null,
+      "warn_edges": 1,
+      "warn_regions": {
+       "spine|spine": 1
+      },
+      "warn_z_of_height": 0.771,
+      "max_ratio": 4.198,
+      "max_growth_of_height": 0.02327,
+      "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+      "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+      "warn_rule": "ребро > 3× rest и > 1.0 % H"
+     },
+     "weapon_tip": {
+      "status": "info",
+      "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+     },
+     "below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.001413,
+      "max_penetration_of_height": 0.001413,
+      "frame": 0,
+      "worst_bone": "foot.R",
+      "tol": 0.002,
+      "base_top_cm": 5.795,
+      "base_radius_cm": 14.705,
+      "base_top_max_vertex_cm": 5.992
+     },
+     "hem_below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "warn_above": 0.002,
+      "fail_above": 0.015,
+      "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+     },
+     "below_ground": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0
+     },
+     "loop_seam": {
+      "status": "info",
+      "note": "не петля (oneshot)"
+     }
+    }
+   },
+   "probe": {
+    "code": 0,
+    "overlay_code": 0,
+    "sheet": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/preview/MuhammadAli-LungeAttack-blender-sheet.jpg"
+   },
+   "passed": true
+  },
+  "HitReact": {
+   "validate": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "warnings": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/validation/AM_MuhammadAli_HitReact.validation.json",
+    "peak_joint_shift_of_height": 0.09346
+   },
+   "contact": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/contact-HitReact.json",
+    "summary": {
+     "foot_slide_L": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 542
+     },
+     "foot_slide_R": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 557
+     },
+     "weapon_body": {
+      "status": "info",
+      "note": "у героя нет меша оружия"
+     },
+     "limb_body_L": {
+      "status": "pass",
+      "rest_regions": {
+       "spine": 9,
+       "hips": 1
+      },
+      "max_pairs": 12,
+      "frame": 3,
+      "regions": {
+       "spine": 11,
+       "hips": 1
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "limb_body_R": {
+      "status": "warn",
+      "rest_regions": {
+       "spine": 4
+      },
+      "max_pairs": 9,
+      "frame": 1,
+      "regions": {
+       "spine": 7,
+       "hips": 2
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [
+       {
+        "f": 1,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 2,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 3,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 4,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 5,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 8,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       }
+      ],
+      "wings": false,
+      "level": "fail"
+     },
+     "skin_weight_bleed": {
+      "status": "info",
+      "frames": [],
+      "frame": 0,
+      "max_bleed_fail_edges": 0,
+      "bleed_vertices": 82,
+      "bleed_regions": {
+       "arm_upper.L->spine": 36,
+       "arm_upper.R->spine": 30,
+       "arm_lower.L->spine": 5,
+       "arm_lower.R->spine": 5,
+       "arm_upper.L->hips": 4,
+       "arm_lower.L->hips": 3,
+       "hand.L->spine": 3,
+       "arm_upper.R->hips": 1
+      },
+      "radius_of_height": 0.1,
+      "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+     },
+     "skin_stretch": {
+      "status": "pass",
+      "fail_frames": [],
+      "torn_frames": [],
+      "warn_frames": [],
+      "frame": 2,
+      "visible_torn_edges": 0,
+      "visible_regions": {},
+      "visible_xyz_cm": [],
+      "fail_edges": 0,
+      "fail_regions": {},
+      "fail_z_of_height": null,
+      "warn_edges": 0,
+      "warn_regions": {},
+      "warn_z_of_height": null,
+      "max_ratio": 1.356,
+      "max_growth_of_height": 0.00572,
+      "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+      "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+      "warn_rule": "ребро > 3× rest и > 1.0 % H"
+     },
+     "weapon_tip": {
+      "status": "info",
+      "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+     },
+     "below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.001413,
+      "max_penetration_of_height": 0.001413,
+      "frame": 0,
+      "worst_bone": "foot.R",
+      "tol": 0.002,
+      "base_top_cm": 5.795,
+      "base_radius_cm": 14.705,
+      "base_top_max_vertex_cm": 5.992
+     },
+     "hem_below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "warn_above": 0.002,
+      "fail_above": 0.015,
+      "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+     },
+     "below_ground": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0
+     },
+     "loop_seam": {
+      "status": "info",
+      "note": "не петля (oneshot)"
+     }
+    }
+   },
+   "probe": {
+    "code": 0,
+    "overlay_code": 0,
+    "sheet": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/preview/MuhammadAli-HitReact-blender-sheet.jpg"
+   },
+   "passed": true
+  },
+  "DeathSettle": {
+   "validate": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "warnings": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/validation/AM_MuhammadAli_DeathSettle.validation.json",
+    "peak_joint_shift_of_height": 0.27158
+   },
+   "contact": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/contact-DeathSettle.json",
+    "summary": {
+     "foot_slide_L": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 542
+     },
+     "foot_slide_R": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 557
+     },
+     "weapon_body": {
+      "status": "info",
+      "note": "у героя нет меша оружия"
+     },
+     "limb_body_L": {
+      "status": "pass",
+      "rest_regions": {
+       "hips": 1,
+       "spine": 9
+      },
+      "max_pairs": 11,
+      "frame": 19,
+      "regions": {
+       "spine": 9,
+       "hips": 2
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "limb_body_R": {
+      "status": "warn",
+      "rest_regions": {
+       "spine": 4
+      },
+      "max_pairs": 10,
+      "frame": 8,
+      "regions": {
+       "spine": 8,
+       "hips": 2
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [
+       {
+        "f": 1,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 3,
+        "bone": "hips",
+        "pairs": 1,
+        "rest_pairs": 0
+       },
+       {
+        "f": 4,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 5,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 7,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       },
+       {
+        "f": 8,
+        "bone": "hips",
+        "pairs": 2,
+        "rest_pairs": 0
+       }
+      ],
+      "wings": false,
+      "level": "fail"
+     },
+     "skin_weight_bleed": {
+      "status": "info",
+      "frames": [],
+      "frame": 0,
+      "max_bleed_fail_edges": 0,
+      "bleed_vertices": 82,
+      "bleed_regions": {
+       "arm_upper.L->spine": 36,
+       "arm_upper.R->spine": 30,
+       "arm_lower.L->spine": 5,
+       "arm_lower.R->spine": 5,
+       "arm_upper.L->hips": 4,
+       "arm_lower.L->hips": 3,
+       "hand.L->spine": 3,
+       "arm_upper.R->hips": 1
+      },
+      "radius_of_height": 0.1,
+      "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+     },
+     "skin_stretch": {
+      "status": "pass",
+      "fail_frames": [],
+      "torn_frames": [],
+      "warn_frames": [],
+      "frame": 21,
+      "visible_torn_edges": 0,
+      "visible_regions": {},
+      "visible_xyz_cm": [],
+      "fail_edges": 0,
+      "fail_regions": {},
+      "fail_z_of_height": null,
+      "warn_edges": 0,
+      "warn_regions": {},
+      "warn_z_of_height": null,
+      "max_ratio": 2.791,
+      "max_growth_of_height": 0.01719,
+      "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+      "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+      "warn_rule": "ребро > 3× rest и > 1.0 % H"
+     },
+     "weapon_tip": {
+      "status": "info",
+      "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+     },
+     "below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.001413,
+      "max_penetration_of_height": 0.001413,
+      "frame": 0,
+      "worst_bone": "foot.R",
+      "tol": 0.002,
+      "base_top_cm": 5.795,
+      "base_radius_cm": 14.705,
+      "base_top_max_vertex_cm": 5.992
+     },
+     "hem_below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "warn_above": 0.002,
+      "fail_above": 0.015,
+      "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+     },
+     "below_ground": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0
+     },
+     "loop_seam": {
+      "status": "info",
+      "note": "не петля (terminal)"
+     }
+    }
+   },
+   "probe": {
+    "code": 0,
+    "overlay_code": 0,
+    "sheet": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/preview/MuhammadAli-DeathSettle-blender-sheet.jpg"
+   },
+   "passed": true
+  }
+ },
+ "author": {
+  "code": 0,
+  "seconds": 3.2,
+  "lines": [
+   "CLIP_AUTHOR OK Idle art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_Idle.fbx rest 2.646e-05 pose 1.3e-05 unreached []",
+   "CLIP_AUTHOR OK LungeAttack art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_LungeAttack.fbx rest 2.646e-05 pose 1.3e-05 unreached []",
+   "CLIP_AUTHOR OK HitReact art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_HitReact.fbx rest 2.646e-05 pose 1.4e-05 unreached []",
+   "CLIP_AUTHOR OK DeathSettle art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_DeathSettle.fbx rest 2.646e-05 pose 1.6e-05 unreached []"
+  ]
+ },
+ "spec": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json",
+ "validation_dir": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/validation"
+}

@@ -1,0 +1,456 @@
+{
+  "asset_id": "ASSET-MUHAMMAD-ALI-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "build_profile": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2ld-lookdev-ue-import.json",
+    "export_basename": "SK_MuhammadAli_H2LD",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "tripo-a26d04a3-h2",
+    "profile": "skeletal-adopt",
+    "triangle_loss_tolerance": 0.001,
+    "ue": {
+      "asset_name": null,
+      "dimension_tolerance": 0.01,
+      "folder": "/Game/PipelineCandidates/MuhammadAli/H2LD",
+      "import_materials": false,
+      "import_note": "skeletal-adopt: meshes imported with import_materials=false, import_textures=false; textures are the adopted 2K runtime PNGs",
+      "import_textures": false
+    }
+  },
+  "created_at": "2026-11-27T23:05:26+00:00",
+  "exports": [],
+  "generation_requests": [],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "20261128-h2ld-ue-import",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-a26d04a3-h2": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/reports/tripo-run.json",
+          "sha256": "655c650215af9d195e47bb71221086ac5b912860ad4ac7d44e757808e507fe9b"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "3e3acd2148bfdc48a958f94e83f1c1db3ece42414ba71320b1d3d242c4d1fb51"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46472448,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export, high-poly по частям без текстуры, unmodified",
+          "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/source/muhammad-ali-h2-tripo-a26d04a3-parts12.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "a278717cc7ffb5cecffafc98b48979ef7a283e1355eeb2f906620b8fb457a0fe",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 12,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 582591
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 77821
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 73346
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 337847
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 140668
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 73568
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 166157
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 113163
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 110580
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 89349
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 88563
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 78407
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1932060
+          }
+        },
+        {
+          "bytes": 79920684,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export после текстуры 8K (Удалить освещение) и PBR, unmodified",
+          "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/source/muhammad-ali-h2-tripo-a26d04a3-tex8k-pbr.glb",
+          "produced_by": "pbr",
+          "role": "h2-tex8k-pbr-glb",
+          "sha256": "dff2e9ad72f421a7f40955fcfdb02ea9f6d6c85b244958f44760552b63fab36b",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 36,
+            "materials": 12,
+            "mesh_count": 12,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 582591
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 77821
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 73346
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 337847
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 140668
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 73568
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 166157
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 113163
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 110580
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 89349
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 88563
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 78407
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1932060
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-back.png",
+          "present": true,
+          "sha256": "889a20fceff2504312af2975c0f0a893d2099375f72f4b545b29ab16bc911c8e",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-front.png",
+          "present": true,
+          "sha256": "4dd1804e89b6221312d3a8b639486d1f9b92f7a12856799d7f69cf0bdd6fcd1e",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-side.png",
+          "present": true,
+          "sha256": "3a9330fab24eb07b80dd000d9dfb01cac682cef3242a1b5e7ffea6dbdbbcb10f",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 95.0
+      },
+      "registered_at": "2026-11-27T23:05:27+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-MUHAMMAD-ALI-001",
+        "date": "2026-10-21",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 12,
+            "glb_skins": 0,
+            "glb_triangles": 1932060
+          },
+          "h2-tex8k-pbr-glb": {
+            "armatures": 0,
+            "glb_images": 36,
+            "glb_materials": 12,
+            "glb_mesh_count": 12,
+            "glb_skins": 0,
+            "glb_triangles": 1932060
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46472448,
+            "expected_sha256": "a278717cc7ffb5cecffafc98b48979ef7a283e1355eeb2f906620b8fb457a0fe",
+            "in_git": false,
+            "origin": "Studio GLB export, high-poly по частям без текстуры, unmodified",
+            "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/source/muhammad-ali-h2-tripo-a26d04a3-parts12.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          },
+          {
+            "expected_bytes": 79920684,
+            "expected_sha256": "dff2e9ad72f421a7f40955fcfdb02ea9f6d6c85b244958f44760552b63fab36b",
+            "in_git": false,
+            "origin": "Studio GLB export после текстуры 8K (Удалить освещение) и PBR, unmodified",
+            "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/source/muhammad-ali-h2-tripo-a26d04a3-tex8k-pbr.glb",
+            "produced_by": "pbr",
+            "role": "h2-tex8k-pbr-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-muhammad-ali-codex/prompts.md",
+          "input_manifest": null,
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "геометрия без текстуры (текстура — отдельным шагом 8K)",
+            "parts_mode": "Баланс (Balanced)",
+            "pbr": true,
+            "polygon_count": 2000000,
+            "privacy": true,
+            "remove_lighting": true,
+            "seed": null,
+            "settings_note": "texture_8k/remove_lighting/pbr — последующие шаги генератора текстур и PBR на той же задаче, не настройки генерации геометрии",
+            "texture_8k": true,
+            "topology": "Треугольник",
+            "ultra_mesh_quality": true
+          },
+          "slot_note": "Боковой вид этапа 1c нарисован поверх ortho_left (SIDE_VIEW: left в карточке), подан в слот LEFT: согласовано (tripo3d-stages.md §5.5); второй боковой слот пуст.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-back.png",
+              "sha256": "889a20fceff2504312af2975c0f0a893d2099375f72f4b545b29ab16bc911c8e"
+            },
+            "front": {
+              "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-front.png",
+              "sha256": "4dd1804e89b6221312d3a8b639486d1f9b92f7a12856799d7f69cf0bdd6fcd1e"
+            },
+            "left": {
+              "path": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-side.png",
+              "sha256": "3a9330fab24eb07b80dd000d9dfb01cac682cef3242a1b5e7ffea6dbdbbcb10f"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Сырые GLB не коммитятся (.gitignore ассета *-tripo/source/*.glb); восстанавливаются выгрузкой из Studio по task_url и проверяются по expected_sha256/expected_bytes",
+        "iteration": "этап 2 3d-model-pipeline: H2 по видам этапа 1c",
+        "model_version": {
+          "backend": null,
+          "note": "подпись UI формы",
+          "ui_label": "H3.1 - Макс.кач."
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 10410.0,
+              "balance_before": 10470.0,
+              "observed_debit": 60.0,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD модель, из нескольких видов, H3.1 Макс.кач., по частям (Баланс), ультра-сетка 2M, треугольники, без текстуры",
+            "op": "generate"
+          },
+          {
+            "credits": {
+              "balance_after": 10260.0,
+              "balance_before": 10290.0,
+              "observed_debit": 30.0,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "Генератор текстур 8K, Удалить освещение, по видам задачи, на high-poly модели по частям",
+            "op": "texture"
+          },
+          {
+            "credits": {
+              "balance_after": 10230.0,
+              "balance_before": 10235.0,
+              "observed_debit": 5.0,
+              "quoted": 5,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "Генератор PBR после 8K",
+            "op": "pbr"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-a26d04a3-h2",
+        "task_id": "a26d04a3-71b1-499e-b4c6-7c821ff19120",
+        "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/a26d04a3-71b1-499e-b4c6-7c821ff19120"
+      },
+      "spec_sha256": "0013f235bef963b928df3013a4109a89cffb147fc9d0b30d90c2e11e63d6d4be"
+    }
+  },
+  "stages": {
+    "adopt": {
+      "attempts": 1,
+      "backend": "headless",
+      "fingerprint": "6890a370325b2012712371cacd5ac10c955c4eea7c0b8f899bb3282bb38dd6f6",
+      "finished_at": "2026-11-27T23:05:27+00:00",
+      "outputs": {
+        "reports/adopt-report.json": {
+          "bytes": 26896,
+          "sha256": "2569501437ba947837c721a909e7bb48a12e4b253fa0b294bd2b42aa079b5597"
+        }
+      },
+      "started_at": "2026-11-27T23:05:27+00:00",
+      "status": "completed",
+      "summary": {
+        "failed_checks": [],
+        "inputs": 16,
+        "passed": true
+      },
+      "tool_version": "0.8.0"
+    },
+    "preflight": {
+      "attempts": 1,
+      "backend": "headless",
+      "fingerprint": "3686c43d0961b5f8c547e0b6199e965375979ecb1e912198bb8a3937abc7028b",
+      "finished_at": "2026-11-27T23:05:27+00:00",
+      "outputs": {
+        "reports/preflight.json": {
+          "bytes": 3503,
+          "sha256": "4fb283bead14f8f7531164d633bcf3806bcb294b98b93f1706b0b5935c669a84"
+        }
+      },
+      "started_at": "2026-11-27T23:05:27+00:00",
+      "status": "completed",
+      "summary": {
+        "failed_checks": [],
+        "passed": true,
+        "sources_verified": 2
+      },
+      "tool_version": "0.8.0"
+    },
+    "ue-import": {
+      "attempts": 4,
+      "backend": "mcp",
+      "fingerprint": "67f7ac78f3ca2caedc1f52ad1960aae2a142d2789ff3a1f8b568eb182037c540",
+      "finished_at": "2026-11-27T23:14:36+00:00",
+      "outputs": {
+        "reports/ue-import-report.json": {
+          "bytes": 50118,
+          "sha256": "dc21fcfc1868a2c10c79063f46543a13207f6642fdf8847f3a5d7ffb73cbbafd"
+        },
+        "reports/ue-mcp-calls.json": {
+          "bytes": 92593,
+          "sha256": "56c4305858169f5a961ed8bc75cf5e42d86a034fd5fc5b61e631942ae132134d"
+        }
+      },
+      "started_at": "2026-11-27T23:14:25+00:00",
+      "status": "completed",
+      "summary": {
+        "assets": 17,
+        "failed_checks": [],
+        "kind": "skeletal-adopt",
+        "passed": true,
+        "primary_asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD"
+      },
+      "tool_version": "0.8.0",
+      "ue_owned_assets": [
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli"
+      ]
+    }
+  },
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

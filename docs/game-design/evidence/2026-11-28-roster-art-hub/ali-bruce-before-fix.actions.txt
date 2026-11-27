@@ -1,0 +1,60 @@
+B7ZV4P: reproduction before the attacker/defender hook was scoped. In the persisted state at sequence 11, after Bruce attacked, only the Bruce seat had a stance entry (sting).
+ROOM rosterhub-ali-bruce B7ZV4P
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Muhammad Ali', True], ['Bruce Lee', True]]}
+STANCE seq=1 seat=0 start -> float
+B7ZV4P seq=1 turn=1 seat=0 begin maneuver
+B7ZV4P seq=2 turn=1 seat=0 Muhammad Ali -> M25
+B7ZV4P seq=3 turn=1 seat=0 begin maneuver
+B7ZV4P seq=4 turn=1 seat=0 Muhammad Ali -> M26
+B7ZV4P seq=5 turn=2 seat=1 begin maneuver
+B7ZV4P seq=6 turn=2 seat=1 Bruce Lee -> M23
+B7ZV4P seq=7 turn=2 seat=1 Bruce Lee: Jeet Kune Do: Downward Side Kick against Muhammad Ali
+B7ZV4P seq=8 turn=2 seat=0 no defense
+COMBAT 9 cancelled attacker=False defender=False [('DISCARD', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, [])]
+COMBAT_VALUES 9 None 3 0 None
+B7ZV4P seq=9 turn=2 seat=1 Bruce Lee: Skirmish against Muhammad Ali
+B7ZV4P seq=10 turn=2 seat=0 no defense
+B7ZV4P seq=11 turn=2 seat=1 cmq7d7apd008xwi7476faqd4n-after-0-p0
+COMBAT 12 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-1-hero', 'f-0-hero'])]
+COMBAT_VALUES 12 None 4 0 None
+B7ZV4P seq=12 turn=2 seat=1 ability-bruce-lee-move-11-p0
+B7ZV4P seq=13 turn=3 seat=0 begin maneuver
+B7ZV4P seq=14 turn=3 seat=0 Muhammad Ali -> M23
+ALI ATTACK seq=15 stance=float distance=2 card=Stick and move printed=2
+B7ZV4P seq=15 turn=3 seat=0 Muhammad Ali: Stick and move against Bruce Lee
+B7ZV4P seq=16 turn=3 seat=1 no defense
+STANCE seq=17 seat=0 float -> sting
+COMBAT 17 cancelled attacker=False defender=False [('SET_OPPONENT_CARD_VALUE', 'NO_TARGETS', 'Stick and move', None, []), ('DAMAGE', 'NO_TARGETS', 'Stick and move', None, [])]
+COMBAT_VALUES 17 None 2 0 None
+B7ZV4P seq=17 turn=4 seat=1 begin maneuver
+B7ZV4P seq=18 turn=4 seat=1 Bruce Lee -> M24
+B7ZV4P seq=19 turn=4 seat=1 Bruce Lee: Skirmish against Muhammad Ali
+B7ZV4P seq=20 turn=4 seat=0 no defense
+B7ZV4P seq=21 turn=4 seat=1 cmq7d7apd008xwi7476faqd4n-after-0-p0
+COMBAT 22 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-1-hero', 'f-0-hero'])]
+COMBAT_VALUES 22 None 4 0 None
+B7ZV4P seq=22 turn=4 seat=1 ability-bruce-lee-move-21-p0
+B7ZV4P seq=23 turn=5 seat=0 begin maneuver
+B7ZV4P seq=24 turn=5 seat=0 Muhammad Ali -> M24
+ALI ATTACK seq=25 stance=sting distance=1 card=Jab printed=1
+B7ZV4P seq=25 turn=5 seat=0 Muhammad Ali: Jab against Bruce Lee
+B7ZV4P seq=26 turn=5 seat=1 no defense
+STANCE seq=27 seat=0 sting -> float
+COMBAT 27 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Jab', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jab', 1, [])]
+COMBAT_VALUES 27 None 3 0 None
+ALI ATTACK seq=27 stance=float distance=1 card=Close and clinch printed=3
+B7ZV4P seq=27 turn=5 seat=0 Muhammad Ali: Close and clinch against Bruce Lee
+B7ZV4P seq=28 turn=5 seat=1 defend with Be Like Water
+B7ZV4P seq=30 turn=5 seat=0 cmq7d7b5g00tjwi74ff3aiiqb-immediately-0-p0
+REVEAL RECOVER_FROM_DISCARD ['Jeet Kune Do: Downward Side Kick']
+B7ZV4P seq=31 turn=5 seat=1 cmq7d7aou0081wi74cme68ayg-after-0-s30-p0
+COMBAT 32 cancelled attacker=False defender=False [('PLACE', 'CHOICE', 'Close and clinch', None, []), ('IMMOBILIZE', 'APPLIED', 'Close and clinch', None, ['f-0-hero', 'f-1-hero']), ('REVEALED_CARD_CHOICE', 'CHOICE', 'Be Like Water', None, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 32 None 3 3 None
+B7ZV4P seq=32 turn=6 seat=1 Bruce Lee: Jeet Kune Do: Downward Side Kick against Muhammad Ali
+B7ZV4P seq=32 turn=6 seat=1 Bruce Lee: Jeet Kune Do: Downward Side Kick against Muhammad Ali
+B7ZV4P seq=33 turn=6 seat=0 no defense
+COMBAT 34 cancelled attacker=False defender=False [('DISCARD', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, [])]
+COMBAT_VALUES 34 None 3 0 None
+B7ZV4P seq=34 turn=6 seat=1 Bruce Lee: Momentous Shift against Muhammad Ali
+B7ZV4P seq=35 turn=6 seat=0 no defense
+FINAL FINISHED cmwzlu9wk00gfl45eb8k22pd2 turn=6 winner=cmq7d4b5s000lwi2085yo8l01

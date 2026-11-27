@@ -1,0 +1,253 @@
+{
+ "hero": "MuhammadAli",
+ "note": "Muhammad Ali H2LD, both team looks, LDV-13 trim, canonical H2 skeleton.",
+ "run_dir": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2ld-ue-import",
+ "concept": {
+  "front": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-front.png",
+  "side": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-side.png",
+  "back": "art/imagegen/concept-muhammad-ali-codex/muhammad-ali-back.png"
+ },
+ "concept_zones": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/measure-report.json",
+ "side_camera": "+X",
+ "side_camera_note": "SIDE_VIEW left (asset card): camera at +X looking -X (ue_hero_lookdev.views, Medusa convention; Leshen and Achilles precedent, Angel's -X was F98)",
+ "light_profile_pinned": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h3ld-ue/review/b3.2/review-b3.2.json",
+ "light_profile_pinned_note": "lightProfiles.cobble-probe left S08ArtBoardProfiles.json on 2026-10-04 (ND-5, ea09b99c); the light data recorded by the Harpy b3.2 capture = the last cobble-probe (rev 5: key 4.5 lux (-55, 30, 0), sky 11.2, EV100 2.05), byte-equal to ea09b99c^ lightProfiles.cobble-probe. Look-dev scene only (L_P17ControlScene), not an in-game board",
+ "teams": [
+  "P1",
+  "P2"
+ ],
+ "variants": {
+  "neutral": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+  "P1": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+  "P2": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+  "debug": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass"
+ },
+ "base_mi": {
+  "neutral": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+  "P1": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+  "P2": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+  "debug": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base"
+ },
+ "zones": [
+  "skin",
+  "silk",
+  "wool_coarse",
+  "leather_smooth",
+  "leather_worn"
+ ],
+ "key_zones": [
+  "skin",
+  "silk",
+  "leather_smooth"
+ ],
+ "tolerance_zones": [
+  "skin",
+  "silk",
+  "wool_coarse",
+  "leather_smooth",
+  "leather_worn"
+ ],
+ "never_dye_zones": [
+  "skin",
+  "leather_smooth",
+  "leather_worn"
+ ],
+ "anchor_zone": "skin",
+ "tolerance": {
+  "luma_ratio": 0.15,
+  "hue_deg": 12.0,
+  "sat": 0.1,
+  "hue_min_sat": 0.1
+ },
+ "render_gates": null,
+ "render_gates_note": "no MatID class 0 (legacy_bake): the black hair, brows and eyes are leather_smooth (look-dev profile muhammad-ali-h2-lookdev/4 rule hair_dark), so no render gate is needed",
+ "min_px": 150,
+ "reading_bias_ev": -0.75,
+ "restore_level": "/Game/S08/S08Arena",
+ "verify": {
+  "skeleton": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+  "folder": "/Game/PipelineCandidates/MuhammadAli/H2LD",
+  "hero_root": "/Game/PipelineCandidates/MuhammadAli",
+  "clips_folder": "/Game/PipelineCandidates/MuhammadAli/H2Anim",
+  "height_uu": 55.004,
+  "default_mi_key": "team:figure:P1",
+  "expect": {
+   "bones": 17,
+   "bone_names": [
+    "SKEL_UM_Humanoid",
+    "root",
+    "hips",
+    "spine",
+    "head",
+    "arm_upper_L",
+    "arm_lower_L",
+    "hand_L",
+    "arm_upper_R",
+    "arm_lower_R",
+    "hand_R",
+    "leg_upper_L",
+    "leg_lower_L",
+    "foot_L",
+    "leg_upper_R",
+    "leg_lower_R",
+    "foot_R"
+   ],
+   "triangles": 37064,
+   "base_uv_channels": 2,
+   "clips": 4
+  },
+  "textures": {
+   "BC": {
+    "srgb": "True",
+    "compression_settings": "TC_DEFAULT"
+   },
+   "N": {
+    "srgb": "False",
+    "compression_settings": "TC_NORMALMAP"
+   },
+   "ORM": {
+    "srgb": "False",
+    "compression_settings": "TC_MASKS"
+   },
+   "TeamAccent": {
+    "srgb": "False",
+    "compression_settings": "TC_GRAYSCALE",
+    "mip_gen_settings": "TMGS_FROM_TEXTURE_GROUP",
+    "size": [
+     2048,
+     2048
+    ]
+   },
+   "MatID": {
+    "srgb": "False",
+    "compression_settings": "TC_GRAYSCALE",
+    "filter": "TF_NEAREST",
+    "mip_gen_settings": "TMGS_NO_MIPMAPS",
+    "never_stream": "True"
+   },
+   "LUT": {
+    "srgb": "False",
+    "compression_settings": "TC_HDR",
+    "filter": "TF_NEAREST",
+    "mip_gen_settings": "TMGS_NO_MIPMAPS",
+    "never_stream": "True",
+    "size": [
+     16,
+     16
+    ]
+   },
+   "Edge": {
+    "srgb": "False",
+    "compression_settings": "TC_GRAYSCALE"
+   }
+  },
+  "instances": {
+   "figure_instance": {
+    "parent": "/Game/UM/Materials/v2/M_UM_Figure_v2",
+    "textures": {
+     "TeamAccentTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+     "TeamMaskTexture": "/Game/UM/Materials/Textures/T_UM_Mask_Black",
+     "MatIDTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+     "MatLUT": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli",
+     "EdgeMaskTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+     "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+     "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+     "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM"
+    },
+    "scalars": {
+     "TeamDye": 1.0,
+     "TeamDyeGain": 8.625,
+     "TeamDyeCeiling": 1.125
+    },
+    "switches": {
+     "UseTeamAccent": true,
+     "UseUV1Metres": true
+    }
+   },
+   "team:figure:P1": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+    "vectors": {
+     "TeamColor": [
+      0.807,
+      0.5271,
+      0.1441,
+      1.0
+     ]
+    },
+    "switches": {
+     "UseTeamAccent": true
+    }
+   },
+   "team:figure:P2": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+    "vectors": {
+     "TeamColor": [
+      0.1022,
+      0.2122,
+      0.3467,
+      1.0
+     ]
+    },
+    "switches": {
+     "UseTeamAccent": true
+    }
+   },
+   "extra:MI_MuhammadAli_H2LD_Neutral": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+    "scalars": {
+     "TeamDye": 0.0
+    },
+    "vectors": {
+     "TeamColor": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "extra:MI_MuhammadAli_H2LD_DebugClass": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+    "scalars": {
+     "DebugView": 1.0
+    }
+   },
+   "team:base:P1": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+    "vectors": {
+     "TeamColor": [
+      0.807,
+      0.5271,
+      0.1441,
+      1.0
+     ]
+    }
+   },
+   "team:base:P2": {
+    "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+    "vectors": {
+     "TeamColor": [
+      0.1022,
+      0.2122,
+      0.3467,
+      1.0
+     ]
+    }
+   },
+   "base_instance": {
+    "scalars": {
+     "VertexMaskWeight": 1.0,
+     "SideBandWeight": 0.0
+    },
+    "parent": "/Game/UM/Materials/M_UM_BaseMarker",
+    "textures": {
+     "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+     "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+     "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM"
+    }
+   }
+  },
+  "clips_reference": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/ue-measure-clips.json",
+  "height_uu_note": "skill decision (ue-import-package §3.2): top of the mesh bounds from ue-import-report.json (ue_skeletal_top_uu 54.9994 = top of the hair; nothing above the head)"
+ }
+}

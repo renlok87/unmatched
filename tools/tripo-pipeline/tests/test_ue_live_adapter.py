@@ -50,6 +50,21 @@ class EditorDialectTest(unittest.TestCase):
                 Ue().call("Missing", "Write", {})
             self.assertEqual(post.call_count, 3)
 
+    def test_59_retries_a_save_blocked_before_it_ran(self):
+        ts = TOOLSETS_59["asset"]
+        schema = {"properties": {"assetPath": {}}}
+        described = {"result": {"structuredContent": {"toolsets": {
+            ts: {"tools": [{"name": ts + ".SaveAsset", "inputSchema": schema}]}}}}}
+        blocked = {"result": {"isError": True, "content": [{"type": "text", "text":
+            "The Unreal Editor is running a slow task. This call made no changes."}]}}
+        replies = [connection("5.9.0"), {}, described, blocked, response(True)]
+        path = "/Game/Figures/Body"
+        with patch.object(Ue, "_post", side_effect=replies) as post, patch("review.ue_live.time.sleep"):
+            self.assertTrue(Ue().call("asset", "save_assets", {"asset_paths": [path]}))
+            first, repeated = [call.args[0]["params"] for call in post.call_args_list[-2:]]
+            self.assertEqual(first, repeated)
+            self.assertEqual(first["arguments"]["arguments"], {"assetPath": path})
+
     def test_unidentified_project_refused_before_tools(self):
         with patch.object(Ue, "_post", side_effect=[connection("5.9.0")]) as post:
             with self.assertRaisesRegex(UeError, "project mismatch"):

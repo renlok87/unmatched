@@ -102,6 +102,7 @@ HEROES = {
     "Beowulf": Hero("Beowulf", "BEO", 2.5, ("AN-145", "AN-146", "AN-147", "AN-148")),
     "BruceLee": Hero("BruceLee", "BRUC", 2.5, ("AN-156", "AN-157", "AN-158", "AN-159")),
     "DrWatson": Hero("Watson", "WAT", 56.0 / 24.0, ("AN-164", "AN-165", "AN-166", "AN-167")),
+    "MuhammadAli": Hero("MuhammadAli", "ALI", 2.5, ("AN-176", "AN-177", "AN-178", "AN-179")),
 }
 IDLE_EPS = 0.01
 IDLE_Q = (0, 25, 50, 75)

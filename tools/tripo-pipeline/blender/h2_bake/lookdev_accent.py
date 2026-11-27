@@ -406,8 +406,10 @@ def run_maps(run_dir, ta, repo):
     tmax = max(max(hex_lin(pal[k])) for k in ("P1", "P2"))
     gr = tcfg["team_dye_gain_rule"]
     g_med = float(gr["median_target"]) / ymed_a
-    g_p95 = float(gr["p95_max_albedo"]) / (tmax * yp95_a)
+    ceiling = float(gr["p95_max_albedo"]) / yp95_a
+    g_p95 = ceiling / tmax
     gain = float(np.floor(min(g_med, g_p95) / gr["round_to"]) * gr["round_to"])
+    use_team_ceiling = gr.get("mode") == "per_team_ceiling"
     zone_y = {}
     for zname, zm in (("hem", sel & (strip >= 0.5)), ("ribbon", sel & ribbon)):
         if zm.any():
@@ -427,11 +429,15 @@ def run_maps(run_dir, ta, repo):
     sets = {}
     for key in ("P1", "P2"):
         team = np.array(hex_lin(pal[key]))
-        dyed = team[None, None, :] * y[..., None] * gain
+        # LDV-13 in the runtime material caps the gain separately for each team.
+        effective_gain = min(g_med, ceiling / team.max()) if use_team_ceiling else gain
+        dyed = team[None, None, :] * y[..., None] * effective_gain
         dyed = (1 - float(tcfg["team_dye"])) * bc * team + float(tcfg["team_dye"]) * dyed
         out = bc * (1 - wdye[..., None]) + dyed * wdye[..., None]
         p = work / "sets" / ("ld_%s" % key.lower()) / "BC.png"
         sets["ld_%s" % key.lower()] = dict(save_png(to8(srgb(out)), p, "RGB"), file=p.relative_to(run_dir).as_posix())
+    if use_team_ceiling:
+        dye_gain["preview_team_dye"] = {"TeamDyeGain": r(g_med, 4), "TeamDyeCeiling": r(ceiling, 4)}
     # ID texture of the frames: R = MatID, G = accent >= 0.5, B = 255 (figure)
     idt = np.zeros(lab.shape + (3,), np.uint8)
     idt[..., 0] = matid4
@@ -607,11 +613,11 @@ def concept_tile(path, h):
 SET_LABEL = {"ld": "look-dev v2 без красителя", "ld_p1": "TeamAccent P1 #E8C06A", "ld_p2": "TeamAccent P2 #5A7F9F"}
 
 
-def sheets(ta, repo, run_dir, rdir, gain):
+def sheets(ta, repo, run_dir, rdir, dye_parameters):
     prev = run_dir / "preview"
     out = {}
     note = ("blender · EEVEE · свет ≈ Cobble, экспозиция откалибрована по якорю W4-A (K1 доска p50 131,2) · кроп по фигуре\n"
-            "краситель = эмуляция um_v2_core.hlsl на BC look-dev (TeamDye 1, TeamDyeGain %s, маска TeamAccent) · это НЕ UE" % gain)
+            "краситель: um_v2_core.hlsl на BC look-dev (TeamDye 1, %s, маска TeamAccent) · Blender" % dye_parameters)
     for tag, views, h in (("k2_5x", ta["render"]["sheet_views"]["k2_5x"], 620), ("k2_1p6", ta["render"]["sheet_views"]["k2_1p6"], 420)):
         rows = []
         for view, concept_key in views:
@@ -712,7 +718,8 @@ def run_report(run_dir, ta, repo):
           <= ta["cobble"]["exposure_calibration"]["tolerance_luma"], cal["k1_board_p50"],
           "K1 board ROI p50 = %s +- %s" % (ta["cobble"]["exposure_calibration"]["target_board_p50_luma"],
                                            ta["cobble"]["exposure_calibration"]["tolerance_luma"]))
-    sh_ = sheets(ta, repo, run_dir, rdir, gain)
+    preview_dye = maps["team_dye_gain"].get("preview_team_dye", {"TeamDyeGain": gain})
+    sh_ = sheets(ta, repo, run_dir, rdir, ", ".join(f"{key} {value}" for key, value in preview_dye.items()))
     rep = {"stage": "ta_report", "profile_id": ta["profile_id"], "per_view": per, "sheets": sh_,
            "render": {"lights": rend["lights"], "frames": rend["frames"], "views": rend.get("views")},
            "label": "blender (EEVEE) кадры, эмуляция красителя v2 на BC look-dev; не UE, не художественная приёмка",

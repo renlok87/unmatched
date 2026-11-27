@@ -160,7 +160,8 @@ class Ue:
                 if not isinstance(paths, list):
                     raise UeError("save_assets expects an asset_paths list")
                 for path in paths:
-                    self.call("asset", "SaveAsset", {"assetPath": path}, record=record)
+                    if self.call("asset", "SaveAsset", {"assetPath": path}, record=record) is False:
+                        raise UeError(f"SaveAsset did not save {path}")
                 return True
             if (toolset, tool) == ("app", "CaptureViewport"):
                 ts, tool = "SceneCaptureToolset.SceneCaptureToolset", "CaptureEditorViewport"
@@ -185,14 +186,22 @@ class Ue:
                 # The 5.8 listing was exhaustive. 5.9 otherwise truncates it to 100.
                 args = {"filter": {"maxResults": 0, **_native_args(args, input_schema["properties"]["filter"])}}
             args = _native_args(args, input_schema)
-        res = self._rpc("tools/call", {"name": "call_tool",
-                                       "arguments": {"toolset_name": ts, "tool_name": tool, "arguments": args or {}}})
+        request = {"name": "call_tool", "arguments": {"toolset_name": ts, "tool_name": tool, "arguments": args or {}}}
+        deadline = time.monotonic() + 10
+        while True:
+            res = self._rpc("tools/call", request)
+            result = (res or {}).get("result", {})
+            texts = [c.get("text", "") for c in result.get("content", []) if c.get("type") == "text"]
+            # SaveAsset triggers validation. UE explicitly reports that a blocked call made no changes.
+            if not (self.native_toolsets and result.get("isError") and
+                    any("running a slow task" in t and "This call made no changes" in t for t in texts) and
+                    time.monotonic() < deadline):
+                break
+            time.sleep(0.25)
         if res is None:
             raise UeError("no response for %s.%s" % (ts, tool))
         if "error" in res:
             raise UeError("%s.%s: %s" % (ts, tool, json.dumps(res["error"], ensure_ascii=False)[:1500]))
-        result = res["result"]
-        texts = [c.get("text", "") for c in result.get("content", []) if c.get("type") == "text"]
         images = [c for c in result.get("content", []) if c.get("type") == "image"]
         if result.get("isError"):
             if record:

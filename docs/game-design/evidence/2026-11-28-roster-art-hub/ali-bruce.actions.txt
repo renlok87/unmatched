@@ -1,0 +1,88 @@
+ROOM rosterhub-ali-bruce-verified NP4SWJ
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Muhammad Ali', True], ['Bruce Lee', True]]}
+STANCE_STATE seq=1 ali=float(default) bruce=none
+STANCE seq=1 seat=0 start -> float
+NP4SWJ seq=1 turn=1 seat=0 begin maneuver
+NP4SWJ seq=2 turn=1 seat=0 Muhammad Ali -> M25
+NP4SWJ seq=3 turn=1 seat=0 begin maneuver
+NP4SWJ seq=4 turn=1 seat=0 Muhammad Ali -> M26
+NP4SWJ seq=5 turn=2 seat=1 begin maneuver
+NP4SWJ seq=6 turn=2 seat=1 Bruce Lee -> M23
+NP4SWJ seq=7 turn=2 seat=1 Bruce Lee: Momentous Shift against Muhammad Ali
+NP4SWJ seq=8 turn=2 seat=0 defend with Champion of the world
+NP4SWJ seq=10 turn=2 seat=0 cmq7d7b5m00tvwi74k7ptd9ng-after-0-p0
+COMBAT 11 cancelled attacker=False defender=False [('SET_VALUE', 'APPLIED', 'Momentous Shift', 5, []), ('MOVE', 'CHOICE', 'Champion of the world', None, ['f-1-hero', 'f-0-hero']), ('DRAW_CARD', 'APPLIED', 'Champion of the world', 1, ['cmq7d4b3z000ewi205ca0fphl'])]
+COMBAT_VALUES 11 f-1-hero 5 4 1 True
+NP4SWJ seq=11 turn=2 seat=1 ability-bruce-lee-move-10-p0
+ALI ATTACK seq=12 stance=float distance=2 card=Stronger than the skill printed=3
+NP4SWJ seq=12 turn=3 seat=0 Muhammad Ali: Stronger than the skill against Bruce Lee
+NP4SWJ seq=13 turn=3 seat=1 no defense
+REVEAL SHUFFLE_FROM_OPPONENT_HAND ['Little Dragon', 'Feint', 'Be Like Water', 'Momentous Shift', '"HOO! WHAAAAAA!"']
+NP4SWJ seq=14 turn=3 seat=0 cmq7d7b5n00txwi74iqclr198-after-0-s13-p0
+STANCE_STATE seq=15 ali=sting bruce=none
+STANCE seq=15 seat=0 float -> sting
+COMBAT 15 cancelled attacker=False defender=False [('REVEALED_CARD_CHOICE', 'CHOICE', 'Stronger than the skill', None, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 15 f-0-hero 3 0 3 True
+NP4SWJ seq=15 turn=3 seat=0 begin maneuver
+NP4SWJ seq=16 turn=3 seat=0 Muhammad Ali -> M23
+NP4SWJ seq=17 turn=4 seat=1 Bruce Lee: Momentous Shift against Muhammad Ali
+NP4SWJ seq=18 turn=4 seat=0 defend with Close and clinch
+NP4SWJ seq=20 turn=4 seat=0 cmq7d7b5g00tjwi74ff3aiiqb-immediately-0-p0
+COMBAT 21 cancelled attacker=False defender=False [('PLACE', 'CHOICE', 'Close and clinch', None, []), ('IMMOBILIZE', 'APPLIED', 'Close and clinch', None, ['f-1-hero', 'f-0-hero'])]
+COMBAT_VALUES 21 f-1-hero 3 3 0 False
+NP4SWJ seq=21 turn=4 seat=1 Bruce Lee: Feint against Muhammad Ali
+NP4SWJ seq=21 turn=4 seat=1 Bruce Lee: Feint against Muhammad Ali
+NP4SWJ seq=22 turn=4 seat=0 defend with Hard to be humble
+COMBAT 24 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 24 f-1-hero 2 2 0 False
+ALI ATTACK seq=24 stance=sting distance=1 card=The greatest printed=4
+NP4SWJ seq=24 turn=5 seat=0 Muhammad Ali: The greatest against Bruce Lee
+NP4SWJ seq=25 turn=5 seat=1 no defense
+STANCE_STATE seq=26 ali=float bruce=none
+STANCE seq=26 seat=0 sting -> float
+COMBAT 26 cancelled attacker=False defender=False [('GAIN_ACTION', 'APPLIED', 'The greatest', 2, [])]
+COMBAT_VALUES 26 f-0-hero 6 0 6 True
+ALI ATTACK seq=26 stance=float distance=1 card=Stick and move printed=2
+NP4SWJ seq=26 turn=5 seat=0 Muhammad Ali: Stick and move against Bruce Lee
+NP4SWJ seq=27 turn=5 seat=1 defend with Be Like Water
+NP4SWJ seq=29 turn=5 seat=0 cmq7d7b5e00tfwi747al1cvmq-after-1-s28-p0
+COMBAT 30 cancelled attacker=False defender=False [('SET_OPPONENT_CARD_VALUE', 'APPLIED', 'Stick and move', 3, []), ('REVEALED_CARD_CHOICE', 'APPLIED', 'Be Like Water', 0, ['cmq7d4b5s000lwi2085yo8l01']), ('DAMAGE', 'CHOICE', 'Stick and move', 1, ['f-1-hero'])]
+COMBAT_VALUES 30 f-0-hero 2 3 0 False
+ALI ATTACK seq=30 stance=float distance=1 card=Fancy footwork printed=1
+NP4SWJ seq=30 turn=5 seat=0 Muhammad Ali: Fancy footwork against Bruce Lee
+ALI ATTACK seq=30 stance=float distance=1 card=Fancy footwork printed=1
+NP4SWJ seq=30 turn=5 seat=0 Muhammad Ali: Fancy footwork against Bruce Lee
+NP4SWJ seq=31 turn=5 seat=1 no defense
+NP4SWJ seq=32 turn=5 seat=0 cmq7d7b5i00tnwi74bkgvwgfe-immediately-0-p0
+STANCE_STATE seq=33 ali=sting bruce=none
+STANCE seq=33 seat=0 float -> sting
+COMBAT 33 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Fancy footwork', None, ['f-0-hero'])]
+COMBAT_VALUES 33 f-0-hero 1 0 1 True
+NP4SWJ seq=33 turn=5 seat=0 begin maneuver
+NP4SWJ seq=34 turn=5 seat=0 draw without moving
+NP4SWJ seq=35 turn=6 seat=1 begin maneuver
+NP4SWJ seq=36 turn=6 seat=1 draw without moving
+NP4SWJ seq=37 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+NP4SWJ seq=38 turn=6 seat=0 defend with Hard to be humble
+COMBAT 40 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 40 f-1-hero 2 2 0 False
+NP4SWJ seq=40 turn=6 seat=1 ability-bruce-lee-move-39-p0
+NP4SWJ seq=41 turn=7 seat=0 begin maneuver
+NP4SWJ seq=42 turn=7 seat=0 draw without moving
+NP4SWJ seq=43 turn=7 seat=0 begin maneuver
+NP4SWJ seq=44 turn=7 seat=0 draw without moving
+NP4SWJ seq=45 turn=8 seat=1 begin maneuver
+NP4SWJ seq=46 turn=8 seat=1 draw without moving
+NP4SWJ seq=47 turn=8 seat=1 Bruce Lee: Skirmish against Muhammad Ali
+NP4SWJ seq=48 turn=8 seat=0 no defense
+NP4SWJ seq=49 turn=8 seat=1 cmq7d7apd008xwi7476faqd4n-after-0-p0
+COMBAT 50 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-1-hero', 'f-0-hero'])]
+COMBAT_VALUES 50 f-1-hero 4 0 4 True
+NP4SWJ seq=50 turn=8 seat=1 ability-bruce-lee-move-49-p0
+NP4SWJ seq=51 turn=9 seat=0 begin maneuver
+NP4SWJ seq=52 turn=9 seat=0 Muhammad Ali -> M24
+ALI ATTACK seq=53 stance=sting distance=1 card=Champion of the world printed=4
+NP4SWJ seq=53 turn=9 seat=0 Muhammad Ali: Champion of the world against Bruce Lee
+NP4SWJ seq=54 turn=9 seat=1 no defense
+FINAL FINISHED cmwzlzk2x0001l44mwt0zmv30 turn=9 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL_STATE turn=9 winner=Muhammad Ali Ali=11 Bruce=0 AliStance=sting BruceStance=none

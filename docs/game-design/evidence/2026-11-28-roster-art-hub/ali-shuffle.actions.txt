@@ -1,0 +1,127 @@
+ROOM rosterhub-ali-shuffle KGHB3Z
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Muhammad Ali', True], ['Bruce Lee', True]]}
+STANCE_STATE seq=1 ali=float(default) bruce=none
+STANCE seq=1 seat=0 start -> float
+KGHB3Z seq=1 turn=1 seat=0 begin maneuver
+KGHB3Z seq=2 turn=1 seat=0 Muhammad Ali -> M25
+KGHB3Z seq=3 turn=1 seat=0 begin maneuver
+KGHB3Z seq=4 turn=1 seat=0 Muhammad Ali -> M26
+KGHB3Z seq=5 turn=2 seat=1 begin maneuver
+KGHB3Z seq=6 turn=2 seat=1 draw without moving
+KGHB3Z seq=7 turn=2 seat=1 begin maneuver
+KGHB3Z seq=8 turn=2 seat=1 draw without moving
+KGHB3Z seq=9 turn=2 seat=1 ability-bruce-lee-move-9-p0
+ALI ATTACK seq=10 stance=float distance=1 card=Jab printed=1
+KGHB3Z seq=10 turn=3 seat=0 Muhammad Ali: Jab against Bruce Lee
+KGHB3Z seq=11 turn=3 seat=1 no defense
+KGHB3Z seq=12 turn=3 seat=0 cmq7d7b5c00tbwi74s3jjgdq3-after-2-p0
+STANCE_STATE seq=13 ali=sting bruce=none
+STANCE seq=13 seat=0 float -> sting
+COMBAT 13 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Jab', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jab', 1, []), ('MOVE', 'CHOICE', 'Jab', None, [])]
+COMBAT_VALUES 13 f-0-hero 1 0 1 True
+ALI ATTACK seq=13 stance=sting distance=1 card=Ali Shuffle printed=2
+KGHB3Z seq=13 turn=3 seat=0 Muhammad Ali: Ali Shuffle against Bruce Lee
+KGHB3Z seq=14 turn=3 seat=1 no defense
+REVEAL SHUFFLE_NON_SCHEME_FROM_DISCARD ['Jab']
+KGHB3Z seq=15 turn=3 seat=0 cmq7d7b5f00thwi740rvpxrlo-after-1-s14-p0
+STANCE_STATE seq=16 ali=float bruce=none
+STANCE seq=16 seat=0 sting -> float
+COMBAT 16 cancelled attacker=False defender=False [('REVEALED_CARD_CHOICE', 'CHOICE', 'Ali Shuffle', None, ['cmq7d4b3z000ewi205ca0fphl'])]
+COMBAT_VALUES 16 f-0-hero 4 0 4 True
+ALI ATTACK seq=16 stance=float distance=1 card=Champion of the world printed=4
+KGHB3Z seq=16 turn=3 seat=0 Muhammad Ali: Champion of the world against Bruce Lee
+KGHB3Z seq=17 turn=3 seat=1 defend with Skirmish
+KGHB3Z seq=19 turn=3 seat=1 cmq7d7apd008xwi7476faqd4n-after-0-p0
+KGHB3Z seq=20 turn=3 seat=0 cmq7d7b5m00tvwi74k7ptd9ng-after-0-p0
+COMBAT 21 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-0-hero', 'f-1-hero']), ('MOVE', 'CHOICE', 'Champion of the world', None, ['f-0-hero', 'f-1-hero']), ('DRAW_CARD', 'APPLIED', 'Champion of the world', 1, ['cmq7d4b3z000ewi205ca0fphl'])]
+COMBAT_VALUES 21 f-0-hero 4 4 0 False
+KGHB3Z seq=21 turn=4 seat=1 scheme Nunchaku
+KGHB3Z seq=21 turn=4 seat=1 scheme Nunchaku
+KGHB3Z seq=22 turn=4 seat=1 scheme Nunchaku
+KGHB3Z seq=23 turn=4 seat=1 begin maneuver
+KGHB3Z seq=24 turn=4 seat=1 Bruce Lee -> M26
+KGHB3Z seq=25 turn=4 seat=1 Bruce Lee: Little Dragon against Muhammad Ali
+KGHB3Z seq=26 turn=4 seat=0 defend with Rope-a-dope
+COMBAT 28 cancelled attacker=False defender=False [('HEAL', 'APPLIED', 'Rope-a-dope', 3, ['f-0-hero']), ('DRAW_CARD', 'APPLIED', 'Little Dragon', 2, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 28 f-1-hero 4 2 2 True
+KGHB3Z seq=28 turn=4 seat=1 ability-bruce-lee-move-27-p0
+ALI ATTACK seq=29 stance=float distance=1 card=Stronger than the skill printed=3
+KGHB3Z seq=29 turn=5 seat=0 Muhammad Ali: Stronger than the skill against Bruce Lee
+KGHB3Z seq=30 turn=5 seat=1 defend with Taste of Blood
+REVEAL INSPECT_OPPONENT_HAND ['Regroup', 'Feint', 'Feint', 'Jeet Kune Do: Downward Side Kick', 'Momentous Shift']
+KGHB3Z seq=32 turn=5 seat=0 cmq7d7b5n00txwi74iqclr198-after-1-s31-p0
+COMBAT 33 cancelled attacker=False defender=False [('REVEALED_CARD_CHOICE', 'CHOICE', 'Stronger than the skill', None, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 33 f-0-hero 3 3 0 False
+ALI ATTACK seq=33 stance=float distance=1 card=Close and clinch printed=3
+KGHB3Z seq=33 turn=5 seat=0 Muhammad Ali: Close and clinch against Bruce Lee
+ALI ATTACK seq=33 stance=float distance=1 card=Close and clinch printed=3
+KGHB3Z seq=33 turn=5 seat=0 Muhammad Ali: Close and clinch against Bruce Lee
+KGHB3Z seq=34 turn=5 seat=1 defend with Momentous Shift
+KGHB3Z seq=36 turn=5 seat=0 cmq7d7b5g00tjwi74ff3aiiqb-immediately-0-p0
+COMBAT 37 cancelled attacker=False defender=False [('PLACE', 'CHOICE', 'Close and clinch', None, []), ('IMMOBILIZE', 'APPLIED', 'Close and clinch', None, ['f-0-hero', 'f-1-hero'])]
+COMBAT_VALUES 37 f-0-hero 3 3 0 False
+KGHB3Z seq=37 turn=6 seat=1 Bruce Lee: Jeet Kune Do: Downward Side Kick against Muhammad Ali
+KGHB3Z seq=37 turn=6 seat=1 Bruce Lee: Jeet Kune Do: Downward Side Kick against Muhammad Ali
+KGHB3Z seq=38 turn=6 seat=0 defend with Hard to be humble
+REVEAL INSPECT_OPPONENT_HAND ['Regroup', 'Feint', 'Feint']
+KGHB3Z seq=40 turn=6 seat=0 cmq7d7b5j00tpwi74y7gr10im-during-0-s39-p0
+KGHB3Z seq=41 turn=6 seat=0 cmq7d7b5j00tpwi74y7gr10im-after-1-p0
+COMBAT 42 cancelled attacker=False defender=False [('REVEALED_CARD_CHOICE', 'CHOICE', 'Hard to be humble', None, ['cmq7d4b5s000lwi2085yo8l01']), ('MOVE', 'CHOICE', 'Hard to be humble', None, ['f-0-hero']), ('DISCARD', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Downward Side Kick', 1, [])]
+COMBAT_VALUES 42 f-1-hero 3 2 1 True
+KGHB3Z seq=42 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+KGHB3Z seq=42 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+KGHB3Z seq=43 turn=6 seat=0 no defense
+COMBAT 44 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 44 f-1-hero 2 0 2 True
+KGHB3Z seq=44 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+KGHB3Z seq=45 turn=6 seat=0 no defense
+COMBAT 46 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 46 f-1-hero 2 0 2 True
+KGHB3Z seq=46 turn=6 seat=1 ability-bruce-lee-move-45-p0
+KGHB3Z seq=47 turn=7 seat=0 begin maneuver
+KGHB3Z seq=48 turn=7 seat=0 draw without moving
+ALI ATTACK seq=49 stance=float distance=1 card=Stronger than the skill printed=3
+KGHB3Z seq=49 turn=7 seat=0 Muhammad Ali: Stronger than the skill against Bruce Lee
+KGHB3Z seq=50 turn=7 seat=1 defend with Regroup
+REVEAL SHUFFLE_FROM_OPPONENT_HAND ['Jeet Kune Do: Corkscrew Finger Jab']
+KGHB3Z seq=52 turn=7 seat=0 cmq7d7b5n00txwi74iqclr198-after-0-s51-p0
+STANCE_STATE seq=53 ali=sting bruce=none
+STANCE seq=53 seat=0 float -> sting
+COMBAT 53 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Regroup', 1, ['cmq7d4b5s000lwi2085yo8l01']), ('REVEALED_CARD_CHOICE', 'CHOICE', 'Stronger than the skill', None, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 53 f-0-hero 3 1 2 True
+KGHB3Z seq=53 turn=8 seat=1 begin maneuver
+KGHB3Z seq=54 turn=8 seat=1 draw without moving
+KGHB3Z seq=55 turn=8 seat=1 Bruce Lee: Regroup against Muhammad Ali
+KGHB3Z seq=56 turn=8 seat=0 no defense
+COMBAT 57 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Regroup', 2, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 57 f-1-hero 1 0 1 True
+KGHB3Z seq=57 turn=8 seat=1 ability-bruce-lee-move-56-p0
+KGHB3Z seq=58 turn=9 seat=0 begin maneuver
+KGHB3Z seq=59 turn=9 seat=0 draw without moving
+ALI ATTACK seq=60 stance=sting distance=1 card=Champion of the world printed=4
+KGHB3Z seq=60 turn=9 seat=0 Muhammad Ali: Champion of the world against Bruce Lee
+KGHB3Z seq=61 turn=9 seat=1 no defense
+KGHB3Z seq=62 turn=9 seat=0 cmq7d7b5m00tvwi74k7ptd9ng-after-0-p0
+STANCE_STATE seq=63 ali=float bruce=none
+STANCE seq=63 seat=0 sting -> float
+COMBAT 63 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Champion of the world', None, ['f-0-hero', 'f-1-hero'])]
+COMBAT_VALUES 63 f-0-hero 6 0 6 True
+KGHB3Z seq=63 turn=10 seat=1 Bruce Lee: Momentous Shift against Muhammad Ali
+KGHB3Z seq=64 turn=10 seat=0 no defense
+COMBAT 65 cancelled attacker=False defender=False []
+COMBAT_VALUES 65 f-1-hero 3 0 3 True
+KGHB3Z seq=65 turn=10 seat=1 Bruce Lee: Little Dragon against Muhammad Ali
+KGHB3Z seq=66 turn=10 seat=0 no defense
+COMBAT 67 cancelled attacker=False defender=False [('SET_VALUE', 'APPLIED', 'Little Dragon', 6, []), ('DRAW_CARD', 'APPLIED', 'Little Dragon', 2, ['cmq7d4b5s000lwi2085yo8l01'])]
+COMBAT_VALUES 67 f-1-hero 6 0 6 True
+KGHB3Z seq=67 turn=10 seat=1 ability-bruce-lee-move-66-p0
+KGHB3Z seq=68 turn=11 seat=0 begin maneuver
+KGHB3Z seq=69 turn=11 seat=0 draw without moving
+KGHB3Z seq=70 turn=11 seat=0 begin maneuver
+KGHB3Z seq=71 turn=11 seat=0 draw without moving
+KGHB3Z seq=72 turn=12 seat=1 Bruce Lee: Jeet Kune Do: Short Lead Hook against Muhammad Ali
+KGHB3Z seq=73 turn=12 seat=0 defend with Hard to be humble
+REVEAL INSPECT_OPPONENT_HAND ['Jeet Kune Do: High Straight Lead']
+KGHB3Z seq=75 turn=12 seat=0 cmq7d7b5j00tpwi74y7gr10im-during-0-s74-p0
+FINAL FINISHED cmwzmlsd70001l44m25tppshe turn=12 winner=cmq7d4b5s000lwi2085yo8l01
+Prisma read-only snapshot seq=20: selected Jab cmq7d7b5c00tbwi74s3jjgdq3::0 is in drawPile with isVisible=false; Ali Shuffle cmq7d7b5f00thwi740rvpxrlo::0 is in the discard pile.

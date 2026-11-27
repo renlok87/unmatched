@@ -21,6 +21,11 @@ QUALITY_REFERENCE:
   - art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png
   - art/imagegen/hero-quality-v1/king-arthur/
 ASSET_DIR: art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001
+GAMEPLAY_SOURCE_RIGHTS:
+  confirmed_on: "2026-11-28"
+  confirmed_by: user
+  source: "20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx"
+  scope: "Игровой импорт в Unreal и локальная интеграция в fix/admin-panel."
 decided_by: delegated (ВР-реестр 2026-10-06)
 NOTES: ростер после MVP вне объёма ВР-18 — запуск по запросу пользователя 2026-10-13 (волна 1a).
 POLY_BUDGET: {figure_tris_max: 45000, base_tris_max: 2500}
@@ -38,7 +43,7 @@ OWNER_HERO_SLUG: null
 WEAPON_BONE: null
 WEAPON_SOCKET_BONE: "hand.R"
 FIGURE_HEIGHT_M: 0.55
-FIGURE_BOUNDS_TOP_M: null           # пишет этап 3 по rig-report.json#bounds_authored_m (F49)
+FIGURE_BOUNDS_TOP_M: 0.550037
 FIGURE_HEIGHT_RANGE_M: [0.52, 0.56]
 IDLE_SECONDS: 2.5
 LUNGE_CONTACT_FRAME: 7
@@ -82,3 +87,18 @@ decided_by_stage0:
   UE_NAMES: "delegated (§7.2)"
   QUALITY_REFERENCE: "delegated (§7.2): ближний бой → king-arthur"
   MOTION_SOURCE: "delegated (ДС-6): образец решает этап 6"
+STAGE6:
+  run: "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2"
+  spec: "build-profiles/muhammad-ali-h2anim.json"
+  clip_cards: "Четыре технических валидатора и четыре отчёта контактов PASS. Движение просмотрено в этой сессии по указанию пользователя."
+STAGE7A:
+  import_run: "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2ld-ue-import"
+  import_profile: "build-profiles/muhammad-ali-h2ld-lookdev-ue-import.json"
+  review: "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2ld-ue-import/review-config.json"
+  evidence: "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/stage7a-20261128"
+  editor: "Изолированный UnrealEditor, слот 1, PID 73544, MCP 8124, -RenderOffScreen -unattended."
+  clip_acceptance: "Idle, LungeAttack, HitReact и DeathSettle прошли проверку импорта, костей, движения и контактов. Независимые оценки не выставлялись по указанию пользователя провести проверку в этой сессии."
+  executor: "Текущая сессия интеграции ростера, 2026-11-28."
+STAGE7B:
+  window: "2026-11-28, de010 и de011 применены только к MuhammadAli. Contact на кадре 7, два командных MIC растворения, общий мастер использован из проекта."
+  evidence: "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/stage7a-20261128"

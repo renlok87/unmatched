@@ -1,0 +1,1382 @@
+{
+  "assets": [
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+    "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli"
+  ],
+  "backend": {
+    "backend": "mcp",
+    "client": "ue_live.py",
+    "endpoint": "127.0.0.1:8124/mcp"
+  },
+  "candidate_logic": "ue-candidate/7",
+  "checks": {
+    "asset_classes": {
+      "expected": {
+        "base": "StaticMesh",
+        "base_instance": "MaterialInstanceConstant",
+        "extra:MI_MuhammadAli_H2LD_DebugClass": "MaterialInstanceConstant",
+        "extra:MI_MuhammadAli_H2LD_Neutral": "MaterialInstanceConstant",
+        "figure_instance": "MaterialInstanceConstant",
+        "skeletal": "SkeletalMesh",
+        "team:base:P1": "MaterialInstanceConstant",
+        "team:base:P2": "MaterialInstanceConstant",
+        "team:figure:P1": "MaterialInstanceConstant",
+        "team:figure:P2": "MaterialInstanceConstant",
+        "texture:BC": "Texture2D",
+        "texture:Edge": "Texture2D",
+        "texture:LUT": "Texture2D",
+        "texture:MatID": "Texture2D",
+        "texture:N": "Texture2D",
+        "texture:ORM": "Texture2D",
+        "texture:TeamAccent": "Texture2D"
+      },
+      "measured": {
+        "base": "StaticMesh",
+        "base_instance": "MaterialInstanceConstant",
+        "extra:MI_MuhammadAli_H2LD_DebugClass": "MaterialInstanceConstant",
+        "extra:MI_MuhammadAli_H2LD_Neutral": "MaterialInstanceConstant",
+        "figure_instance": "MaterialInstanceConstant",
+        "skeletal": "SkeletalMesh",
+        "team:base:P1": "MaterialInstanceConstant",
+        "team:base:P2": "MaterialInstanceConstant",
+        "team:figure:P1": "MaterialInstanceConstant",
+        "team:figure:P2": "MaterialInstanceConstant",
+        "texture:BC": "Texture2D",
+        "texture:Edge": "Texture2D",
+        "texture:LUT": "Texture2D",
+        "texture:MatID": "Texture2D",
+        "texture:N": "Texture2D",
+        "texture:ORM": "Texture2D",
+        "texture:TeamAccent": "Texture2D"
+      },
+      "passed": true
+    },
+    "assets_exactly_as_planned": {
+      "expected": [
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli"
+      ],
+      "measured": [
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+        "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli"
+      ],
+      "note": "no stale assets, no extra imports",
+      "passed": true
+    },
+    "assets_saved": {
+      "measured": {
+        "dirty": {
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent": false,
+          "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli": false
+        },
+        "save_assets": true
+      },
+      "passed": true
+    },
+    "base_footprint_pivot": {
+      "expected": {
+        "max": [
+          15.0055,
+          15.004500000000002,
+          5.992
+        ],
+        "min": [
+          -15.0055,
+          -15.004500000000002,
+          0
+        ]
+      },
+      "measured": {
+        "max": [
+          15.0079,
+          15.0012,
+          5.9919
+        ],
+        "min": [
+          -15.0034,
+          -15.0082,
+          -0.0006
+        ],
+        "slots": {
+          "M_MuhammadAli_H2_Atlas": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1"
+        },
+        "triangles_lod0": 1390,
+        "vertices_lod0": 1351
+      },
+      "passed": true
+    },
+    "base_material_slot": {
+      "expected": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+      "measured": {
+        "M_MuhammadAli_H2_Atlas": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1"
+      },
+      "passed": true
+    },
+    "base_triangles": {
+      "expected": {
+        "max": 1390,
+        "min": 1389
+      },
+      "measured": 1390,
+      "note": "UE may remove up to 1 near-degenerate slivers (area < 0.0001 cm2)",
+      "passed": true
+    },
+    "base_vertex_colors_imported_for_mask": {
+      "expected": "Replace",
+      "measured": "Replace",
+      "note": "the vertex-mask base material reads the base's vertex colours (AssetImportData of the base)",
+      "passed": true
+    },
+    "bone0_is_armature_object_node": {
+      "expected": {
+        "bone0": "SKEL_UM_Humanoid",
+        "total": 17
+      },
+      "measured": {
+        "bone0": "SKEL_UM_Humanoid",
+        "bones_in_order": [
+          "SKEL_UM_Humanoid",
+          "root",
+          "hips",
+          "spine",
+          "head",
+          "arm_upper_L",
+          "arm_lower_L",
+          "hand_L",
+          "arm_upper_R",
+          "arm_lower_R",
+          "hand_R",
+          "leg_upper_L",
+          "leg_lower_L",
+          "foot_L",
+          "leg_upper_R",
+          "leg_lower_R",
+          "foot_R"
+        ],
+        "count": 17,
+        "extra_bones": [
+          "SKEL_UM_Humanoid"
+        ],
+        "root_parent": "SKEL_UM_Humanoid"
+      },
+      "note": "legacy FBX importer turns the Blender armature object into bone 0 (same as /Game/ART004 and v2 imports); root motion is read from this bone (ue-pipeline-traps)",
+      "passed": true
+    },
+    "bones_profile_17_present_with_hierarchy": {
+      "expected": 16,
+      "measured": {
+        "hierarchy_ok": true,
+        "profile_bones_found": 16
+      },
+      "passed": true
+    },
+    "figure_height_as_profile": {
+      "expected": 55.00000000000001,
+      "measured": {
+        "build_figure_top_uu": 55.0,
+        "build_skeletal_top_uu": 55.004,
+        "profile_figure_height_uu": 55.00000000000001,
+        "top_part": "tripo_part_2",
+        "ue_skeletal_top_uu": 55.0037
+      },
+      "note": "figure top (profile scale.top_part tripo_part_2; whole-figure flow: the skeletal top) = scale.figure_height_m",
+      "passed": true
+    },
+    "front_axis_as_fbx_preset": {
+      "expected": "+X",
+      "measured": {
+        "authored_front_minus_y_becomes": "+X"
+      },
+      "note": "UM_FBX_v1 orientation and the H2LD read-back report.",
+      "passed": true
+    },
+    "import_legacy_fbx_factory": {
+      "expected": {
+        "asset_import_data_class": "Fbx*ImportData",
+        "factory": "FbxFactory"
+      },
+      "measured": {
+        "base": {
+          "asset_import_data": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base.SM_MuhammadAli_H2LD_Base:FbxStaticMeshImportData_0",
+          "asset_import_data_class": "FbxStaticMeshImportData",
+          "factory": "FbxFactory",
+          "nanite_enabled": false,
+          "normal_import_method": "FBXNIM_ImportNormals",
+          "vertex_color_import_option": "Replace"
+        },
+        "skeletal": {
+          "asset_import_data": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD.SK_MuhammadAli_H2LD:FbxSkeletalMeshImportData_0",
+          "asset_import_data_class": "FbxSkeletalMeshImportData",
+          "factory": "FbxFactory",
+          "nanite_enabled": false,
+          "normal_import_method": "FBXNIM_ImportNormals",
+          "vertex_color_import_option": "Replace"
+        }
+      },
+      "note": "explicit task.factory = FbxFactory: AssetTools does not route to Interchange (memo, importer topic)",
+      "passed": true
+    },
+    "nanite_disabled": {
+      "expected": false,
+      "measured": {
+        "base": false,
+        "skeletal": false
+      },
+      "note": "nanite == false (engine gate: Nanite not enabled, D-07); skeletal read from NaniteSettings.bEnabled",
+      "passed": true
+    },
+    "no_numbered_duplicates": {
+      "measured": [],
+      "passed": true
+    },
+    "normal_import_method": {
+      "expected": "FBXNIM_ImportNormals",
+      "measured": {
+        "base": "FBXNIM_ImportNormals",
+        "skeletal": "FBXNIM_ImportNormals"
+      },
+      "note": "UM_FBX_v1 FBX carry normals, no tangents (use_tspace off): ImportNormals + MikkTSpace tangents in UE",
+      "passed": true
+    },
+    "skeletal_bounds_equal_um_fbx_v1_prediction": {
+      "expected": {
+        "max": [
+          9.291,
+          11.084,
+          55.004
+        ],
+        "min": [
+          -5.726,
+          -10.524,
+          5.725
+        ]
+      },
+      "measured": {
+        "max": [
+          9.2912,
+          11.0838,
+          55.0037
+        ],
+        "min": [
+          -5.7263,
+          -10.5245,
+          5.7252
+        ]
+      },
+      "note": "build report: export-frame bounds mapped as UE (x, -y, z) (ART-001); tolerance 0.05 uu",
+      "passed": true
+    },
+    "skeletal_bounds_match_build_front_unambiguous": {
+      "measured": {
+        "fronts": [
+          "+X"
+        ],
+        "maps": [
+          {
+            "blender_front_minus_y_becomes": "+X",
+            "map": "ue(x,y)=(+0x-1y, -1x+0y)",
+            "max_error_uu": 0.0005
+          }
+        ]
+      },
+      "note": "authored Blender bounds from the build report (cm, front -Y) mapped onto UE bounds, tolerance 0.05 uu. A figure symmetric left/right within the tolerance (Harpy's wings) matches a map and its mirror; bounds cannot tell them apart, but every matching map must send the front to one axis",
+      "passed": true
+    },
+    "skeletal_lod_count": {
+      "expected": 1,
+      "measured": {
+        "geometry_script_lods": 1,
+        "mcp_get_lod_count": 1
+      },
+      "note": "the FBX carries LOD0 only; no LODs are generated at import (proposal: LODs are a later decision)",
+      "passed": true
+    },
+    "skeletal_material_slots": {
+      "expected": {
+        "material": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+        "slots": [
+          "M_MuhammadAli_H2_Atlas"
+        ]
+      },
+      "measured": {
+        "assigned": {
+          "M_MuhammadAli_H2_Atlas": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1"
+        },
+        "slots": [
+          "M_MuhammadAli_H2_Atlas"
+        ]
+      },
+      "passed": true
+    },
+    "skeletal_top_as_build": {
+      "expected": 55.004,
+      "measured": {
+        "build_figure_top_uu": 55.0,
+        "build_skeletal_top_uu": 55.004,
+        "profile_figure_height_uu": 55.00000000000001,
+        "top_part": "tripo_part_2",
+        "ue_skeletal_top_uu": 55.0037
+      },
+      "note": "UE bounds top = highest skeletal vertex of the build (body and weapon), tolerance 0.05 uu",
+      "passed": true
+    },
+    "skeletal_triangles_lod0_as_build": {
+      "expected": {
+        "max": 37064,
+        "meshes": [
+          "SK_MuhammadAli_H2_Body"
+        ],
+        "min": 37059
+      },
+      "measured": 37064,
+      "note": "Blender round trip 37064 (SK_MuhammadAli_H2_Body); UE's mesh build may drop the near-degenerate slivers the build counted",
+      "passed": true
+    },
+    "skeleton_is_canonical_target": {
+      "expected": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+      "measured": {
+        "owned_by_run": false,
+        "planned": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+        "read_back": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton"
+      },
+      "note": "0.8.0: the mesh is imported onto the existing canonical skeleton (ue.target_skeleton); no <asset>_Skeleton is created, the skeleton is not owned (a reimport never deletes it)",
+      "passed": true
+    },
+    "sockets_weapon_head": {
+      "expected": {
+        "Head": {
+          "bone": "head",
+          "location_uu": [
+            0.062,
+            -3.001,
+            0.499
+          ],
+          "name": "Head",
+          "offset_blender_bone_local_uu": null,
+          "source": "build prediction",
+          "target_ue_component_uu": [
+            0.5,
+            0.6,
+            51.0
+          ],
+          "ue_bone": "head"
+        },
+        "Weapon": {
+          "bone": "hand.R",
+          "location_uu": [
+            1.358,
+            -6.145,
+            1.288
+          ],
+          "name": "Weapon",
+          "offset_blender_bone_local_uu": null,
+          "source": "build prediction",
+          "target_ue_component_uu": [
+            9.2,
+            4.3,
+            43.7
+          ],
+          "ue_bone": "hand_R"
+        }
+      },
+      "measured": {
+        "Head": {
+          "bone": "head",
+          "transform": {
+            "location": {
+              "x": 0.062,
+              "y": -3.001,
+              "z": 0.499
+            },
+            "rotation": {
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        },
+        "Weapon": {
+          "bone": "hand_R",
+          "transform": {
+            "location": {
+              "x": 1.358,
+              "y": -6.145,
+              "z": 1.288
+            },
+            "rotation": {
+              "pitch": 0,
+              "roll": 0,
+              "yaw": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            }
+          }
+        }
+      },
+      "note": "location per socket: profile location_uu, else the build's UE bone-space prediction (sockets[].location_uu_for_ue); world placement against target_ue_component_uu needs a live frame",
+      "passed": true
+    },
+    "textures_size_colour_space_compression": {
+      "expected": {
+        "BC": {
+          "CompressionSettings": "TC_Default",
+          "SRGB": true,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Edge": {
+          "CompressionSettings": "TC_Grayscale",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "LUT": {
+          "CompressionSettings": "TC_HDR",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "MatID": {
+          "CompressionSettings": "TC_Grayscale",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "N": {
+          "CompressionSettings": "TC_Normalmap",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "ORM": {
+          "CompressionSettings": "TC_Masks",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "TeamAccent": {
+          "CompressionSettings": "TC_Grayscale",
+          "SRGB": false,
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      },
+      "measured": {
+        "BC": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Default",
+            "SRGB": true,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "Edge": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Grayscale",
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "LUT": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_HDR",
+            "Filter": "TF_Nearest",
+            "MipGenSettings": "TMGS_NoMipmaps",
+            "NeverStream": true,
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            16,
+            16
+          ]
+        },
+        "MatID": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Grayscale",
+            "Filter": "TF_Nearest",
+            "MipGenSettings": "TMGS_NoMipmaps",
+            "NeverStream": true,
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "N": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Normalmap",
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "ORM": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Masks",
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        },
+        "TeamAccent": {
+          "ok": true,
+          "properties": {
+            "CompressionSettings": "TC_Grayscale",
+            "SRGB": false,
+            "bFlipGreenChannel": false
+          },
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      },
+      "passed": true
+    },
+    "um_instances_parent_textures_values": {
+      "measured": {
+        "base_instance": {
+          "ok": true,
+          "parent": "/Game/UM/Materials/M_UM_BaseMarker"
+        },
+        "extra:MI_MuhammadAli_H2LD_DebugClass": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD"
+        },
+        "extra:MI_MuhammadAli_H2LD_Neutral": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD"
+        },
+        "figure_instance": {
+          "ok": true,
+          "parent": "/Game/UM/Materials/v2/M_UM_Figure_v2"
+        },
+        "team:base:P1": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base"
+        },
+        "team:base:P2": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base"
+        },
+        "team:figure:P1": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD"
+        },
+        "team:figure:P2": {
+          "ok": true,
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD"
+        }
+      },
+      "note": "figure MI -> /Game/UM/Materials/v2/M_UM_Figure_v2, base MI -> /Game/UM/Materials/M_UM_BaseMarker, team MIs -> their asset MI; TeamColor = FLinearColor::FromSRGBColor of the profile hex (AD-OPEN-39 rule), +-1e-4",
+      "passed": true
+    },
+    "um_masters_current": {
+      "measured": {
+        "base_marker": {
+          "asset": "/Game/UM/Materials/M_UM_BaseMarker",
+          "graph_signature_planned": "8761f76dcf30beceff0ff939040c48c47d193cd77cf80451fd350c3235e56a20",
+          "missing_parameters": [],
+          "ok": true,
+          "properties": {
+            "BlendMode": "BLEND_Opaque",
+            "ShadingModel": "MSM_DefaultLit",
+            "TwoSided": false
+          },
+          "wpo": null
+        },
+        "figure": {
+          "asset": "/Game/UM/Materials/v2/M_UM_Figure_v2",
+          "graph_signature_planned": "41a94af42ed5915dfaecf348fb7d6cc1f8ee245b27f8d02d8013d5fe1b0ba24a",
+          "missing_parameters": [],
+          "ok": true,
+          "properties": {
+            "BlendMode": "BLEND_Opaque",
+            "ShadingModel": "MSM_FromMaterialExpression",
+            "TwoSided": false
+          },
+          "wpo": null
+        }
+      },
+      "note": "parameters of art/um-materials/um-masters.json present, Opaque, one-sided, no World Position Offset (graph node by node: um_masters.py verify)",
+      "passed": true
+    },
+    "uv_channels_as_profile": {
+      "expected": {
+        "base_generate_lightmap_uvs": false,
+        "uv_channels": 2
+      },
+      "measured": {
+        "base_build_generate_lightmap_uvs": false,
+        "base_uv_channels_lod0": 2,
+        "base_uv_error": null,
+        "skeletal_lods_uv_sets": [
+          2
+        ],
+        "skeletal_uv_error": null
+      },
+      "note": "UV0 atlas + UV1 in metres; the base must not generate lightmap UVs into UV1",
+      "passed": true
+    }
+  },
+  "comparison_with_proposals_not_budgets": {
+    "base_uu": {
+      "measured": [
+        30.011,
+        30.009,
+        5.992
+      ],
+      "proposed_diameter": 30,
+      "proposed_height": 6
+    },
+    "height_uu": {
+      "measured_figure_top": 55.0,
+      "measured_skeletal_top": 55.004,
+      "proposed": [
+        52,
+        56
+      ],
+      "within": true
+    },
+    "hero_triangles": {
+      "measured_skeletal": 37064,
+      "measured_with_base": 38454,
+      "proposed": [
+        30000,
+        45000
+      ],
+      "proposed_key": "hero_triangles",
+      "within": true
+    },
+    "material_slots": {
+      "measured_base": 1,
+      "measured_skeletal": 1,
+      "proposed_max": 2,
+      "within": true
+    },
+    "source": "GD-058 final (asset-card POLY_BUDGET: figure <= 45 000 tris, base <= 2 500), FIGURE_HEIGHT_RANGE_M [0.52, 0.56]; comparison only",
+    "texture_px": {
+      "measured": 2048,
+      "proposed": 2048
+    }
+  },
+  "destination": {
+    "assets": {
+      "base": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base",
+      "base_instance": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+      "extra:MI_MuhammadAli_H2LD_DebugClass": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+      "extra:MI_MuhammadAli_H2LD_Neutral": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+      "figure_instance": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+      "skeletal": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD",
+      "team:base:P1": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+      "team:base:P2": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+      "team:figure:P1": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+      "team:figure:P2": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+      "texture:BC": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+      "texture:Edge": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+      "texture:LUT": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli",
+      "texture:MatID": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+      "texture:N": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+      "texture:ORM": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+      "texture:TeamAccent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent"
+    },
+    "folder": "/Game/PipelineCandidates/MuhammadAli/H2LD"
+  },
+  "inputs": {
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/rig-report.json": "a71ed8afc08892f732aaa79c14dc483f417aa6b66e95a6cb2e6f607c380905e8",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/textures-report.json": "79a34dddae60bd89b9a4388413fcd3aa844ced441b98073a6fddd6cc81b0b6e6",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx": "8b4450842430201c4177e652d6fe3c7d56a513361ed78db29989a3b797c0d1ff",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json": "719d2e72c49d7d4d35fda9f24ad1e3dfe3565d48e3239a30e14161a146586dc7",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-maps-report.json": "8006f1b4d1b07d1d9d79becc41f5706377e07850d0da25ce7e17c988cbd5a763",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/run-manifest.json": "02d0f5f9586cc076ab045b994dbdcf86f154c25aca4a546095b434414d6a6d87",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_BC.png": "226a6ac6952297f48893c8a71ad1bf9ca1bc684b61f9eea97450852f9c6c06be",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_Edge.png": "aec510ee22df0b7dc25fc360ebeacc8755f1ca6004675c84de3aa83e3219add3",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png": "26f5e83a9d83d48e185960184618f3d097ab6d059d28c6251d187c76a3d924df",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_N.png": "39ab75fbdb8b662aa804492dfaf227469ac98b09496d30e5dbb3121824973d7e",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_ORM.png": "592c1b4c82dc4c3a19db936aa27a2be110e708a6d6fff21dbfaa17eae1c52ab7",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_TeamMask.png": "0a0dc71042911f928e2f6f58f721d40d5770e12ad7d07c5bfa10b0a3b0b56d64",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_TeamAccent_2K.png": "c57eca69707fe71b1b4649aa521d675c2ea820bd38b89be780dc5e177a03086f",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_UM_MatLUT_MuhammadAli.dds": "c83cbbc41fa64cce31c9967b0b6b3a5638ffa587506d3efd54a7ff0777ca2696",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c"
+  },
+  "kind": "skeletal-adopt",
+  "logic": "ue-skeletal-adopt/1",
+  "measured": {
+    "axis_mapping": [
+      {
+        "blender_front_minus_y_becomes": "+X",
+        "map": "ue(x,y)=(+0x-1y, -1x+0y)",
+        "max_error_uu": 0.0005
+      }
+    ],
+    "base": {
+      "max": [
+        15.0079,
+        15.0012,
+        5.9919
+      ],
+      "min": [
+        -15.0034,
+        -15.0082,
+        -0.0006
+      ],
+      "slots": {
+        "M_MuhammadAli_H2_Atlas": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1"
+      },
+      "triangles_lod0": 1390,
+      "vertices_lod0": 1351
+    },
+    "fbx_import_log": [
+      "LogFbx: Loading FBX Scene from C:/Users/ren/WebstormProjects/unmached/unmached/art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx",
+      "LogFbx: FBX Scene Loaded Succesfully",
+      "LogFbx: Valid bind pose for Pose (SK_MuhammadAli_H2_Body.001) - SK_MuhammadAli_H2_Body",
+      "LogFbx: Bones digested - 17  Depth of hierarchy - 7",
+      "LogFbx: Loading FBX Scene from C:/Users/ren/WebstormProjects/unmached/unmached/art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx",
+      "LogFbx: FBX Scene Loaded Succesfully"
+    ],
+    "height": {
+      "build_figure_top_uu": 55.0,
+      "build_skeletal_top_uu": 55.004,
+      "profile_figure_height_uu": 55.00000000000001,
+      "top_part": "tripo_part_2",
+      "ue_skeletal_top_uu": 55.0037
+    },
+    "import_contract": {
+      "base": {
+        "asset_import_data": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SM_MuhammadAli_H2LD_Base.SM_MuhammadAli_H2LD_Base:FbxStaticMeshImportData_0",
+        "asset_import_data_class": "FbxStaticMeshImportData",
+        "factory": "FbxFactory",
+        "nanite_enabled": false,
+        "normal_import_method": "FBXNIM_ImportNormals",
+        "vertex_color_import_option": "Replace"
+      },
+      "skeletal": {
+        "asset_import_data": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD.SK_MuhammadAli_H2LD:FbxSkeletalMeshImportData_0",
+        "asset_import_data_class": "FbxSkeletalMeshImportData",
+        "factory": "FbxFactory",
+        "nanite_enabled": false,
+        "normal_import_method": "FBXNIM_ImportNormals",
+        "vertex_color_import_option": "Replace"
+      }
+    },
+    "skeletal_bounds_uu": {
+      "max": [
+        9.2912,
+        11.0838,
+        55.0037
+      ],
+      "min": [
+        -5.7263,
+        -10.5245,
+        5.7252
+      ]
+    },
+    "skeletal_lod0": {
+      "lods": 1,
+      "sections": 1,
+      "triangles": 37064,
+      "vertices": 23586
+    },
+    "skeletal_lods": {
+      "mesh": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD.SK_MuhammadAli_H2LD",
+      "method": "GeometryScript_AssetUtils.copy_mesh_from_skeletal_mesh + get_num_triangle_i_ds",
+      "triangles": [
+        37064
+      ],
+      "uv_sets": [
+        2
+      ],
+      "vertices": [
+        20650
+      ]
+    },
+    "skeleton": {
+      "bone0": "SKEL_UM_Humanoid",
+      "bones_in_order": [
+        "SKEL_UM_Humanoid",
+        "root",
+        "hips",
+        "spine",
+        "head",
+        "arm_upper_L",
+        "arm_lower_L",
+        "hand_L",
+        "arm_upper_R",
+        "arm_lower_R",
+        "hand_R",
+        "leg_upper_L",
+        "leg_lower_L",
+        "foot_L",
+        "leg_upper_R",
+        "leg_lower_R",
+        "foot_R"
+      ],
+      "count": 17,
+      "extra_bones": [
+        "SKEL_UM_Humanoid"
+      ],
+      "root_parent": "SKEL_UM_Humanoid"
+    },
+    "sockets_plan": [
+      {
+        "bone": "hand.R",
+        "location_uu": [
+          1.358,
+          -6.145,
+          1.288
+        ],
+        "name": "Weapon",
+        "offset_blender_bone_local_uu": null,
+        "source": "build prediction",
+        "target_ue_component_uu": [
+          9.2,
+          4.3,
+          43.7
+        ],
+        "ue_bone": "hand_R"
+      },
+      {
+        "bone": "head",
+        "location_uu": [
+          0.062,
+          -3.001,
+          0.499
+        ],
+        "name": "Head",
+        "offset_blender_bone_local_uu": null,
+        "source": "build prediction",
+        "target_ue_component_uu": [
+          0.5,
+          0.6,
+          51.0
+        ],
+        "ue_bone": "head"
+      }
+    ],
+    "target_skeleton": {
+      "owned_by_run": false,
+      "planned": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+      "read_back": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton"
+    },
+    "textures": {
+      "BC": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Default",
+          "SRGB": true,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      "Edge": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Grayscale",
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      "LUT": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_HDR",
+          "Filter": "TF_Nearest",
+          "MipGenSettings": "TMGS_NoMipmaps",
+          "NeverStream": true,
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          16,
+          16
+        ]
+      },
+      "MatID": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Grayscale",
+          "Filter": "TF_Nearest",
+          "MipGenSettings": "TMGS_NoMipmaps",
+          "NeverStream": true,
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      "N": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Normalmap",
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      "ORM": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Masks",
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      },
+      "TeamAccent": {
+        "ok": true,
+        "properties": {
+          "CompressionSettings": "TC_Grayscale",
+          "SRGB": false,
+          "bFlipGreenChannel": false
+        },
+        "size": [
+          2048,
+          2048
+        ]
+      }
+    },
+    "um_instances": {
+      "base_instance": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+          "parent": "/Game/UM/Materials/M_UM_BaseMarker",
+          "scalars": {
+            "SideBandWeight": 0.0,
+            "VertexMaskWeight": 1.0
+          },
+          "switches": {},
+          "textures": {
+            "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+            "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+            "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM"
+          },
+          "vectors": {}
+        },
+        "read_back": {
+          "parent": "/Game/UM/Materials/M_UM_BaseMarker",
+          "scalars": {
+            "SideBandWeight": 0.0,
+            "VertexMaskWeight": 1.0
+          },
+          "switches": {},
+          "textures": {
+            "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+            "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+            "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM"
+          },
+          "vectors": {}
+        }
+      },
+      "extra:MI_MuhammadAli_H2LD_DebugClass": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_DebugClass",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {
+            "DebugView": 1.0
+          },
+          "switches": {},
+          "textures": {},
+          "vectors": {}
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {
+            "DebugView": 1.0
+          },
+          "switches": {},
+          "textures": {},
+          "vectors": {}
+        }
+      },
+      "extra:MI_MuhammadAli_H2LD_Neutral": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Neutral",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {
+            "TeamDye": 0.0
+          },
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {
+            "TeamDye": 0.0
+          },
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "figure_instance": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "parent": "/Game/UM/Materials/v2/M_UM_Figure_v2",
+          "scalars": {
+            "TeamDye": 1.0,
+            "TeamDyeCeiling": 1.125,
+            "TeamDyeGain": 8.625
+          },
+          "switches": {
+            "UseTeamAccent": true,
+            "UseUV1Metres": true
+          },
+          "textures": {
+            "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+            "EdgeMaskTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+            "MatIDTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+            "MatLUT": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli",
+            "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+            "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+            "TeamAccentTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+            "TeamMaskTexture": "/Game/UM/Materials/Textures/T_UM_Mask_Black"
+          },
+          "vectors": {}
+        },
+        "read_back": {
+          "parent": "/Game/UM/Materials/v2/M_UM_Figure_v2",
+          "scalars": {
+            "TeamDye": 1.0,
+            "TeamDyeCeiling": 1.125,
+            "TeamDyeGain": 8.625
+          },
+          "switches": {
+            "UseTeamAccent": true,
+            "UseUV1Metres": true
+          },
+          "textures": {
+            "BaseColorTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_BC",
+            "EdgeMaskTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_Edge",
+            "MatIDTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_MatID",
+            "MatLUT": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_UM_MatLUT_MuhammadAli",
+            "NormalTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_N",
+            "ORMTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_ORM",
+            "TeamAccentTexture": "/Game/PipelineCandidates/MuhammadAli/H2LD/Textures/T_MuhammadAli_H2LD_TeamAccent",
+            "TeamMaskTexture": "/Game/UM/Materials/Textures/T_UM_Mask_Black"
+          },
+          "vectors": {}
+        }
+      },
+      "team:base:P1": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P1",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+          "scalars": {},
+          "switches": {},
+          "team_hex": "#E8C06A",
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.806952,
+              0.527115,
+              0.144128,
+              1.0
+            ]
+          }
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+          "scalars": {},
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.806952,
+              0.527115,
+              0.144128,
+              1.0
+            ]
+          }
+        }
+      },
+      "team:base:P2": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base_P2",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+          "scalars": {},
+          "switches": {},
+          "team_hex": "#5A7F9F",
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.102242,
+              0.212231,
+              0.346704,
+              1.0
+            ]
+          }
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_Base",
+          "scalars": {},
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.102242,
+              0.212231,
+              0.346704,
+              1.0
+            ]
+          }
+        }
+      },
+      "team:figure:P1": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P1",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {},
+          "switches": {},
+          "team_hex": "#E8C06A",
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.806952,
+              0.527115,
+              0.144128,
+              1.0
+            ]
+          }
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {},
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.806952,
+              0.527115,
+              0.144128,
+              1.0
+            ]
+          }
+        }
+      },
+      "team:figure:P2": {
+        "ok": true,
+        "planned": {
+          "asset": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD_P2",
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {},
+          "switches": {},
+          "team_hex": "#5A7F9F",
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.102242,
+              0.212231,
+              0.346704,
+              1.0
+            ]
+          }
+        },
+        "read_back": {
+          "parent": "/Game/PipelineCandidates/MuhammadAli/H2LD/Materials/MI_MuhammadAli_H2LD",
+          "scalars": {},
+          "switches": {},
+          "textures": {},
+          "vectors": {
+            "TeamColor": [
+              0.102242,
+              0.212231,
+              0.346704,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "um_masters": {
+      "base_marker": {
+        "asset": "/Game/UM/Materials/M_UM_BaseMarker",
+        "graph_signature_planned": "8761f76dcf30beceff0ff939040c48c47d193cd77cf80451fd350c3235e56a20",
+        "missing_parameters": [],
+        "ok": true,
+        "properties": {
+          "BlendMode": "BLEND_Opaque",
+          "ShadingModel": "MSM_DefaultLit",
+          "TwoSided": false
+        },
+        "wpo": null
+      },
+      "figure": {
+        "asset": "/Game/UM/Materials/v2/M_UM_Figure_v2",
+        "graph_signature_planned": "41a94af42ed5915dfaecf348fb7d6cc1f8ee245b27f8d02d8013d5fe1b0ba24a",
+        "missing_parameters": [],
+        "ok": true,
+        "properties": {
+          "BlendMode": "BLEND_Opaque",
+          "ShadingModel": "MSM_FromMaterialExpression",
+          "TwoSided": false
+        },
+        "wpo": null
+      }
+    },
+    "uv_channels": {
+      "base_build_generate_lightmap_uvs": false,
+      "base_uv_channels_lod0": 2,
+      "base_uv_error": null,
+      "skeletal_lods_uv_sets": [
+        2
+      ],
+      "skeletal_uv_error": null
+    }
+  },
+  "not_checked": [
+    "art acceptance, silhouette, lighting, K1/K2/K3 with HUD and boardState (art track)",
+    "animation clips and deformation (no clips are imported by this stage)",
+    "skeletal triangle count inside UE: measured through GeometryScript (check skeletal_triangles_lod0_as_build)",
+    "packaged build / cook of the candidate folder",
+    "selection collision capsule (04 §3.1 proposal)",
+    "M_UM_* graphs: verified by tools/tripo-pipeline/um_masters.py verify (graph signature, CPD layout); this stage checks the parents, parameters and texture/colour values of the MIs"
+  ],
+  "passed": true,
+  "previous_assets_deleted": [],
+  "profile": "muhammad-ali-h2ld-lookdev-ue-import/1",
+  "stage": "ue-import",
+  "status": "technically_imported",
+  "tool_name_style": "short"
+}

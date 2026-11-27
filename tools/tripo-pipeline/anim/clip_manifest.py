@@ -70,6 +70,8 @@ H2ANIM["BruceLee"] = "art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles
 # мини-пачка 2026-10-20 (волна A), этап 6 Dr. Watson (регистрация Р6-1 отдельными строками)
 CHARS["Watson"] = ("WAT", "ASSET-DR-WATSON-001")
 H2ANIM["Watson"] = "art/pipeline-candidates/ASSET-DR-WATSON-001/build-profiles/dr-watson-h2anim.json"
+CHARS["MuhammadAli"] = ("ALI", "ASSET-MUHAMMAD-ALI-001")
+H2ANIM["MuhammadAli"] = "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json"
 # Переопределение спеки на клип (F103): доработка одного клипа новым прогоном — одна строка
 #   H2ANIM_CLIP["<Character>", "<Clip>"] = "art/pipeline-candidates/<ASSET_ID>/build-profiles/<content-key>-h2anim-rN.json"
 # остальные клипы героя берут спеку из H2ANIM. Пусто — у всех героев одна спека на 4 клипа (как раньше).

@@ -1,0 +1,86 @@
+{
+  "schema": "unmatched.h2anim-spec/1",
+  "hero": "MuhammadAli",
+  "character": "MuhammadAli",
+  "ue_hero": "MuhammadAli",
+  "asset_id": "ASSET-MUHAMMAD-ALI-001",
+  "status": "proposed",
+  "status_note": "Модель в высокой боксёрской стойке. Тайминг Bruce Lee используется как образец, но повороты авторены на риге Али. Стопы остаются в исходной позиции на подставке. Дымовая копия движений Брюса скользила и пересекала корпус второй перчаткой.",
+  "target": {
+    "sk_fbx": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SK_MuhammadAli_H2.fbx",
+    "base_fbx": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SM_MuhammadAli_H2_Base.fbx",
+    "sha256": "3dbdac4c443e30e0fc9aa277bd7c628f8ab8bbbcebc646b3bc228ca144108655",
+    "rest_generation": "H2"
+  },
+  "meshes": {"body": "SK_MuhammadAli_H2_Body", "weapon": null},
+  "weapon": {"bone": null, "side": null, "note": "Правая боксёрская перчатка. Сокет Weapon на hand.R."},
+  "run_dir": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2",
+  "ue": {
+    "skeleton": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+    "mesh_for_preview": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli",
+    "clips_folder": "/Game/PipelineCandidates/MuhammadAli/H2Anim"
+  },
+  "fps": 24,
+  "pattern": {
+    "spec": "art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json",
+    "key": "BruceLee",
+    "sha256": "f569f090b7d07a782756408e764ff97a03cb50e75c665a8661851985d35997f1"
+  },
+  "clips": {
+    "Idle": {
+      "frames": 60,
+      "role": "idle",
+      "design": "Два неглубоких движения стойки. Корпус дышит, перчатки удерживают защиту, взгляд остаётся направлен вперёд.",
+      "ik_feet": {"weight": [[0, 0.0]]},
+      "key_frames": [0, 15, 30, 45, 60],
+      "waves": [
+        {"bone": "spine", "axis": "y", "amp": 2.7, "cycles": 2, "shape": "raised_cos"},
+        {"bone": "spine", "axis": "z", "amp": 1.2, "cycles": 1, "shape": "sin"},
+        {"bone": "head", "axis": "y", "amp": -1.2, "cycles": 2, "shape": "raised_cos"},
+        {"bone": "arm_upper.R", "axis": "x", "amp": 1.3, "cycles": 1, "shape": "sin"},
+        {"bone": "arm_upper.L", "axis": "x", "amp": -1.1, "cycles": 1, "shape": "sin"},
+        {"bone": "arm_lower.R", "axis": "y", "amp": -1.8, "cycles": 2, "shape": "raised_cos"},
+        {"bone": "arm_lower.L", "axis": "y", "amp": -1.4, "cycles": 2, "shape": "raised_cos"}
+      ]
+    },
+    "LungeAttack": {
+      "frames": 14,
+      "role": "oneshot",
+      "design": "Короткий прямой удар правой перчаткой. Поворот корпуса раскрывает правое плечо к контакту на кадре 7. Левая перчатка остаётся поднята.",
+      "ik_feet": {"weight": [[0, 0.0]]},
+      "key_frames": [0, 3, 5, 7, 9, 11, 14],
+      "keys": [
+        {"f": 3, "bones": {"spine": [0, -2, -4], "head": [0, 1, 3], "arm_upper.R": [0, 4, -2], "arm_lower.R": [0, -6, 0]}},
+        {"f": 5, "bones": {"spine": [0, 1, 3], "head": [0, -1, -2], "arm_upper.R": [0, -13, -2], "arm_lower.R": [0, 15, 0]}},
+        {"f": 7, "bones": {"spine": [0, 5, 10], "head": [0, -3, -8], "arm_upper.R": [0, -30, -5], "arm_lower.R": [0, 36, 0], "arm_upper.L": [-2, 0, 2]}},
+        {"f": 9, "bones": {"spine": [0, 4, 7], "head": [0, -2, -5], "arm_upper.R": [0, -23, -4], "arm_lower.R": [0, 27, 0], "arm_upper.L": [-1, 0, 1]}},
+        {"f": 11, "bones": {"spine": [0, 1, 2], "head": [0, 0, -1], "arm_upper.R": [0, -6, -2], "arm_lower.R": [0, 8, 0]}}
+      ]
+    },
+    "HitReact": {
+      "frames": 10,
+      "role": "oneshot",
+      "design": "Корпус отшатывается с небольшим разворотом. Руки остаются перед корпусом и возвращаются в стойку.",
+      "ik_feet": {"weight": [[0, 0.0]]},
+      "key_frames": [0, 2, 4, 7, 10],
+      "keys": [
+        {"f": 2, "bones": {"spine": [2, -7, -3], "head": [1, -4, 2], "arm_upper.L": [-3, 2, 1], "arm_upper.R": [3, 3, -1]}},
+        {"f": 4, "bones": {"spine": [3, -5, -4], "head": [1, -2, 3], "arm_upper.L": [-4, 1, 2], "arm_upper.R": [3, 1, -2]}},
+        {"f": 7, "bones": {"spine": [0, 2, 1], "head": [0, -1, -1], "arm_upper.L": [-1, 0, 1], "arm_upper.R": [1, 0, -1]}}
+      ]
+    },
+    "DeathSettle": {
+      "frames": 21,
+      "role": "terminal",
+      "design": "Потеря стойки после поражения. Перчатки опускаются наружу, взгляд и корпус уходят вниз. Стопы закреплены на подставке.",
+      "ik_feet": {"weight": [[0, 0.0]]},
+      "key_frames": [0, 3, 8, 13, 17, 21],
+      "keys": [
+        {"f": 3, "bones": {"spine": [2, -4, -2], "head": [0, -3, 1], "arm_upper.L": [2, 1, 2], "arm_upper.R": [-2, 1, -2]}},
+        {"f": 8, "bones": {"spine": [3, 6, -3], "head": [1, 7, 1], "arm_upper.L": [6, 5, 4], "arm_upper.R": [-5, 5, -4], "arm_lower.L": [0, 6, 0], "arm_lower.R": [0, 6, 0]}},
+        {"f": 13, "bones": {"spine": [4, 16, -4], "head": [3, 14, 1], "arm_upper.L": [9, 10, 5], "arm_upper.R": [-8, 10, -5], "arm_lower.L": [0, 10, 0], "arm_lower.R": [0, 10, 0]}},
+        {"f": 21, "bones": {"spine": [4, 19, -4], "head": [3, 16, 1], "arm_upper.L": [10, 12, 6], "arm_upper.R": [-9, 12, -6], "arm_lower.L": [0, 12, 0], "arm_lower.R": [0, 12, 0]}}
+      ]
+    }
+  }
+}

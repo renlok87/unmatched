@@ -1,0 +1,752 @@
+{
+  "bake": {
+    "normalised": {
+      "checks": {
+        "lookdev_reports_all_checks_passed": {
+          "ld_fbx": {
+            "bone_heads_tails_as_h21": true,
+            "bones_and_parents_as_h21": true,
+            "export_frame_face_points_along_rotated_front_ue_plus_x": true,
+            "positions_and_uv0_per_loop_as_h21": true,
+            "triangles_as_h21": true,
+            "uv1_metres_density_readback": true,
+            "uv_layers_order": true
+          },
+          "ld_maps": {
+            "dielectric_bc_in_class_luminance_range": true,
+            "lut_dds_read_back": true,
+            "lut_metal_f0_plausible": true,
+            "matid_decodes_to_labels_4k": true,
+            "matid_values_valid": true,
+            "orm_metallic_binary_per_class_4k": true,
+            "team_mask_only_on_cloth_classes": true
+          },
+          "passed": true
+        },
+        "normal_is_the_h21_directx_map": {
+          "copied_from": "T_MuhammadAli_H2_2K_N.png",
+          "h21_sha256": "39ab75fbdb8b662aa804492dfaf227469ac98b09496d30e5dbb3121824973d7e",
+          "passed": true,
+          "sha256": "39ab75fbdb8b662aa804492dfaf227469ac98b09496d30e5dbb3121824973d7e"
+        },
+        "run_manifest_lists_the_adopted_bytes": {
+          "files": {
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_BC.png": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_Edge.png": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_N.png": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_ORM.png": true,
+            "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_TeamMask.png": true
+          },
+          "lookdev_profile_sha256": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c",
+          "manifest_profile": {
+            "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json",
+            "profile_id": "muhammad-ali-h2-lookdev/1",
+            "sha256": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c"
+          },
+          "passed": true
+        },
+        "source_rig_report_is_the_pinned_h21": {
+          "passed": true,
+          "pinned_h21_skeletal_fbx": "3dbdac4c443e30e0fc9aa277bd7c628f8ab8bbbcebc646b3bc228ca144108655",
+          "rig_passed": true,
+          "rig_report_fbx": "3dbdac4c443e30e0fc9aa277bd7c628f8ab8bbbcebc646b3bc228ca144108655",
+          "rig_skeleton": "UM_HUMANOID_17_v2"
+        }
+      },
+      "format": "h2-lookdev/1",
+      "lookdev_profile_sha256": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c",
+      "normaliser": "skeletal_adopt_formats.h2_lookdev",
+      "note": "read-back bounds of ld_fbx are in the export frame; they go back to the authored frame (rotation 90 deg about Z); sockets and the figure top are those of the H2.1 rig report (same geometry and rig)",
+      "sources": {
+        "ld_fbx_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json",
+        "ld_maps_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-maps-report.json",
+        "lookdev_profile": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json",
+        "run_manifest": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/run-manifest.json",
+        "source_rig_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/rig-report.json",
+        "source_textures_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/textures-report.json"
+      }
+    },
+    "profile": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json",
+    "profile_id": "muhammad-ali-h2-lookdev/1",
+    "report_format": "h2-lookdev/1"
+  },
+  "checks": {
+    "bake_export_face_plus_x": {
+      "expected": true,
+      "measured": true,
+      "note": "the bake measured the face ahead of the body along +X in the export frame (UE front +X)",
+      "passed": true
+    },
+    "bake_report_passed": {
+      "expected": true,
+      "measured": true,
+      "note": "the bake's own checks (art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json) all passed",
+      "passed": true
+    },
+    "bake_reports_are_of_the_named_profile": {
+      "expected": "muhammad-ali-h2-lookdev/1",
+      "measured": {
+        "build_report": "muhammad-ali-h2-lookdev/1",
+        "textures_report": "muhammad-ali-h2-lookdev/1"
+      },
+      "passed": true
+    },
+    "fbx_bytes_match_bake_report": {
+      "measured": {
+        "base": {
+          "file": "8b4450842430201c4177e652d6fe3c7d56a513361ed78db29989a3b797c0d1ff",
+          "report": "8b4450842430201c4177e652d6fe3c7d56a513361ed78db29989a3b797c0d1ff",
+          "same_path": true
+        },
+        "skeletal": {
+          "file": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c",
+          "report": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c",
+          "same_path": true
+        }
+      },
+      "passed": true
+    },
+    "fbx_export_settings_equal_preset": {
+      "expected": "UM_FBX_v1",
+      "measured": {
+        "differences": {},
+        "documented_deviations": {
+          "bake_anim": "off: the candidate FBX carries no clips",
+          "path_mode": "STRIP instead of AUTO: bare texture names; textures reach UE from the atlas stage, not through the FBX"
+        },
+        "preset": "UM_FBX_v1",
+        "undocumented": []
+      },
+      "passed": true
+    },
+    "library_inputs_pinned_by_profile": {
+      "measured": {
+        "LUT": {
+          "file": "c83cbbc41fa64cce31c9967b0b6b3a5638ffa587506d3efd54a7ff0777ca2696",
+          "profile": "c83cbbc41fa64cce31c9967b0b6b3a5638ffa587506d3efd54a7ff0777ca2696",
+          "sha256_ok": true
+        },
+        "TeamAccent": {
+          "file": "c57eca69707fe71b1b4649aa521d675c2ea820bd38b89be780dc5e177a03086f",
+          "profile": "c57eca69707fe71b1b4649aa521d675c2ea820bd38b89be780dc5e177a03086f",
+          "sha256_ok": true
+        }
+      },
+      "note": "inputs outside the bake atlas (e.g. the hero MatLUT of M_UM_Figure_v2): the bytes are the ones the profile pins (candidate.library_inputs.*.sha256)",
+      "passed": true
+    },
+    "material_slots_as_profile": {
+      "expected": {
+        "base": 1,
+        "skeletal": 1
+      },
+      "measured": {
+        "base": [
+          "M_MuhammadAli_H2_Atlas"
+        ],
+        "skeletal_unique": [
+          "M_MuhammadAli_H2_Atlas"
+        ]
+      },
+      "passed": true
+    },
+    "roundtrip_scale_1": {
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "measured": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "passed": true
+    },
+    "skeleton_contract": {
+      "expected": {
+        "armature_object": "SKEL_UM_Humanoid",
+        "bones": 16,
+        "skeleton": "UM_HUMANOID_17_v2"
+      },
+      "measured": {
+        "armature_object": "SKEL_UM_Humanoid",
+        "armature_objects": [
+          "SKEL_UM_Humanoid"
+        ],
+        "bones": 16,
+        "bones_equal_profile": true,
+        "skeleton": "UM_HUMANOID_17_v2"
+      },
+      "note": "names and parents of every bone (Blender names; UE turns '.' into '_')",
+      "passed": true
+    },
+    "sockets_have_bake_predictions": {
+      "measured": {
+        "Head": [
+          0.062,
+          -3.001,
+          0.499
+        ],
+        "Weapon": [
+          1.358,
+          -6.145,
+          1.288
+        ]
+      },
+      "note": "a profile socket without location_uu takes the bake's UE bone-space prediction (location_uu_for_ue)",
+      "passed": true
+    },
+    "texture_bytes_match_textures_report": {
+      "measured": {
+        "BC": {
+          "same_path": true,
+          "sha256_ok": true
+        },
+        "Edge": {
+          "same_path": true,
+          "sha256_ok": true
+        },
+        "MatID": {
+          "same_path": true,
+          "sha256_ok": true
+        },
+        "N": {
+          "same_path": true,
+          "sha256_ok": true
+        },
+        "ORM": {
+          "same_path": true,
+          "sha256_ok": true
+        },
+        "TeamMask": {
+          "same_path": true,
+          "sha256_ok": true
+        }
+      },
+      "passed": true
+    },
+    "texture_conventions_as_ue_expects": {
+      "expected": {
+        "BC": "sRGB",
+        "Edge": "linear",
+        "MatID": "index * 16 + 8",
+        "N": "DirectX",
+        "ORM": "R = AO, G = roughness, B = metallic",
+        "TeamMask": "linear"
+      },
+      "measured": {
+        "BC": "sRGB 8-bit (ld_maps: baked BC graded per class towards the concept)",
+        "Edge": "linear R8 edge mask (EdgeMaskTexture of M_UM_Figure_v2)",
+        "MatID": "linear R8 MatID: index * 16 + 8 (decode floor(v * 255 / 16)), no mips",
+        "N": "DirectX (byte copy of the H2.1 map T_MuhammadAli_H2_2K_N.png)",
+        "ORM": "linear: R = AO, G = roughness, B = metallic (metallic binary per class)",
+        "TeamMask": "linear: R = cloth (TeamColor) in the cloth classes only, G = base band"
+      },
+      "note": "N DirectX (UE TC_Normalmap, no green flip), ORM R AO / G roughness / B metallic linear, TeamMask linear",
+      "passed": true
+    },
+    "textures_are_the_runtime_tier": {
+      "expected": {
+        "px": [
+          2048,
+          2048
+        ],
+        "tier": "runtime_2k"
+      },
+      "measured": {
+        "BC": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        },
+        "Edge": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        },
+        "MatID": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        },
+        "N": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        },
+        "ORM": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        },
+        "TeamMask": {
+          "png_px": [
+            2048,
+            2048
+          ],
+          "tier": "runtime_2k"
+        }
+      },
+      "note": "only the committed runtime maps reach UE; the local 4K masters are never imported",
+      "passed": true
+    },
+    "triangles_as_profile": {
+      "expected": {
+        "SK_MuhammadAli_H2_Body": 37064,
+        "SM_MuhammadAli_H2_Base": 1390
+      },
+      "measured": {
+        "SK_MuhammadAli_H2_Body": 37064,
+        "SM_MuhammadAli_H2_Base": 1390
+      },
+      "passed": true
+    }
+  },
+  "fbx_preset": {
+    "path": "blender/_tools/presets/UM_FBX_v1.json",
+    "sha256": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9"
+  },
+  "inputs": {
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/rig-report.json": "a71ed8afc08892f732aaa79c14dc483f417aa6b66e95a6cb2e6f607c380905e8",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/textures-report.json": "79a34dddae60bd89b9a4388413fcd3aa844ced441b98073a6fddd6cc81b0b6e6",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx": "8b4450842430201c4177e652d6fe3c7d56a513361ed78db29989a3b797c0d1ff",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json": "719d2e72c49d7d4d35fda9f24ad1e3dfe3565d48e3239a30e14161a146586dc7",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-maps-report.json": "8006f1b4d1b07d1d9d79becc41f5706377e07850d0da25ce7e17c988cbd5a763",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/run-manifest.json": "02d0f5f9586cc076ab045b994dbdcf86f154c25aca4a546095b434414d6a6d87",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_BC.png": "226a6ac6952297f48893c8a71ad1bf9ca1bc684b61f9eea97450852f9c6c06be",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_Edge.png": "aec510ee22df0b7dc25fc360ebeacc8755f1ca6004675c84de3aa83e3219add3",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png": "26f5e83a9d83d48e185960184618f3d097ab6d059d28c6251d187c76a3d924df",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_N.png": "39ab75fbdb8b662aa804492dfaf227469ac98b09496d30e5dbb3121824973d7e",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_ORM.png": "592c1b4c82dc4c3a19db936aa27a2be110e708a6d6fff21dbfaa17eae1c52ab7",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_TeamMask.png": "0a0dc71042911f928e2f6f58f721d40d5770e12ad7d07c5bfa10b0a3b0b56d64",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_TeamAccent_2K.png": "c57eca69707fe71b1b4649aa521d675c2ea820bd38b89be780dc5e177a03086f",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_UM_MatLUT_MuhammadAli.dds": "c83cbbc41fa64cce31c9967b0b6b3a5638ffa587506d3efd54a7ff0777ca2696",
+    "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json": "9c34e49b03dc81c1fc0bb9380c1f72b524032f1b152d0c9986ccc69ca1a1c31c"
+  },
+  "keys": {
+    "fbx:base": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx",
+    "fbx:skeletal": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx",
+    "profile:bake": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2-lookdev.json",
+    "report:build": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json",
+    "report:run_manifest": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/run-manifest.json",
+    "report:source_rig_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/rig-report.json",
+    "report:source_textures_report": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/../20261021-h2-bake-t3/reports/textures-report.json",
+    "report:textures": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-maps-report.json",
+    "texture:BC": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_BC.png",
+    "texture:Edge": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_Edge.png",
+    "texture:LUT": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_UM_MatLUT_MuhammadAli.dds",
+    "texture:MatID": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_MatID.png",
+    "texture:N": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_N.png",
+    "texture:ORM": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_ORM.png",
+    "texture:TeamAccent": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_TeamAccent_2K.png",
+    "texture:TeamMask": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/textures/T_MuhammadAli_H2LD_2K_TeamMask.png"
+  },
+  "kind": "skeletal-adopt",
+  "logic": "adopt-skeletal/1",
+  "note": "the candidate is built outside this tool (h2-lookdev/1, profile muhammad-ali-h2-lookdev/1); adopt copies nothing and re-hashes it; views.build / views.atlas are what ue-import reads",
+  "passed": true,
+  "profile": {
+    "id": "muhammad-ali-h2ld-lookdev-ue-import/1",
+    "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2ld-lookdev-ue-import.json",
+    "sha256": "332084c01c059f8390c0b4eacdcbffcbd30c3cbf73e9bde652edd98089c047e4"
+  },
+  "stage": "adopt",
+  "status": "measured",
+  "views": {
+    "atlas": {
+      "files": {
+        "BC": {
+          "file": "T_MuhammadAli_H2LD_2K_BC.png"
+        },
+        "Edge": {
+          "file": "T_MuhammadAli_H2LD_2K_Edge.png"
+        },
+        "MatID": {
+          "file": "T_MuhammadAli_H2LD_2K_MatID.png"
+        },
+        "N": {
+          "file": "T_MuhammadAli_H2LD_2K_N.png"
+        },
+        "ORM": {
+          "file": "T_MuhammadAli_H2LD_2K_ORM.png"
+        },
+        "TeamMask": {
+          "file": "T_MuhammadAli_H2LD_2K_TeamMask.png"
+        }
+      },
+      "size": 2048
+    },
+    "build": {
+      "checks": {
+        "roundtrip_material_slots": {
+          "measured": {
+            "per_mesh": {
+              "SK_MuhammadAli_H2_Body": [
+                "M_MuhammadAli_H2_Atlas"
+              ]
+            },
+            "skeletal_unique": [
+              "M_MuhammadAli_H2_Atlas"
+            ]
+          }
+        }
+      },
+      "expected_ue_bounds_uu_at_import_scale_1": {
+        "base_blender_axes": {
+          "max": [
+            15.008,
+            15.003,
+            5.992
+          ],
+          "min": [
+            -15.001,
+            -15.008,
+            -0.001
+          ]
+        },
+        "base_ue_predicted": {
+          "max": [
+            15.008,
+            15.001,
+            5.992
+          ],
+          "min": [
+            -15.003,
+            -15.008,
+            -0.001
+          ]
+        },
+        "export_rotation_z_degrees": 90.0,
+        "note": "union of the bake's round-trip bounds (authored frame, front -Y, cm); export frame rotated about Z by the preset; UE = export frame (x, -y, z) (ART-001)",
+        "skeletal_blender_axes": {
+          "max": [
+            10.524,
+            5.726,
+            55.004
+          ],
+          "min": [
+            -11.084,
+            -9.291,
+            5.725
+          ]
+        },
+        "skeletal_export_frame": {
+          "max": [
+            9.291,
+            10.524,
+            55.004
+          ],
+          "min": [
+            -5.726,
+            -11.084,
+            5.725
+          ]
+        },
+        "skeletal_ue_predicted": {
+          "max": [
+            9.291,
+            11.084,
+            55.004
+          ],
+          "min": [
+            -5.726,
+            -10.524,
+            5.725
+          ]
+        }
+      },
+      "exports": {
+        "base": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SM_MuhammadAli_H2LD_Base.fbx",
+        "skeletal": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx"
+      },
+      "figure": {
+        "figure_height_m": 0.55,
+        "figure_top_m": 0.55,
+        "skeletal_top_m": 0.55004,
+        "top_part": "tripo_part_2"
+      },
+      "meshes_pre_export_m": {
+        "SK_MuhammadAli_H2_Body": {
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 5,
+          "triangles": 37064
+        },
+        "SM_MuhammadAli_H2_Base": {
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 1,
+          "triangles": 1390
+        }
+      },
+      "roundtrip": {
+        "skeletal": {
+          "bones": {
+            "arm_lower.L": {
+              "head_m": [
+                0.0055,
+                0.0587,
+                0.3991
+              ],
+              "parent": "arm_upper.L",
+              "tail_m": [
+                0.04,
+                0.051,
+                0.407
+              ]
+            },
+            "arm_lower.R": {
+              "head_m": [
+                0.0055,
+                -0.0747,
+                0.3991
+              ],
+              "parent": "arm_upper.R",
+              "tail_m": [
+                0.041,
+                -0.068,
+                0.407
+              ]
+            },
+            "arm_upper.L": {
+              "head_m": [
+                -0.018,
+                0.049,
+                0.445
+              ],
+              "parent": "spine",
+              "tail_m": [
+                0.0055,
+                0.0587,
+                0.3991
+              ]
+            },
+            "arm_upper.R": {
+              "head_m": [
+                -0.018,
+                -0.064,
+                0.445
+              ],
+              "parent": "spine",
+              "tail_m": [
+                0.0055,
+                -0.0747,
+                0.3991
+              ]
+            },
+            "foot.L": {
+              "head_m": [
+                -0.006,
+                0.073,
+                0.098
+              ],
+              "parent": "leg_lower.L",
+              "tail_m": [
+                0.07586,
+                0.09097,
+                0.02613
+              ]
+            },
+            "foot.R": {
+              "head_m": [
+                -0.006,
+                -0.077,
+                0.098
+              ],
+              "parent": "leg_lower.R",
+              "tail_m": [
+                0.07483,
+                -0.09869,
+                0.02702
+              ]
+            },
+            "hand.L": {
+              "head_m": [
+                0.04,
+                0.051,
+                0.407
+              ],
+              "parent": "arm_lower.L",
+              "tail_m": [
+                0.06204,
+                0.03557,
+                0.43125
+              ]
+            },
+            "hand.R": {
+              "head_m": [
+                0.041,
+                -0.068,
+                0.407
+              ],
+              "parent": "arm_lower.R",
+              "tail_m": [
+                0.06283,
+                -0.05144,
+                0.43184
+              ]
+            },
+            "head": {
+              "head_m": [
+                0.0,
+                -0.007,
+                0.48
+              ],
+              "parent": "spine",
+              "tail_m": [
+                0.0,
+                -0.00491,
+                0.616
+              ]
+            },
+            "hips": {
+              "head_m": [
+                -0.003,
+                -0.007,
+                0.29
+              ],
+              "parent": "root",
+              "tail_m": [
+                -0.003,
+                -0.007,
+                0.32833
+              ]
+            },
+            "leg_lower.L": {
+              "head_m": [
+                0.002,
+                0.047,
+                0.205
+              ],
+              "parent": "leg_upper.L",
+              "tail_m": [
+                -0.006,
+                0.073,
+                0.098
+              ]
+            },
+            "leg_lower.R": {
+              "head_m": [
+                0.002,
+                -0.054,
+                0.205
+              ],
+              "parent": "leg_upper.R",
+              "tail_m": [
+                -0.006,
+                -0.077,
+                0.098
+              ]
+            },
+            "leg_upper.L": {
+              "head_m": [
+                -0.003,
+                0.03,
+                0.29
+              ],
+              "parent": "hips",
+              "tail_m": [
+                0.002,
+                0.047,
+                0.205
+              ]
+            },
+            "leg_upper.R": {
+              "head_m": [
+                -0.003,
+                -0.045,
+                0.29
+              ],
+              "parent": "hips",
+              "tail_m": [
+                0.002,
+                -0.054,
+                0.205
+              ]
+            },
+            "root": {
+              "head_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "parent": null,
+              "tail_m": [
+                0.0,
+                0.0,
+                0.2901
+              ]
+            },
+            "spine": {
+              "head_m": [
+                -0.003,
+                -0.007,
+                0.33
+              ],
+              "parent": "hips",
+              "tail_m": [
+                -0.01143,
+                -0.007,
+                0.46575
+              ]
+            }
+          },
+          "meshes": {
+            "SK_MuhammadAli_H2_Body": {
+              "triangles": 37064,
+              "vertices": 20650
+            }
+          }
+        }
+      },
+      "sockets": [
+        {
+          "bone": "hand.R",
+          "location_uu_for_ue": [
+            1.358,
+            -6.145,
+            1.288
+          ],
+          "name": "Weapon",
+          "offset_blender_bone_local_uu": null,
+          "status": null,
+          "target_ue_component_uu": [
+            9.2,
+            4.3,
+            43.7
+          ]
+        },
+        {
+          "bone": "head",
+          "location_uu_for_ue": [
+            0.062,
+            -3.001,
+            0.499
+          ],
+          "name": "Head",
+          "offset_blender_bone_local_uu": null,
+          "status": null,
+          "target_ue_component_uu": [
+            0.5,
+            0.6,
+            51.0
+          ]
+        }
+      ],
+      "source": "normalised by skeletal_adopt.py from art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/reports/ld-fbx-report.json (format h2-lookdev/1)"
+    }
+  }
+}

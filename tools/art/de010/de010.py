@@ -59,7 +59,8 @@ HEROES = [("KingArthur", "H2LD", "ASSET-KING-ARTHUR-001/build-profiles/king-arth
           ("Beowulf", "H2LD", "ASSET-BEOWULF-001/build-profiles/beowulf-h2anim.json", 7),
           # wave A 2026-10-21, stage 7b (registration R7-1)
           ("BruceLee", "H2LD", "ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json", 7),
-          ("DrWatson", "H2LD", "ASSET-DR-WATSON-001/build-profiles/dr-watson-h2anim.json", 8)]
+          ("DrWatson", "H2LD", "ASSET-DR-WATSON-001/build-profiles/dr-watson-h2anim.json", 8),
+          ("MuhammadAli", "H2LD", "ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json", 7)]
 
 
 def now() -> str:

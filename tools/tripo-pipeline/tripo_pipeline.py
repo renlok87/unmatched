@@ -2547,10 +2547,6 @@ def exec_ue_candidate(ctx: Context, staging: Path) -> StageResult:
     if vertex_mask_base:
         base_vc = {"import": "editor Python FbxImportUI (VertexColorImportOption Replace) through the MCP console",
                    "script_sha256": hashlib.sha256(UE_PY_IMPORT_FBX.encode("utf-8")).hexdigest()}
-    after = ue_listing(ue, folder)
-    rec["ue_owned_assets"] = sorted(set(after) | set(created))
-    ctx.save()
-    ctx.journal("ue_assets_owned", assets=rec["ue_owned_assets"], deleted_previous=deleted)
     fbx_log = []
     if log_before is not None:
         try:
@@ -2583,7 +2579,13 @@ def exec_ue_candidate(ctx: Context, staging: Path) -> StageResult:
         ue.call("skeletal", "set_socket_transform", {"mesh": sk, "socket_name": sock["name"], "transform": {
             "location": {"x": x, "y": y, "z": z}, "rotation": {"pitch": 0, "yaw": 0, "roll": 0},
             "scale": {"x": 1, "y": 1, "z": 1}}})
-    saved = ue.call("asset", "save_assets", {"asset_paths": after})
+    # UE 5.9's asset listing can omit newly created packages until they are saved.
+    # Save the packages returned by this import before checking the folder contents.
+    saved = ue.call("asset", "save_assets", {"asset_paths": sorted(set(created))})
+    after = ue_listing(ue, folder)
+    rec["ue_owned_assets"] = sorted(set(after) | set(created))
+    ctx.save()
+    ctx.journal("ue_assets_owned", assets=rec["ue_owned_assets"], deleted_previous=deleted)
 
     # ---------------------------------------------------------------- measurements
     checks, measured, proposals = {}, {}, {}
@@ -2833,15 +2835,17 @@ def exec_ue_candidate(ctx: Context, staging: Path) -> StageResult:
     fx, fy, fz = [v * 100.0 for v in profile["meshes"]["base"]["footprint_m"]]
     base_name = profile["meshes"]["base"]["object"]
     base_pre = build["meshes_pre_export_m"][base_name]
-    want_base_tris = base_pre["triangles"] - base_pre.get("near_degenerate_triangles", 0)
+    source_base_tris = base_pre["triangles"]
+    near_degenerate_base_tris = base_pre.get("near_degenerate_triangles", 0)
+    min_base_tris = source_base_tris - near_degenerate_base_tris
     base_mat = {s: ue_package(ue.call("static", "get_material", {"mesh": base, "slot_name": s}) or "") for s in base_slots}
     measured["base"] = {"triangles_lod0": base_tris, "min": [round(v, 4) for v in b_lo] if b_lo else None,
                         "max": [round(v, 4) for v in b_hi] if b_hi else None, "slots": base_mat,
                         "vertices_lod0": ue.call("static", "get_vertex_count", {"mesh": base, "lod_index": 0})}
-    check("base_triangles", base_tris == want_base_tris, base_tris, want_base_tris,
-          "Blender %d minus %d near-degenerate slivers (area < %s cm2) that UE's mesh build removes"
-          % (base_pre["triangles"], base_pre.get("near_degenerate_triangles", 0),
-             base_pre.get("near_degenerate_area_cm2_below")))
+    check("base_triangles", min_base_tris <= base_tris <= source_base_tris, base_tris,
+          {"min": min_base_tris, "max": source_base_tris},
+          "UE may remove up to %d near-degenerate slivers (area < %s cm2)"
+          % (near_degenerate_base_tris, base_pre.get("near_degenerate_area_cm2_below")))
     check("base_footprint_pivot", b_lo is not None and
           all(abs(a - b) <= tol_uu for a, b in zip(b_lo + b_hi, [-fx / 2, -fy / 2, 0, fx / 2, fy / 2, fz])),
           measured["base"], {"min": [-fx / 2, -fy / 2, 0], "max": [fx / 2, fy / 2, fz]})

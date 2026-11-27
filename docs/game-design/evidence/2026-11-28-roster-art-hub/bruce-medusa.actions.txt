@@ -1,0 +1,63 @@
+ROOM rosterhub-bruce-medusa WZTTP7
+WZTTP7 seq=1 turn=1 seat=0 scheme One-Inch Punch
+WZTTP7 seq=2 turn=1 seat=0 begin maneuver
+WZTTP7 seq=3 turn=1 seat=0 Bruce Lee -> M25
+WZTTP7 seq=4 turn=1 seat=0 ability-bruce-lee-move-4-p0
+WZTTP7 seq=5 turn=2 seat=1 begin maneuver
+WZTTP7 seq=6 turn=2 seat=1 Harpies -> M25
+WZTTP7 seq=7 turn=2 seat=1 Harpies: Snipe against Bruce Lee
+WZTTP7 seq=8 turn=2 seat=0 defend with Skirmish
+WZTTP7 seq=10 turn=2 seat=0 cmq7d7apd008xwi7476faqd4n-after-0-p0
+COMBAT 11 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-1-sk0', 'f-0-hero']), ('DRAW_CARD', 'APPLIED', 'Snipe', 1, ['cmq7d4b5s000lwi2085yo8l01'])]
+WZTTP7 seq=11 turn=3 seat=0 begin maneuver
+WZTTP7 seq=12 turn=3 seat=0 Bruce Lee -> M25
+WZTTP7 seq=13 turn=3 seat=0 scheme Nunchaku
+WZTTP7 seq=14 turn=3 seat=0 Bruce Lee: Jeet Kune Do: Corkscrew Finger Jab against Harpies
+WZTTP7 seq=15 turn=3 seat=1 no defense
+COMBAT 16 cancelled attacker=False defender=False [('DAMAGE', 'NO_TARGETS', 'Jeet Kune Do: Corkscrew Finger Jab', None, []), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Corkscrew Finger Jab', 1, [])]
+WZTTP7 seq=16 turn=3 seat=0 begin maneuver
+WZTTP7 seq=17 turn=3 seat=0 Bruce Lee -> M23
+WZTTP7 seq=18 turn=3 seat=0 ability-bruce-lee-move-18-p0
+WZTTP7 seq=19 turn=4 seat=1 ability-medusa-target-p0
+WZTTP7 seq=20 turn=4 seat=1 Medusa: Second Shot against Bruce Lee
+WZTTP7 seq=21 turn=4 seat=0 defend with Be Like Water
+WZTTP7 seq=23 turn=4 seat=1 cmq7d7b4100rawi746oxx1hsf-during-0-boost-22
+REVEAL RECOVER_FROM_DISCARD ['Jeet Kune Do: Corkscrew Finger Jab']
+WZTTP7 seq=24 turn=4 seat=0 cmq7d7aou0081wi74cme68ayg-after-0-s23-p0
+COMBAT 25 cancelled attacker=False defender=False [('BOOST', 'CHOICE', 'Second Shot', None, ['cmq7d4b5s000lwi2085yo8l01']), ('REVEALED_CARD_CHOICE', 'CHOICE', 'Be Like Water', None, ['cmq7d4b3z000ewi205ca0fphl'])]
+WZTTP7 seq=25 turn=4 seat=1 Medusa: Second Shot against Bruce Lee
+WZTTP7 seq=26 turn=4 seat=0 defend with Feint
+COMBAT 28 cancelled attacker=True defender=False [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+WZTTP7 seq=28 turn=5 seat=0 Bruce Lee: Jeet Kune Do: Corkscrew Finger Jab against Medusa
+WZTTP7 seq=29 turn=5 seat=1 no defense
+COMBAT 30 cancelled attacker=False defender=False [('DAMAGE', 'APPLIED', 'Jeet Kune Do: Corkscrew Finger Jab', 1, ['f-1-hero']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Corkscrew Finger Jab', 1, [])]
+WZTTP7 seq=30 turn=5 seat=0 Bruce Lee: Feint against Medusa
+WZTTP7 seq=31 turn=5 seat=1 no defense
+COMBAT 32 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+WZTTP7 seq=32 turn=5 seat=0 Bruce Lee: Regroup against Medusa
+WZTTP7 seq=33 turn=5 seat=1 no defense
+COMBAT 34 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Regroup', 2, ['cmq7d4b3z000ewi205ca0fphl'])]
+WZTTP7 seq=34 turn=5 seat=0 ability-bruce-lee-move-33-p0
+WZTTP7 seq=35 turn=6 seat=1 ability-medusa-target-p0
+WZTTP7 seq=36 turn=6 seat=1 Medusa: Second Shot against Bruce Lee
+WZTTP7 seq=37 turn=6 seat=0 defend with Be Like Water
+WZTTP7 seq=39 turn=6 seat=1 cmq7d7b4100rawi746oxx1hsf-during-0-boost-38
+REVEAL RECOVER_FROM_DISCARD ['Jeet Kune Do: Corkscrew Finger Jab']
+WZTTP7 seq=40 turn=6 seat=0 cmq7d7aou0081wi74cme68ayg-after-0-s39-p0
+COMBAT 41 cancelled attacker=False defender=False [('BOOST', 'CHOICE', 'Second Shot', None, ['cmq7d4b5s000lwi2085yo8l01']), ('REVEALED_CARD_CHOICE', 'CHOICE', 'Be Like Water', None, ['cmq7d4b3z000ewi205ca0fphl'])]
+WZTTP7 seq=41 turn=6 seat=1 Medusa: Gaze of Stone against Bruce Lee
+WZTTP7 seq=42 turn=6 seat=0 no defense
+COMBAT 43 cancelled attacker=False defender=False [('DAMAGE', 'APPLIED', 'Gaze of Stone', 8, ['f-0-hero'])]
+WZTTP7 seq=43 turn=7 seat=0 Bruce Lee: Jeet Kune Do: Short Lead Hook against Medusa
+WZTTP7 seq=44 turn=7 seat=1 no defense
+WZTTP7 seq=45 turn=7 seat=0 cmq7d7ap9008rwi74nv13gh37-after-0-p0
+COMBAT 46 cancelled attacker=False defender=False [('CHOOSE_ONE', 'CHOICE', 'Jeet Kune Do: Short Lead Hook', None, []), ('SWAP_SPACES', 'APPLIED', 'Jeet Kune Do: Short Lead Hook', None, ['f-0-hero', 'f-1-hero']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Short Lead Hook', 1, [])]
+WZTTP7 seq=46 turn=7 seat=0 Bruce Lee: Jeet Kune Do: Corkscrew Finger Jab against Medusa
+WZTTP7 seq=46 turn=7 seat=0 Bruce Lee: Jeet Kune Do: Corkscrew Finger Jab against Medusa
+WZTTP7 seq=47 turn=7 seat=1 no defense
+COMBAT 48 cancelled attacker=False defender=False [('DAMAGE', 'APPLIED', 'Jeet Kune Do: Corkscrew Finger Jab', 1, ['f-1-hero']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Corkscrew Finger Jab', 1, [])]
+WZTTP7 seq=48 turn=7 seat=0 begin maneuver
+WZTTP7 seq=49 turn=7 seat=0 draw without moving
+WZTTP7 seq=50 turn=7 seat=0 Bruce Lee: Feint against Medusa
+WZTTP7 seq=51 turn=7 seat=1 no defense
+FINAL FINISHED cmwzla1m700anl45e34y2msy6 turn=7 winner=cmq7d4b3z000ewi205ca0fphl

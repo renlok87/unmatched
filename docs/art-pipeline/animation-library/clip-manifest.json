@@ -3,7 +3,7 @@
  "revision": "h2anim-2026-09-29",
  "rig_contract": "docs/art-pipeline/rig/rig-contract.json",
  "notes": [
-  "32 production-слота = 4 клипа D-11 x 8 персонажей (бриф 18 §4, Angel, Ancient Leshen, Achilles и Beowulf): 31 безусловный, HAR-HitReact условен до AD-CNF-30 (required_mvp=false); заполнено кандидатами H2Anim (волна 5c, UM_HUMANOID_17_v2): 40",
+  "32 production-слота = 4 клипа D-11 x 8 персонажей (бриф 18 §4, Angel, Ancient Leshen, Achilles и Beowulf): 31 безусловный, HAR-HitReact условен до AD-CNF-30 (required_mvp=false); заполнено кандидатами H2Anim (волна 5c, UM_HUMANOID_17_v2): 44",
   "production-слоты — контракт v2 (v1 закрыт для новых клипов, RIG-CONTRACT §0 п.2); черновики AM_Medusa_* v1 — тестовые записи",
   "длительности — ПРЕДЛОЖЕНИЕ/ОТКРЫТО (AD-OPEN-46); FPS 24 измерен на S05/ART004",
   "test-записи не могут стать artistically_accepted (правило схемы)"
@@ -2338,6 +2338,239 @@
     "date": "2026-09-29"
    },
    "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-bake-r3/export/SK_DrWatson_H2.fbx): шаблон дельт нет + ключи паттерна библиотеки art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-h2anim.json (Medusa) (MOTION_SOURCE «library: Medusa (дальний бой, контакт к.8: тайминг и ключевые позы клипов Medusa, зеркально на правую руку; выстрел из револьвера вместо натяжения лука, правая рука и саквояж решены по rest)»; reference_kind: library pattern (D-11, Medusa DeathSettle: timing and key poses mirrored to the right hand; ranged class, contact frame 8), not a DrWatson video; right arm (revolver) and left arm (bag) solved per key from the rest pose; папка образца art/animation-refs/ASSET-MEDUSA-001/MED-DeathSettle); контакты (clip_contact_check): PASS (WARN: skin_stretch); UE: импортирован на канонический скелет /Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton; художественно не принят"
+  },
+  {
+   "id": "ALI-Idle",
+   "character": "MuhammadAli",
+   "asset_id": "ASSET-MUHAMMAD-ALI-001",
+   "clip": "Idle",
+   "role": "production",
+   "required_mvp": true,
+   "cue": [
+    "state:Idle",
+    "CUE-017"
+   ],
+   "source": {
+    "type": "blender_keyframed",
+    "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
+    "reference": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json",
+    "files": [
+     {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_Idle.fbx",
+      "exists": true,
+      "format": "fbx",
+      "sha256": "6f6ee55b834f6e56dff197c99eb3d3268fe91646942294b7882c2b936d5ba18f"
+     }
+    ]
+   },
+   "license": {
+    "holder": "проект Unmatched",
+    "terms": "собственная работа (Blender-скрипт репозитория)",
+    "commercial_use": "yes"
+   },
+   "fps": {
+    "target": 24,
+    "measured": 24.0
+   },
+   "duration_s": {
+    "target": "2-3 (loop)",
+    "target_status": "proposal",
+    "measured": 2.5
+   },
+   "loop": true,
+   "root_motion": "in_place",
+   "skeleton": {
+    "contract_key": "UM_HUMANOID_17_v2",
+    "version": "v2-2026-10-21"
+   },
+   "ue": {
+    "target_path": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle",
+    "status": "technically_imported",
+    "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/ue-import-clips.json"
+   },
+   "status": "technically_imported",
+   "validation": {
+    "result": "pass",
+    "report": "docs/art-pipeline/animation-library/validation-h2anim/AM_MuhammadAli_Idle.validation.json",
+    "fails": [],
+    "warnings": [],
+    "date": "2026-09-29"
+   },
+   "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SK_MuhammadAli_H2.fbx): шаблон дельт нет + ключи паттерна библиотеки art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json (BruceLee) (MOTION_SOURCE «library: BruceLee (без оружия, контакт к.7, прямые ноги); прямой удар перчаткой правой — образец уточняет этап 6»); контакты (clip_contact_check): PASS (WARN: limb_body_R); UE: импортирован на канонический скелет /Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton; художественно не принят"
+  },
+  {
+   "id": "ALI-LungeAttack",
+   "character": "MuhammadAli",
+   "asset_id": "ASSET-MUHAMMAD-ALI-001",
+   "clip": "LungeAttack",
+   "role": "production",
+   "required_mvp": true,
+   "cue": [
+    "CUE-008"
+   ],
+   "source": {
+    "type": "blender_keyframed",
+    "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
+    "reference": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json",
+    "files": [
+     {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_LungeAttack.fbx",
+      "exists": true,
+      "format": "fbx",
+      "sha256": "b911e7e164bd38bcb55c8de12f8478a53be9ff498ba9aa0873e61bc8bbb6a433"
+     }
+    ]
+   },
+   "license": {
+    "holder": "проект Unmatched",
+    "terms": "собственная работа (Blender-скрипт репозитория)",
+    "commercial_use": "yes"
+   },
+   "fps": {
+    "target": 24,
+    "measured": 24.0
+   },
+   "duration_s": {
+    "target": 0.6,
+    "target_status": "proposal",
+    "measured": 0.5833
+   },
+   "loop": false,
+   "root_motion": "in_place",
+   "skeleton": {
+    "contract_key": "UM_HUMANOID_17_v2",
+    "version": "v2-2026-10-21"
+   },
+   "ue": {
+    "target_path": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_LungeAttack",
+    "status": "technically_imported",
+    "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/ue-import-clips.json"
+   },
+   "status": "technically_imported",
+   "validation": {
+    "result": "pass",
+    "report": "docs/art-pipeline/animation-library/validation-h2anim/AM_MuhammadAli_LungeAttack.validation.json",
+    "fails": [],
+    "warnings": [],
+    "date": "2026-09-29"
+   },
+   "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SK_MuhammadAli_H2.fbx): шаблон дельт нет + ключи паттерна библиотеки art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json (BruceLee) (MOTION_SOURCE «library: BruceLee (без оружия, контакт к.7, прямые ноги); прямой удар перчаткой правой — образец уточняет этап 6»); контакты (clip_contact_check): PASS (WARN: limb_body_R, skin_stretch); UE: импортирован на канонический скелет /Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton; художественно не принят"
+  },
+  {
+   "id": "ALI-HitReact",
+   "character": "MuhammadAli",
+   "asset_id": "ASSET-MUHAMMAD-ALI-001",
+   "clip": "HitReact",
+   "role": "production",
+   "required_mvp": true,
+   "cue": [
+    "CUE-011"
+   ],
+   "source": {
+    "type": "blender_keyframed",
+    "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
+    "reference": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json",
+    "files": [
+     {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_HitReact.fbx",
+      "exists": true,
+      "format": "fbx",
+      "sha256": "98bfd4074bbc195b8d04dd9430e68bbe180998f7bf72e564066b2947bf46e99a"
+     }
+    ]
+   },
+   "license": {
+    "holder": "проект Unmatched",
+    "terms": "собственная работа (Blender-скрипт репозитория)",
+    "commercial_use": "yes"
+   },
+   "fps": {
+    "target": 24,
+    "measured": 24.0
+   },
+   "duration_s": {
+    "target": "0.4 (предложение волны 5c, 04) vs 0.9 (CUE-011)",
+    "target_status": "open",
+    "measured": 0.4167
+   },
+   "loop": false,
+   "root_motion": "in_place",
+   "skeleton": {
+    "contract_key": "UM_HUMANOID_17_v2",
+    "version": "v2-2026-10-21"
+   },
+   "ue": {
+    "target_path": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_HitReact",
+    "status": "technically_imported",
+    "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/ue-import-clips.json"
+   },
+   "status": "technically_imported",
+   "validation": {
+    "result": "pass",
+    "report": "docs/art-pipeline/animation-library/validation-h2anim/AM_MuhammadAli_HitReact.validation.json",
+    "fails": [],
+    "warnings": [],
+    "date": "2026-09-29"
+   },
+   "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SK_MuhammadAli_H2.fbx): шаблон дельт нет + ключи паттерна библиотеки art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json (BruceLee) (MOTION_SOURCE «library: BruceLee (без оружия, контакт к.7, прямые ноги); прямой удар перчаткой правой — образец уточняет этап 6»); контакты (clip_contact_check): PASS (WARN: limb_body_R); UE: импортирован на канонический скелет /Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton; художественно не принят"
+  },
+  {
+   "id": "ALI-DeathSettle",
+   "character": "MuhammadAli",
+   "asset_id": "ASSET-MUHAMMAD-ALI-001",
+   "clip": "DeathSettle",
+   "role": "production",
+   "required_mvp": true,
+   "cue": [
+    "CUE-013"
+   ],
+   "source": {
+    "type": "blender_keyframed",
+    "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
+    "reference": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-profiles/muhammad-ali-h2anim.json",
+    "files": [
+     {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/export/AM_MuhammadAli_DeathSettle.fbx",
+      "exists": true,
+      "format": "fbx",
+      "sha256": "026762922d10222a136fb3a3625ff20a2cf80cc5fb1d767a0df6d976445d1151"
+     }
+    ]
+   },
+   "license": {
+    "holder": "проект Unmatched",
+    "terms": "собственная работа (Blender-скрипт репозитория)",
+    "commercial_use": "yes"
+   },
+   "fps": {
+    "target": 24,
+    "measured": 24.0
+   },
+   "duration_s": {
+    "target": "0.875-0.9 (предложение волны 5c, 04), <=0.95 (CUE-013)",
+    "target_status": "open",
+    "measured": 0.875
+   },
+   "loop": false,
+   "root_motion": "in_place",
+   "skeleton": {
+    "contract_key": "UM_HUMANOID_17_v2",
+    "version": "v2-2026-10-21"
+   },
+   "ue": {
+    "target_path": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_DeathSettle",
+    "status": "technically_imported",
+    "evidence": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-h2anim-r2/reports/ue-import-clips.json"
+   },
+   "status": "technically_imported",
+   "validation": {
+    "result": "pass",
+    "report": "docs/art-pipeline/animation-library/validation-h2anim/AM_MuhammadAli_DeathSettle.validation.json",
+    "fails": [],
+    "warnings": [],
+    "date": "2026-09-29"
+   },
+   "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-bake-t3/export/SK_MuhammadAli_H2.fbx): шаблон дельт нет + ключи паттерна библиотеки art/pipeline-candidates/ASSET-BRUCE-LEE-001/build-profiles/bruce-lee-h2anim.json (BruceLee) (MOTION_SOURCE «library: BruceLee (без оружия, контакт к.7, прямые ноги); прямой удар перчаткой правой — образец уточняет этап 6»); контакты (clip_contact_check): PASS (WARN: limb_body_R); UE: импортирован на канонический скелет /Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton; художественно не принят"
   },
   {
    "id": "MED-Idle-draft",

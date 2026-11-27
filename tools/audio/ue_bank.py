@@ -97,6 +97,10 @@ def main(argv: list[str]) -> int:
     for f in sorted((final / "vo").glob("FX-*-VOICE.wav")):
         add(f.stem, f, "FX", "SW_" + f.stem.replace("-", "_"))
 
+    # The unarmed lunge shares Bruce Lee's swish. Contact still uses the blunt hit bank.
+    if "CMB-LUNGE-CLAW" in bank:
+        bank.setdefault("CMB-LUNGE-BLUNT", bank["CMB-LUNGE-CLAW"])
+
     Path(args.manifest).write_text(json.dumps(items, indent=1), encoding="utf-8")
     out = Path(args.cpp_out)
     bank_lines = [HEADER, "// S08_AUDIO_BANK(Id, \"path|path|...\")\n"]

@@ -4,6 +4,7 @@
 #include "UmHeroCard.h"
 #include "UmHudScale.h"
 #include "UmHudTheme.h"
+#include "UmTextFit.h"
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Components/Border.h"
@@ -19,6 +20,8 @@ constexpr float TileHoverRiseSu = 6.0f;
 constexpr float TileFrameSu = 3.0f;
 constexpr float TileBandSu = 30.0f;
 constexpr float TileBadgeSu = 30.0f;
+constexpr float TileInsetSu = 6.0f;
+constexpr float TileCaptionPaddingSu = 4.0f;
 
 FLinearColor TeamColor(ES08TeamSlot Slot, float Alpha = 1.0f) {
   FLinearColor C = FLinearColor(S08TeamPalette::ChipColor(Slot));  // the on-screen team colour (HUD chips)
@@ -109,7 +112,18 @@ void UUmSelectTile::Apply(const FUmSelectTileModel& InModel, const FVector2D& In
     Ink.A = 0.86f;
     Band->SetBrush(FSlateRoundedBoxBrush(Ink, FVector4(0.0f, 0.0f, 6.0f, 6.0f)));
   }
-  if (Caption) Caption->SetText(FText::FromString(Model.Label));
+  if (Caption) {
+    const FText Label = FText::FromString(Model.Label);
+    const FName CaptionToken(TEXT("type.caption"));
+    FSlateFontInfo Font = Theme.Font(CaptionToken);
+    const float Available = SizeSu.X - 2.0f * (TileInsetSu + TileCaptionPaddingSu);
+    const float Natural = UmTextFit::WidthSu(Label, CaptionToken);
+    if (Natural > Available && Available > 0.0f) {
+      Font.Size = FMath::Max(9.0f, FMath::FloorToFloat(Font.Size * Available / Natural));
+    }
+    Caption->SetFont(Font);
+    Caption->SetText(Label);
+  }
   if (Badge && BadgeText) {
     Badge->SetBrush(FSlateRoundedBoxBrush(TeamColor(Model.BadgeLook), 0.5f * TileBadgeSu, S08TeamPalette::Keyline(), 2.0f));
     BadgeText->SetText(FText::AsNumber(Model.BadgeDigit));
@@ -125,11 +139,12 @@ void UUmSelectTile::Layout() {
   const float Y0 = -Rise;
   Place(Plate, FVector2D(0.0f, Y0), FVector2D(W, H));
   // the image inside the plate rim (4 su), above the caption band
-  const float Inset = 6.0f;
+  const float Inset = TileInsetSu;
   Place(Picture, FVector2D(Inset, Y0 + Inset), FVector2D(W - 2.0f * Inset, H - 2.0f * Inset - TileBandSu));
   Place(Glyph, FVector2D(Inset, Y0 + 0.5f * (H - TileBandSu) - 36.0f), FVector2D(W - 2.0f * Inset, 64.0f));
   Place(Band, FVector2D(Inset, Y0 + H - Inset - TileBandSu), FVector2D(W - 2.0f * Inset, TileBandSu));
-  Place(Caption, FVector2D(Inset + 4.0f, Y0 + H - Inset - TileBandSu + 5.0f), FVector2D(W - 2.0f * Inset - 8.0f, 20.0f));
+  const float CaptionInset = Inset + TileCaptionPaddingSu;
+  Place(Caption, FVector2D(CaptionInset, Y0 + H - Inset - TileBandSu + 5.0f), FVector2D(W - 2.0f * CaptionInset, 20.0f));
   // the frame: the viewer's team colour on hover / selected, the bronze edge otherwise
   if (Frame) {
     const bool bLit = (bHover && IsClickable()) || Model.bSelected;
