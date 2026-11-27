@@ -14,6 +14,14 @@
 
 Материалы и меши для проверки в редакторе перечислены в manifest моделей. Стартовые точки, развилка, лестница и подходы к воде берутся из `landmarks` в `soho.graph.json`.
 
+## Исторические референсы
+
+- Рыночные навесы, корзины и масштаб прилавка относительно прохожих. Фотография Джона Томсона, 1876–1877, общественное достояние. [Covent Garden Flower Women, Rijksmuseum](https://www.rijksmuseum.nl/en/collection/object/Covent-Garden-Flower-Women--24bfa841084e932b7595364d07fcac71)
+- Контуры фонарей на проходах и перекрёстках. Чугунные стойки подходят открытым углам, настенные фонари экономят место в узких проходах. [National Gas Museum](https://www.nationalgasmuseum.org.uk/lamp-locations/) [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1488316)
+- Декорации у воды и уличная торговля возле Seven Dials. У причала нужны вертикальные сваи и дорожка, которая читается с игровой камеры как часть набережной. [Street life & work in 1877, London Museum](https://www.londonmuseum.org.uk/collections/london-stories/street-life-work-1877-john-thomson/)
+
+У Fab просмотрены бесплатные Victorian Street Lamp от Rosbergen Designs и Victorian Cast Iron Gaslamp от WonderFuel. В публичных карточках условия конкретной выдачи не раскрыты. У WonderFuel также стоит пометка о запрете использования с ИИ. Для импорта через Assistant подготовлены две альтернативы Poly Haven c подтверждённой CC0. [Rosbergen Designs](https://www.fab.com/listings/e2797b67-adf2-42d4-a625-d4d356858fcc?lang=en) [WonderFuel](https://www.fab.com/listings/c0ee90be-83ea-48ae-9fe0-4bf5d7698194?lang=en) [Лицензия Poly Haven](https://polyhaven.com/license)
+
 ## Первый запрос из панели
 
 Сначала сообщи фактические провайдер и модель, путь uproject, текущий мир и метку выбранного тестового актора. Укажи вызванные Unreal MCP-инструменты. На этапе проверки лишь считай данные.
