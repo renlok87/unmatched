@@ -2,7 +2,7 @@
   "id": "Medusa-Idle-A",
   "clip": "Medusa-Idle",
   "variant": "A",
-  "status": "blocked",
+  "status": "verified",
   "provider": "Google Gemini",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T18:22:37+05:00",
@@ -25,10 +25,62 @@
       "reason": "Вкладка переключилась до получения ответа, отдельный чат Medusa не появился в списке Gemini.",
       "status": "blocked",
       "blocker": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    },
+    {
+      "submittedAt": "2026-11-27T18:29:11+05:00",
+      "conversationUrl": "https://gemini.google.com/u/1/app/c6ac8f0308b9fe94?pli=1&pageId=none",
+      "reason": "Gemini ответил о перегрузке. Повтор через Redo после паузы, с тем же промптом и кадром.",
+      "status": "blocked",
+      "blocker": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
     }
   ],
-  "submittedAt": "2026-11-27T18:29:11+05:00",
+  "submittedAt": "2026-11-27T18:42:30+05:00",
   "conversationUrl": "https://gemini.google.com/u/1/app/c6ac8f0308b9fe94?pli=1&pageId=none",
-  "blockedAt": "2026-11-27T18:33:18+05:00",
-  "blocker": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+  "verifiedAt": "2026-11-27T18:44:43+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/A/ref.mp4",
+    "sha256": "7796881694bccf95b1977b6098d1edb78ab749a24d4877fc9111e4c79c085dc4",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "10.026667",
+      "size": "2300148"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "240"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "470"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 143,
+        "seconds": 5.958
+      },
+      {
+        "frame": 239,
+        "seconds": 9.958
+      }
+    ]
+  },
+  "visualCheck": "На 0,000 / 3,000 / 5,958 / 9,958 с камера и подставка стабильны, полный рост в кадре. Около 3 с разворот корпуса и вынос лука заметно крупнее заданного. К 5,958 с поза близка к исходной, к концу удерживается. AAC почти бесшумен (пик -84,3 dBFS)."
 }
