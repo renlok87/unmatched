@@ -1,0 +1,2882 @@
+{
+  "scope": "Legacy technical LungeAttack footprint correction for the existing Achilles tabletop miniature",
+  "status": "technical-proof",
+  "installed": false,
+  "packagedClientVerified": false,
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "engineModuleSHA256": "578fb2d7a4a76fb59068a4de5338c4919aa9683b03fbd1014de99d5feb3b0030",
+  "boardMapPackageSHA256": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+  "protectedSHA256": {
+    "Config/Heroes/S08HeroesV2.json": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+    "Content/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.uasset": "a4c9d115a8b6b61fe9dbd9a67c1c19a3240c8d2f0d88fbfceb77acb81f8b2ca0",
+    "Content/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal.uasset": "8495f9f7e30acaf95c6f205f7a1259cb8ef18efc82ff2f4070fc0bfa81d131fd",
+    "Content/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base.uasset": "fc366e8367d10a201fbe270790f68db28f9053c4bb281e568627b1c0e1c39358"
+  },
+  "verifiedAfterFreshUnrealOpen": true,
+  "packageFiles": {
+    "candidateFBX": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-lunge-fit-proof/AM_Achilles_LungeAttack_CompactProbe.fbx",
+    "candidateUEPackage": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-lunge-fit-proof/ue-candidate/AM_Achilles_LungeAttack.uasset",
+    "gameTarget": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.uasset"
+  },
+  "geometryFit": {
+    "method": "Fit rigid weapon points into the horizontal radius with pitch and hand movement. Preserve yaw at authored keys, rigid grip, root, endpoint poses and the rest of the rig.",
+    "geometryInputs": {
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2-lookdev-r3/export/SK_Achilles_H2LD.fbx",
+        "sha256": "da46314f4fd1a8a9b2241a34c351c3785d58f6fb3e9c37f5b72d8f12f18ac34f"
+      },
+      "animation": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_LungeAttack.fbx",
+        "sha256": "8ab06516bb2ac038e7810aad52a084178f1ecc2ac22781ae3f6285d1fce3a543"
+      }
+    },
+    "registrySHA256": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+    "candidate": "AM_Achilles_LungeAttack_CompactProbe.fbx",
+    "candidateSHA256": "a0f8848c632a1fd0a233297e3ae88f457b02eac96056d8d7bd351bc286b5c454",
+    "geometryScale": 1.5999817848205566,
+    "pedestalRadiusUU": 33.27962246746846,
+    "limitUU": 33.6,
+    "fps": 24,
+    "intervals": 14,
+    "sampleCount": 57,
+    "startingBindDelta": 7.62939453125e-06,
+    "reopenedBindDelta": 1.9073486328125e-05,
+    "pitchGainDegreesPerOvershootUU": 2.1,
+    "poleDegrees": 0.0,
+    "contactPitchGainReduction": 1.0,
+    "summary": {
+      "beforeRadiusUU": 43.354145101548056,
+      "afterRadiusUU": 33.27962246746846,
+      "maxGripMatrixDelta": 2.3365020751953125e-05,
+      "maxFixedDelta": 2.9325485229492188e-05,
+      "maxWeaponPitchDeltaDegrees": 21.477304448862483,
+      "maxWeaponYawDeltaDegrees": 0.9421122866105687,
+      "maxRootDelta": 8.88177572667178e-16,
+      "maxEndpointDelta": 1.9073486328125e-05
+    },
+    "contactFrame": 7,
+    "contactPose": {
+      "frame": 7.0,
+      "beforeRadiusUU": 41.21089862756435,
+      "combinedRadiusUU": 33.27962246746846,
+      "gripMatrixDelta": 1.2874603271484375e-05,
+      "maximumFixedBoneMatrixDelta": 2.777576446533203e-05,
+      "weaponPitchDeltaDegrees": 9.24100518285901,
+      "weaponYawDeltaDegrees": -7.701908992627375e-05,
+      "sourceSpearTailUU": [
+        -10.239969253540039,
+        -19.08792495727539,
+        13.268217086791992
+      ],
+      "sourceSpearTipUU": [
+        25.617673873901367,
+        -2.676417589187622,
+        40.5506706237793
+      ],
+      "spearTailUU": [
+        -11.103188514709473,
+        -17.240493774414062,
+        10.068167686462402
+      ],
+      "spearTipUU": [
+        20.305295944213867,
+        -2.8653502464294434,
+        43.329280853271484
+      ],
+      "minimumSpearHeightUU": 9.830841064453125,
+      "wristShiftUnscaledUU": 3.7729600363584854,
+      "rootFromRestDelta": 8.88177572667178e-16,
+      "endpointDelta": null
+    },
+    "authoredChanges": [
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 0,
+        "actualRadiusUU": 24.715175780515892
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 1,
+        "actualRadiusUU": 24.75692945555693
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 2,
+        "actualRadiusUU": 24.770926183416577
+      },
+      {
+        "tilt": 2.143117642584292,
+        "horizontalShiftUU": 0.0,
+        "shiftBeforeScaleUU": [
+          0.0,
+          0.0
+        ],
+        "minimumWeaponHeightUU": 9.618183135986328,
+        "predictedWeaponRadiusUU": 32.638182984281045,
+        "frame": 3,
+        "actualRadiusUU": 32.638181283259655
+      },
+      {
+        "tilt": 20.951662969358658,
+        "horizontalShiftUU": 0.0,
+        "shiftBeforeScaleUU": [
+          0.0,
+          0.0
+        ],
+        "minimumWeaponHeightUU": 6.616138458251953,
+        "predictedWeaponRadiusUU": 30.950848632255642,
+        "frame": 4,
+        "actualRadiusUU": 30.950837822119865
+      },
+      {
+        "tilt": 19.26859495343701,
+        "horizontalShiftUU": 0.0,
+        "shiftBeforeScaleUU": [
+          0.0,
+          0.0
+        ],
+        "minimumWeaponHeightUU": 6.913814544677734,
+        "predictedWeaponRadiusUU": 31.821858125885147,
+        "frame": 5,
+        "actualRadiusUU": 31.821860620702864
+      },
+      {
+        "tilt": 10.088612797214749,
+        "horizontalShiftUU": 1.2192034496603934,
+        "shiftBeforeScaleUU": [
+          -0.5478052355141806,
+          0.5296885223584961
+        ],
+        "minimumWeaponHeightUU": 9.176776885986328,
+        "predictedWeaponRadiusUU": 32.810007592839746,
+        "frame": 6,
+        "actualRadiusUU": 32.81000244725874
+      },
+      {
+        "tilt": 9.240988490320781,
+        "horizontalShiftUU": 6.036654258409669,
+        "shiftBeforeScaleUU": [
+          -3.7351186673764096,
+          0.5329674599979983
+        ],
+        "minimumWeaponHeightUU": 9.830867767333984,
+        "predictedWeaponRadiusUU": 32.810006763410414,
+        "frame": 7,
+        "actualRadiusUU": 32.80998108519725
+      },
+      {
+        "tilt": 21.153934350953143,
+        "horizontalShiftUU": 4.967311645553518,
+        "shiftBeforeScaleUU": [
+          -3.051278036156974,
+          0.5729531522142319
+        ],
+        "minimumWeaponHeightUU": 7.599267959594727,
+        "predictedWeaponRadiusUU": 32.81000000000001,
+        "frame": 8,
+        "actualRadiusUU": 32.80999329208953
+      },
+      {
+        "tilt": 21.477301644828497,
+        "horizontalShiftUU": 4.417540237855887,
+        "shiftBeforeScaleUU": [
+          -2.7268964038130137,
+          0.43257868542138517
+        ],
+        "minimumWeaponHeightUU": 7.321300506591797,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 9,
+        "actualRadiusUU": 32.80998108519725
+      },
+      {
+        "tilt": 13.480745522444108,
+        "horizontalShiftUU": 1.940426149142457,
+        "shiftBeforeScaleUU": [
+          -1.177881117158502,
+          0.2888455751844589
+        ],
+        "minimumWeaponHeightUU": 6.598085403442383,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 10,
+        "actualRadiusUU": 32.80999329208953
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 11,
+        "actualRadiusUU": 30.539450293695154
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 12,
+        "actualRadiusUU": 24.894699493543158
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 13,
+        "actualRadiusUU": 24.74055696128744
+      },
+      {
+        "tilt": 0,
+        "horizontalShiftUU": 0,
+        "predictedWeaponRadiusUU": 32.81,
+        "frame": 14,
+        "actualRadiusUU": 24.715175780515892
+      }
+    ],
+    "reopenedSamples": [
+      {
+        "frame": 0.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.1622905731201172e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0006947699685643213,
+        "sourceSpearTailUU": [
+          6.740262985229492,
+          -8.761993408203125,
+          5.7775349617004395
+        ],
+        "sourceSpearTipUU": [
+          7.640371322631836,
+          -10.241250038146973,
+          53.69873809814453
+        ],
+        "spearTailUU": [
+          6.740269660949707,
+          -8.76197624206543,
+          5.777514934539795
+        ],
+        "spearTipUU": [
+          7.6403656005859375,
+          -10.241252899169922,
+          53.69871139526367
+        ],
+        "minimumSpearHeightUU": 5.748172760009766,
+        "wristShiftUnscaledUU": 8.58306884765625e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": 1.9073486328125e-05
+      },
+      {
+        "frame": 0.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 2.059340476989746e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0005869250460738844,
+        "sourceSpearTailUU": [
+          5.856570720672607,
+          -9.407470703125,
+          6.083776950836182
+        ],
+        "sourceSpearTipUU": [
+          8.28615665435791,
+          -10.024911880493164,
+          53.97068405151367
+        ],
+        "spearTailUU": [
+          5.8565754890441895,
+          -9.407451629638672,
+          6.083757400512695
+        ],
+        "spearTipUU": [
+          8.286150932312012,
+          -10.024916648864746,
+          53.97065353393555
+        ],
+        "minimumSpearHeightUU": 6.042656898498535,
+        "wristShiftUnscaledUU": 8.958956827190368e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 0.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3485550880432129e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -9.291330535950141e-05,
+        "sourceSpearTailUU": [
+          4.906637668609619,
+          -10.093207359313965,
+          6.433574199676514
+        ],
+        "sourceSpearTipUU": [
+          8.949930191040039,
+          -9.74912166595459,
+          54.21404266357422
+        ],
+        "spearTailUU": [
+          4.906642913818359,
+          -10.093196868896484,
+          6.433567523956299
+        ],
+        "spearTipUU": [
+          8.949923515319824,
+          -9.74911880493164,
+          54.21402359008789
+        ],
+        "minimumSpearHeightUU": 6.380043983459473,
+        "wristShiftUnscaledUU": 4.498472753551771e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 0.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.633167266845703e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -7.149781668541563e-05,
+        "sourceSpearTailUU": [
+          3.897049903869629,
+          -10.813209533691406,
+          6.83294677734375
+        ],
+        "sourceSpearTipUU": [
+          9.626640319824219,
+          -9.418636322021484,
+          54.421470642089844
+        ],
+        "spearTailUU": [
+          3.897057056427002,
+          -10.81319808959961,
+          6.832931995391846
+        ],
+        "spearTipUU": [
+          9.626631736755371,
+          -9.418636322021484,
+          54.421443939208984
+        ],
+        "minimumSpearHeightUU": 6.766422271728516,
+        "wristShiftUnscaledUU": 5.1577824718437046e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 1.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.5676021575927734e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -7.724770230216136e-05,
+        "sourceSpearTailUU": [
+          2.8348960876464844,
+          -11.559954643249512,
+          7.287248134613037
+        ],
+        "sourceSpearTipUU": [
+          10.311200141906738,
+          -9.039590835571289,
+          54.586219787597656
+        ],
+        "spearTailUU": [
+          2.834904670715332,
+          -11.559941291809082,
+          7.287234306335449
+        ],
+        "spearTipUU": [
+          10.311193466186523,
+          -9.039593696594238,
+          54.58619689941406
+        ],
+        "minimumSpearHeightUU": 7.207278728485107,
+        "wristShiftUnscaledUU": 2.132480599880018e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 1.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.0907649993896484e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -9.604100346900961e-05,
+        "sourceSpearTailUU": [
+          1.4882793426513672,
+          -12.374794006347656,
+          7.6237382888793945
+        ],
+        "sourceSpearTipUU": [
+          10.813015937805176,
+          -8.74397087097168,
+          54.52048873901367
+        ],
+        "spearTailUU": [
+          1.4882851839065552,
+          -12.374773979187012,
+          7.623724460601807
+        ],
+        "spearTipUU": [
+          10.813004493713379,
+          -8.743975639343262,
+          54.520477294921875
+        ],
+        "minimumSpearHeightUU": 7.529434680938721,
+        "wristShiftUnscaledUU": 3.932099938981686e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 1.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.6689300537109375e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -4.567540769146834e-05,
+        "sourceSpearTailUU": [
+          0.09656082838773727,
+          -13.164669036865234,
+          8.023722648620605
+        ],
+        "sourceSpearTipUU": [
+          11.327447891235352,
+          -8.452058792114258,
+          54.40363311767578
+        ],
+        "spearTailUU": [
+          0.0965655967593193,
+          -13.164655685424805,
+          8.023702621459961
+        ],
+        "spearTipUU": [
+          11.327436447143555,
+          -8.452062606811523,
+          54.40363311767578
+        ],
+        "minimumSpearHeightUU": 7.915005683898926,
+        "wristShiftUnscaledUU": 5.1577824718437046e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 1.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.049041748046875e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -5.703273187969383e-05,
+        "sourceSpearTailUU": [
+          -1.335597276687622,
+          -13.919140815734863,
+          8.489710807800293
+        ],
+        "sourceSpearTipUU": [
+          11.851676940917969,
+          -8.171103477478027,
+          54.233516693115234
+        ],
+        "spearTailUU": [
+          -1.33559250831604,
+          -13.9191255569458,
+          8.4896879196167
+        ],
+        "spearTipUU": [
+          11.851662635803223,
+          -8.171112060546875,
+          54.233497619628906
+        ],
+        "minimumSpearHeightUU": 8.366593360900879,
+        "wristShiftUnscaledUU": 6.485686544769022e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 2.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 8.463859558105469e-06,
+        "maximumFixedBoneMatrixDelta": 1.3113021850585938e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -6.182713801771538e-05,
+        "sourceSpearTailUU": [
+          -2.8028221130371094,
+          -14.627650260925293,
+          9.023216247558594
+        ],
+        "sourceSpearTipUU": [
+          12.382431030273438,
+          -7.908447742462158,
+          54.008758544921875
+        ],
+        "spearTailUU": [
+          -2.8028154373168945,
+          -14.627628326416016,
+          9.023189544677734
+        ],
+        "spearTipUU": [
+          12.38241195678711,
+          -7.908456802368164,
+          54.008758544921875
+        ],
+        "minimumSpearHeightUU": 8.885785102844238,
+        "wristShiftUnscaledUU": 5.565937771763207e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 2.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2874603271484375e-05,
+        "maximumFixedBoneMatrixDelta": 1.4543533325195312e-05,
+        "weaponPitchDeltaDegrees": 0.5352215741292798,
+        "weaponYawDeltaDegrees": -0.01667080665558844,
+        "sourceSpearTailUU": [
+          -4.781947612762451,
+          -15.532763481140137,
+          9.15580940246582
+        ],
+        "sourceSpearTipUU": [
+          13.056235313415527,
+          -7.434829235076904,
+          52.9240837097168
+        ],
+        "spearTailUU": [
+          -4.5588812828063965,
+          -15.426692008972168,
+          9.071372032165527
+        ],
+        "spearTipUU": [
+          12.9086275100708,
+          -7.503159523010254,
+          53.020687103271484
+        ],
+        "minimumSpearHeightUU": 8.917571067810059,
+        "wristShiftUnscaledUU": 6.485686544769022e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 2.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.33514404296875e-05,
+        "maximumFixedBoneMatrixDelta": 1.5854835510253906e-05,
+        "weaponPitchDeltaDegrees": 1.071907476783587,
+        "weaponYawDeltaDegrees": -0.015037076801187743,
+        "sourceSpearTailUU": [
+          -6.791411876678467,
+          -16.428791046142578,
+          9.418082237243652
+        ],
+        "sourceSpearTipUU": [
+          13.66007137298584,
+          -6.968465328216553,
+          51.74629592895508
+        ],
+        "spearTailUU": [
+          -6.355530738830566,
+          -16.221847534179688,
+          9.217982292175293
+        ],
+        "spearTipUU": [
+          13.376302719116211,
+          -7.100698947906494,
+          51.960205078125
+        ],
+        "minimumSpearHeightUU": 9.048022270202637,
+        "wristShiftUnscaledUU": 6.1805159553602794e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 2.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 2.0742416381835938e-05,
+        "maximumFixedBoneMatrixDelta": 1.6450881958007812e-05,
+        "weaponPitchDeltaDegrees": 1.6081119044622612,
+        "weaponYawDeltaDegrees": -0.0076280476708911965,
+        "sourceSpearTailUU": [
+          -8.811595916748047,
+          -17.308517456054688,
+          9.813594818115234
+        ],
+        "sourceSpearTipUU": [
+          14.180747032165527,
+          -6.514020919799805,
+          50.48631286621094
+        ],
+        "spearTailUU": [
+          -8.176762580871582,
+          -17.007150650024414,
+          9.467545509338379
+        ],
+        "spearTipUU": [
+          13.774717330932617,
+          -6.7048869132995605,
+          50.83702087402344
+        ],
+        "minimumSpearHeightUU": 9.28160285949707,
+        "wristShiftUnscaledUU": 9.047348957543505e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 3.0,
+        "beforeRadiusUU": 33.83053221075443,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 6.318092346191406e-06,
+        "maximumFixedBoneMatrixDelta": 1.8358230590820312e-05,
+        "weaponPitchDeltaDegrees": 2.1427428273108937,
+        "weaponYawDeltaDegrees": -0.0001047165381580421,
+        "sourceSpearTailUU": [
+          -10.822548866271973,
+          -18.16465950012207,
+          10.342255592346191
+        ],
+        "sourceSpearTipUU": [
+          14.6072416305542,
+          -6.075435638427734,
+          49.15739822387695
+        ],
+        "spearTailUU": [
+          -10.006016731262207,
+          -17.776447296142578,
+          9.821826934814453
+        ],
+        "spearTipUU": [
+          14.095063209533691,
+          -6.318941593170166,
+          49.66277313232422
+        ],
+        "minimumSpearHeightUU": 9.61817455291748,
+        "wristShiftUnscaledUU": 8.203816668551089e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 3.25,
+        "beforeRadiusUU": 35.94067664459999,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.6689300537109375e-05,
+        "maximumFixedBoneMatrixDelta": 1.8358230590820312e-05,
+        "weaponPitchDeltaDegrees": 6.828411613281255,
+        "weaponYawDeltaDegrees": -0.043021552458751215,
+        "sourceSpearTailUU": [
+          -12.471606254577637,
+          -18.68297004699707,
+          10.670496940612793
+        ],
+        "sourceSpearTipUU": [
+          14.855978965759277,
+          -5.959495544433594,
+          47.96332550048828
+        ],
+        "spearTailUU": [
+          -9.887063026428223,
+          -17.453243255615234,
+          8.978598594665527
+        ],
+        "spearTipUU": [
+          13.239455223083496,
+          -6.706868648529053,
+          49.58794021606445
+        ],
+        "minimumSpearHeightUU": 8.783713340759277,
+        "wristShiftUnscaledUU": 8.58306884765625e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 3.5,
+        "beforeRadiusUU": 38.15664262761402,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.9788742065429688e-05,
+        "maximumFixedBoneMatrixDelta": 1.800060272216797e-05,
+        "weaponPitchDeltaDegrees": 11.554664316082775,
+        "weaponYawDeltaDegrees": -0.10115818218998819,
+        "sourceSpearTailUU": [
+          -14.131067276000977,
+          -19.210630416870117,
+          11.102884292602539
+        ],
+        "sourceSpearTipUU": [
+          15.029250144958496,
+          -5.819384574890137,
+          46.73698425292969
+        ],
+        "spearTailUU": [
+          -9.7841157913208,
+          -17.16826820373535,
+          8.18486499786377
+        ],
+        "spearTipUU": [
+          12.321608543395996,
+          -7.063912391662598,
+          49.52100372314453
+        ],
+        "minimumSpearHeightUU": 7.998543739318848,
+        "wristShiftUnscaledUU": 9.548656651735681e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 3.75,
+        "beforeRadiusUU": 40.448813187404085,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.9252300262451172e-05,
+        "maximumFixedBoneMatrixDelta": 1.8358230590820312e-05,
+        "weaponPitchDeltaDegrees": 16.2761102732559,
+        "weaponYawDeltaDegrees": -0.10742142575057756,
+        "sourceSpearTailUU": [
+          -15.787090301513672,
+          -19.745542526245117,
+          11.642007827758789
+        ],
+        "sourceSpearTipUU": [
+          15.123194694519043,
+          -5.654957294464111,
+          45.48648452758789
+        ],
+        "spearTailUU": [
+          -9.707551002502441,
+          -16.93263816833496,
+          7.452259063720703
+        ],
+        "spearTipUU": [
+          11.352889060974121,
+          -7.379796504974365,
+          49.459869384765625
+        ],
+        "minimumSpearHeightUU": 7.272709369659424,
+        "wristShiftUnscaledUU": 1.4557206652139423e-05,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 4.0,
+        "beforeRadiusUU": 42.78698236902528,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3232231140136719e-05,
+        "maximumFixedBoneMatrixDelta": 1.9073486328125e-05,
+        "weaponPitchDeltaDegrees": 20.951632599770793,
+        "weaponYawDeltaDegrees": -8.446040672367206e-05,
+        "sourceSpearTailUU": [
+          -17.425296783447266,
+          -20.285526275634766,
+          12.288323402404785
+        ],
+        "sourceSpearTipUU": [
+          15.135000228881836,
+          -5.466253280639648,
+          44.220359802246094
+        ],
+        "spearTailUU": [
+          -9.668354988098145,
+          -16.75506591796875,
+          6.790106773376465
+        ],
+        "spearTipUU": [
+          10.346625328063965,
+          -7.645618915557861,
+          49.40296936035156
+        ],
+        "minimumSpearHeightUU": 6.616128921508789,
+        "wristShiftUnscaledUU": 1.099830874888496e-05,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 4.25,
+        "beforeRadiusUU": 42.61803592815795,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 9.655952453613281e-06,
+        "maximumFixedBoneMatrixDelta": 2.002716064453125e-05,
+        "weaponPitchDeltaDegrees": 20.526251833356984,
+        "weaponYawDeltaDegrees": -0.01931389793114741,
+        "sourceSpearTailUU": [
+          -17.091339111328125,
+          -20.430206298828125,
+          12.352455139160156
+        ],
+        "sourceSpearTipUU": [
+          15.759200096130371,
+          -5.5729899406433105,
+          43.96800994873047
+        ],
+        "spearTailUU": [
+          -9.54320240020752,
+          -17.011600494384766,
+          6.864167213439941
+        ],
+        "spearTipUU": [
+          11.124260902404785,
+          -7.672778606414795,
+          49.11437225341797
+        ],
+        "minimumSpearHeightUU": 6.687634468078613,
+        "wristShiftUnscaledUU": 8.596304119739507e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 4.5,
+        "beforeRadiusUU": 42.427400891433535,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.0371208190917969e-05,
+        "maximumFixedBoneMatrixDelta": 2.110004425048828e-05,
+        "weaponPitchDeltaDegrees": 20.103825123759204,
+        "weaponYawDeltaDegrees": -0.02637181905268636,
+        "sourceSpearTailUU": [
+          -16.758920669555664,
+          -20.550243377685547,
+          12.41727066040039
+        ],
+        "sourceSpearTipUU": [
+          16.392316818237305,
+          -5.655267238616943,
+          43.69944381713867
+        ],
+        "spearTailUU": [
+          -9.418225288391113,
+          -17.245248794555664,
+          6.940136909484863
+        ],
+        "spearTipUU": [
+          11.90969181060791,
+          -7.674331188201904,
+          48.808448791503906
+        ],
+        "minimumSpearHeightUU": 6.76108455657959,
+        "wristShiftUnscaledUU": 1.0182455303222e-05,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 4.75,
+        "beforeRadiusUU": 42.21622165500321,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.6927719116210938e-05,
+        "maximumFixedBoneMatrixDelta": 2.193450927734375e-05,
+        "weaponPitchDeltaDegrees": 19.68449590495003,
+        "weaponYawDeltaDegrees": -0.02022550236770951,
+        "sourceSpearTailUU": [
+          -16.429916381835938,
+          -20.64580535888672,
+          12.483720779418945
+        ],
+        "sourceSpearTipUU": [
+          17.032543182373047,
+          -5.712441921234131,
+          43.41422653198242
+        ],
+        "spearTailUU": [
+          -9.295205116271973,
+          -17.456418991088867,
+          7.018894672393799
+        ],
+        "spearTipUU": [
+          12.701004981994629,
+          -7.649433612823486,
+          48.4848747253418
+        ],
+        "minimumSpearHeightUU": 6.835597038269043,
+        "wristShiftUnscaledUU": 9.830249847454216e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 5.0,
+        "beforeRadiusUU": 41.98585928735611,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2159347534179688e-05,
+        "maximumFixedBoneMatrixDelta": 2.7179718017578125e-05,
+        "weaponPitchDeltaDegrees": 19.268622761860875,
+        "weaponYawDeltaDegrees": -5.342436746090617e-05,
+        "sourceSpearTailUU": [
+          -16.106163024902344,
+          -20.717283248901367,
+          12.552727699279785
+        ],
+        "sourceSpearTipUU": [
+          17.67797088623047,
+          -5.74395751953125,
+          43.11201858520508
+        ],
+        "spearTailUU": [
+          -9.17585277557373,
+          -17.645709991455078,
+          7.101322650909424
+        ],
+        "spearTipUU": [
+          13.496203422546387,
+          -7.597346782684326,
+          48.14333724975586
+        ],
+        "minimumSpearHeightUU": 6.913790225982666,
+        "wristShiftUnscaledUU": 5.565937771763207e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 5.25,
+        "beforeRadiusUU": 41.03927887728787,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.9788742065429688e-05,
+        "maximumFixedBoneMatrixDelta": 2.47955322265625e-05,
+        "weaponPitchDeltaDegrees": 16.9826062579818,
+        "weaponYawDeltaDegrees": -0.6778613629970435,
+        "sourceSpearTailUU": [
+          -14.994285583496094,
+          -20.810712814331055,
+          12.608101844787598
+        ],
+        "sourceSpearTipUU": [
+          18.877809524536133,
+          -5.449082851409912,
+          42.87590789794922
+        ],
+        "spearTailUU": [
+          -9.230767250061035,
+          -17.772602081298828,
+          7.581931114196777
+        ],
+        "spearTipUU": [
+          15.24609661102295,
+          -7.019183158874512,
+          47.39004135131836
+        ],
+        "minimumSpearHeightUU": 7.383432388305664,
+        "wristShiftUnscaledUU": 0.20703901251599455,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 5.5,
+        "beforeRadiusUU": 40.027028438480556,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3113021850585938e-05,
+        "maximumFixedBoneMatrixDelta": 2.4318695068359375e-05,
+        "weaponPitchDeltaDegrees": 14.672352827832931,
+        "weaponYawDeltaDegrees": -0.8511049421233596,
+        "sourceSpearTailUU": [
+          -13.91116714477539,
+          -20.792753219604492,
+          12.649011611938477
+        ],
+        "sourceSpearTipUU": [
+          20.080528259277344,
+          -5.0602498054504395,
+          42.59050369262695
+        ],
+        "spearTailUU": [
+          -9.25209903717041,
+          -17.93326187133789,
+          8.129130363464355
+        ],
+        "spearTipUU": [
+          16.932626724243164,
+          -6.283179759979248,
+          46.574859619140625
+        ],
+        "minimumSpearHeightUU": 7.919734001159668,
+        "wristShiftUnscaledUU": 0.4028511557229751,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 5.75,
+        "beforeRadiusUU": 38.95710653710012,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.71661376953125e-05,
+        "maximumFixedBoneMatrixDelta": 2.5272369384765625e-05,
+        "weaponPitchDeltaDegrees": 12.361517977830966,
+        "weaponYawDeltaDegrees": -0.602104029326716,
+        "sourceSpearTailUU": [
+          -12.873104095458984,
+          -20.667150497436523,
+          12.680463790893555
+        ],
+        "sourceSpearTipUU": [
+          21.274118423461914,
+          -4.578073024749756,
+          42.25324249267578
+        ],
+        "spearTailUU": [
+          -9.233111381530762,
+          -18.124713897705078,
+          8.739176750183105
+        ],
+        "spearTipUU": [
+          18.535598754882812,
+          -5.395839691162109,
+          45.70284652709961
+        ],
+        "minimumSpearHeightUU": 8.519046783447266,
+        "wristShiftUnscaledUU": 0.5876791512697187,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 6.0,
+        "beforeRadiusUU": 37.83865308374061,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.8358230590820312e-05,
+        "maximumFixedBoneMatrixDelta": 2.5510787963867188e-05,
+        "weaponPitchDeltaDegrees": 10.088527498472748,
+        "weaponYawDeltaDegrees": -8.653158471582543e-05,
+        "sourceSpearTailUU": [
+          -11.895139694213867,
+          -20.440181732177734,
+          12.707999229431152
+        ],
+        "sourceSpearTipUU": [
+          22.44644546508789,
+          -4.004931449890137,
+          41.862369537353516
+        ],
+        "spearTailUU": [
+          -9.1677885055542,
+          -18.3430233001709,
+          9.407364845275879
+        ],
+        "spearTipUU": [
+          20.036170959472656,
+          -4.366600036621094,
+          44.780029296875
+        ],
+        "minimumSpearHeightUU": 9.176755905151367,
+        "wristShiftUnscaledUU": 0.7620155538821682,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 6.25,
+        "beforeRadiusUU": 37.69687613336373,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.4543533325195312e-05,
+        "maximumFixedBoneMatrixDelta": 2.6702880859375e-05,
+        "weaponPitchDeltaDegrees": 9.569828418749994,
+        "weaponYawDeltaDegrees": 0.7935786234330763,
+        "sourceSpearTailUU": [
+          -11.443796157836914,
+          -20.15314292907715,
+          12.8508939743042
+        ],
+        "sourceSpearTipUU": [
+          23.264404296875,
+          -3.7255334854125977,
+          41.57221603393555
+        ],
+        "spearTailUU": [
+          -9.567048072814941,
+          -18.383934020996094,
+          9.46933650970459
+        ],
+        "spearTipUU": [
+          20.164941787719727,
+          -3.8041796684265137,
+          44.151859283447266
+        ],
+        "minimumSpearHeightUU": 9.23579216003418,
+        "wristShiftUnscaledUU": 1.4111521868052224,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 6.5,
+        "beforeRadiusUU": 38.892593111404494,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.621246337890625e-05,
+        "maximumFixedBoneMatrixDelta": 2.5153160095214844e-05,
+        "weaponPitchDeltaDegrees": 9.280432449842907,
+        "weaponYawDeltaDegrees": 0.9421122866105687,
+        "sourceSpearTailUU": [
+          -11.015411376953125,
+          -19.8306827545166,
+          12.991012573242188
+        ],
+        "sourceSpearTipUU": [
+          24.067768096923828,
+          -3.4100656509399414,
+          41.25714111328125
+        ],
+        "spearTailUU": [
+          -10.06044864654541,
+          -18.179912567138672,
+          9.59461498260498
+        ],
+        "spearTipUU": [
+          20.236173629760742,
+          -3.3875696659088135,
+          43.69358444213867
+        ],
+        "minimumSpearHeightUU": 9.359407424926758,
+        "wristShiftUnscaledUU": 2.1795538618624173,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 6.75,
+        "beforeRadiusUU": 40.06498271829969,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.7881393432617188e-05,
+        "maximumFixedBoneMatrixDelta": 2.6106834411621094e-05,
+        "weaponPitchDeltaDegrees": 9.151716681160371,
+        "weaponYawDeltaDegrees": 0.6113059300905938,
+        "sourceSpearTailUU": [
+          -10.613178253173828,
+          -19.47483253479004,
+          13.12966537475586
+        ],
+        "sourceSpearTipUU": [
+          24.853252410888672,
+          -3.0598208904266357,
+          40.916717529296875
+        ],
+        "spearTailUU": [
+          -10.595305442810059,
+          -17.778730392456055,
+          9.795527458190918
+        ],
+        "spearTipUU": [
+          20.27686309814453,
+          -3.088148593902588,
+          43.4189567565918
+        ],
+        "minimumSpearHeightUU": 9.55927562713623,
+        "wristShiftUnscaledUU": 2.978252517460933,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 7.0,
+        "beforeRadiusUU": 41.21089862756435,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2874603271484375e-05,
+        "maximumFixedBoneMatrixDelta": 2.777576446533203e-05,
+        "weaponPitchDeltaDegrees": 9.24100518285901,
+        "weaponYawDeltaDegrees": -7.701908992627375e-05,
+        "sourceSpearTailUU": [
+          -10.239969253540039,
+          -19.08792495727539,
+          13.268217086791992
+        ],
+        "sourceSpearTipUU": [
+          25.617673873901367,
+          -2.676417589187622,
+          40.5506706237793
+        ],
+        "spearTailUU": [
+          -11.103188514709473,
+          -17.240493774414062,
+          10.068167686462402
+        ],
+        "spearTipUU": [
+          20.305295944213867,
+          -2.8653502464294434,
+          43.329280853271484
+        ],
+        "minimumSpearHeightUU": 9.830841064453125,
+        "wristShiftUnscaledUU": 3.7729600363584854,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 7.25,
+        "beforeRadiusUU": 41.76820429457166,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.9550323486328125e-05,
+        "maximumFixedBoneMatrixDelta": 2.8371810913085938e-05,
+        "weaponPitchDeltaDegrees": 12.214675740864863,
+        "weaponYawDeltaDegrees": 0.08153997034887644,
+        "sourceSpearTailUU": [
+          -10.550569534301758,
+          -19.050403594970703,
+          13.680553436279297
+        ],
+        "sourceSpearTipUU": [
+          25.965595245361328,
+          -2.698345184326172,
+          40.11199951171875
+        ],
+        "spearTailUU": [
+          -10.271001815795898,
+          -16.82630157470703,
+          9.465739250183105
+        ],
+        "spearTipUU": [
+          20.295246124267578,
+          -3.0863795280456543,
+          43.763816833496094
+        ],
+        "minimumSpearHeightUU": 9.235410690307617,
+        "wristShiftUnscaledUU": 3.5984103664444573,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 7.5,
+        "beforeRadiusUU": 42.31123400105844,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.7642974853515625e-05,
+        "maximumFixedBoneMatrixDelta": 2.765655517578125e-05,
+        "weaponPitchDeltaDegrees": 15.193967544557635,
+        "weaponYawDeltaDegrees": 0.11201594168953377,
+        "sourceSpearTailUU": [
+          -10.850641250610352,
+          -19.0076904296875,
+          14.100584030151367
+        ],
+        "sourceSpearTipUU": [
+          26.304224014282227,
+          -2.723301887512207,
+          39.669620513916016
+        ],
+        "spearTailUU": [
+          -9.426575660705566,
+          -16.396575927734375,
+          8.887030601501465
+        ],
+        "spearTipUU": [
+          20.266536712646484,
+          -3.313292980194092,
+          44.19404983520508
+        ],
+        "minimumSpearHeightUU": 8.664023399353027,
+        "wristShiftUnscaledUU": 3.428381187186679,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 7.75,
+        "beforeRadiusUU": 42.839902298778725,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.239776611328125e-05,
+        "maximumFixedBoneMatrixDelta": 2.9087066650390625e-05,
+        "weaponPitchDeltaDegrees": 18.17487895685735,
+        "weaponYawDeltaDegrees": 0.08669978164808731,
+        "sourceSpearTailUU": [
+          -11.140037536621094,
+          -18.959636688232422,
+          14.52790355682373
+        ],
+        "sourceSpearTipUU": [
+          26.633506774902344,
+          -2.7513606548309326,
+          39.2238883972168
+        ],
+        "spearTailUU": [
+          -8.571998596191406,
+          -15.951776504516602,
+          8.3335542678833
+        ],
+        "spearTipUU": [
+          20.219411849975586,
+          -3.5460286140441895,
+          44.6184196472168
+        ],
+        "minimumSpearHeightUU": 8.118182182312012,
+        "wristShiftUnscaledUU": 3.263550818325247,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 8.0,
+        "beforeRadiusUU": 43.354145101548056,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.049041748046875e-05,
+        "maximumFixedBoneMatrixDelta": 2.753734588623047e-05,
+        "weaponPitchDeltaDegrees": 21.153859133169238,
+        "weaponYawDeltaDegrees": -7.088844750665505e-05,
+        "sourceSpearTailUU": [
+          -11.418617248535156,
+          -18.906089782714844,
+          14.962059020996094
+        ],
+        "sourceSpearTipUU": [
+          26.95339584350586,
+          -2.7826008796691895,
+          38.7751350402832
+        ],
+        "spearTailUU": [
+          -7.709505558013916,
+          -15.492465019226074,
+          7.806693077087402
+        ],
+        "spearTipUU": [
+          20.154239654541016,
+          -3.784472942352295,
+          45.03535461425781
+        ],
+        "minimumSpearHeightUU": 7.599250793457031,
+        "wristShiftUnscaledUU": 3.104617384832462,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 8.25,
+        "beforeRadiusUU": 43.27606676680716,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3113021850585938e-05,
+        "maximumFixedBoneMatrixDelta": 2.9325485229492188e-05,
+        "weaponPitchDeltaDegrees": 21.236419044761767,
+        "weaponYawDeltaDegrees": -0.008674526724010135,
+        "sourceSpearTailUU": [
+          -11.228414535522461,
+          -18.951936721801758,
+          14.881576538085938
+        ],
+        "sourceSpearTipUU": [
+          26.926855087280273,
+          -2.5554943084716797,
+          38.85599136352539
+        ],
+        "spearTailUU": [
+          -7.404503345489502,
+          -15.492471694946289,
+          7.726235866546631
+        ],
+        "spearTipUU": [
+          20.183109283447266,
+          -3.6422111988067627,
+          45.11518859863281
+        ],
+        "minimumSpearHeightUU": 7.520786762237549,
+        "wristShiftUnscaledUU": 3.0169538463863965,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 8.5,
+        "beforeRadiusUU": 43.19728043231407,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2159347534179688e-05,
+        "maximumFixedBoneMatrixDelta": 2.8371810913085938e-05,
+        "weaponPitchDeltaDegrees": 21.318403512916724,
+        "weaponYawDeltaDegrees": -0.010381627195024298,
+        "sourceSpearTailUU": [
+          -11.039253234863281,
+          -18.994274139404297,
+          14.801822662353516
+        ],
+        "sourceSpearTipUU": [
+          26.897951126098633,
+          -2.3291842937469482,
+          38.9365348815918
+        ],
+        "spearTailUU": [
+          -7.101068019866943,
+          -15.490227699279785,
+          7.651723384857178
+        ],
+        "spearTipUU": [
+          20.209171295166016,
+          -3.4992620944976807,
+          45.19913101196289
+        ],
+        "minimumSpearHeightUU": 7.448219299316406,
+        "wristShiftUnscaledUU": 2.93030180344338,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 8.75,
+        "beforeRadiusUU": 43.11780135668414,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.5497207641601562e-05,
+        "maximumFixedBoneMatrixDelta": 2.8014183044433594e-05,
+        "weaponPitchDeltaDegrees": 21.39890070737991,
+        "weaponYawDeltaDegrees": -0.006975817844198367,
+        "sourceSpearTailUU": [
+          -10.851192474365234,
+          -19.033140182495117,
+          14.72279167175293
+        ],
+        "sourceSpearTipUU": [
+          26.866695404052734,
+          -2.103714942932129,
+          39.01675033569336
+        ],
+        "spearTailUU": [
+          -6.800033092498779,
+          -15.485448837280273,
+          7.583309650421143
+        ],
+        "spearTipUU": [
+          20.23250389099121,
+          -3.3560280799865723,
+          45.2868766784668
+        ],
+        "minimumSpearHeightUU": 7.381702423095703,
+        "wristShiftUnscaledUU": 2.844901544252379,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 9.0,
+        "beforeRadiusUU": 43.03766310887113,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2874603271484375e-05,
+        "maximumFixedBoneMatrixDelta": 2.86102294921875e-05,
+        "weaponPitchDeltaDegrees": 21.477304448862483,
+        "weaponYawDeltaDegrees": -7.489029896286499e-05,
+        "sourceSpearTailUU": [
+          -10.664346694946289,
+          -19.068552017211914,
+          14.644512176513672
+        ],
+        "sourceSpearTipUU": [
+          26.833126068115234,
+          -1.8791613578796387,
+          39.09663009643555
+        ],
+        "spearTailUU": [
+          -6.502189636230469,
+          -15.477892875671387,
+          7.521055698394775
+        ],
+        "spearTipUU": [
+          20.253223419189453,
+          -3.212862491607666,
+          45.37810516357422
+        ],
+        "minimumSpearHeightUU": 7.321291446685791,
+        "wristShiftUnscaledUU": 2.761000282160191,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 9.25,
+        "beforeRadiusUU": 42.23069597752328,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.621246337890625e-05,
+        "maximumFixedBoneMatrixDelta": 2.86102294921875e-05,
+        "weaponPitchDeltaDegrees": 19.663667243076073,
+        "weaponYawDeltaDegrees": 0.29078963777278066,
+        "sourceSpearTailUU": [
+          -10.089316368103027,
+          -18.3067626953125,
+          13.464582443237305
+        ],
+        "sourceSpearTipUU": [
+          26.286157608032227,
+          -2.38889217376709,
+          40.351139068603516
+        ],
+        "spearTailUU": [
+          -5.717959403991699,
+          -15.040472030639648,
+          7.199244976043701
+        ],
+        "spearTipUU": [
+          20.191078186035156,
+          -3.5456783771514893,
+          45.87778854370117
+        ],
+        "minimumSpearHeightUU": 7.007357597351074,
+        "wristShiftUnscaledUU": 2.3231483463971374,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 9.5,
+        "beforeRadiusUU": 41.326278173387436,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.049041748046875e-05,
+        "maximumFixedBoneMatrixDelta": 2.7060508728027344e-05,
+        "weaponPitchDeltaDegrees": 17.728517556860552,
+        "weaponYawDeltaDegrees": 0.44083391473411704,
+        "sourceSpearTailUU": [
+          -9.415478706359863,
+          -17.545969009399414,
+          12.353867530822754
+        ],
+        "sourceSpearTipUU": [
+          25.663951873779297,
+          -2.917198419570923,
+          41.59208679199219
+        ],
+        "spearTailUU": [
+          -5.001049041748047,
+          -14.631528854370117,
+          6.9732537269592285
+        ],
+        "spearTipUU": [
+          20.116317749023438,
+          -3.9295268058776855,
+          46.39434051513672
+        ],
+        "minimumSpearHeightUU": 6.7886433601379395,
+        "wristShiftUnscaledUU": 1.91553437741943,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 9.75,
+        "beforeRadiusUU": 40.325126851384994,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.5974044799804688e-05,
+        "maximumFixedBoneMatrixDelta": 2.6226043701171875e-05,
+        "weaponPitchDeltaDegrees": 15.666317814346328,
+        "weaponYawDeltaDegrees": 0.3722305082731759,
+        "sourceSpearTailUU": [
+          -8.646343231201172,
+          -16.79595184326172,
+          11.319435119628906
+        ],
+        "sourceSpearTipUU": [
+          24.965118408203125,
+          -3.458158016204834,
+          42.812503814697266
+        ],
+        "spearTailUU": [
+          -4.370655536651611,
+          -14.238266944885254,
+          6.8337812423706055
+        ],
+        "spearTipUU": [
+          20.025943756103516,
+          -4.373210430145264,
+          46.92022705078125
+        ],
+        "minimumSpearHeightUU": 6.655962944030762,
+        "wristShiftUnscaledUU": 1.5434240686432144,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 10.0,
+        "beforeRadiusUU": 39.229402631449375,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.5974044799804688e-05,
+        "maximumFixedBoneMatrixDelta": 2.5272369384765625e-05,
+        "weaponPitchDeltaDegrees": 13.480752048816983,
+        "weaponYawDeltaDegrees": -0.00012492845361412484,
+        "sourceSpearTailUU": [
+          -7.786734580993652,
+          -16.06647300720215,
+          10.367677688598633
+        ],
+        "sourceSpearTipUU": [
+          24.18927574157715,
+          -4.005429267883301,
+          44.005550384521484
+        ],
+        "spearTailUU": [
+          -3.841604709625244,
+          -13.845232009887695,
+          6.769461154937744
+        ],
+        "spearTipUU": [
+          19.916366577148438,
+          -4.884012699127197,
+          47.44736099243164
+        ],
+        "minimumSpearHeightUU": 6.598081588745117,
+        "wristShiftUnscaledUU": 1.2127859221282429,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 10.25,
+        "beforeRadiusUU": 37.32527086687696,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.4543533325195312e-05,
+        "maximumFixedBoneMatrixDelta": 2.3245811462402344e-05,
+        "weaponPitchDeltaDegrees": 10.159975546059313,
+        "weaponYawDeltaDegrees": 0.36482916050025005,
+        "sourceSpearTailUU": [
+          -6.487724304199219,
+          -15.036813735961914,
+          9.12661361694336
+        ],
+        "sourceSpearTipUU": [
+          22.78474235534668,
+          -5.007719993591309,
+          45.7596549987793
+        ],
+        "spearTailUU": [
+          -3.257159471511841,
+          -13.485116958618164,
+          6.669179439544678
+        ],
+        "spearTipUU": [
+          19.395238876342773,
+          -5.562612533569336,
+          48.184715270996094
+        ],
+        "minimumSpearHeightUU": 6.505739688873291,
+        "wristShiftUnscaledUU": 0.8959120636396227,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 10.5,
+        "beforeRadiusUU": 35.224922464085466,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 6.9141387939453125e-06,
+        "maximumFixedBoneMatrixDelta": 2.09808349609375e-05,
+        "weaponPitchDeltaDegrees": 6.79910327155273,
+        "weaponYawDeltaDegrees": 0.5787100643827109,
+        "sourceSpearTailUU": [
+          -5.000355243682861,
+          -14.118730545043945,
+          8.089439392089844
+        ],
+        "sourceSpearTipUU": [
+          21.193309783935547,
+          -5.961564540863037,
+          47.41872024536133
+        ],
+        "spearTailUU": [
+          -2.681384563446045,
+          -13.18173885345459,
+          6.6239914894104
+        ],
+        "spearTipUU": [
+          18.819807052612305,
+          -6.246899604797363,
+          48.921077728271484
+        ],
+        "minimumSpearHeightUU": 6.4685821533203125,
+        "wristShiftUnscaledUU": 0.5883445133276696,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 10.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.2874603271484375e-05,
+        "maximumFixedBoneMatrixDelta": 1.8596649169921875e-05,
+        "weaponPitchDeltaDegrees": 3.4091230786810804,
+        "weaponYawDeltaDegrees": 0.5254601397261953,
+        "sourceSpearTailUU": [
+          -3.3548660278320312,
+          -13.34184741973877,
+          7.271256923675537
+        ],
+        "sourceSpearTipUU": [
+          19.425806045532227,
+          -6.841952323913574,
+          48.96336364746094
+        ],
+        "spearTailUU": [
+          -2.1222341060638428,
+          -12.931988716125488,
+          6.629988670349121
+        ],
+        "spearTipUU": [
+          18.188058853149414,
+          -6.934990882873535,
+          49.65283203125
+        ],
+        "minimumSpearHeightUU": 6.4827189445495605,
+        "wristShiftUnscaledUU": 0.28981452506414396,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 11.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.5497207641601562e-05,
+        "maximumFixedBoneMatrixDelta": 1.6927719116210938e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -6.60750944370621e-05,
+        "sourceSpearTailUU": [
+          -1.5867639780044556,
+          -12.731894493103027,
+          6.682827472686768
+        ],
+        "sourceSpearTipUU": [
+          17.49835968017578,
+          -7.62464714050293,
+          50.376224517822266
+        ],
+        "spearTailUU": [
+          -1.5867639780044556,
+          -12.731874465942383,
+          6.682806968688965
+        ],
+        "spearTipUU": [
+          17.49834632873535,
+          -7.624654293060303,
+          50.37620162963867
+        ],
+        "minimumSpearHeightUU": 6.543811321258545,
+        "wristShiftUnscaledUU": 8.753566623061094e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 11.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 2.3365020751953125e-05,
+        "maximumFixedBoneMatrixDelta": 1.537799835205078e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -6.0320008875965005e-05,
+        "sourceSpearTailUU": [
+          -0.19243142008781433,
+          -12.344319343566895,
+          6.3746161460876465
+        ],
+        "sourceSpearTipUU": [
+          15.86949634552002,
+          -8.173419952392578,
+          51.3641357421875
+        ],
+        "spearTailUU": [
+          -0.19242951273918152,
+          -12.344304084777832,
+          6.3746018409729
+        ],
+        "spearTipUU": [
+          15.86948299407959,
+          -8.173426628112793,
+          51.364112854003906
+        ],
+        "minimumSpearHeightUU": 6.254401206970215,
+        "wristShiftUnscaledUU": 5.478441854990033e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 11.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 2.014636993408203e-05,
+        "maximumFixedBoneMatrixDelta": 1.2636184692382812e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -5.388039898572229e-05,
+        "sourceSpearTailUU": [
+          1.2489166259765625,
+          -12.070719718933105,
+          6.208200931549072
+        ],
+        "sourceSpearTipUU": [
+          14.161340713500977,
+          -8.642049789428711,
+          52.26199722290039
+        ],
+        "spearTailUU": [
+          1.2489218711853027,
+          -12.07070255279541,
+          6.2081708908081055
+        ],
+        "spearTipUU": [
+          14.161327362060547,
+          -8.642050743103027,
+          52.26197814941406
+        ],
+        "minimumSpearHeightUU": 6.102046966552734,
+        "wristShiftUnscaledUU": 8.58306884765625e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 11.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.245737075805664e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -4.07727356767447e-05,
+        "sourceSpearTailUU": [
+          2.7178804874420166,
+          -11.918501853942871,
+          6.185596466064453
+        ],
+        "sourceSpearTipUU": [
+          12.385318756103516,
+          -9.021583557128906,
+          53.064029693603516
+        ],
+        "spearTailUU": [
+          2.717890977859497,
+          -11.918488502502441,
+          6.185575485229492
+        ],
+        "spearTipUU": [
+          12.385309219360352,
+          -9.021583557128906,
+          53.06401824951172
+        ],
+        "minimumSpearHeightUU": 6.0918145179748535,
+        "wristShiftUnscaledUU": 4.498472753551771e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 12.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3783574104309082e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -5.794080904621836e-05,
+        "sourceSpearTailUU": [
+          4.194177150726318,
+          -11.89307975769043,
+          6.307241439819336
+        ],
+        "sourceSpearTipUU": [
+          10.55422306060791,
+          -9.304085731506348,
+          53.765499114990234
+        ],
+        "spearTailUU": [
+          4.194191932678223,
+          -11.89306926727295,
+          6.3072190284729
+        ],
+        "spearTipUU": [
+          10.554213523864746,
+          -9.304092407226562,
+          53.76548767089844
+        ],
+        "minimumSpearHeightUU": 6.22605037689209,
+        "wristShiftUnscaledUU": 3.4385216478958026e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 12.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 7.033348083496094e-06,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.00010767186424974979,
+        "sourceSpearTailUU": [
+          4.775443077087402,
+          -11.580581665039062,
+          6.273571491241455
+        ],
+        "sourceSpearTipUU": [
+          9.82666015625,
+          -9.47658920288086,
+          53.91282272338867
+        ],
+        "spearTailUU": [
+          4.775455951690674,
+          -11.58056926727295,
+          6.2735466957092285
+        ],
+        "spearTipUU": [
+          9.826651573181152,
+          -9.47659683227539,
+          53.91280746459961
+        ],
+        "minimumSpearHeightUU": 6.200803279876709,
+        "wristShiftUnscaledUU": 8.36845816363537e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 12.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 8.106231689453125e-06,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.00020146255714282525,
+        "sourceSpearTailUU": [
+          5.368768215179443,
+          -11.276531219482422,
+          6.266333103179932
+        ],
+        "sourceSpearTipUU": [
+          9.092012405395508,
+          -9.638774871826172,
+          54.045982360839844
+        ],
+        "spearTailUU": [
+          5.368778705596924,
+          -11.276514053344727,
+          6.266314506530762
+        ],
+        "spearTipUU": [
+          9.092001914978027,
+          -9.638782501220703,
+          54.045963287353516
+        ],
+        "minimumSpearHeightUU": 6.2020487785339355,
+        "wristShiftUnscaledUU": 5.478441854990033e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 12.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.385807991027832e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.00017575110490622946,
+        "sourceSpearTailUU": [
+          5.97313117980957,
+          -10.981674194335938,
+          6.285969257354736
+        ],
+        "sourceSpearTipUU": [
+          8.350890159606934,
+          -9.790300369262695,
+          54.16462326049805
+        ],
+        "spearTailUU": [
+          5.973142623901367,
+          -10.981658935546875,
+          6.285952091217041
+        ],
+        "spearTipUU": [
+          8.350881576538086,
+          -9.790304183959961,
+          54.164608001708984
+        ],
+        "minimumSpearHeightUU": 6.230215549468994,
+        "wristShiftUnscaledUU": 5.3947966093944364e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 13.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.3232231140136719e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0011047552758454062,
+        "sourceSpearTailUU": [
+          6.587460041046143,
+          -10.696746826171875,
+          6.332876682281494
+        ],
+        "sourceSpearTipUU": [
+          7.603931427001953,
+          -9.930817604064941,
+          54.268455505371094
+        ],
+        "spearTailUU": [
+          6.587462902069092,
+          -10.6967191696167,
+          6.332859516143799
+        ],
+        "spearTipUU": [
+          7.603925704956055,
+          -9.930827140808105,
+          54.268436431884766
+        ],
+        "minimumSpearHeightUU": 6.285694122314453,
+        "wristShiftUnscaledUU": 6.55542711490036e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 13.25,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.4960765838623047e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0010271218519599156,
+        "sourceSpearTailUU": [
+          6.637995719909668,
+          -10.21001148223877,
+          6.183770179748535
+        ],
+        "sourceSpearTipUU": [
+          7.608171463012695,
+          -10.030713081359863,
+          54.12609100341797
+        ],
+        "spearTailUU": [
+          6.638003826141357,
+          -10.209994316101074,
+          6.183741569519043
+        ],
+        "spearTipUU": [
+          7.608163356781006,
+          -10.030716896057129,
+          54.12607192993164
+        ],
+        "minimumSpearHeightUU": 6.14121150970459,
+        "wristShiftUnscaledUU": 8.805363327321714e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 13.5,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.1861324310302734e-05,
+        "maximumFixedBoneMatrixDelta": 1.1920928955078125e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0014512521307686898,
+        "sourceSpearTailUU": [
+          6.680315017700195,
+          -9.724793434143066,
+          6.041599273681641
+        ],
+        "sourceSpearTipUU": [
+          7.615981101989746,
+          -10.115791320800781,
+          53.983341217041016
+        ],
+        "spearTailUU": [
+          6.680318832397461,
+          -9.724774360656738,
+          6.041585445404053
+        ],
+        "spearTipUU": [
+          7.615975379943848,
+          -10.115796089172363,
+          53.98332595825195
+        ],
+        "minimumSpearHeightUU": 6.003574848175049,
+        "wristShiftUnscaledUU": 6.106495129998063e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 13.75,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 1.1026859283447266e-05,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.001216279120001141,
+        "sourceSpearTailUU": [
+          6.714396953582764,
+          -9.241862297058105,
+          5.90624475479126
+        ],
+        "sourceSpearTipUU": [
+          7.626883029937744,
+          -10.185981750488281,
+          53.84073257446289
+        ],
+        "spearTailUU": [
+          6.714402675628662,
+          -9.241841316223145,
+          5.906231880187988
+        ],
+        "spearTipUU": [
+          7.626873970031738,
+          -10.185985565185547,
+          53.840721130371094
+        ],
+        "minimumSpearHeightUU": 5.872618198394775,
+        "wristShiftUnscaledUU": 8.996945507103542e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": null
+      },
+      {
+        "frame": 14.0,
+        "beforeRadiusUU": 33.27962246746846,
+        "combinedRadiusUU": 33.27962246746846,
+        "gripMatrixDelta": 8.52346420288086e-06,
+        "maximumFixedBoneMatrixDelta": 1.1444091796875e-05,
+        "weaponPitchDeltaDegrees": 0.0,
+        "weaponYawDeltaDegrees": -0.0007676707035189212,
+        "sourceSpearTailUU": [
+          6.740265846252441,
+          -8.76199722290039,
+          5.777531623840332
+        ],
+        "sourceSpearTipUU": [
+          7.640368461608887,
+          -10.241250991821289,
+          53.6987419128418
+        ],
+        "spearTailUU": [
+          6.740274429321289,
+          -8.761979103088379,
+          5.777515411376953
+        ],
+        "spearTipUU": [
+          7.640360355377197,
+          -10.241250038146973,
+          53.6987190246582
+        ],
+        "minimumSpearHeightUU": 5.748173713684082,
+        "wristShiftUnscaledUU": 8.753566623061094e-06,
+        "rootFromRestDelta": 8.88177572667178e-16,
+        "endpointDelta": 1.52587890625e-05
+      }
+    ]
+  },
+  "rigValidation": {
+    "result": "pass",
+    "warning": []
+  },
+  "quarterFrameContact": {
+    "method": "Run the stock contact verifier at 96 Hz on the exact registered cast. Rigid lower spear geometry in the body mesh is included as an extra weapon part.",
+    "original": {
+      "result": "pass",
+      "sampleCount": 57,
+      "tool": "tools/tripo-pipeline/anim/clip_contact_check.py",
+      "checkList": [
+        {
+          "check": "foot_slide_L",
+          "status": "pass",
+          "max_of_height": 0.002429,
+          "frame": 6,
+          "pinned_frames": 57,
+          "tol": 0.005,
+          "foot_vertices": 1318
+        },
+        {
+          "check": "foot_slide_R",
+          "status": "pass",
+          "max_of_height": 0.002165,
+          "frame": 6,
+          "pinned_frames": 57,
+          "tol": 0.005,
+          "foot_vertices": 560
+        },
+        {
+          "check": "weapon_body",
+          "status": "pass",
+          "soft_violations": [],
+          "soft_frames": 0,
+          "rest_pairs": 0,
+          "rest_bones": {},
+          "max_pairs": 0,
+          "frame": 0,
+          "body_bones": {},
+          "violations": [],
+          "violating_frames": 0,
+          "excluded_grip_bones": [
+            "arm_lower.R",
+            "hand.R"
+          ],
+          "parts": [
+            {
+              "part": "SK_Achilles_H2_Spear",
+              "kind": "mesh",
+              "triangles": 1200
+            },
+            {
+              "part": "weapon.R",
+              "kind": "body_bone",
+              "bone": "weapon.R",
+              "islands": false,
+              "triangles": 810,
+              "vertices": 440,
+              "excluded_attach_bones": [
+                "weapon.R"
+              ]
+            }
+          ],
+          "rest_parts_bones": {
+            "SK_Achilles_H2_Spear": {},
+            "weapon.R": {}
+          },
+          "parts_bones": {
+            "SK_Achilles_H2_Spear": {},
+            "weapon.R": {}
+          }
+        },
+        {
+          "check": "limb_body_L",
+          "status": "pass",
+          "rest_regions": {
+            "spine": 53
+          },
+          "max_pairs": 53,
+          "frame": 0,
+          "regions": {
+            "spine": 53
+          },
+          "new_region_frames": 0,
+          "pair_violations": [],
+          "soft_violations": [],
+          "wings": false,
+          "level": "fail"
+        },
+        {
+          "check": "limb_body_R",
+          "status": "pass",
+          "rest_regions": {
+            "spine": 2
+          },
+          "max_pairs": 5,
+          "frame": 46,
+          "regions": {
+            "spine": 5
+          },
+          "new_region_frames": 0,
+          "pair_violations": [],
+          "soft_violations": [],
+          "wings": false,
+          "level": "fail"
+        },
+        {
+          "check": "skin_weight_bleed",
+          "status": "info",
+          "frames": [],
+          "frame": 0,
+          "max_bleed_fail_edges": 0,
+          "bleed_vertices": 0,
+          "bleed_regions": {},
+          "radius_of_height": 0.1,
+          "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+        },
+        {
+          "check": "skin_stretch",
+          "status": "warn",
+          "fail_frames": [],
+          "torn_frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "warn_frames": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "frame": 36,
+          "visible_torn_edges": 0,
+          "visible_regions": {},
+          "visible_xyz_cm": [],
+          "fail_edges": 3,
+          "fail_regions": {},
+          "fail_z_of_height": 0.069,
+          "warn_edges": 34,
+          "warn_regions": {
+            "hips|hips": 14,
+            "foot.L|leg_lower.L": 12,
+            "arm_lower.R|arm_upper.R": 4,
+            "foot.R|leg_lower.R": 4
+          },
+          "warn_z_of_height": 0.073,
+          "max_ratio": 7.515,
+          "max_growth_of_height": 0.04458,
+          "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+          "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+          "warn_rule": "ребро > 3× rest и > 1.0 % H"
+        },
+        {
+          "check": "weapon_tip",
+          "status": "info",
+          "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+        },
+        {
+          "check": "weapon_below_base_top_outside",
+          "status": "pass",
+          "max_of_height": 0.0,
+          "frame": 0,
+          "tol": 0.002,
+          "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки",
+          "parts": [
+            "SK_Achilles_H2_Spear",
+            "weapon.R"
+          ]
+        },
+        {
+          "check": "below_base_top",
+          "status": "pass",
+          "rest_penetration_of_height": 0.000977,
+          "max_penetration_of_height": 0.001299,
+          "frame": 2,
+          "worst_bone": "foot.L",
+          "tol": 0.002,
+          "base_top_cm": 5.722,
+          "base_radius_cm": 14.685,
+          "base_top_max_vertex_cm": 5.805
+        },
+        {
+          "check": "hem_below_base_top",
+          "status": "pass",
+          "rest_penetration_of_height": 5.6e-05,
+          "max_penetration_of_height": 5.6e-05,
+          "frame": 0,
+          "warn_above": 0.002056,
+          "fail_above": 0.015,
+          "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+        },
+        {
+          "check": "below_ground",
+          "status": "pass",
+          "max_of_height": 0.0,
+          "frame": 0
+        },
+        {
+          "check": "loop_seam",
+          "status": "info",
+          "note": "не петля (oneshot)"
+        }
+      ],
+      "maxVisibleFailEdges": 0,
+      "maxWarnEdges": 34,
+      "maxWeaponBodyPairs": 0
+    },
+    "candidate": {
+      "result": "pass",
+      "sampleCount": 57,
+      "tool": "tools/tripo-pipeline/anim/clip_contact_check.py",
+      "checkList": [
+        {
+          "check": "foot_slide_L",
+          "status": "pass",
+          "max_of_height": 0.002429,
+          "frame": 6,
+          "pinned_frames": 57,
+          "tol": 0.005,
+          "foot_vertices": 1318
+        },
+        {
+          "check": "foot_slide_R",
+          "status": "pass",
+          "max_of_height": 0.002165,
+          "frame": 6,
+          "pinned_frames": 57,
+          "tol": 0.005,
+          "foot_vertices": 560
+        },
+        {
+          "check": "weapon_body",
+          "status": "pass",
+          "soft_violations": [],
+          "soft_frames": 0,
+          "rest_pairs": 0,
+          "rest_bones": {},
+          "max_pairs": 0,
+          "frame": 0,
+          "body_bones": {},
+          "violations": [],
+          "violating_frames": 0,
+          "excluded_grip_bones": [
+            "arm_lower.R",
+            "hand.R"
+          ],
+          "parts": [
+            {
+              "part": "SK_Achilles_H2_Spear",
+              "kind": "mesh",
+              "triangles": 1200
+            },
+            {
+              "part": "weapon.R",
+              "kind": "body_bone",
+              "bone": "weapon.R",
+              "islands": false,
+              "triangles": 810,
+              "vertices": 440,
+              "excluded_attach_bones": [
+                "weapon.R"
+              ]
+            }
+          ],
+          "rest_parts_bones": {
+            "SK_Achilles_H2_Spear": {},
+            "weapon.R": {}
+          },
+          "parts_bones": {
+            "SK_Achilles_H2_Spear": {},
+            "weapon.R": {}
+          }
+        },
+        {
+          "check": "limb_body_L",
+          "status": "pass",
+          "rest_regions": {
+            "spine": 53
+          },
+          "max_pairs": 53,
+          "frame": 0,
+          "regions": {
+            "spine": 53
+          },
+          "new_region_frames": 0,
+          "pair_violations": [],
+          "soft_violations": [],
+          "wings": false,
+          "level": "fail"
+        },
+        {
+          "check": "limb_body_R",
+          "status": "pass",
+          "rest_regions": {
+            "spine": 3
+          },
+          "max_pairs": 5,
+          "frame": 28,
+          "regions": {
+            "spine": 5
+          },
+          "new_region_frames": 0,
+          "pair_violations": [],
+          "soft_violations": [],
+          "wings": false,
+          "level": "fail"
+        },
+        {
+          "check": "skin_weight_bleed",
+          "status": "info",
+          "frames": [],
+          "frame": 0,
+          "max_bleed_fail_edges": 0,
+          "bleed_vertices": 0,
+          "bleed_regions": {},
+          "radius_of_height": 0.1,
+          "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+        },
+        {
+          "check": "skin_stretch",
+          "status": "warn",
+          "fail_frames": [],
+          "torn_frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "warn_frames": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "frame": 36,
+          "visible_torn_edges": 0,
+          "visible_regions": {},
+          "visible_xyz_cm": [],
+          "fail_edges": 3,
+          "fail_regions": {},
+          "fail_z_of_height": 0.069,
+          "warn_edges": 33,
+          "warn_regions": {
+            "hips|hips": 14,
+            "foot.L|leg_lower.L": 12,
+            "foot.R|leg_lower.R": 4,
+            "arm_lower.R|arm_upper.R": 3
+          },
+          "warn_z_of_height": 0.072,
+          "max_ratio": 7.515,
+          "max_growth_of_height": 0.04458,
+          "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+          "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+          "warn_rule": "ребро > 3× rest и > 1.0 % H"
+        },
+        {
+          "check": "weapon_tip",
+          "status": "info",
+          "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+        },
+        {
+          "check": "weapon_below_base_top_outside",
+          "status": "pass",
+          "max_of_height": 0.0,
+          "frame": 0,
+          "tol": 0.002,
+          "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки",
+          "parts": [
+            "SK_Achilles_H2_Spear",
+            "weapon.R"
+          ]
+        },
+        {
+          "check": "below_base_top",
+          "status": "pass",
+          "rest_penetration_of_height": 0.000977,
+          "max_penetration_of_height": 0.001299,
+          "frame": 2,
+          "worst_bone": "foot.L",
+          "tol": 0.002,
+          "base_top_cm": 5.722,
+          "base_radius_cm": 14.685,
+          "base_top_max_vertex_cm": 5.805
+        },
+        {
+          "check": "hem_below_base_top",
+          "status": "pass",
+          "rest_penetration_of_height": 5.7e-05,
+          "max_penetration_of_height": 5.7e-05,
+          "frame": 0,
+          "warn_above": 0.002057,
+          "fail_above": 0.015,
+          "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+        },
+        {
+          "check": "below_ground",
+          "status": "pass",
+          "max_of_height": 0.0,
+          "frame": 0
+        },
+        {
+          "check": "loop_seam",
+          "status": "info",
+          "note": "не петля (oneshot)"
+        }
+      ],
+      "maxVisibleFailEdges": 0,
+      "maxWarnEdges": 33,
+      "maxWeaponBodyPairs": 0
+    }
+  },
+  "unrealReadback": {
+    "objectPath": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.AM_Achilles_LungeAttack",
+    "installedOriginalSHA256": "a7baae4b53d19857ae11460bd6a3e235c538c9594931938652f526f9caf3d003",
+    "candidateFBXSHA256": "a0f8848c632a1fd0a233297e3ae88f457b02eac96056d8d7bd351bc286b5c454",
+    "privatePackageSHA256": "5436bb35e22bdeb4696fee6c7b89200834bf4538cb56d10585446f99b067faa4",
+    "contactFrame": 7,
+    "contactSeconds": 0.2916666567325592,
+    "keyCount": 15,
+    "durationSeconds": 0.5833333134651184,
+    "metadata": {
+      "properties": {
+        "force_root_lock": true,
+        "enable_root_motion": false,
+        "rate_scale": 1.0,
+        "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+        "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings",
+        "skeleton": "/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton"
+      },
+      "notifies": [
+        {
+          "name": "Contact",
+          "triggerSeconds": 0.2916666567325592,
+          "class": "S08ContactAnimNotify"
+        }
+      ],
+      "notifyTracks": [
+        "1",
+        "Contact"
+      ]
+    },
+    "preservedPoseMaxDelta": {
+      "translationUU": 1.668188631686982e-05,
+      "rotationDegrees": 5.383515068798647e-05,
+      "scale": 7.633124372133334e-07
+    },
+    "contactPoseDelta": {
+      "root": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "SKEL_UM_Humanoid": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "hips": {
+        "translationUU": 1.9073486328125042e-06,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "spine": {
+        "translationUU": 2.980288482117294e-08,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "head": {
+        "translationUU": 3.859240624351264e-06,
+        "rotationDegrees": 6.830189170012753e-06,
+        "scale": 5.960464477539063e-08
+      },
+      "foot_L": {
+        "translationUU": 8.628349172311317e-06,
+        "rotationDegrees": 4.482108358771593e-05,
+        "scale": 7.633124372133334e-07
+      },
+      "foot_R": {
+        "translationUU": 4.667638538634437e-06,
+        "rotationDegrees": 4.029956315107142e-05,
+        "scale": 2.1490743942614994e-07
+      },
+      "arm_upper_L": {
+        "translationUU": 3.876233203963703e-06,
+        "rotationDegrees": 6.15664931839995e-06,
+        "scale": 8.429369702178807e-08
+      },
+      "arm_lower_L": {
+        "translationUU": 3.9474592318846945e-06,
+        "rotationDegrees": 5.915117333884393e-06,
+        "scale": 8.429370204608408e-08
+      },
+      "hand_L": {
+        "translationUU": 3.846643654510036e-06,
+        "rotationDegrees": 6.389056940260397e-06,
+        "scale": 8.429369953393604e-08
+      },
+      "arm_upper_R": {
+        "translationUU": 3.812985077436408e-06,
+        "rotationDegrees": 29.060587522814927,
+        "scale": 2.0647654623614278e-07
+      },
+      "arm_lower_R": {
+        "translationUU": 2.835858347472557,
+        "rotationDegrees": 33.436018548893664,
+        "scale": 4.4604039477996847e-07
+      },
+      "hand_R": {
+        "translationUU": 3.772963386915181,
+        "rotationDegrees": 9.240977797956438,
+        "scale": 2.920019610069032e-07
+      },
+      "weapon_R": {
+        "translationUU": 3.5369377720935287,
+        "rotationDegrees": 9.240977797956752,
+        "scale": 2.9200190879289463e-07
+      },
+      "local_grip": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      }
+    }
+  },
+  "boards": {
+    "marmoreal": {
+      "projectCandidatePackageSHA256": "5436bb35e22bdeb4696fee6c7b89200834bf4538cb56d10585446f99b067faa4",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchMarmoreal-TabletopMetalPilot.json",
+      "fixtureSHA256": "7d7f9169376cd37e963c038794516e82f74c5ea886d563a52db20ce66147c19f",
+      "clientExit": "exit=0 seconds=63",
+      "traceSHA256": "c90f73f08bcfe4c27092271af534869ddf3744b84b6828939748d5c8d6c2d105",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalPilot.json board=7x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-1-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=4 t=0.167 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=8 t=0.333 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          857,
+          386,
+          207,
+          268
+        ],
+        "4": [
+          857,
+          386,
+          207,
+          268
+        ],
+        "7": [
+          857,
+          386,
+          207,
+          268
+        ],
+        "8": [
+          857,
+          386,
+          207,
+          268
+        ],
+        "14": [
+          857,
+          386,
+          207,
+          268
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-LungeAttack-f00-1920x1080.png": "420800faeb2bd717b8e362d7b66062fb1604af87d60ea4285693384b0070dbf2",
+        "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "d859944f1fa3555868d6e777cf34ce9035bcfa742808d2647caf5d614e805c85",
+        "bench-K1-LungeAttack-f04-1920x1080.png": "6996fab0717d77a8527de4808f1775f007ddace6a3e6e38033e59c3cab98de32",
+        "bench-K2x1.6-LungeAttack-f04-1920x1080.png": "f20a55eaa5c7c9c601292684289355f9fc7f87a6fa5a8c6982d72607a444bc81",
+        "bench-K1-LungeAttack-f07-1920x1080.png": "637bfc2eca1d6ec23e91f5e0866a3c2c33c9c635f141c30fddafc547621c8bac",
+        "bench-K2x1.6-LungeAttack-f07-1920x1080.png": "ff6f99b3224b9a0883b37fce8a9d8b286e6d6692268d56ae07dfa6a6b562f30b",
+        "bench-K1-LungeAttack-f08-1920x1080.png": "b7d796e21ebb8c549584ab3df8434aa709e676dfb952a7524761892774974590",
+        "bench-K2x1.6-LungeAttack-f08-1920x1080.png": "58149333c961b173ed6bf41cb7207b7cda7d3c8b6a4c817d5009ad6f9fc351dc",
+        "bench-K1-LungeAttack-f14-1920x1080.png": "85088ade10c642ce0ff16e44c2a89ffd8307160279869b8729b96844a3e39301",
+        "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "6c0f925d1dccd1eed53941bcd6c1e240faefcfc76105e9c668f3c47ac15443b4"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Achilles-LungeAttack-contact-marmoreal.jpg",
+        "sha256": "ceefd2fdb2c252356322e9115673e6b4a9e2ce1f9d814a261d0ced3f6feef70f"
+      }
+    },
+    "sarpedon": {
+      "projectCandidatePackageSHA256": "5436bb35e22bdeb4696fee6c7b89200834bf4538cb56d10585446f99b067faa4",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchSarpedon-TabletopMetalPilot.json",
+      "fixtureSHA256": "19151d490fdde2d59ba91b6eb09ee0809d386e38a52ffb16f3cc95fcd87ee9d6",
+      "clientExit": "exit=0 seconds=66",
+      "traceSHA256": "38b9ece0c5cab1fb89fe21f1e104c7a677035a5ec14eb7afb0c932a506d91bfd",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalPilot.json board=9x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-1-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=0 t=0.000 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=4 t=0.167 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=8 t=0.333 len=0.583 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-1-hero clip=LungeAttack frame=14 t=0.583 len=0.583 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "4": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "7": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "8": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "14": [
+          857,
+          386,
+          206,
+          268
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-LungeAttack-f00-1920x1080.png": "60e80bd41c252fe278c60254751a664128ce69944ca48e5fca17f8602f0abe15",
+        "bench-K2x1.6-LungeAttack-f00-1920x1080.png": "8797596a24b40512d153b81eee963529abd184ef72ce94aa5c8dfc3ac4d24afa",
+        "bench-K1-LungeAttack-f04-1920x1080.png": "2fa2b0ee2809abc6760a3cc60a2bfb854931c9dcf5cbcbda6c76a610f0eaf5e6",
+        "bench-K2x1.6-LungeAttack-f04-1920x1080.png": "cc6c212d8ae6778bd7d8e182de270d0c56f30e4b27c7c3bc2055be51f353d54a",
+        "bench-K1-LungeAttack-f07-1920x1080.png": "bd175060d6ceabe7eb999f3972035824dc248c8f2e1766941e2b6299bae5e50a",
+        "bench-K2x1.6-LungeAttack-f07-1920x1080.png": "03bda376fff60c5013b72fcb46d8bd1201b9281eecbc537eae756034edcc6b36",
+        "bench-K1-LungeAttack-f08-1920x1080.png": "2155415e0bbb7367385a3f651c6d69caa15f8c377fc1bf13413bf6f341668b20",
+        "bench-K2x1.6-LungeAttack-f08-1920x1080.png": "bba637648f4cf10be8b75ed2cdba7ab9416ba2ac5a56e110c23c16651ac4fef4",
+        "bench-K1-LungeAttack-f14-1920x1080.png": "1aef32ee4d337a32e20ce3f1d8f46453b83a533f5f6c24b65aae1a1be2aa4e3a",
+        "bench-K2x1.6-LungeAttack-f14-1920x1080.png": "424ca0c61fb41e6d19b4ee38684fe2789546693e64ef8e2dda0a0f7ffbe114ea"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Achilles-LungeAttack-contact-sarpedon.jpg",
+        "sha256": "1a35843ba216755f0ebaf460f98106c949fb93a0577bf9d4a9d6acf39974b19d"
+      }
+    }
+  }
+}

@@ -78,6 +78,8 @@ $script = (Resolve-Path 'tools/art/tabletop_metal/verify_genie_idle_ue.py').Path
 
 У выпада Medusa новая поправка локтя убрала 11 дополнительных предупреждений о растяжении. При прежнем масштабе радиус уменьшился с 36,89 до 33,36 UU. У выпада Beowulf радиус уменьшился с 40,27 до 33,45 UU. На игровом кадре контакта щит убран ближе к корпусу, а поза меча и правой руки сохранена. После повторного открытия в UE 5.9 оба клипа сохранили `S08ContactAnimNotify` на штатных кадрах 8 и 7. Позы сняты на Marmoreal и Sarpedon в отдельной копии клиента. Пакеты сохранены для установки и приёмки в основной игре. [Замеры и проверка UE](lunge-fit-board-check.json) · [Medusa на Marmoreal](timing-samples/Medusa-LungeAttack-contact-marmoreal.jpg) · [Beowulf на Sarpedon](timing-samples/Beowulf-LungeAttack-contact-sarpedon.jpg).
 
+Радиус выпада Achilles уменьшился с 43,35 до 33,28 UU при прежнем масштабе. Проверка на 57 точках охватывает наконечник и нижнюю часть копья, которая входит в меш тела. На кадре 7 сохранились хват, направление копья по доске и штатный `S08ContactAnimNotify`. Острие поднято на 9,24°. Замах, контакт и возврат в стойку сняты на обеих досках в отдельной копии клиента. Пакет сохранён для установки и приёмки в игре. [Замеры](achilles-lunge-fit-board-check.json) · [Marmoreal](timing-samples/Achilles-LungeAttack-contact-marmoreal.jpg) · [Sarpedon](timing-samples/Achilles-LungeAttack-contact-sarpedon.jpg).
+
 ## Передача в Unreal Assistant
 
 - По каждому победителю передать выбранный MP4, стартовый кадр, ключевые кадры и их таймкоды, ключи фигурки и скелета, точки опоры и хват. Поставить фазы движения ключами на целевом риге. Итоговый AnimSequence именуется по контракту AM_<Key>_<Clip>. [Библиотека анимаций](../../animation-library/README.md).
