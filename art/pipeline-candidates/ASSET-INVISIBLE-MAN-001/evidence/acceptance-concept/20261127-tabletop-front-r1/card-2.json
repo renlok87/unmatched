@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-INVISIBLE-MAN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/invisible-man-front.png",
+      "sha256": "4b1ebb0f6390b6122701f23b92efdc56694e8bbf89dab6be126ddcfb830d83dc"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design",
+    "files": [
+      "invisible-man-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-invisible-man-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top measured 2.279% versus the 4% framing target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The fedora, bandaged head, raised collar and open coat define the silhouette. Both empty gloves are identifiable and the lower left hand clears the coat. The raised right fingertips overlap the near lapel in the front projection. Both shoes visibly sit on the base.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a shows one view. The fixed value follows concept-sheet.md §11.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The sculpture uses broad hat, coat and vest seams alongside clear wrap layers, goggle rims, glove stitching and laces. The front collar notch has enough depth and contrast to remain legible at board scale.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The silver relief preserves the source figure's brim, round dark-looking recessed goggles, false nose, bandages, turned-up collar and gloves. The narrow neck recess reads between the bandaged chin and cravat without requiring a completely open gap.",
+      "frames": [
+        "invisible-man-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "invisible-man-front.png",
+      "note": "Confirm the physical join between the underside of the wrapped head and rear collar in side and rear draft views. Keep the front neck notch open and verify glove-to-lapel clearance."
+    },
+    {
+      "item": "S",
+      "frame": "invisible-man-front.png",
+      "note": "The hat fits with only 2.279% top clearance and the base shows a narrow upper strip. Use full framing and true edge-on views at 1c."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Лицевые якоря и шейная выемка читаются. В 1b проверить скрытое соединение головы с воротником и просвет у поднятой кисти."
+}

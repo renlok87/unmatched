@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-PIRATE-CREWMAN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design/pirate-crewman-front.png",
+      "sha256": "8512fb4b861b26bb13be3eedd6685a6789c479d7a04b5a7effbf2d9a350a88b3"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design",
+    "files": [
+      "pirate-crewman-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.384%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The compact axe head and exposed handle project beyond the right cuff, with charcoal between the grip, loose elbow and hip. The free hand and the split between the ragged trouser legs remain readable at reduced size.",
+      "frames": [
+        "pirate-crewman-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "pirate-crewman-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The broad raised shirt bands, cuff rolls, bandana tails and offset ragged cloth edges give the silver casting depth. The secondary relief is simpler than the Medusa reference, and the base gives a sliver of its top plane.",
+      "frames": [
+        "pirate-crewman-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original eyepatch side, bandana, shirt bands, ragged cutoffs and bare feet remain legible in silver. One axe sits in his own right grip, the left hand is empty and both feet visibly contact the same plain disc.",
+      "frames": [
+        "pirate-crewman-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "pirate-crewman-front.png",
+      "note": "Confirm the two foot contact patches and the true edge-on disc in draft. Preserve the open axe-to-sleeve channel and the ragged outlines from profile."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "pirate-crewman-front.png",
+      "note": "The highest intact silhouette begins 3.384% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

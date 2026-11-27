@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-TOMOE-GOZEN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design/tomoe-gozen-front.png",
+      "sha256": "bead4cabcaa1ef587ecea758bd96f91326e50a26b4168d9bae1efb49f70bb0ca"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design",
+    "files": [
+      "tomoe-gozen-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 1.865%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The continuous blade-and-shaft shape stands apart from the outfit below the grip, and the left hand hangs separately from the skirt. Curved blade, tied headband, flowing hair and rectangular shoulders read as distinct shapes. The broad torso faces forward.",
+      "frames": [
+        "tomoe-gozen-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "tomoe-gozen-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Layered plate rows, face, headband roll, wrapped sheathless pole and hair channels represent clean relief. The repeated plate and tie geometry has less variation than the Medusa craftsmanship reference.",
+      "frames": [
+        "tomoe-gozen-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Her own right hand holds the only naginata, the left hand is empty, and both sandals plus the shaft tip contact the disc visually. Patterned plates, hair and band translate clearly into one satin-silver figure.",
+      "frames": [
+        "tomoe-gozen-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "tomoe-gozen-front.png",
+      "note": "Verify the shaft butt and both sandals under level orthographic inspection. Preserve large masses while keeping headband tails and tied hair individually readable from the profile."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "tomoe-gozen-front.png",
+      "note": "The highest intact silhouette reaches 1.865% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

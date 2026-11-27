@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DRACULA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dracula-tabletop-metal-codex/design/dracula-front.png",
+      "sha256": "b94cc792aac2a42250ad9b6c3d3e619b1dfcaa6424750265c4342bc319aed0c0"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dracula-tabletop-metal-codex/design",
+    "files": [
+      "dracula-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dracula-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-dracula-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dracula-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dracula-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 3.315%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The collar points, raised right palm, lower left palm and long cape read from their outlines. The cape fills the intended dark window behind each upper forearm, while the exposed fingers and cuffs remain legible.",
+      "frames": [
+        "dracula-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "dracula-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The rolled collar facing, layered cape hem, embossed waistcoat, chain and clasp relief stay individually readable in one silver. Face, hair and differentiated textile scales reach the craftsmanship reference.",
+      "frames": [
+        "dracula-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The original angular face, slicked hair, standing collar, broad medallion ribbon and tailored suit carry over. Two empty open hands sit at different heights and both boots are seated on the same disc.",
+      "frames": [
+        "dracula-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dracula-front.png",
+      "note": "Bring the cape inward behind both forearms to expose charcoal while retaining the open hands and asymmetric gesture."
+    },
+    {
+      "item": "Q",
+      "frame": "dracula-front.png",
+      "note": "Verify that the cape clears both heels and project the disc level in the orthographic set."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "dracula-front.png",
+      "note": "The highest intact point begins at 3.315% below the top. Leave at least 4% headroom in the level drafted views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

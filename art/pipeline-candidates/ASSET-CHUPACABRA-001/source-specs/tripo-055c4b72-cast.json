@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-055c4b72-cast",
+  "asset_id": "ASSET-CHUPACABRA-001",
+  "service": "tripo-studio",
+  "task_id": "055c4b72-abe8-4156-9a41-22f51ffb85b8",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/055c4b72-abe8-4156-9a41-22f51ffb85b8",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-front.png",
+        "sha256": "370952369679029b3e4d73464bb3048d55de78f7568d6beb008531af91593a7a"
+      },
+      "left": {
+        "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-side.png",
+        "sha256": "cfb1f25f4066c0b1cbb6726c949b6a727e8655f99a5a7265a1fd234abd851d34"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-chupacabra-tabletop-metal-codex/chupacabra-back.png",
+        "sha256": "e2a1d3324183a9f7eaa85d8bb42d0d05921d4c4dc5b1d38b1668ac3bc1ab29b6"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-h2-tripo/generation-request/generation-requests/4292b03ddc7b27c8.json",
+    "concept_prompts": "art/imagegen/concept-chupacabra-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22265,
+        "balance_after": 22205
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-h2-tripo/source/chupacabra-h2-tripo-055c4b72-parts17.glb",
+      "expected_sha256": "527c82b248738ec86adbd13c934155c25223cf225ead87b1370f89efdd129bd8",
+      "expected_bytes": 47509988,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 17,
+      "glb_triangles": 1972982,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-CHUPACABRA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

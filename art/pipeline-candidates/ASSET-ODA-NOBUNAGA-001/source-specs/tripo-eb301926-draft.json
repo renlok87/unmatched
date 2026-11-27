@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-eb301926-draft",
+  "asset_id": "ASSET-ODA-NOBUNAGA-001",
+  "service": "tripo-studio",
+  "task_id": "eb301926-e316-464c-a7ac-d96ceca2e1f8",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/eb301926-e316-464c-a7ac-d96ceca2e1f8",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/design/oda-nobunaga-front.png",
+        "sha256": "752d9f5e309b43655c5b5f0c8ead7bb2182e5332512e940ada3bbe2fbe211268"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-draft-tripo/generation-request/generation-requests/697f3495514bb409.json",
+    "concept_prompts": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/prompts/oda-nobunaga-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 22505,
+        "balance_after": 22475
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-draft-tripo/source/oda-nobunaga-draft-tripo-eb301926.glb",
+      "expected_sha256": "a5cd8d0d80176e90e32241b3aa69f77cb53f67059125d77fdebb554a8cd59b77",
+      "expected_bytes": 47521488,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1980046,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+    "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

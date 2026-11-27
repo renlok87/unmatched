@@ -1,4 +1,4 @@
-"""Build batch 04 tabletop casts from checksummed H2 parts GLBs.
+"""Build tabletop casts from checksummed H2 GLBs.
 
 Run with Blender in background mode. The standard cast exporter supplies the
 dedicated root, neutral Idle, and round hero or sidekick base used by the viewer.
@@ -46,6 +46,49 @@ CASTS = {
         "filename": "the-genie-h2-tripo-c6feec77-parts1.glb",
         "sha256": "686070bf5d5d1c22abc4daca3424c99d4e91402ffea510f7efe6ad300b09930d",
         "single_mesh": True,
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Bigfoot": {
+        "asset_id": "ASSET-BIGFOOT-001",
+        "filename": "bigfoot-h2-tripo-eda22aca-parts15.glb",
+        "sha256": "025d99ed4459d7cb8f108617b76f41fd0f5e4d337576ed11e0e340828d5a5c35",
+        "base": 6,
+        "head": 2,
+        "contacts": {"left_foot": (8,), "right_foot": (9,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "RobinHood": {
+        "asset_id": "ASSET-ROBIN-HOOD-001",
+        "filename": "robin-hood-h2-tripo-9b24d073-parts16.glb",
+        "sha256": "d88208813f5e4a68f68728ca555862d2c5f16f41f6c2cabd62b96e61b56b7683",
+        "base": 5,
+        "head": 1,
+        "contacts": {"left_foot": (6,), "right_foot": (7,)},
+        "weapon": {"bow": (4,)},
+        "weapon_side": "left",
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Chupacabra": {
+        "asset_id": "ASSET-CHUPACABRA-001",
+        "filename": "chupacabra-h2-tripo-055c4b72-parts17.glb",
+        "sha256": "527c82b248738ec86adbd13c934155c25223cf225ead87b1370f89efdd129bd8",
+        "base": 3,
+        "head": 1,
+        "contacts": {"left_foot": (7,), "right_foot": (6,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "BloodyMary": {
+        "asset_id": "ASSET-BLOODY-MARY-001",
+        "filename": "bloody-mary-h2-tripo-0f4d6979-parts16.glb",
+        "sha256": "67edc374cf7ad7be68d6cc53fbe67cdd74246916c9f3ac0ec3611193636a4336",
+        "base": 4,
+        "head": 5,
+        "contacts": {"left_foot": (12,), "right_foot": (11,)},
+        "additional_support": {"gown_train": (1,)},
         "figure_top_uu": 55,
         "base_top_uu": 6,
     },
@@ -245,6 +288,9 @@ def seat_h2(parts, center, spec):
     scale = (spec["figure_top_uu"] / 100 - base_top) / (source_top - lowest)
     if not 0.35 <= scale <= 0.7:
         raise ValueError(f"H2 sizing is outside the board-figure range: {scale}")
+    for name, group in spec.get("additional_support", {}).items():
+        groups[name] = group
+        source_lows[name] = float(vertices_for(positions, group)[:, 2].min())
     if "axe" in spec:
         axe = float(vertices_for(positions, spec["axe"])[:, 2].min())
         if abs(axe - lowest) * scale * 100 <= SOURCE_CONTACT_TOLERANCE_UU:
@@ -266,9 +312,11 @@ def seat_h2(parts, center, spec):
         contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
         shifts[name] = round(adjustment * 100, 6)
     if "weapon" in spec:
+        authored_side = spec.get("weapon_side", "right")
+        expected_sign = {"left": 1, "right": -1}[authored_side]
         for name, numbers in spec["weapon"].items():
-            if np.median(vertices_for(positions, numbers)[:, 0]) >= 0:
-                raise ValueError(f"{name} is not on the figure's authored right")
+            if np.median(vertices_for(positions, numbers)[:, 0]) * expected_sign <= 0:
+                raise ValueError(f"{name} is not on the figure's authored {authored_side}")
     for name, obj in parts.items():
         obj.data.vertices.foreach_set("co", positions[name].ravel())
         obj.data.update()
@@ -276,7 +324,7 @@ def seat_h2(parts, center, spec):
     return contacts, shifts, scale, diagnostics
 
 
-def prepare_geometry(args, spec, scene, _rotation):
+def prepare_geometry(args, spec, scene, rotation):
     parts, source = load_source(args, spec, scene)
     inventory = preview.part_inventory(parts)
     if spec.get("single_mesh"):
@@ -292,6 +340,9 @@ def prepare_geometry(args, spec, scene, _rotation):
     pedestal = parts.pop(part_name(spec["base"]))
     center = preview.bounds(preview.points(pedestal)).mean(axis=0)[:2]
     contacts, shifts, scale, diagnostics = seat_h2(parts, center, spec)
+    if spec.get("additional_support"):
+        args.support_diagnostics = diagnostics
+        args.cast_rotation = np.array(rotation)
     return {"parts": parts, "sources": {"body": source}, "inventory": inventory,
             "contacts": contacts, "shifts": shifts, "scale": scale,
             "diagnostics": {"h2_geometry": diagnostics}}
@@ -299,7 +350,12 @@ def prepare_geometry(args, spec, scene, _rotation):
 
 def check_contacts(args, body, expected, radius_uu, base_top):
     if "lamp_left" not in expected:
-        return exporter.contacts_on_cast(body, expected, radius_uu, base_top)
+        actual = exporter.contacts_on_cast(body, expected, radius_uu, base_top)
+        if additional := CASTS[args.key].get("additional_support"):
+            args.support_diagnostics["additional_support_uu"] = {
+                name: preview.ue_point(actual.pop(name), args.cast_rotation) for name in additional
+            }
+        return actual
     vertices = preview.points(body)
     near_plane = vertices[np.abs(vertices[:, 2] - base_top) <= LAMP_CONTACT_BAND_M]
     source_span = check_lamp_span(expected)

@@ -2,7 +2,7 @@
   "date": "2026-11-27",
   "card_id": "ASSET-SUN-WUKONG-001",
   "stage": "1a",
-  "status": "awaiting independent visual review",
+  "status": "1c views generated and automatically checked",
   "source_unchanged": true,
   "source_checks": [
     {
@@ -52,6 +52,25 @@
     "warn": 0,
     "fail": 0
   },
-  "visual_acceptance_card": null,
-  "tripo_jobs": []
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+  "tripo_jobs": [],
+  "draft": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-draft-tripo/reports/tripo-run.json",
+  "plannedSideView": {
+    "name": "left",
+    "reason": "Default native LEFT. Far right hand and grip are visibly ahead of the torso; the near free hand hangs lower. Right profile confirms handedness.",
+    "source": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-draft-tripo/orthos/ortho_left.png"
+  },
+  "stage_1c": {
+    "side_view": "left",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-sun-wukong.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 32,
+      "WARN": 1,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
 }

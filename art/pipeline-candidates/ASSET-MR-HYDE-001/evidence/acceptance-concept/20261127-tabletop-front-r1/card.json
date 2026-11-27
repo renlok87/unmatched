@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-MR-HYDE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design/mr-hyde-front.png",
+      "sha256": "ed1c7c1f6243cc6d7c586a14ec5d9ae1864f707e1e1d37bad2af206e0d0a9779"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design",
+    "files": [
+      "mr-hyde-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. view.frame_top 5.318%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The hunch, low head and raised right fist read clearly. The lower left fist remains visible but overlaps the outer coat edge around the knuckles in front projection.",
+      "frames": [
+        "mr-hyde-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "mr-hyde-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The torn shoulder layers, rolled cuff, large hand planes, deep lapels and curled hair have distinct levels of relief at the craftsmanship reference standard in silver.",
+      "frames": [
+        "mr-hyde-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The hunched back, heavy brow, wild side-parted hair, ragged coat and two empty fists create the brief's compact Hyde form. His sideburns and lapels echo the Jekyll family reference, and both boots rest on one disc.",
+      "frames": [
+        "mr-hyde-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "mr-hyde-front.png",
+      "note": "Open a clear notch between the left knuckles and the coat in draft while keeping the right fist high and preserving the rounded upper back."
+    },
+    {
+      "item": "Q",
+      "frame": "mr-hyde-front.png",
+      "note": "Verify both boot contact patches and the shallow disc top against an exact level profile."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

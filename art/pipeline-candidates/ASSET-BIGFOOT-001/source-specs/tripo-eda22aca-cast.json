@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-eda22aca-cast",
+  "asset_id": "ASSET-BIGFOOT-001",
+  "service": "tripo-studio",
+  "task_id": "eda22aca-4866-42d9-98f5-fa12b526be5a",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/eda22aca-4866-42d9-98f5-fa12b526be5a",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-front.png",
+        "sha256": "0b1f0d689786bf8d33da40a8b6cc9e6fac2cb01c478eef0ae3424fd866d37864"
+      },
+      "left": {
+        "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-side.png",
+        "sha256": "c3c58953a8d5b62f7eaaf6c9dac7277bf9550c6bc47fba47d66c3d1c9449842c"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-bigfoot-tabletop-metal-codex/bigfoot-back.png",
+        "sha256": "9884e40a46ed12c0d4041e0c2f4dd978bf4effee1ed3dba31b45f587199ffe05"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-h2-tripo/generation-request/generation-requests/2d7f9a8cf7efcfe9.json",
+    "concept_prompts": "art/imagegen/concept-bigfoot-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22385,
+        "balance_after": 22325
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-h2-tripo/source/bigfoot-h2-tripo-eda22aca-parts15.glb",
+      "expected_sha256": "025d99ed4459d7cb8f108617b76f41fd0f5e4d337576ed11e0e340828d5a5c35",
+      "expected_bytes": 45698868,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 15,
+      "glb_triangles": 1894590,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-BIGFOOT-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

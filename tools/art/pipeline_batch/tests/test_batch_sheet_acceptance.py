@@ -134,6 +134,69 @@ def test_prepare_builds_prompt_without_codex(tmp_path, capsys):
     assert json.loads((work / "acceptor-args-20261014.json").read_text(encoding="ascii"))["items"] == wa["items"]
 
 
+@pytest.mark.parametrize(("change", "error"), [
+    (None, None),
+    ("ambiguous", "каталогов орто черновика 2"),
+    ("foreign-report", "отчёт должен быть в"),
+    ("foreign-front", "front: выбранная запись 1c"),
+    ("other-side", "side: выбранная запись 1c"),
+    ("foreign-back", "back: выбранная запись 1c"),
+    ("no-back-material", "нет ссылки на выбранный side для материала"),
+    ("stale-sha", "front: изменилась ссылка"),
+])
+def test_prepare_checks_selected_draft_and_view_provenance(tmp_path, capsys, change, error):
+    repo = make_repo(tmp_path)
+    asset = repo / "art/pipeline-candidates" / AID
+    card = asset / "asset-card.yaml"
+    card.write_text(S.read(card).replace("SIDE_VIEW: left", "SIDE_VIEW: right  # select the visible weapon side"),
+                    encoding="utf-8")
+    other = asset / "20261014-draft-tripo" / "orthos"
+    orthos = asset / "20261014-draft-tripo-r2" / "orthos"
+    shutil.copytree(other, orthos)
+    view_png(orthos / "ortho_right.png")
+    report = orthos.parent / "reports" / "tripo-run.json"
+    if change == "foreign-report":
+        report = asset.parent / "ASSET-OTHER-001" / report.relative_to(asset)
+    S.write(report, {"asset_id": AID})
+
+    package = repo / S.default_row(K)["package"]
+    records = S.data(package / "generation-records.json")
+
+    def ref(path):
+        return {"path": b.rel(path, repo), "sha256": b.sha256(path)}
+
+    design = ref(package / "design" / f"{K}-front.png")
+    for record, ortho in zip(records, ("front", "right", "back")):
+        directory = other if change == f"foreign-{ortho}" else orthos
+        if ortho == "right":
+            record["side_view"] = "right"
+            if change == "other-side":
+                ortho = "left"
+        record["references"] = [ref(directory / f"ortho_{ortho}.png"), design]
+    if change != "no-back-material":
+        records[2]["references"].append(ref(package / f"{K}-side.png"))
+    if change == "stale-sha":
+        records[0]["references"][0]["sha256"] = "0" * 64
+    S.write(package / "generation-records.json", records)
+    if change != "ambiguous":
+        S.write(package / "verification.json", {"draft": b.rel(report, repo)})
+    files = {f.relative_to(package).as_posix(): {"sha256": b.sha256(f), "bytes": f.stat().st_size}
+             for f in package.rglob("*") if f.is_file() and f.name != "manifest-sha256.json"}
+    S.write(package / "manifest-sha256.json", {"files": files})
+
+    rc = S.main(["prepare", K, "1", *args(repo, tmp_path / "work")])
+    out = capsys.readouterr()
+    if error:
+        assert rc == 2 and error in out.err
+    else:
+        assert rc == 0, out.err
+        e = repo / json.loads(out.out)["evidence"]
+        images = S.data(e / "launcher-inputs.json")["images"]
+        assert [path for path in images if "/orthos/" in path] == [
+            b.rel(path, repo) for path in sorted(orthos.glob("*.png"))]
+        assert b.rel(orthos / "ortho-framing.json", repo) in S.read(e / "acceptor-prompt.md")
+
+
 def test_prepare_refuses_changed_package(tmp_path, capsys):
     repo = make_repo(tmp_path)
     work = tmp_path / "work"

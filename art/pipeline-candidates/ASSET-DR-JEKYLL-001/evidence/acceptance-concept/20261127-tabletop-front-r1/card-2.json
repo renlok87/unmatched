@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JEKYLL-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/dr-jekyll-front.png",
+      "sha256": "3a45663bd5bd4f8e075e9a938d4ccab35e7482cb27bed5da2210fa35c9da4aed"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design",
+    "files": [
+      "dr-jekyll-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top measured 3.384% versus the 4% framing target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The high vial separates clearly from the face and lapel. The low bag is distinct at board distance, but its inner edge overlaps the coat panel in the front projection. The two gripping hands occupy different heights, the torso is upright, and both shoes visibly seat on the base.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a shows one view. The fixed value follows concept-sheet.md §11.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The precise cravat, coat folds and lapels, shoe laces, bag handle hardware, clasp and small capped vial have the same considered relief hierarchy as the project reference.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The upright character preserves the own-left capped vial, own-right doctor's bag, side-parted hair, sideburns, frock coat and cravat. The opaque satin silver treatment retains both props without glow or transparent surfaces.",
+      "frames": [
+        "dr-jekyll-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dr-jekyll-front.png",
+      "note": "Confirm in 1b that the inner bag edge and closed handle clear the coat and thigh in depth. Preserve the useful height separation between objects."
+    },
+    {
+      "item": "S",
+      "frame": "dr-jekyll-front.png",
+      "note": "The hair fits at 3.384% top clearance. Leave at least 4% above the hair for the following orthographic frames."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Флакон слева поднят, сумка справа опущена. В 1b проверить зазор между сумкой и полой сюртука."
+}

@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-ASHIGARU-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-ASHIGARU-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T10:46:10+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/bca7516ba05d1151.json",
+      "request_key": "bca7516ba05d1151a97243ca2e75d5ffbe3b272c80ff8f861efd11a1ae4049f3",
+      "sha256": "a1b6985515833517a10a1002588b12d3b5c57b61806e389ccf470bf6edf6e06c",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-9a765af8-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "c61e8cf7b1f40cd2aeb5e9610ace7a00cf281ad31ce7949283bb42c0818f4f4e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "b95bdd7d13d7bc1920cc719b8cd54d77b5f3e520d4ecf8bde965f0e246aa462d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "26e22c4ab264240f4dd770afa120f7689371d1bc3fb1b6aba7d5eb5e1d21ada7"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47071536,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/source/ashigaru-draft-tripo-9a765af8.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "b4425a2da0e02af345c24d35569f3294c43c6eb18a77a273255e86a5248c5252",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1961294
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1961294
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/ashigaru-front.png",
+          "present": true,
+          "sha256": "16edf2b4bf887cfbbe263232926c33d6f532ba800893b74d32e50e3f25168414",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T10:51:19+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ASHIGARU-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-ASHIGARU-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1961294
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47071536,
+            "expected_sha256": "b4425a2da0e02af345c24d35569f3294c43c6eb18a77a273255e86a5248c5252",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/source/ashigaru-draft-tripo-9a765af8.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-ashigaru-tabletop-metal-codex/prompts/ashigaru-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/generation-request/generation-requests/bca7516ba05d1151.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/ashigaru-front.png",
+              "sha256": "16edf2b4bf887cfbbe263232926c33d6f532ba800893b74d32e50e3f25168414"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 22385,
+              "balance_before": 22415,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-9a765af8-draft",
+        "task_id": "9a765af8-bde2-4643-894e-ac673ac5f935",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/9a765af8-bde2-4643-894e-ac673ac5f935"
+      },
+      "spec_sha256": "358bac8114e120f7d6c77fdfd98013105401406168bef36731d2b283191408be"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

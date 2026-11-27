@@ -6594,6 +6594,38 @@
         {"path": "art/imagegen/concept-muhammad-ali-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},
         {"path": "/Game/PipelineCandidates/MuhammadAli/H2LD", "root": "repo", "kind": "ue-asset", "expect": "planned", "role": "импорт этапа 7"}
       ]
+    },
+    {
+      "id": "ASSET-YENNENGA-ARCHER-001",
+      "name": "Yennenga Archer (Archers x2)",
+      "category": "sidekick",
+      "contentKey": null,
+      "manifest06Row": null,
+      "backlog": [],
+      "parent": null,
+      "instances": 2,
+      "status": "предложено",
+      "stage": "planned",
+      "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
+      "sourceImages": {"recommended": [{"path": "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/design/yennenga-archer-front.png", "root": "repo", "kind": "file", "expect": "exists", "role": "original project Archer design, producer-reviewed proposal", "sha256": "31fb347614db6949768c85736a9b0c90790515b606966952d61746a67b07feca"}]},
+      "source3d": [],
+      "layers": [],
+      "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
+      "nextStep": "Independent 1a review of the silver cast design, then draft orthos and 1c if accepted.",
+      "blocker": "Independent production 1a acceptance pending. The original color design is a producer-reviewed project proposal.",
+      "doneCriteria": "One original sidekick sculpt serves both DB Archers. Record independent concept acceptance, Unreal import and checks on both boards.",
+      "acceptanceEvidence": [],
+      "evidence": [
+        {"path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "stage-0 asset card"},
+        {"path": "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/asset-card.proposal.json", "root": "repo", "kind": "file", "expect": "exists", "role": "original project design brief"},
+        {"path": "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/provenance.json", "root": "repo", "kind": "file", "expect": "exists", "role": "project provenance and two live roster instances"},
+        {"path": "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/generation-records.json", "root": "repo", "kind": "file", "expect": "exists", "role": "original project generation records"},
+        {"path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261127-tabletop-front-r1/acceptor-prompt.md", "root": "repo", "kind": "file", "expect": "exists", "role": "blind concept acceptance prompt"}
+      ],
+      "plannedPaths": [
+        {"path": "art/imagegen/concept-yennenga-archer-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "canonical concept package"},
+        {"path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "planned", "role": "tabletop mesh and materials"}
+      ]
     }
   ]
 }

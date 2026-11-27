@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ASHIGARU-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/ashigaru-front.png",
+      "sha256": "16edf2b4bf887cfbbe263232926c33d6f532ba800893b74d32e50e3f25168414"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design",
+    "files": [
+      "ashigaru-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-ashigaru-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 1.588%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The spear remains vertical beside the right leg with a strong dark channel from grip to disc. The free hand clears the opposite hip. The banner pole overlaps the jingasa edge in front projection, so the top anchors do not completely separate.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The cords, lamellar rows, sandal bands and banner mounting read as separate formed volumes. Broad smooth spear, banner and hat panels carry fewer secondary depth details than the craftsmanship reference.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The jingasa, segmented armour, compact rear sashimono and upright spear in his own right hand retain the original identity. Both sandals and the spear butt appear seated in the satin-silver disc.",
+      "frames": [
+        "ashigaru-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "ashigaru-front.png",
+      "note": "Keep the banner soft form and its single pole distinguishable from the jingasa and shoulder in both depth and profile. Verify the stave end and sandal contacts."
+    },
+    {
+      "item": "Q",
+      "frame": "ashigaru-front.png",
+      "note": "The disc top is barely visible as a shallow strip. Inspect a truly level draft and confirm the view stays consistent with the other two plates."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "ashigaru-front.png",
+      "note": "The highest intact silhouette reaches 1.588% below the top against the 4.0% framing target. Keep 4% or more headroom in the drafted view set."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical clearances remain for the draft."
+}

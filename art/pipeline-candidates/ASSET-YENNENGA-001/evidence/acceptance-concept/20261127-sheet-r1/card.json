@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-YENNENGA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/yennenga-front.png",
+      "sha256": "be3eba742e3e200b47fa5cb32c73f64513dcd06018a9bfc6439b4a31661cf99d"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/yennenga-side.png",
+      "sha256": "b3f2068123953625aa8d4e55063619055943272ab2c06f7bcee86dabca7c249f"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-tabletop-metal-codex/yennenga-back.png",
+      "sha256": "6a562557e691d933b64f397f61167db890a7f914401fe73e0c38f832fb99a1c6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-yennenga-tabletop-metal-codex",
+    "files": [
+      "sheet-yennenga.png",
+      "yennenga-front.png",
+      "yennenga-side.png",
+      "yennenga-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-yennenga-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-yennenga-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. Selected RIGHT side orientation report 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The beaded silhouette, low round base, right spear and left disk shield read distinctly in the front and rear. In yennenga-side.png the far shield edge sits directly behind the spear and gripping hand in projection, leaving a partial crescent, while the decisive right grip stays clear.",
+      "frames": [
+        "yennenga-front.png",
+        "yennenga-side.png",
+        "yennenga-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The side faces image right and exposes the near right grip, matching the selected 1b RIGHT ortho. The broad shield face visible from LEFT confirms the far-side placement. Spear and shield trade apparent sides correctly between front and rear, where the shield strap is visible. The beaded hair and asymmetric wrap volumes agree.",
+      "frames": [
+        "yennenga-front.png",
+        "yennenga-side.png",
+        "yennenga-back.png",
+        "sheet-yennenga.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The beaded crest and jewellery, shield boss and carved panels, folded geometric wrap, fringe and sandal straps use crisp relief and broad form comparable to the quality reference.",
+      "frames": [
+        "yennenga-front.png",
+        "yennenga-side.png",
+        "yennenga-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The front and rear preserve the given own-right spear, own-left shield, patterned wrap and beaded jewellery in a uniform satin-silver treatment. Both sandals and the spear butt sit visibly on the common round base.",
+      "frames": [
+        "sheet-yennenga.png",
+        "yennenga-front.png",
+        "yennenga-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "yennenga-side.png",
+      "note": "The far shield rim overlaps the right spear in perspective. Check physical clearance and keep the left-arm shield attachment and three visible base contacts during H2 cleanup."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Правый профиль подтверждает открытый хват копья. Щит закреплён на левой руке и частично перекрыт копьём в проекции."
+}

@@ -4,7 +4,8 @@ Use mode="build" to create packages or mode="verify" for independent readback.
 Supply expected_project_dir and source_dir. Each confirmed figure has its own
 <Key>/build-report.json beneath source_dir. No registry or production clips are
 written by this recipe. Batch 03 is the default. Set batch="batch-04" to import
-Alice, Huntsman and The Genie.
+Alice, Huntsman and The Genie, or batch="batch-05" for Bigfoot, Robin Hood,
+Chupacabra and Bloody Mary.
 """
 
 import hashlib
@@ -25,6 +26,10 @@ BATCHES = {
     "batch-04": {
         "Alice": ("ASSET-ALICE-001", True), "Huntsman": ("ASSET-HUNTSMAN-001", False),
         "TheGenie": ("ASSET-THE-GENIE-001", True),
+    },
+    "batch-05": {
+        "Bigfoot": ("ASSET-BIGFOOT-001", True), "RobinHood": ("ASSET-ROBIN-HOOD-001", True),
+        "Chupacabra": ("ASSET-CHUPACABRA-001", True), "BloodyMary": ("ASSET-BLOODY-MARY-001", True),
     },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
@@ -53,13 +58,16 @@ def check_export_contacts(name, anchors, base):
         raise RuntimeError(f"{name} needs XYZ contacts for {sorted(required)}; optional {sorted(optional)}")
     if any(abs(xyz[2] - base["top_uu"]) > CONTACT_TOLERANCE_UU for xyz in anchors.values()):
         raise RuntimeError(f"{name} exported contacts do not meet the pedestal top")
-    if name not in BATCHES["batch-04"]:
+    if name in BATCHES["batch-03"]:
         return
 
     radius = base["diameter_uu"] / 2
     if any(not all(math.isfinite(v) for v in xyz) or math.hypot(*xyz[:2]) > radius
            for xyz in anchors.values()):
         raise RuntimeError(f"{name} exported contact is outside the round pedestal")
+    if (name in BATCHES["batch-05"]
+            and math.dist(anchors["left_foot"][:2], anchors["right_foot"][:2]) <= 2 * CONTACT_TOLERANCE_UU):
+        raise RuntimeError(f"{name} foot contacts coincide within the import tolerance")
     if name == "TheGenie":
         xy_points = [xyz[:2] for xyz in anchors.values()]
         if any(math.dist(a, b) <= 2 * CONTACT_TOLERANCE_UU for a, b in combinations(xy_points, 2)):
@@ -94,7 +102,13 @@ def read_contract(source_dir, name, asset_id, expected_diameter):
             raise RuntimeError(f"{name} {role} FBX does not match the source report")
         item["file"] = path.as_posix()
     base = contract["base"]
-    if abs(base["diameter_uu"] - expected_diameter) > EXTENT_TOLERANCE_UU:
+    diameter = base["diameter_uu"]
+    if name in BATCHES["batch-05"]:
+        bottom, top = base["bottom_uu"], base["top_uu"]
+        if (not all(math.isfinite(dim) for dim in (diameter, bottom, top))
+                or abs(bottom) > EXTENT_TOLERANCE_UU or abs(top - 6) > EXTENT_TOLERANCE_UU):
+            raise RuntimeError(f"{name} exported pedestal must extend from Z=0 to Z=6 UU")
+    if abs(diameter - expected_diameter) > EXTENT_TOLERANCE_UU:
         raise RuntimeError(f"{name} exported pedestal does not fit its team ring")
     check_export_contacts(name, contract["anchors_uu"], base)
     if abs(contract["idle"]["duration_s"] - 1.0) > 0.5 / IDLE_FPS:

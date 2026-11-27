@@ -1,0 +1,100 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BLOODY-MARY-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-front.png",
+      "sha256": "a728f835aa709543cb7fc4b6fbb6ba7d7609f974e19a82ad925304397ee5a4b8"
+    },
+    {
+      "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-side.png",
+      "sha256": "ecc27e995c94c6c24641860ff22fb63dd812528ecd476c5d99704e32a3d2f027"
+    },
+    {
+      "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-back.png",
+      "sha256": "66b7a2f7a553fca076bd13eedd85ff65c6c2b7d4017db743264544b7395010af"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bloody-mary-tabletop-metal-codex",
+    "files": [
+      "sheet-bloody-mary.png",
+      "bloody-mary-front.png",
+      "bloody-mary-side.png",
+      "bloody-mary-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bloody-mary-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. LEFT side orientation report 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Her standing posture, ragged drape and prominent mirror shape separate in the front view. In bloody-mary-side.png the mirror narrows to a thin projection, with the grip close to the torso. The thin ends of the veil and sleeves carry the ghost silhouette but may soften at board distance.",
+      "frames": [
+        "bloody-mary-front.png",
+        "bloody-mary-side.png",
+        "bloody-mary-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The nose and mirror project toward image left and the gown train toward image right, matching the 1b LEFT profile. The high two-hand grip, flower crown, hair length and broad hem contact agree through the three views. The mirror is naturally occluded from the back.",
+      "frames": [
+        "bloody-mary-front.png",
+        "bloody-mary-side.png",
+        "bloody-mary-back.png",
+        "sheet-bloody-mary.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The veil openings, hair channels, rolled fabric edges, ornate oval frame, clasped hands and layered train give depth and texture comparable to the reference in the silver medium.",
+      "frames": [
+        "bloody-mary-front.png",
+        "bloody-mary-side.png",
+        "bloody-mary-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The sheet uses the satin-silver swatch throughout, with dark recesses defining the veil and hair. The oval chest-height mirror, two-hand grip, bare toes and gown pooling on a low round base preserve the cast design.",
+      "frames": [
+        "sheet-bloody-mary.png",
+        "bloody-mary-front.png",
+        "bloody-mary-side.png",
+        "bloody-mary-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "bloody-mary-side.png",
+      "note": "At H2, check that the mirror retains its thin side silhouette and is supported by both hands. Inspect the projecting veil and sleeve tips at target size."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Овальное зеркало и хват двумя руками согласованы с левым профилем. В модели проверить сохранность тонкой оправы и концов вуали."
+}

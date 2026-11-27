@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-JOHN-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-john-tabletop-metal-codex/design/little-john-front.png",
+      "sha256": "fb294c07bcebaf8600eb1e55e34ae0cdc7629f5e7ad389c3904fb81c032997c8"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-john-tabletop-metal-codex/design",
+    "files": [
+      "little-john-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-john-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-john-tabletop-metal-codex/design/checks-report.json",
+      "note": "summary.FAIL = 0. view.frame_top WARN at 3.453% for a 4.0% target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The broad figure reads cleanly, feet rest visibly on the disc, and his own right hand holds one upright quarterstaff while the left hand hangs empty outside the cloak. The background channel between staff and leg pinches shut at the right toe just above the pedestal in the front image.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: a single view, consistency is unscored. Fixed value per concept-sheet.md section 11.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The beard locks, layered hood folds, substantial rope knot, strap relief and carved shaft have crisp transitions and shaped depth at the quality reference level. Broad metallic highlights preserve those forms while the boot soles and pedestal edge read distinctly.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin-silver treatment follows the Merlin cast standard. Full beard, hood down over the shoulders, tunic, rope belt and one right-hand quarterstaff preserve the original Little John design anchors.",
+      "frames": [
+        "little-john-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-john-front.png",
+      "note": "In the draft check the narrow staff-to-right-toe clearance. Preserve separate foot and staff contacts on the low disc."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The staff tip is fully in frame, with 3.453% top clearance against the 4.0% target. The report records one warning and zero failures."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:review:root-a01:f9a8ee4a-dad4-4f46-b06f-6bf5c430887a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. Independent review in a separate session for one sculpt shared by four Outlaws."
+}

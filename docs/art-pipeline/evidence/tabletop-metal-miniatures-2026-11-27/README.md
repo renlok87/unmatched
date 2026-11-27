@@ -39,14 +39,17 @@ Achilles и Medusa идут по маршруту адаптации исход�
 | 02 | King Arthur, Dr. Watson, Beowulf, Harpy | [K1](batch-02/marmoreal/K1.png) | [K1](batch-02/sarpedon/K1.png) |
 | 03 | Sinbad, The Porter, Sherlock Holmes, Patroclus | [K1](batch-03/marmoreal/K1.png) | [K1](batch-03/sarpedon/K1.png) |
 | 04 | Alice, Huntsman, The Genie, Merlin | [K1](batch-04/marmoreal/K1.png) | [K1](batch-04/sarpedon/K1.png) |
+| 05 | Bigfoot, Robin Hood, Chupacabra, Bloody Mary | [K1](batch-05/marmoreal/K1.png) | [K1](batch-05/sarpedon/K1.png) |
 
-У 14 фигур проверены материал, силуэт, опора и клетка. У Harpy проверен один меш на обеих досках. Он предназначен для трёх игровых экземпляров. У партии 03 есть отдельные скелеты с нейтральным Idle для ArtView. Клинок Sinbad отчётливее в K2, а тонкие детали всех фигур теряются на общем плане. [Повторное открытие партии 02](batch-02/ue-adaptation-verify.json), [повторное открытие партии 03](batch-03/ue-source-cast-verify.json).
+У 18 фигур проверены материал, силуэт, опора и клетка. Harpy использует один проверенный меш для трёх игровых экземпляров. Новые фигурки партий 03–05 используют нейтральный Idle для ArtView. Клинок Sinbad отчётливее в K2, а тонкие детали теряются на общем плане. [Повторное открытие партии 02](batch-02/ue-adaptation-verify.json), [повторное открытие партии 03](batch-03/ue-source-cast-verify.json).
 
-Всего было девять запусков клиента. Первый запуск Marmoreal дал исходный кадр H2LD. Скопированный бинарник был собран до миграции реестра героев в JSON. После сборки UnmatchedEditor в отдельной рабочей копии понадобился один повторный запуск. Остальные семь запусков покрыли Sarpedon для пилота и обе доски для партий 02–04. Одна попытка старта партии 03 ждала освобождения GPU от параллельной проверки Sherwood Forest. Клиент на этой попытке не запускался. [Исходный кадр](pilot/baseline/marmoreal-K1-original.png), [журнал и полный набор K1 и K2](artview-runs.json).
+Всего было 11 запусков клиента. Первый запуск Marmoreal дал исходный кадр H2LD. Скопированный бинарник был собран до миграции реестра героев в JSON. После сборки UnmatchedEditor в отдельной рабочей копии понадобился один повторный запуск. Остальные девять запусков покрыли Sarpedon для пилота и обе доски для партий 02–05. Одна попытка старта партии 03 ждала освобождения GPU от параллельной проверки Sherwood Forest. Клиент на этой попытке не запускался. [Исходный кадр](pilot/baseline/marmoreal-K1-original.png), [журнал и полный набор K1 и K2](artview-runs.json).
 
-Для первых двух партий в рабочей копии временно использовалась стадия `TabletopMetal` в семи строках `S08HeroesV2.json`. Для третьей партии добавлялись четыре [регистрации ArtView](batch-03/preview-registry-additions.json). Для четвёртой партии добавлены три [регистрации ArtView](batch-04/preview-registry-additions.json) и включена серебряная стадия Merlin для сравнения. После каждого прогона восстановлен исходный файл с контрольной суммой из журнала запусков. Материал и меши сохранены отдельными пакетами `TabletopMetal`.
+Для первых двух партий в рабочей копии временно использовалась стадия `TabletopMetal` в семи строках `S08HeroesV2.json`. Для партий 03, 04 и 05 добавлялись тестовые регистрации. В партии 04 также включена серебряная стадия Merlin для сравнения. После каждого прогона восстановлен исходный файл с контрольной суммой из журнала запусков. Материал и меши сохранены отдельными пакетами `TabletopMetal`. [Партия 03](batch-03/preview-registry-additions.json), [партия 04](batch-04/preview-registry-additions.json), [партия 05](batch-05/preview-registry-additions.json).
 
 Партия 04 прошла повторное чтение через Unreal MCP и две групповые съёмки. На K1 различимы четыре основания с командной меткой. На K2 читаются клинок и юбка Alice, плащ и древко Huntsman, вытянутая рука The Genie и дым над лампой. У Huntsman торец топора образует третью точку опоры. У The Genie проверены три точки основания лампы. Alice, Huntsman и The Genie используют нейтральный Idle для ArtView. Состав команд в фикстуре выбран для сравнения. В реестре Huntsman закреплён за Little Red, Merlin за King Arthur. [Повторное чтение](batch-04/ue-source-cast-verify.json), [фикстуры](batch-04/fixtures/validation.json).
+
+Партия 05 прошла повторное чтение через Unreal MCP и снята за два запуска. На K1 видны все четыре ободка и клетки. На K2 различаются широкая стойка Bigfoot, лук Robin Hood, шипы и хвост Chupacabra, овальное зеркало и шлейф Bloody Mary. Хвост выступает за радиус подставки до 3,16 UU. Целостность тетивы Robin Hood проверена на выгруженной геометрии Blender по 37 сечениям. Вблизи на зеркале Bloody Mary видны отдельные швы сегментации. [Повторное чтение](batch-05/ue-source-cast-verify.json), [фикстуры](batch-05/fixtures/validation.json), [геометрия Blender](batch-05/blender-visual-readback.json).
 
 ## Новые фигуры в работе
 
@@ -66,6 +69,15 @@ Achilles и Medusa идут по маршруту адаптации исход�
 
 Studio дважды вернула по 60 кредитов за сбой генерации The Genie с сегментацией. Те же три ракурса дали GLB с параметром Parts off. В Blender отделена подставка Studio по измеренной границе, сохранены лампа и непрерывная опора через дым. У трёх новых фигур после подготовки в Blender по 45 000 треугольников. [Экспорты Blender и отчёты](batch-04/exports/), [журнал кредитов](../../../game-design/visual/credits-ledger.json).
 
-У Bigfoot, Robin Hood, Chupacabra и Bloody Mary приняты фронты и сняты ортопроекции черновиков. Для 1c по всем четырём выбран строгий левый профиль. У Sun Wukong и Yennenga обе пары приёмщиков подтвердили фронты с 8,1. Для этих двух фигур созданы отдельные черновики и сняты ортопроекции.
+Листы Bigfoot, Robin Hood, Chupacabra и Bloody Mary прошли 33 автоматические проверки с нулём FAIL и получили по 9,4 у независимого приёмщика. Для каждого подтверждён строгий левый профиль. Studio получила Front, Left и Back с настройками H3.1, Balanced, Parts on и Private. За четыре основных задания списано 240 кредитов. В Blender у всех четырёх фигур установлена подставка Ø41,6 × 6 UU. [Экспорты и отчёты партии](batch-05/exports/), [журнал кредитов](../../../game-design/visual/credits-ledger.json).
 
-При повторной сборке Blender исходные GLB нужно восстановить по задаче Studio и сверить SHA-256 из source-spec. Повторный импорт Unreal использует сохранённые FBX и отчёты из `batch-04/exports`.
+| Фигура | Задача Tripo 2 | Геометрия |
+| --- | --- | --- |
+| Bigfoot | [eda22aca](../../../../art/pipeline-candidates/ASSET-BIGFOOT-001/20261127-h2-tripo/reports/tripo-run.json) | 15 частей, 1 894 590 треугольников |
+| Robin Hood | [9b24d073](../../../../art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/reports/tripo-run.json) | 16 частей, 1 934 314 треугольников |
+| Chupacabra | [055c4b72](../../../../art/pipeline-candidates/ASSET-CHUPACABRA-001/20261127-h2-tripo/reports/tripo-run.json) | 17 частей, 1 972 982 треугольника |
+| Bloody Mary | [0f4d6979](../../../../art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json) | 16 частей, 1 886 567 треугольников |
+
+У Sun Wukong и Yennenga две независимые проверки подтвердили фронты с 8,1. Для обоих сняты ортопроекции черновиков. На листе Yennenga использован строгий правый профиль, на котором виден хват копья. У Sun Wukong и Little Red r2 использован строгий левый профиль.
+
+При повторной сборке Blender исходные GLB нужно восстановить по задаче Studio и сверить SHA-256 из source-spec. Повторный импорт Unreal использует сохранённые FBX и отчёты из каталогов партий.

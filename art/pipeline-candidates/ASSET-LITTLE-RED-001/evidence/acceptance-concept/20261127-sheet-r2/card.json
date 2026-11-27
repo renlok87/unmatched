@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-RED-001",
+  "cycle": "r2",
+  "date": "2026-11-27",
+  "previous_card": "art/pipeline-candidates/ASSET-LITTLE-RED-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-front.png",
+      "sha256": "cb74635ee3cf7440cf86c0fb799cea624c0ba7be04e5bac0e6f2787735d9a523"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-side.png",
+      "sha256": "5769b4018a79b5ba08b4f0774ff9b4b9aac75114bf6e1f06b4ce43fcad03580e"
+    },
+    {
+      "path": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/little-red-back.png",
+      "sha256": "a8277b8cfc23d76b393cffb81563c997ee069cad1020f642471a6acbe0cf1ebe"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-red-tabletop-metal-r2-codex",
+    "files": [
+      "sheet-little-red.png",
+      "little-red-front.png",
+      "little-red-side.png",
+      "little-red-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/checks-report.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/generation-records.json",
+    "art/imagegen/concept-little-red-tabletop-metal-r2-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-red-tabletop-metal-r2-codex/checks-report.json",
+      "note": "Sheet summary 33 PASS, 0 WARN, 0 FAIL. Side orientation 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The hood, axe blade, woven basket and low round base are distinct. In little-red-side.png the near basket loop stays visible below the far axe fist, with separation between the two hands. The lower axe handle is still briefly occluded by a dress fold and the near forearm.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The face and axe blade point image left, matching the r2 LEFT ortho. The high far right axe fist and low near left basket fist remain distinct and at corresponding heights across the front, side and rear. The back places the axe on viewer right and the basket on viewer left as expected. Both boots, cloak hem and prop forms align with the revised design.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png",
+        "sheet-little-red.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The hood and cape produce broad folded surfaces, while the relief of the woven basket, rope handle, axe socket, bodice seam and boot laces remains precise at the same viewing scale as the quality reference.",
+      "frames": [
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The three views share the approved satin-silver treatment and preserve the hooded cape, apron, laced boots, right-hand axe and left-hand basket. Both boots sit on the round base.",
+      "frames": [
+        "sheet-little-red.png",
+        "little-red-front.png",
+        "little-red-side.png",
+        "little-red-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "little-red-side.png",
+      "note": "The apron fold still hides part of the lower axe handle in the left projection. Check the full handle and actual space between props, sleeves and dress in H2 while preserving the closed basket loop."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Раунд r2 устранил наложение кистей в профиле. Хват топора справа выше отдельной левой кисти на ручке корзины. Подол частично закрывает нижнюю часть древка."
+}

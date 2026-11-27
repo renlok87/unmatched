@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-0f4d6979-cast",
+  "asset_id": "ASSET-BLOODY-MARY-001",
+  "service": "tripo-studio",
+  "task_id": "0f4d6979-55f1-4ebf-83f3-250d40a4d4c6",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/0f4d6979-55f1-4ebf-83f3-250d40a4d4c6",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-front.png",
+        "sha256": "a728f835aa709543cb7fc4b6fbb6ba7d7609f974e19a82ad925304397ee5a4b8"
+      },
+      "left": {
+        "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-side.png",
+        "sha256": "ecc27e995c94c6c24641860ff22fb63dd812528ecd476c5d99704e32a3d2f027"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/bloody-mary-back.png",
+        "sha256": "66b7a2f7a553fca076bd13eedd85ff65c6c2b7d4017db743264544b7395010af"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/generation-request/generation-requests/35de2ab302eece85.json",
+    "concept_prompts": "art/imagegen/concept-bloody-mary-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 22205,
+        "balance_after": 22145
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/bloody-mary-h2-tripo-0f4d6979-parts16.glb",
+      "expected_sha256": "67edc374cf7ad7be68d6cc53fbe67cdd74246916c9f3ac0ec3611193636a4336",
+      "expected_bytes": 45448028,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1886567,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-BLOODY-MARY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}
