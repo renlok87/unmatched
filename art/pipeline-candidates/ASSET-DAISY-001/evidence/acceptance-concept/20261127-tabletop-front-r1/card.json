@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DAISY-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-daisy-tabletop-metal-codex/design/daisy-front.png",
+      "sha256": "a099819c71eac6f6d0e57e7fcbe946fbdab190cab28a1d408330ab66ec20fb8c"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-daisy-tabletop-metal-codex/design",
+    "files": [
+      "daisy-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-daisy-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-daisy-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-daisy-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-daisy-tabletop-metal-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top is 3.867% against the 4.0% target. Image remains complete and the checker verdict is PASS."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The two open wrench jaws, shaft and right-hand grip stay legible in the front view, with an uninterrupted charcoal gap between the lower jaw and near thigh. The opposite hand and legs are distinct, and both laced work boots contact one low disc.",
+      "frames": [
+        "daisy-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a uses one front view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "daisy-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The headband sits clearly over layered sculpted curls. Raised hems, rectangular hardware, patch-pocket thickness, shaped boot laces and the wrench's rounded apertures preserve well-defined relief across the figure at the Medusa craftsmanship standard.",
+      "frames": [
+        "daisy-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The independent original Daisy identity is visible through the bob with broad headband, rolled cuffs, bib overalls with two strap buckles and tool in her own right hand. The body, wrench and base use one neutral satin silver without applied color.",
+      "frames": [
+        "daisy-front.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "G-CHECKS",
+      "frame": "daisy-front.png",
+      "note": "Native top clearance 3.867% triggered only the frame_top warning. The complete bob and base are visible. Preserve the separate wrench jaws and charcoal thigh gap in the next stage."
+    }
+  ],
+  "status_note": "Independent stage 1a front review. Eligible for stage 1b."
+}

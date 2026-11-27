@@ -1,0 +1,55 @@
+{
+  "schema": "unmatched.tabletop-metal.tripo-dry-run-receipt/1",
+  "asset_id": "ASSET-OBERON-001",
+  "visual_card_id": "AN-173",
+  "status": "dry-run prepared, unsubmitted",
+  "date": "2026-11-27",
+  "stage": "1b draft request",
+  "accepted_front": {
+    "path": "art/imagegen/concept-oberon-tabletop-metal-codex/design/oberon-front.png",
+    "sha256": "881af3ea523d441efc717df15e576bf422548083a604a3f221afc7cd15df02fe"
+  },
+  "acceptance": [
+    {
+      "path": "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+      "sha256": "1022b8c81fef1cc5b93ce42d6acbcf1ccda176e8d3df3bfb440e7dfc6a9f4ca4",
+      "score": 9.4
+    }
+  ],
+  "accepted_score": 9.4,
+  "check_report": {
+    "path": "art/imagegen/concept-oberon-tabletop-metal-codex/design/checks-report.json",
+    "sha256": "50c4f9f8f00ea77c16f00e786ab8057eb293ebafd95ade5558d71808973673c9",
+    "summary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "request": {
+    "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/generation-request/generation-requests/1344794d02743c57.json",
+    "sha256": "293e5c7da7dbf40b20d24f46bc9f2ef705c53232d4c1fecfd990f2ee3e5647a1",
+    "key": "1344794d02743c57548b593c9e15771a88b84bc359699a2c1cf5359090143b28"
+  },
+  "duplicate_preflight": {
+    "scope": "local generation request, Tripo run and source-spec evidence across repository",
+    "exact_front_sha256": "881af3ea523d441efc717df15e576bf422548083a604a3f221afc7cd15df02fe",
+    "matches_before_prepare": [],
+    "checked_without_network": true
+  },
+  "submission": {
+    "service": "tripo-studio",
+    "mode": "single-image",
+    "model_label": "H3.1",
+    "slots": [
+      "front"
+    ],
+    "dry_run": true,
+    "submitted": false,
+    "task_id": null,
+    "network_calls": 0,
+    "paid_tasks_created": 0,
+    "quoted_cost": null,
+    "observed_debit": 0
+  }
+}

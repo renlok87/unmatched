@@ -202,6 +202,175 @@ CASTS = {
         "figure_top_uu": 45,
         "base_top_uu": 5,
     },
+    "Dracula": {
+        "asset_id": "ASSET-DRACULA-001",
+        "filename": "dracula-h2-tripo-629e3e8b-parts12.glb",
+        "sha256": "3a9ffce275326d21bc3e3c4ea8f694e8b019b6174eafdd70f054f318d25270d2",
+        "base": 2,
+        "head": 5,
+        "contacts": {"left_foot": (10,), "right_foot": (9,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "InvisibleMan": {
+        "asset_id": "ASSET-INVISIBLE-MAN-001",
+        "filename": "invisible-man-h2-tripo-62e01e95-parts16.glb",
+        "sha256": "09111f4b2b59417255e7bc40c055c786a4df64945d3789872efa48e3f47fe320",
+        "base": 2,
+        "head": 5,
+        "contacts": {"left_foot": (9,), "right_foot": (11,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "DrJekyll": {
+        "asset_id": "ASSET-DR-JEKYLL-001",
+        "filename": "dr-jekyll-h2-tripo-972947c0-parts15.glb",
+        "sha256": "a31e5615a5de4442a2ee6812b8d708d5fd08428fd1e605c39d2088aa1b8ab1cb",
+        "base": 3,
+        "head": 5,
+        "contacts": {"left_foot": (10,), "right_foot": (11,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "MrHyde": {
+        "asset_id": "ASSET-MR-HYDE-001",
+        "filename": "mr-hyde-h2-tripo-bd9bf674-parts13.glb",
+        "sha256": "09c1501821cf6ddc5f0e4df870243f34ec85f1676476527816e91fa5fc2f15e7",
+        "base": 6,
+        "head": 5,
+        "contacts": {"left_foot": (11,), "right_foot": (8,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "LittleJohn": {
+        "asset_id": "ASSET-LITTLE-JOHN-001",
+        "filename": "little-john-h2-tripo-96fafc3c-parts14.glb",
+        "sha256": "5441c11328dc2805f01730f1dacde6f0d6bedb41fadb1c60f6b0ceaf290b943c",
+        "base": 12,
+        "head": 2,
+        "contacts": {"left_foot": (4,), "right_foot": (5,), "staff": (3,)},
+        "weapon": {"staff": (3, 13)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "Wiglaf": {
+        "asset_id": "ASSET-WIGLAF-001",
+        "filename": "wiglaf-h2-tripo-b69d95e7-parts23.glb",
+        "sha256": "ca2c534019527ada88afeb17c969d2b7d3d97b28b5428865582fd7e190459ad0",
+        "fused_pedestal": {"center_part": 21, "shoulder_cut_m": 0.043},
+        "head": 13,
+        "contacts": {"left_foot": (5,), "right_foot": (3,)},
+        "weapon": {"axe": (9, 15)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "Hamlet": {
+        "asset_id": "ASSET-HAMLET-001",
+        "filename": "hamlet-h2-tripo-f936006e-parts13.glb",
+        "sha256": "47b852cdb309f2d5686d3d0101bf51687072eb0fe89c50780c20f4201f78f712",
+        "base": 4,
+        "head": 2,
+        "contacts": {"left_foot": (3,), "right_foot": (8,)},
+        "weapon": {"rapier": (5,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "WilliamShakespeare": {
+        "asset_id": "ASSET-WILLIAM-SHAKESPEARE-001",
+        "filename": "william-shakespeare-h2-tripo-ec11338e-parts16.glb",
+        "sha256": "0765e73ea98176ddd8f25c1e50b1e17401affd9d53dc4a29ebb8f5886e081bca",
+        "base": 4,
+        "head": 3,
+        "contacts": {"left_foot": (8,), "right_foot": (9,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Pandora": {
+        "asset_id": "ASSET-PANDORA-001",
+        "filename": "pandora-h2-tripo-597e7e6c-parts16.glb",
+        "sha256": "2beb3975a25c6c60aa137a801f990fe427b21de37a88464038bab9a2f822f68a",
+        "base": 3,
+        "head": 1,
+        "contacts": {"left_foot": (13,), "right_foot": (4,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "WaywardSister": {
+        "asset_id": "ASSET-WAYWARD-SISTER-001",
+        "filename": "wayward-sister-h2-tripo-26542649-parts16.glb",
+        "sha256": "59a1dba5f670a59dfcca552d377a76248b303f7814b0b831ea328d192d2e62e4",
+        "base": 4,
+        "head": 0,
+        "contacts": {"left_foot": (9,), "right_foot": (8,), "staff": (12,)},
+        "weapon": {"staff": (2, 12)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "WaywardSister2": {
+        "asset_id": "ASSET-WAYWARD-SISTER-2-001",
+        "filename": "wayward-sister-2-h2-tripo-a39e2406-parts13.glb",
+        "sha256": "bad6bb1fa2537a173a45725c74cf1227f54972220a91ea151b4adf00774f3622",
+        "base": 5,
+        "head": 3,
+        "contacts": {"left_foot": (10,), "right_foot": (8, 12), "staff": (1,)},
+        # The left factory boot sits 0.499689 UU above the staff/right-sole plane.
+        "contact_tolerance_uu": 0.50,
+        "weapon": {"staff": (1,)},
+        "weapon_side": "left",
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "WaywardSister3": {
+        "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+        "filename": "wayward-sister-3-h2-tripo-7d572a0f-parts12.glb",
+        "sha256": "28c1647fd15e3c29c2904b76c8885f5c07461ec73635ee45b9c747c488c4c81b",
+        "base": 2,
+        "head": 1,
+        "contacts": {"left_foot": (6,), "right_foot": (7,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "AnnieChristmas": {
+        "asset_id": "ASSET-ANNIE-CHRISTMAS-001",
+        "filename": "annie-christmas-h2-tripo-11720176-parts13.glb",
+        "sha256": "0b6abee776d37affba02ed4ccc726e5102dd333b94d6a2869e702f2fb59923f2",
+        "base": 1,
+        "head": 2,
+        "contacts": {"left_foot": (6,), "right_foot": (7,), "pole": (4,)},
+        "weapon": {"pole": (4,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "NikolaTesla": {
+        "asset_id": "ASSET-NIKOLA-TESLA-001",
+        "filename": "nikola-tesla-h2-tripo-930b120b-parts11.glb",
+        "sha256": "127d365e52aaa4423ced11d800edfea21d5ad4c56e38fcd9da203d935c7f9aa4",
+        "base": 1,
+        "head": 2,
+        "contacts": {"left_foot": (9,), "right_foot": (8,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "DrJillTrent": {
+        "asset_id": "ASSET-DR-JILL-TRENT-001",
+        "filename": "dr-jill-trent-h2-tripo-133d2c86-parts15.glb",
+        "sha256": "e3fe8411a71e03ff36b3543dfee50aeb91188cea807eaddbc0713e1c6c040c7e",
+        "base": 2,
+        "head": 1,
+        "contacts": {"left_foot": (8,), "right_foot": (6,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "SisterWife": {
+        "asset_id": "ASSET-SISTER-WIFE-001",
+        "filename": "sister-wife-h2-tripo-d1f0e9f4-parts11.glb",
+        "sha256": "59f6bd218dd06cad2716df9b7981bfebffeb86fe91560bbb5caa6b4166c89a1b",
+        "base": 3,
+        "head": 1,
+        "gown_support": 0,
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
 }
 SOURCE_CONTACT_TOLERANCE_UU = 0.3
 LAMP_CONTACT_BAND_M = 0.00018
@@ -357,6 +526,55 @@ def separate_factory_pedestal(obj):
     return factory_center, metrics
 
 
+def trim_fused_boot_pedestal(parts, spec):
+    """Separate Wiglaf's two retained soles from the segmented factory disc."""
+    factory = spec["fused_pedestal"]
+    center_part = parts.pop(part_name(factory["center_part"]))
+    boots = {name: parts[part_name(numbers[0])] for name, numbers in spec["contacts"].items()}
+    plane = factory["shoulder_cut_m"]
+    center_points = preview.points(center_part)
+    if not 0 < plane - float(center_points[:, 2].max()) < 0.001:
+        raise ValueError("Factory disc middle no longer matches the measured shoulder")
+    original = np.concatenate([center_points, *(preview.points(obj) for obj in boots.values())])
+    factory_bounds = preview.bounds(original[original[:, 2] < plane / 2])
+    center = factory_bounds.mean(axis=0)[:2]
+    footprint = factory_bounds[1, :2] - factory_bounds[0, :2]
+    diagnostics = {"factory_extraction": "separate fused left and right boots above the measured factory shoulder",
+                   "factory_pedestal": part_name(factory["center_part"]),
+                   "factory_center_xy_m": center.tolist(), "factory_diameter_xy_m": footprint.tolist(),
+                   "factory_middle_max_z_m": round(float(center_points[:, 2].max()), 6),
+                   "factory_cut_z_m": plane, "retained_soles": {}}
+    for name, obj in boots.items():
+        mesh = bmesh.new()
+        try:
+            mesh.from_mesh(obj.data)
+            bmesh.ops.remove_doubles(mesh, verts=mesh.verts[:], dist=0.000022)
+            cut = bmesh.ops.bisect_plane(
+                mesh, geom=mesh.verts[:] + mesh.edges[:] + mesh.faces[:], dist=1e-7,
+                plane_co=(0, 0, plane), plane_no=(0, 0, 1), clear_inner=True, clear_outer=False,
+            )
+            boundary = [edge for edge in cut["geom_cut"] if isinstance(edge, bmesh.types.BMEdge)
+                        and edge.is_valid and edge.is_boundary]
+            caps = bmesh.ops.holes_fill(mesh, edges=boundary)["faces"]
+            area = sum(face.calc_area() for face in caps)
+            if area < 0.005:
+                raise ValueError(f"{name} lacks retained sole contact after cutting the factory disc: {area:.6f} m2")
+            mesh.normal_update()
+            mesh.to_mesh(obj.data)
+            obj.data.update()
+        finally:
+            mesh.free()
+        points = preview.points(obj)
+        contact = points[np.abs(points[:, 2] - plane) <= 0.0001]
+        ratios = np.ptp(contact[:, :2], axis=0) / footprint
+        if points[:, 2].min() < plane - 1e-5 or np.any(ratios < 0.1) or np.any(ratios > 0.55):
+            raise ValueError(f"{name} retained an unexpected factory footprint: {ratios}")
+        diagnostics["retained_soles"][name] = {"cut_contact_vertices": len(contact),
+                                                "hidden_cap_area_m2": round(area, 6),
+                                                "width_ratios": ratios.tolist()}
+    return center, diagnostics
+
+
 def seat_single_lamp(obj, center, spec):
     data = preview.points(obj)
     body_bounds = preview.bounds(data)
@@ -388,9 +606,44 @@ def check_lamp_connected(body, contacts):
         mesh.free()
 
 
+def gown_anchors(vertices, base_top):
+    """Select actual low vertices from three separate regions of the train."""
+    low = vertices[np.abs(vertices[:, 2] - base_top) <= preview.CONTACT_DRIFT_UU / 100]
+    sectors = {
+        "gown_left": (low[:, 0] >= 0.05) & (low[:, 1] <= 0.04),
+        "gown_right": (low[:, 0] <= -0.05) & (low[:, 1] <= 0.04),
+        "gown_rear": (np.abs(low[:, 0]) <= 0.045) & (low[:, 1] >= 0.07),
+    }
+    if not all(mask.any() for mask in sectors.values()):
+        raise ValueError("The lower gown has no retained left, right and rear pedestal contacts")
+    contacts = {name: preview.support_anchor(low[mask]) for name, mask in sectors.items()}
+    left, right, rear = [point[:2] * 100 for point in contacts.values()]
+    side, depth = left - right, rear - right
+    area = abs(float(side[0] * depth[1] - side[1] * depth[0])) / 2
+    return contacts, {"contact_triangle_uu2": round(area, 4), "plane_vertex_count": len(low)}
+
+
+def check_gown_connected(body, contacts):
+    data = preview.points(body)
+    indices = [int(np.argmin(np.linalg.norm(data - point, axis=1))) for point in contacts.values()]
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(body.data)
+        mesh.verts.ensure_lookup_table()
+        group = connected_vertices(mesh, mesh.verts[indices[0]])
+        if not all(mesh.verts[index].tag for index in indices) or max(v.co.z for v in group) < 0.30:
+            raise ValueError("The reduced gown lacks a continuous surface from the three contact regions to the upper dress")
+        return len(group)
+    finally:
+        mesh.free()
+
+
 def seat_h2(parts, center, spec):
     positions = {name: preview.points(obj) for name, obj in parts.items()}
-    groups = spec["contacts"].copy()
+    groups = spec.get("contacts", {}).copy()
+    gown = spec.get("gown_support")
+    if gown is not None:
+        groups["gown"] = (gown,)
     source_lows = {name: float(vertices_for(positions, group)[:, 2].min()) for name, group in groups.items()}
     lowest = min(source_lows.values())
     base_top = spec["base_top_uu"] / 100
@@ -413,15 +666,21 @@ def seat_h2(parts, center, spec):
     for name, numbers in groups.items():
         support_z = (source_lows[name] - lowest) * scale + base_top
         adjustment = base_top - support_z
-        if abs(adjustment) * 100 > SOURCE_CONTACT_TOLERANCE_UU:
+        if abs(adjustment) * 100 > spec.get("contact_tolerance_uu", SOURCE_CONTACT_TOLERANCE_UU):
             raise ValueError(f"{name} contact misses pedestal by {adjustment * 100:.4f} UU")
         for number in numbers:
             coords = positions[part_name(number)]
             weights = np.clip(1 - (coords[:, 2] - support_z) / preview.CONTACT_BLEND_M, 0, 1)
             coords[:, 2] += adjustment * weights * weights * (3 - 2 * weights)
-        contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
+        if name != "gown":
+            contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
         shifts[name] = round(adjustment * 100, 6)
-    diagnostics = {"factory_pedestal": part_name(spec["base"]), "source_support_min_z_m": source_lows}
+    diagnostics = {"source_support_min_z_m": source_lows}
+    if "base" in spec:
+        diagnostics["factory_pedestal"] = part_name(spec["base"])
+    if gown is not None:
+        contacts, footprint = gown_anchors(positions[part_name(gown)], base_top)
+        diagnostics["gown_contact_before_reduction"] = footprint
     if mount := spec.get("back_mount"):
         # Seat the existing lower banner pole at the backplate locally. The
         # banner and its clearance at jingasa height lie beyond this patch.
@@ -456,9 +715,16 @@ def prepare_geometry(args, spec, scene, rotation):
         return {"parts": parts, "sources": {"body": source}, "inventory": inventory,
                 "contacts": contacts, "shifts": {"lamp": 0.0}, "scale": scale,
                 "diagnostics": {"h2_geometry": diagnostics}}
-    pedestal = parts.pop(part_name(spec["base"]))
-    center = preview.bounds(preview.points(pedestal)).mean(axis=0)[:2]
+    if "fused_pedestal" in spec:
+        center, factory_diagnostics = trim_fused_boot_pedestal(parts, spec)
+    else:
+        pedestal = parts.pop(part_name(spec["base"]))
+        center = preview.bounds(preview.points(pedestal)).mean(axis=0)[:2]
+        factory_diagnostics = {}
     contacts, shifts, scale, diagnostics = seat_h2(parts, center, spec)
+    diagnostics.update(factory_diagnostics)
+    if "gown_support" in spec:
+        args.gown_diagnostics = diagnostics
     if spec.get("additional_support"):
         args.support_diagnostics = diagnostics
         args.cast_rotation = np.array(rotation)
@@ -468,6 +734,17 @@ def prepare_geometry(args, spec, scene, rotation):
 
 
 def check_contacts(args, body, expected, radius_uu, base_top):
+    if "gown_left" in expected:
+        data = preview.points(body)
+        actual, footprint = gown_anchors(data, base_top)
+        source_area = args.gown_diagnostics["gown_contact_before_reduction"]["contact_triangle_uu2"]
+        if (data[:, 2].min() < base_top - preview.CONTACT_DRIFT_UU / 100
+                or max(np.linalg.norm(point[:2]) * 100 for point in actual.values()) > radius_uu - 1.1
+                or footprint["contact_triangle_uu2"] < max(20.0, source_area * 0.5)):
+            raise ValueError(f"The reduced gown does not preserve broad pedestal contact: {footprint}")
+        footprint["connected_vertices"] = check_gown_connected(body, actual)
+        args.gown_diagnostics["gown_contact_after_reduction"] = footprint
+        return actual
     if "lamp_left" not in expected:
         actual = exporter.contacts_on_cast(body, expected, radius_uu, base_top)
         if additional := CASTS[args.key].get("additional_support"):

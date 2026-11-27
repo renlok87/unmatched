@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-TITANIA-001",
+  "clip": null,
+  "cycle": "r3",
+  "date": "2026-11-27",
+  "previous_card": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/titania-front.png",
+      "sha256": "96475ad8d8468acf29633a749f6c102e1fb21dd86d503bf27ad6a39b6303680a"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design",
+    "files": [
+      "titania-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/checks-report.json",
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/generation-records.json",
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/checks-report.json",
+      "source_defect": null,
+      "note": "13 PASS, 0 WARN, 0 FAIL on the exact selected RGB PNG. Foreground top 6.630%, plinth bottom 92.403%, one retained component."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The figure’s own right hand (viewer-left) closes around a round stalk. Four curled fingers and a crosswise thumb are legible, with a cut butt visible above the hand and the same thick contour continuing down toward two flowers and one broad leaf. Dark background separates the grip and exposed stalk from both wings and the inner ribbon, and separates the sprig from the skirt and base. Four distinct wing lobes, the stance, and both feet on the disc read in the same front.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a contains one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Layered leaf folds, long sculpted hair, crown sprigs, raised wing ribs, sole wraps, and the smooth rounded stalk retain collectible-miniature relief comparable with the Medusa craftsmanship reference. Details remain subordinate to the large silhouette under the even satin-silver finish.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The uncolored satin-silver series palette, neutral ground and low undecorated disc are consistent with the correction brief. The original floral crown, pointed ears, long hair, four dragonfly wings, leaf-and-petal train and wrist drapes remain recognizable. One hand carries the botanical cast in place of the original pollen gesture, and the other stays empty.",
+      "frames": [
+        "titania-front.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "titania-front.png",
+      "note": "Draft acceptance must show the shaft entering and exiting the closed right grip in the right/profile ortho and separated in depth from wing and ribbon. The r2 draft right ortho showed an open palm without a stem, so compare the newly lifted r3 geometry directly."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "1a visual pass по делегированию. The exact r3 front is accepted for a new draft and orthographic validation of the grip."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "unmatched.tabletop-metal.tripo-dry-run-receipt/1",
+  "asset_id": "ASSET-CHARLIE-001",
+  "visual_card_id": "AN-174",
+  "status": "dry-run prepared, unsubmitted",
+  "date": "2026-11-27",
+  "stage": "1b draft request",
+  "accepted_front": {
+    "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/charlie-front.png",
+    "sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d"
+  },
+  "acceptance": [
+    {
+      "path": "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+      "sha256": "29d5c3774b554d59069ba6043f6f8f0049cb92ce45919b24d7f9933a5fb0c6d4",
+      "score": 8.8
+    }
+  ],
+  "accepted_score": 8.8,
+  "check_report": {
+    "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/checks-report.json",
+    "sha256": "914a07beafd690e49cd522dc6861ad5f09eb1b6c1263491b811560265fae1f35",
+    "summary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "request": {
+    "path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/generation-request/generation-requests/fa69b235045b6e6a.json",
+    "sha256": "1d0cc4479128300023351be7ca2847ee2c858428295ac83faa65b3924bca1dfb",
+    "key": "fa69b235045b6e6a06af74e60455427ebc86e15c3efb3e2e05b8bb0e9f3819f1"
+  },
+  "duplicate_preflight": {
+    "scope": "local generation request, Tripo run and source-spec evidence across repository",
+    "exact_front_sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d",
+    "matches_before_prepare": [],
+    "checked_without_network": true
+  },
+  "submission": {
+    "service": "tripo-studio",
+    "mode": "single-image",
+    "model_label": "H3.1",
+    "slots": [
+      "front"
+    ],
+    "dry_run": true,
+    "submitted": false,
+    "task_id": null,
+    "network_calls": 0,
+    "paid_tasks_created": 0,
+    "quoted_cost": null,
+    "observed_debit": 0
+  }
+}

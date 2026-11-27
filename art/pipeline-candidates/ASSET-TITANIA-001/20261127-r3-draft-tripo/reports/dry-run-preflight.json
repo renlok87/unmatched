@@ -1,0 +1,55 @@
+{
+  "schema": "unmatched.tabletop-metal.tripo-dry-run-receipt/1",
+  "asset_id": "ASSET-TITANIA-001",
+  "visual_card_id": "AN-113",
+  "status": "dry-run prepared, unsubmitted",
+  "date": "2026-11-27",
+  "stage": "1b draft request",
+  "accepted_front": {
+    "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/titania-front.png",
+    "sha256": "96475ad8d8468acf29633a749f6c102e1fb21dd86d503bf27ad6a39b6303680a"
+  },
+  "acceptance": [
+    {
+      "path": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r3/card.json",
+      "sha256": "8ae2cdeb28b9b8110cc4bd4aa4af17d4526acac60762ebb85a8227e8d1c76683",
+      "score": 9.4
+    }
+  ],
+  "accepted_score": 9.4,
+  "check_report": {
+    "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/design/checks-report.json",
+    "sha256": "7f6bede1cb1790ebf790364ba92090bb1967142c0b501cc7c967581f85acb244",
+    "summary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "request": {
+    "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r3-draft-tripo/generation-request/generation-requests/56bd3487ee0dee19.json",
+    "sha256": "5cfd5f1a2e9f10755882231cafa6dbe344967301743fb0f9eba5033d4f191d08",
+    "key": "56bd3487ee0dee19e16e6788d5f5d905ac2cf026e2cf92507cc2867b3a685113"
+  },
+  "duplicate_preflight": {
+    "scope": "local generation request, Tripo run and source-spec evidence across repository",
+    "exact_front_sha256": "96475ad8d8468acf29633a749f6c102e1fb21dd86d503bf27ad6a39b6303680a",
+    "matches_before_prepare": [],
+    "checked_without_network": true
+  },
+  "submission": {
+    "service": "tripo-studio",
+    "mode": "single-image",
+    "model_label": "H3.1",
+    "slots": [
+      "front"
+    ],
+    "dry_run": true,
+    "submitted": false,
+    "task_id": null,
+    "network_calls": 0,
+    "paid_tasks_created": 0,
+    "quoted_cost": null,
+    "observed_debit": 0
+  }
+}
