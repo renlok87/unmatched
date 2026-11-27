@@ -98,8 +98,10 @@ struct FUmRoomRuntime {
 namespace {
 double UmRmNowMs() { return FPlatformTime::Seconds() * 1000.0; }
 
-/** The MVP roster (ВР-02): the heroes the ROOM offers, in the card order of the accepted mockup. */
-const TCHAR* const UmRmRoster[] = {TEXT("King Arthur"), TEXT("Medusa")};
+/** Display order of playable heroes in the room. */
+const TCHAR* const UmRmRoster[] = {
+    TEXT("King Arthur"), TEXT("Medusa"), TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"),
+};
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {
   if (const FString* N = Names.Find(Id)) return *N;

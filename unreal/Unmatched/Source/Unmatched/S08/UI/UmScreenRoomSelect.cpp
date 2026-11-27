@@ -631,10 +631,13 @@ void UUmScreenRoom::SelLayout() {
     P(InfoSide, CardX + 24.0f, CardY + 94.0f * K, CardW - 48.0f, 24.0f);
     P(InfoAbility, CardX + 24.0f, CardY + 130.0f * K, CardW - 48.0f, CardH - 130.0f * K - 60.0f);
     if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 48.0f);
-    // the strip: as many tiles in a row as fit the column, centred, rows downwards
+    // Keep the current roster and Random above the room footer on one row.
     const int32 N = GetTileCount();
-    const float TW = SelTileW * K, TH = SelTileH * K, G = SelGap * K;
-    const int32 PerRow = FMath::Max(1, FMath::FloorToInt((CW + G) / (TW + G)));
+    const float G = SelGap * K;
+    const int32 DefaultPerRow = FMath::Max(1, FMath::FloorToInt((CW + G) / (SelTileW * K + G)));
+    const int32 PerRow = N > 0 && N <= 6 ? N : DefaultPerRow;
+    const float TW = FMath::Min(SelTileW * K, (CW + G) / PerRow - G);
+    const float TH = TW * SelTileH / SelTileW;
     const int32 Rows = FMath::DivideAndRoundUp(FMath::Max(1, N), PerRow);
     const float RowY = CardY + CardH + 40.0f * K;
     P(TileRow, CX0, RowY, CW, Rows * (TH + G));
