@@ -11,6 +11,7 @@ import { AdjacencyService } from '../engine/adjacency.service';
 import { isCellPassable, isFreeEndpoint, isLivingFighter, isTraversable } from '../movement/traversal';
 import { computeReach, reachDistance } from '../movement/canonical-path';
 import { isAdjacent, isWithinDistance } from '../engine/board-topology';
+import { getManeuverMovement } from '../abilities/ability-rules';
 
 export interface ValidationResult {
   readonly valid: boolean;
@@ -341,8 +342,7 @@ export class GameRulesValidator {
       }
     }
 
-    // Очки движения: movement бойца + BOOST сброшенной карты
-    const allowance = getFighterMovement(fighter) + boostValue;
+    const allowance = getManeuverMovement(state, fighter) + boostValue;
     if (path.length > allowance) {
       return {
         valid: false,

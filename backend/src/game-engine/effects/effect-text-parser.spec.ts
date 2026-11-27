@@ -300,6 +300,18 @@ describe('effect-text-parser', () => {
       });
     });
 
+    it('upgrades a discard-prefix bonus from an existing deck', () => {
+      const stale = [{ id: 'voyage-during-0', type: EffectType.UNSUPPORTED, timing: EffectTiming.DURING_COMBAT, source: 'parser' as const, parserVersion: 10 }];
+      const effects = upgradeStaleParserEffects(stale, {
+        during: "This card's value is +1 for each other VOYAGE card in your discard pile.",
+        after: 'Draw 1 card.',
+      }, 'voyage');
+      expect(effects).toMatchObject([
+        { type: EffectType.VALUE_PER_COUNT, count: { source: 'DISCARD_NAME_PREFIX', namePrefix: 'VOYAGE', per: 1 } },
+        { type: EffectType.DRAW_CARD, value: 1 },
+      ]);
+    });
+
     it('компаунд BOOST с верха колоды', () => {
       const { drafts, unsupported } = during(
         "Discard the top card of your deck. Add its BOOST value to this card's value.",
@@ -316,9 +328,12 @@ describe('effect-text-parser', () => {
       const { drafts } = after(
         'If Dr. Watson is adjacent to Holmes, they each recover 1 health.',
       );
-      // условие пока не поддержано → ровно ОДИН UNSUPPORTED (не два обрывка)
-      expect(drafts).toHaveLength(1);
-      expect(drafts[0].draft.type).toBe(EffectType.UNSUPPORTED);
+      expect(drafts.map(({ draft }) => draft)).toMatchObject([
+        { type: EffectType.HEAL, fighterName: 'Dr. Watson', value: 1,
+          when: { kind: 'NAMED_ALLIES_ADJACENT', allyNames: ['Dr. Watson', 'Holmes'] } },
+        { type: EffectType.HEAL, fighterName: 'Holmes', value: 1,
+          when: { kind: 'NAMED_ALLIES_ADJACENT', allyNames: ['Dr. Watson', 'Holmes'] } },
+      ]);
     });
 
     it('«Deal 1 damage to each opposing fighter adjacent to your fighter.»', () => {

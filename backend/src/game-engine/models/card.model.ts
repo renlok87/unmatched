@@ -69,6 +69,8 @@ export interface CardEffect {
   readonly uncancellable?: boolean;
   /** Имя бойца для target NAMED_FIGHTER ('Dr. Watson') */
   readonly fighterName?: string;
+  /** RETURN_TO_HAND takes other discard cards with this title prefix. */
+  readonly returnOtherCardsWithPrefix?: string;
   /** Откуда берётся BOOST-карта (для type BOOST) */
   readonly boostSource?: BoostSource;
   /** BLIND BOOST — карта вскрывается с верха колоды (Daredevil) */
@@ -111,6 +113,7 @@ export type EffectConditionKind =
   | 'IS_DEFENDING'
   | 'ADJACENT_TO_OPPONENT'
   | 'NOT_ADJACENT_TO_OPPONENT'
+  | 'NAMED_ALLIES_ADJACENT'
   | 'DECK_EMPTY'
   | 'HAND_COUNT_AT_MOST'
   | 'HAND_COUNT_AT_LEAST'
@@ -125,6 +128,7 @@ export type EffectConditionKind =
 export interface EffectCondition {
   readonly kind: EffectConditionKind;
   readonly value?: number;
+  readonly allyNames?: readonly [string, string];
 }
 
 /**

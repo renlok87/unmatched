@@ -474,6 +474,8 @@ export interface AbilityConfig {
    * Проверка — isCardUncancellable (ability-rules.ts) в CANCEL_EFFECTS.
    */
   readonly uncancellableCards?: 'hero' | 'hero-and-sidekicks';
+  /** One additional space per matching card already in the player's discard pile. */
+  readonly maneuverDiscardNamePrefix?: string;
   /** (Опц.) Стартовая рука вместо общих 5 (Michelangelo: 3). */
   readonly startingHandSize?: number;
   /** (Опц.) Максимум руки в конце хода вместо общих 7 (Michelangelo: 3). */
@@ -986,6 +988,13 @@ export const ABILITY_CONFIGS: readonly AbilityConfig[] = [
       'Effects on HOLMES and DR. WATSON cards cannot be canceled by an opponent. ' +
       'Effects on ANY cards can be canceled.',
     uncancellableCards: 'hero-and-sidekicks',
+    rules: [],
+  },
+  {
+    heroId: 'sinbad',
+    abilityName: 'Voyage movement',
+    description: 'Maneuver movement increases by one space for each VOYAGE in the discard pile.',
+    maneuverDiscardNamePrefix: 'voyage',
     rules: [],
   },
   {

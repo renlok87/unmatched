@@ -24,11 +24,9 @@ import {
   EffectTarget,
 } from '../models/card.model';
 
-// v10 (2026-10-20, разбор DE): «you may draw» → optional DRAW_CARD, «Change size»
-// → CHANGE_SIZE, «(This effect cannot be canceled.)» → uncancellable у эффектов
-// поля, «This card's effects cannot be canceled» распознаётся (карта целиком —
-// isUncancellableCardText).
-export const PARSER_VERSION = 10;
+// v11 recognizes the value bonus for each matching card in the discard pile.
+// v12 adds healing for two adjacent allies and returning other matching cards.
+export const PARSER_VERSION = 12;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -449,6 +447,19 @@ function parseSentence(sentence: string): Draft[] | null {
     return base.map((d) => ({ ...d, optional: true }));
   }
 
+  const healAdjacentAllies = /^if ([\w.' ]+?) is adjacent to ([\w.' ]+?), they each recover (\d+) health$/i.exec(s);
+  if (healAdjacentAllies) {
+    const [, first, second, amount] = healAdjacentAllies;
+    const when: EffectCondition = { kind: 'NAMED_ALLIES_ADJACENT', allyNames: [first, second] };
+    return [first, second].map(fighterName => ({
+      type: EffectType.HEAL,
+      target: EffectTarget.NAMED_FIGHTER,
+      value: Number(amount),
+      fighterName,
+      when,
+    }));
+  }
+
   // Именованный боец смежен с врагом → лечение: «If <Name> is adjacent to an
   // opposing fighter, <he|she|they> recovers N health.» / «… your fighter …».
   const adjHeal =
@@ -615,10 +626,10 @@ function parseSentence(sentence: string): Draft[] | null {
   }
 
   // VALUE_PER_COUNT
-  const perCount = /^add \+?(\d+) to this card'?s value for each (.+)$/i.exec(s);
+  const perCount = /^(?:add \+?(\d+) to this card'?s value|this card'?s value is \+(\d+)) for each (.+)$/i.exec(s);
   if (perCount) {
-    const per = Number(perCount[1]);
-    const what = perCount[2];
+    const per = Number(perCount[1] ?? perCount[2]);
+    const what = perCount[3];
     if (/^other friendly fighter adjacent to the opposing fighter$/i.test(what)) {
       return [
         {
@@ -686,6 +697,10 @@ function parseSentence(sentence: string): Draft[] | null {
   // RETURN_TO_HAND
   if (/^return this card to your hand$/i.test(s)) {
     return [{ type: EffectType.RETURN_TO_HAND }];
+  }
+  const returnOthers = /^take all other ([\w-]+) cards from your discard pile and add them to your hand$/i.exec(s);
+  if (returnOthers) {
+    return [{ type: EffectType.RETURN_TO_HAND, returnOtherCardsWithPrefix: returnOthers[1] }];
   }
 
   // IMMOBILIZE

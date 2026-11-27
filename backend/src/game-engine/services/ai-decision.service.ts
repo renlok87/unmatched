@@ -6,6 +6,7 @@ import { distanceField, isAdjacent, posKey } from '../engine/board-topology';
 import { isCellPassable } from '../movement/traversal';
 import { bannerAllows, bannerVerdict } from '../validators/game-rules.validator';
 import { fighterNameMatches } from '../effects/card-effect-executor.service';
+import { getManeuverMovement } from '../abilities/ability-rules';
 
 /**
  * Решение ИИ-оппонента (VS_AI). Чистая greedy-эвристика без сайд-эффектов:
@@ -52,7 +53,7 @@ export class AiDecisionService {
       const hero = this.aiHero(state, aiUserId);
       const enemy = hero ? this.nearestEnemy(state, aiUserId, hero) : null;
       const path = hero && enemy && !hero.effects.some(effect => effect.type === 'immobilized')
-        ? this.pathToward(state, hero, enemy, getFighterMovement(hero)) : [];
+        ? this.pathToward(state, hero, enemy, getManeuverMovement(state, hero)) : [];
       return { kind: 'maneuver', maneuverId: maneuver.id,
         moves: hero && path.length ? [{ fighterId: hero.id, path }] : [] };
     }
