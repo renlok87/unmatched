@@ -170,7 +170,7 @@ bool FS08DioramaT2FitTest::RunTest(const FString&) {
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08DioramaT2ShippedTest,
-    "Unmatched.S08.Diorama.T2Shipped both shipped env layouts carry exactly the one shared T2 tray",
+    "Unmatched.S08.Diorama.T2Shipped shipped env layouts carry the shared T2 tray",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
   using namespace S08Diorama;
@@ -214,7 +214,7 @@ bool FS08DioramaT2ShippedTest::RunTest(const FString&) {
                FMath::Abs(P.Loc.X) < T2TopHalfX && FMath::Abs(P.Loc.Y - L.Tray.OffsetY) < T2TopHalfY);
     }
   }
-  TestEqual("map-image layouts checked (Marmoreal, Sarpedon)", Checked, 2);
+  TestEqual("four playable map-image layouts checked", Checked, 4);
   return true;
 }
 

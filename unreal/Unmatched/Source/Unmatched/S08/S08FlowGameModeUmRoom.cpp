@@ -103,9 +103,7 @@ const TCHAR* const UmRmRoster[] = {TEXT("King Arthur"), TEXT("Medusa")};
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {
   if (const FString* N = Names.Find(Id)) return *N;
-  if (Id == UmLobby::MarmorealId) return UmLobby::MarmorealName();
-  if (Id == UmLobby::SarpedonId) return UmLobby::SarpedonName();
-  return Id;
+  return UmLobby::BoardName(Id);
 }
 
 const FS08HeroEntry* UmRmHero(const TArray<FS08HeroEntry>& Heroes, const FString& Id) {
@@ -506,8 +504,7 @@ void AS08FlowGameMode::TickUmRoom(bool bShowing) {
   M.bHost = Room.IsHost(Me);
   M.BoardId = Room.BoardId;
   const TMap<FString, FString>& Names = Flow->GetBoardNames();
-  M.BoardNames[0] = UmRmBoardName(Names, UmLobby::MarmorealId);
-  M.BoardNames[1] = UmRmBoardName(Names, UmLobby::SarpedonId);
+  M.BoardNames = Names;
   M.Slots[0] = Slot(HostP, true);
   M.Slots[1] = Slot(OtherP, false);
   M.OwnSeat = M.bHost ? 0 : 1;  // SEL: the viewer's slot is drawn in the left niche

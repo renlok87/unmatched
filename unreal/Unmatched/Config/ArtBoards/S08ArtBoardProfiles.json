@@ -91,6 +91,242 @@
    "points": [
     {"name": "moon-pool", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
    ]
+  },
+  "baskerville-manor-light": {
+   "source": "Victorian rooms separated by the manor's hall",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 3.7,
+    "colorLinear": [
+     0.77,
+     0.82,
+     1.0
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.0
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 3.2,
+    "colorLinear": [
+     0.63,
+     0.72,
+     0.99
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.13,
+     0.17,
+     0.27
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.2,
+    "heightZ": -400,
+    "startDistanceUU": 2900,
+    "endDistanceUU": 6000,
+    "maxOpacity": 1.0
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.5,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.5,
+     "colorSrgb": "#A8C0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.8
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {"name": "window-fill", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 100, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
+   ],
+   "mapGrade": {
+    "nightEV": -0.24,
+    "nightSaturation": 0.9,
+    "lift": 1.25,
+    "nightTintLinear": [
+     1.04,
+     1.0,
+     0.95
+    ],
+    "maskSaturation": 1.0,
+    "liftSaturation": 1.0,
+    "maskInverseTintLinear": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "sherwood-forest-light": {
+   "source": "Oak clearing and outlaws' camp beside a winding stream",
+   "units": {
+    "point": "candelas",
+    "directional": "lux"
+   },
+   "directional": {
+    "name": "key",
+    "posUU": [
+     -350,
+     -150,
+     600
+    ],
+    "rotation": [
+     -55,
+     30,
+     0
+    ],
+    "intensity": 5.2,
+    "colorLinear": [
+     1.0,
+     0.9,
+     0.73
+    ],
+    "castShadows": true,
+    "shadow": {
+     "distanceUU": 3600,
+     "cascades": 2,
+     "contactShadowLength": 0.0
+    }
+   },
+   "sky": {
+    "source": "cubemap",
+    "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
+    "lowerHemisphereIsBlack": false,
+    "intensity": 4.3,
+    "colorLinear": [
+     0.77,
+     0.88,
+     0.74
+    ]
+   },
+   "fog": {
+    "colorLinear": [
+     0.16,
+     0.21,
+     0.16
+    ],
+    "density": 0.22,
+    "heightFalloff": 0.2,
+    "heightZ": -400,
+    "startDistanceUU": 2900,
+    "endDistanceUU": 6000,
+    "maxOpacity": 1.0
+   },
+   "exposure": {
+    "method": "histogram-fixed",
+    "ev100": 2.05,
+    "minBrightness": 4.14106,
+    "maxBrightness": 4.14106,
+    "bias": 0.0
+   },
+   "heroLight": {
+    "enabled": true,
+    "cameraAzimuthDeg": 90,
+    "aimHeight": 0.55,
+    "litPedestal": false,
+    "key": {
+     "lux": 7.0,
+     "colorSrgb": "#FFF0E0",
+     "innerConeDeg": 22,
+     "outerConeDeg": 32,
+     "heightMul": 2.5,
+     "azimuthDeg": 60,
+     "elevationDeg": 42,
+     "radiusMul": 2.2,
+     "specularScale": 0.5,
+     "contactShadowLength": 0.1
+    },
+    "rim": {
+     "lux": 3.5,
+     "colorSrgb": "#A8C0FF",
+     "innerConeDeg": 16,
+     "outerConeDeg": 30,
+     "heightMul": 1.0,
+     "azimuthDeg": 165,
+     "elevationDeg": 22,
+     "radiusMul": 2.0,
+     "specularScale": 0.8
+    },
+    "states": {
+     "activeMul": 1.15,
+     "breathHz": 0.4,
+     "breathAmp": 0.04,
+     "defeatedMul": 0.0
+    }
+   },
+   "points": [
+    {"name": "canopy-fill", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 100, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
+   ],
+   "mapGrade": {
+    "nightEV": -0.1,
+    "nightSaturation": 0.93,
+    "lift": 1.16,
+    "nightTintLinear": [
+     1.0,
+     1.02,
+     0.93
+    ],
+    "maskSaturation": 1.0,
+    "liftSaturation": 1.0,
+    "maskInverseTintLinear": [
+     1,
+     1,
+     1
+    ]
+   }
   }
  },
  "boards": [
@@ -150,6 +386,267 @@
     "trayOffsetUU": [0, 0]
    },
    "expect": {"spaces": 38, "links": 61, "zones": ["blue", "brown", "green", "purple", "red", "yellow"], "multizoneCells": 4, "zoneCellCounts": {"blue": 6, "brown": 5, "green": 8, "purple": 11, "red": 6, "yellow": 8}}
+  },
+  {
+   "id": "baskerville-manor-authored",
+   "label": "Baskerville Manor",
+   "fixture": "backend/prisma/fixtures/boards/baskerville-manor.topology.json",
+   "match": {
+    "boardIds": [
+     "c925f5c36344a7239262d4c44"
+    ]
+   },
+   "surface": "map-image",
+   "light": "baskerville-manor-light",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "blue": "#6AADD2",
+    "brown": "#C48764",
+    "green": "#7BB276",
+    "violet": "#AA87CC",
+    "yellow": "#DBBB6A"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.5
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "conceptPaste": {
+    "default": "on",
+    "mode": "paste",
+    "variant": "concept",
+    "sheetMesh": "/Game/EnvMaps/ConceptPaste/SM_AuthoredBoardSurround",
+    "plateB": "/Game/EnvMaps/BaskervilleManor/ConceptPaste/T_BaskervilleManor_Surround",
+    "camera": {
+     "distanceUU": 2340.0,
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "pitch": -55,
+     "yaw": -90,
+     "hfov": 35,
+     "sizePx": [
+      1920,
+      1080
+     ]
+    },
+    "rectB": [
+     -384,
+     -216,
+     2688,
+     1512
+    ],
+    "cut": {
+     "underFrameUU": 1,
+     "minZ": -60
+    },
+    "grade": {
+     "mode": "linear",
+     "gainLinear": 1,
+     "emissiveScale": 1.35
+    },
+    "shadowBlobs": [
+     {"id": "library-fireplace", "loc": [-214, -353, -3], "diameterUU": 100, "strength": 0.48, "softness": 0.65},
+     {"id": "dining-table", "loc": [211, -365, -3], "diameterUU": 116, "strength": 0.48, "softness": 0.65}
+    ],
+    "hide": [
+     "tray",
+     "ground",
+     "backdrop",
+     "fog"
+    ]
+   },
+  "mapImage": {
+    "name": "BaskervilleManor",
+    "bc": "/Game/EnvMaps/BaskervilleManor/T_BaskervilleManor_Map_BC_4K",
+    "mask": "/Game/EnvMaps/BaskervilleManor/T_BaskervilleManor_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/BaskervilleManor/T_BaskervilleManor_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/BaskervilleManor/T_BaskervilleManor_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/BaskervilleManor/MI_BaskervilleManor_MapBoard",
+    "manifest": "tools/art/map_surface/manifest.baskerville-manor.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 26,
+    "links": 34,
+    "zones": [
+     "blue",
+     "brown",
+     "green",
+     "violet",
+     "yellow"
+    ],
+    "multizoneCells": 6,
+    "zoneCellCounts": {
+     "blue": 6,
+     "brown": 6,
+     "green": 6,
+     "violet": 6,
+     "yellow": 8
+    }
+   }
+  },
+  {
+   "id": "sherwood-forest-authored",
+   "label": "Sherwood Forest",
+   "fixture": "backend/prisma/fixtures/boards/sherwood-forest.topology.json",
+   "match": {
+    "boardIds": [
+     "c21e8cafc978d16d3f55accd4"
+    ]
+   },
+   "surface": "map-image",
+   "light": "sherwood-forest-light",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {
+    "brown": "#C48764",
+    "green": "#7BB276",
+    "orange": "#E99742",
+    "yellow": "#DBBB6A"
+   },
+   "mapFrame": {
+    "kit": "frame-002"
+   },
+   "readability": {
+    "labelPlates": true,
+    "leaderPip": true,
+    "reach": {
+     "colorSrgb": "#FFC857",
+     "strokeSrgb": "#14110C",
+     "segments": 48,
+     "widthUU": 3.5,
+     "strokeUU": 1.5
+    },
+    "contactShadow": {
+     "diameterUU": 52,
+     "strength": 0.25,
+     "softness": 0.55
+    },
+    "frameWood": {
+     "valueScaleSrgb": 0.7,
+     "saturation": 0.75
+    }
+   },
+   "conceptPaste": {
+    "default": "on",
+    "mode": "paste",
+    "variant": "concept",
+    "sheetMesh": "/Game/EnvMaps/ConceptPaste/SM_AuthoredBoardSurround",
+    "plateB": "/Game/EnvMaps/SherwoodForest/ConceptPaste/T_SherwoodForest_Surround",
+    "camera": {
+     "distanceUU": 2340.0,
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "pitch": -55,
+     "yaw": -90,
+     "hfov": 35,
+     "sizePx": [
+      1920,
+      1080
+     ]
+    },
+    "rectB": [
+     -384,
+     -216,
+     2688,
+     1512
+    ],
+    "cut": {
+     "underFrameUU": 1,
+     "minZ": -60
+    },
+    "grade": {
+     "mode": "linear",
+     "gainLinear": 1,
+     "emissiveScale": 1.35
+    },
+    "shadowBlobs": [
+     {"id": "old-oak", "loc": [-385, -414, -3], "diameterUU": 94, "strength": 0.48, "softness": 0.65},
+     {"id": "camp-oak", "loc": [375, -380, -3], "diameterUU": 62, "strength": 0.48, "softness": 0.65},
+     {"id": "west-oak", "loc": [-559, -116, -3], "diameterUU": 62, "strength": 0.48, "softness": 0.65},
+     {"id": "campfire", "loc": [130, -359, -3], "diameterUU": 65, "strength": 0.48, "softness": 0.65},
+     {"id": "hollow-stump", "loc": [552, 133, -3], "diameterUU": 86, "strength": 0.48, "softness": 0.65},
+     {"id": "fallen-log", "loc": [-40, -365, -3], "diameterUU": 90, "strength": 0.48, "softness": 0.65},
+     {"id": "west-fern", "loc": [-530, 129, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
+     {"id": "camp-fern", "loc": [258, -329, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
+     {"id": "east-fern", "loc": [490, 248, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65},
+     {"id": "stump-fern", "loc": [513, 78, -3], "diameterUU": 48, "strength": 0.48, "softness": 0.65}
+    ],
+    "hide": [
+     "tray",
+     "ground",
+     "backdrop",
+     "fog"
+    ]
+   },
+  "mapImage": {
+    "name": "SherwoodForest",
+    "bc": "/Game/EnvMaps/SherwoodForest/T_SherwoodForest_Map_BC_4K",
+    "mask": "/Game/EnvMaps/SherwoodForest/T_SherwoodForest_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/SherwoodForest/T_SherwoodForest_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/SherwoodForest/T_SherwoodForest_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/SherwoodForest/MI_SherwoodForest_MapBoard",
+    "manifest": "tools/art/map_surface/manifest.sherwood-forest.json",
+    "srcSize": [
+     1337,
+     866
+    ],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [
+     0,
+     0
+    ]
+   },
+   "expect": {
+    "spaces": 23,
+    "links": 32,
+    "zones": [
+     "brown",
+     "green",
+     "orange",
+     "yellow"
+    ],
+    "multizoneCells": 4,
+    "zoneCellCounts": {
+     "brown": 5,
+     "green": 10,
+     "orange": 7,
+     "yellow": 5
+    }
+   }
   }
  ]
 }

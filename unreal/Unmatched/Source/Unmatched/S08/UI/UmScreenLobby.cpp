@@ -40,6 +40,33 @@ FString AiBotName() { return UmText::Get(EUmTable::Screens, TEXT("screens.ai.nam
 FString MarmorealName() { return UmText::Get(EUmTable::Screens, TEXT("screens.board.marmoreal")).ToString(); }
 FString SarpedonName() { return UmText::Get(EUmTable::Screens, TEXT("screens.board.sarpedon")).ToString(); }
 
+int32 BoardIndex(const FString& Id) {
+  for (int32 I = 0; I < BoardCount; ++I) {
+    if (Id == BoardIds[I]) return I;
+  }
+  return INDEX_NONE;
+}
+
+const TCHAR* BoardKey(const FString& Id) {
+  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville-manor"), TEXT("sherwood-forest")};
+  static_assert(UE_ARRAY_COUNT(Keys) == BoardCount);
+  const int32 I = BoardIndex(Id);
+  return I == INDEX_NONE ? TEXT("other") : Keys[I];
+}
+
+FString BoardName(const FString& Id) {
+  if (Id == MarmorealId) return MarmorealName();
+  if (Id == SarpedonId) return SarpedonName();
+  if (Id == BaskervilleId) return NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString();
+  if (Id == SherwoodId) return NSLOCTEXT("UnmatchedBoards", "SherwoodForest", "Sherwood Forest").ToString();
+  return Id;
+}
+
+FString BoardName(const TMap<FString, FString>& Names, const FString& Id) {
+  const FString* Name = Names.Find(Id);
+  return Name && !Name->IsEmpty() ? *Name : BoardName(Id);
+}
+
 FUmLobbyLayout Layout(const FVector2D& CanvasSu, bool bClassS) {
   FUmLobbyLayout L;
   L.bClassS = bClassS;
@@ -305,14 +332,13 @@ void UUmScreenLobby::BuildCodeParts() {
 }
 
 void UUmScreenLobby::BuildBoardChips() {
-  if (!BoardChips || !WidgetTree || Boards.Num() == 2) return;
-  for (int32 I = 0; I < 2; ++I) {
+  if (!BoardChips || !WidgetTree || !Boards.IsEmpty()) return;
+  for (int32 I = 0; I < UmLobby::BoardCount; ++I) {
     UUmBoardChip* Chip = WidgetTree->ConstructWidget<UUmBoardChip>(UUmBoardChip::StaticClass(), FName(*FString::Printf(TEXT("BoardChip%d"), I)));
     BoardChips->AddChild(Chip);
+    Chip->Setup(UmLobby::BoardIds[I], FText::FromString(BoardNames[I]));
     Boards.Add(Chip);
   }
-  Boards[0]->Setup(UmLobby::MarmorealId, FText::FromString(BoardName[0]));
-  Boards[1]->Setup(UmLobby::SarpedonId, FText::FromString(BoardName[1]));
 }
 
 bool UUmScreenLobby::Initialize() {
@@ -321,8 +347,7 @@ bool UUmScreenLobby::Initialize() {
   if (!bFirst || !WidgetTree) return bFirst;
   SetUiId(TEXT("UI-SCR-LOBBY"));
   SetScreenState(FName(TEXT("loading")));
-  BoardName[0] = UmLobby::MarmorealName();
-  BoardName[1] = UmLobby::SarpedonName();
+  for (int32 I = 0; I < UmLobby::BoardCount; ++I) BoardNames[I] = UmLobby::BoardName(UmLobby::BoardIds[I]);
   BindParts();
   const UUmHudTheme& Theme = UUmHudTheme::Get();
   const float ScalePx = UmHudScale::Current().PxPerSu();
@@ -411,7 +436,7 @@ bool UUmScreenLobby::HasAllParts(FString* OutMissing) const {
   Need(CodeJoinButton, TEXT("CodeJoinButton"));
   Need(CodeError, TEXT("CodeError"));
   Need(RecoverButton, TEXT("RecoverButton"));
-  if (Boards.Num() != 2) Missing.Add(TEXT("BoardChips[2]"));
+  if (Boards.Num() != UmLobby::BoardCount) Missing.Add(TEXT("BoardChips"));
   if (CellBoxes.Num() != UmLobby::CodeLength) Missing.Add(TEXT("CodeCells[6]"));
   if (OutMissing) *OutMissing = FString::Join(Missing, TEXT(","));
   return Missing.Num() == 0;
@@ -511,10 +536,11 @@ void UUmScreenLobby::Layout() {
   P(ModeChipAi, ModeX + ModeLabelW + 8.0f + Chip1W + 8.0f, ModeY, ChipAiW, 32.0f);
   P(CreateNote, Cr.X + 16.0f, NoteY, Iw, 22.0f);
   P(BoardLabel, Cr.X + 16.0f, LabelY, Iw, 22.0f);
-  const float TileW = 0.5f * (Iw - 16.0f);
+  constexpr float Gap = 8.0f;
+  const float TileW = (Iw - (UmLobby::BoardCount - 1) * Gap) / UmLobby::BoardCount;
   P(BoardChips, Cr.X + 16.0f, TilesY, Iw, TilesH);
   for (int32 I = 0; I < Boards.Num(); ++I) {
-    UmLbPlace(Boards[I], FVector2D(I * (TileW + 16.0f), 0.0f), FVector2D(TileW, TilesH));
+    UmLbPlace(Boards[I], FVector2D(I * (TileW + Gap), 0.0f), FVector2D(TileW, TilesH));
     Boards[I]->Apply(FVector2D(TileW, TilesH), BoardId == Boards[I]->GetBoardId(), false, true);  // busy keeps the selection look
   }
   const float CreateY = bClassS ? TilesY + TilesH + 12.0f : Cr.Y + Cr.H - 64.0f;
@@ -584,17 +610,13 @@ void UUmScreenLobby::SetNickname(const FString& Name) {
   if (NicknameText) NicknameText->SetText(FText::FromString(Name));
 }
 
-void UUmScreenLobby::SetBoardNames(const FString& Marmoreal, const FString& Sarpedon) {
-  const FString A = Marmoreal.IsEmpty() ? FString(UmLobby::MarmorealName()) : Marmoreal;
-  const FString B = Sarpedon.IsEmpty() ? FString(UmLobby::SarpedonName()) : Sarpedon;
-  if (A == BoardName[0] && B == BoardName[1]) return;
-  BoardName[0] = A;
-  BoardName[1] = B;
-  if (Boards.Num() == 2) {
-    Boards[0]->Setup(UmLobby::MarmorealId, FText::FromString(A));
-    Boards[1]->Setup(UmLobby::SarpedonId, FText::FromString(B));
+void UUmScreenLobby::SetBoardNames(const TMap<FString, FString>& Names) {
+  for (int32 I = 0; I < Boards.Num(); ++I) {
+    const FString Name = UmLobby::BoardName(Names, UmLobby::BoardIds[I]);
+    if (Name == BoardNames[I]) continue;
+    BoardNames[I] = Name;
+    Boards[I]->Setup(UmLobby::BoardIds[I], FText::FromString(Name));
   }
-  Layout();
 }
 
 void UUmScreenLobby::SetList(EUmLobbyList InList, const TArray<FUmLobbyRowModel>& InRows) {
@@ -996,7 +1018,7 @@ void UUmScreenLobby::NativeTick(const FGeometry& MyGeometry, float InDeltaTime) 
 FString UUmScreenLobby::ShotExtra() const {
   return FString::Printf(TEXT(" list=%s rows=%d unavailable=%d mode=%s board=%s busy=%d code=%d codeError=%s recover=%d primary=%s lang=%s"),
                          UmLobby::ListName(List), RowModels.Num(), GetUnavailableCount(), Mode == EUmLobbyMode::VsAi ? TEXT("ai") : TEXT("1v1"),
-                         BoardId == UmLobby::SarpedonId ? TEXT("sarpedon") : TEXT("marmoreal"), IsBusy() ? 1 : 0, GetCode().Len(),
+                         UmLobby::BoardKey(BoardId), IsBusy() ? 1 : 0, GetCode().Len(),
                          UmLobby::CodeErrorName(CodeErr), bRecover ? 1 : 0, IsCodeJoinPrimary() ? TEXT("code") : TEXT("create"),
                          IsEnglish() ? TEXT("en") : TEXT("ru"));
 }

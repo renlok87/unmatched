@@ -63,6 +63,8 @@ const TEMPLATE = path.join(BENCH_DIR, 'S08BenchMarmoreal.json');
 const MAPS: Array<{ key: string; file: string }> = [
   { key: 'marmoreal', file: 'S08BenchMarmoreal.json' },
   { key: 'sarpedon', file: 'S08BenchSarpedon.json' },
+  { key: 'baskerville-manor', file: 'S08BenchBaskervilleManor.json' },
+  { key: 'sherwood-forest', file: 'S08BenchSherwoodForest.json' },
 ];
 
 interface Fighter {

@@ -16,17 +16,22 @@ import {
   type TopologyFixture,
 } from '../../../prisma/seed-env-map-boards';
 
+import { REAL_BOARD_IDS } from '../default-board';
+
 const [marmorealFile] = fixtureFiles();
 const pristine = (): TopologyFixture => JSON.parse(readFileSync(marmorealFile, 'utf8'));
 const cellOf = (fx: TopologyFixture, id: string) => fx.cells.find((c) => c.spaceId === id)!;
 
 describe('seed-env-map-boards: fixtures', () => {
-  it('loads both committed fixtures with their deterministic ids', () => {
+  it('loads all playable fixtures with their deterministic ids', () => {
     const loaded = fixtureFiles().map((f) => loadTopologyFixture(f).fixture);
     expect(loaded.map((f) => [f.map, f.boardId])).toEqual([
       ['marmoreal', topologyBoardId('marmoreal')],
       ['sarpedon', topologyBoardId('sarpedon')],
+      ['baskerville-manor', topologyBoardId('baskerville-manor')],
+      ['sherwood-forest', topologyBoardId('sherwood-forest')],
     ]);
+    expect(REAL_BOARD_IDS).toEqual(loaded.map((f) => f.boardId));
     expect(topologyBoardId('marmoreal')).toBe('c121b47f8d6eb28daccb76d05');
   });
 

@@ -930,6 +930,17 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
     const FVector2D Half = B.Map.HalfUU();
     const FVector2D Frame = B.Map.FrameHalfUU();
     const TArray<FString>* Names = KitNames().Find(B.Map.Name);
+    // The prepared MapKit imports use their original short folder names and per-prop PBR materials.
+    static const TMap<FString, TArray<FString>> MapKitMeshes = {
+        {TEXT("BaskervilleManor"), {TEXT("/Game/EnvKit/Baskerville/SM_Env_BaskervilleLibraryFireplace"),
+                                    TEXT("/Game/EnvKit/Baskerville/SM_Env_BaskervilleDiningTable")}},
+        {TEXT("SherwoodForest"), {TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodMajorOak"),
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodOakTree"),
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodOutlawCampfire"),
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodHollowStump"),
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFallenLog"),
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster")}}};
+    const TArray<FString>* MapKit = MapKitMeshes.Find(B.Map.Name);
     for (const FS08EnvProp& P : L.Props) {
       TestFalse(FString::Printf(TEXT("%s/%s: pivot off the painted map %s"), *Key, *P.Id, *P.Loc.ToString()),
                 S08EnvLayout::PivotInsideMap(P.Loc, Half));
@@ -942,9 +953,9 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
       // P5c: the AI-allowed Fab duplicates (tools/art/env_kit/ue_import_fab_picks.py) live in /Game/EnvKit/Fab/<Map>/
       const FString FabFolder = FString(S08EnvLayoutSpec::KitRoot) + TEXT("Fab/") + B.Map.Name + TEXT("/");
       const bool bFab = P.Mesh.StartsWith(FabFolder);
-      TestTrue(FString::Printf(TEXT("%s/%s: mesh %s is a %sSM_Env_<kit name> of this map or a %s duplicate"), *Key, *P.Id,
-                               *P.Mesh, *Folder, *FabFolder),
-               bKit || bFab);
+      const bool bMapKit = MapKit && MapKit->Contains(P.Mesh);
+      TestTrue(FString::Printf(TEXT("%s/%s: mesh %s belongs to this environment kit"), *Key, *P.Id, *P.Mesh),
+               bKit || bFab || bMapKit);
     }
     // P5c fx: derived systems under /Game/EnvKit/FX/, emitters beside the painted map, anchors on props of this layout
     for (const FS08EnvFx& F : L.Fx) {
