@@ -1,0 +1,118 @@
+{
+  "schema": "unmatched.yennenga-archer-1c-inputs/1",
+  "assetId": "ASSET-YENNENGA-ARCHER-001",
+  "stage": "1c",
+  "generator": "Google Gemini desktop",
+  "status": "prepared",
+  "generationCount": 0,
+  "geometry": {
+    "sha256": "55758565d78b89b86e23e79fbf2a604a996917f020e5c7a26b26a7c2dcbe90c2",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho-framing.json",
+      "sha256": "f5c667ef6a9591aa4063007876dfbe54c54a5a509aedda409899fe06d9d7a330"
+    }
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "sha256": "5dc9a6cccaf06de3896de4986dfd36272057e1918c9f8a84b0cd7ad0f782ef81"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #B7B6B3",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/prompts/bowstring-repair-1c/front.txt",
+        "sha256": "27191d452eb07618c0f53035e8367156fe7e168f05e521ad7ee0f79fccea3b6f"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho_front.png",
+          "sha256": "19496c7689e526393a62e300d4f0a9af7a7d124483d1a31ffc42776583e72fb8"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
+          "sha256": "39154712e82ad1733ac0df60f3a90697058523877f9584afe60cb66e66da8c22"
+        }
+      ],
+      "expectedOutputName": "yennenga-archer-front.png",
+      "result": null
+    },
+    {
+      "view": "left",
+      "tripoSlot": "LEFT",
+      "prompt": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/prompts/bowstring-repair-1c/left.txt",
+        "sha256": "fd35936e6b64daf71ea0326aaa843139cd55d9671fd16f6cf0b8931204759c38"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho_left.png",
+          "sha256": "1119672c9505eaa11eea4796ea8f3070951829e655ac5bc0bf3814d76c704a43"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
+          "sha256": "39154712e82ad1733ac0df60f3a90697058523877f9584afe60cb66e66da8c22"
+        }
+      ],
+      "expectedOutputName": "yennenga-archer-side.png",
+      "result": null
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-yennenga-archer-codex/prompts/bowstring-repair-1c/back.txt",
+        "sha256": "abe15b5f7c67fb836ec7cf0653919503db51911d5adf5964a6629f34d55a9c4a"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho_back.png",
+          "sha256": "09a05515422f8b18b6e3cb8bc3fdf762392d3a67211a9fc18d481e154dfd0cee"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
+          "sha256": "39154712e82ad1733ac0df60f3a90697058523877f9584afe60cb66e66da8c22"
+        }
+      ],
+      "expectedOutputName": "yennenga-archer-back.png",
+      "result": null
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "yennenga-archer",
+    "role": "hero",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho_left.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-yennenga-archer-codex/palette.json",
+      "sha256": "45d63701e6b02957e453d58c189c809d6ccb0a3d8ae60a0dfddd748134962843"
+    },
+    "minimumTopPct": 4,
+    "generateSheet": true
+  },
+  "sourceControls": {
+    "allViewsUseRepairedDraft": true,
+    "rightSlotEmpty": true,
+    "previousSideAndBackAreArchiveOnly": true
+  },
+  "productionEligible": false
+}
