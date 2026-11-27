@@ -172,7 +172,10 @@ for key in options.keys:
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     side_sign = 1 if key in camera_on_right else -1
-    front_axis = Vector((1.0, side_sign * 0.54, 0.26)).normalized()
+    front_sign = side_sign
+    if options.landscape and figure["input"].get("landscapeCameraSide") == "right":
+        front_sign = 1
+    front_axis = Vector((1.0, front_sign * 0.54, 0.26)).normalized()
     profile_axis = Vector((0.016, float(side_sign), 0.12)).normalized()
     render(scene, camera, points, front_axis, anchor)
     if not options.landscape:
