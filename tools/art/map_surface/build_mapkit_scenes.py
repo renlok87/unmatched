@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(HERE.parent / "env_kit")]
 import k_blender as kit
+from build_mapkit_library import EXPORT as LIBRARY_EXPORT
+from mapkit_library_data import FIELD as CC0_FIELD, asset_name as library_asset_name
 from mapkit_prop_refinement import export_variant, smooth_oak
 from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SCENE_ANCHOR, SURFACES, scene_name
 
@@ -121,20 +123,10 @@ def runner(g, x0, x1, y0, y1, z):
             g.face(((x,band,z+1.1),(x+w*.45,band-3,z+1.1),(x+w,band,z+1.1),
                     (x+w*.45,band+3,z+1.1)),"runnerbinding")
 
-
-def bookshelf(g, x, y, z, width, tiers):
-    g.box("oak",x,x+width,y,y+34,z,z+15+31*tiers)
-    for level in range(tiers):
-        shelf_z = z+16+31*level
-        g.box("wood",x-2,x+width+2,y-2,y+45,shelf_z,shelf_z+4)
-        for j in range((width-10)//8):
-            xx = x+5+8*j
-            hue = ("green","brass","violet","wood")[(j+level*3)%4]
-            g.box(hue,xx,xx+6,y+29,y+41,shelf_z+4,shelf_z+19+(j*7)%12)
-
-
-def garden_bed(g, x, y, rx, ry, z, seed):
+def garden_bed(g, x, y, rx, ry, z, seed, clipped_hedge=True):
     g.mound(x,y,z-2,rx,ry,10,"trim","earth",seed)
+    if not clipped_hedge:
+        return
     rng=Random(seed)
     for i in range(7):
         a=i*2*pi/7
@@ -176,9 +168,9 @@ def manor_scene(g, field):
             g.path(route,size+6,1,"trim")
             g.path(route,size,2,"stone")
         for y in (-120,35,137):
-            garden_bed(g,-420,y,32,38,1,300+y)
-        garden_bed(g,-233,-88,53,43,1,367)
-        garden_bed(g,-274,16,38,29,1,411)
+            garden_bed(g,-420,y,32,38,1,300+y,False)
+        garden_bed(g,-233,-88,53,43,1,367,False)
+        garden_bed(g,-274,16,38,29,1,411,False)
         for offset in (0,1,2,3):
             g.box("trim",-253,-126,163+offset*6,194-offset*3,0,2+offset*3)
         g.ellipse("trim",-289,122,32,29,4,24)
@@ -193,17 +185,19 @@ def manor_scene(g, field):
                              (26,44,32,148),(327,447,144,156)):
             g.box("oak",x0,x1,y0,y1,5,34)
             g.box("wood",x0-1,x1+1,y0-1,y1+1,33,37)
-        bookshelf(g,-114,-279,6,74,2)
-        bookshelf(g,-30,-279,6,68,2)
         doorway(g,138,-40,5,47,30,"oak")
         for x in (-127,202,436):
             g.box("trim",x-5,x+5,-47,-31,5,30)
         runner(g,-21,176,-199,-81,5)
         runner(g,255,412,-232,-122,5)
-        for i in range(8):
-            y = -26+i*20
-            g.box("wood",43,114,y,y+17,3,7+3*i)
-            g.box("brass",45,112,y+15,y+18,7+3*i,8+3*i)
+        for i in range(11):
+            y = -24+i*15
+            g.box("wood",34,126,y,y+16,4,8+3*i)
+            g.box("runner",56,103,y,y+16,8+3*i,8.4+3*i)
+            g.box("brass",36,124,y+13,y+16,8+3*i,9+3*i)
+            if i % 2 == 0:
+                for x in (34,123):
+                    g.box("oak",x,x+3,y,y+3,8+3*i,28+3*i)
         return
     g.box("ashlar",-1110,1110,-880,824,-190,-52)
     g.box("court",-1100,1100,-857,807,-53,-21)
@@ -229,12 +223,6 @@ def manor_scene(g, field):
     runner(g,-274,21,-455,-321,1)
     runner(g,196,406,-455,-325,1)
     runner(g,510,725,-241,1,1)
-    for x in (579,610):
-        for y in (-112,-81):
-            g.box("oak",x-2,x+2,y-2,y+2,1,26)
-    g.ellipse("oak",596,-96,25,21,27,24)
-    g.ellipse("trim",596,-96,22,18,28,24)
-    g.box("brass",590,604,-100,-91,28,30)
     # Solid wall segments, inset glass, cap moulding and panel rails.
     g.box("stone",-477,805,-589,-579,-8,31)
     g.box("oak",-475,801,-587,-571,31,146)
@@ -261,8 +249,6 @@ def manor_scene(g, field):
     g.box("oak",465,482,-273,-123,0,67)
     g.box("trim",462,485,-279,-122,65,71)
     # Library shelving and a short return wall enclosing the parlor.
-    for x in (-443,-281,119):
-        bookshelf(g,x,-548,1,82,4)
     g.box("oak",784,801,-572,172,0,115)
     g.box("wood",776,806,-571,181,110,124)
     for y in range(-530,161,93):
@@ -388,9 +374,13 @@ def prop_material(mesh, export):
     return material
 
 
-def field_assets(spec):
+def field_assets(key, spec):
     cache={}
+    cc0_assets = CC0_FIELD[key]
+    replaced = {placement[0] for placement in cc0_assets}
     for ident,run,name,at,yaw,scale in spec["field"]:
+        if ident in replaced:
+            continue
         if name not in cache:
             export=CANDIDATES/RUNS[run]/"export"
             old=set(bpy.data.objects)
@@ -413,6 +403,16 @@ def field_assets(spec):
         bpy.context.scene.collection.objects.link(o)
         o.matrix_world=(Matrix.Translation(blend_pos(at)) @ Matrix.Rotation(radians(-90-yaw),4,"Z")
                         @ Matrix.Scale(scale,4))
+    for ident, variant, at, yaw, scale in cc0_assets:
+        if variant not in cache:
+            name = library_asset_name(variant)
+            with bpy.data.libraries.load(str(LIBRARY_EXPORT / f"{name}.blend")) as (_, target):
+                target.meshes = [name]
+            cache[variant], = target.meshes
+        obj = bpy.data.objects.new(ident, cache[variant])
+        bpy.context.scene.collection.objects.link(obj)
+        obj.matrix_world = (Matrix.Translation(blend_pos(at)) @ Matrix.Rotation(radians(-90-yaw), 4, "Z")
+                            @ Matrix.Scale(scale, 4))
 
 
 def light(name, kind, at, energy, color, target=None, size=3):
@@ -427,8 +427,8 @@ def light(name, kind, at, energy, color, target=None, size=3):
         obj.rotation_euler=(blend_pos(target)-obj.location).to_track_quat("-Z","Y").to_euler()
 
 
-def render_field(spec, out, manor):
-    field_assets(spec)
+def render_field(key, spec, out, manor):
+    field_assets(key, spec)
     sc=bpy.context.scene
     sc.render.engine="CYCLES"
     sc.cycles.samples=44
@@ -447,22 +447,23 @@ def render_field(spec, out, manor):
     sc.world.use_nodes=True
     ambient=sc.world.node_tree.nodes.get("Background")
     ambient.inputs[0].default_value=(*srgb("B1C5E4"),1)
-    ambient.inputs[1].default_value=.43 if manor else .34
+    ambient.inputs[1].default_value=.46 if manor else .48
     light("Key","AREA",(-300,-310,580),1750 if manor else 1930,srgb("D4DFFF" if manor else "ECF0DB"),(45,35,0),3.5)
     if manor:
         light("Library","AREA",(34,-178,245),1170,srgb("FFD198"),(54,-115,0),3)
         light("Dining","AREA",(330,-159,213),1070,srgb("FFD8AC"),(310,-119,0),3)
         light("Garden","AREA",(-428,201,240),690,srgb("91B9EF"),(-257,132,0),4)
     else:
-        light("Canopy","AREA",(288,-181,490),1070,srgb("F8EAC8"),(84,-72,0),3)
-        light("Clearing","AREA",(-238,201,308),420,srgb("BBCF9E"),(-100,135,0),2.8)
+        light("Canopy","AREA",(288,-181,490),1230,srgb("F8EAC8"),(84,-72,0),3)
+        light("Clearing","AREA",(-238,201,308),610,srgb("D0DBA9"),(-100,135,0),2.8)
     cam=bpy.data.cameras.new("MapOrtho")
     cam.type="ORTHO"
     cam.ortho_scale=FIELD_W*BASIS/100
     camera=bpy.data.objects.new("MapOrtho",cam)
     sc.collection.objects.link(camera)
-    camera.location=blend_pos((0,0,1400))
-    camera.rotation_euler=(0,0,-pi/2)
+    rotation = Matrix.Rotation(-pi/2, 3, "Z") @ Matrix.Rotation(radians(12 if manor else 7), 3, "X")
+    camera.location = rotation @ blend_pos((0, 0, 1400))
+    camera.rotation_euler = rotation.to_euler()
     sc.camera=camera
     sc.render.resolution_x=FIELD_W*2
     sc.render.resolution_y=FIELD_H*2
@@ -496,7 +497,7 @@ def run():
         g=Geometry(spec["name"]+"Field",(0,0,0))
         shape(g,True)
         g.mesh.to_object([simple_material(key) for key in SURFACES])
-        render_field(spec,out,manor)
+        render_field(key,spec,out,manor)
 
 
 if __name__=="__main__":

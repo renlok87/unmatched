@@ -14,7 +14,7 @@ REFINED_PROPS = {
 # The texture sets also exist as /Game/EnvKit/Ground/Sets packages.
 # Tint values are linear multipliers.
 SURFACES = {
-    "stone": ("PavingStones138", (0.64, 0.71, 0.77), 0.84, 160),
+    "stone": ("PavingStones138", (0.55, 0.67, 0.84), 0.84, 160),
     "trim": ("Rock058", (0.58, 0.61, 0.61), 0.77, 125),
     "ashlar": ("PavingStones138", (0.43, 0.44, 0.46), 0.91, 190),
     "court": ("Gravel021", (0.57, 0.69, 0.80), 0.83, 128),

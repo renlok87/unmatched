@@ -260,18 +260,18 @@
     "source": "cubemap",
     "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
     "lowerHemisphereIsBlack": false,
-    "intensity": 2.05,
+    "intensity": 3.3,
     "colorLinear": [
-     0.63,
-     0.79,
-     0.81
+     0.74,
+     0.85,
+     0.78
     ]
    },
    "fog": {
     "colorLinear": [
-     0.19,
-     0.28,
-     0.27
+     0.23,
+     0.31,
+     0.29
     ],
     "density": 0.2,
     "heightFalloff": 0.28,
@@ -331,12 +331,12 @@
       0.042,
       675
      ],
-     "intensity": 45,
+     "intensity": 48,
      "radiusUU": 900,
      "colorLinear": [
-      0.82,
       0.88,
-      1.0
+      0.92,
+      0.8
      ]
     }
    ],
@@ -559,12 +559,12 @@
       {
        "id": "dining",
        "loc": [
-        267,
-        -394,
-        164
+        296,
+        -414,
+        151
        ],
        "colorSrgb": "#FFC689",
-       "intensityCd": 39,
+       "intensityCd": 52,
        "radius": 382,
        "flicker": {
         "amp": 0.08,
@@ -589,13 +589,13 @@
       {
        "id": "garden",
        "loc": [
-        -593,
-        301,
-        102
+        -488,
+        338,
+        119
        ],
        "colorSrgb": "#FFB363",
-       "intensityCd": 40,
-       "radius": 302,
+       "intensityCd": 48,
+       "radius": 380,
        "flicker": {
         "amp": 0.07,
         "hz": 4.3
@@ -621,7 +621,7 @@
       "room-scene",
       "hearth*",
       "library*",
-      "dining-table",
+      "dining*",
       "parlor*",
       "garden*",
       "moor-yew",
@@ -904,7 +904,7 @@
         31
        ],
        "colorSrgb": "#FF9E54",
-       "intensityCd": 43,
+       "intensityCd": 38,
        "radius": 395,
        "flicker": {
         "amp": 0.3,
@@ -929,24 +929,35 @@
       {
        "id": "canopy-w",
        "loc": [
-        -378,
-        -81,
-        239
+        -408,
+        -133,
+        269
        ],
-       "colorSrgb": "#C4E3F3",
-       "intensityCd": 96,
+       "colorSrgb": "#D0DEAD",
+       "intensityCd": 89,
        "radius": 512
       },
       {
        "id": "canopy-e",
        "loc": [
-        558,
-        111,
-        274
+        533,
+        92,
+        284
        ],
-       "colorSrgb": "#B7D5E4",
-       "intensityCd": 94,
+       "colorSrgb": "#D6DCAC",
+       "intensityCd": 58,
        "radius": 473
+      },
+      {
+       "id": "forest-floor",
+       "loc": [
+        -292,
+        333,
+        215
+       ],
+       "colorSrgb": "#BBCAB1",
+       "intensityCd": 66,
+       "radius": 448
       }
      ],
      "casters": [
@@ -958,7 +969,8 @@
       "stump-*",
       "fern-*",
       "bank-*",
-      "grove-brush-*"
+      "grove-brush-*",
+      "bracken-*"
      ],
      "anims": [
       {
