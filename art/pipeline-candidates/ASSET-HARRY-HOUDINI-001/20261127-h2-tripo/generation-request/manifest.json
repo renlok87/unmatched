@@ -30,7 +30,215 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-01c2eaed-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "d02a19c8bf5b21d2a83c687e7792726b371d3160c496077087be50dbb398c684"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "06b4c09255df62788a12c114ee84d2a11af0c36ed309042cc39a8c9959197269"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "4b7882e8b6fe47557671165fa8502dd249bab808b2c5ff86695560839ee3fddf"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45575288,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/source/harry-houdini-h2-tripo-01c2eaed-parts11.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "9b7fda6ee40487dc3c07b1c00ad98e673cb3d6fec5b33198e82cbed848b773d8",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 11,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 439240
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 79050
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 274053
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 218637
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 186620
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 172569
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 161956
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 155467
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 83892
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 60871
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 58661
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1891016
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-back.png",
+          "present": true,
+          "sha256": "2e19b39b1e0755a3def93a2873d1eac67f562842120271c16a5f2183d24eaa99",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-front.png",
+          "present": true,
+          "sha256": "ddefcc988922aa16a2cc536dfe686b4880df4d7724b3ebf37983dcbf9158def2",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-side.png",
+          "present": true,
+          "sha256": "68bf9c776c0b9168223d573b39399ea5f5c81c898916564b4d919df00043204d",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:28:11+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-HARRY-HOUDINI-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 11,
+            "glb_skins": 0,
+            "glb_triangles": 1891016
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45575288,
+            "expected_sha256": "9b7fda6ee40487dc3c07b1c00ad98e673cb3d6fec5b33198e82cbed848b773d8",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/source/harry-houdini-h2-tripo-01c2eaed-parts11.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/generation-request/generation-requests/7aa014b66817cea9.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-back.png",
+              "sha256": "2e19b39b1e0755a3def93a2873d1eac67f562842120271c16a5f2183d24eaa99"
+            },
+            "front": {
+              "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-front.png",
+              "sha256": "ddefcc988922aa16a2cc536dfe686b4880df4d7724b3ebf37983dcbf9158def2"
+            },
+            "left": {
+              "path": "art/imagegen/concept-harry-houdini-tabletop-metal-codex/harry-houdini-side.png",
+              "sha256": "68bf9c776c0b9168223d573b39399ea5f5c81c898916564b4d919df00043204d"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21065,
+              "balance_before": 21125,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-01c2eaed-cast",
+        "task_id": "01c2eaed-7cc5-4213-b075-d921550b31ae",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/01c2eaed-7cc5-4213-b075-d921550b31ae"
+      },
+      "spec_sha256": "d915b0ca4035d17b1b7046be3a3f1d4d11e7ba294bb089b091f058cb448744fe"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

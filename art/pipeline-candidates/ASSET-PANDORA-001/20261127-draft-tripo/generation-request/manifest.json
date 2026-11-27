@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-6595861e-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "1cd6d5afd46d485b87ad7782fdfa0bcb9cddc1c06e6b453263db8f0c1f7d578e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "a8d54564ad1b07d27c53b40e91a5e015107d4b497fcd89626f9788bad6b76531"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "152c902642d16c0095be368238e8243b04b00fa92cd2d7af5be776a5d5311f56"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46866624,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/source/pandora-draft-tripo-6595861e.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "fcbec7b9ce5b4e1e903d0b3270ddda1ec614f2f4a09e469b93d1ba640c8241fc",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1952792
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1952792
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-pandora-tabletop-metal-codex/design/pandora-front.png",
+          "present": true,
+          "sha256": "fb3fddbf8fce25d17c583e73a8e62e9e6784e224230a2a1639fc1654aa3e6854",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:31:39+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-PANDORA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-PANDORA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1952792
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46866624,
+            "expected_sha256": "fcbec7b9ce5b4e1e903d0b3270ddda1ec614f2f4a09e469b93d1ba640c8241fc",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/source/pandora-draft-tripo-6595861e.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-pandora-tabletop-metal-codex/prompts/pandora-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/generation-request/generation-requests/9cfaf61e69f1925d.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-pandora-tabletop-metal-codex/design/pandora-front.png",
+              "sha256": "fb3fddbf8fce25d17c583e73a8e62e9e6784e224230a2a1639fc1654aa3e6854"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21035,
+              "balance_before": 21065,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-PANDORA-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-6595861e-draft",
+        "task_id": "6595861e-d496-46aa-961f-a23b10d8d52d",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/6595861e-d496-46aa-961f-a23b10d8d52d"
+      },
+      "spec_sha256": "aa1189d2144b1320580a49c181288d9500ba19008f053845a46bdfcefe2bf7ba"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

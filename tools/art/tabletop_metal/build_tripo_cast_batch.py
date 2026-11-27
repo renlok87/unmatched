@@ -170,6 +170,38 @@ CASTS = {
         "figure_top_uu": 45,
         "base_top_uu": 5,
     },
+    "HarryHoudini": {
+        "asset_id": "ASSET-HARRY-HOUDINI-001",
+        "filename": "harry-houdini-h2-tripo-01c2eaed-parts11.glb",
+        "sha256": "9b7fda6ee40487dc3c07b1c00ad98e673cb3d6fec5b33198e82cbed848b773d8",
+        "base": 3,
+        "head": 2,
+        "contacts": {"left_foot": (8,), "right_foot": (9,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "BessHoudini": {
+        "asset_id": "ASSET-BESS-HOUDINI-001",
+        "filename": "bess-houdini-h2-tripo-85854262-parts15.glb",
+        "sha256": "8a45dfdced7fa0fd2b427af526a62e2d748b56b1631bfa3ad5352686fcf2d71e",
+        "base": 12,
+        "head": 2,
+        "contacts": {"left_foot": (4,), "right_foot": (6,)},
+        "weapon": {"key_ring": (7,)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "PirateCrewman": {
+        "asset_id": "ASSET-PIRATE-CREWMAN-001",
+        "filename": "pirate-crewman-h2-tripo-384b17a2-parts14.glb",
+        "sha256": "406c65ada5e8204d1200f591a7a5785466a54e32f290845f52ec617fe24b2f42",
+        "base": 2,
+        "head": 1,
+        "contacts": {"left_foot": (9,), "right_foot": (10,)},
+        "weapon": {"axe": (4, 13)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
 }
 SOURCE_CONTACT_TOLERANCE_UU = 0.3
 LAMP_CONTACT_BAND_M = 0.00018

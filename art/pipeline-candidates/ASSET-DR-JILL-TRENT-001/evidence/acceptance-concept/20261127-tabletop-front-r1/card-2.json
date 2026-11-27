@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/dr-jill-trent-front.png",
+      "sha256": "f372de8ac4d0c413262fadf641840e6189504bb4aa933b8b64d76dec004fa639"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design",
+    "files": [
+      "dr-jill-trent-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. view.frame_top 4.282% meets the 4.0% minimum.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The high right-hand ray instrument clears the hair and shoulder and its tapering rings remain individually readable. The left clipboard is distinct, with its inner edge projecting over the near lapel and the left elbow tucked close to the coat.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The design front is the only view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The goggles rims, rolled-up cuffs, concentric instrument ridges and molded clip spring have coherent stepped relief. The broad coat and skirt surfaces present smoother and less layered detailing than the Medusa craftsmanship reference.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The victory rolls, high goggles, belted dress, rolled lab coat and pocket inserts preserve the project scientist. Own-right instrument and own-left plain clipboard keep the respective grips, and both shoes contact a single satin-silver disc.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dr-jill-trent-front.png",
+      "note": "Confirm separate left forearm, clipboard and lab coat in profile. Keep the open dark gap between the raised instrument, head and shoulder."
+    },
+    {
+      "item": "Q",
+      "frame": "dr-jill-trent-front.png",
+      "note": "Verify the small clamp connection, continuity through the cast instrument rings and the narrow visible base-top strip against a true level draft."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "Independent blind second 1a visual review."
+}

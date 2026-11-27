@@ -2,7 +2,7 @@
   "date": "2026-11-27",
   "card_id": "ASSET-DRACULA-001",
   "stage": "1a",
-  "status": "1a front accepted",
+  "status": "1c views generated and automatically checked",
   "source_unchanged": true,
   "source_checks": [
     {
@@ -65,5 +65,24 @@
     "fail": 0
   },
   "visual_acceptance_card": "art/pipeline-candidates/ASSET-DRACULA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
-  "tripo_jobs": []
+  "tripo_jobs": [],
+  "draft": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/reports/tripo-run.json",
+  "plannedSideView": {
+    "name": "left",
+    "reason": "The default native LEFT profile clearly shows both empty hands at their two heights, the raised collar and the cape's rear depth.",
+    "source": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/orthos/ortho_left.png"
+  },
+  "stage_1c": {
+    "side_view": "left",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-dracula.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
 }

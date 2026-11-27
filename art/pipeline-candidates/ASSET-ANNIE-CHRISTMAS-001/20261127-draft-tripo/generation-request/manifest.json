@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-15809083-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "702035b19b79153f88e5a43349ace447bd59916fb552ca945d3a8a55ad7a452f"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "d64366e9909736c1079b320a3b5fa383adfc6601810a052a8bfbf51e6480e002"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "786b26e1be1133cc2afe5b7519a04980ca7c1fcc8aad17ee9a39484103225441"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45170352,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/source/annie-christmas-draft-tripo-15809083.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "9f7c9d900b8941e143ed7ce309a070003cf08ef56893f67c7fd71390754f12e5",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1882078
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1882078
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design/annie-christmas-front.png",
+          "present": true,
+          "sha256": "678927ff221d60d9f36687cd4aab5f0e9a2173fbda7f4042d84748d5c71781e3",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:31:46+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ANNIE-CHRISTMAS-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1882078
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45170352,
+            "expected_sha256": "9f7c9d900b8941e143ed7ce309a070003cf08ef56893f67c7fd71390754f12e5",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/source/annie-christmas-draft-tripo-15809083.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/prompts/annie-christmas-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/generation-request/generation-requests/e3ed41255825c45a.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design/annie-christmas-front.png",
+              "sha256": "678927ff221d60d9f36687cd4aab5f0e9a2173fbda7f4042d84748d5c71781e3"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21005,
+              "balance_before": 21035,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-15809083-draft",
+        "task_id": "15809083-0d22-4120-b8f2-b2909c673ce8",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/15809083-0d22-4120-b8f2-b2909c673ce8"
+      },
+      "spec_sha256": "ab3b8930b0721d220ff64b3132622e2b68e52f21bc1baa824d70004d881cec8b"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

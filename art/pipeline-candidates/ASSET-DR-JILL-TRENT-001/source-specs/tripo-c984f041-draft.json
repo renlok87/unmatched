@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-c984f041-draft",
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "service": "tripo-studio",
+  "task_id": "c984f041-60d9-4a63-bcd3-d98f74f1091f",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/c984f041-60d9-4a63-bcd3-d98f74f1091f",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/dr-jill-trent-front.png",
+        "sha256": "f372de8ac4d0c413262fadf641840e6189504bb4aa933b8b64d76dec004fa639"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/generation-request/generation-requests/9788d04bb23225eb.json",
+    "concept_prompts": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/prompts/dr-jill-trent-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 20975,
+        "balance_after": 20945
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/source/dr-jill-trent-draft-tripo-c984f041.glb",
+      "expected_sha256": "2234524fc2e4c047b717310050630adee9239b477490e5c4d247c3956cca92d7",
+      "expected_bytes": 45877344,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1911526,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

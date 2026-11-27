@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JEKYLL-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/dr-jekyll-front.png",
+      "sha256": "07b8b7b98464d13cfaae3ed93e62a6a57ef8f729be8e10fa349140868a4c5f73"
+    },
+    {
+      "path": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/dr-jekyll-side.png",
+      "sha256": "d5d91f0cf9d990e7d970a432e9d0582d988e8326771e964a483ec22abacbb933"
+    },
+    {
+      "path": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/dr-jekyll-back.png",
+      "sha256": "3f96fd65aa417e0c561d7e3683b797f7fb0d434a0a799c59f52bc777908631c0"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex",
+    "files": [
+      "sheet-dr-jekyll.png",
+      "dr-jekyll-front.png",
+      "dr-jekyll-side.png",
+      "dr-jekyll-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jekyll-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The lifted vial, low doctor's bag, fitted frock coat and parted feet read independently. The bottle remains distinguishable from the face in the selected profile and the bag handle keeps a readable gap in front and rear.",
+      "frames": [
+        "dr-jekyll-front.png",
+        "dr-jekyll-side.png",
+        "dr-jekyll-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile follows the native ortho. The vial stays in his left hand and bag in his right, with the same order of bottle, eye, cuff and coat-hem heights as the draft. Minor seam and fold lines differ. The narrower profile of the pedestal is already present in the draft.",
+      "frames": [
+        "dr-jekyll-front.png",
+        "dr-jekyll-side.png",
+        "dr-jekyll-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The hair and sideburns, facial planes, cravat folds, ruffled cuffs, watch chain and case clasp resolve on par with the collection reference while retaining a readable coat silhouette.",
+      "frames": [
+        "sheet-dr-jekyll.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The selected single satin silver finish carries the left-hand potion vial, right-hand valise, tailored frock coat and cravat. The hair part and sideburn relief also match the approved design.",
+      "frames": [
+        "dr-jekyll-front.png",
+        "dr-jekyll-side.png",
+        "dr-jekyll-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "dr-jekyll-side.png",
+      "note": "The profile pedestal width is 50.1% of frame width versus 65.4% front and back, consistent with the draft. Preserve the foot contact plane when substituting the series circular base."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

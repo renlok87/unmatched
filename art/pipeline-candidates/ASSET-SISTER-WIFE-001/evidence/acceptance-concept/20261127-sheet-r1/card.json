@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SISTER-WIFE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-front.png",
+      "sha256": "d9d41b6fefd5bd5225699faa526c5b260ab36dd167e1ed29e2041ec6e951b159"
+    },
+    {
+      "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-side.png",
+      "sha256": "ffc83e7f3f1b40aca15952b8e943073df028ce16704563d1f8c73816cc55d5d2"
+    },
+    {
+      "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-back.png",
+      "sha256": "9d03aa41e3e9d803cb4f98fdfe0bf2cefbeb04b4d274ec4676b041cc689c9c0c"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-sister-wife-tabletop-metal-codex",
+    "files": [
+      "sheet-sister-wife.png",
+      "sister-wife-front.png",
+      "sister-wife-side.png",
+      "sister-wife-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-sister-wife-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-sister-wife-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The crown, full veil and floor-length torn gown define the figure in all three views. Both claw poses read through separated fingers and dark gaps in front and rear. The gown train gives an unbroken broad landing on the base.",
+      "frames": [
+        "sister-wife-front.png",
+        "sister-wife-side.png",
+        "sister-wife-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile follows the native draft silhouette, including the raised right claw, dropped left claw, swept train and veil layering. Front and back preserve the arm asymmetry and the shoulder-to-hem proportions. Smaller veil holes and drape edges vary in placement.",
+      "frames": [
+        "sister-wife-front.png",
+        "sister-wife-side.png",
+        "sister-wife-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The rose coronet, finely ridged hair, embroidered bodice, veiling and large drapery folds sustain sculptural detail at collection-reference level while keeping the main forms legible.",
+      "frames": [
+        "sheet-sister-wife.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The palette is one satin silver finish. The burial gown, long hair, facial planes and clawed fingers preserve the identity in relief and silhouette. The bridal veil and roses remain recognizable.",
+      "frames": [
+        "sister-wife-front.png",
+        "sister-wife-side.png",
+        "sister-wife-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "sister-wife-back.png",
+      "note": "Use the native rear as the reliable outline for the layered veil and train where individual holes and frays differ."
+    },
+    {
+      "item": "S",
+      "frame": "sister-wife-side.png",
+      "note": "Keep the claw tips and the primary hem-to-base attachment readable if thin holes and fingers simplify in the cast."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LITTLE-JOHN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-front.png",
+      "sha256": "495b74b7c8764a00972c8aeb61dcbbf3254cf936af006cc48c346ad522544d88"
+    },
+    {
+      "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-side.png",
+      "sha256": "2cce5c4e89d9ae9b074bb6586366b2c189436fedef784b2d2e00ef0dbeb1d335"
+    },
+    {
+      "path": "art/imagegen/concept-little-john-tabletop-metal-codex/little-john-back.png",
+      "sha256": "ebd938e01ca42bcd2b95c132945331c1eecdc8019934ec1927e78f6300afb0c2"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-little-john-tabletop-metal-codex",
+    "files": [
+      "sheet-little-john.png",
+      "little-john-front.png",
+      "little-john-side.png",
+      "little-john-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-little-john-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-little-john-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-little-john-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The continuous right-held staff, broad shoulders, lowered hood, full beard and planted boots read in all three projections. The staff stands clear of the head and torso and the open left hand has a clear front and rear outline.",
+      "frames": [
+        "little-john-front.png",
+        "little-john-side.png",
+        "little-john-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The native left profile and assembled sheet agree on staff lean, right grip height, hood bulk, and staff and boot landings. Minor staff knots and cape folds have been redrawn, while the waist rope and crossed straps retain their main placements.",
+      "frames": [
+        "little-john-front.png",
+        "little-john-side.png",
+        "little-john-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Twisted rope fibers, machined-looking but sculpted buckles, wrapped boot straps, wood knots, beard mass and woven tunic relief give the figure a sculptural finish at the quality reference level.",
+      "frames": [
+        "sheet-little-john.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The palette is one satin silver. The full beard, lowered shoulder hood, braided rope belt and upright quarterstaff in his right hand carry the approved design in relief and silhouette.",
+      "frames": [
+        "little-john-front.png",
+        "little-john-side.png",
+        "little-john-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "little-john-front.png",
+      "note": "Check all three visible landings after base substitution: both boots and the staff heel near the right boot."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

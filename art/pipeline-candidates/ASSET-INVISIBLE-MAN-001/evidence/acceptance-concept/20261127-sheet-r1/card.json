@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-INVISIBLE-MAN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-front.png",
+      "sha256": "6e4ff79ad9257a9159c0ca39d9efb0e8b9f0790385aa00aca15df380b13e273b"
+    },
+    {
+      "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-side.png",
+      "sha256": "02fbe20787e6a0c8c8dbf817fa5fa162fddfd7fab2afa31bad55ebc6e2f5dba6"
+    },
+    {
+      "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-back.png",
+      "sha256": "aba9076879291dcb40183bc2096b83e86c8b854bd00b9d8e4f623e360e4f4e1a"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-invisible-man-tabletop-metal-codex",
+    "files": [
+      "sheet-invisible-man.png",
+      "invisible-man-front.png",
+      "invisible-man-side.png",
+      "invisible-man-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-invisible-man-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-invisible-man-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The brim, round goggles, raised collar, long coat flare and staggered glove gesture identify the silhouette. The frontward right glove reads in front and side, while the rear elbow occludes much of it. Both boots have readable base contact.",
+      "frames": [
+        "invisible-man-front.png",
+        "invisible-man-side.png",
+        "invisible-man-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The selected left view follows the draft hat slope, collar flare, two hand heights, coat length and foot-to-base level. The back seam, split hem and pocket flaps stay in place, with slight differences in rear folds and the exact opening between curled glove fingers.",
+      "frames": [
+        "invisible-man-front.png",
+        "invisible-man-side.png",
+        "invisible-man-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The layers of bandage, rims and straps of the goggles, glove stitching, cuff closures, coat edging and hat band read at the sculptural quality-reference level. The surface stays legible in the cast palette.",
+      "frames": [
+        "sheet-invisible-man.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Neutral satin silver retains the four design anchors: wrapped head, shaded round goggles, raised coat collar and brimmed hat. The standalone nose and dark recess beneath the chin also carry over from the approved front.",
+      "frames": [
+        "invisible-man-front.png",
+        "invisible-man-side.png",
+        "invisible-man-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "invisible-man-front.png",
+      "note": "The invisible-neck cue is a dark recess in the concept. Preserve that readable recess when keeping a continuous cast connection behind the raised collar."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

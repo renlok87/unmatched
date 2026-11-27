@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-MR-HYDE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-front.png",
+      "sha256": "79d914cbbeb13c98e3300e77a699d9767a46066167525420f3c332b939eebacf"
+    },
+    {
+      "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-side.png",
+      "sha256": "d76076ab090a090ca8fc490ee2f52167c8a23640046f0d76038adc3649cd285c"
+    },
+    {
+      "path": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/mr-hyde-back.png",
+      "sha256": "d6621c7a13e20fe18891249a88f0c61c1f04e06f5b65be10494ff0a4dfb85bbc"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-mr-hyde-tabletop-metal-codex",
+    "files": [
+      "sheet-mr-hyde.png",
+      "mr-hyde-front.png",
+      "mr-hyde-side.png",
+      "mr-hyde-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-mr-hyde-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-mr-hyde-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The hunched back, broad shoulders, raised right fist, low left fist and braced boots are clear. The raised fist comes close to the jaw in profile, while the front view resolves the fist silhouette and facial expression.",
+      "frames": [
+        "mr-hyde-front.png",
+        "mr-hyde-side.png",
+        "mr-hyde-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile respects the native draft bend of the spine and staggered fists and boots. The rear keeps the high rounded shoulder line and wide coat tails. Small folds, tears and the lip-to-knuckle clearance are interpreted slightly differently.",
+      "frames": [
+        "mr-hyde-front.png",
+        "mr-hyde-side.png",
+        "mr-hyde-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Defined knuckles, veined hands, individual hair ridges, severe facial planes and torn shoulder edges carry sculptural detail on par with the quality reference. Large cloth volumes hold their shape beneath the relief.",
+      "frames": [
+        "sheet-mr-hyde.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "A single satin silver palette preserves the wild hair, high hunch, heavy fists and torn frock coat. Relief separates the ragged shoulders from the sleeve and the cravat from the lapels.",
+      "frames": [
+        "mr-hyde-front.png",
+        "mr-hyde-side.png",
+        "mr-hyde-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "mr-hyde-side.png",
+      "note": "Preserve the separation between the raised right knuckles and the jaw in the eventual cast. The near-touching projection also occurs in the native left view."
+    },
+    {
+      "item": "C",
+      "frame": "mr-hyde-side.png",
+      "note": "The source pedestal is narrower in profile than in front or back. Use a correctly seated round series base at the cast stage."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}
