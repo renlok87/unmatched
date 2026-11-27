@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T01:06:33+05:00",
+  "updatedAt": "2026-11-28T01:23:35+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -61,16 +61,11 @@
     "Charlie",
     "Daisy"
   ],
-  "verifiedVariants": 19,
-  "verifiedPairs": 9,
-  "lastCompletePair": "KingArthur-Idle",
-  "nextVariant": "KingArthur-LungeAttack-B",
-  "blockers": [
-    {
-      "id": "KingArthur-LungeAttack-B",
-      "message": "Gemini twice rejected the control-frame upload before submission (Error code = 7, HTTP status = 0, XHR Error Code: 6). On 2026-11-28 at 01:06 Yekaterinburg time, on reloading the same Gemini tab, Google redirected to a traffic warning: «Мы зарегистрировали подозрительный трафик, исходящий из вашей сети. Повторите запрос позднее.» No generation request was sent."
-    }
-  ],
+  "verifiedVariants": 20,
+  "verifiedPairs": 10,
+  "lastCompletePair": "KingArthur-LungeAttack",
+  "nextVariant": "KingArthur-HitReact-A",
+  "blockers": [],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -188,8 +183,10 @@
     },
     {
       "id": "KingArthur-LungeAttack-B",
-      "status": "blocked",
-      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json"
+      "status": "verified",
+      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json",
+      "client": "Gemini desktop app",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4"
     },
     {
       "id": "KingArthur-HitReact-A",
