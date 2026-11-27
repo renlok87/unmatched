@@ -84,5 +84,32 @@
     ]
   },
   "verifiedAt": "2026-11-28T02:10:04+05:00",
-  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a fixed camera, pedestal and lamp. The smoke sculpture stays visibly connected to the spout. Near 3 seconds the torso and upper smoke curve move sideways with some arm motion. The silhouette returns close to the initial pose by the 6-second sample. The small lag of the head is not distinguishable in the sampled frames. AAC present at -91.0 dB mean, -84.3 dB peak."
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a fixed camera, pedestal and lamp. The smoke sculpture stays visibly connected to the spout. Near 3 seconds the torso and upper smoke curve move sideways with some arm motion. The silhouette returns close to the initial pose by the 6-second sample. The small lag of the head is not distinguishable in the sampled frames. AAC present at -91.0 dB mean, -84.3 dB peak.",
+  "frameObservations": [
+    {
+      "frame": 55,
+      "seconds": 2.292,
+      "event": "sway-visible",
+      "observation": "Торс и верхний изгиб дыма смещаются в сторону. Ладонь справа в кадре слегка раскрывается."
+    },
+    {
+      "frame": 71,
+      "seconds": 2.958,
+      "event": "sway-accent",
+      "observation": "Боковое отклонение верхнего дыма и торса читается, нижний виток остаётся у носика лампы."
+    },
+    {
+      "frame": 144,
+      "seconds": 6.0,
+      "event": "near-rest",
+      "observation": "Торс и обе руки возвращены близко к исходному силуэту, лампа остаётся на подставке."
+    },
+    {
+      "frame": 239,
+      "seconds": 9.958,
+      "event": "rest-end",
+      "observation": "Финальная поза близка к исходной. Нижняя опора, лампа и подставка различимы."
+    }
+  ],
+  "frameObservationSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/TheGenie-Idle-frame-check.jpg"
 }

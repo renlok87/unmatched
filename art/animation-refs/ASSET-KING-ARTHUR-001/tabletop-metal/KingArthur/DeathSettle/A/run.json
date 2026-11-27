@@ -68,5 +68,32 @@
     ]
   },
   "verifiedAt": "2026-11-28T01:48:57+05:00",
-  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four sampled frames show a locked full-figure shot, a fixed pedestal, a lowering onto one knee by the 3-second sample, and the lowered pose held with the sword tip down in the right hand. The cloak partly obscures the kneeling leg. AAC present at -48.1 dB mean with peaks at -9.7 dB, so the original is not silent."
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four sampled frames show a locked full-figure shot, a fixed pedestal, a lowering onto one knee by the 3-second sample, and the lowered pose held with the sword tip down in the right hand. The cloak partly obscures the kneeling leg. AAC present at -48.1 dB mean with peaks at -9.7 dB, so the original is not silent.",
+  "frameObservations": [
+    {
+      "frame": 43,
+      "seconds": 1.792,
+      "event": "lowering-visible",
+      "observation": "Колени сгибаются, корпус и голова опускаются. Клинок ещё направлен вверх."
+    },
+    {
+      "frame": 53,
+      "seconds": 2.208,
+      "event": "sword-reoriented",
+      "observation": "При оседании клинок уже направлен к подставке. Левая рука опирается на бедро."
+    },
+    {
+      "frame": 63,
+      "seconds": 2.625,
+      "event": "terminal-hold",
+      "observation": "Читается низкая поза с подогнутой ногой. Край плаща частично скрывает колено, меч направлен вниз."
+    },
+    {
+      "frame": 239,
+      "seconds": 9.958,
+      "event": "terminal-end",
+      "observation": "Низкая поза и опущенное острие сохраняются. Нижняя часть подогнутой ноги по-прежнему частично закрыта."
+    }
+  ],
+  "frameObservationSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/KingArthur-DeathSettle-frame-check.jpg"
 }

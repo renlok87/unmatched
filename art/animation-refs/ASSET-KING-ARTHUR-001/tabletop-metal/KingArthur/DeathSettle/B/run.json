@@ -68,5 +68,32 @@
     ]
   },
   "verifiedAt": "2026-11-28T01:53:20+05:00",
-  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a locked full-figure shot and fixed pedestal. Both feet stay visibly on the pedestal during the lowering, and the lower stance with the sword at the right side holds from around 6 seconds. The crouch remains relatively shallow. AAC present at -54.3 dB mean, -37.8 dB peak."
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a locked full-figure shot and fixed pedestal. Both feet stay visibly on the pedestal during the lowering, and the lower stance with the sword at the right side holds from around 6 seconds. The crouch remains relatively shallow. AAC present at -54.3 dB mean, -37.8 dB peak.",
+  "frameObservations": [
+    {
+      "frame": 69,
+      "seconds": 2.875,
+      "event": "lowering-visible",
+      "observation": "Колени согнуты, корпус ниже исходной стойки. Клинок ещё направлен вверх рядом с правым плечом."
+    },
+    {
+      "frame": 106,
+      "seconds": 4.417,
+      "event": "sword-reoriented",
+      "observation": "Меч обращён клинком вниз. Ноги остаются в раздельной опоре на обе стопы."
+    },
+    {
+      "frame": 112,
+      "seconds": 4.667,
+      "event": "terminal-hold",
+      "observation": "Уже читается приземлённая стойка на обеих стопах с мечом у правой стороны."
+    },
+    {
+      "frame": 239,
+      "seconds": 9.958,
+      "event": "terminal-end",
+      "observation": "Обе стопы и направление клинка сохраняются. Корпус остаётся в низкой стойке."
+    }
+  ],
+  "frameObservationSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/KingArthur-DeathSettle-frame-check.jpg"
 }

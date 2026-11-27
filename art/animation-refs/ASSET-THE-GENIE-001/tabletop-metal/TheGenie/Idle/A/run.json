@@ -68,5 +68,32 @@
     ]
   },
   "verifiedAt": "2026-11-28T02:01:47+05:00",
-  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a locked full-figure shot and stationary pedestal and lamp. The silver smoke column remains connected at the spout. The largest visible beat near 3 seconds is a broad two-arm opening alongside a slight rise, then the figure returns close to the original pose by 6 seconds. The arm gesture is larger than the requested shoulder motion. AAC present at -60.5 dB mean, -41.5 dB peak."
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a locked full-figure shot and stationary pedestal and lamp. The silver smoke column remains connected at the spout. The largest visible beat near 3 seconds is a broad two-arm opening alongside a slight rise, then the figure returns close to the original pose by 6 seconds. The arm gesture is larger than the requested shoulder motion. AAC present at -60.5 dB mean, -41.5 dB peak.",
+  "frameObservations": [
+    {
+      "frame": 43,
+      "seconds": 1.792,
+      "event": "arms-open-visible",
+      "observation": "Обе кисти разворачиваются наружу. Верх дымовой опоры следует за торсом, лампа остаётся на месте."
+    },
+    {
+      "frame": 84,
+      "seconds": 3.5,
+      "event": "arms-open-accent",
+      "observation": "Читается широкое раскрытие обоих локтей, ладони подняты. Нижний изгиб дыма по-прежнему соединён с носиком лампы."
+    },
+    {
+      "frame": 137,
+      "seconds": 5.708,
+      "event": "near-rest",
+      "observation": "Руки опускаются близко к исходной позиции. Изгиб над лампой снова близок к исходному."
+    },
+    {
+      "frame": 239,
+      "seconds": 9.958,
+      "event": "rest-end",
+      "observation": "Удерживается близкая к стартовой стойка. Соединение дымовой опоры с лампой читается."
+    }
+  ],
+  "frameObservationSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/TheGenie-Idle-frame-check.jpg"
 }

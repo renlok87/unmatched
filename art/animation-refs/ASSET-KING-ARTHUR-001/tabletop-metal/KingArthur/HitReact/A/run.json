@@ -84,5 +84,32 @@
     ]
   },
   "verifiedAt": "2026-11-28T01:41:05+05:00",
-  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four sampled frames show a locked full-figure shot, a fixed pedestal, and the sword retained in Arthur's right hand. The sword arm moves out and stays away from its initial position at the final sample. The requested blade dip and full return are not clear in the sampled frames. AAC present at -50.3 dB mean, -26.9 dB peak."
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four sampled frames show a locked full-figure shot, a fixed pedestal, and the sword retained in Arthur's right hand. The sword arm moves out and stays away from its initial position at the final sample. The requested blade dip and full return are not clear in the sampled frames. AAC present at -50.3 dB mean, -26.9 dB peak.",
+  "frameObservations": [
+    {
+      "frame": 29,
+      "seconds": 1.208,
+      "event": "blade-dip-visible",
+      "observation": "Меч наклонён к груди, правая кисть начала опускаться. Корпус начинает наклоняться."
+    },
+    {
+      "frame": 42,
+      "seconds": 1.75,
+      "event": "blade-dip-accent",
+      "observation": "Корпус и голова опущены, клинок проходит почти горизонтально поперёк пояса в правом хвате. Край плаща приподнят."
+    },
+    {
+      "frame": 66,
+      "seconds": 2.75,
+      "event": "blade-back-upright",
+      "observation": "Клинок снова вертикален. Правая кисть выдвинута в сторону и дальше от корпуса, чем на старте."
+    },
+    {
+      "frame": 239,
+      "seconds": 9.958,
+      "event": "end-grip-offset",
+      "observation": "Меч удерживается вертикально в отведённой правой руке. Полный возврат хвата в начальную позицию требует проверки при переносе."
+    }
+  ],
+  "frameObservationSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/KingArthur-HitReact-frame-check.jpg"
 }
