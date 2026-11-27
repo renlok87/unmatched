@@ -49,13 +49,13 @@ describe('effect-text-parser', () => {
       });
     });
 
-    it('random-различие (S05-фикс): «random cards» БЕЗ boost-фразы — НЕ выбор сбрасывающего', () => {
-      // Чистый random-сброс (без «Add its BOOST value…») движком не исполняется
-      // → UNSUPPORTED; ловил бы misclassification как OPPONENT_DISCARD-выбор.
+    it('различает случайный сброс, выбор владельца и сброс с BOOST', () => {
       const plain = after('Your opponent discards 2 random cards.');
       expect(plain.drafts).toHaveLength(1);
-      expect(plain.drafts[0].draft.type).toBe(EffectType.UNSUPPORTED);
-      expect(plain.unsupported).toHaveLength(1);
+      expect(plain.drafts[0].draft).toMatchObject({
+        type: EffectType.DISCARD, target: EffectTarget.OPPONENT_PLAYER, value: 2,
+      });
+      expect(plain.unsupported).toEqual([]);
 
       // множественный НЕ-random — по-прежнему выбор (value 2)
       const multi = after('Your opponent discards 2 cards.');
@@ -604,10 +604,7 @@ describe('effect-text-parser', () => {
       });
     });
 
-    it('«Your opponent discards 1 random card unless 🪙» → UNSUPPORTED: random-база не выбор (S05-фикс)', () => {
-      // Раньше «random» игнорировался и текст превращался в OPPONENT_DISCARD —
-      // ВЫБОР сбрасывающего. Random-сброс двигком отдельно не исполняется →
-      // честный UNSUPPORTED (misclassification-фикс, будущие карты).
+    it('сброс с выкупом монетой ждёт поддержки платежа', () => {
       const { drafts, unsupported } = after('Your opponent discards 1 random card unless 🪙');
       expect(drafts).toHaveLength(1);
       expect(drafts[0].draft.type).toBe(EffectType.UNSUPPORTED);

@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 12;
+export const PARSER_VERSION = 13;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -234,6 +234,41 @@ function parseFieldTextDrafts(
 // ---------------------------------------------------------------------------
 
 function matchCompound(text: string): Draft[] | null {
+  if (/^choose an opponent and name a value\.\s*your opponent must choose and discard one card matching that attack or defense value\.\s*their hero takes damage equal to the BOOST value of the discarded card\.\s*if they do not have a card of the named value, they must reveal their hand instead\.?$/i.test(text)) {
+    return [{ type: EffectType.CALL_OPPONENT_CARD_VALUE }];
+  }
+  const bringAdjacent = /^choose an opposing fighter in ([\w.' ]+?)'s zone\.\s*place them in any space adjacent to \1\.\s*gain (\d+) actions?\.?$/i.exec(text);
+  if (bringAdjacent) {
+    return [
+      { type: EffectType.PLACE, target: EffectTarget.OPPONENT_FIGHTERS_IN_ZONE, placeAdjacentTo: bringAdjacent[1] },
+      { type: EffectType.GAIN_ACTION, value: Number(bringAdjacent[2]) },
+    ];
+  }
+  if (/^(?:choose an opponent\.\s*)?look at their hand and choose 1 card for them to discard\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'DISCARD_FROM_OPPONENT_HAND' }];
+  }
+  if (/^look at your opponent's hand\.\s*if you won the combat, shuffle one of their cards into their deck\.?$/i.test(text)) {
+    return [
+      { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'SHUFFLE_FROM_OPPONENT_HAND', when: { kind: 'WON_COMBAT' } },
+      { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'INSPECT_OPPONENT_HAND', when: { kind: 'LOST_COMBAT' } },
+    ];
+  }
+  const swapHero = /^choose an opponent\.\s*([\w.' ]+?) swaps spaces with their hero\.\s*deal (\d+) damage to that hero\.?$/i.exec(text);
+  if (swapHero) {
+    return [
+      { type: EffectType.SWAP_SPACES, target: EffectTarget.OPPONENT_HERO, fighterName: swapHero[1] },
+      { type: EffectType.DAMAGE, target: EffectTarget.OPPONENT_HERO, value: Number(swapHero[2]) },
+    ];
+  }
+  const damageAndRecover =
+    /^deal (\d+) damage to an adjacent fighter\.\s*if this defeats that fighter, return this card to your hand instead of discarding it\.?$/i.exec(text);
+  if (damageAndRecover) {
+    return [{
+      type: EffectType.DAMAGE, target: EffectTarget.ANY_ADJACENT_FIGHTER,
+      value: Number(damageAndRecover[1]), recoverSourceOnDefeat: true,
+    }];
+  }
+
   // «Draw 1 card. If you won the combat, draw 2 cards instead.»
   // Семантика: выиграл → 2, иначе → 1 (ничья — победа защитника)
   if (/^draw 1 card\.\s*if you won the combat,? draw 2 cards instead\.?$/i.test(text)) {
@@ -437,13 +472,21 @@ function matchDoBoth(
 function parseSentence(sentence: string): Draft[] | null {
   const s = sentence.trim().replace(/\.+$/, '');
 
+  const stance = /^\[(butterfly|bee)\]\s+(.+)$/i.exec(s);
+  if (stance) {
+    const whenStance = stance[1].toLowerCase() === 'butterfly' ? 'float' : 'sting';
+    return parseSentence(stance[2])?.map(draft => ({ ...draft, whenStance })) ?? null;
+  }
+
   // «… unless 🪙[ 🪙]» (Blackbeard): эффект происходит, ЕСЛИ оппонент НЕ платит
   // дублоны. Платёжной механики нет → базовый эффект как optional (оппонент
   // может негировать). Отщепляем хвост «unless …», базу разбираем рекурсивно.
   const unless = /^(.+?)\s+unless\b.*$/i.exec(s);
   if (unless) {
     const base = parseSentence(unless[1]);
-    if (!base) return null; // незнакомая база — UNSUPPORTED целиком (не регресс)
+    if (!base || base.some(d => d.type === EffectType.DISCARD && d.target === EffectTarget.OPPONENT_PLAYER)) {
+      return null;
+    }
     return base.map((d) => ({ ...d, optional: true }));
   }
 
@@ -489,12 +532,28 @@ function parseSentence(sentence: string): Draft[] | null {
 
   const lost = /^if you lost (?:the |a )?combat,?\s*(.+)$/i.exec(s);
   if (lost) return wrapWhen(lost[1], { kind: 'LOST_COMBAT' });
+  const wonThisTurn = /^if you won a combat this turn,\s*(.+)$/i.exec(s);
+  if (wonThisTurn) return wrapWhen(wonThisTurn[1], { kind: 'WON_COMBAT_THIS_TURN' });
+  const combatDamage = /^if you dealt (\d+) or more combat damage this turn,\s*(.+)$/i.exec(s);
+  if (combatDamage) {
+    return wrapWhen(combatDamage[2], { kind: 'COMBAT_DAMAGE_THIS_TURN_AT_LEAST', value: Number(combatDamage[1]) });
+  }
+
+  const lowHealth = /^if ([\w.' ]+?) has (\d+) or less health,\s*(.+)$/i.exec(s);
+  if (lowHealth) {
+    return wrapWhen(lowHealth[3], { kind: 'HEALTH_AT_MOST', fighterName: lowHealth[1], value: Number(lowHealth[2]) });
+  }
+  const namedAdjacent = /^if ([\w.' ]+?) is adjacent to the opposing fighter,\s*(.+)$/i.exec(s);
+  if (namedAdjacent) {
+    const instruction = namedAdjacent[2].replace(/\bto that fighter$/i, 'to the opposing fighter');
+    return wrapWhen(instruction, { kind: 'ADJACENT_TO_OPPONENT', fighterName: namedAdjacent[1] });
+  }
 
   // Зонные условия (C1, мультизонность): «If Ms. Marvel's space shares no
   // zones with the opposing fighter, draw 2 cards.»
   const noZones =
-    /^if (?:[\w.' ]+?'s space|your fighter'?s? space) shares no zones? with the opposing fighter,?\s*(.+)$/i.exec(s);
-  if (noZones) return wrapWhen(noZones[1], { kind: 'NOT_SHARES_ZONE_WITH_OPPONENT' });
+    /^if (?:your fighter'?s? space|([\w.' ]+?)(?:'s space)?) shares no zones? with the opposing fighter,?\s*(.+)$/i.exec(s);
+  if (noZones) return wrapWhen(noZones[2], { kind: 'NOT_SHARES_ZONE_WITH_OPPONENT', ...(noZones[1] && { fighterName: noZones[1] }) });
 
   const sharesZone =
     /^if (?:[\w.' ]+?'s space|your fighter'?s? space) shares (?:a|any) zones? with the opposing fighter,?\s*(.+)$/i.exec(s);
@@ -512,6 +571,28 @@ function parseSentence(sentence: string): Draft[] | null {
   if (/^cancel all effects on your opponent'?s card$/i.test(s)) {
     return [{ type: EffectType.CANCEL_EFFECTS }];
   }
+  if (/^if you predicted the correct value, cancel all effects on your opponent's card and ignore its attack value$/i.test(s)) {
+    const when: EffectCondition = { kind: 'PREDICTED_ATTACK_VALUE' };
+    return [
+      { type: EffectType.CANCEL_EFFECTS, when },
+      { type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero', when },
+    ];
+  }
+  if (/^ignore the value of the opponent's card$/i.test(s)) {
+    return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero' }];
+  }
+  if (/^the value of your opponent's card becomes its printed value and cannot change$/i.test(s)) {
+    return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'printed' }];
+  }
+  if (/^you may change the printed value of the opponent's card to its BOOST value$/i.test(s)) {
+    return [{
+      type: EffectType.CHOOSE_ONE, optional: true,
+      optionDrafts: [{
+        label: s,
+        drafts: [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'boost' }],
+      }],
+    }];
+  }
 
   // «This card's effects cannot be canceled» — свойство карты целиком
   // (isUncancellableCardText), отдельного эффекта нет
@@ -521,13 +602,17 @@ function parseSentence(sentence: string): Draft[] | null {
   if (/^change size$/i.test(s)) return [{ type: EffectType.CHANGE_SIZE }];
 
   // DRAW; «You may draw …» — необязательный добор (выбор «не добирать / добрать»)
-  const draw = /^(you may )?draw (\d+|one|two|three) cards?$/i.exec(s);
+  const draw = /^(?:you (may )?)?draw (\d+|one|two|three) cards?$/i.exec(s);
   if (draw) {
     return [{
       type: EffectType.DRAW_CARD,
       value: toNumber(draw[2]),
       ...(draw[1] ? { optional: true } : {}),
     }];
+  }
+  const opponentDraw = /^your opponent draws (\d+|one|two|three) cards?$/i.exec(s);
+  if (opponentDraw) {
+    return [{ type: EffectType.DRAW_CARD, target: EffectTarget.OPPONENT_PLAYER, value: toNumber(opponentDraw[1]) }];
   }
 
   // DAMAGE
@@ -539,6 +624,10 @@ function parseSentence(sentence: string): Draft[] | null {
   }
 
   // MOVE → pendingEffects (выбор игрока резолвится resolvePendingEffect)
+  const moveCombatFighter = /^move a fighter in the combat up to (\d+) spaces?$/i.exec(s);
+  if (moveCombatFighter) {
+    return [{ type: EffectType.MOVE, target: EffectTarget.COMBAT_FIGHTER, value: Number(moveCombatFighter[1]), optional: true }];
+  }
   const move = /^(you may )?move (.+?) up to (\d+) spaces?\b.*$/i.exec(s);
   if (move) {
     return [
@@ -610,6 +699,15 @@ function parseSentence(sentence: string): Draft[] | null {
     return [{ type: EffectType.PLACE, optional: Boolean(place[1]), ...parseFighterRef(place[2]) }];
   }
 
+  const placeAdjacent = /^place ([\w.' ]+?) (?:in (?:any|a) space )?adjacent to ([\w.' ]+?)$/i.exec(s);
+  if (placeAdjacent) {
+    return [{
+      type: EffectType.PLACE, ...parseFighterRef(placeAdjacent[1]),
+      ...(/^the opposing fighter$/i.test(placeAdjacent[2])
+        ? { placeAdjacentToOpponent: true } : { placeAdjacentTo: placeAdjacent[2] }),
+    }];
+  }
+
   // SET_VALUE (+ опциональное условие в префиксе)
   const setVal =
     /^(?:if (.+?),\s*)?(?:the value of this card|this card'?s value) is (?:a )?(\d+)(?: instead)?$/i.exec(
@@ -658,11 +756,20 @@ function parseSentence(sentence: string): Draft[] | null {
     return [{ type: EffectType.BOOST, boostSource: 'PLAYER_CHOICE_HAND', optional: true }];
   }
 
-  // OPPONENT_DISCARD — только БЕЗ «random»: сбрасывающий оппонент выбирает
-  // карту сам (persisted DISCARD_CARDS, выбор владельца руки). Вариант «random»
-  // с добором значения («…Add its BOOST value…») — отдельный компаунд BOOST
-  // (OPPONENT_RANDOM_HAND) выше; чистый «discards N random cards» без второй
-  // фразы движком не исполняется → честный UNSUPPORTED, а не выбор игрока.
+  const oppRandomDiscard = /^your opponent discards (\d+) random cards?$/i.exec(s);
+  if (oppRandomDiscard) {
+    return [{ type: EffectType.DISCARD, target: EffectTarget.OPPONENT_PLAYER, value: Number(oppRandomDiscard[1]) }];
+  }
+  const allRandomDiscard = /^each opponent discards (\d+) random cards?$/i.exec(s);
+  if (allRandomDiscard) {
+    return [{ type: EffectType.DISCARD, target: EffectTarget.EACH_OPPONENT_PLAYER, value: Number(allRandomDiscard[1]) }];
+  }
+
+  if (/^look at your opponent's hand$/i.test(s)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'INSPECT_OPPONENT_HAND' }];
+  }
+
+  // OPPONENT_DISCARD: выбор карты принадлежит её владельцу.
   const oppDiscard = /^your opponent discards (\d+) cards?$/i.exec(s);
   if (oppDiscard) {
     return [
@@ -690,7 +797,15 @@ function parseSentence(sentence: string): Draft[] | null {
     return [{ type: EffectType.HEAL, value: Number(heal[2]), target: EffectTarget.SELF }];
   }
 
-  // GAIN_ACTION (с «unless …» — не распознаём)
+  const turnAttack = /^all of ([\w.' ]+?)'s attacks this turn are \+(\d+) value$/i.exec(s);
+  if (turnAttack) {
+    return [{
+      type: EffectType.TURN_ATTACK_BONUS, target: EffectTarget.NAMED_FIGHTER,
+      fighterName: turnAttack[1], value: Number(turnAttack[2]),
+    }];
+  }
+
+  // GAIN_ACTION
   const gain = /^gain (\d+) actions?$/i.exec(s);
   if (gain) return [{ type: EffectType.GAIN_ACTION, value: Number(gain[1]) }];
 
@@ -702,8 +817,29 @@ function parseSentence(sentence: string): Draft[] | null {
   if (returnOthers) {
     return [{ type: EffectType.RETURN_TO_HAND, returnOtherCardsWithPrefix: returnOthers[1] }];
   }
+  const recover = /^choose a ([\w-]+(?: [\w-]+)*) card in your discard pile and add it to your hand$/i.exec(s);
+  if (recover) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'RECOVER_FROM_DISCARD', cardTitlePrefix: recover[1] }];
+  }
+  if (/^shuffle a non-scheme card from your discard pile into your deck$/i.test(s)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'SHUFFLE_NON_SCHEME_FROM_DISCARD' }];
+  }
+  const swap = /^([\w.' ]+?) may swap spaces with the opposing fighter$/i.exec(s);
+  if (swap) {
+    return [{
+      type: EffectType.CHOOSE_ONE,
+      optional: true,
+      optionDrafts: [{
+        label: s,
+        drafts: [{ type: EffectType.SWAP_SPACES, target: EffectTarget.OPPOSING_FIGHTER, fighterName: swap[1] }],
+      }],
+    }];
+  }
 
   // IMMOBILIZE
+  if (/^neither fighter can leave their space this turn$/i.test(s)) {
+    return [{ type: EffectType.IMMOBILIZE, target: EffectTarget.COMBAT_FIGHTER }];
+  }
   if (/^the opposing fighter cannot leave (?:their|her|his|its) space (?:this turn|for the rest of the turn)$/i.test(s)) {
     return [{ type: EffectType.IMMOBILIZE, target: EffectTarget.OPPOSING_FIGHTER }];
   }
@@ -758,6 +894,7 @@ function parseDamageTarget(
 ): Pick<Draft, 'target' | 'fighterName'> | null {
   const p = phrase.trim();
   if (/^the opposing fighter$/i.test(p)) return { target: EffectTarget.OPPOSING_FIGHTER };
+  if (/^an adjacent fighter$/i.test(p)) return { target: EffectTarget.ANY_ADJACENT_FIGHTER };
   if (/^an adjacent opposing fighter$/i.test(p)) return { target: EffectTarget.ADJACENT_ENEMY };
   if (/^each opposing fighter adjacent to your fighter$/i.test(p)) {
     return { target: EffectTarget.ENEMIES_ADJACENT_TO_SELF };
@@ -803,6 +940,7 @@ function parseInlineCondition(cond: string): EffectCondition | null {
   if (/you are defending/.test(c)) return { kind: 'IS_DEFENDING' };
   const handAtMost = /you have (\d+) or fewer cards? in (?:your )?hand/.exec(c);
   if (handAtMost) return { kind: 'HAND_COUNT_AT_MOST', value: Number(handAtMost[1]) };
+  if (c === 'your hand is empty') return { kind: 'HAND_COUNT_AT_MOST', value: 0 };
   // «is not adjacent» без зонной семантики
   if (/is not adjacent/.test(c)) return { kind: 'NOT_ADJACENT_TO_OPPONENT' };
   return null;

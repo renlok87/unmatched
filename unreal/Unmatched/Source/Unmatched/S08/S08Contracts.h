@@ -152,7 +152,10 @@ struct UNMATCHED_API FS08PendingOption {
 struct UNMATCHED_API FS08PendingEffect {
   FString Id;
   FString PlayerId;
-  FString Type; // MOVE | PLACE | CHOOSE_ONE | TARGET_FIGHTER | DISCARD_CARDS | BOOST_CHOICE | CHOOSE_SPACE | DECK_TOP_PICK
+  FString Type;
+  bool IsRevealedCardChoice() const {
+    return Type == TEXT("DECK_TOP_PICK") || Type == TEXT("REVEALED_CARD_CHOICE");
+  }
   bool bOptional = false; // true ONLY when the server sends optional:true ("You may …")
   // MOVE distance / DISCARD_CARDS exact count / DECK_TOP_PICK pick count
   int32 Value = 0;
@@ -174,6 +177,7 @@ struct UNMATCHED_API FS08PendingEffect {
   int32 RevealedCount = 0;        // DECK_TOP_PICK: how many are revealed (opponent view)
   bool bHasRevealedCount = false;
   FString Mode;                   // DECK_TOP_PICK: "PICK" | "ORDER"
+  FString CardOwnerId;            // source deck for cards revealed by a choice
   FString Text;                   // source card text (log/UI prompt)
   TArray<FS08PendingOption> Options; // CHOOSE_ONE labeled options
   int32 ChooseCount = 1;          // CHOOSE_ONE remaining picks (multi-step)

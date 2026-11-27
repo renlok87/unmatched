@@ -108,6 +108,7 @@ struct UNMATCHED_API FS08BoardFighter {
   // the fighter as dead for blocking and occupying (MS-E-24, MS-E-77).
   bool bDefeated = false;
   FString AttackType;
+  int32 AttackRange = 0;
   // DE-020 (SD-56): the projection's `heroSlug` (the hero the fighter belongs to - its sidekicks carry the same
   // slug). The hero ability boost of an attack (King Arthur) is offered by it, as the server's
   // abilityBoostAllowed decides (HERO fighter of the handler's hero).

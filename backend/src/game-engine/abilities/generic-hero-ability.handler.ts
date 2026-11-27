@@ -41,6 +41,7 @@ import {
   StanceConfig,
   TurnDamageEffect,
   TurnEffect,
+  effectiveAbilityAttackRange,
 } from './ability-config';
 
 /**
@@ -410,6 +411,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
       current = applyTerminalState(current);
       if (current.phase === GamePhase.GAME_OVER) break;
       if (rule.trigger !== 'after-attack' && rule.trigger !== 'after-defense') continue;
+      if (ctx.trigger && rule.trigger !== ctx.trigger) continue;
       if (
         rule.effect.kind !== 'turn-effect' &&
         rule.effect.kind !== 'pending-move' &&
@@ -672,10 +674,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     range: number,
     stance?: string,
   ): boolean {
-    const stanceId = stance ?? this.defaultStanceId();
-    const stanceCfg =
-      stanceId !== undefined ? this.stances.find((s) => s.id === stanceId) : undefined;
-    const effectiveRange = stanceCfg?.attackRange ?? this.config.attackRange;
+    const effectiveRange = effectiveAbilityAttackRange(this.config, stance);
     return effectiveRange != null && range <= effectiveRange;
   }
 

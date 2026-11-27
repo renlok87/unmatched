@@ -57,6 +57,8 @@ import { AdjacencyService } from '../engine/adjacency.service';
 import { boardDistance, hasTopology } from '../engine/board-topology';
 import { DeckManagementService } from './deck-management.service';
 import { applyTerminalState } from '../engine/terminal-state';
+import { stateShuffle } from '../engine/rng';
+import { numberCardOptions } from '../effects/card-value-choice';
 import { pruneHeadPendingsWithoutTargets } from '../effects/pending-targets';
 import { abilityConfigFor, abilityConfigOfPlayer } from '../abilities/ability-rules';
 import { buildCombatEffectLog } from '../effects/combat-effect-log';
@@ -401,6 +403,8 @@ export class GameActionExecutorService {
         maneuveredThisTurn: false,
         attackedThisTurn: false,
         lostCombatThisTurn: false,
+        wonCombatThisTurn: false,
+        combatDamageThisTurn: 0,
         // GD-018: отложенная передача выполнена — marker снят. Выборы больше
         // не протухают при передаче/возврате хода (удалённый circle-expiry
         // фильтр молча заменял решение игрока).
@@ -521,7 +525,9 @@ export class GameActionExecutorService {
       return state;
     }
     const slug = attackerFighter.heroSlug ?? attackerFighter.heroId;
-    return this.pruneOpenedChoice(state, await this.abilityRegistry.triggerOnAfterCombat(slug, state, ctx));
+    return this.pruneOpenedChoice(state, await this.abilityRegistry.triggerOnAfterCombat(slug, state, {
+      ...ctx, trigger: 'after-attack',
+    }));
   }
 
   /**
@@ -542,7 +548,9 @@ export class GameActionExecutorService {
       return state;
     }
     const slug = defenderFighter.heroSlug ?? defenderFighter.heroId;
-    return this.pruneOpenedChoice(state, await this.abilityRegistry.triggerOnAfterCombat(slug, state, ctx));
+    return this.pruneOpenedChoice(state, await this.abilityRegistry.triggerOnAfterCombat(slug, state, {
+      ...ctx, trigger: 'after-defense',
+    }));
   }
 
   /**
@@ -707,6 +715,9 @@ export class GameActionExecutorService {
       if (pending.type === 'DECK_TOP_PICK') {
         return this.resolveDeckTopPick(pending, dto.cardIds, userId, currentState, context.gameId);
       }
+      if (pending.type === 'REVEALED_CARD_CHOICE') {
+        return this.resolveRevealedCardChoice(pending, dto.cardIds ?? [], userId, currentState, context.gameId);
+      }
 
       // MOVE/PLACE требуют бойца и клетку
       if (!dto.fighterId || dto.x === undefined || dto.y === undefined) {
@@ -770,11 +781,18 @@ export class GameActionExecutorService {
       if (occupied) {
         return { success: false, error: 'Клетка занята', code: 'POSITION_OCCUPIED' };
       }
+      if (pending.type === 'PLACE' && pending.anchor &&
+          !await this.adjacencyService.isAdjacent(currentState, pending.anchor, target)) {
+        return { success: false, error: 'Клетка должна быть смежной', code: 'PLACE_NOT_ADJACENT' };
+      }
 
       // MS-T-14: path of the public trail (04 §4.3) — the canonical path for
       // MOVE, the target cell for PLACE; [] when the fighter stays.
       const from = { x: fighter.position.x, y: fighter.position.y };
       const staysInPlace = target.x === from.x && target.y === from.y;
+      if (!staysInPlace && fighter.effects.some(effect => effect.type === 'immobilized')) {
+        return { success: false, error: 'Боец обездвижен до конца хода', code: 'FIGHTER_IMMOBILIZED' };
+      }
       let trailPath: Position[] = [];
       if (pending.type === 'PLACE' && !staysInPlace) trailPath = [{ x: target.x, y: target.y }];
 
@@ -1017,6 +1035,12 @@ export class GameActionExecutorService {
         }
         return { cardIds: revealed.map((c) => c.id) };
       }
+      case 'REVEALED_CARD_CHOICE': {
+        const revealed = pending.revealedCards ?? [];
+        const count = pending.value ?? 1;
+        if (revealed.length < count) return null;
+        return { cardIds: revealed.slice(0, count).map((card) => card.id) };
+      }
       case 'CHOOSE_SPACE': {
         if (pending.stage !== 2) {
           const anchor = state.fighters.find((f) =>
@@ -1048,11 +1072,9 @@ export class GameActionExecutorService {
             )
           : undefined;
         if (pending.zoneFighterName && !zoneAnchor) return null;
-        const cell = await this.firstFreePassableCell(state, (pos) =>
-          zoneAnchor
-            ? this.adjacencyService.isInSameZone(state, zoneAnchor.position, pos)
-            : Promise.resolve(true),
-        );
+        const cell = await this.firstFreePassableCell(state, async (pos) =>
+          (!zoneAnchor || this.adjacencyService.isInSameZone(state, zoneAnchor.position, pos)) &&
+          (!pending.anchor || await this.adjacencyService.isAdjacent(state, pending.anchor, pos)));
         return cell ? { fighterId: fighter.id, x: cell.x, y: cell.y } : null;
       }
       default:
@@ -1114,11 +1136,14 @@ export class GameActionExecutorService {
     currentState: GameState,
   ): Promise<ActionResult> {
     const options = pending.options ?? [];
-    if (optionIndex === undefined || optionIndex < 0 || optionIndex >= options.length) {
+    if (optionIndex === undefined || !Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= options.length) {
       return {
         success: false,
         error: `Нужен валидный optionIndex (0..${Math.max(0, options.length - 1)})`,
       };
+    }
+    if (pending.numberChoice) {
+      return this.resolveCardValueChoice(pending, optionIndex, userId, currentState);
     }
 
     const chosenEffects = pending.optionEffects?.[optionIndex] ?? [];
@@ -1193,6 +1218,55 @@ export class GameActionExecutorService {
     };
   }
 
+  private async resolveCardValueChoice(
+    pending: PendingEffect,
+    value: number,
+    userId: string,
+    state: GameState,
+  ): Promise<ActionResult> {
+    let combat = state.metadata.combatInfo;
+    let queue = (state.metadata.pendingEffects ?? []).slice(1);
+    if (pending.numberChoice === 'PREDICT_ATTACK') {
+      if (!combat?.defenseFaceUp || userId !== combat.defenderId || state.metadata.combatResolutionProgress) {
+        return { success: false, error: 'Окно прогноза закрыто', code: 'STATE_CHANGED' };
+      }
+      combat = { ...combat, predictedAttackValue: value };
+    } else {
+      const opponent = pending.cardOwnerId;
+      const hand = opponent ? state.handZones[opponent] : undefined;
+      if (!opponent || !hand) return { success: false, error: 'Рука соперника недоступна', code: 'STATE_CHANGED' };
+      const matching = hand.cards.filter(card => card.attackValue === value || card.defenseValue === value);
+      const matched = matching.length > 0;
+      if (hand.cards.length > 0) {
+        queue = [{
+          id: nextChoiceStepId(pending.id),
+          type: 'REVEALED_CARD_CHOICE',
+          playerId: matched ? opponent : userId,
+          cardOwnerId: opponent,
+          cardChoice: matched ? 'DISCARD_OWN_AND_DAMAGE_HERO' : 'INSPECT_OPPONENT_HAND',
+          value: matched ? 1 : 0,
+          revealedCards: matched ? matching : hand.cards,
+          text: matched ? `Сбросьте карту со значением ${value}` : `В руке соперника нет карт со значением ${value}`,
+        }, ...queue];
+      }
+    }
+    const next = await this.drainAfterChoice({
+      ...state,
+      sequenceNumber: state.sequenceNumber + 1,
+      metadata: {
+        ...state.metadata, combatInfo: combat, pendingEffects: queue, lastActionAt: new Date(), lastActionBy: userId,
+      },
+    }, userId, state.gameId, state.sequenceNumber);
+    return {
+      success: true,
+      gameState: next,
+      metadata: {
+        action: 'resolvePendingEffect', performedAt: new Date(), performedBy: userId,
+        sequenceNumber: next.sequenceNumber, effectText: pending.text,
+      },
+    };
+  }
+
   /**
    * Резолв TARGET_FIGHTER (S05): выбор цели для прямого урона — «any one
    * fighter in X's zone» (A Momentary Glance), способность Medusa.
@@ -1219,9 +1293,22 @@ export class GameActionExecutorService {
       return { success: false, error: 'Цель не найдена или повержена' };
     }
     const damage = pending.damage ?? 0;
+    const owner = pending.playerId;
+    const pile = currentState.discardPiles[owner] ?? [];
+    const hand = currentState.handZones[owner];
+    const recovered = target.health <= damage && pending.recoverCardOnDefeatId
+      ? pile.find(card => card.id === pending.recoverCardOnDefeatId)
+      : undefined;
 
     let newState: GameState = applyTerminalState({
       ...currentState,
+      ...(recovered && hand ? {
+        handZones: {
+          ...currentState.handZones,
+          [owner]: { ...hand, cards: [...hand.cards, { ...recovered, isVisible: true }] },
+        },
+        discardPiles: { ...currentState.discardPiles, [owner]: pile.filter(card => card.id !== recovered.id) },
+      } : {}),
       sequenceNumber: currentState.sequenceNumber + 1,
       fighters: currentState.fighters.map((f) => {
         if (f.id !== fighterId) return f;
@@ -1395,13 +1482,14 @@ export class GameActionExecutorService {
     const isAttackerSide = attackerOwner === userId;
 
     const field = isAttackerSide ? 'finalAttack' : 'finalDefense';
+    const locked = isAttackerSide ? continuation!.attackValueLocked : continuation!.defenseValueLocked;
     next = {
       ...next,
       metadata: {
         ...next.metadata,
         combatEffectContinuation: {
           ...continuation!,
-          [field]: continuation![field] + boost,
+          [field]: continuation![field] + (locked ? 0 : boost),
         },
       },
     };
@@ -1623,6 +1711,105 @@ export class GameActionExecutorService {
         sequenceNumber: nextState.sequenceNumber,
         effectText: pending.text,
         appliedEffects: applied,
+      },
+    };
+  }
+
+  private async resolveRevealedCardChoice(
+    pending: PendingEffect,
+    cardIds: readonly string[],
+    userId: string,
+    state: GameState,
+    gameId: string,
+  ): Promise<ActionResult> {
+    const choice = pending.cardChoice;
+    const ownerId = pending.cardOwnerId;
+    const ownerHand = ownerId ? state.handZones[ownerId] : undefined;
+    const expected = choice === 'INSPECT_OPPONENT_HAND' ? 0 : 1;
+    if (cardIds.length !== expected || cardIds.some(id => !pending.revealedCards?.some(card => card.id === id))) {
+      return { success: false, error: `Выберите ровно ${expected} карт из показанных` };
+    }
+    if (!choice || !ownerId || !ownerHand) {
+      return { success: false, error: 'Источник показанных карт недоступен', code: 'STATE_CHANGED' };
+    }
+
+    let next = state;
+    if (choice === 'RECOVER_FROM_DISCARD') {
+      const discard = state.discardPiles[ownerId] ?? [];
+      const card = discard.find(candidate => candidate.id === cardIds[0]);
+      if (!card || ownerId !== userId) {
+        return { success: false, error: 'Карта отсутствует в вашем сбросе', code: 'STATE_CHANGED' };
+      }
+      next = {
+        ...state,
+        handZones: {
+          ...state.handZones,
+          [ownerId]: { ...ownerHand, cards: [...ownerHand.cards, { ...card, isVisible: true }] },
+        },
+        discardPiles: { ...state.discardPiles, [ownerId]: discard.filter(candidate => candidate.id !== card.id) },
+      };
+    } else if (choice === 'DISCARD_FROM_OPPONENT_HAND') {
+      if (!ownerHand.cards.some(card => card.id === cardIds[0]) || ownerId === userId) {
+        return { success: false, error: 'Карта отсутствует в руке соперника', code: 'STATE_CHANGED' };
+      }
+      next = await this.deckManagement.discardCard(state, ownerId, cardIds[0]);
+    } else if (choice === 'DISCARD_OWN_AND_DAMAGE_HERO') {
+      const card = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
+      if (!card || ownerId !== userId) {
+        return { success: false, error: 'Карта отсутствует в вашей руке', code: 'STATE_CHANGED' };
+      }
+      next = await this.deckManagement.discardCard(state, ownerId, card.id);
+      next = {
+        ...next,
+        fighters: next.fighters.map(fighter => fighter.ownerId === ownerId && fighter.type === FighterType.HERO
+          ? { ...fighter, health: Math.max(0, fighter.health - (card.boostValue ?? 0)) } : fighter),
+      };
+    } else if (choice === 'SHUFFLE_NON_SCHEME_FROM_DISCARD' || choice === 'SHUFFLE_FROM_OPPONENT_HAND') {
+      const fromDiscard = choice === 'SHUFFLE_NON_SCHEME_FROM_DISCARD';
+      const source = fromDiscard ? state.discardPiles[ownerId] ?? [] : ownerHand.cards;
+      const card = source.find(candidate => candidate.id === cardIds[0]);
+      const deck = state.decks[ownerId];
+      if (!card || !deck || (ownerId === userId) !== fromDiscard || (fromDiscard && card.cardType === CardType.SCHEME)) {
+        return { success: false, error: 'Карта недоступна для замешивания', code: 'STATE_CHANGED' };
+      }
+      const shuffled = stateShuffle(state, [...deck.drawPile, { ...card, isVisible: false }]);
+      next = {
+        ...shuffled.state,
+        decks: { ...state.decks, [ownerId]: { ...deck, drawPile: shuffled.items, topCard: shuffled.items[0] } },
+        discardPiles: fromDiscard
+          ? { ...state.discardPiles, [ownerId]: source.filter(candidate => candidate.id !== card.id) }
+          : state.discardPiles,
+        handZones: fromDiscard ? state.handZones : {
+          ...state.handZones,
+          [ownerId]: { ...ownerHand, cards: ownerHand.cards.filter(candidate => candidate.id !== card.id) },
+        },
+      };
+    }
+
+    next = {
+      ...next,
+      sequenceNumber: state.sequenceNumber + 1,
+      metadata: {
+        ...next.metadata,
+        lastActionAt: new Date(),
+        lastActionBy: userId,
+        pendingEffects: (next.metadata.pendingEffects ?? []).slice(1),
+      },
+    };
+    next = await this.drainAfterChoice(applyTerminalState(next), userId, gameId, state.sequenceNumber);
+    return {
+      success: true,
+      gameState: next,
+      metadata: {
+        action: 'resolvePendingEffect',
+        performedAt: new Date(),
+        performedBy: userId,
+        sequenceNumber: next.sequenceNumber,
+        effectText: pending.text,
+        appliedEffects: [{
+          success: true, effectId: pending.id, targetIds: [ownerId],
+          valueApplied: expected, message: expected ? 'Выбор карты применён' : 'Просмотр завершён',
+        }],
       },
     };
   }
@@ -2408,10 +2595,18 @@ export class GameActionExecutorService {
       }
 
       // Обновляем состояние боя
+      const prediction: PendingEffect | undefined = playedCard?.effects?.some(
+        effect => effect.when?.kind === 'PREDICTED_ATTACK_VALUE',
+      ) ? {
+        id: `${playedCard.id}-predict-${currentState.sequenceNumber}`,
+        type: 'CHOOSE_ONE', mode: 'NUMBER', numberChoice: 'PREDICT_ATTACK', playerId: userId,
+        options: numberCardOptions(), text: 'Предскажите напечатанное значение атаки соперника',
+      } : undefined;
       const updatedCombatInfo: CombatState = {
         ...combatInfo,
         defenderCardId: playedCard?.id ?? dto.cardId,
         defenseValue: playedCard?.defenseValue ?? 0,
+        ...(prediction ? { defenseFaceUp: true } : {}),
         // GD-026: после защиты наступает окно ручного резолва — таймаут
         // перепланируется (CombatTimeoutService в резолвере), а дедлайн
         // новой стадии персистится здесь. Оба клиента могут отключиться:
@@ -2428,6 +2623,7 @@ export class GameActionExecutorService {
           lastActionAt: new Date(),
           lastActionBy: userId,
           combatInfo: updatedCombatInfo,
+          ...(prediction ? { pendingEffects: [prediction] } : {}),
         },
       };
 
@@ -2779,8 +2975,11 @@ export class GameActionExecutorService {
           this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender'),
         );
 
+        const turnAttack = calc.state.fighters.find(f => f.id === attacker.id)?.effects.reduce(
+          (sum, effect) => effect.type === 'turnAttackBonus' ? sum + (effect.value ?? 0) : sum, 0,
+        ) ?? 0;
         const finalAttack = progress.damage?.finalAttack ??
-          Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack);
+          Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack);
         const finalDefense = progress.damage?.finalDefense ??
           Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense);
 
@@ -2865,6 +3064,8 @@ export class GameActionExecutorService {
             ...resolvedState.metadata,
             attackedThisTurn: true,
             lostCombatThisTurn: resolvedState.metadata.lostCombatThisTurn || !attackerWon,
+            wonCombatThisTurn: resolvedState.metadata.wonCombatThisTurn || attackerWon,
+            combatDamageThisTurn: (resolvedState.metadata.combatDamageThisTurn ?? 0) + defenderDamage,
           },
         };
 

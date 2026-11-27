@@ -511,7 +511,7 @@ ES09OpponentVerb OpponentVerb(const FS08Snapshot& Snapshot, const FString& Viewe
   if (Queue.Num() > 0 && !Queue[0].PlayerId.IsEmpty()) {
     if (Queue[0].PlayerId == ViewerId) return ES09OpponentVerb::None;
     const FString& Type = Queue[0].Type;
-    return Type == TEXT("DISCARD_CARDS") || Type == TEXT("BOOST_CHOICE") || Type == TEXT("DECK_TOP_PICK")
+    return Type == TEXT("DISCARD_CARDS") || Type == TEXT("BOOST_CHOICE") || Queue[0].IsRevealedCardChoice()
                ? ES09OpponentVerb::Card
                : ES09OpponentVerb::Ability;
   }

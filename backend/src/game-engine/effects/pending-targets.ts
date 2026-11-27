@@ -19,6 +19,7 @@ import { bannerAllows } from '../validators/game-rules.validator';
 import { computeReach } from '../movement/canonical-path';
 import { isCellPassable, isFreeEndpoint } from '../movement/traversal';
 import { fighterNameMatches } from './fighter-name';
+import { isAdjacent } from '../engine/board-topology';
 
 /** Message of an EffectResult skipped for lack of targets (Game Tester, logs) */
 export const NO_VALID_TARGETS_MESSAGE = 'No valid targets';
@@ -123,6 +124,7 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
 
 /** A legal destination other than the fighter's own space (a revive counts its old space too). */
 function hasDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): boolean {
+  if (fighter.effects.some(effect => effect.type === 'immobilized')) return false;
   const zoneAnchor = pending.zoneFighterName
     ? state.fighters.find((f) => fighterNameMatches(f.name, pending.zoneFighterName!))
     : undefined;
@@ -131,6 +133,7 @@ function hasDestination(state: GameState, pending: PendingEffect, fighter: Fight
   const counts = (p: Position): boolean =>
     (revive || p.x !== fighter.position.x || p.y !== fighter.position.y) &&
     isFreeEndpoint(state, fighter.id, p) &&
+    (!pending.anchor || isAdjacent(state.boardState, pending.anchor, p)) &&
     (!zoneAnchor || zone.isInSameZone(state, zoneAnchor.position, p));
 
   if (pending.type === 'MOVE') {

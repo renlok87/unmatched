@@ -482,6 +482,15 @@ export interface AbilityConfig {
   readonly maxHandSize?: number;
 }
 
+export function effectiveAbilityAttackRange(config: AbilityConfig | undefined, stanceId?: string): number | undefined {
+  if (!config) return undefined;
+  const stances = config.stances ?? [];
+  const stance = stanceId === undefined
+    ? stances.find(candidate => candidate.default) ?? stances[0]
+    : stances.find(candidate => candidate.id === stanceId);
+  return stance?.attackRange ?? config.attackRange;
+}
+
 /**
  * Реестр data-driven способностей. Регистрируется циклом в
  * GameEngineModule.onModuleInit (по одному GenericHeroAbilityHandler на конфиг).

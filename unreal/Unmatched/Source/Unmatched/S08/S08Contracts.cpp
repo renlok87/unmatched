@@ -725,6 +725,7 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
   if (Obj->TryGetBoolField(TEXT("anyOwner"), bFlag)) Entry.bAnyOwner = bFlag;
   Entry.ZoneFighterName = Obj->GetStringField(TEXT("zoneFighterName"));
   Entry.Mode = Obj->GetStringField(TEXT("mode"));
+  Obj->TryGetStringField(TEXT("cardOwnerId"), Entry.CardOwnerId);
   Entry.Text = Obj->GetStringField(TEXT("text"));
   if (FS08Contracts::ReadIntLike(Obj, TEXT("damage"), Number, bPresent) && bPresent) {
     Entry.Damage = Number;

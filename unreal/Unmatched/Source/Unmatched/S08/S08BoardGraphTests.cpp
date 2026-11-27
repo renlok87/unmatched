@@ -1005,6 +1005,12 @@ bool FS09RangedTargetsRuleTest::RunTest(const FString&) {
   TestTrue(TEXT("grid: ranged hits a far same-zone (blue) enemy"), FS09CommandUi::IsTargetInAttackRange(Grid, GridArcher, FarBlue));
   TestFalse(TEXT("grid: melee does not"), FS09CommandUi::IsTargetInAttackRange(Grid, GridBrute, FarBlue));
   TestFalse(TEXT("grid: ranged misses another zone"), FS09CommandUi::IsTargetInAttackRange(Grid, GridArcher, FarRed));
+  FS08BoardFighter Float = GridBrute;
+  Float.AttackRange = 2;
+  const FS08BoardFighter Near = BgFighter(TEXT("near"), TEXT("B"), 2, 0);
+  TestTrue(TEXT("extended melee reaches two links"), FS09CommandUi::IsTargetInAttackRange(Grid, Float, Near));
+  TestFalse(TEXT("ordinary melee misses two links"), FS09CommandUi::IsTargetInAttackRange(Grid, GridBrute, Near));
+  TestFalse(TEXT("extended melee does not count as a ranged zone attack"), FS09CommandUi::IsZoneOnlyTarget(Grid, Float, Near));
   FS08BoardModel Empty; // no cells, no zones: the pre-ENV rule
   TestTrue(TEXT("zoneless: ranged adjacent ok"),
            FS09CommandUi::IsTargetInAttackRange(Empty, GridArcher, BgFighter(TEXT("n"), TEXT("B"), 1, 0)));

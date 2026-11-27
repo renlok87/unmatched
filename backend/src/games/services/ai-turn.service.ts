@@ -170,6 +170,7 @@ function pendingAnswer(
     case 'CHOOSE_SPACE':
       return dto.x !== undefined && dto.y !== undefined ? { kind: 'resolveSpace', effectId, x: dto.x, y: dto.y } : null;
     case 'DECK_TOP_PICK':
+    case 'REVEALED_CARD_CHOICE':
       return dto.cardIds ? { kind: 'resolveDeckPick', effectId, cardIds: dto.cardIds } : null;
     default:
       return null;

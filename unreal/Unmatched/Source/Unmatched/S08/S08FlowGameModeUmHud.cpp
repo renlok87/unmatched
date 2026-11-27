@@ -2270,9 +2270,17 @@ void AS08FlowGameMode::BuildUmPending() {
           S.RefreshHud();
         });
       };
-      // no MVP card asks for a number (ВР-HB11): a step is answered and traced only
       C.OnStep = [Answer](const FS09HudPressOutcome& O, int32 Delta) {
-        Answer(O, [Delta](AS08FlowGameMode&) { FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING number step=%d"), Delta)); });
+        Answer(O, [Delta](AS08FlowGameMode& S) {
+          const FS08PendingEffect& Head = S.CommandUi.PendingChoice;
+          if (Head.Type != TEXT("CHOOSE_ONE") || Head.Mode != TEXT("NUMBER") || Head.Options.IsEmpty()) return;
+          const int32 Value = FMath::Clamp(FMath::Max(0, S.CommandUi.PendingOptionIndex) + Delta, 0, Head.Options.Num() - 1);
+          FString Reason;
+          if (S.CommandUi.SelectPendingOption(Value, Reason)) {
+            FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING number selected=%d"), Value));
+            S.RefreshHud();
+          }
+        });
       };
       C.OnInspect = [WeakThis](const FS09CardView& Card) {
         AS08FlowGameMode* Self = WeakThis.Get();
@@ -2410,7 +2418,11 @@ void AS08FlowGameMode::RefreshUmPending() {
       if (Panel && Panel->PlayerId == Head->PlayerId) In.OwnerDiscard = Panel->Discard;
     }
   }
-  if (const FS09PlayerPanel* Own = Hud.ViewerPanel()) In.OwnHeroSlug = UmDeckHeroSlug(Fighters, Own->PlayerId);
+  if (Head && !Head->CardOwnerId.IsEmpty()) {
+    In.OwnHeroSlug = UmDeckHeroSlug(Fighters, Head->CardOwnerId);
+  } else if (const FS09PlayerPanel* Own = Hud.ViewerPanel()) {
+    In.OwnHeroSlug = UmDeckHeroSlug(Fighters, Own->PlayerId);
+  }
   if (CommandUi.Mode == ES09CommandMode::PendingChoice && Flow.IsValid()) {
     const FS08Snapshot& Snap = EffectiveSnapshot();
     const FS09PendingMovePrompt Move = CommandUi.DescribePendingMovePlace(BoardModel, Fighters);

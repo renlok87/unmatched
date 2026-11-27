@@ -191,14 +191,20 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
       case EUmPendingBody::Order: {
         const bool bPick = M.Body == EUmPendingBody::Pick;
         const float Extra = bPick ? CardRaiseSu : 28.0f;
-        Content = Lead + Extra + static_cast<float>(Card.Y);
         const int32 N = M.Cards.Num();
-        const float Gap = bPick ? (N > 1 ? FMath::Max(0.0f, (BodyW - N * static_cast<float>(Card.X)) / (N - 1)) : 0.0f) : 16.0f;
-        const float RowW = N * static_cast<float>(Card.X) + FMath::Max(0, N - 1) * Gap;
-        const float Start = 0.5f * (BodyW - RowW);
-        const float CardY = Lead + Extra;
+        const int32 Columns = N <= MaxCards ? FMath::Max(1, N) :
+            FMath::Clamp(FMath::FloorToInt((BodyW + 8.0f) / (Card.X + 8.0)), 1, MaxCards);
+        const int32 Rows = FMath::Max(1, FMath::DivideAndRoundUp(N, Columns));
+        const float RowStep = static_cast<float>(Card.Y) + Extra + 12.0f;
+        Content = Lead + Extra + static_cast<float>(Card.Y) + (Rows - 1) * RowStep;
         for (int32 I = 0; I < N; ++I) {
-          const float CX = Start + I * (static_cast<float>(Card.X) + Gap);
+          const int32 Row = I / Columns;
+          const int32 InRow = FMath::Min(Columns, N - Row * Columns);
+          const float Gap = bPick && InRow > 1
+              ? FMath::Max(0.0f, (BodyW - InRow * static_cast<float>(Card.X)) / (InRow - 1)) : 16.0f;
+          const float RowW = InRow * static_cast<float>(Card.X) + FMath::Max(0, InRow - 1) * Gap;
+          const float CX = 0.5f * (BodyW - RowW) + (I % Columns) * (static_cast<float>(Card.X) + Gap);
+          const float CardY = Lead + Extra + Row * RowStep;
           const float Raise = bPick && M.Cards[I].bMarked ? CardRaiseSu : 0.0f;
           P.Cards.Add(UmPdBox(CX, CardY - Raise, static_cast<float>(Card.X), static_cast<float>(Card.Y)));
           if (!bPick) P.Chips.Add(UmPdBox(CX + 0.5f * static_cast<float>(Card.X) - 0.5f * OrderChipSu, CardY - 28.0f, OrderChipSu, OrderChipSu));
@@ -213,7 +219,8 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
     }
     P.ContentSu = Content;
     // the footer: the counter (PICK) left, the buttons right; a second row when they do not fit (never cut)
-    const float CounterW = M.Body == EUmPendingBody::Pick ? FMath::CeilToFloat(Measure(Label(NCounter), 14.0f, TagTok)) + 8.0f : 0.0f;
+    const float CounterW = M.Body == EUmPendingBody::Pick && M.PickNeed > 0
+        ? FMath::CeilToFloat(Measure(Label(NCounter), 14.0f, TagTok)) + 8.0f : 0.0f;
     const float Room = W - 2.0f * ModalPadSu - (CounterW > 0.0f ? CounterW + 16.0f : 0.0f);
     const int32 FooterRows = BW <= Room ? 1 : 2;
     const float Footer = FooterSu + (FooterRows - 1) * (ButtonHSu + ButtonGapSu);
@@ -615,7 +622,15 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     }
     M.ConfirmKey = TEXT("hud.number.confirm");
     const FString& T = H.Type;
-    if (T == TEXT("CHOOSE_ONE")) {
+    if (T == TEXT("CHOOSE_ONE") && H.Mode == TEXT("NUMBER")) {
+      M.View = EUmPendingView::Modal;
+      M.Body = EUmPendingBody::Number;
+      M.Text = H.Text.IsEmpty() ? Printed : H.Text;
+      M.Number.Min = 0;
+      M.Number.Max = FMath::Max(0, H.Options.Num() - 1);
+      M.Number.Value = FMath::Clamp(Ui.PendingOptionIndex, M.Number.Min, M.Number.Max);
+      M.Number.ConfirmWhy = In.BusyWhy;
+    } else if (T == TEXT("CHOOSE_ONE")) {
       M.View = EUmPendingView::Modal;
       M.Body = EUmPendingBody::Options;
       M.Text = Printed;
@@ -624,7 +639,7 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.bConfirm = true;
       M.ConfirmWhy = Busy(M.Selected >= 0 ? FS09Reason() : Count(1, 0));
       M.bBack = M.Selected >= 0 && !In.BusyWhy.IsSet();
-    } else if (T == TEXT("DECK_TOP_PICK")) {
+    } else if (H.IsRevealedCardChoice()) {
       const bool bOrder = H.Mode == TEXT("ORDER");
       M.View = EUmPendingView::Modal;
       M.Body = bOrder ? EUmPendingBody::Order : EUmPendingBody::Pick;
@@ -639,7 +654,6 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
         Card.bMarked = !bOrder && At != INDEX_NONE;
         Card.Order = bOrder && At != INDEX_NONE ? At + 1 : 0;
         M.Cards.Add(Card);
-        if (M.Cards.Num() >= MaxCards) break;
       }
       M.PickNeed = In.PickNeed > 0 ? In.PickNeed : (bOrder ? M.Cards.Num() : (H.bHasValue ? H.Value : 2));
       M.PickHave = Ui.PendingCardIds.Num();
@@ -1307,6 +1321,19 @@ void UUmHudPending::ApplyCards() {
   using namespace UmHudPending;
   const bool bCards = Model.View == EUmPendingView::Modal && (Model.Body == EUmPendingBody::Pick || Model.Body == EUmPendingBody::Order);
   const float Px = Frame.PxPerSu > 0.0f ? Frame.PxPerSu : 1.0f;
+  while (bCards && BodyCanvas && WidgetTree && CardPool.Num() < Model.Cards.Num()) {
+    const FName Name(*FString::Printf(TEXT("Card%d"), CardPool.Num()));
+    UUmCardWidget* Card = WidgetTree->ConstructWidget<UUmCardWidget>(UUmCardWidget::WidgetClass(), Name);
+    BodyCanvas->AddChildToCanvas(Card);
+    CardPool.Add(Card);
+    TWeakObjectPtr<UUmHudPending> WeakThis(this);
+    TWeakObjectPtr<UUmCardWidget> WeakCard(Card);
+    Card->SetOnInspect([WeakThis, WeakCard]() {
+      UUmHudPending* Self = WeakThis.Get();
+      UUmCardWidget* Inspected = WeakCard.Get();
+      if (Self && Inspected && Self->Callbacks.OnInspect) Self->Callbacks.OnInspect(Inspected->GetCard());
+    });
+  }
   for (int32 I = 0; I < CardPool.Num(); ++I) {
     UUmCardWidget* C = CardPool[I];
     const bool bOn = bCards && Model.Cards.IsValidIndex(I) && PlanNow.Cards.IsValidIndex(I);
@@ -1330,7 +1357,7 @@ void UUmHudPending::ApplyCards() {
       if (Self && Self->Callbacks.OnCard) Self->Callbacks.OnCard(O, Id);
     }));
     UmPdPlace(C, PlanNow.Cards[I], 1);
-    if (bChip && ChipPool[I]) {
+    if (bChip && ChipPool.IsValidIndex(I) && ChipPool[I]) {
       if (ChipText.IsValidIndex(I) && ChipText[I]) ChipText[I]->SetText(FText::AsNumber(Card.Order));
       UmPdPlace(ChipPool[I], PlanNow.Chips[I], 2);
     }

@@ -150,13 +150,17 @@ bool FS09CommandUi::IsTargetInAttackRange(const FS08BoardModel& Board,
   const FIntPoint To(Target.X, Target.Y);
   if (From == To) return false;
   if (Board.IsAdjacent(From, To)) return true;
-  return IsRangedAttacker(Attacker) && Board.SharesZone(From, To);
+  if (IsRangedAttacker(Attacker) && Board.SharesZone(From, To)) return true;
+  if (Attacker.AttackRange <= 1) return false;
+  const int32 Distance = Board.GraphDistance(From, To);
+  return Distance > 1 && Distance <= Attacker.AttackRange;
 }
 
 bool FS09CommandUi::IsZoneOnlyTarget(const FS08BoardModel& Board,
                                      const FS08BoardFighter& Attacker,
                                      const FS08BoardFighter& Target) {
-  return IsTargetInAttackRange(Board, Attacker, Target) &&
+  return IsRangedAttacker(Attacker) && IsTargetInAttackRange(Board, Attacker, Target) &&
+         Board.SharesZone(FIntPoint(Attacker.X, Attacker.Y), FIntPoint(Target.X, Target.Y)) &&
          !Board.IsAdjacent(FIntPoint(Attacker.X, Attacker.Y), FIntPoint(Target.X, Target.Y));
 }
 
@@ -772,7 +776,7 @@ bool FS09CommandUi::OnSnapshot(const FS08Snapshot& Snapshot, const FS08BoardMode
     if (PendingOptionIndex >= PendingChoice.Options.Num()) PendingOptionIndex = -1;
     if (PendingCardIds.Num() > 0) {
       TSet<FString> Allowed;
-      if (PendingChoice.Type == TEXT("DECK_TOP_PICK")) {
+      if (PendingChoice.IsRevealedCardChoice()) {
         TArray<FS09CardView> Revealed;
         if (PendingRevealedCards(Revealed)) {
           for (const FS09CardView& Card : Revealed) Allowed.Add(Card.InstanceId);
@@ -2344,6 +2348,10 @@ TSet<uint64> FS09CommandUi::PendingCellsFor(const FString& FighterId, const FS08
   if (Type == TEXT("MOVE") || Type == TEXT("PLACE")) {
     for (const FS08BoardFighter& Fighter : Fighters) {
       if (FighterId.IsEmpty() || Fighter.Id != FighterId) continue;
+      if (Fighter.Effects.Contains(TEXT("immobilized"))) {
+        if (Type == TEXT("MOVE")) Out.Add(FS08BoardModel::CellKey(Fighter.X, Fighter.Y));
+        return Out;
+      }
       if (Type == TEXT("MOVE")) {
         return PendingMoveCells(Board, Fighters, Fighter,
                                 PendingChoice.bHasValue ? PendingChoice.Value : 1,
@@ -2356,6 +2364,8 @@ TSet<uint64> FS09CommandUi::PendingCellsFor(const FString& FighterId, const FS08
           const FS08Cell* Cell = Board.CellAt(X, Y);
           if (!Cell || !Cell->IsPassable()) continue;
           if (FS08BoardModel::FighterAt(Fighters, X, Y, Fighter.Id) != nullptr) continue;
+          if (PendingChoice.bHasAnchor &&
+              !Board.IsAdjacent(FIntPoint(PendingChoice.AnchorX, PendingChoice.AnchorY), FIntPoint(X, Y))) continue;
           if (!PendingChoice.ZoneFighterName.IsEmpty() &&
               !CellSharesZoneWith(Board, Fighters, PendingChoice.ZoneFighterName, X, Y)) {
             continue;
@@ -2464,11 +2474,11 @@ bool FS09CommandUi::PendingCardPickPlan(const FS08Snapshot& Snapshot,
   // Mode is PendingChoice only for this viewer's own head).
   if (Mode != ES09CommandMode::PendingChoice) return false;
   const FString& Type = PendingChoice.Type;
-  if (Type != TEXT("DECK_TOP_PICK") && Type != TEXT("DISCARD_CARDS") &&
+  if (!PendingChoice.IsRevealedCardChoice() && Type != TEXT("DISCARD_CARDS") &&
       Type != TEXT("BOOST_CHOICE")) {
     return false;
   }
-  if (Type == TEXT("DECK_TOP_PICK")) {
+  if (PendingChoice.IsRevealedCardChoice()) {
     TArray<FS09CardView> Revealed;
     if (!PendingRevealedCards(Revealed)) return false; // owner-only projection
     for (const FS09CardView& Card : Revealed) OutPool.Add(Card.InstanceId);
@@ -2497,7 +2507,7 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
     PendingCardIds.RemoveAll([&InstanceId](const FString& Id) { return Id == InstanceId; });
     return true;
   }
-  if (Type == TEXT("DECK_TOP_PICK")) {
+  if (PendingChoice.IsRevealedCardChoice()) {
     // Owner-only exact revealed instances (the opponent's copy has none).
     TArray<FS09CardView> Revealed;
     if (!PendingRevealedCards(Revealed)) {
@@ -2594,11 +2604,12 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
     return true;
   }
   if (Type == TEXT("CHOOSE_ONE")) {
-    if (!PendingChoice.Options.IsValidIndex(PendingOptionIndex)) {
+    const int32 Option = PendingChoice.Mode == TEXT("NUMBER") ? FMath::Max(0, PendingOptionIndex) : PendingOptionIndex;
+    if (!PendingChoice.Options.IsValidIndex(Option)) {
       OutReason = TEXT("pick one of the options");
       return false;
     }
-    OutCommand.OptionIndex = PendingChoice.Options[PendingOptionIndex].Index;
+    OutCommand.OptionIndex = PendingChoice.Options[Option].Index;
     return true;
   }
   if (Type == TEXT("BOOST_CHOICE")) {
@@ -2630,7 +2641,7 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
     OutCommand.CardIds = PendingCardIds;
     return true;
   }
-  if (Type == TEXT("DECK_TOP_PICK")) {
+  if (PendingChoice.IsRevealedCardChoice()) {
     TArray<FS09CardView> Revealed;
     if (!PendingRevealedCards(Revealed) || Revealed.Num() == 0) {
       OutReason = TEXT("revealed cards are not available to this seat");

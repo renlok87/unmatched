@@ -226,6 +226,7 @@ function pendingCandidates(state: GameState, head: PendingEffect, dice: Dice, fa
       for (let i = 0; i < 3; i++) add({ cardIds: dice.sample(hand, n).map((c) => c.id) }, 1, `cards:${head.type}`);
       break;
     }
+    case 'REVEALED_CARD_CHOICE':
     case 'DECK_TOP_PICK': {
       const revealed = (head.revealedCards ?? []).map((c) => c.id);
       for (let i = 0; i < 3; i++) {

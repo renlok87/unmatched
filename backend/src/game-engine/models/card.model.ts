@@ -59,6 +59,7 @@ export interface CardEffect {
   readonly condition?: string;
   /** Структурное условие применения */
   readonly when?: EffectCondition;
+  readonly whenStance?: string;
   /** Счётчик для VALUE_PER_COUNT / draw-per-damage */
   readonly count?: CountSpec;
   /** «You may …» — игрок может отказаться (MVP: авто-применение выгодных;
@@ -71,6 +72,8 @@ export interface CardEffect {
   readonly fighterName?: string;
   /** RETURN_TO_HAND takes other discard cards with this title prefix. */
   readonly returnOtherCardsWithPrefix?: string;
+  readonly cardChoice?: CardChoice;
+  readonly cardTitlePrefix?: string;
   /** Откуда берётся BOOST-карта (для type BOOST) */
   readonly boostSource?: BoostSource;
   /** BLIND BOOST — карта вскрывается с верха колоды (Daredevil) */
@@ -80,6 +83,8 @@ export interface CardEffect {
   readonly canPassThroughEnemies?: boolean;
   /** RETURN_DEFEATED / pending: зона бойца с этим именем ограничивает выбор клетки */
   readonly zoneFighterName?: string;
+  readonly placeAdjacentTo?: string;
+  readonly placeAdjacentToOpponent?: boolean;
   /** Варианты выбора для type CHOOSE_ONE («Choose one: …») */
   readonly options?: ChooseOption[];
   /** Сколько опций выбирает игрок для CHOOSE_ONE (default 1; «choose 2 different effects» = 2) */
@@ -94,6 +99,8 @@ export interface CardEffect {
   readonly threshold?: number;
   /** ZONE_AREA_DAMAGE: условный добор при ≥1 повержённом («draw 1 card») */
   readonly drawIfDefeated?: number;
+  readonly recoverSourceOnDefeat?: boolean;
+  readonly opposingCardValue?: 'boost' | 'printed' | 'zero';
   /** Исходное предложение текста — для лога/manualEffects */
   readonly text?: string;
   /** Происхождение: парсер не перезаписывает manual при повторном backfill */
@@ -109,6 +116,9 @@ export interface CardEffect {
 export type EffectConditionKind =
   | 'WON_COMBAT'
   | 'LOST_COMBAT'
+  | 'PREDICTED_ATTACK_VALUE'
+  | 'WON_COMBAT_THIS_TURN'
+  | 'COMBAT_DAMAGE_THIS_TURN_AT_LEAST'
   | 'IS_ATTACKING'
   | 'IS_DEFENDING'
   | 'ADJACENT_TO_OPPONENT'
@@ -129,6 +139,7 @@ export interface EffectCondition {
   readonly kind: EffectConditionKind;
   readonly value?: number;
   readonly allyNames?: readonly [string, string];
+  readonly fighterName?: string;
 }
 
 /**
@@ -175,6 +186,14 @@ export type BoostSource =
 /**
  * Тип эффекта
  */
+export type CardChoice =
+  | 'RECOVER_FROM_DISCARD'
+  | 'INSPECT_OPPONENT_HAND'
+  | 'DISCARD_FROM_OPPONENT_HAND'
+  | 'SHUFFLE_NON_SCHEME_FROM_DISCARD'
+  | 'SHUFFLE_FROM_OPPONENT_HAND'
+  | 'DISCARD_OWN_AND_DAMAGE_HERO';
+
 export enum EffectType {
   // legacy — остаются для старых данных
   MODIFY_ATTACK = 'MODIFY_ATTACK',
@@ -198,6 +217,11 @@ export enum EffectType {
   OPPONENT_DISCARD = 'OPPONENT_DISCARD',
   // вернуть ЭТУ карту из сброса в руку
   RETURN_TO_HAND = 'RETURN_TO_HAND',
+  REVEALED_CARD_CHOICE = 'REVEALED_CARD_CHOICE',
+  TURN_ATTACK_BONUS = 'TURN_ATTACK_BONUS',
+  SWAP_SPACES = 'SWAP_SPACES',
+  SET_OPPONENT_CARD_VALUE = 'SET_OPPONENT_CARD_VALUE',
+  CALL_OPPONENT_CARD_VALUE = 'CALL_OPPONENT_CARD_VALUE',
   // «cannot leave their space this turn»
   IMMOBILIZE = 'IMMOBILIZE',
   GAIN_ACTION = 'GAIN_ACTION',
@@ -259,10 +283,14 @@ export enum EffectTarget {
   ENEMIES_ADJACENT_TO_SELF = 'ENEMIES_ADJACENT_TO_SELF',
   // один смежный враг (MVP: первый валидный + warn, до pendingEffects)
   ADJACENT_ENEMY = 'ADJACENT_ENEMY',
+  ANY_ADJACENT_FIGHTER = 'ANY_ADJACENT_FIGHTER',
   // «Move Daredevil…» / «Dr. Watson recovers…» — по fighterName
   NAMED_FIGHTER = 'NAMED_FIGHTER',
   // игрок-оппонент (для OPPONENT_DISCARD)
   OPPONENT_PLAYER = 'OPPONENT_PLAYER',
+  EACH_OPPONENT_PLAYER = 'EACH_OPPONENT_PLAYER',
+  OPPONENT_HERO = 'OPPONENT_HERO',
+  OPPONENT_FIGHTERS_IN_ZONE = 'OPPONENT_FIGHTERS_IN_ZONE',
   // «Move each of your fighters…» — все живые свои бойцы (последовательно)
   EACH_OWN_FIGHTER = 'EACH_OWN_FIGHTER',
   // «any one fighter in X's zone» — выбор цели из всех живых бойцов зоны X

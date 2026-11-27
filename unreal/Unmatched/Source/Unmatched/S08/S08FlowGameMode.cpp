@@ -1845,6 +1845,34 @@ void AS08FlowGameMode::SelectFighter(const FString& FighterId) {
   RefreshUi();
 }
 
+namespace {
+bool PickGameplayCursor(APlayerController& Controller, FHitResult& Hit, FVector2D* Screen = nullptr) {
+  float X = -1.0f;
+  float Y = -1.0f;
+  if (Controller.GetMousePosition(X, Y)) {
+    const FVector2D Point(X, Y);
+    if (Screen) *Screen = Point;
+    return Controller.GetHitResultAtScreenPosition(Point, ECC_Visibility, false, Hit);
+  }
+  if (!S08DevExec::Active() || !FSlateApplication::IsInitialized()) return false;
+
+  // Slate can clear the game viewport's cached pointer between synthetic press and release.
+  UGameViewportClient* GameViewport = GEngine ? GEngine->GameViewport : nullptr;
+  const TSharedPtr<SViewport> Widget = GameViewport ? GameViewport->GetGameViewportWidget() : nullptr;
+  if (!Widget.IsValid() || !GameViewport->Viewport) return false;
+  const FGeometry& Geometry = Widget->GetTickSpaceGeometry();
+  const FVector2D Cursor = FSlateApplication::Get().GetCursorPos();
+  const FVector2D Layout = Geometry.GetLocalSize();
+  if (Layout.X <= 0.0 || Layout.Y <= 0.0 || !Geometry.IsUnderLocation(Cursor)) return false;
+
+  const FVector2D Local = Geometry.AbsoluteToLocal(Cursor);
+  const FIntPoint Pixels = GameViewport->Viewport->GetSizeXY();
+  const FVector2D Point(Local.X * Pixels.X / Layout.X, Local.Y * Pixels.Y / Layout.Y);
+  if (Screen) *Screen = Point;
+  return Controller.GetHitResultAtScreenPosition(Point, ECC_Visibility, false, Hit);
+}
+}
+
 void AS08FlowGameMode::HandleClick() {
   auto* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || !BoardActor) return;
@@ -1945,7 +1973,7 @@ void AS08FlowGameMode::HandleClick() {
   if (CommandUi.Mode == ES09CommandMode::AttackDraft) {
     if (Flow.IsValid() && Flow->IsManeuverInFlight()) return;
     FHitResult Hit;
-    if (!PC->GetHitResultUnderCursor(ECC_Visibility, false, Hit)) return;
+    if (!PickGameplayCursor(*PC, Hit)) return;
     if (AS08FighterActor* FighterActor = Cast<AS08FighterActor>(Hit.GetActor())) {
       const FS08BoardFighter& Fighter = FighterActor->GetFighter();
       FString Reason;
@@ -1956,17 +1984,17 @@ void AS08FlowGameMode::HandleClick() {
         Toast = FString::Printf(TEXT("attack draft: %s = %s"),
                                 bOwn ? TEXT("attacker") : TEXT("target"), *Fighter.Label);
         if (bOwn) {
-          // ENV-O6 / GAP-023: the offered target set IS the server's legal
-          // set (melee: linked/adjacent; ranged: + shared zone).
+          // The offer follows links, ranged zones and the fighter's current attack range.
           FString Offer;
           for (const FString& TargetId :
                FS09CommandUi::LegalAttackTargets(BoardModel, Fighters, Fighter.Id)) {
             const FS08BoardFighter* Target = FindFighter(TargetId);
             if (!Target) continue;
             const bool bZone = FS09CommandUi::IsZoneOnlyTarget(BoardModel, Fighter, *Target);
+            const bool bAdjacent = BoardModel.IsAdjacent(FIntPoint(Fighter.X, Fighter.Y), FIntPoint(Target->X, Target->Y));
             Offer += FString::Printf(TEXT("%s%s@%s(%s)"), Offer.IsEmpty() ? TEXT("") : TEXT(" "),
                                      *TargetId, *BoardModel.CellLabel(Target->X, Target->Y),
-                                     bZone ? TEXT("zone") : TEXT("adjacent"));
+                                     bAdjacent ? TEXT("adjacent") : bZone ? TEXT("zone") : TEXT("range"));
           }
           FS08Trace::Write(FString::Printf(TEXT("ATTACK draft attacker=%s type=%s at=%s legal=[%s]"),
                                            *Fighter.Id,
@@ -2002,7 +2030,7 @@ void AS08FlowGameMode::HandleClick() {
       return;
     }
     FHitResult Hit;
-    if (!PC->GetHitResultUnderCursor(ECC_Visibility, false, Hit)) return;
+    if (!PickGameplayCursor(*PC, Hit)) return;
     FString Reason;
     auto PickFighter = [&](const FS08BoardFighter& Picked) {
       if (CommandUi.SelectPendingFighter(Picked.Id, EffectiveSnapshot(), Fighters, Reason)) {
@@ -2098,7 +2126,7 @@ void AS08FlowGameMode::HandleClick() {
   }
 
   FHitResult Hit;
-  if (!PC->GetHitResultUnderCursor(ECC_Visibility, false, Hit)) return;
+  if (!PickGameplayCursor(*PC, Hit)) return;
   if (AS08FighterActor* FighterActor = Cast<AS08FighterActor>(Hit.GetActor())) {
     const FS08BoardFighter& Fighter = FighterActor->GetFighter();
     if (Fighter.OwnerId != Flow->GetUserId()) {
@@ -3954,7 +3982,7 @@ void AS08FlowGameMode::RunS09Auto() {
       }
     } else if (Type == TEXT("CHOOSE_ONE")) {
       if (CommandUi.SelectPendingOption(0, Reason)) bPicked = true;
-    } else if (Type == TEXT("DECK_TOP_PICK") || Type == TEXT("DISCARD_CARDS") ||
+    } else if (CommandUi.PendingChoice.IsRevealedCardChoice() || Type == TEXT("DISCARD_CARDS") ||
                Type == TEXT("BOOST_CHOICE")) {
       // Exact-count card head: the picks must ACCUMULATE the required number
       // of distinct ids BEFORE one confirm (the old single-card probe could
@@ -3963,7 +3991,7 @@ void AS08FlowGameMode::RunS09Auto() {
       // only orders the ids.
       TArray<FString> Pool;
       int32 Need = 0;
-      if (CommandUi.PendingCardPickPlan(Snap, Pool, Need) && Need > 0 &&
+      if (CommandUi.PendingCardPickPlan(Snap, Pool, Need) &&
           Pool.Num() >= Need) {
         TArray<FString> PickedIds;
         for (const FString& Id : Pool) {
@@ -7199,17 +7227,17 @@ void AS08FlowGameMode::RefreshHud() {
     } else if (PendingType == TEXT("BOOST_CHOICE")) {
       AddLine(FString::Printf(TEXT("boost with exactly 1 hand card (%d chosen) - 1-9 toggles"),
                               CommandUi.PendingCardIds.Num()));
-    } else if (PendingType == TEXT("DECK_TOP_PICK")) {
+    } else if (Pending.IsRevealedCardChoice()) {
       TArray<FS09CardView> Revealed;
       if (CommandUi.PendingRevealedCards(Revealed)) {
         const bool bOrder = Pending.Mode == TEXT("ORDER");
         const int32 Need = bOrder ? Revealed.Num()
                                   : (Pending.bHasValue ? Pending.Value : 2);
-        AddLine(bOrder
+        AddLine(Need == 0 ? TEXT("review the cards and confirm") : bOrder
             ? FString::Printf(
                   TEXT("return order: click ALL %d revealed (pick sequence = top to bottom)"), Need)
             : FString::Printf(
-                  TEXT("take exactly %d of the revealed cards into your hand"), Need));
+                  TEXT("choose exactly %d of the revealed cards"), Need));
         for (const FS09CardView& Card : Revealed) {
           const int32 PickIndex = CommandUi.PendingCardIds.IndexOfByKey(Card.InstanceId);
           CommandBox->AddSlot().AutoHeight().Padding(6, 2)
@@ -7295,7 +7323,7 @@ void AS08FlowGameMode::RefreshHud() {
     AddHeader(FString::Printf(TEXT("WAITING - opponent's choice (%s)"),
                               *CommandUi.PendingChoice.Type),
               FLinearColor(1.0f, 0.7f, 0.4f, 1.0f));
-    if (CommandUi.PendingChoice.Type == TEXT("DECK_TOP_PICK") &&
+    if (CommandUi.PendingChoice.IsRevealedCardChoice() &&
         CommandUi.PendingChoice.bHasRevealedCount) {
       AddLine(FString::Printf(TEXT("%d card(s) revealed to them (faces hidden)"),
                               CommandUi.PendingChoice.RevealedCount));
@@ -7897,16 +7925,15 @@ void AS08FlowGameMode::ApplySpace(ES08InputSource Source) {
 void AS08FlowGameMode::TraceOsClick(const FKey& Button) {
   APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
   if (!PC || !BoardActor) return;
-  float MouseX = -1.0f, MouseY = -1.0f;
-  const bool bMouse = PC->GetMousePosition(MouseX, MouseY);
+  FVector2D Screen(-1.0, -1.0);
   FHitResult Hit;
-  const bool bHit = PC->GetHitResultUnderCursor(ECC_Visibility, false, Hit);
+  const bool bHit = PickGameplayCursor(*PC, Hit, &Screen);
   const AS08FighterActor* FighterActor = bHit ? Cast<AS08FighterActor>(Hit.GetActor()) : nullptr;
   int32 CellX = -1, CellY = -1;
   const bool bCell = bHit && !FighterActor && BoardActor->WorldToCell(Hit.ImpactPoint, CellX, CellY);
   FS08Trace::Write(FString::Printf(
       TEXT("INPUT click button=%s src=os screen=(%.0f,%.0f) mouse=%d hit=%d actor=%s comp=%s fighter=%s cell=(%d,%d) mode=%d dispatch=1"),
-      Button == EKeys::LeftMouseButton ? TEXT("left") : TEXT("right"), MouseX, MouseY, bMouse ? 1 : 0,
+      Button == EKeys::LeftMouseButton ? TEXT("left") : TEXT("right"), Screen.X, Screen.Y, Screen.X >= 0.0 ? 1 : 0,
       bHit ? 1 : 0, Hit.GetActor() ? *Hit.GetActor()->GetName() : TEXT("none"),
       Hit.GetComponent() ? *Hit.GetComponent()->GetName() : TEXT("none"),
       FighterActor ? *FighterActor->GetFighterId() : TEXT("none"), bCell ? CellX : -1, bCell ? CellY : -1,
@@ -8086,9 +8113,23 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
   const bool bOwn = Flow.IsValid() && Fighter->OwnerId == Flow->GetUserId();
   const FString AttackerId = CommandUi.Combat.bPresent ? CommandUi.Combat.AttackerId : CommandUi.AttackAttackerId;
   const FString TargetId = BoardActor ? BoardActor->GetCombatTargetId() : FString();
-  const TArray<FString> Statuses = S08PlateStatuses(Fighter->bIsHero, bOwn, Fighter->AttackType,
+  TArray<FString> Statuses = S08PlateStatuses(Fighter->bIsHero, bOwn, Fighter->AttackType,
                                                     Fighter->Id == AttackerId, Fighter->Id == TargetId,
                                                     Fighter->Effects);
+  FString Stance;
+  const FS08Snapshot& Snapshot = EffectiveSnapshot();
+  if (Fighter->HeroSlug == TEXT("muhammad-ali") && Fighter->bIsHero) {
+    const TSharedPtr<FJsonObject> Meta = Snapshot.Metadata.IsValid() && Snapshot.Metadata->Type == EJson::Object
+                                            ? Snapshot.Metadata->AsObject()
+                                            : nullptr;
+    const TSharedPtr<FJsonObject>* HeroStances = nullptr;
+    if (Meta.IsValid() && Meta->TryGetObjectField(TEXT("heroStances"), HeroStances) && HeroStances->IsValid()) {
+      (*HeroStances)->TryGetStringField(Fighter->OwnerId, Stance);
+    }
+    if (Stance.IsEmpty()) Stance = TEXT("float");
+    Stance.ToUpperInline();
+    Statuses.Add(Stance);
+  }
   const FString PlateStatusLine = FString::Join(Statuses, TEXT("  |  "));
   const ES08TeamSlot PlateTeam = BoardActor ? BoardActor->TeamOfFighter(*Fighter) : ES08TeamSlot::P1;
   const ES08TeamSlot PlateLook =
@@ -8105,6 +8146,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
         S08ArtHudText::PlateTexts(Fighter->Label, Fighter->Health, Fighter->MaxHealth, bOwn, Statuses);
     Texts.TeamSlot = PlateLook == ES08TeamSlot::P1 ? 0 : 1;
     UmWorldLayer::FillPlateTexts(Texts, *Fighter, bOwn, bPlateTarget);  // VS-4 HB-46: name, role, side, «ЦЕЛЬ»
+    if (!Stance.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Stance);
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);
     FS08Trace::Write(FString::Printf(
         TEXT("HUD plate content fighter=%s name=%s hp=%d/%d team=%s statuses=%s teamSlot=%s look=%s shape=%s chip=%s"),

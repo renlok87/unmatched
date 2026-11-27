@@ -119,10 +119,12 @@ export interface CombatModifier {
 
 /**
  * Контекст after-combat хука (TASK): данные завершившегося боя для
- * способности АТАКУЮЩЕГО героя. Передаётся в onAfterCombat ПОСЛЕ применения
+ * способности героя участника. Передаётся в onAfterCombat ПОСЛЕ применения
  * урона/флагов поражения, но ДО передачи хода (advanceTurn).
  */
 export interface AfterCombatContext {
+  /** Сторона, чей обработчик вызван движком. */
+  readonly trigger?: 'after-attack' | 'after-defense';
   /** Владелец атакующего бойца (атакующий игрок) */
   readonly playerId: string;
   /**

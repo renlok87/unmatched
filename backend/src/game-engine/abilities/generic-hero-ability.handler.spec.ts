@@ -2020,6 +2020,20 @@ describe('GenericHeroAbilityHandler', () => {
       expect(next.metadata.heroStances?.player1).toBe('float');
     });
 
+    it('does not give the opposing attacker a stance when Ali defends', async () => {
+      const handler = new GenericHeroAbilityHandler(aliConfig, makeDeps());
+      const state = aliState('float');
+      const next = await handler.onAfterCombat(state, {
+        ...ctx,
+        trigger: 'after-defense',
+        playerId: 'player2',
+        defenderPlayerId: 'player1',
+        attackerFighterId: 'enemy-fighter-1',
+        defenderFighterId: 'hero-fighter-1',
+      });
+      expect(next).toBe(state);
+    });
+
     it('lost-combat: НЕ флипает (condition won-combat не выполнено)', async () => {
       const handler = new GenericHeroAbilityHandler(aliConfig, makeDeps());
       const state = aliState('float');

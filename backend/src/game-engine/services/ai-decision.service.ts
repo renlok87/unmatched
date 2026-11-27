@@ -237,7 +237,7 @@ export class AiDecisionService {
 
     // DECK_TOP_PICK (S06, Prophecy): PICK — первые value открытых карт
     // (детерминированно); ORDER — исходный порядок возврата как есть.
-    if (p.type === 'DECK_TOP_PICK') {
+    if (p.type === 'DECK_TOP_PICK' || p.type === 'REVEALED_CARD_CHOICE') {
       const revealed = p.revealedCards ?? [];
       if (revealed.length === 0) return null;
       const count = (p.mode ?? 'PICK') === 'PICK' ? Math.min(p.value ?? 2, revealed.length) : revealed.length;

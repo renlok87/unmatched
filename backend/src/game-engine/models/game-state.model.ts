@@ -6,7 +6,7 @@
  */
 
 import type { Fighter, Position } from './fighter.model';
-import type { Card, CardEffect, DeckState, HandZone } from './card.model';
+import type { Card, CardChoice, CardEffect, DeckState, HandZone } from './card.model';
 import type { BoardState } from './board.model';
 import type { CombatResolutionProgress } from '../engine/combat-progress';
 import type { RngState } from '../engine/rng';
@@ -104,6 +104,8 @@ export interface CombatState {
   /** Instance id карты ability-буста Arthur (отдельный слот от cardBoostCardId) */
   readonly abilityBoostCardId?: string;
   readonly defenseValue: number;
+  readonly predictedAttackValue?: number;
+  readonly defenseFaceUp?: boolean;
   readonly startedAt: Date;
   readonly timeoutAt?: Date;
 }
@@ -142,6 +144,8 @@ export interface EffectContext {
   /** RULE-01: карту соперника отменить нельзя (печатный текст карты или
    *  способность его героя) — CANCEL_EFFECTS этой стороны не действует */
   readonly opposingCardUncancellable?: boolean;
+  readonly opposingPrintedValue?: number;
+  readonly opposingBoostValue?: number;
 }
 
 /** A serializable, ordered combat stage paused for a player choice. */
@@ -152,6 +156,8 @@ export interface CombatEffectContinuation {
   readonly defenderCardCancelled: boolean;
   readonly finalAttack: number;
   readonly finalDefense: number;
+  readonly attackValueLocked?: boolean;
+  readonly defenseValueLocked?: boolean;
   readonly preventDamageToAttacker: boolean;
   readonly preventDamageToDefender: boolean;
 }
@@ -399,6 +405,8 @@ export interface GameStateMetadata {
   readonly attackedThisTurn?: boolean;
   /** Игрок проиграл хотя бы один бой в этом ходу (executeResolveCombat, won===false) */
   readonly lostCombatThisTurn?: boolean;
+  readonly wonCombatThisTurn?: boolean;
+  readonly combatDamageThisTurn?: number;
   /**
    * STANCE-подсистема: текущая стойка героя КАЖДОГО игрока (id стойки из
    * AbilityConfig.stances), ключ — userId. Меняется мутацией setStance
@@ -447,7 +455,7 @@ export interface PendingEffect {
    * порядок возврата остатка НАВЕРХ колоды; revealedCards видны ТОЛЬКО
    * владельцу выбора — filterPrivateData прячет их от соперника)
    */
-  readonly type: 'MOVE' | 'PLACE' | 'CHOOSE_ONE' | 'TARGET_FIGHTER' | 'DISCARD_CARDS' | 'BOOST_CHOICE' | 'CHOOSE_SPACE' | 'DECK_TOP_PICK';
+  readonly type: 'MOVE' | 'PLACE' | 'CHOOSE_ONE' | 'TARGET_FIGHTER' | 'DISCARD_CARDS' | 'BOOST_CHOICE' | 'CHOOSE_SPACE' | 'DECK_TOP_PICK' | 'REVEALED_CARD_CHOICE';
   /** Кому принадлежит выбор */
   readonly playerId: string;
   /** Дистанция для MOVE; количество карт для DISCARD_CARDS */
@@ -463,6 +471,7 @@ export interface PendingEffect {
   /** TARGET_FIGHTER: добор владельца выбора ПОСЛЕ урона (Dracula: «If you do,
    *  draw a card»); отказ от выбора — без добора */
   readonly drawAfterDamage?: number;
+  readonly recoverCardOnDefeatId?: string;
   /** MOVE: путь может проходить через врагов (Winged Frenzy) */
   readonly canPassThroughEnemies?: boolean;
   /** PLACE: клетка обязана делить зону с этим бойцом (return Harpy в зону Medusa) */
@@ -478,12 +487,15 @@ export interface PendingEffect {
   readonly anchor?: { readonly x: number; readonly y: number };
   /** CHOOSE_SPACE: условный добор при ≥1 повержённом уроном эффекта */
   readonly drawIfDefeated?: number;
-  /** DECK_TOP_PICK: карты, снятые с верха колоды (только для владельца выбора) */
+  /** Карты для частного просмотра или выбора. Видны только владельцу выбора. */
   readonly revealedCards?: readonly Card[];
-  /** DECK_TOP_PICK: сколько карт открыто — ВИДНО сопернику (без личин) */
+  /** Сколько карт открыто владельцу выбора. Видно сопернику. */
   readonly revealedCount?: number;
   /** DECK_TOP_PICK: стадия выбора — PICK (взять в руку) | ORDER (порядок возврата) */
-  readonly mode?: 'PICK' | 'ORDER';
+  readonly mode?: 'PICK' | 'ORDER' | 'NUMBER';
+  readonly numberChoice?: 'PREDICT_ATTACK' | 'CALL_OPPONENT_CARD_VALUE';
+  readonly cardChoice?: CardChoice;
+  readonly cardOwnerId?: string;
   /** Исходный текст — для лога/тестера */
   readonly text?: string;
 

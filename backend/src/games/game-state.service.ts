@@ -21,7 +21,8 @@ import type {
   BoardState,
 } from '../game-engine/models';
 import { FighterType, CardType, createEmptyBoardState, getFighterMovement } from '../game-engine/models';
-import { getManeuverMovement } from '../game-engine/abilities/ability-rules';
+import { abilityConfigFor, getManeuverMovement } from '../game-engine/abilities/ability-rules';
+import { effectiveAbilityAttackRange } from '../game-engine/abilities/ability-config';
 import { projectLastCombat } from '../game-engine/effects/combat-effect-log';
 import { isRngState } from '../game-engine/engine/rng';
 import type { GameCommand } from '../game-engine/services/game-command';
@@ -91,6 +92,8 @@ export interface SerializedGameState {
     mt?: boolean; // maneuveredThisTurn
     at?: boolean; // attackedThisTurn
     lc?: boolean; // lostCombatThisTurn
+    wc?: boolean; // wonCombatThisTurn
+    cd?: number; // combatDamageThisTurn
     hs?: Record<string, string>; // heroStances — текущая стойка героя по userId (STANCE)
     fp?: string; // firstPlayerId — явный первый игрок матча (GD-016)
     pte?: GameStateMetadata['pendingTurnEnd']; // GD-018: отложенная передача хода
@@ -141,6 +144,8 @@ export interface SerializedCombatInfo {
   cbc?: string; // cardBoostCardId — instance id карты-BOOST (Second Shot)
   abc?: string; // abilityBoostCardId — instance id ability-boost карты (Arthur)
   dv: number; // defenseValue
+  pv?: number; // predictedAttackValue
+  df?: boolean; // defenseFaceUp
   sa: string; // startedAt ISO
   ta?: string; // timeoutAt ISO
 }
@@ -264,6 +269,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
             cbc: state.metadata.combatInfo.cardBoostCardId,
             abc: state.metadata.combatInfo.abilityBoostCardId,
             dv: state.metadata.combatInfo.defenseValue,
+            pv: state.metadata.combatInfo.predictedAttackValue,
+            df: state.metadata.combatInfo.defenseFaceUp,
             sa: new Date(state.metadata.combatInfo.startedAt).toISOString(),
             ta: state.metadata.combatInfo.timeoutAt
               ? new Date(state.metadata.combatInfo.timeoutAt).toISOString()
@@ -282,6 +289,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
       mt: state.metadata.maneuveredThisTurn,
       at: state.metadata.attackedThisTurn,
       lc: state.metadata.lostCombatThisTurn,
+      wc: state.metadata.wonCombatThisTurn,
+      cd: state.metadata.combatDamageThisTurn,
       // STANCE: текущие стойки героев по userId (легаси-сейвы без поля → undefined)
       hs: state.metadata.heroStances as Record<string, string> | undefined,
       // GD-016: явный первый игрок матча (легаси-сейвы без поля → undefined)
@@ -406,6 +415,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
             cardBoostCardId: data.m.ci.cbc,
             abilityBoostCardId: data.m.ci.abc,
             defenseValue: data.m.ci.dv,
+            predictedAttackValue: data.m.ci.pv,
+            defenseFaceUp: data.m.ci.df,
             startedAt: new Date(data.m.ci.sa),
             timeoutAt: data.m.ci.ta ? new Date(data.m.ci.ta) : undefined,
           }
@@ -422,6 +433,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       maneuveredThisTurn: data.m.mt,
       attackedThisTurn: data.m.at,
       lostCombatThisTurn: data.m.lc,
+      wonCombatThisTurn: data.m.wc,
+      combatDamageThisTurn: data.m.cd,
       // STANCE: текущие стойки героев (undefined прозрачно проходит — легаси)
       heroStances: data.m.hs,
       // GD-016: явный первый игрок (undefined прозрачно проходит — легаси)
@@ -1004,12 +1017,13 @@ export class GameStateService {
       publicMetadata.lastCombat = projectLastCombat(publicMetadata.lastCombat, playerId);
     }
 
-    // S06 (GD-021, Prophecy): карты, снятые с верха колоды в DECK_TOP_PICK,
-    // видны ТОЛЬКО владельцу выбора; соперник получает счётчик без личин.
+    // Открытые для выбора карты видны только владельцу выбора.
+    // Второму игроку отправляем лишь счётчик.
     if (publicMetadata.pendingEffects?.some((p) => p.revealedCards?.length)) {
       publicMetadata.pendingEffects = publicMetadata.pendingEffects.map((p) =>
         p.revealedCards && p.playerId !== playerId
-          ? { ...p, revealedCards: undefined, revealedCount: p.revealedCards.length }
+          ? { ...p, revealedCards: undefined,
+              revealedCount: p.cardChoice === 'DISCARD_OWN_AND_DAMAGE_HERO' ? undefined : p.revealedCards.length }
           : p,
       );
     }
@@ -1047,7 +1061,7 @@ export class GameStateService {
           ),
         );
       }
-      if (combatInfo.defenderCardId) {
+      if (combatInfo.defenderCardId && !combatInfo.defenseFaceUp) {
         const existing = committedByOwner.get(combatInfo.defenderId) ?? new Set<string>();
         committedByOwner.set(
           combatInfo.defenderId,
@@ -1092,7 +1106,7 @@ export class GameStateService {
         hiddenCombat.attackValue = undefined;
         hiddenCombat.attackerCardId = undefined;
       }
-      if (!isDefender && combatInfo.defenderCardId) {
+      if (!isDefender && combatInfo.defenderCardId && !combatInfo.defenseFaceUp) {
         hiddenCombat.defenseValue = undefined;
         hiddenCombat.defenderCardId = undefined;
       }
@@ -1100,13 +1114,17 @@ export class GameStateService {
     }
 
     const maneuver = publicMetadata.pendingManeuver;
-    const fighters = maneuver?.playerId === playerId
-      ? state.fighters.map(fighter => {
-          if (fighter.ownerId !== playerId) return fighter;
-          const movement = getManeuverMovement(state, fighter);
-          return movement === getFighterMovement(fighter) ? fighter : { ...fighter, movement };
-        })
-      : state.fighters;
+    const fighters = state.fighters.map(fighter => {
+      const config = abilityConfigFor(fighter.heroSlug ?? fighter.heroId);
+      const attackRange = effectiveAbilityAttackRange(config, state.metadata.heroStances?.[fighter.ownerId]);
+      const movement = maneuver?.playerId === playerId && fighter.ownerId === playerId
+        ? getManeuverMovement(state, fighter) : getFighterMovement(fighter);
+      return attackRange === undefined && movement === getFighterMovement(fighter) ? fighter : {
+        ...fighter,
+        ...(attackRange !== undefined && { attackRange }),
+        ...(movement !== getFighterMovement(fighter) && { movement }),
+      };
+    });
 
     return { ...state, fighters, handZones, decks, discardPiles, metadata: publicMetadata };
   }
