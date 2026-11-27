@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
+      "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex/design",
+    "files": [
+      "kakodaemon-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/design/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. Фронт RGB, фигура и опора образуют одну связную область."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png в уменьшении до 56 px различимы рогатая маска, широкая S-образная опора и абрис открытой правой на изображении кисти. Просвет у правого локтя широкий, у левого сохраняется треугольный участок фона. Левый на изображении локоть и предплечье читаются, но пальцы кисти поверх торса и верхнего завитка в миниатюре сливаются с серебряным рельефом. Открытая кисть выступает за подставку и оставляет просвет к опоре, поэтому выступ помогает считывать жест. У широкой пятки опоры видна прямая линия контакта с верхней кромкой подставки.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается. Фиксированное значение по concept-sheet.md §11.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png металлический рельеф сохраняет форму маски, борозды рогов и объём завитка при уменьшении. На medusa-quality-reference.png тонкие кромки, переходы между соседними объёмами и формы пальцев читаются чётче. У Kakodaemon одинаковые яркие блики на пальцах перед торсом и рёбрах завитка ослабляют границу между ними, а зерно стенки подставки выглядит грубее собственно литого рельефа.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "На kakodaemon-front.png у фигуры и подставки один серебряный материал с серыми углублениями и светлыми кромками. Видны два компактно загнутых рога, рельефная маска, две кисти, просветы у локтей и одна толстая опорная дуга. Руки свободны.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "fix": "Turn the hand crossing the torso slightly outward and leave a darker gap between its fingertips and the upper curl while preserving the elbow opening.",
+      "tool": "Gemini 1a"
+    },
+    {
+      "item": "Q",
+      "frame": "kakodaemon-front.png",
+      "fix": "Sharpen the finger planes and soften the broad overlapping highlight at the wrist and upper curl, keeping the fine satin-silver finish consistent with the pedestal.",
+      "tool": "Gemini 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "note": "Выступ открытой кисти за край подставки сохраняет читаемость анфас. Габарит кисти в клетке и глубина контакта дуги с подставкой проверяются на меше."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/kakodaemon_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Пограничный pass по делегированию. Для окончательного решения требуется независимое подтверждение того же SHA-256."
+}
