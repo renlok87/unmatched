@@ -14,7 +14,9 @@ import hero_light_metrics as metrics
 
 def shot_geometry(run: Path) -> list[str]:
     trace = (run / "bench.trace.log").read_text(encoding="utf-8", errors="replace")
-    return re.findall(r"SHOT (?:ctx|fighter) .*", trace)
+    shots = re.findall(r"SHOT (?:ctx|fighter) .*", trace)
+    cleaned = [re.sub(r"\bviewTarget=CameraActor_\d+\b", "viewTarget=CameraActor", line) for line in shots]
+    return [re.sub(r"(?<=[(,])-0(?=[,)])", "0", line) for line in cleaned]
 
 
 def measure(off: Path, on: Path, mask_reference: Path, hidden: Path, overlays: Path | None) -> dict:
