@@ -9,6 +9,8 @@ Chupacabra and Bloody Mary. Batch 06 imports Little Red, Sun Wukong and Yennenga
 Huntsman is already imported by batch 04 and can be used as a comparator.
 Batch 07 imports Oda Nobunaga, Tomoe Gozen, Blackbeard and one shared Ashigaru mesh.
 Batch 08 imports Harry Houdini, Bess and one shared PirateCrewman mesh.
+Batch 14 imports Titania and four distinct sidekick sculpts, including the
+shared Actor mesh for Shakespeare's three Actors.
 """
 
 import hashlib
@@ -62,6 +64,11 @@ BATCHES = {
     "batch-12": {
         "AnnieChristmas": ("ASSET-ANNIE-CHRISTMAS-001", True), "NikolaTesla": ("ASSET-NIKOLA-TESLA-001", True),
         "DrJillTrent": ("ASSET-DR-JILL-TRENT-001", True),
+    },
+    "batch-14": {
+        "Titania": ("ASSET-TITANIA-001", True), "ShakespeareActor": ("ASSET-SHAKESPEARE-ACTOR-001", False),
+        "Oberon": ("ASSET-OBERON-001", False), "Charlie": ("ASSET-CHARLIE-001", False),
+        "Daisy": ("ASSET-DAISY-001", False),
     },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"

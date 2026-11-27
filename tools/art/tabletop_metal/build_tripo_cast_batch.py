@@ -361,6 +361,67 @@ CASTS = {
         "figure_top_uu": 55,
         "base_top_uu": 6,
     },
+    "Titania": {
+        "asset_id": "ASSET-TITANIA-001",
+        "filename": "titania-h2-tripo-e67f5d7d-parts19.glb",
+        "sha256": "11c7a22c57c5a763ddf13788356c55278702ee320ce802abf00335d769101e27",
+        "base": 4,
+        "head": 1,
+        "contacts": {"left_foot": (2,), "right_foot": (2,)},
+        # The two sandals and legs share source part 2; X separates their soles.
+        "contact_x_sign": {"left_foot": 1, "right_foot": -1},
+        "additional_support": {"gown_train": (0,)},
+        "weapon": {"sprig": (6,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Charlie": {
+        "asset_id": "ASSET-CHARLIE-001",
+        "filename": "charlie-h2-tripo-6ce09548-parts15.glb",
+        "sha256": "2e3d58a1fa894881b8df72d487b40f22e4cd1dbea435a4714be92d025905ff8a",
+        # Part 1 holds the original disc and right boot. Its broad shoulder
+        # peaks between 0.0325 and 0.0335 m; the measured cut clears the rim.
+        "fused_boot_pedestal": {"contact": "right_foot", "shoulder_cut_m": 0.0348},
+        "head": 6,
+        "contacts": {"left_foot": (5,), "right_foot": (1,)},
+        "weapon": {"pistol": (9,)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "Oberon": {
+        "asset_id": "ASSET-OBERON-001",
+        "filename": "oberon-h2-tripo-bc9e8ff7-parts14.glb",
+        "sha256": "409ea7c3c69c331d45d71301201a84db050b66e6b114957c6acec87d90e2175f",
+        "base": 2,
+        "head": 1,
+        "contacts": {"left_foot": (6,), "right_foot": (5,)},
+        "weapon": {"staff": (3,)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "Daisy": {
+        "asset_id": "ASSET-DAISY-001",
+        "filename": "daisy-h2-tripo-31ab447e-parts10.glb",
+        "sha256": "595d99769b588b26f00a62af352be022371a748e06f98441b4a0f1b30a14afea",
+        "base": 2,
+        "head": 1,
+        "contacts": {"left_foot": (5,), "right_foot": (4,)},
+        "weapon": {"wrench": (7,)},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
+    "ShakespeareActor": {
+        "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+        "filename": "actor-h2-tripo-604aab5b-parts15.glb",
+        "sha256": "2cc79fcf19cbb5ebafe9aa77d9e66dfb509dc8929d6c41cb408f7086c6113d95",
+        "base": 2,
+        "head": 10,
+        "contacts": {"left_foot": (6,), "right_foot": (7,)},
+        "weapon": {"half_mask": (9, 14)},
+        "weapon_side": "left",
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
     "SisterWife": {
         "asset_id": "ASSET-SISTER-WIFE-001",
         "filename": "sister-wife-h2-tripo-d1f0e9f4-parts11.glb",
@@ -545,34 +606,65 @@ def trim_fused_boot_pedestal(parts, spec):
                    "factory_middle_max_z_m": round(float(center_points[:, 2].max()), 6),
                    "factory_cut_z_m": plane, "retained_soles": {}}
     for name, obj in boots.items():
-        mesh = bmesh.new()
-        try:
-            mesh.from_mesh(obj.data)
-            bmesh.ops.remove_doubles(mesh, verts=mesh.verts[:], dist=0.000022)
-            cut = bmesh.ops.bisect_plane(
-                mesh, geom=mesh.verts[:] + mesh.edges[:] + mesh.faces[:], dist=1e-7,
-                plane_co=(0, 0, plane), plane_no=(0, 0, 1), clear_inner=True, clear_outer=False,
-            )
-            boundary = [edge for edge in cut["geom_cut"] if isinstance(edge, bmesh.types.BMEdge)
-                        and edge.is_valid and edge.is_boundary]
-            caps = bmesh.ops.holes_fill(mesh, edges=boundary)["faces"]
-            area = sum(face.calc_area() for face in caps)
-            if area < 0.005:
-                raise ValueError(f"{name} lacks retained sole contact after cutting the factory disc: {area:.6f} m2")
-            mesh.normal_update()
-            mesh.to_mesh(obj.data)
-            obj.data.update()
-        finally:
-            mesh.free()
-        points = preview.points(obj)
-        contact = points[np.abs(points[:, 2] - plane) <= 0.0001]
-        ratios = np.ptp(contact[:, :2], axis=0) / footprint
-        if points[:, 2].min() < plane - 1e-5 or np.any(ratios < 0.1) or np.any(ratios > 0.55):
-            raise ValueError(f"{name} retained an unexpected factory footprint: {ratios}")
-        diagnostics["retained_soles"][name] = {"cut_contact_vertices": len(contact),
-                                                "hidden_cap_area_m2": round(area, 6),
-                                                "width_ratios": ratios.tolist()}
+        diagnostics["retained_soles"][name] = trim_factory_sole(name, obj, plane, footprint)
     return center, diagnostics
+
+
+def trim_factory_sole(name, obj, plane, footprint):
+    """Cut and cap one measured source boot just above its factory disc."""
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(obj.data)
+        bmesh.ops.remove_doubles(mesh, verts=mesh.verts[:], dist=0.000022)
+        cut = bmesh.ops.bisect_plane(
+            mesh, geom=mesh.verts[:] + mesh.edges[:] + mesh.faces[:], dist=1e-7,
+            plane_co=(0, 0, plane), plane_no=(0, 0, 1), clear_inner=True, clear_outer=False,
+        )
+        boundary = [edge for edge in cut["geom_cut"] if isinstance(edge, bmesh.types.BMEdge)
+                    and edge.is_valid and edge.is_boundary]
+        caps = bmesh.ops.holes_fill(mesh, edges=boundary)["faces"]
+        area = sum(face.calc_area() for face in caps)
+        if area < 0.005:
+            raise ValueError(f"{name} lacks retained sole contact after cutting the factory disc: {area:.6f} m2")
+        mesh.normal_update()
+        mesh.to_mesh(obj.data)
+        obj.data.update()
+    finally:
+        mesh.free()
+    points = preview.points(obj)
+    contact = points[np.abs(points[:, 2] - plane) <= 0.0001]
+    ratios = np.ptp(contact[:, :2], axis=0) / footprint
+    if points[:, 2].min() < plane - 1e-5 or np.any(ratios < 0.1) or np.any(ratios > 0.55):
+        raise ValueError(f"{name} retained an unexpected factory footprint: {ratios}")
+    return {"cut_contact_vertices": len(contact), "hidden_cap_area_m2": round(area, 6),
+            "width_ratios": ratios.tolist()}
+
+
+def trim_one_fused_boot_pedestal(parts, spec):
+    factory = spec["fused_boot_pedestal"]
+    contact = factory["contact"]
+    name = part_name(spec["contacts"][contact][0])
+    obj = parts[name]
+    plane = factory["shoulder_cut_m"]
+    points = preview.points(obj)
+    factory_bounds = preview.bounds(points[points[:, 2] < plane / 2])
+    footprint = factory_bounds[1, :2] - factory_bounds[0, :2]
+    center = factory_bounds.mean(axis=0)[:2]
+    if np.any(footprint < 0.35) or np.any(footprint > 0.60):
+        raise ValueError(f"Unexpected factory disc footprint: {footprint}")
+    sole = trim_factory_sole(contact, obj, plane, footprint)
+    retained = preview.points(obj)
+    if np.any(np.ptp(retained[:, :2], axis=0) > footprint * 0.55):
+        raise ValueError(f"{contact} retained geometry wider than its boot footprint")
+    return center, {
+        "factory_extraction": "separate one fused boot above the measured factory shoulder",
+        "factory_pedestal": name,
+        "factory_center_xy_m": center.tolist(),
+        "factory_diameter_xy_m": footprint.tolist(),
+        "factory_cut_z_m": plane,
+        "factory_part_retained_above_cut": name,
+        "retained_soles": {contact: sole},
+    }
 
 
 def seat_single_lamp(obj, center, spec):
@@ -644,7 +736,18 @@ def seat_h2(parts, center, spec):
     gown = spec.get("gown_support")
     if gown is not None:
         groups["gown"] = (gown,)
-    source_lows = {name: float(vertices_for(positions, group)[:, 2].min()) for name, group in groups.items()}
+    contact_x_sign = spec.get("contact_x_sign", {})
+
+    def contact_points(name, group, origin_x=0.0):
+        points = vertices_for(positions, group)
+        if sign := contact_x_sign.get(name):
+            points = points[(points[:, 0] - origin_x) * sign > 0]
+            if not len(points):
+                raise ValueError(f"{name} is missing its source half of the shared part")
+        return points
+
+    source_lows = {name: float(contact_points(name, group, center[0])[:, 2].min())
+                   for name, group in groups.items()}
     lowest = min(source_lows.values())
     base_top = spec["base_top_uu"] / 100
     source_top = float(positions[part_name(spec["head"])][:, 2].max())
@@ -671,9 +774,11 @@ def seat_h2(parts, center, spec):
         for number in numbers:
             coords = positions[part_name(number)]
             weights = np.clip(1 - (coords[:, 2] - support_z) / preview.CONTACT_BLEND_M, 0, 1)
+            if sign := contact_x_sign.get(name):
+                weights[coords[:, 0] * sign <= 0] = 0
             coords[:, 2] += adjustment * weights * weights * (3 - 2 * weights)
         if name != "gown":
-            contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
+            contacts[name] = preview.support_anchor(contact_points(name, numbers))
         shifts[name] = round(adjustment * 100, 6)
     diagnostics = {"source_support_min_z_m": source_lows}
     if "base" in spec:
@@ -717,6 +822,8 @@ def prepare_geometry(args, spec, scene, rotation):
                 "diagnostics": {"h2_geometry": diagnostics}}
     if "fused_pedestal" in spec:
         center, factory_diagnostics = trim_fused_boot_pedestal(parts, spec)
+    elif "fused_boot_pedestal" in spec:
+        center, factory_diagnostics = trim_one_fused_boot_pedestal(parts, spec)
     else:
         pedestal = parts.pop(part_name(spec["base"]))
         center = preview.bounds(preview.points(pedestal)).mean(axis=0)[:2]

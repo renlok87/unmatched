@@ -6116,6 +6116,15 @@
             "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K1.png",
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K2-WilliamShakespeare.png",
             "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/trace.txt"
+          },
+          {
+            "batch": "batch-14",
+            "spaceId": "M18",
+            "actor": "f-1-hero",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-WilliamShakespeare.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
           }
         ],
         "sarpedon": [
@@ -6127,6 +6136,15 @@
             "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/sarpedon/K1.png",
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/sarpedon/K2-WilliamShakespeare.png",
             "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/sarpedon/trace.txt"
+          },
+          {
+            "batch": "batch-14",
+            "spaceId": "S32",
+            "actor": "f-1-hero",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-WilliamShakespeare.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
           }
         ]
       },
@@ -6158,7 +6176,7 @@
       "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/asset-card.yaml",
       "concepts": [
@@ -6182,15 +6200,40 @@
         "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
         "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/evidence/acceptance-concept/20261127-sheet-r1/validate.txt",
         "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-h2-tripo/reports/tripo-run.json",
-        "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/source-specs/tripo-604aab5b-cast.json"
+        "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/source-specs/tripo-604aab5b-cast.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/ShakespeareActor/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/ue-source-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/pedestals-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/blender-visual-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/scale-proof.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "604aab5b-84a3-4020-a92b-d07f629da364",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchMarmoreal-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "M19",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-ShakespeareActor.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchSarpedon-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "S22",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-ShakespeareActor.png"
+      },
       "figure_id": "Shakespeare/sidekick/actor",
       "visual_card_id": "AN-172",
-      "current_stage": "H2 Balanced parts archived and verified",
+      "current_stage": "ArtView 80% on Marmoreal and Sarpedon",
       "source_only_tripo_job_id": "8c6f594e-0ba6-4290-b477-cce77479bf52",
       "source_only_tripo_job_stage": "1b",
       "tripo_draft_path": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/source/actor-draft-tripo-8c6f594e.glb",
@@ -6205,7 +6248,48 @@
       "tripo_glb_triangles": 1892490,
       "tripo_glb_parts": 15,
       "tripo_cost_studio_credits": 60,
-      "tripo_side_slot": "left"
+      "tripo_side_slot": "left",
+      "board_scale_readback": {
+        "marmoreal": [
+          {
+            "batch": "batch-14",
+            "spaceId": "M19",
+            "actor": "f-1-sk0",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-ShakespeareActor.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
+          }
+        ],
+        "sarpedon": [
+          {
+            "batch": "batch-14",
+            "spaceId": "S22",
+            "actor": "f-1-sk0",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-ShakespeareActor.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
+          }
+        ]
+      },
+      "idle_only": true,
+      "preview_only": true,
+      "series_meshes": [
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SM_ShakespeareActor_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_Idle.uasset"
+      ],
+      "cast_exports": [
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/ShakespeareActor/AM_ShakespeareActor_Idle.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/ShakespeareActor/SK_ShakespeareActor_TabletopMetal.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/ShakespeareActor/SM_ShakespeareActor_TabletopMetal_Base.fbx"
+      ]
     },
     {
       "hero": "The Wayward Sisters",
@@ -6592,7 +6676,7 @@
       "asset_id": "ASSET-TITANIA-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-TITANIA-001/asset-card.yaml",
       "concepts": [
@@ -6620,16 +6704,41 @@
         "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
         "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-sheet-r1/validate.txt",
         "art/pipeline-candidates/ASSET-TITANIA-001/20261127-h2-tripo/reports/tripo-run.json",
-        "art/pipeline-candidates/ASSET-TITANIA-001/source-specs/tripo-e67f5d7d-cast.json"
+        "art/pipeline-candidates/ASSET-TITANIA-001/source-specs/tripo-e67f5d7d-cast.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Titania/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/ue-source-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/pedestals-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/blender-visual-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/scale-proof.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "e67f5d7d-45c8-4dc4-ac6a-fc6067ea8656",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.559,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchMarmoreal-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "M17",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Titania.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.559,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchSarpedon-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "S31",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Titania.png"
+      },
       "figure_id": "Titania/hero/titania",
       "front_approval_score": 9.4,
       "front_approval_verdict": "pass",
-      "current_stage": "H2 Balanced parts archived and verified",
+      "current_stage": "ArtView 80% on Marmoreal and Sarpedon",
       "r1_front_approval_score": 7.5,
       "visual_card_id": "AN-113",
       "source_only_tripo_job_id": "aac08cd8-3a16-4723-a766-dc58107c1be7",
@@ -6644,7 +6753,48 @@
       "tripo_glb_triangles": 1906735,
       "tripo_glb_parts": 19,
       "tripo_cost_studio_credits": 60,
-      "tripo_side_slot": "right"
+      "tripo_side_slot": "right",
+      "board_scale_readback": {
+        "marmoreal": [
+          {
+            "batch": "batch-14",
+            "spaceId": "M17",
+            "actor": "f-0-hero",
+            "scale": 1.559,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Titania.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
+          }
+        ],
+        "sarpedon": [
+          {
+            "batch": "batch-14",
+            "spaceId": "S31",
+            "actor": "f-0-hero",
+            "scale": 1.559,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Titania.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
+          }
+        ]
+      },
+      "idle_only": true,
+      "preview_only": true,
+      "series_meshes": [
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SM_Titania_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_Idle.uasset"
+      ],
+      "cast_exports": [
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Titania/AM_Titania_Idle.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Titania/SK_Titania_TabletopMetal.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Titania/SM_Titania_TabletopMetal_Base.fbx"
+      ]
     },
     {
       "hero": "Titania",
@@ -6656,7 +6806,7 @@
       "asset_id": "ASSET-OBERON-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-OBERON-001/asset-card.yaml",
       "concepts": [
@@ -6680,15 +6830,40 @@
         "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
         "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-sheet-r1/validate.txt",
         "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/reports/tripo-run.json",
-        "art/pipeline-candidates/ASSET-OBERON-001/source-specs/tripo-bc9e8ff7-cast.json"
+        "art/pipeline-candidates/ASSET-OBERON-001/source-specs/tripo-bc9e8ff7-cast.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Oberon/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/ue-source-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/pedestals-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/blender-visual-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/scale-proof.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "bc9e8ff7-c26a-4f36-8c50-a955646ec238",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchMarmoreal-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt",
+        "fighter_id": "f-0-sk0",
+        "spaceId": "M14",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Oberon.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchSarpedon-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt",
+        "fighter_id": "f-0-sk0",
+        "spaceId": "S24",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Oberon.png"
+      },
       "figure_id": "Titania/sidekick/oberon",
       "visual_card_id": "AN-173",
-      "current_stage": "H2 Balanced parts archived and verified",
+      "current_stage": "ArtView 80% on Marmoreal and Sarpedon",
       "source_only_tripo_job_id": "c66bbe62-c771-4bfd-8079-9501da6e4d54",
       "source_only_tripo_job_stage": "1b",
       "tripo_draft_path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-draft-tripo/source/oberon-draft-tripo-c66bbe62.glb",
@@ -6703,7 +6878,48 @@
       "tripo_glb_triangles": 1893640,
       "tripo_glb_parts": 14,
       "tripo_cost_studio_credits": 60,
-      "tripo_side_slot": "right"
+      "tripo_side_slot": "right",
+      "board_scale_readback": {
+        "marmoreal": [
+          {
+            "batch": "batch-14",
+            "spaceId": "M14",
+            "actor": "f-0-sk0",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Oberon.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
+          }
+        ],
+        "sarpedon": [
+          {
+            "batch": "batch-14",
+            "spaceId": "S24",
+            "actor": "f-0-sk0",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Oberon.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
+          }
+        ]
+      },
+      "idle_only": true,
+      "preview_only": true,
+      "series_meshes": [
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SM_Oberon_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Oberon/H2Anim/AM_Oberon_Idle.uasset"
+      ],
+      "cast_exports": [
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Oberon/AM_Oberon_Idle.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Oberon/SK_Oberon_TabletopMetal.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Oberon/SM_Oberon_TabletopMetal_Base.fbx"
+      ]
     },
     {
       "hero": "Loki",
@@ -7015,7 +7231,7 @@
       "asset_id": "ASSET-CHARLIE-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-CHARLIE-001/asset-card.yaml",
       "concepts": [
@@ -7041,15 +7257,40 @@
         "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
         "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-sheet-r1/validate.txt",
         "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-h2-tripo/reports/tripo-run.json",
-        "art/pipeline-candidates/ASSET-CHARLIE-001/source-specs/tripo-6ce09548-cast.json"
+        "art/pipeline-candidates/ASSET-CHARLIE-001/source-specs/tripo-6ce09548-cast.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Charlie/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/ue-source-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/pedestals-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/blender-visual-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/scale-proof.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "6ce09548-0b92-4bf7-8f79-ec1ffece8611",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchMarmoreal-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt",
+        "fighter_id": "f-1-charlie",
+        "spaceId": "M22",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Charlie.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchSarpedon-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt",
+        "fighter_id": "f-1-charlie",
+        "spaceId": "S35",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Charlie.png"
+      },
       "figure_id": "Annie Christmas/sidekick/charlie",
       "visual_card_id": "AN-174",
-      "current_stage": "H2 Balanced parts archived and verified",
+      "current_stage": "ArtView 80% on Marmoreal and Sarpedon",
       "source_only_tripo_job_id": "892e990b-aecc-40cd-ace5-deca29a2d826",
       "source_only_tripo_job_stage": "1b",
       "tripo_draft_path": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/source/charlie-draft-tripo-892e990b.glb",
@@ -7064,7 +7305,48 @@
       "tripo_glb_triangles": 1979844,
       "tripo_glb_parts": 15,
       "tripo_cost_studio_credits": 60,
-      "tripo_side_slot": "right"
+      "tripo_side_slot": "right",
+      "board_scale_readback": {
+        "marmoreal": [
+          {
+            "batch": "batch-14",
+            "spaceId": "M22",
+            "actor": "f-1-charlie",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Charlie.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
+          }
+        ],
+        "sarpedon": [
+          {
+            "batch": "batch-14",
+            "spaceId": "S35",
+            "actor": "f-1-charlie",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Charlie.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
+          }
+        ]
+      },
+      "idle_only": true,
+      "preview_only": true,
+      "series_meshes": [
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SM_Charlie_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.uasset"
+      ],
+      "cast_exports": [
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Charlie/AM_Charlie_Idle.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Charlie/SK_Charlie_TabletopMetal.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Charlie/SM_Charlie_TabletopMetal_Base.fbx"
+      ]
     },
     {
       "hero": "Dr. Jill Trent",
@@ -7202,7 +7484,7 @@
       "asset_id": "ASSET-DAISY-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-DAISY-001/asset-card.yaml",
       "concepts": [
@@ -7228,15 +7510,40 @@
         "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
         "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-sheet-r1/validate.txt",
         "art/pipeline-candidates/ASSET-DAISY-001/20261127-h2-tripo/reports/tripo-run.json",
-        "art/pipeline-candidates/ASSET-DAISY-001/source-specs/tripo-31ab447e-cast.json"
+        "art/pipeline-candidates/ASSET-DAISY-001/source-specs/tripo-31ab447e-cast.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Daisy/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/ue-source-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/pedestals-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/blender-visual-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/scale-proof.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "31ab447e-3b80-4521-a93b-a241aa7fa6e3",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchMarmoreal-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt",
+        "fighter_id": "f-1-daisy",
+        "spaceId": "M25",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Daisy.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/fixtures/S08BenchSarpedon-TabletopMetalBatch14.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt",
+        "fighter_id": "f-1-daisy",
+        "spaceId": "S30",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Daisy.png"
+      },
       "figure_id": "Dr. Jill Trent/sidekick/daisy",
       "visual_card_id": "AN-175",
-      "current_stage": "H2 Balanced parts archived and verified",
+      "current_stage": "ArtView 80% on Marmoreal and Sarpedon",
       "source_only_tripo_job_id": "8ac16739-364b-4a37-88ea-3fbcd7e7bae1",
       "source_only_tripo_job_stage": "1b",
       "tripo_draft_path": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/source/daisy-draft-tripo-8ac16739.glb",
@@ -7251,7 +7558,48 @@
       "tripo_glb_triangles": 1922382,
       "tripo_glb_parts": 10,
       "tripo_cost_studio_credits": 60,
-      "tripo_side_slot": "right"
+      "tripo_side_slot": "right",
+      "board_scale_readback": {
+        "marmoreal": [
+          {
+            "batch": "batch-14",
+            "spaceId": "M25",
+            "actor": "f-1-daisy",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Daisy.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/trace.txt"
+          }
+        ],
+        "sarpedon": [
+          {
+            "batch": "batch-14",
+            "spaceId": "S30",
+            "actor": "f-1-daisy",
+            "scale": 1.6,
+            "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K1.png",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/K2-Daisy.png",
+            "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/sarpedon/trace.txt"
+          }
+        ]
+      },
+      "idle_only": true,
+      "preview_only": true,
+      "series_meshes": [
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SM_Daisy_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Daisy/H2Anim/AM_Daisy_Idle.uasset"
+      ],
+      "cast_exports": [
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Daisy/AM_Daisy_Idle.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Daisy/SK_Daisy_TabletopMetal.fbx",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/exports/Daisy/SM_Daisy_TabletopMetal_Base.fbx"
+      ]
     },
     {
       "hero": "Golden Bat",

@@ -14,11 +14,8 @@ TEAM_COLORS = {"P1": (0.8070, 0.5271, 0.1441), "P2": (0.1022, 0.2122, 0.3467)}
 
 def make_master(recipe):
     if recipe.ASSETS.does_asset_exist(recipe.PEDESTAL_MASTER):
-        material = recipe.required_asset(recipe.PEDESTAL_MASTER, u.Material)
-        for node in recipe.MATERIALS.get_material_expressions(material):
-            recipe.MATERIALS.delete_material_expression(material, node)
-    else:
-        material = recipe.create_asset(recipe.PEDESTAL_MASTER, u.Material, u.MaterialFactoryNew())
+        return recipe.required_asset(recipe.PEDESTAL_MASTER, u.Material)
+    material = recipe.create_asset(recipe.PEDESTAL_MASTER, u.Material, u.MaterialFactoryNew())
     expressed = recipe.expression
     position = expressed(material, u.MaterialExpressionWorldPosition, 0)
     local = expressed(material, u.MaterialExpressionTransformPosition, 0,
