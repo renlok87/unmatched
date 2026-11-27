@@ -76,6 +76,8 @@ CONTACT_TOLERANCE_UU = 0.35
 EXTENT_TOLERANCE_UU = 0.15
 IDLE_FPS = 24
 FEET = {"left_foot", "right_foot"}
+PAWS = {"fore.L", "fore.R", "hind.L", "hind.R"}
+FOUR_PAW_CASTS = {"Wolf", "TheJackalope"}
 LAMP_ANCHORS = {"lamp_left", "lamp_right", "lamp_front"}
 TRAIN_ANCHORS = {"gown_left", "gown_right", "gown_rear"}
 GROUNDED_PROPS = {
@@ -97,37 +99,60 @@ def shared_recipe(script):
     return recipe
 
 
+def paw_support_radius(base):
+    # The generated 64-sided pedestal top is inset 1.10 UU from the wall.
+    return (base["diameter_uu"] / 2 - 1.10) * math.cos(math.pi / 64)
+
+
 def check_export_contacts(name, anchors, base):
-    if name == "TheGenie":
+    four_paws = name in FOUR_PAW_CASTS
+    if four_paws:
+        required, optional = PAWS, set()
+    elif name == "TheGenie":
         required, optional = LAMP_ANCHORS, {"lamp_back"}
     elif name == "SisterWife":
         required, optional = TRAIN_ANCHORS, set()
     else:
         required = FEET | GROUNDED_PROPS.get(name, set())
         optional = {"axe"} if name == "Huntsman" else set()
-    if not required <= anchors.keys() <= required | optional or any(len(xyz) != 3 for xyz in anchors.values()):
+    if not required <= anchors.keys() <= required | optional or any(
+            not isinstance(xyz, (list, tuple)) or len(xyz) != 3 for xyz in anchors.values()):
         raise RuntimeError(f"{name} needs XYZ contacts for {sorted(required)}; optional {sorted(optional)}")
+    if four_paws:
+        if not all(type(value) in (int, float) and math.isfinite(value)
+                   for xyz in anchors.values() for value in xyz):
+            raise RuntimeError(f"{name} paw contacts need finite XYZ coordinates")
+        base_dims = (base["diameter_uu"], base["bottom_uu"], base["top_uu"])
+        if (not all(type(value) in (int, float) and math.isfinite(value) for value in base_dims)
+                or paw_support_radius(base) <= 0):
+            raise RuntimeError(f"{name} pedestal needs finite numeric dimensions and a positive flat top")
     if any(abs(xyz[2] - base["top_uu"]) > CONTACT_TOLERANCE_UU for xyz in anchors.values()):
         raise RuntimeError(f"{name} exported contacts do not meet the pedestal top")
     if name in BATCHES["batch-03"]:
         return
 
-    radius = base["diameter_uu"] / 2
+    radius = paw_support_radius(base) if four_paws else base["diameter_uu"] / 2
     if any(not all(math.isfinite(v) for v in xyz) or math.hypot(*xyz[:2]) > radius
            for xyz in anchors.values()):
-        raise RuntimeError(f"{name} exported contact is outside the round pedestal")
-    if name in STRICT_CAST_SPECS and any(math.dist(a[:2], b[:2]) <= 2 * CONTACT_TOLERANCE_UU
-                                        for a, b in combinations(anchors.values(), 2)):
+        surface = "flat pedestal top" if four_paws else "round pedestal"
+        raise RuntimeError(f"{name} exported contact is outside the {surface}")
+    span = 2 * CONTACT_TOLERANCE_UU
+    footprint = four_paws or name in {"TheGenie", "SisterWife"}
+    if (name in STRICT_CAST_SPECS or footprint) and any(
+            math.dist(a[:2], b[:2]) <= span for a, b in combinations(anchors.values(), 2)):
         raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
-    if name in {"TheGenie", "SisterWife"}:
+    if four_paws:
+        # In the UE report +X faces forward, and the creature's left is -Y.
+        if (any(anchors[f"fore.{side}"][0] - anchors[f"hind.{side}"][0] <= span for side in ("L", "R"))
+                or any(anchors[f"{pair}.R"][1] - anchors[f"{pair}.L"][1] <= span for pair in ("fore", "hind"))):
+            raise RuntimeError(f"{name} paw contacts do not match their fore/hind and left/right labels")
+    if footprint:
         xy_points = [xyz[:2] for xyz in anchors.values()]
-        if any(math.dist(a, b) <= 2 * CONTACT_TOLERANCE_UU for a, b in combinations(xy_points, 2)):
-            raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
         largest_area_twice = max(
             abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
             for a, b, c in combinations(xy_points, 3)
         )
-        if largest_area_twice <= (2 * CONTACT_TOLERANCE_UU) ** 2:
+        if largest_area_twice <= span ** 2:
             raise RuntimeError(f"{name} pedestal contacts do not span its footprint")
 
 
@@ -153,17 +178,17 @@ def read_contract(source_dir, name, asset_id, expected_diameter):
             raise RuntimeError(f"{name} {role} FBX does not match the source report")
         item["file"] = path.as_posix()
     base = contract["base"]
+    check_export_contacts(name, contract["anchors_uu"], base)
     diameter = base["diameter_uu"]
-    if name in STRICT_CAST_SPECS:
+    if name in STRICT_CAST_SPECS or name in FOUR_PAW_CASTS:
         bottom, top = base["bottom_uu"], base["top_uu"]
-        _, is_hero = STRICT_CAST_SPECS[name]
+        _, is_hero = STRICT_CAST_SPECS.get(name, (asset_id, False))
         expected_top = 6 if is_hero else 5
         if (not all(math.isfinite(dim) for dim in (diameter, bottom, top))
                 or abs(bottom) > EXTENT_TOLERANCE_UU or abs(top - expected_top) > EXTENT_TOLERANCE_UU):
             raise RuntimeError(f"{name} exported pedestal must extend from Z=0 to Z={expected_top} UU")
     if abs(diameter - expected_diameter) > EXTENT_TOLERANCE_UU:
         raise RuntimeError(f"{name} exported pedestal does not fit its team ring")
-    check_export_contacts(name, contract["anchors_uu"], base)
     if abs(contract["idle"]["duration_s"] - 1.0) > 0.5 / IDLE_FPS:
         raise RuntimeError(f"{name} exported idle does not match the 1 s preview contract")
     contract["root_bone"] = root_bone
@@ -252,11 +277,14 @@ def verify_geometry(recipe, name, body, base, contract):
     _, vertex_list, _ = u.GeometryScript_MeshQueries.get_all_vertex_positions(mesh, True)
     vertices = [(p.x, p.y, p.z) for p in u.GeometryScript_List.convert_vector_list_to_array(vertex_list)]
     contacts = {}
+    support_radius = paw_support_radius(base_contract) if name in FOUR_PAW_CASTS else None
     for label, point in contract["anchors_uu"].items():
         nearest = min(vertices, key=lambda vertex: math.dist(vertex, point))
         error = math.dist(nearest, point)
         if error > CONTACT_TOLERANCE_UU or abs(nearest[2] - base_bounds["maximum"][2]) > CONTACT_TOLERANCE_UU:
             raise RuntimeError(f"{name} imported {label} contact differs: {nearest}, expected {point}")
+        if support_radius is not None and math.hypot(*nearest[:2]) > support_radius:
+            raise RuntimeError(f"{name} imported {label} is outside the flat pedestal top: {nearest}")
         contacts[label] = {"expectedUU": point, "importedUU": nearest, "errorUU": round(error, 5)}
     return {"bodyBoundsUU": body_bounds, "pedestalBoundsUU": base_bounds, "contacts": contacts}
 
@@ -343,4 +371,5 @@ def run(args):
     Path(args["out"]).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-run(ARGS)
+if __name__ == "__ue_task__":
+    run(ARGS)
