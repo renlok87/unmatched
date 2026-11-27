@@ -30,7 +30,223 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-11720176-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "344b54d66f42df5da951219e1c83fcef4904dcd75721cfcd84ad8d20610273c4"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "a9a6790a79ab2381733ba15cab05d0d238d87d233702eca06e6f62094a7dac2a"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "1de68aff971416431820b0ae78fa7fb8bd27a9488c59d899404ee6a34c5136ea"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46547864,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/source/annie-christmas-h2-tripo-11720176-parts13.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "0b6abee776d37affba02ed4ccc726e5102dd333b94d6a2869e702f2fb59923f2",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 13,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 686427
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 67378
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 43642
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 24740
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 208848
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 176041
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 175538
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 112003
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 106485
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 94991
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 92290
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 85760
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 59003
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1933146
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-back.png",
+          "present": true,
+          "sha256": "83984aba84c49f80aaabf3c0c82940a61c3502c8a0fc12ec83ea246bc7993bcb",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-front.png",
+          "present": true,
+          "sha256": "95bdd3f586abcfb5ff2953a6135559ae72e9feb1975500ab9e1c6fd980f5d195",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-side.png",
+          "present": true,
+          "sha256": "473fa85bf4a728a6b8dd568a2328e98044ca55a2c3efc2b62d5764cb1109ef67",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:55:58+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ANNIE-CHRISTMAS-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 13,
+            "glb_skins": 0,
+            "glb_triangles": 1933146
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46547864,
+            "expected_sha256": "0b6abee776d37affba02ed4ccc726e5102dd333b94d6a2869e702f2fb59923f2",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/source/annie-christmas-h2-tripo-11720176-parts13.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/generation-request/generation-requests/a12f3b40d67e37e9.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-back.png",
+              "sha256": "83984aba84c49f80aaabf3c0c82940a61c3502c8a0fc12ec83ea246bc7993bcb"
+            },
+            "front": {
+              "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-front.png",
+              "sha256": "95bdd3f586abcfb5ff2953a6135559ae72e9feb1975500ab9e1c6fd980f5d195"
+            },
+            "left": {
+              "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/annie-christmas-side.png",
+              "sha256": "473fa85bf4a728a6b8dd568a2328e98044ca55a2c3efc2b62d5764cb1109ef67"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20075,
+              "balance_before": 20135,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ANNIE-CHRISTMAS-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-11720176-cast",
+        "task_id": "11720176-c118-496f-a717-377dbd5ab6fa",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/11720176-c118-496f-a717-377dbd5ab6fa"
+      },
+      "spec_sha256": "416c1d76eaa1daa4debdd22be4575954d55d74a174d6e4162bd574c02fb951cf"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

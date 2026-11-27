@@ -1,0 +1,739 @@
+{
+  "stage": 0,
+  "series_registry": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+  "figures": {
+    "actor": {
+      "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+      "figure_id": "Shakespeare/sidekick/actor",
+      "agent": "A06",
+      "hero": "Shakespeare",
+      "name": "Actor",
+      "role": "sidekick",
+      "instances": 3,
+      "health": 1,
+      "movement": 2,
+      "attack": "melee",
+      "positive_card_banner": {
+        "banner": "Actor",
+        "card_rows": 2,
+        "deck_copies": 5
+      },
+      "distinct_db_avatars": 3,
+      "raw_owner_evidence": {
+        "path": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/shakespeare.json",
+        "sha256": "b71d17d71c55501f6d55b09662fc94ab5035e78a02a135cfd165f7acd871b823",
+        "hero": "Shakespeare",
+        "hasSidekicks": true,
+        "sidekicks": [
+          {
+            "name": "Actor",
+            "startHealth": "1",
+            "move": "2",
+            "attack": "melee"
+          },
+          {
+            "name": "Actor",
+            "startHealth": "1",
+            "move": "2",
+            "attack": "melee"
+          },
+          {
+            "name": "Actor",
+            "startHealth": "1",
+            "move": "2",
+            "attack": "melee"
+          }
+        ]
+      },
+      "ue_mesh_status": "exact named mesh and registration not found",
+      "source": {
+        "selected": {
+          "path": "art/imagegen/limit-burst-20261015/helpers-wave6/actor/design-front.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "оригинальный дизайн проекта из прежнего предложения",
+          "sha256": "973137064a64480113e15b6123dda915f5cfac25f6d71de016db3ac6becd124f"
+        },
+        "archived_attempt": {
+          "path": "art/imagegen/limit-burst-20261015/helpers-wave6/actor/attempt-01.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "архивная копия выбранной генерации",
+          "sha256": "973137064a64480113e15b6123dda915f5cfac25f6d71de016db3ac6becd124f"
+        },
+        "original": {
+          "path": "C:/Users/ren/.codex/generated_images/01a13e40-95ef-74a3-8bd7-d8ef5032352c/exec-ee796fea-aabf-416d-89e4-7c63855ee25f.png",
+          "available_local": true,
+          "sha256": "973137064a64480113e15b6123dda915f5cfac25f6d71de016db3ac6becd124f",
+          "session_id": "01a13e40-95ef-74a3-8bd7-d8ef5032352c"
+        },
+        "tool": "image_gen.imagegen",
+        "attempt": 1,
+        "references": "Owner and Medusa PNGs were opened with view_image before generation; their roles were described in the prompt as cohort/material/quality guidance only. New generation omitted reference parameters; correction used only own attempt 01.",
+        "source_only": true,
+        "independent_acceptance": false,
+        "historical_limits": "Chosen g1 historical top clearance ~2.2% and base bottom ~91%, outside its 6%/90% target. One original body represents three mechanics-equivalent Actors. The raw roster lists three distinct avatar art URLs; the image proposal did not produce three visual variants.",
+        "evidence": [
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/actor/generation-records.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "точная запись исходной генерации",
+            "sha256": "2c31d5b1abb926e3b7230d6bc25206520b059dc8ac848109e48b54efd3fd6da0"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/actor/verification.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "ограничения исторического референса",
+            "sha256": "dffb037f56486bbc6b81af3e6069ccc27763a418a47900c1d0b028fde8cd59ab"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/actor/manifest-sha256.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "контрольные суммы исходного пакета",
+            "sha256": "9f4a8ae4c742fa393919b3e67bac7bea62fa0b73afab598de718b26e083f0ba9"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "подтверждение связи помощника в двух источниках",
+            "sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5"
+          }
+        ],
+        "historical_input_hash_checks": [
+          {
+            "path": "art/imagegen/concept-william-shakespeare-codex/design/william-shakespeare-front.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/concept-william-shakespeare-codex/design/william-shakespeare-front.png",
+            "historical_sha256": "7fa862f1ee8292c64a131da0ebfbf137b6999ffb5807f18db268e1118c16a50f",
+            "current_sha256": "7fa862f1ee8292c64a131da0ebfbf137b6999ffb5807f18db268e1118c16a50f",
+            "result": "match"
+          },
+          {
+            "path": "scraped-data/api/heroes/shakespeare.json",
+            "now": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/shakespeare.json",
+            "historical_sha256": "b71d17d71c55501f6d55b09662fc94ab5035e78a02a135cfd165f7acd871b823",
+            "current_sha256": "b71d17d71c55501f6d55b09662fc94ab5035e78a02a135cfd165f7acd871b823",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "historical_sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5",
+            "current_sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "historical_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "current_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "result": "match"
+          }
+        ]
+      },
+      "art_hub_key": "shakespeare-actor",
+      "series_key": "actor",
+      "checkout_checks": [
+        {
+          "root": "C:/tmp/wt-tabletop-metal-miniatures",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": null,
+          "fighter_registry": [],
+          "asset_packages_scanned": 4216,
+          "named_uassets": []
+        },
+        {
+          "root": "C:/Users/ren/WebstormProjects/unmached/unmached",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": false,
+          "fighter_registry": [],
+          "asset_packages_scanned": 3940,
+          "named_uassets": []
+        }
+      ],
+      "prop_hand": "left",
+      "provisional_1c_side": "left",
+      "generated_design_anchors": "plate-like pleated ruff and soft cap; asymmetric half-mask in own LEFT hand; visible clearance between mask and thigh; broad doublet panels; both heels planted",
+      "art_hub_entry_draft": "actor-registry-entry.json",
+      "asset_card_draft": "ASSET-SHAKESPEARE-ACTOR-001/asset-card.yaml"
+    },
+    "oberon": {
+      "asset_id": "ASSET-OBERON-001",
+      "figure_id": "Titania/sidekick/oberon",
+      "agent": "A06",
+      "hero": "Titania",
+      "name": "Oberon",
+      "role": "sidekick",
+      "instances": 1,
+      "health": 6,
+      "movement": 2,
+      "attack": "melee",
+      "positive_card_banner": {
+        "banner": "Oberon",
+        "card_rows": 2,
+        "deck_copies": 5
+      },
+      "distinct_db_avatars": 1,
+      "raw_owner_evidence": {
+        "path": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/titania.json",
+        "sha256": "f2e163b8264605430f57bf3630b607cdf4ceb3ae643914635e5ad3d74f0b0774",
+        "hero": "Titania",
+        "hasSidekicks": true,
+        "sidekicks": [
+          {
+            "name": "Oberon",
+            "startHealth": "6",
+            "move": "2",
+            "attack": "melee"
+          }
+        ]
+      },
+      "ue_mesh_status": "exact named mesh and registration not found",
+      "source": {
+        "selected": {
+          "path": "art/imagegen/limit-burst-20261015/helpers-wave6/oberon/design-front.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "оригинальный дизайн проекта из прежнего предложения",
+          "sha256": "b7274384401ead5234a16e8ef0387906824fa4dafb96bb9064aec0c76401445c"
+        },
+        "archived_attempt": {
+          "path": "art/imagegen/limit-burst-20261015/helpers-wave6/oberon/attempt-02.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "архивная копия выбранной генерации",
+          "sha256": "b7274384401ead5234a16e8ef0387906824fa4dafb96bb9064aec0c76401445c"
+        },
+        "original": {
+          "path": "C:/Users/ren/.codex/generated_images/01a13e40-95e2-7311-a38a-72467f29649c/exec-5b22f876-410d-4282-b384-a0c0ef99eef7.png",
+          "available_local": true,
+          "sha256": "b7274384401ead5234a16e8ef0387906824fa4dafb96bb9064aec0c76401445c",
+          "session_id": "01a13e40-95e2-7311-a38a-72467f29649c"
+        },
+        "tool": "image_gen.imagegen",
+        "attempt": 2,
+        "references": [
+          {
+            "path": "art/imagegen/concept-titania-codex/design/titania-front.png",
+            "sha256": "4ac3ad11fb814d93035d46d524588a48692430894dc8ecba50fb784e151f561c",
+            "bytes": 2286435,
+            "width": 1086,
+            "height": 1448,
+            "format": "PNG",
+            "mode": "RGB",
+            "role": "Owner: palette, woodland cohort and quality only; not identity or costume copying.",
+            "opened_with_view_image_before_generation": true,
+            "attached_to_initial_generation": false,
+            "initial_generation_use": "Inspected visually; characteristics described in prompt. No reference-image tool argument on new generation."
+          },
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "bytes": 2034907,
+            "width": 1021,
+            "height": 1540,
+            "format": "PNG",
+            "mode": "RGB",
+            "role": "Quality: sculptural material detail and anatomical finish only.",
+            "opened_with_view_image_before_generation": true,
+            "attached_to_initial_generation": false,
+            "initial_generation_use": "Inspected visually; characteristics described in prompt. No reference-image tool argument on new generation."
+          }
+        ],
+        "source_only": true,
+        "independent_acceptance": false,
+        "historical_limits": "Chosen g2 historical top 6.510% and base bottom 86.849%, outside exact 6%/90% target. Staff projects close to the outer coat edge; preserve visible separation and castable grip.",
+        "evidence": [
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/oberon/generation-records.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "точная запись исходной генерации",
+            "sha256": "43efe1eda61e92fab6b71ae7668a0bf9bea6b0f6c7f45bad7536d12eab2ee920"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/oberon/verification.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "ограничения исторического референса",
+            "sha256": "dc3b81c5b9d85b17932a177777f639998f1ec5d26347f6e48ea5eb9df4393d12"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/oberon/manifest-sha256.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "контрольные суммы исходного пакета",
+            "sha256": "93757ab4046d157f45ba3616d2ab3b16dc24fb168ef0c5cc3e9c1d10683d11c4"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "подтверждение связи помощника в двух источниках",
+            "sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5"
+          }
+        ],
+        "historical_input_hash_checks": [
+          {
+            "path": "scraped-data/api/heroes/titania.json",
+            "now": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/titania.json",
+            "historical_sha256": "f2e163b8264605430f57bf3630b607cdf4ceb3ae643914635e5ad3d74f0b0774",
+            "current_sha256": "f2e163b8264605430f57bf3630b607cdf4ceb3ae643914635e5ad3d74f0b0774",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/limit-burst-20261015/helpers-wave6/owner-evidence.json",
+            "historical_sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5",
+            "current_sha256": "114987eaa22c911f9ebd4618cd9cc18c78c124e812303f9a678becddb1666dc5",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/concept-titania-codex/design/titania-front.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/concept-titania-codex/design/titania-front.png",
+            "historical_sha256": "4ac3ad11fb814d93035d46d524588a48692430894dc8ecba50fb784e151f561c",
+            "current_sha256": "4ac3ad11fb814d93035d46d524588a48692430894dc8ecba50fb784e151f561c",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "historical_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "current_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "result": "match"
+          }
+        ]
+      },
+      "art_hub_key": "oberon",
+      "series_key": "oberon",
+      "checkout_checks": [
+        {
+          "root": "C:/tmp/wt-tabletop-metal-miniatures",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": null,
+          "fighter_registry": [],
+          "asset_packages_scanned": 4216,
+          "named_uassets": []
+        },
+        {
+          "root": "C:/Users/ren/WebstormProjects/unmached/unmached",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": false,
+          "fighter_registry": [],
+          "asset_packages_scanned": 3940,
+          "named_uassets": []
+        }
+      ],
+      "prop_hand": "right",
+      "provisional_1c_side": "right",
+      "generated_design_anchors": "branch coronet and pointed ears; segmented coat tails and low leaf relief; robust single staff in own RIGHT hand; both boot soles on base",
+      "art_hub_entry_draft": "oberon-registry-entry.json",
+      "asset_card_draft": "ASSET-OBERON-001/asset-card.yaml"
+    },
+    "charlie": {
+      "asset_id": "ASSET-CHARLIE-001",
+      "figure_id": "Annie Christmas/sidekick/charlie",
+      "agent": "A07",
+      "hero": "Annie Christmas",
+      "name": "Charlie",
+      "role": "sidekick",
+      "instances": 1,
+      "health": 8,
+      "movement": 2,
+      "attack": "range",
+      "positive_card_banner": {
+        "banner": "Charlie",
+        "card_rows": 2,
+        "deck_copies": 4
+      },
+      "distinct_db_avatars": 1,
+      "raw_owner_evidence": {
+        "path": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/annie-christmas.json",
+        "sha256": "4b6eda1e1b15a12099609b7771a2322a8662ad829228432a9e5c841235fe2c15",
+        "hero": "Annie Christmas",
+        "hasSidekicks": true,
+        "sidekicks": [
+          {
+            "name": "Charlie",
+            "startHealth": "8",
+            "move": "2",
+            "attack": "range"
+          }
+        ]
+      },
+      "ue_mesh_status": "exact named mesh and registration not found",
+      "source": {
+        "selected": {
+          "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/design/charlie-front.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "оригинальный дизайн проекта из прежнего предложения",
+          "sha256": "b5ffe9d3f2485dc062ffad80a79af1f40f429c81fd2f2f5ec9f0a18f0d6b6da6"
+        },
+        "archived_attempt": {
+          "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/concepts/charlie-design-front-g2.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "архивная копия выбранной генерации",
+          "sha256": "b5ffe9d3f2485dc062ffad80a79af1f40f429c81fd2f2f5ec9f0a18f0d6b6da6"
+        },
+        "original": {
+          "path": "C:/Users/ren/.codex/generated_images/01a13e0e-695c-71e2-9124-c660b061b646/exec-e6a37c85-c536-4fbc-afa5-914082d4c55a.png",
+          "available_local": true,
+          "sha256": "b5ffe9d3f2485dc062ffad80a79af1f40f429c81fd2f2f5ec9f0a18f0d6b6da6",
+          "session_id": "01a13e0e-695c-71e2-9124-c660b061b646"
+        },
+        "tool": "image_gen.imagegen",
+        "attempt": 2,
+        "references": [
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "role": "craftsmanship only"
+          }
+        ],
+        "source_only": true,
+        "independent_acceptance": false,
+        "historical_limits": "Chosen g2 historical auto-checks 12 PASS, 1 WARN (view.frame_top at 2.555%), 0 FAIL. The exact period pistol and costume are proposed visual interpretations of the range role.",
+        "evidence": [
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/generation-records.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "точная запись исходной генерации",
+            "sha256": "a2167e9661d840074acdfdf43a70d3456d6105a96119b171bcd18c6b461d4fa3"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/verification.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "ограничения исторического референса",
+            "sha256": "80ef5794f3e66579596573269499c5e828e103601dd777634aa9661032182e89"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/manifest-sha256.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "контрольные суммы исходного пакета",
+            "sha256": "ac1ce729ce2f7b3d9cffb18374af2c39901d43344fff43234dd5332a2acd21ce"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/provenance.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "происхождение исходника и игровая связь",
+            "sha256": "96fd614ade70cde00a982c880937a2c9d9a29f721e7288be748a56e78deef5d8"
+          }
+        ],
+        "historical_input_hash_checks": [
+          {
+            "path": "scraped-data/api/heroes/annie-christmas.json",
+            "now": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/annie-christmas.json",
+            "historical_sha256": "4b6eda1e1b15a12099609b7771a2322a8662ad829228432a9e5c841235fe2c15",
+            "current_sha256": "4b6eda1e1b15a12099609b7771a2322a8662ad829228432a9e5c841235fe2c15",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "historical_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "current_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/concept-annie-christmas-codex/design/annie-christmas-front.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/concept-annie-christmas-codex/design/annie-christmas-front.png",
+            "historical_sha256": "1603474c0bd42190d4b95e4b56ea9b20884001571445f1e2b33a2bd2ccbc1580",
+            "current_sha256": "1603474c0bd42190d4b95e4b56ea9b20884001571445f1e2b33a2bd2ccbc1580",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes-wave2/live-roster-evidence.json",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/limit-burst-20261015/heroes-wave2/live-roster-evidence.json",
+            "historical_sha256": "b44f58b18eda79b5c8223f108e50a54561a2be22009b782c37166b04e7cdcef8",
+            "current_sha256": "b44f58b18eda79b5c8223f108e50a54561a2be22009b782c37166b04e7cdcef8",
+            "result": "match"
+          },
+          {
+            "path": "backend/src/games/services/game-initialization.service.ts",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/backend/src/games/services/game-initialization.service.ts",
+            "historical_sha256": "ef630298e985892fe3612d191cb32f2309a188c43d26daa0afea74d418c0557e",
+            "current_sha256": "7f8ece4a42979bb9b82d02061b3dff7090a644016e3252928b030f0bdc77d718",
+            "result": "drift"
+          },
+          {
+            "path": "docs/art-pipeline/hero-links.json",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/docs/art-pipeline/hero-links.json",
+            "historical_sha256": "118972f5ee9bfdf746f6606964d77a99056054f4879ffb35e36230dcf5222319",
+            "current_sha256": "c53842ef5496e9ec22b8ac417e1b04e1e80b784c27c50331448f10ae89bb6953",
+            "result": "drift"
+          }
+        ]
+      },
+      "art_hub_key": "charlie",
+      "series_key": "charlie",
+      "checkout_checks": [
+        {
+          "root": "C:/tmp/wt-tabletop-metal-miniatures",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": null,
+          "fighter_registry": [],
+          "asset_packages_scanned": 4216,
+          "named_uassets": []
+        },
+        {
+          "root": "C:/Users/ren/WebstormProjects/unmached/unmached",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": false,
+          "fighter_registry": [],
+          "asset_packages_scanned": 3940,
+          "named_uassets": []
+        }
+      ],
+      "prop_hand": "right",
+      "provisional_1c_side": "left",
+      "generated_design_anchors": "deck cap, waistcoat and neckerchief as broad relief; one compact period pistol in own RIGHT hand; open empty left hand; two deck boots on base",
+      "art_hub_entry_draft": "charlie-registry-entry.json",
+      "asset_card_draft": "ASSET-CHARLIE-001/asset-card.yaml"
+    },
+    "daisy": {
+      "asset_id": "ASSET-DAISY-001",
+      "figure_id": "Dr. Jill Trent/sidekick/daisy",
+      "agent": "A07",
+      "hero": "Dr. Jill Trent",
+      "name": "Daisy",
+      "role": "sidekick",
+      "instances": 1,
+      "health": 6,
+      "movement": 2,
+      "attack": "melee",
+      "positive_card_banner": {
+        "banner": "Daisy",
+        "card_rows": 3,
+        "deck_copies": 6
+      },
+      "distinct_db_avatars": 1,
+      "raw_owner_evidence": {
+        "path": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/dr-jill-trent.json",
+        "sha256": "699e1c780429b956ea734b0160e4fc5718d97cbf5be3498ab911c7a7211ab2de",
+        "hero": "Dr. Jill Trent",
+        "hasSidekicks": true,
+        "sidekicks": [
+          {
+            "name": "Daisy",
+            "startHealth": "6",
+            "move": "2",
+            "attack": "melee"
+          }
+        ]
+      },
+      "ue_mesh_status": "exact named mesh and registration not found",
+      "source": {
+        "selected": {
+          "path": "art/imagegen/limit-burst-20261015/heroes/daisy/design/daisy-front.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "оригинальный дизайн проекта из прежнего предложения",
+          "sha256": "56c4cadf49fd0ac57ffa337d5f3ad1810917fb4fc6fdfc5216a073c537ae1236"
+        },
+        "archived_attempt": {
+          "path": "art/imagegen/limit-burst-20261015/heroes/daisy/concepts/daisy-design-front-g2.png",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "role": "архивная копия выбранной генерации",
+          "sha256": "56c4cadf49fd0ac57ffa337d5f3ad1810917fb4fc6fdfc5216a073c537ae1236"
+        },
+        "original": {
+          "path": "C:/Users/ren/.codex/generated_images/01a13e0e-695c-71e2-9124-c660b061b646/exec-a7c8b630-3bd4-4540-9507-abee1b8bec37.png",
+          "available_local": true,
+          "sha256": "56c4cadf49fd0ac57ffa337d5f3ad1810917fb4fc6fdfc5216a073c537ae1236",
+          "session_id": "01a13e0e-695c-71e2-9124-c660b061b646"
+        },
+        "tool": "image_gen.imagegen",
+        "attempt": 2,
+        "references": [
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "role": "craftsmanship only"
+          }
+        ],
+        "source_only": true,
+        "independent_acceptance": false,
+        "historical_limits": "Chosen g2 historical auto-checks 11 PASS, 2 WARN (view.frame_top at 3.315% and view.single_component), 0 FAIL. A thin base top edge remains visible. Raw Golden Bat filler mentions the same helper name; see conflict in the audit.",
+        "evidence": [
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes/daisy/generation-records.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "точная запись исходной генерации",
+            "sha256": "f181b7c6f0ca20374fba99438140e6d801fd3ebbb086b72db442520d987972c9"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes/daisy/verification.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "ограничения исторического референса",
+            "sha256": "6f12138d8bb7e5f58d803a79cad02b8705093704e7632fa84d9d63ac7d0834f7"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes/daisy/manifest-sha256.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "контрольные суммы исходного пакета",
+            "sha256": "afe855ba3ef302176cc9cff9fab39bf450bf157221b88bb160456e9184bfd0c5"
+          },
+          {
+            "path": "art/imagegen/limit-burst-20261015/heroes/daisy/provenance.json",
+            "root": "repo",
+            "kind": "file",
+            "expect": "exists",
+            "role": "происхождение исходника и игровая связь",
+            "sha256": "db0e69745a0bb2fc19e60909c2724f0f6d410bbca87d1918b87325178b486b76"
+          }
+        ],
+        "historical_input_hash_checks": [
+          {
+            "path": "scraped-data/api/heroes/dr-jill-trent.json",
+            "now": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/dr-jill-trent.json",
+            "historical_sha256": "699e1c780429b956ea734b0160e4fc5718d97cbf5be3498ab911c7a7211ab2de",
+            "current_sha256": "699e1c780429b956ea734b0160e4fc5718d97cbf5be3498ab911c7a7211ab2de",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+            "historical_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "current_sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9",
+            "result": "match"
+          },
+          {
+            "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/asset-card.yaml",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/asset-card.yaml",
+            "historical_sha256": "66ba83122098e7a82beb302ab8f46ccd904277b192a6e9a75c36bff0c8d2e3d5",
+            "current_sha256": "66ba83122098e7a82beb302ab8f46ccd904277b192a6e9a75c36bff0c8d2e3d5",
+            "result": "match"
+          },
+          {
+            "path": "art/imagegen/concept-dr-jill-trent-codex/design/dr-jill-trent-front.png",
+            "now": "C:/tmp/wt-tabletop-metal-miniatures/art/imagegen/concept-dr-jill-trent-codex/design/dr-jill-trent-front.png",
+            "historical_sha256": "0ef8501737ef3d7c33938bf8905f05f20101cb481213e78b0002cf396eb47883",
+            "current_sha256": "0ef8501737ef3d7c33938bf8905f05f20101cb481213e78b0002cf396eb47883",
+            "result": "match"
+          }
+        ]
+      },
+      "art_hub_key": "daisy",
+      "series_key": "daisy",
+      "checkout_checks": [
+        {
+          "root": "C:/tmp/wt-tabletop-metal-miniatures",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": null,
+          "fighter_registry": [],
+          "asset_packages_scanned": 4216,
+          "named_uassets": []
+        },
+        {
+          "root": "C:/Users/ren/WebstormProjects/unmached/unmached",
+          "registry": [],
+          "hero_links": [],
+          "asset_card_directories": [],
+          "snapshot_exact_id_or_key": false,
+          "fighter_registry": [],
+          "asset_packages_scanned": 3940,
+          "named_uassets": []
+        }
+      ],
+      "prop_hand": "right",
+      "provisional_1c_side": "left",
+      "generated_design_anchors": "bob and headband; bib overalls and large strap buckles; one open-jaw wrench in own RIGHT hand; visible wrench-to-thigh gap; two planted work boots",
+      "art_hub_entry_draft": "daisy-registry-entry.json",
+      "asset_card_draft": "ASSET-DAISY-001/asset-card.yaml"
+    }
+  },
+  "conflicts": {
+    "golden_bat_daisy": {
+      "raw": {
+        "path": "C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/api/heroes/golden-bat.json",
+        "sha256": "f5ab290404928f2a70ecc8586e2140747dd16b74a0b98f3431125a7e19104b20",
+        "hero": "Golden Bat",
+        "hasSidekicks": false,
+        "sidekicks": [
+          {
+            "name": "Daisy",
+            "startHealth": "6",
+            "move": "2",
+            "attack": "melee"
+          }
+        ]
+      },
+      "db": {
+        "hero": "Golden Bat",
+        "hero_id": "cmq7d7axw00juwi747premj1s",
+        "sidekicks": [
+          {
+            "name": "Daisy",
+            "health": "6",
+            "movement": "2",
+            "attackType": "melee"
+          }
+        ],
+        "hasSidekick": false,
+        "sidekickCount": 1,
+        "positive_card_banners": [
+          {
+            "banner": "Golden Bat",
+            "card_rows": 12,
+            "deck_copies": 30
+          }
+        ],
+        "distinct_nonnull_avatars": 0
+      },
+      "series_decision": "старая строка данных, у Daisy один ассет и владелец Dr. Jill Trent",
+      "runtime_limit": "parseSidekicks filters only Unknown when hasSidekick is false; a named stale entry can still be instantiated.",
+      "runtime_code": "backend/src/games/services/game-initialization.service.ts:720"
+    },
+    "actor_three_source_avatars": "Mechanics and gameplay names match across three rows. The three DB avatar URLs differ, and the project has one original proposal. One shared mesh, three instances, aligned to the current series design."
+  }
+}

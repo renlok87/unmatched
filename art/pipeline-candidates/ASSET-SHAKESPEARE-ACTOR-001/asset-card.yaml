@@ -1,0 +1,54 @@
+# Stage 0 intake for the tabletop metal miniature series.
+ASSET_ID: ASSET-SHAKESPEARE-ACTOR-001
+CONTENT_KEY: actor
+KEY: ShakespeareActor
+CHARACTER: ShakespeareActor
+FIGHTER_NAME: "Actor"
+FIGHTER_NAME_RU: "Актёр"
+HERO_SLUG: shakespeare
+OWNER_HERO_SLUG: null
+ROLE: hero
+GAME_ROLE: sidekick
+ANATOMY: humanoid
+GAME_HERO: "Shakespeare"
+GAME_FIGURE: "Actor"
+GAME_INSTANCES: 3
+WEAPON_HAND: none
+WEAPON_BONE: null
+WEAPON_SOCKET_BONE: null
+FIGURE_HEIGHT_M: 0.45
+FIGURE_BOUNDS_TOP_M: null
+FIGURE_HEIGHT_RANGE_M: [0.40, 0.48]
+POLY_BUDGET: {figure_tris_max: 45000, base_tris_max: 2500}
+SIDE_VIEW: left
+SIDE_VIEW_DECISION: "Provisional intake slot. Confirm the native profile and prop grip from 1b orthos."
+DESCRIPTION_EN: "An original adult Elizabethan theatre player with cap, curled hair, broad pleated ruff, fitted doublet, hose and soft shoes. Left hand carries one plain half-mask at the hip and clear of the thigh. Right hand is empty. Stage-ready stance with two planted shoes."
+ANCHORS_EN: "plate-like pleated ruff and soft cap; asymmetric half-mask in own LEFT hand; visible clearance between mask and thigh; broad doublet panels; both heels planted"
+PALETTE:
+  main:
+    - {name: satin silver, hex: "#B7B6B3"}
+  accent: null
+QUALITY_REFERENCE:
+  - art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png
+  - art/imagegen/concept-merlin-codex/design/merlin-front.png
+SOURCE_DESIGN:
+  path: art/imagegen/limit-burst-20261015/helpers-wave6/actor/design-front.png
+  sha256: 973137064a64480113e15b6123dda915f5cfac25f6d71de016db3ac6becd124f
+  status: historical original design reference
+ASSET_DIR: art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001
+NOTES: "Chosen g1 historical top clearance ~2.2% and base bottom ~91%, outside its 6%/90% target. One original body represents three mechanics-equivalent Actors. The raw roster lists three distinct avatar art URLs; the image proposal did not produce three visual variants."
+
+CONCEPT_DIR: art/imagegen/concept-actor-codex
+VISUAL_CARD_ID: AN-172
+ACCEPTOR_PROFILE: "Codex independent"
+UE_NAMES:
+  stage: TabletopMetal
+  skeletal_mesh: SK_ShakespeareActor_TabletopMetal
+  base: SM_ShakespeareActor_TabletopMetal_Base
+CLIP_PREFIX: "ACTR"
+CREDITS:
+  ledger: docs/game-design/visual/credits-ledger.json
+  tripo_limit: "See the project credit ledger and current Studio balance."
+  planned: "No generation at intake. Draft and H2 require the corresponding concept acceptance."
+decided_by: "2026-11-27 tabletop metal miniature series. Intake links verified against the live roster. Concept side slot is provisional."
+REGISTRY_VALIDATION: "Stage 0 retained 5 pre-existing errors unrelated to these helpers."

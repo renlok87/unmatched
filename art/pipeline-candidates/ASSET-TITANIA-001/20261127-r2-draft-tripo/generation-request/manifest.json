@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-0ea44a63-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "sha256": "b593f18326fc4d4cc1756f5b780b8fbf7e0ed8e951ea750096fcc7468168ba11"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+          "sha256": "4773d8bbf93e0d2993b57bcb2653810ef29a296d43c1fe7957894afcdca558ad"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "4c3929ce2debc2bf5584c89fe5b4cc9ae00c15a868b0ce5984fd3d7887e77804"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45889320,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/source/titania-draft-tripo-0ea44a63.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "47f79bdf4348174e0548d3b69f7e803ec9ee664ad24d435fff3caf8946c1337f",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1912122
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1912122
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-titania-tabletop-metal-r2-codex/design/titania-front.png",
+          "present": true,
+          "sha256": "c4175866490e7efd49c32826ffbe63922272202335ecb45710269191d4a816b0",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:54:41+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-TITANIA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+          "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1912122
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45889320,
+            "expected_sha256": "47f79bdf4348174e0548d3b69f7e803ec9ee664ad24d435fff3caf8946c1337f",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/source/titania-draft-tripo-0ea44a63.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-titania-tabletop-metal-r2-codex/prompts/titania-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/generation-request/generation-requests/1f9cf7b510ab1252.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": null,
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "Observed Studio settings: H3.1 private, single Front, Parts and 8K off. Output and topology dropdown selections were not separately recorded. Export primitives are triangles.",
+            "texture_8k": false,
+            "topology": null
+          },
+          "slot_note": "Front only from the accepted Titania r2 silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-titania-tabletop-metal-r2-codex/design/titania-front.png",
+              "sha256": "c4175866490e7efd49c32826ffbe63922272202335ecb45710269191d4a816b0"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Local raw draft. Recover with the task_url and verify the recorded SHA-256.",
+        "iteration": "Stage 1b r2 silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20135,
+              "balance_before": 20165,
+              "observed_debit": 30,
+              "quoted": null,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-TITANIA-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-0ea44a63-draft",
+        "task_id": "0ea44a63-61c2-446e-a91d-1634fb4ff916",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/0ea44a63-61c2-446e-a91d-1634fb4ff916"
+      },
+      "spec_sha256": "7480bade1f6cbb60e2d9459325a6b5536a70a1ef612335e711cc337674a8c0e8"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-133d2c86-cast",
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "service": "tripo-studio",
+  "task_id": "133d2c86-dd96-4b0e-ac81-5fce15f442c3",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/133d2c86-dd96-4b0e-ac81-5fce15f442c3",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-front.png",
+        "sha256": "b6ce8ade79247150737bb6abf25bd14f2a5a0a7f6972c5c683f5aa18eeefc42c"
+      },
+      "left": {
+        "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-side.png",
+        "sha256": "c4614032cd1899f2f24179edce50410d3a8bdccc34aa58c57740fb1d12c8b534"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/dr-jill-trent-back.png",
+        "sha256": "4bff1457527a4f8bf5733fc8f6829ae3edd6a82a412344f3e04f325f2ec999a2"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-h2-tripo/generation-request/generation-requests/6066cd3afed31151.json",
+    "concept_prompts": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20015,
+        "balance_after": 19955
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-h2-tripo/source/dr-jill-trent-h2-tripo-133d2c86-parts15.glb",
+      "expected_sha256": "e3fe8411a71e03ff36b3543dfee50aeb91188cea807eaddbc0713e1c6c040c7e",
+      "expected_bytes": 47034900,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 15,
+      "glb_triangles": 1954328,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

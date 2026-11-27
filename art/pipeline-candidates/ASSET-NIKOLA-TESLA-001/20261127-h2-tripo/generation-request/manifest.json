@@ -30,7 +30,215 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-930b120b-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "e0af599f666819a2d024a4f2ba82b8636eb8eb57afa9541af780f121a6d02b16"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "b450a777fb40037c26e53443f32b82c43048a7561e7ae918d24179946f62fca7"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "1de68aff971416431820b0ae78fa7fb8bd27a9488c59d899404ee6a34c5136ea"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47642664,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/source/nikola-tesla-h2-tripo-930b120b-parts11.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "127d365e52aaa4423ced11d800edfea21d5ad4c56e38fcd9da203d935c7f9aa4",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 11,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 714075
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 76403
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 233555
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 179338
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 163614
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 163206
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 134897
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 130353
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 94475
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 43742
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 45182
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1978840
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-back.png",
+          "present": true,
+          "sha256": "2a069a273540bf5a2bf4b34dffd8d32fd523aada4bea3bd7787c634a56b08c92",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-front.png",
+          "present": true,
+          "sha256": "a45b8089af5c869c1fd236cc570eccb0eec3cd036be9e4bcca1cdf79635d2eb3",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-side.png",
+          "present": true,
+          "sha256": "123c6469b1f4ac0c5da7501ffc23aea3da079c713cc3c2c45acb37011b61e3e9",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:55:58+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-NIKOLA-TESLA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 11,
+            "glb_skins": 0,
+            "glb_triangles": 1978840
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47642664,
+            "expected_sha256": "127d365e52aaa4423ced11d800edfea21d5ad4c56e38fcd9da203d935c7f9aa4",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/source/nikola-tesla-h2-tripo-930b120b-parts11.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/generation-request/generation-requests/f4fe5a3882722eac.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-back.png",
+              "sha256": "2a069a273540bf5a2bf4b34dffd8d32fd523aada4bea3bd7787c634a56b08c92"
+            },
+            "front": {
+              "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-front.png",
+              "sha256": "a45b8089af5c869c1fd236cc570eccb0eec3cd036be9e4bcca1cdf79635d2eb3"
+            },
+            "left": {
+              "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/nikola-tesla-side.png",
+              "sha256": "123c6469b1f4ac0c5da7501ffc23aea3da079c713cc3c2c45acb37011b61e3e9"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20015,
+              "balance_before": 20075,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-NIKOLA-TESLA-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-930b120b-cast",
+        "task_id": "930b120b-46ad-48ea-bb16-68223ab77233",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/930b120b-46ad-48ea-bb16-68223ab77233"
+      },
+      "spec_sha256": "3cd78181a4bf2af6b713aa4de6a5255501469e63b90a66a0801a3a644b03f920"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
