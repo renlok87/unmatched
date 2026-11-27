@@ -1,0 +1,210 @@
+{
+  "scope": "Yennenga Archer exact stage 1b original draft. Static geometry and reversible deformation proof. No mesh exported, formal visual acceptance, production geometry, or primary game changes.",
+  "source": {
+    "path": "C:\\tmp\\wt-tabletop-metal-miniatures\\art\\pipeline-candidates\\ASSET-YENNENGA-ARCHER-001\\20261127-draft-tripo\\source\\yennenga-archer-draft-tripo-30ac6aaf.glb",
+    "sha256": "1c5e677546fd80205a5f68db575c2c495e45db2ec5146e16c39948909dc7d0d2",
+    "geometryArray": "C:\\tmp\\tabletop-archer-geometry-20261128\\geometry.npz",
+    "geometryArraySha256": "918ffc0569094447a1474082124ed2b788d401e1dbe80ed8cb66c71b8e3d193f",
+    "importReport": "C:\\tmp\\tabletop-archer-geometry-20261128\\blender-readback.json",
+    "coordinateAxes": "+X figure left, -Y figure front, +Z up. Draft model normalized to 1 metre height."
+  },
+  "original": {
+    "physicalLimbTipExtremaM": [
+      [
+        0.21349960565567017,
+        -0.036399029195308685,
+        0.15445050597190857
+      ],
+      [
+        0.22269678115844727,
+        -0.03566243499517441,
+        0.9968511462211609
+      ]
+    ],
+    "retainedStringSocketCentresM": [
+      [
+        0.18889988673993446,
+        -0.014087378589834209,
+        0.20401
+      ],
+      [
+        0.19077893987845593,
+        -0.013498451992574842,
+        0.95001
+      ]
+    ],
+    "socketSectionInteriorDepthM": [
+      0.00686662809481454,
+      0.006728509840084603
+    ],
+    "fitIsolatedSectionCount": 160,
+    "maxIsolatedSectionMidpointDeviationM": 0.0001507160018599797,
+    "medianIsolatedContourRadiusFromAxisAlignedBoundsM": 0.004772098824510937,
+    "maxIsolatedContourRadiusFromAxisAlignedBoundsM": 0.004795390898498095,
+    "diagnosticZ": 0.56958,
+    "fixedEndpointsStraightChordAtDiagnosticZXYM": [
+      0.1898206983429496,
+      -0.013798780873801894
+    ],
+    "fixedEndpointsChordInsideRawWeldedForearmSectionByM": 0.01110130291119822,
+    "proof": "The ends define one straight chord. The chord would require cutting through the raw welded forearm at the original positions. The pre-fusion forearm is not separately represented in the GLB.",
+    "fixedZAnchorChangeLeverArm": {
+      "lowerWeight": 0.5099597855227882,
+      "upperWeight": 0.49004021447721174,
+      "minWeightedHorizontalDisplacementToClearRawMeshForThisSectionM": 0.01635130291119822,
+      "minLowerOnlyHorizontalDisplacementForThisSectionM": 0.032063906557721185,
+      "minUpperOnlyHorizontalDisplacementForThisSectionM": 0.03336726747751148,
+      "interpretation": "Conservative necessary bound from signed distance against the retained RAW welded silhouette at this one plane, for a tube of the recorded radius. It is not a smallest-edit solution and it does not assume access to a clean pre-fusion forearm."
+    }
+  },
+  "sketch": {
+    "angleDeg": -21,
+    "pivotM": [
+      0.237,
+      -0.059,
+      0.572
+    ],
+    "deformation": "Roll the two connected free bow limbs around the vertical through the center of the held shaft. The roll is zero through the entire held zone and ramps smoothly to the full roll, resuming the same rigid rotation across both nocks. String is a straight cylinder between the two moved original sockets.",
+    "fullRollAtOrBelowZM": 0.305,
+    "fullRollAtOrAboveZM": 0.813,
+    "intactGripRangeZM": [
+      0.52,
+      0.62
+    ],
+    "protectedGripRangeVertexCount": 177439,
+    "protectedPedestalAndFootVertexCountBelow15PercentHeight": 147818,
+    "wholeModelZCoordinatesIdentical": true,
+    "unchangedCoordinateCount": 933688,
+    "maxMovedVertexDisplacementM": 0.02687149482384609,
+    "newStringSocketCentresM": [
+      [
+        0.20818991979156976,
+        0.00016708321311632857,
+        0.20401
+      ],
+      [
+        0.2101552194391341,
+        4.3501136622672854e-05,
+        0.95001
+      ]
+    ],
+    "socketDisplacementVectorsM": [
+      [
+        0.01929003305163529,
+        0.014254461802950537,
+        0.0
+      ],
+      [
+        0.019376279560678167,
+        0.013541953129197514,
+        0.0
+      ]
+    ],
+    "socketDisplacementLengthsM": [
+      0.023985309179265498,
+      0.023639473432522495
+    ],
+    "candidateStringRadiusM": 0.00525,
+    "candidateStringLengthM": 0.7460025989735118,
+    "sourceClipComponents": {
+      "lower": {
+        "seedVertex": 902232,
+        "seedPositionM": [
+          0.21349960565567017,
+          -0.036399029195308685,
+          0.15445050597190857
+        ],
+        "size": 29607,
+        "clippedGraphComponentCount": 3,
+        "minM": [
+          0.17784878611564636,
+          -0.08809816092252731,
+          0.15445050597190857
+        ],
+        "maxM": [
+          0.27044427394866943,
+          -0.006634318269789219,
+          0.5199941396713257
+        ]
+      },
+      "upper": {
+        "seedVertex": 937375,
+        "seedPositionM": [
+          0.22269678115844727,
+          -0.03566243499517441,
+          0.9968511462211609
+        ],
+        "size": 31674,
+        "clippedGraphComponentCount": 3,
+        "minM": [
+          0.1823226511478424,
+          -0.09370998293161392,
+          0.6200078129768372
+        ],
+        "maxM": [
+          0.28303974866867065,
+          -0.004496229812502861,
+          0.9968511462211609
+        ]
+      }
+    },
+    "existingFreeStringFacesOmittedInCollisionProxy": 7328,
+    "attachmentRegionsZM": [
+      [
+        0.20401,
+        0.237
+      ],
+      [
+        0.912,
+        0.95001
+      ]
+    ],
+    "remainingWork": "Excise the old thin string, heal the small forearm weld patch along its outer contour, and join and cap the new straight string at both original limb sockets after the distal roll. For a new clean source copy, retain the measured grip, place both nocks and route the string in the verified corridor before retopology."
+  },
+  "probe": {
+    "distanceDefinition": "Exact Euclidean distance from each sampled axis point to the clipped set of actual triangle primitives, checked against the full surrounding mesh. One half of maximum sample spacing is subtracted as a 1-Lipschitz geometric bound between samples.",
+    "heldZoneAgainstUntouchedOriginal": {
+      "sampleCount": 418,
+      "measuredCenterlineClosestM": 0.010420788259842054,
+      "centerlineCertifiedLowerBoundM": 0.010296087585593394,
+      "maxSampleSpacingM": 0.0002494013484973211,
+      "closestProbeCenterM": [
+        0.20914525851931803,
+        0.00010700955265632887,
+        0.5666430935251798
+      ],
+      "capDistanceM": 0.04
+    },
+    "testedEntireCandidateAxisSamples": 2986,
+    "sampleSpacingM": 0.00024991711858407794,
+    "certifiedOpenFreeSpanZM": [
+      0.237,
+      0.912
+    ],
+    "measuredOpenSpanMinCentrelineDistanceM": 0.005424080011333656,
+    "closestOpenSpanProbeCenterM": [
+      0.2100551438791911,
+      4.9794093281646274e-05,
+      0.912022730318258
+    ],
+    "continuousOpenSpanCenterlineDistanceLowerBoundM": 0.005299121452041617,
+    "continuousOpenSpanStringSurfaceGapLowerBoundM": 4.912145204161687e-05,
+    "sampleRegionsWhereUnprovenOrExpectedAttachmentContactZM": [
+      [
+        0.20401,
+        0.2362491959798995
+      ],
+      [
+        0.9122726465661642,
+        0.95001
+      ]
+    ],
+    "limbVersusOriginalCharacterMinimumAabbXSeparationOutsideGripZoneM": 0.05773898455227053,
+    "limbGapScope": "This additional test applies to bins in which both fully displaced limb triangles and fully fixed character triangles exist, outside the intact grip and its immediate transitions. Main string clearance includes mixed triangles too.",
+    "rawSampleArray": "C:\\tmp\\tabletop-archer-string-repair-20261128\\clearance-samples.npz"
+  },
+  "reproduction": [
+    "Run python C:/tmp/tabletop-archer-string-repair-20261128/verify_3d.py to rebuild the proxy and sample triangle distances.",
+    "Then run python C:/tmp/tabletop-archer-string-repair-20261128/finalize_proof.py."
+  ]
+}
