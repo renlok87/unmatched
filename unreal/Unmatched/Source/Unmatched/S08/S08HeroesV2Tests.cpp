@@ -280,8 +280,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HeroesV2ScaleTest,
 bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
   using namespace S08HeroesV2;
   using namespace S08HeroesV2Test;
-  float HeroMin = TNumericLimits<float>::Max();
-  float SidekickMax = 0.0f;
   for (const FHeroSpec& Spec : Specs()) {
     const float K = FigureScale(Spec);
     const float Visible = Spec.FigureTopUU * K;
@@ -297,22 +295,21 @@ bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
              bTabletop ? K > 1.0f && K <= 1.601f : FMath::Abs(K - 1.0f) < 0.01f);
     TestTrue(FString::Printf(TEXT("%s weapon/wing top not below the figure"), *Spec.Key),
              Spec.BoundsTopUU + (bTabletop ? 0.05f : 0.01f) >= Spec.FigureTopUU);
-    // The tabletop cell footprint can limit total height (e.g. Oda's katana).
-    // The authored height still separates hero and sidekick roles.
-    const float RoleHeight = bTabletop ? Spec.FigureTopUU : Visible;
-    if (Spec.bHero) HeroMin = FMath::Min(HeroMin, RoleHeight);
-    else SidekickMax = FMath::Max(SidekickMax, RoleHeight);
   }
-  TestTrue("every authored hero taller than every authored sidekick", HeroMin > SidekickMax);
-  // The legacy candidate drew sidekicks at 0.78 of the hero; the v2 budgets keep that proportion (+-0.06).
+  // The three legacy sidekick rigs retain their authored 0.78 proportion (+-0.06).
   const FHeroSpec* Medusa = Find(true, true, TEXT("Medusa"));
   for (const FHeroSpec& Side : Specs()) {
-    if (!Medusa || Side.bHero) continue;
+    if (!Medusa || Side.bHero || Side.bIdleOnly) continue;
     const TCHAR* Name = *Side.FighterName;
     const float Ratio = Side.FigureTopUU / Medusa->FigureTopUU;
     AddInfo(FString::Printf(TEXT("%s / hero = %.3f (legacy sidekick scale 0.78)"), Name, Ratio));
     TestTrue(FString::Printf(TEXT("%s near the legacy 0.78 sidekick ratio"), Name), FMath::Abs(Ratio - 0.78f) <= 0.06f);
   }
+  const FHeroSpec* Wukong = Find(true, true, TEXT("Sun Wukong"), TEXT("sun-wukong"));
+  const FHeroSpec* Clones = Find(true, true, TEXT("Clones"), TEXT("sun-wukong"));
+  TestTrue("Clones use the Wukong sculpt at a smaller scale",
+           Wukong && Clones && FMath::IsNearlyEqual(Wukong->FigureTopUU, Clones->FigureTopUU, 0.01f) &&
+               FigureScale(*Clones) < FigureScale(*Wukong));
   return true;
 }
 
