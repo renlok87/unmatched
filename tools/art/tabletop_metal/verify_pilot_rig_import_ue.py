@@ -51,6 +51,21 @@ def path_record(repo, body_path, body_sha, base_path, contract, parents, triangl
     }
 
 
+def with_published_bounds(spec, published):
+    center, half_size = published["bodyBoundsUU"]["center"], published["bodyBoundsUU"]["halfSize"]
+    return {
+        **spec,
+        "publishedBounds": {
+            "bodyBoundsUU": {
+                "minimum": [c - h for c, h in zip(center, half_size)],
+                "maximum": [c + h for c, h in zip(center, half_size)],
+            },
+            "pedestalBoundsUU": published["pedestalBoundsUU"],
+        },
+        "contactPointToleranceUU": 0.001,
+    }
+
+
 def sources(repo):
     genesis = repo / "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe"
     genie = read_json(genesis / "rig-probe.json")
@@ -73,22 +88,25 @@ def sources(repo):
     if len(chupacabra["boneParents"]) != 19 or chupacabra["mesh"]["triangles"] != 45_000:
         raise RuntimeError("Chupacabra probe must have 19 bones and 45,000 triangles.")
     published = read_json(chupacabra_batch / "ue-source-cast-verify.json")["figures"]["Chupacabra"]
-    published_body_bounds = published["bodyBoundsUU"]
-    center, half_size = published_body_bounds["center"], published_body_bounds["halfSize"]
     chupa_spec = path_record(
         repo, chupacabra_probe / chupacabra["candidateFbx"]["file"], chupacabra["candidateFbx"]["sha256"],
         chupacabra["publishedBase"]["path"],
         read_json(chupacabra_batch / "exports/Chupacabra/build-report.json")["ue_import_contract"],
         chupacabra["boneParents"], chupacabra["mesh"]["triangles"],
     )
-    chupa_spec["publishedBounds"] = {
-        "bodyBoundsUU": {
-            "minimum": [c - h for c, h in zip(center, half_size)],
-            "maximum": [c + h for c, h in zip(center, half_size)],
-        },
-        "pedestalBoundsUU": published["pedestalBoundsUU"],
-    }
-    chupa_spec["contactPointToleranceUU"] = 0.001
+    chupa_spec = with_published_bounds(chupa_spec, published)
+    sinbad_probe = repo / "art/pipeline-candidates/ASSET-SINBAD-001/20261128-cast-rig-probe"
+    sinbad_batch = repo / "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03"
+    sinbad_cast = sinbad_batch / "exports/Sinbad"
+    sinbad = read_json(sinbad_probe / "rig-probe.json")
+    sinbad_contract = read_json(sinbad_cast / "build-report.json")["ue_import_contract"]
+    sinbad_spec = path_record(
+        repo, sinbad_probe / sinbad["candidateFbx"]["file"], sinbad["candidateFbx"]["sha256"],
+        sinbad_cast / sinbad_contract["base"]["file"], sinbad_contract,
+        sinbad["boneParents"], sinbad["mesh"]["triangles"],
+    )
+    published = read_json(sinbad_batch / "ue-source-cast-verify.json")["figures"]["Sinbad"]
+    sinbad_spec = with_published_bounds(sinbad_spec, published)
     return {
         "TheGenie": path_record(
             repo, genesis / genie["candidateFbx"]["path"], genie["candidateFbx"]["sha256"],
@@ -103,6 +121,7 @@ def sources(repo):
             merlin_parents, merlin["triangles"]["candidate"],
         ),
         "Chupacabra": chupa_spec,
+        "Sinbad": sinbad_spec,
     }
 
 

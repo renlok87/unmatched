@@ -1,0 +1,246 @@
+{
+  "status": "offline_deformation_candidate",
+  "blender": "5.2.2 LTS",
+  "source": {
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261021-h2-lookdev/export/SK_Sinbad_H2LD.fbx",
+      "sha256": "b3b2fb665346aa1dc1ed05d70457d70c6a4ab2415500ca395de7b79f7090adb3",
+      "bytes": 2086092
+    },
+    "base": {
+      "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261021-h2-lookdev/export/SM_Sinbad_H2LD_Base.fbx",
+      "sha256": "c6577f33b925d6eae21fd9a945b0a44847e4a69b4ccb9708ebb36730b0a26e6a",
+      "bytes": 89676
+    }
+  },
+  "publishedBody": {
+    "file": "SK_Sinbad_TabletopMetal.fbx",
+    "sha256": "395fcb73435e5fa78219fc45317a15c8bffd2aa5958c612934c79166095755f4",
+    "top_uu": 55.0
+  },
+  "publishedBase": {
+    "file": "SM_Sinbad_TabletopMetal_Base.fbx",
+    "sha256": "9fb2ca65c08f3f4ec00e8cb5fb67cade1fcd6f81ba1509707cd2c34cc170c98f",
+    "bottom_uu": 0,
+    "top_uu": 6,
+    "diameter_uu": 41.6
+  },
+  "castReceipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/build-report.json",
+  "candidateFbx": {
+    "file": "SK_Sinbad_TabletopMetalRigProbe.fbx",
+    "sha256": "4d15abd21efeb26f1b7bbc7e07b9e59bfab5261e2f1cf40ea19f37cee9721a6a"
+  },
+  "boardRadiusLimitUU": 33.6,
+  "fighterScale": 1.4823636363636363,
+  "transfer": {
+    "nearestSourceUU": {
+      "p99": 4.738179020932752e-05,
+      "max": 0.0010866443626582623
+    },
+    "closestSourcePartVertices": {
+      "SK_Sinbad_H2_Body": 21417,
+      "SK_Sinbad_H2_Scimitar": 1120
+    },
+    "handSwordWeldNeighborhoodVertices": 9,
+    "handSwordMixedTriangles": 12,
+    "bodySourceVerticesWeightedToWeapon": 225,
+    "weaponMustRetainRestTransformRelativeToHand": true
+  },
+  "boneParents": {
+    "root": null,
+    "hips": "root",
+    "spine": "hips",
+    "head": "spine",
+    "arm_upper.L": "spine",
+    "arm_lower.L": "arm_upper.L",
+    "hand.L": "arm_lower.L",
+    "arm_upper.R": "spine",
+    "arm_lower.R": "arm_upper.R",
+    "hand.R": "arm_lower.R",
+    "weapon.R": "hand.R",
+    "leg_upper.L": "hips",
+    "leg_lower.L": "leg_upper.L",
+    "foot.L": "leg_lower.L",
+    "leg_upper.R": "hips",
+    "leg_lower.R": "leg_upper.R",
+    "foot.R": "leg_lower.R"
+  },
+  "soleVertices": {
+    "L": 139,
+    "R": 132
+  },
+  "mesh": {
+    "vertices": 22537,
+    "triangles": 40687,
+    "componentSizes": [
+      14478,
+      8059
+    ],
+    "maxRestDriftUU": 1.9168616525880604e-05,
+    "maxBoneHeadRoundtripDriftUU": 8.971687092477304e-06,
+    "maxWeightRoundtripDrift": 0.0,
+    "maxWeightsPerVertex": 4,
+    "orientedTrianglesPreserved": true
+  },
+  "probeRotations": {
+    "neutral": [],
+    "sword_arm": [
+      [
+        "arm_upper.R",
+        [
+          1,
+          0,
+          0
+        ],
+        -4
+      ],
+      [
+        "arm_lower.R",
+        [
+          0,
+          1,
+          0
+        ],
+        -7
+      ],
+      [
+        "hand.R",
+        [
+          0,
+          0,
+          1
+        ],
+        5
+      ]
+    ],
+    "free_arm": [
+      [
+        "arm_upper.L",
+        [
+          0,
+          1,
+          0
+        ],
+        6
+      ],
+      [
+        "arm_lower.L",
+        [
+          1,
+          0,
+          0
+        ],
+        5
+      ],
+      [
+        "head",
+        [
+          0,
+          0,
+          1
+        ],
+        8
+      ]
+    ],
+    "torso": [
+      [
+        "spine",
+        [
+          0,
+          0,
+          1
+        ],
+        7
+      ],
+      [
+        "head",
+        [
+          0,
+          1,
+          0
+        ],
+        -5
+      ],
+      [
+        "arm_lower.R",
+        [
+          0,
+          1,
+          0
+        ],
+        -4
+      ]
+    ],
+    "outward_torso": [
+      [
+        "spine",
+        [
+          0,
+          0,
+          1
+        ],
+        7
+      ],
+      [
+        "head",
+        [
+          0,
+          1,
+          0
+        ],
+        -5
+      ],
+      [
+        "arm_lower.R",
+        [
+          0,
+          1,
+          0
+        ],
+        4
+      ]
+    ]
+  },
+  "probes": {
+    "neutral": {
+      "withinBoardLimit": true,
+      "sampleCount": 9,
+      "peakBoardRadiusUU": 33.59997700367418,
+      "maxSoleDriftUU": 6.55542711490036e-06,
+      "maxSwordRigidGripErrorUU": 2.8113180108992912e-05,
+      "maxMeshDisplacementUU": 1.9380952294255805e-05
+    },
+    "sword_arm": {
+      "withinBoardLimit": true,
+      "sampleCount": 9,
+      "peakBoardRadiusUU": 33.59997700367418,
+      "maxSoleDriftUU": 6.55542711490036e-06,
+      "maxSwordRigidGripErrorUU": 2.8354775900494587e-05,
+      "maxMeshDisplacementUU": 2.864445980275877
+    },
+    "free_arm": {
+      "withinBoardLimit": true,
+      "sampleCount": 9,
+      "peakBoardRadiusUU": 33.59997700367418,
+      "maxSoleDriftUU": 6.55542711490036e-06,
+      "maxSwordRigidGripErrorUU": 2.8113180108992912e-05,
+      "maxMeshDisplacementUU": 1.920171991085545
+    },
+    "torso": {
+      "withinBoardLimit": true,
+      "sampleCount": 9,
+      "peakBoardRadiusUU": 33.59997700367418,
+      "maxSoleDriftUU": 6.55542711490036e-06,
+      "maxSwordRigidGripErrorUU": 2.8354775900494587e-05,
+      "maxMeshDisplacementUU": 2.8449143970731154
+    },
+    "outward_torso": {
+      "withinBoardLimit": false,
+      "sampleCount": 9,
+      "peakBoardRadiusUU": 33.71127095210832,
+      "maxSoleDriftUU": 6.55542711490036e-06,
+      "maxSwordRigidGripErrorUU": 3.136994209937768e-05,
+      "maxMeshDisplacementUU": 3.2594607823788184
+    }
+  }
+}
