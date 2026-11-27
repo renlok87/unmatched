@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-d1f0e9f4-cast",
+  "asset_id": "ASSET-SISTER-WIFE-001",
+  "service": "tripo-studio",
+  "task_id": "d1f0e9f4-4646-408f-a3d8-2132415a8b52",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/d1f0e9f4-4646-408f-a3d8-2132415a8b52",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-front.png",
+        "sha256": "d9d41b6fefd5bd5225699faa526c5b260ab36dd167e1ed29e2041ec6e951b159"
+      },
+      "left": {
+        "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-side.png",
+        "sha256": "ffc83e7f3f1b40aca15952b8e943073df028ce16704563d1f8c73816cc55d5d2"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-sister-wife-tabletop-metal-codex/sister-wife-back.png",
+        "sha256": "9d03aa41e3e9d803cb4f98fdfe0bf2cefbeb04b4d274ec4676b041cc689c9c0c"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-h2-tripo/generation-request/generation-requests/599231bdf7d73f86.json",
+    "concept_prompts": "art/imagegen/concept-sister-wife-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20885,
+        "balance_after": 20825
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-h2-tripo/source/sister-wife-h2-tripo-d1f0e9f4-parts11.glb",
+      "expected_sha256": "59f6bd218dd06cad2716df9b7981bfebffeb86fe91560bbb5caa6b4166c89a1b",
+      "expected_bytes": 47500428,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 11,
+      "glb_triangles": 1973254,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-SISTER-WIFE-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

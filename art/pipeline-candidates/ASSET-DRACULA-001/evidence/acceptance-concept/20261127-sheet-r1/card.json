@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DRACULA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-front.png",
+      "sha256": "3c0737e4b05e68fb8cc567f35df90453bbe8e76467d182ae9bddc3ec8eecebb3"
+    },
+    {
+      "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-side.png",
+      "sha256": "d0e8099df3010f648b7d7f3af8cbf4b0306195c037d0e7f22dba698c9c9aaedc"
+    },
+    {
+      "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-back.png",
+      "sha256": "788404961df2a12aea12d8aa5fbcfbb4a41b50de3a6766431d7c6bad454b4e34"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dracula-tabletop-metal-codex",
+    "files": [
+      "sheet-dracula.png",
+      "dracula-front.png",
+      "dracula-side.png",
+      "dracula-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dracula-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-dracula-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dracula-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dracula-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The tall flared collar, pointed profile, flared hem, deliberately staggered open hands and separate boots read clearly. The lower left hand is partly occluded by the cape in the rear projection, with front and side resolving the grip-free gesture.",
+      "frames": [
+        "dracula-front.png",
+        "dracula-side.png",
+        "dracula-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The selected left profile follows the draft collar angle, staggered palms, curled hem and base contact. The rear medallion-like cape motif also matches the draft placement. The depths and spacing of some minor rear cape folds and the sleeve relief are regularized.",
+      "frames": [
+        "dracula-front.png",
+        "dracula-side.png",
+        "dracula-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The defined face and slicked-back hair, embossed trim, cuff folds, bow tie and chest medallion hold up at the sculptural quality reference level. Broad folds still carry the larger cape silhouette.",
+      "frames": [
+        "sheet-dracula.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The palette uses one satin silver finish. The tall lined collar, swept-back hair, medallion and ribbon relief, dress suit and open hands preserve the approved design's identifiers through shape and value.",
+      "frames": [
+        "dracula-front.png",
+        "dracula-side.png",
+        "dracula-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dracula-back.png",
+      "note": "The cape occludes much of the lower left wrist from the rear. Use the front and left profile to retain its separate hand and cuffs."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

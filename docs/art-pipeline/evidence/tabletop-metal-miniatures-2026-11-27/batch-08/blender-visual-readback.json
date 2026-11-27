@@ -1,0 +1,350 @@
+{
+  "note": "Exact FBX reimport. Part labels are inferred by nearest normalized GLB surface vertex. Part bounds use Blender coordinates X figure left, Y rear, Z up. Projection measures are orthographic at 60 pixels per Unreal unit.",
+  "figures": {
+    "HarryHoudini": {
+      "bounds_ue_uu": [
+        [
+          -7.084153,
+          -12.212707,
+          5.997908
+        ],
+        [
+          14.649467,
+          13.761068,
+          55.005859
+        ]
+      ],
+      "base_shape_uu": [
+        41.6,
+        41.6,
+        6.0
+      ],
+      "contact_anchors_ue_uu": {
+        "left_foot": [
+          3.5261,
+          -7.8164,
+          6.016
+        ],
+        "right_foot": [
+          4.286,
+          8.8627,
+          6.0115
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 4.64e-05,
+        "right_foot": 3.24e-05
+      },
+      "mesh_checks": {
+        "bounds_blender_uu": {
+          "chest_and_body_chain": [
+            [
+              -6.0172,
+              -4.4662,
+              29.21616
+            ],
+            [
+              5.56007,
+              7.08415,
+              48.24442
+            ]
+          ],
+          "forearm_chain": [
+            [
+              -11.75322,
+              -9.18826,
+              29.23872
+            ],
+            [
+              -6.00291,
+              -2.36528,
+              39.75307
+            ]
+          ],
+          "right_grip": [
+            [
+              -13.76107,
+              -14.64947,
+              35.94629
+            ],
+            [
+              -6.0,
+              -0.21954,
+              41.54622
+            ]
+          ]
+        },
+        "front_forearm_chain_largest_gap": {
+          "area_uu2": 1.23778,
+          "span_uu": [
+            1.1667,
+            2.0333
+          ]
+        },
+        "part_relations": {
+          "forearm_chain_to_right_grip": {
+            "nearest_vertices_uu": 0.01204,
+            "shared_components": 1,
+            "cross_label_edges": 439
+          },
+          "chest_and_body_chain_to_torso": {
+            "nearest_vertices_uu": 0.03876,
+            "shared_components": 1,
+            "cross_label_edges": 1130
+          }
+        }
+      },
+      "triangle_count": 44999,
+      "views": "exports/HarryHoudini/visual-check.png"
+    },
+    "BessHoudini": {
+      "bounds_ue_uu": [
+        [
+          -3.742308,
+          -9.781239,
+          4.993482
+        ],
+        [
+          7.324136,
+          11.203495,
+          45.012791
+        ]
+      ],
+      "base_shape_uu": [
+        32.448,
+        32.448,
+        5.0
+      ],
+      "contact_anchors_ue_uu": {
+        "left_foot": [
+          -0.4861,
+          -3.1542,
+          5.007
+        ],
+        "right_foot": [
+          2.9848,
+          3.259,
+          5.0089
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 4.47e-05,
+        "right_foot": 6.45e-05
+      },
+      "mesh_checks": {
+        "bounds_blender_uu": {
+          "key_ring": [
+            [
+              -11.2035,
+              -7.32414,
+              24.99733
+            ],
+            [
+              -6.01341,
+              -4.23531,
+              33.35948
+            ]
+          ],
+          "right_grip": [
+            [
+              -9.92844,
+              -7.11606,
+              31.04754
+            ],
+            [
+              -6.49389,
+              -3.05712,
+              34.65956
+            ]
+          ]
+        },
+        "front_ring_largest_gap": {
+          "area_uu2": 5.5125,
+          "span_uu": [
+            3.1333,
+            3.0833
+          ]
+        },
+        "front_distinct_key_stems_x_span_uu_by_z": {
+          "26.9928": [
+            [
+              -10.67,
+              -9.67
+            ],
+            [
+              -8.837,
+              -8.103
+            ],
+            [
+              -7.52,
+              -6.753
+            ],
+            [
+              -6.703,
+              -6.353
+            ]
+          ],
+          "26.6595": [
+            [
+              -11.12,
+              -9.77
+            ],
+            [
+              -8.837,
+              -8.087
+            ],
+            [
+              -7.453,
+              -6.27
+            ]
+          ],
+          "26.3261": [
+            [
+              -10.92,
+              -9.853
+            ],
+            [
+              -9.303,
+              -8.087
+            ],
+            [
+              -7.57,
+              -6.587
+            ]
+          ],
+          "26.0761": [
+            [
+              -10.803,
+              -9.937
+            ],
+            [
+              -9.02,
+              -8.087
+            ],
+            [
+              -7.787,
+              -6.503
+            ],
+            [
+              -6.437,
+              -6.103
+            ]
+          ],
+          "25.7428": [
+            [
+              -10.42,
+              -10.037
+            ],
+            [
+              -9.02,
+              -8.087
+            ],
+            [
+              -7.303,
+              -6.037
+            ]
+          ]
+        },
+        "part_relations": {
+          "key_ring_to_right_grip": {
+            "nearest_vertices_uu": 0.09386,
+            "shared_components": 1,
+            "cross_label_edges": 64
+          }
+        }
+      },
+      "triangle_count": 44999,
+      "views": "exports/BessHoudini/visual-check.png"
+    },
+    "PirateCrewman": {
+      "bounds_ue_uu": [
+        [
+          -5.489676,
+          -10.779093,
+          4.9676
+        ],
+        [
+          10.424238,
+          15.462148,
+          44.988472
+        ]
+      ],
+      "base_shape_uu": [
+        32.448,
+        32.448,
+        5.0
+      ],
+      "contact_anchors_ue_uu": {
+        "left_foot": [
+          0.3955,
+          -7.2876,
+          5.0108
+        ],
+        "right_foot": [
+          -0.0802,
+          5.6801,
+          5.0129
+        ]
+      },
+      "anchor_fbx_readback_drift_uu": {
+        "left_foot": 7.74e-05,
+        "right_foot": 4.37e-05
+      },
+      "mesh_checks": {
+        "bounds_blender_uu": {
+          "axe_head_and_shaft": [
+            [
+              -15.46215,
+              -10.42424,
+              28.3037
+            ],
+            [
+              -9.62229,
+              -3.74284,
+              34.88094
+            ]
+          ],
+          "axe_haft_end": [
+            [
+              -9.75763,
+              -3.78958,
+              22.1778
+            ],
+            [
+              -6.89058,
+              -0.93308,
+              27.10701
+            ]
+          ],
+          "right_grip": [
+            [
+              -11.54099,
+              -5.5519,
+              25.53945
+            ],
+            [
+              -6.15383,
+              1.90746,
+              30.84109
+            ]
+          ]
+        },
+        "axe_is_in_figure_right_half": true,
+        "part_relations": {
+          "axe_head_and_shaft_to_right_grip": {
+            "nearest_vertices_uu": 0.07967,
+            "shared_components": 1,
+            "cross_label_edges": 36
+          },
+          "axe_haft_end_to_right_grip": {
+            "nearest_vertices_uu": 0.06524,
+            "shared_components": 1,
+            "cross_label_edges": 64
+          }
+        }
+      },
+      "triangle_count": 45000,
+      "views": "exports/PirateCrewman/visual-check.png"
+    }
+  }
+}

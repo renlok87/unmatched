@@ -8,6 +8,7 @@ Alice, Huntsman and The Genie, or batch="batch-05" for Bigfoot, Robin Hood,
 Chupacabra and Bloody Mary. Batch 06 imports Little Red, Sun Wukong and Yennenga.
 Huntsman is already imported by batch 04 and can be used as a comparator.
 Batch 07 imports Oda Nobunaga, Tomoe Gozen, Blackbeard and one shared Ashigaru mesh.
+Batch 08 imports Harry Houdini, Bess and one shared PirateCrewman mesh.
 """
 
 import hashlib
@@ -41,6 +42,10 @@ BATCHES = {
         "OdaNobunaga": ("ASSET-ODA-NOBUNAGA-001", True), "TomoeGozen": ("ASSET-TOMOE-GOZEN-001", True),
         "Blackbeard": ("ASSET-BLACKBEARD-001", True), "Ashigaru": ("ASSET-ASHIGARU-001", False),
     },
+    "batch-08": {
+        "HarryHoudini": ("ASSET-HARRY-HOUDINI-001", True), "BessHoudini": ("ASSET-BESS-HOUDINI-001", False),
+        "PirateCrewman": ("ASSET-PIRATE-CREWMAN-001", False),
+    },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35
@@ -52,7 +57,7 @@ GROUNDED_PROPS = {
     "SunWukong": {"staff"}, "Yennenga": {"spear"},
     "TomoeGozen": {"naginata"}, "Ashigaru": {"yari"},
 }
-STRICT_CAST_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"] | BATCHES["batch-07"]
+STRICT_CAST_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"] | BATCHES["batch-07"] | BATCHES["batch-08"]
 
 
 def shared_recipe(script):

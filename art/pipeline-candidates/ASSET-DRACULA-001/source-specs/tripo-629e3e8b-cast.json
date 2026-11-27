@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-629e3e8b-cast",
+  "asset_id": "ASSET-DRACULA-001",
+  "service": "tripo-studio",
+  "task_id": "629e3e8b-1e01-414b-bcc1-8546c5f8b7d9",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/629e3e8b-1e01-414b-bcc1-8546c5f8b7d9",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-front.png",
+        "sha256": "3c0737e4b05e68fb8cc567f35df90453bbe8e76467d182ae9bddc3ec8eecebb3"
+      },
+      "left": {
+        "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-side.png",
+        "sha256": "d0e8099df3010f648b7d7f3af8cbf4b0306195c037d0e7f22dba698c9c9aaedc"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-dracula-tabletop-metal-codex/dracula-back.png",
+        "sha256": "788404961df2a12aea12d8aa5fbcfbb4a41b50de3a6766431d7c6bad454b4e34"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/generation-request/generation-requests/b1724be75a70cf2e.json",
+    "concept_prompts": "art/imagegen/concept-dracula-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20945,
+        "balance_after": 20885
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/source/dracula-h2-tripo-629e3e8b-parts12.glb",
+      "expected_sha256": "3a9ffce275326d21bc3e3c4ea8f694e8b019b6174eafdd70f054f318d25270d2",
+      "expected_bytes": 46249112,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 12,
+      "glb_triangles": 1921104,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-DRACULA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

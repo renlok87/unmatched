@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-384b17a2-cast",
+  "asset_id": "ASSET-PIRATE-CREWMAN-001",
+  "service": "tripo-studio",
+  "task_id": "384b17a2-8592-4628-a909-a2613a530f09",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/384b17a2-8592-4628-a909-a2613a530f09",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-front.png",
+        "sha256": "4d5e9b56cab69698dd6b426c25dc08ede6c568a546abe5e6df8daa8cbe88ade7"
+      },
+      "left": {
+        "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-side.png",
+        "sha256": "5bdab639068559b934e58cd67292cd3133ae1d81bafa152fbce7ca72404fab58"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-back.png",
+        "sha256": "5bb1007b997cd6fcda737d138c9990fda57a6e74dad50d66c454bd19d9fd5a08"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-h2-tripo/generation-request/generation-requests/6070bb0c1986ffe9.json",
+    "concept_prompts": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 21245,
+        "balance_after": 21185
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-h2-tripo/source/pirate-crewman-h2-tripo-384b17a2-parts14.glb",
+      "expected_sha256": "406c65ada5e8204d1200f591a7a5785466a54e32f290845f52ec617fe24b2f42",
+      "expected_bytes": 46785848,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1943954,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

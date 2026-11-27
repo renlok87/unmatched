@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-62e01e95-cast",
+  "asset_id": "ASSET-INVISIBLE-MAN-001",
+  "service": "tripo-studio",
+  "task_id": "62e01e95-3eaa-48af-9cf0-fae100a551fe",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/62e01e95-3eaa-48af-9cf0-fae100a551fe",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-front.png",
+        "sha256": "6e4ff79ad9257a9159c0ca39d9efb0e8b9f0790385aa00aca15df380b13e273b"
+      },
+      "left": {
+        "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-side.png",
+        "sha256": "02fbe20787e6a0c8c8dbf817fa5fa162fddfd7fab2afa31bad55ebc6e2f5dba6"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-invisible-man-tabletop-metal-codex/invisible-man-back.png",
+        "sha256": "aba9076879291dcb40183bc2096b83e86c8b854bd00b9d8e4f623e360e4f4e1a"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-h2-tripo/generation-request/generation-requests/ab70111c91f3a1fd.json",
+    "concept_prompts": "art/imagegen/concept-invisible-man-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 20825,
+        "balance_after": 20765
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-h2-tripo/source/invisible-man-h2-tripo-62e01e95-parts16.glb",
+      "expected_sha256": "09111f4b2b59417255e7bc40c055c786a4df64945d3789872efa48e3f47fe320",
+      "expected_bytes": 45165972,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1874344,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

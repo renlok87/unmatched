@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-DR-JILL-TRENT-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T11:26:30+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/9788d04bb23225eb.json",
+      "request_key": "9788d04bb23225eb0b234d90454670d5872f725c978c6c8e9e147bc073cdba25",
+      "sha256": "f5e6a1a123279cfe03b6dabcd4721ed281e1a13db2e10d27038dafef3dec8321",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-c984f041-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "6d0246de965536477b843a5bfa24d516f5b53df2dbeb610afaa04abed16f38aa"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "eefa54d102dd94d41502b5f76b7abf32bb02b9025ff169274b90861aa5a886ef"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "4641ee643f26d55c018dee25fa2f826684a24be18d6630e230cd46c8d652458c"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45877344,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/source/dr-jill-trent-draft-tripo-c984f041.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "2234524fc2e4c047b717310050630adee9239b477490e5c4d247c3956cca92d7",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1911526
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1911526
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/dr-jill-trent-front.png",
+          "present": true,
+          "sha256": "f372de8ac4d0c413262fadf641840e6189504bb4aa933b8b64d76dec004fa639",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:31:58+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-DR-JILL-TRENT-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1911526
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45877344,
+            "expected_sha256": "2234524fc2e4c047b717310050630adee9239b477490e5c4d247c3956cca92d7",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/source/dr-jill-trent-draft-tripo-c984f041.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/prompts/dr-jill-trent-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/generation-request/generation-requests/9788d04bb23225eb.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/dr-jill-trent-front.png",
+              "sha256": "f372de8ac4d0c413262fadf641840e6189504bb4aa933b8b64d76dec004fa639"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 20945,
+              "balance_before": 20975,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-DR-JILL-TRENT-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-c984f041-draft",
+        "task_id": "c984f041-60d9-4a63-bcd3-d98f74f1091f",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/c984f041-60d9-4a63-bcd3-d98f74f1091f"
+      },
+      "spec_sha256": "8dff21688d05f50203b2bbc67769fc3c997c19387f8b9c15d4bf8a3e605695d7"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}
