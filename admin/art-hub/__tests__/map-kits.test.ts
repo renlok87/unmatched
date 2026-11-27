@@ -299,5 +299,29 @@ describe('map kits on the real repo', () => {
     expect(k.totals.props).toBeGreaterThan(100);
     // the data is written by another track and may be mid-update: only a map that cannot be read at all fails here
     expect(d.warnings.filter((w) => /нет map\.json|ожидался JSON-объект/.test(w) && /map-kits/.test(w))).toEqual([]);
+
+    for (const id of ['baskerville-manor', 'sherwood-forest']) {
+      const map = mapOf(d, id);
+      const topologyPath = path.join(REAL_REPO, 'backend', 'prisma', 'fixtures', 'boards', `${id}.topology.json`);
+      const topology = JSON.parse(fs.readFileSync(topologyPath, 'utf8')) as {
+        boardId: string;
+        edges: unknown[];
+        spaces: { id: string; start: number | null }[];
+      };
+      const starts = topology.spaces.filter((s) => s.start !== null).sort((a, b) => a.start! - b.start!);
+
+      expect(map.boardId).toBe(topology.boardId);
+      expect(map.gameplay).toMatchObject({
+        cells: topology.spaces.length,
+        edges: topology.edges.length,
+        starts: starts.map((s) => s.id),
+        frames: [
+          { kind: 'image', exists: true, servable: true },
+          { kind: 'image', exists: true, servable: true },
+        ],
+        report: { kind: 'markdown', exists: true, servable: true },
+      });
+      expect(map.thumb).toEqual(map.gameplay?.frames[0]);
+    }
   });
 });
