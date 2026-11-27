@@ -1,23 +1,38 @@
-{
-  "figureId": "Bigfoot/sidekick/the-jackalope",
-  "stage": "1a",
-  "provider": "Google Gemini",
-  "browser": "Google Chrome",
-  "modeLabel": "Neon",
-  "runs": [
-    {
-      "id": "design-front-g1",
+[
+  {
+    "id": "the-jackalope-tabletop-metal-1a-design-front-g1",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1a",
+    "view": "design-front",
+    "side_view": null,
+    "attempt": 1,
+    "tool": "Google Gemini",
+    "mode": "generate",
+    "references": [
+      {
+        "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+        "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+      }
+    ],
+    "prompt_key": "1a/design-front/g1",
+    "correction": null,
+    "original_path": "C:/Users/ren/Downloads/Gemini_Generated_Image_d0yx66d0yx66d0yx.jpeg",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/concepts/the-jackalope-design-front-g1.png",
+    "sha256": "9ebafdf408700508fc3611b2df50beb8658e38427028b477a5497996246e9c6e",
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-27",
+    "selected": false,
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g1/checks-report.json",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g1.txt",
+      "sha256": "fa8da5fb5c946eeeb6921b91dcb8c8b28457a5af23ee67b82af36c2a2705ecbe"
+    },
+    "gemini": {
+      "browser": "Google Chrome",
+      "modeLabel": "Neon",
       "conversationUrl": "https://gemini.google.com/u/1/app/fe5ad20a5f3e018e?pli=1&pageId=none",
-      "prompt": {
-        "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g1.txt",
-        "sha256": "fa8da5fb5c946eeeb6921b91dcb8c8b28457a5af23ee67b82af36c2a2705ecbe"
-      },
-      "references": [
-        {
-          "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
-          "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
-        }
-      ],
       "native": {
         "path": "art/imagegen/concept-the-jackalope-codex/native/the-jackalope-design-front-g1.jpeg",
         "sha256": "0c5db24ce4ed38c927bd7eb4192102f01227e4cecbbbe9900895032f3c4af62e",
@@ -28,41 +43,56 @@
         ],
         "format": "JPEG"
       },
-      "png": {
-        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g1/the-jackalope-front.png",
-        "sha256": "9ebafdf408700508fc3611b2df50beb8658e38427028b477a5497996246e9c6e"
-      },
-      "visibleWatermark": false,
-      "visualCheck": "Четыре лапы, два уха и парные рога полностью в кадре. Верхняя площадка подставки заметна. Кандидат не соответствует строгому фронтальному ракурсу стадии 1a.",
-      "status": "retake",
-      "checks": {
-        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g1/checks-report.json",
-        "summary": {
-          "PASS": 12,
-          "WARN": 0,
-          "FAIL": 1
-        }
-      }
+      "visibleWatermark": false
     },
-    {
-      "id": "design-front-g2",
+    "visualCheck": "Четыре лапы, два уха и парные рога полностью в кадре. Верхняя площадка подставки заметна. Кандидат не соответствует строгому фронтальному ракурсу стадии 1a.",
+    "status": "retake",
+    "checkSummary": {
+      "PASS": 12,
+      "WARN": 0,
+      "FAIL": 1
+    }
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1a-design-front-g2",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1a",
+    "view": "design-front",
+    "side_view": null,
+    "attempt": 2,
+    "tool": "Google Gemini",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/native/the-jackalope-design-front-g1.jpeg",
+        "sha256": "0c5db24ce4ed38c927bd7eb4192102f01227e4cecbbbe9900895032f3c4af62e",
+        "downloadName": "Gemini_Generated_Image_d0yx66d0yx66d0yx.jpeg",
+        "size": [
+          1752,
+          2336
+        ],
+        "format": "JPEG"
+      }
+    ],
+    "prompt_key": "1a/design-front/g2",
+    "correction": "Revise the jackalope concept image you just generated. Keep the same four-legged silvery hare, forked antlers, full silhouette, proportions and round pedestal. Produce a strict orthographic front elevation with the camera at platform-top height and its optical axis exactly horizontal. Show the pedestal only as its straight horizontal cylindrical side wall, a shallow rectangle, with the upper disc fully edge-on. All four paws must meet the same horizontal platform edge. Keep open gaps around ears and antler tips. Make the entire background one flat uniform charcoal colour #282B30 from edge to edge, with a crisp silhouette boundary. Use soft lighting on the metal only. Use generous framing margin in a 3:4 portrait image. Show one view, whole figure and whole base, with no lettering.\n",
+    "original_path": "C:/Users/ren/Downloads/Gemini_Generated_Image_j0nvomj0nvomj0nv.jpeg",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/concepts/the-jackalope-design-front-g2.png",
+    "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb",
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-27",
+    "selected": true,
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g2/checks-report.json",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g2.txt",
+      "sha256": "699da0491136614237491840c8984af3fe5cbfea0df24014b4525bf289d64446"
+    },
+    "gemini": {
+      "browser": "Google Chrome",
+      "modeLabel": "Neon",
       "conversationUrl": "https://gemini.google.com/u/1/app/fe5ad20a5f3e018e?pli=1&pageId=none",
-      "prompt": {
-        "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g2.txt",
-        "sha256": "699da0491136614237491840c8984af3fe5cbfea0df24014b4525bf289d64446"
-      },
-      "references": [
-        {
-          "path": "art/imagegen/concept-the-jackalope-codex/native/the-jackalope-design-front-g1.jpeg",
-          "sha256": "0c5db24ce4ed38c927bd7eb4192102f01227e4cecbbbe9900895032f3c4af62e",
-          "downloadName": "Gemini_Generated_Image_d0yx66d0yx66d0yx.jpeg",
-          "size": [
-            1752,
-            2336
-          ],
-          "format": "JPEG"
-        }
-      ],
       "native": {
         "path": "art/imagegen/concept-the-jackalope-codex/native/the-jackalope-design-front-g2.jpeg",
         "sha256": "84183e04b9334c7e15bcca99caf35fe2a3e3cf3ca39b151ad22db828477a2efb",
@@ -73,27 +103,14 @@
         ],
         "format": "JPEG"
       },
-      "png": {
-        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g2/the-jackalope-front.png",
-        "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb"
-      },
-      "visibleWatermark": false,
-      "visualCheck": "Фигура и подставка полностью в кадре. Верхняя площадка показана ребром, четыре лапы имеют общую линию опоры, уши и рога читаются.",
-      "status": "selected_for_review",
-      "checks": {
-        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g2/checks-report.json",
-        "summary": {
-          "PASS": 13,
-          "WARN": 0,
-          "FAIL": 0
-        }
-      }
+      "visibleWatermark": false
+    },
+    "visualCheck": "Фигура и подставка полностью в кадре. Верхняя площадка показана ребром, четыре лапы имеют общую линию опоры, уши и рога читаются.",
+    "status": "selected_for_review",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
     }
-  ],
-  "status": "ожидает приёмки",
-  "selected": {
-    "id": "design-front-g2",
-    "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
-    "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb"
   }
-}
+]

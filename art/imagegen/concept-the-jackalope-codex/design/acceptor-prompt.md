@@ -9,7 +9,7 @@ SHA-256 для PNG и TXT вычислен по байтам файлов. Дл�
 - [Фронт для оценки](the-jackalope-front.png) · SHA-256 `d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb`
 - [Эталон качества](../../hero-quality-v1/reference/medusa-quality-reference.png) · SHA-256 `e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9`
 - [Отчёт автоматической проверки](checks-report.json) · SHA-256 `e34c23ad5e9325bbad611c4b207f81e5b8bdd5f895c174805e29fff2e1afb49b`
-- [История генерации](../generation-records.json) · SHA-256 `bcea861a8e3e5f9a68da314a2035edae4464f31b371d8558f16972d984481573`
+- [История генерации](../generation-records.json) · SHA-256 `d979f41d5b90c755c68327121acc7e23c724f5224c72846f8d40d49e8ac5232a`
 - [Манифест выбранного фронта](../verification.json) · SHA-256 `bee3b2ff51db51e291f4cbd4446b97faf96b86e869dec6c517b1cd845b553c6f`
 - [Промпт Gemini выбранной генерации](../prompts/the-jackalope-design-front-g2.txt) · SHA-256 `699da0491136614237491840c8984af3fe5cbfea0df24014b4525bf289d64446`
 

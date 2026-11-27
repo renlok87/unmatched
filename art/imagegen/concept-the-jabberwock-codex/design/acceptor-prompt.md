@@ -9,7 +9,7 @@ SHA-256 для PNG и TXT вычислен по байтам файлов. Дл�
 - [Фронт для оценки](the-jabberwock-front.png) · SHA-256 `20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8`
 - [Эталон качества](../../hero-quality-v1/reference/medusa-quality-reference.png) · SHA-256 `e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9`
 - [Отчёт автоматической проверки](checks-report.json) · SHA-256 `f856a6509d5ddaf0ac5d5807dc33a9085569d6054d22edcf203d1137ef4135e4`
-- [История генерации](../generation-records.json) · SHA-256 `5e67b548130fdd058c986744cd7df4708bc2aa931809f40392e679af13d51d62`
+- [История генерации](../generation-records.json) · SHA-256 `603bb7726fea805e39eb8e6840eab0cfc95f894f4d6a99d21a4ec6896182f6a4`
 - [Манифест выбранного фронта](../verification.json) · SHA-256 `37423aefe4a05e72c422984e6006abc2c67afbc9ca85fa9f12965e7de577e67f`
 - [Промпт Gemini выбранной генерации](../prompts/the-jabberwock-design-front-g3.txt) · SHA-256 `8847b04be947635ba818319fae55a841c43cc307d86174d9bf90abb0451928be`
 

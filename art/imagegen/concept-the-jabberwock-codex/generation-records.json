@@ -1,23 +1,38 @@
-{
-  "figureId": "Alice/sidekick/the-jabberwock",
-  "stage": "1a",
-  "provider": "Google Gemini",
-  "browser": "Google Chrome",
-  "modeLabel": "Neon",
-  "runs": [
-    {
-      "id": "design-front-g1",
+[
+  {
+    "id": "the-jabberwock-tabletop-metal-1a-design-front-g1",
+    "card_id": "ASSET-THE-JABBERWOCK-001",
+    "figure_id": "Alice/sidekick/the-jabberwock",
+    "stage": "1a",
+    "view": "design-front",
+    "side_view": null,
+    "attempt": 1,
+    "tool": "Google Gemini",
+    "mode": "generate",
+    "references": [
+      {
+        "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+        "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+      }
+    ],
+    "prompt_key": "1a/design-front/g1",
+    "correction": null,
+    "original_path": "C:/Users/ren/Downloads/Gemini_Generated_Image_oq9catoq9catoq9c.jpeg",
+    "saved_path": "art/imagegen/concept-the-jabberwock-codex/concepts/the-jabberwock-design-front-g1.png",
+    "sha256": "db4d0aa37312b51553d0979a98b4988d7a4122027896c462e838efb1ddd8238f",
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-27",
+    "selected": false,
+    "checks": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g1/checks-report.json",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g1.txt",
+      "sha256": "191ae5147e43d983ccf249c4d86e8ef671cefd53486bcbebe45695e200d5be0c"
+    },
+    "gemini": {
+      "browser": "Google Chrome",
+      "modeLabel": "Neon",
       "conversationUrl": "https://gemini.google.com/u/1/app/0edd2c6a61cb0d6a?pli=1&pageId=none",
-      "prompt": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g1.txt",
-        "sha256": "191ae5147e43d983ccf249c4d86e8ef671cefd53486bcbebe45695e200d5be0c"
-      },
-      "references": [
-        {
-          "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
-          "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
-        }
-      ],
       "native": {
         "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g1.jpeg",
         "sha256": "be0415fb7c2cb4ccf0e3c167174317dd5730815ad576e4501984ae3193694e19",
@@ -28,35 +43,50 @@
         ],
         "format": "JPEG"
       },
-      "png": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g1/the-jabberwock-front.png",
-        "sha256": "db4d0aa37312b51553d0979a98b4988d7a4122027896c462e838efb1ddd8238f"
-      },
-      "visibleWatermark": false,
-      "visualCheck": "Две опорные лапы, две передние лапы и два крыла читаются. Верхняя плоскость подставки видна, голова повёрнута, крылья чрезмерно раскрыты по отношению к ширине основания.",
-      "status": "retake",
-      "checks": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g1/checks-report.json",
-        "summary": {
-          "PASS": 13,
-          "WARN": 0,
-          "FAIL": 0
-        }
-      }
+      "visibleWatermark": false
     },
-    {
-      "id": "design-front-g2",
+    "visualCheck": "Две опорные лапы, две передние лапы и два крыла читаются. Верхняя плоскость подставки видна, голова повёрнута, крылья чрезмерно раскрыты по отношению к ширине основания.",
+    "status": "retake",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  {
+    "id": "the-jabberwock-tabletop-metal-1a-design-front-g2",
+    "card_id": "ASSET-THE-JABBERWOCK-001",
+    "figure_id": "Alice/sidekick/the-jabberwock",
+    "stage": "1a",
+    "view": "design-front",
+    "side_view": null,
+    "attempt": 2,
+    "tool": "Google Gemini",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g1.jpeg",
+        "sha256": "be0415fb7c2cb4ccf0e3c167174317dd5730815ad576e4501984ae3193694e19"
+      }
+    ],
+    "prompt_key": "1a/design-front/g2",
+    "correction": "Revise the same original Jabberwock sculpture. Keep the same wedge head, cheek spines, long curved neck, two forelimbs, two supported feet and one coiled tail. Fold both wings all the way back into narrow raised ribbed panels behind the shoulders. Keep the wing silhouette within the width of the round pedestal in this view. Point the snout straight toward the camera so that both eyes are visible. Use a mathematically level orthographic front elevation. Show the pedestal only as a shallow straight-sided horizontal band with the upper disc edge-on and the feet touching its top edge. Use a flat uniform charcoal #282B30 background and soft lighting on the silver sculpture. Show the full sculpture, all protrusions and the complete pedestal in a single 3:4 portrait.\n",
+    "original_path": "C:/Users/ren/Downloads/Gemini_Generated_Image_t5a2pgt5a2pgt5a2.jpeg",
+    "saved_path": "art/imagegen/concept-the-jabberwock-codex/concepts/the-jabberwock-design-front-g2.png",
+    "sha256": "c6656085471f3df6dc3c05932832e056c9cdc77772aee9c67af1d88575f170b3",
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-27",
+    "selected": false,
+    "checks": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g2/checks-report.json",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g2.txt",
+      "sha256": "860c49eb74abf6c55b08bb2d4b1522726d47ed8c645e6727a278530c3f73bce2"
+    },
+    "gemini": {
+      "browser": "Google Chrome",
+      "modeLabel": "Neon",
       "conversationUrl": "https://gemini.google.com/u/1/app/0edd2c6a61cb0d6a?pli=1&pageId=none",
-      "prompt": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g2.txt",
-        "sha256": "860c49eb74abf6c55b08bb2d4b1522726d47ed8c645e6727a278530c3f73bce2"
-      },
-      "references": [
-        {
-          "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g1.jpeg",
-          "sha256": "be0415fb7c2cb4ccf0e3c167174317dd5730815ad576e4501984ae3193694e19"
-        }
-      ],
       "native": {
         "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g2.jpeg",
         "sha256": "f526ed80693df28061218eb89c6ba5d1abd856fc15aad39bcfb1021d30c3d50f",
@@ -67,35 +97,50 @@
         ],
         "format": "JPEG"
       },
-      "png": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g2/the-jabberwock-front.png",
-        "sha256": "c6656085471f3df6dc3c05932832e056c9cdc77772aee9c67af1d88575f170b3"
-      },
-      "visibleWatermark": false,
-      "visualCheck": "Фронт и подставка улучшены, обе кисти и две опорные лапы читаются. Крылья по-прежнему раскрыты и выходят за основание; компактный силуэт из брифа не достигнут.",
-      "status": "retake",
-      "checks": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g2/checks-report.json",
-        "summary": {
-          "PASS": 13,
-          "WARN": 0,
-          "FAIL": 0
-        }
-      }
+      "visibleWatermark": false
     },
-    {
-      "id": "design-front-g3",
+    "visualCheck": "Фронт и подставка улучшены, обе кисти и две опорные лапы читаются. Крылья по-прежнему раскрыты и выходят за основание; компактный силуэт из брифа не достигнут.",
+    "status": "retake",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  {
+    "id": "the-jabberwock-tabletop-metal-1a-design-front-g3",
+    "card_id": "ASSET-THE-JABBERWOCK-001",
+    "figure_id": "Alice/sidekick/the-jabberwock",
+    "stage": "1a",
+    "view": "design-front",
+    "side_view": null,
+    "attempt": 3,
+    "tool": "Google Gemini",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g2.jpeg",
+        "sha256": "f526ed80693df28061218eb89c6ba5d1abd856fc15aad39bcfb1021d30c3d50f"
+      }
+    ],
+    "prompt_key": "1a/design-front/g3",
+    "correction": "Keep the corrected level front view and the same silver Jabberwock. Repose its wings in the compact resting configuration of a perched bat. Bend the two wing joints backward behind the torso and stack the membrane ribs close together. In the front view each wing is only a narrow ridged silhouette immediately behind its shoulder. The visible figure is narrower than the circular podium. Keep the long curved neck, forward-facing head, all four limbs and supported feet. Show the cylindrical podium edge-on as a single low band, the complete figure and generous margins on the same solid uniform charcoal background. Same satin silver sculptural rendering, single strict front elevation in a 3:4 portrait.\n",
+    "original_path": "C:/Users/ren/Downloads/Gemini_Generated_Image_ighavzighavzigha.jpeg",
+    "saved_path": "art/imagegen/concept-the-jabberwock-codex/concepts/the-jabberwock-design-front-g3.png",
+    "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8",
+    "width": 1752,
+    "height": 2336,
+    "date": "2026-11-27",
+    "selected": true,
+    "checks": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g3/checks-report.json",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g3.txt",
+      "sha256": "8847b04be947635ba818319fae55a841c43cc307d86174d9bf90abb0451928be"
+    },
+    "gemini": {
+      "browser": "Google Chrome",
+      "modeLabel": "Neon",
       "conversationUrl": "https://gemini.google.com/u/1/app/0edd2c6a61cb0d6a?pli=1&pageId=none",
-      "prompt": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g3.txt",
-        "sha256": "8847b04be947635ba818319fae55a841c43cc307d86174d9bf90abb0451928be"
-      },
-      "references": [
-        {
-          "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g2.jpeg",
-          "sha256": "f526ed80693df28061218eb89c6ba5d1abd856fc15aad39bcfb1021d30c3d50f"
-        }
-      ],
       "native": {
         "path": "art/imagegen/concept-the-jabberwock-codex/native/the-jabberwock-design-front-g3.jpeg",
         "sha256": "0a27b0fa901cf3fb5d9a1a82c95a351a79bc9410e411c5fba327fac8f4048e9b",
@@ -106,27 +151,14 @@
         ],
         "format": "JPEG"
       },
-      "png": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g3/the-jabberwock-front.png",
-        "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8"
-      },
-      "visibleWatermark": false,
-      "visualCheck": "Анфас с уровнем опоры у кромки подставки. Две лапы, две кисти и оба крыла видны. Проекция крыльев в этом фронте находится внутри ширины подставки. Хвост остаётся у основания.",
-      "status": "selected_for_review",
-      "checks": {
-        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g3/checks-report.json",
-        "summary": {
-          "PASS": 13,
-          "WARN": 0,
-          "FAIL": 0
-        }
-      }
+      "visibleWatermark": false
+    },
+    "visualCheck": "Анфас с уровнем опоры у кромки подставки. Две лапы, две кисти и оба крыла видны. Проекция крыльев в этом фронте находится внутри ширины подставки. Хвост остаётся у основания.",
+    "status": "selected_for_review",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
     }
-  ],
-  "status": "ожидает приёмки",
-  "selected": {
-    "id": "design-front-g3",
-    "path": "art/imagegen/concept-the-jabberwock-codex/design/the-jabberwock-front.png",
-    "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8"
   }
-}
+]
