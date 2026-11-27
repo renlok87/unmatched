@@ -1009,7 +1009,9 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
                                   TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodOutlawCampfire"),
                                   TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodHollowStump"),
                                   TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFallenLog"),
-                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster")}}};
+                                  TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster")}},
+        {TEXT("Soho"), {TEXT("/Game/EnvKit/Soho/SM_Env_SohoPillarBox"),
+                        TEXT("/Game/EnvKit/Soho/SM_Env_SohoThamesRowboat")}}};
     const TArray<FString>* MapKit = MapKitMeshes.Find(B.Map.Name);
     for (const FS08EnvProp& P : L.Props) {
       TestEqual(FString::Printf(TEXT("%s/%s: onField agrees with pivot %s"), *Key, *P.Id, *P.Loc.ToString()),
@@ -1024,8 +1026,11 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
       const FString FabFolder = FString(S08EnvLayoutSpec::KitRoot) + TEXT("Fab/") + B.Map.Name + TEXT("/");
       const bool bFab = P.Mesh.StartsWith(FabFolder);
       const bool bMapKit = MapKit && MapKit->Contains(P.Mesh);
+      const bool bSohoScenery = Key == TEXT("soho") &&
+          (P.Mesh.StartsWith(TEXT("/Game/EnvKit/Soho/Arch/")) ||
+           P.Mesh.StartsWith(TEXT("/Game/EnvKit/Soho/PolyHaven/")));
       TestTrue(FString::Printf(TEXT("%s/%s: mesh %s belongs to this environment kit"), *Key, *P.Id, *P.Mesh),
-               bKit || bFab || bMapKit);
+               bKit || bFab || bMapKit || bSohoScenery);
     }
     // P5c fx: derived systems under /Game/EnvKit/FX/, emitters beside the painted map, anchors on props of this layout
     for (const FS08EnvFx& F : L.Fx) {
