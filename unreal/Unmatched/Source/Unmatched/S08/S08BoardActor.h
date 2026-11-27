@@ -564,17 +564,22 @@ private:
   UPROPERTY()
   TObjectPtr<UStaticMeshComponent> MapPlane;  // map-image plane, or the dark canvas of the grey topology view
   UPROPERTY()
+  TObjectPtr<UStaticMeshComponent> MapFieldGeometry;
+  UPROPERTY()
+  TObjectPtr<UStaticMesh> MapFieldMesh;
+  UPROPERTY()
   TObjectPtr<UBoxComponent> MapPickBox;       // invisible QueryOnly / Visibility cursor surface over the map
   UPROPERTY()
   TObjectPtr<UInstancedStaticMeshComponent> TopologyDiscs;     // grey view: one disc per space
   UPROPERTY()
   TObjectPtr<UInstancedStaticMeshComponent> TopologyLinkBars;  // grey view: one bar per link
   UPROPERTY()
-  TObjectPtr<UMaterialInstanceDynamic> MapPlaneMaterial;  // MID of MI_<Name>_MapBoard (textures bound)
+  TObjectPtr<UMaterialInstanceDynamic> MapPlaneMaterial;  // Illustration or masked markers, with textures bound
   TArray<FString> MapImageMissing;
   bool bTopologyBoard = false;
   bool bMapImageActive = false;
   void EnsureTopologyComponents();
+  void UpdateMapFieldGeometry(UStaticMesh* Mesh);
   /** Grey topology view (no art, or map assets missing): dark canvas + discs + link bars, pick box. */
   void BuildGreyTopology(const FS08BoardModel& Board);
   /** 'map-image' surface: the map plane, frame, corners and pick box (no lattice, no zone marks). */

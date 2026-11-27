@@ -13,7 +13,10 @@ import ue_import_env_kit as env
 import ue_import_mapkit_run as importer
 sys.path.insert(0,str(HERE.parent/"concept_paste"))
 import ue_import_concept_paste as paste
-from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SURFACES, prop_package, scene_name, scene_package
+from mapkit_scene_data import (
+    LIVE_FIELD_SURFACES, MAPS, REFINED_PROPS, RUNS, SURFACES, field_name, field_package,
+    prop_package, scene_name, scene_package,
+)
 
 EAL = u.EditorAssetLibrary
 MEL = u.MaterialEditingLibrary
@@ -230,9 +233,7 @@ def material(key):
     return mat
 
 
-def import_scene(spec,key,materials):
-    path=scene_package(spec)
-    file=DECK/key/(scene_name(spec)+".fbx")
+def import_surface_mesh(path, file, required, materials=None):
     digest=sha256(file.read_bytes()).hexdigest()
     exists=EAL.does_asset_exist(path)
     mesh=u.load_asset(path) if exists else None
@@ -246,17 +247,37 @@ def import_scene(spec,key,materials):
     for i,data in enumerate(slots):
         slot=str(data.get_editor_property("imported_material_slot_name"))
         label=slot.removeprefix("MapKit_")
-        if label not in materials:
+        if label not in SURFACES:
             raise RuntimeError(f"Unknown imported slot {slot} on {path}")
-        mesh.set_material(i,materials[label])
-        actual[slot]=materials[label].get_path_name()
-    required = {"MapKit_forestfloor", "MapKit_earth"} if key=="sherwood-forest" else {"MapKit_oak", "MapKit_court", "MapKit_stone"}
-    if not required.issubset(actual):
-        raise RuntimeError(f"{path} lacks required surfaces {required-set(actual)}")
+        assigned = material(label) if materials is None else materials[label]
+        mesh.set_material(i, assigned)
+        actual[slot] = assigned.get_path_name()
+    missing = {f"MapKit_{label}" for label in required} - actual.keys()
+    if missing:
+        raise RuntimeError(f"{path} lacks required surfaces {missing}")
     EAL.set_metadata_tag(mesh,TAG,digest)
     if not EAL.save_loaded_asset(mesh,False):
         raise RuntimeError(f"Could not save {path}")
     return dict(path=path,slots=actual,sha256=digest)
+
+
+def import_scene(spec, key, materials):
+    required = {"forestfloor", "earth"} if key == "sherwood-forest" else {"oak", "court", "stone"}
+    return import_surface_mesh(scene_package(spec), DECK / key / f"{scene_name(spec)}.fbx",
+                               required, materials)
+
+
+def import_live_field(key):
+    """Import one live terrain asset without refreshing the baked scenes or props."""
+    if Path(u.Paths.project_dir()).resolve() != ROOT / "unreal/Unmatched":
+        raise RuntimeError("This script must run in the checkout's editor")
+    if key not in LIVE_FIELD_SURFACES:
+        raise ValueError(f"{key}: no live field has been authored")
+    spec = MAPS[key]
+    result = import_surface_mesh(field_package(spec), DECK / key / f"{field_name(spec)}.fbx",
+                                 LIVE_FIELD_SURFACES[key])
+    u.log(f"MAPKIT-LIVE-FIELD-IMPORT {key} {result}")
+    return result
 
 
 def import_refined_prop(key,spec):

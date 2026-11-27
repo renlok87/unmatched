@@ -54,6 +54,8 @@ Post-import check with the UE 5.9 editor running on the same project:
   python -B tools/art/map_surface/diagnose_map_materials.py --out <evidence-dir>
 Pre-check without UE (plain Python: sha256 of the sources against the manifests only, no import):
   python -B tools/art/map_surface/ue_import_map_surface.py --check
+Use --markers-only after author_mapkit_boards.py --markers-only to import the two RGBA marker textures and
+M_MapBoardMarkers. The masked material reads BaseColor alpha and uses the already imported GameMask.
 Options: --maps a,b  --derived <dir with <key>/T_*.png>  --report <json path>  --force (re-import everything).
 Source directory order: --derived, env UM_MAPS_DERIVED, <repo>/scraped-data/derived/maps (if present), the main
 checkout C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/derived/maps.
@@ -65,6 +67,7 @@ import argparse
 import hashlib
 import json
 import os
+import struct
 import sys
 import time
 from pathlib import Path
@@ -82,9 +85,14 @@ REPO = HERE.parents[2]
 MAIN_CHECKOUT = Path("C:/Users/ren/WebstormProjects/unmached/unmached")
 MAPS = {"marmoreal": "Marmoreal", "sarpedon": "Sarpedon",
         "baskerville-manor": "BaskervilleManor", "sherwood-forest": "SherwoodForest"}
+MARKER_MAPS = ("baskerville-manor", "sherwood-forest")
 ROOT = "/Game/EnvMaps"
 MATERIAL_NAME = "M_MapBoard"
 MATERIAL_PATH = f"{ROOT}/{MATERIAL_NAME}"
+MARKER_MATERIAL_NAME = "M_MapBoardMarkers"
+MARKER_MATERIAL_PATH = f"{ROOT}/{MARKER_MATERIAL_NAME}"
+MARKER_GRAPH_VERSION = "1"
+ALPHA_CLIP = 0.5
 SHA_TAG = "EnvMapsSourceSha256"
 GRAPH_TAG = "EnvMapsGraphVersion"
 GRAPH_VERSION = "2"  # v2 (ENV-MAPS P4): MaskSaturation / MaskInverseTint / LiftSaturation
@@ -164,7 +172,8 @@ def mi_params(grade: dict) -> dict:
 
 
 def asset_name(name: str, layer: str) -> str:
-    return f"T_{name}_Map_{LAYERS[layer]}_4K"
+    suffix = "Markers" if layer == "markers" else LAYERS[layer]
+    return f"T_{name}_Map_{suffix}_4K"
 
 
 def asset_folder(name: str, layer: str) -> str:
@@ -222,6 +231,47 @@ def verify_sources(keys: list[str], root: Path) -> dict:
     return plan
 
 
+def verify_marker_sources(keys: list[str], root: Path) -> dict:
+    """Check the RGBA source and confirm it was generated from the current board fixture."""
+    plan = {}
+    for key in keys:
+        name = MAPS[key]
+        mask = load_manifest(key)["outputs"]["mask"]
+        asset = asset_name(name, "markers")
+        source = root / key / f"{asset}.png"
+        sidecar = source.with_suffix(".json")
+        item = {"source": str(source), "asset": f"{asset_folder(name, 'markers')}/{asset}", "verified": False}
+        entry = {"name": name, "manifest": str(sidecar), "layers": {"markers": item}, "ok": False,
+                 "gameMask": {"asset": f"{asset_folder(name, 'mask')}/{asset_name(name, 'mask')}",
+                              "sha256": mask["sha256"]}}
+        plan[key] = entry
+        try:
+            manifest = json.loads(sidecar.read_text(encoding="utf-8"))
+            if manifest.get("schema") != "unmatched.map-markers-manifest/1" or manifest.get("map") != key:
+                raise ValueError("invalid markers manifest")
+            fixture = REPO / f"backend/prisma/fixtures/boards/{key}.topology.json"
+            fixture_sha = sha256_file(fixture)
+            if fixture_sha != manifest["fixtureSha256"]:
+                raise ValueError("topology changed; regenerate with author_mapkit_boards.py --markers-only")
+            with source.open("rb") as png:
+                header = png.read(26)
+            if len(header) != 26 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+                raise ValueError("invalid PNG header")
+            width, height, depth, channels = struct.unpack(">IIBB", header[16:])
+            if (width, height, depth, channels) != (4096, 4096, 8, 6):
+                raise ValueError("expected a 4096×4096 RGBA8 PNG")
+            size = source.stat().st_size
+            got = sha256_file(source)
+            item.update(sha256=got, sha256Manifest=manifest["sha256"], bytes=size, size=[width, height],
+                        format="PNG RGBA8 sRGB", fixtureSha256=fixture_sha)
+            if got != manifest["sha256"] or size != manifest["bytes"]:
+                raise ValueError("marker texture differs from its manifest; regenerate with --markers-only")
+            item["verified"] = entry["ok"] = True
+        except (OSError, ValueError, KeyError, AttributeError) as exc:
+            item["error"] = str(exc)
+    return plan
+
+
 # ---------------------------------------------------------------------------------------------------- UE side
 def texture_settings(layer: str) -> dict:
     """Editor properties per layer (the S08 test Unmatched.S08.BoardArt.MapAssets checks the same contract)."""
@@ -230,6 +280,11 @@ def texture_settings(layer: str) -> dict:
     if layer == "bc":
         wanted = {"compression_settings": tcs.TC_DEFAULT, "srgb": True,
                   "mip_gen_settings": mips.TMGS_FROM_TEXTURE_GROUP, "filter": filt.TF_DEFAULT}
+    elif layer == "markers":
+        wanted = {"compression_settings": tcs.TC_BC7, "srgb": True, "compression_no_alpha": False,
+                  "mip_gen_settings": mips.TMGS_FROM_TEXTURE_GROUP, "filter": filt.TF_DEFAULT,
+                  "alpha_coverage_thresholds": u.Vector4(0.0, 0.0, 0.0, ALPHA_CLIP),
+                  "do_scale_mips_for_alpha_coverage": True}
     elif layer == "mask":
         wanted = {"compression_settings": tcs.TC_GRAYSCALE, "srgb": False,
                   "mip_gen_settings": mips.TMGS_FROM_TEXTURE_GROUP, "filter": filt.TF_DEFAULT}
@@ -246,11 +301,22 @@ def texture_settings(layer: str) -> dict:
 
 
 def settings_match(texture, wanted: dict) -> bool:
-    return all(texture.get_editor_property(k) == v for k, v in wanted.items())
+    for key, value in wanted.items():
+        actual = texture.get_editor_property(key)
+        if key == "alpha_coverage_thresholds":
+            if vector4_components(actual) != vector4_components(value):
+                return False
+        elif actual != value:
+            return False
+    return True
 
 
-def describe_texture(texture) -> dict:
-    return {
+def vector4_components(value) -> list[float]:
+    return [float(value.x), float(value.y), float(value.z), float(value.w)]
+
+
+def describe_texture(texture, layer: str) -> dict:
+    result = {
         "srgb": bool(texture.get_editor_property("srgb")),
         "compression": str(texture.get_editor_property("compression_settings")),
         "mipGen": str(texture.get_editor_property("mip_gen_settings")),
@@ -259,6 +325,11 @@ def describe_texture(texture) -> dict:
         "sizeX": int(texture.blueprint_get_size_x()),
         "sizeY": int(texture.blueprint_get_size_y()),
     }
+    if layer == "markers":
+        result.update(compressionNoAlpha=bool(texture.get_editor_property("compression_no_alpha")),
+                      scaleMipsForAlphaCoverage=bool(texture.get_editor_property("do_scale_mips_for_alpha_coverage")),
+                      alphaCoverageThresholds=vector4_components(texture.get_editor_property("alpha_coverage_thresholds")))
+    return result
 
 
 def import_texture(item: dict, layer: str, name: str, force: bool) -> dict:
@@ -268,7 +339,7 @@ def import_texture(item: dict, layer: str, name: str, force: bool) -> dict:
     texture = u.load_asset(path) if eal.does_asset_exist(path) else None
     if (texture is not None and not force and eal.get_metadata_tag(texture, SHA_TAG) == item["sha256"]
             and settings_match(texture, wanted)):
-        return {"action": "unchanged", **describe_texture(texture)}
+        return {"action": "unchanged", **describe_texture(texture, layer)}
     action = "reimported" if texture is not None else "imported"
     task = u.AssetImportTask()
     task.filename = item["source"]
@@ -289,23 +360,33 @@ def import_texture(item: dict, layer: str, name: str, force: bool) -> dict:
     if not eal.save_loaded_asset(texture, False):
         raise RuntimeError(f"could not save {path}")
     if not settings_match(texture, wanted):
-        raise RuntimeError(f"{path}: settings did not stick: {describe_texture(texture)}")
-    return {"action": action, **describe_texture(texture)}
+        raise RuntimeError(f"{path}: settings did not stick: {describe_texture(texture, layer)}")
+    return {"action": action, **describe_texture(texture, layer)}
 
 
-def build_material(bc_texture, mask_texture, force: bool) -> dict:
-    """M_MapBoard: lit default surface. Rebuilt only when the graph version tag differs (or --force)."""
+def build_material(bc_texture, mask_texture, force: bool, *, markers_only=False) -> dict:
+    """Build the lit board grade graph, optionally clipping to the marker texture alpha."""
     eal, mel = u.EditorAssetLibrary, u.MaterialEditingLibrary
-    material = u.load_asset(MATERIAL_PATH) if eal.does_asset_exist(MATERIAL_PATH) else None
-    if material is not None and not force and eal.get_metadata_tag(material, GRAPH_TAG) == GRAPH_VERSION:
-        return {"action": "unchanged", "path": MATERIAL_PATH, "graphVersion": GRAPH_VERSION}
+    name, path, version = ((MARKER_MATERIAL_NAME, MARKER_MATERIAL_PATH, MARKER_GRAPH_VERSION) if markers_only
+                           else (MATERIAL_NAME, MATERIAL_PATH, GRAPH_VERSION))
+    report = {"path": path, "graphVersion": version}
+    marker_properties = {}
+    if markers_only:
+        marker_properties = {"blend_mode": u.BlendMode.BLEND_MASKED, "opacity_mask_clip_value": ALPHA_CLIP}
+        report.update(blendMode="BLEND_MASKED", opacityMask="BaseColor.A", opacityMaskClip=ALPHA_CLIP)
+    material = u.load_asset(path) if eal.does_asset_exist(path) else None
+    if (material is not None and not force and eal.get_metadata_tag(material, GRAPH_TAG) == version
+            and all(material.get_editor_property(key) == value for key, value in marker_properties.items())):
+        return {"action": "unchanged", **report}
     action = "rebuilt" if material is not None else "created"
     if material is None:
-        material = u.AssetToolsHelpers.get_asset_tools().create_asset(MATERIAL_NAME, ROOT, u.Material, u.MaterialFactoryNew())
+        material = u.AssetToolsHelpers.get_asset_tools().create_asset(name, ROOT, u.Material, u.MaterialFactoryNew())
     if material is None:
-        raise RuntimeError(f"could not create {MATERIAL_PATH}")
+        raise RuntimeError(f"could not create {path}")
     material.set_editor_property("shading_model", u.MaterialShadingModel.MSM_DEFAULT_LIT)
     material.set_editor_property("two_sided", False)
+    for key, value in marker_properties.items():
+        material.set_editor_property(key, value)
     mel.delete_all_material_expressions(material)
 
     def expr(cls, x, y):
@@ -322,6 +403,8 @@ def build_material(bc_texture, mask_texture, force: bool) -> dict:
     bc.set_editor_property("parameter_name", PARAM_BC)
     bc.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_COLOR)
     bc.set_editor_property("texture", bc_texture)  # after the sampler type: AutoSetSampleType keeps them consistent
+    if markers_only and not mel.connect_material_property(bc, "A", u.MaterialProperty.MP_OPACITY_MASK):
+        raise RuntimeError(f"{path}: could not connect {PARAM_BC}.A to Opacity Mask")
     mask = expr(u.MaterialExpressionTextureSampleParameter2D, -1100, 150)
     mask.set_editor_property("parameter_name", PARAM_MASK)
     mask.set_editor_property("sampler_type", u.MaterialSamplerType.SAMPLERTYPE_LINEAR_GRAYSCALE)
@@ -391,11 +474,12 @@ def build_material(bc_texture, mask_texture, force: bool) -> dict:
 
     mel.layout_material_expressions(material)
     mel.recompile_material(material)
-    eal.set_metadata_tag(material, GRAPH_TAG, GRAPH_VERSION)
+    if any(material.get_editor_property(key) != value for key, value in marker_properties.items()):
+        raise RuntimeError(f"{path}: masked material settings did not stick")
+    eal.set_metadata_tag(material, GRAPH_TAG, version)
     if not eal.save_loaded_asset(material, False):
-        raise RuntimeError(f"could not save {MATERIAL_PATH}")
-    return {"action": action, "path": MATERIAL_PATH, "graphVersion": GRAPH_VERSION,
-            "expressions": int(mel.get_num_material_expressions(material))}
+        raise RuntimeError(f"could not save {path}")
+    return {"action": action, "expressions": int(mel.get_num_material_expressions(material)), **report}
 
 
 def build_instance(name: str, material, textures: dict, grade: dict) -> dict:
@@ -666,33 +750,73 @@ def run_import(plan: dict, force: bool) -> tuple[dict, bool]:
     return result, ok
 
 
+def run_marker_import(plan: dict, force: bool) -> tuple[dict, bool]:
+    result, ok, material_ready = {}, True, False
+    for key, entry in plan.items():
+        out = {"layers": {}}
+        result[key] = out
+        if not entry["ok"]:
+            out["skipped"] = "marker source verification failed"
+            ok = False
+            continue
+        item = entry["layers"]["markers"]
+        expected = entry["gameMask"]
+        try:
+            mask = u.load_asset(expected["asset"])
+            if (not isinstance(mask, u.Texture2D)
+                    or u.EditorAssetLibrary.get_metadata_tag(mask, SHA_TAG) != expected["sha256"]
+                    or not settings_match(mask, texture_settings("mask"))):
+                raise RuntimeError(f"{expected['asset']}: import the current GameMask before importing markers")
+            out["layers"]["markers"] = import_texture(item, "markers", entry["name"], force)
+            if not material_ready:
+                out["masterMaterial"] = build_material(u.load_asset(item["asset"]), mask, force, markers_only=True)
+                material_ready = True
+        except Exception as exc:  # report and continue with the next map
+            out["error"] = str(exc)
+            ok = False
+    return result, ok
+
+
 # ---------------------------------------------------------------------------------------------------- entry
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
-    parser.add_argument("--maps", default="marmoreal,sarpedon", help="comma-separated map keys")
+    parser.add_argument("--maps", help="comma-separated map keys")
+    parser.add_argument("--markers-only", action="store_true", help="import only authored RGBA markers and their material")
     parser.add_argument("--derived", default=None, help="directory with <key>/T_<Name>_Map_*_4K.png")
     parser.add_argument("--report", default=None, help="report JSON path")
     parser.add_argument("--check", action="store_true", help="verify the source sha256 only (no UE import)")
     parser.add_argument("--force", action="store_true", help="re-import textures and rebuild the material")
     args = parser.parse_args(argv)
-    keys = [k.strip() for k in args.maps.split(",") if k.strip()]
-    unknown = [k for k in keys if k not in MAPS]
+    defaults = MARKER_MAPS if args.markers_only else ("marmoreal", "sarpedon")
+    available = MARKER_MAPS if args.markers_only else MAPS
+    keys = [k.strip() for k in args.maps.split(",") if k.strip()] if args.maps else list(defaults)
+    unknown = [k for k in keys if k not in available]
     if unknown:
-        print(f"unknown map key(s) {unknown}; known: {sorted(MAPS)}")
+        print(f"unknown map key(s) {unknown}; known: {sorted(available)}")
         return 2
+    if not keys:
+        parser.error("--maps requires at least one map key")
     started = time.time()
     root = derived_root(args.derived)
     report = {"schema": "unmatched.env-maps-ue-import/1", "tool": "tools/art/map_surface/ue_import_map_surface.py",
               "mode": "check" if (args.check or u is None) else "import", "derivedRoot": str(root),
-              "contentRoot": ROOT, "dataRoot": DATA_ROOT, "material": MATERIAL_PATH, "graphVersion": GRAPH_VERSION,
-              "readability": {"frameWood": FRAME_WOOD_PATH, "contactShadow": CONTACT_SHADOW_PATH,
-                              "backdropMist": BACKDROP_MIST_PATH, "backdropMoon": BACKDROP_MOON_PATH}, "maps": {}}
-    plan = verify_sources(keys, root)
+              "contentRoot": ROOT}
+    if args.markers_only:
+        report.update(material=MARKER_MATERIAL_PATH, graphVersion=MARKER_GRAPH_VERSION)
+        plan = verify_marker_sources(keys, root)
+    else:
+        report.update(dataRoot=DATA_ROOT, material=MATERIAL_PATH, graphVersion=GRAPH_VERSION,
+                      readability={"frameWood": FRAME_WOOD_PATH, "contactShadow": CONTACT_SHADOW_PATH,
+                                   "backdropMist": BACKDROP_MIST_PATH, "backdropMoon": BACKDROP_MOON_PATH})
+        plan = verify_sources(keys, root)
     ok = all(entry["ok"] for entry in plan.values())
     report["maps"] = plan
     if report["mode"] == "import":
-        imported, import_ok = run_import(plan, args.force)
-        report["readabilityMaterials"] = imported.pop("_readability", {})
+        if args.markers_only:
+            imported, import_ok = run_marker_import(plan, args.force)
+        else:
+            imported, import_ok = run_import(plan, args.force)
+            report["readabilityMaterials"] = imported.pop("_readability", {})
         for key, value in imported.items():
             report["maps"][key]["ue"] = value
         ok = ok and import_ok
@@ -703,7 +827,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.report:
         report_path = Path(args.report)
     elif u is not None:
-        report_path = Path(u.Paths.project_saved_dir()) / "EnvMaps" / "ue-import-report.json"
+        filename = "ue-markers-import-report.json" if args.markers_only else "ue-import-report.json"
+        report_path = Path(u.Paths.project_saved_dir()) / "EnvMaps" / filename
     else:
         report_path = None
     if report_path is not None:

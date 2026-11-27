@@ -59,7 +59,7 @@ LIVE = {
         ("chair-e", "GothicDiningChair", (390, -389, 1), -90, 0.97),
         ("chair-n", "GothicDiningChair", (312, -452, 1), 0, 0.93),
         ("garden-fountain", "CarvedFountain", (-615, 93, -18), 0, 1),
-        ("garden-gate", "IronGate", (-224, 443, -15), 0, 1.10),
+        ("garden-gate", "IronGate", (-224, 475, -15), 0, 1.04),
         ("courtyard-ferns", "FernArch", (-536, 193, -17), 84, 1.24),
         ("terrace-ferns", "FernFan", (544, 267, -17), 216, 1.19),
         ("courtyard-shrub-n", "ShrubWide", (-672, -300, -17), 27, 0.85),
@@ -206,6 +206,37 @@ FIELD = {
         ("grove-west-canopy-centre", "CanopyTree", (-425, -63, 3), 16, 0.41),
         ("grove-west-canopy-rear", "CanopyTree", (-305, -154, 5), 125, 0.52),
         ("grove-west-canopy-near", "CanopyTree", (-319, 135, 4), 266, 0.42),
+    ),
+}
+
+
+# Decor placed in the gaps of the playable field. These use the same verified meshes as the surrounding scene.
+PLAYFIELD = {
+    "baskerville-manor": (
+        ("field-courtyard-fern-n", "FernFan", (-292, -46, 5.5), 31, .48),
+        ("field-courtyard-fern-s", "FernArch", (-292, 47, 5.5), 144, .51),
+        ("field-reading-chair", "UpholsteredChair", (-61, -119, -2.02), 230, .57),
+        ("field-reading-table", "CarvedTable", (-10, -131, -2.02), 10, .45),
+        ("field-library-shelf-w", "Bookshelf", (-32, -270, -2.02), 0, .39),
+        ("field-library-shelf-e", "Bookshelf", (13, -270, -2.02), 0, .39),
+        ("field-dining-table", "/Game/EnvKit/Baskerville/SM_Env_BaskervilleDiningTable", (285, -152, -1.82), 0, 1.13),
+        ("field-dining-chair-w", "GothicDiningChair", (246, -152, -2.02), 90, .40),
+        ("field-dining-chair-e", "GothicDiningChair", (325, -152, -2.02), -90, .40),
+        ("field-study-console", "CarvedConsole", (-20, 110, -2.28), 0, .45),
+        ("field-parlor-sofa", "VictorianSofa", (303, 53, -2.02), 90, .47),
+        ("field-parlor-table", "CarvedTable", (275, 53, -2.02), 0, .43),
+    ),
+    "sherwood-forest": (
+        ("field-fallen-log", "Deadwood", (-30, 47, 9.8), 13, .57),
+        ("field-log-fern", "FernArch", (-102, 15, 11.5), 120, .46),
+        ("field-log-ferns-s", "FernFan", (-104, 75, 9.1), 196, .50),
+        ("field-clearing-stump", "RootStump", (30, -10, 7.3), 53, .40),
+        ("field-clearing-grass", "GroveGrassSweep", (-84, 120, 8.4), 78, .57),
+        ("field-grove-moss", "GroveMossPad", (-410, -50, 16.5), 36, .52),
+        ("field-grove-fern", "FernLow", (-416, 26, 8.2), 26, .50),
+        ("field-east-slab", "MossSlab", (419, 61, 16.8), 42, .42),
+        ("field-east-grass", "GroveGrassTuft", (397, -222, 4.8), 113, .53),
+        ("field-front-grass", "GroveGrassSweep", (-301, 265, -.4), 180, .54),
     ),
 }
 

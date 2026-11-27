@@ -88,6 +88,7 @@ inline const TCHAR* const CylinderMeshPath = TEXT("/Engine/BasicShapes/Cylinder.
 /** M_MapBoard texture parameters (tools/art/map_surface/ue_import_map_surface.py builds the material). */
 inline const TCHAR* const ParamBaseColor = TEXT("BaseColor");
 inline const TCHAR* const ParamGameMask = TEXT("GameMask");
+inline const TCHAR* const FieldMarkerMaterialPath = TEXT("/Game/EnvMaps/M_MapBoardMarkers");
 /** M_MapBoard night-grade parameters (ENV-MAPS P2: a light profile's "mapGrade" sets them on the map MID). */
 inline const TCHAR* const ParamNightEV = TEXT("NightEV");
 inline const TCHAR* const ParamNightSaturation = TEXT("NightSaturation");
@@ -370,6 +371,8 @@ struct UNMATCHED_API FS08MapImageSpec {
   FString SdfPath;               // "sdf": Data/<Name>/T_<Name>_Map_GameSDF_4K (RGBA16F, not sampled by M_MapBoard yet; never cooked)
   FString SpaceIdPath;           // "id": Data/<Name>/T_<Name>_Map_SpaceID_4K (R16F, nearest, no mips; not sampled yet; never cooked)
   FString MaterialInstancePath;  // "materialInstance": MI_<Name>_MapBoard (parent /Game/EnvMaps/M_MapBoard)
+  FString FieldMeshPath;         // "fieldMesh": terrain authored in board space
+  FString MarkerTexturePath;     // "markerTexture": RGBA markers above the terrain
   FString ManifestPath;          // "manifest": tools/art/map_surface/manifest.<key>.json (sha256 of the sources)
   FIntPoint SrcSizePx = FIntPoint(1337, 866);
   float UuPerPx = FS08LayoutFrame::DefaultUuPerPx;
@@ -384,7 +387,7 @@ struct UNMATCHED_API FS08MapImageSpec {
   /** Map px (continuous, x right / y down as the topology layout) -> world (map centre at the origin, Z = 0):
    *  X = (px.x / W - 0.5) * W * UuPerPx, Y = (px.y / H - 0.5) * H * UuPerPx (= FS08LayoutFrame::ToWorld). */
   FVector PxToWorld(const FVector2D& Px) const;
-  /** bc, mask, sdf, id, materialInstance (in this order). */
+  /** Required illustration assets, followed by the optional 3D field assets. */
   TArray<FString> AssetPaths() const;
   /** True when SrcSizePx / UuPerPx equal the given layout frame (the board model's CellToWorld frame). */
   bool MatchesLayoutFrame(const FS08LayoutFrame& Frame) const;

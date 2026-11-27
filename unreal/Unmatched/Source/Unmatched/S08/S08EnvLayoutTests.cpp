@@ -241,7 +241,8 @@ bool FS08EnvLayoutParseTest::RunTest(const FString&) {
                                      FMath::IsNearlyEqual(T.Rotator().Yaw, 30.0, 1e-3) &&
                                      T.GetScale3D().Equals(FVector(0.5), 1e-6));
     const FS08EnvProp& B = L.Props[1];
-    TestTrue("prop 1 defaults: yaw 0, scale 1, shadow on", B.YawDeg == 0.0f && B.Scale == 1.0f && B.bCastShadow);
+    TestTrue("prop 1 defaults: yaw 0, scale 1, shadow on, outside the field",
+             B.YawDeg == 0.0f && B.Scale == 1.0f && B.bCastShadow && !B.bOnField);
     TestEqual("'Pkg.Obj' mesh form kept", B.Mesh, FString(TEXT("/Engine/BasicShapes/Cube.Cube")));
   }
   if (TestEqual("1 light", L.Lights.Num(), 1)) {
@@ -334,6 +335,9 @@ bool FS08EnvLayoutInvalidTest::RunTest(const FString&) {
        TEXT("scale")},
       {TEXT("scale 25"), LayoutJson(TEXT("marmoreal"), Board, {PropJson(TEXT("p"), CubePath, FVector(600, 0, 0), TEXT(",\"scale\":25"))}, {}),
        TEXT("scale")},
+      {TEXT("onField not a bool"),
+       LayoutJson(TEXT("marmoreal"), Board, {PropJson(TEXT("p"), CubePath, FVector(70, 0, 0), TEXT(",\"onField\":1"))}, {}),
+       TEXT("onField")},
       {TEXT("castShadow not a bool"),
        LayoutJson(TEXT("marmoreal"), Board, {PropJson(TEXT("p"), CubePath, FVector(600, 0, 0), TEXT(",\"castShadow\":\"yes\""))}, {}),
        TEXT("castShadow")},
@@ -901,6 +905,72 @@ bool FS08EnvLayoutActorTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08EnvLayoutFieldPropsTest,
+    "Unmatched.S08.EnvLayout.FieldProps protects circles, starts and links, and clears on field fallback",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08EnvLayoutFieldPropsTest::RunTest(const FString&) {
+  using namespace S08EnvLayoutTest;
+  FS08BoardModel Topo;
+  if (!TestTrue("linked board", EnvTopologyBoard(Topo))) return false;
+  FTestWorld W(TEXT("S08EnvLayoutFieldProps"));
+  if (!TestNotNull("test world", W.World)) return false;
+  AS08BoardActor* Actor = W.SpawnBoard();
+  if (!TestNotNull("board actor", Actor)) return false;
+  const FVector Start = Topo.CellToWorld(0, 0);
+  const FVector Next = Topo.CellToWorld(1, 0);
+  const FVector ClearLoc(250.0, 100.0, 0.0);
+  const FString Tiny = TEXT(",\"onField\":true,\"scale\":0.04");
+  const TArray<FString> Entries = {
+      PropJson(TEXT("clear"), CubePath, ClearLoc, Tiny),
+      PropJson(TEXT("on-circle"), CubePath, Next + FVector(0.0, -54.0, 0.0),
+               TEXT(",\"onField\":true,\"scale\":0.2,\"yawDeg\":45")),
+      PropJson(TEXT("on-start-rim"), CubePath, Start + FVector(0.0, -51.0, 0.0), Tiny),
+      PropJson(TEXT("on-link"), CubePath, (Start + Next) * 0.5, Tiny),
+      PropJson(TEXT("below-markers"), CubePath, Next - FVector(0.0, 0.0, 20.0), Tiny),
+      PropJson(TEXT("outside"), CubePath, FVector(500.0, 0.0, 0.0), Tiny),
+      PropJson(TEXT("ordinary"), CubePath, ClearLoc)};
+  const FString Dir = TempDir(TEXT("FieldProps"));
+  FS08EnvLayoutRequest Req;
+  Req.bEnabled = true;
+  Req.bMapImageActive = true;
+  Req.MapKey = TEXT("envtest");
+  Req.RoomBoardId = TEXT("cidEnv");
+  Req.MapHalf = MapHalf;
+  Req.FrameHalf = FrameHalf;
+  Req.Dir = Dir;
+  Req.FieldBoard = &Topo;
+  if (!TestTrue("write test layout", WriteText(S08EnvLayout::FileFor(Dir, Req.MapKey),
+                                             LayoutJson(Req.MapKey, Req.RoomBoardId, Entries, {})))) return false;
+  TArray<TObjectPtr<UStaticMeshComponent>> Props;
+  TArray<TObjectPtr<UPointLightComponent>> Lights;
+  FS08EnvLayoutRuntime Runtime;
+  auto Update = [&] { S08EnvLayout::Update(Req, *Actor, Actor->GetRootComponent(), Runtime, Props, Lights); };
+  Update();
+  TestTrue("only clear field props spawn", Runtime.Stats.FieldProps == 2 &&
+      Runtime.Stats.SpawnedPropIds.Contains(TEXT("clear")) && Runtime.Stats.SpawnedPropIds.Contains(TEXT("below-markers")));
+  TestEqual("reject bounds over ring, start rim and link", Runtime.Stats.SkippedFieldConflict, 3);
+  TestEqual("field pivot outside refused", Runtime.Stats.SkippedFieldOutsideMap, 1);
+  TestEqual("ordinary prop still refused inside", Runtime.Stats.SkippedInsideMap, 1);
+  TestEqual("intentional field props are not exterior intrusions", Runtime.Stats.Intrusions, 0);
+  for (const UStaticMeshComponent* Prop : Props) {
+    TestTrue("field prop is decor only", Prop && Prop->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+  }
+
+  // Same layout and board ID, with a marker moved to the previously clear prop.
+  FS08Cell& Moved = Topo.Cells[Topo.Width + 2];
+  Moved.Layout = Topo.LayoutFrame.SrcSize * 0.5 + FVector2D(ClearLoc) / Topo.LayoutFrame.UuPerPx;
+  Update();
+  TestTrue("graph edit rechecks placement", Runtime.Stats.FieldProps == 1 &&
+      !Runtime.Stats.SpawnedPropIds.Contains(TEXT("clear")) && Runtime.Stats.SkippedFieldConflict == 4);
+
+  Req.FieldBoard = nullptr;
+  Update();
+  TestTrue("flat fallback keeps the field clear", Props.IsEmpty() && Runtime.Stats.FieldProps == 0 &&
+      Runtime.Stats.SkippedFieldInactive == 6 && Runtime.Stats.SkippedInsideMap == 1);
+  IFileManager::Get().DeleteDirectory(*Dir, false, true);
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08EnvLayoutShippedTest,
     "Unmatched.S08.EnvLayout.Shipped Config/ArtBoards/EnvLayouts layouts match the map-image profiles and the kit contract",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
@@ -942,8 +1012,8 @@ bool FS08EnvLayoutShippedTest::RunTest(const FString&) {
                                   TEXT("/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster")}}};
     const TArray<FString>* MapKit = MapKitMeshes.Find(B.Map.Name);
     for (const FS08EnvProp& P : L.Props) {
-      TestFalse(FString::Printf(TEXT("%s/%s: pivot off the painted map %s"), *Key, *P.Id, *P.Loc.ToString()),
-                S08EnvLayout::PivotInsideMap(P.Loc, Half));
+      TestEqual(FString::Printf(TEXT("%s/%s: onField agrees with pivot %s"), *Key, *P.Id, *P.Loc.ToString()),
+                S08EnvLayout::PivotInsideMap(P.Loc, Half), P.bOnField);
       FString Leaf = FPackageName::GetShortName(P.Mesh);
       int32 Dot = INDEX_NONE;
       if (Leaf.FindChar(TEXT('.'), Dot)) Leaf = Leaf.Left(Dot);
