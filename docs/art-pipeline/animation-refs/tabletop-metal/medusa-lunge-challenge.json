@@ -1,0 +1,397 @@
+{
+  "clip": "Medusa-LungeAttack",
+  "status": "retake_recommended",
+  "productionReview": "pending",
+  "firstPassChoice": "A",
+  "decision": {
+    "referenceForStagingOnly": "A",
+    "reason": "A возвращает стойку и положение лука ближе к кадру 0. В обеих версиях выпуск обозначен главным образом стрелой и изменением контура лука с тетивой. Отдельный от головы акцент правой кисти в ключевом окне не подтверждён.",
+    "limit": "Сдвиги относятся к проекции в пикселях. Сопоставление деталей не измеряет суставы в 3D и не доказывает отсутствие движения по глубине."
+  },
+  "packet": {
+    "manifest": {
+      "packetId": "8faf690ed10601c01edbe5af59f90c535e049d2dc52a744f635953441cfc05ac",
+      "clipId": "Medusa-LungeAttack",
+      "variantMapSha256": "4005d896c31067d6caca66e4e6ed9ead93441e09a851444c3e1447598072300a",
+      "payloadSha256": {
+        "X.mp4": "a30f1e964767e357064d306164895bdb10b769532ef328920e5325412c74dbb8",
+        "Y.mp4": "a9dffe2640a6fd92451bb7f1d94a85e5c05a0cdba1ab1e0af59a495ba0da162b",
+        "figure.png": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+        "profile.png": "50bac5c9dca7f0cb8badc512d7b88e7cd2e192eb7568791105fe8d833d9e5d86",
+        "X-frames.jpg": "c620d2993faf54ebb0a640c8356a18a15977a7a251a12b4017a213291fecd9d6",
+        "Y-frames.jpg": "d0eae678ca7d95da58ae31f01fdbcdee31ddf5ed467906bd64edaab9627c338c",
+        "brief.md": "e35bcf27d0af8c7ba4e2524944878f4d85e6621f77ecd780f3f7728e7cd4d04d"
+      }
+    },
+    "variantMap": {
+      "X": {
+        "variant": "B",
+        "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/B/ref.mp4",
+        "sha256": "704e0607b9dc1c7235ac905ec259b02b6260469e6387183a7ce1879d7894a191"
+      },
+      "Y": {
+        "variant": "A",
+        "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/A/ref.mp4",
+        "sha256": "3cb0ceea21e2f738d3ecbbdb78b05c13169751f0fd5e4fab68a27cc7ae2a7b5c"
+      }
+    }
+  },
+  "visualObservation": {
+    "scope": "independent_clipped_frame_description",
+    "model": "Z-Code GLM-5.3-Flash",
+    "reasoning": "maximum",
+    "sheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-LungeAttack-release-challenge.jpg",
+    "sheetSHA256": "bb32dcedfe633fe5d7606b4a99d3b44deff9a4c098e95ecb6944276ce6d672d0",
+    "fps": 24,
+    "samples": {
+      "X": [
+        0,
+        70,
+        73,
+        74,
+        76,
+        84,
+        100,
+        239
+      ],
+      "Y": [
+        0,
+        132,
+        135,
+        136,
+        138,
+        146,
+        162,
+        239
+      ]
+    },
+    "responseSummary": {
+      "X": "В окне 74–76 стрела исчезает и тетива распрямляется. Положение правой кисти в 76 названо неопределённым из-за перекрытия. Наблюдатель предположил явный отвод к 84.",
+      "Y": "В 138 стрела исчезла, лук ещё меняет силуэт. Правая кисть в 138 выглядит близкой к лицу. Наблюдатель предположил явный отвод к 146.",
+      "shared": "Левая кисть выглядит удерживающей рукоять. Деталь у края кадра. Наблюдатель отметил сходство крайних поз в обоих вариантах."
+    },
+    "responseSHA256": "d5d3359944b72fc085352642e51065ca55c9ccde08c72f2a6e33065dfb51d3f6"
+  },
+  "challenge": {
+    "method": "Кадры взяты из анонимного пакета. Крупный план обрезан справа от лука. Основная часть траектории стрелы за краем кадра. Шаблоны яркости правого запястья, наруча, центрального украшения головы и левого хвата сопоставлены нормированной корреляцией. Координаты конца лука отмечены вручную в том же кадре.",
+    "finding": "В X при переходе 73→76 детали запястья и головы дали относительный сдвиг (−1, −1) px. В Y при переходе 135→138 разница равна (0, 0) px. При этом центр верхнего кольца лука смещается на (+31, −7) и (+42, −17) px соответственно. В обоих роликах кадр без стрелы показывает прямую тетиву. Левый хват визуально держится в окне выпуска.",
+    "matchFields": [
+      "dxPx",
+      "dyPx",
+      "normalizedCorrelation"
+    ],
+    "tracks": {
+      "X": {
+        "baseline": 73,
+        "framing": {
+          "sourceCropXYWH": [
+            510,
+            48,
+            314,
+            349
+          ],
+          "pedestalWidthPxApprox": 288
+        },
+        "templatesCropXYHalfSizeSearchRadius": {
+          "forearmArmor": [
+            36,
+            114,
+            10,
+            13
+          ],
+          "wrist": [
+            66,
+            116,
+            7,
+            17
+          ],
+          "centralHeadOrnament": [
+            118,
+            81,
+            9,
+            14
+          ],
+          "leftGrip": [
+            282,
+            128,
+            9,
+            14
+          ]
+        },
+        "matchFromBaseline": {
+          "74": {
+            "forearmArmor": [
+              0,
+              0,
+              0.9826
+            ],
+            "wrist": [
+              0,
+              0,
+              0.9971
+            ],
+            "centralHeadOrnament": [
+              1,
+              0,
+              0.9724
+            ],
+            "leftGrip": [
+              2,
+              3,
+              0.99
+            ]
+          },
+          "76": {
+            "forearmArmor": [
+              5,
+              -2,
+              0.9943
+            ],
+            "wrist": [
+              4,
+              -1,
+              0.9948
+            ],
+            "centralHeadOrnament": [
+              5,
+              0,
+              0.9844
+            ],
+            "leftGrip": [
+              6,
+              14,
+              0.9685
+            ]
+          },
+          "84": {
+            "forearmArmor": [
+              5,
+              -2,
+              0.9846
+            ],
+            "wrist": [
+              4,
+              -1,
+              0.9913
+            ],
+            "centralHeadOrnament": [
+              5,
+              0,
+              0.9689
+            ],
+            "leftGrip": [
+              12,
+              13,
+              0.9551
+            ]
+          },
+          "100": {
+            "forearmArmor": [
+              7,
+              -3,
+              0.9798
+            ],
+            "wrist": [
+              4,
+              -1,
+              0.9805
+            ],
+            "centralHeadOrnament": [
+              6,
+              0,
+              0.8487
+            ],
+            "leftGrip": [
+              7,
+              14,
+              0.6402
+            ]
+          }
+        },
+        "manualBowTipPixelCenters": {
+          "73": [
+            210,
+            17
+          ],
+          "76": [
+            241,
+            10
+          ]
+        }
+      },
+      "Y": {
+        "baseline": 135,
+        "framing": {
+          "sourceCropXYWH": [
+            510,
+            48,
+            314,
+            349
+          ],
+          "pedestalWidthPxApprox": 288
+        },
+        "templatesCropXYHalfSizeSearchRadius": {
+          "forearmArmor": [
+            36,
+            118,
+            10,
+            13
+          ],
+          "wrist": [
+            69,
+            125,
+            7,
+            17
+          ],
+          "centralHeadOrnament": [
+            120,
+            80,
+            9,
+            14
+          ],
+          "leftGrip": [
+            287,
+            138,
+            9,
+            14
+          ]
+        },
+        "matchFromBaseline": {
+          "136": {
+            "forearmArmor": [
+              0,
+              0,
+              0.9979
+            ],
+            "wrist": [
+              0,
+              0,
+              0.9945
+            ],
+            "centralHeadOrnament": [
+              0,
+              0,
+              0.9936
+            ],
+            "leftGrip": [
+              0,
+              0,
+              0.9918
+            ]
+          },
+          "138": {
+            "forearmArmor": [
+              2,
+              0,
+              0.9603
+            ],
+            "wrist": [
+              2,
+              0,
+              0.9834
+            ],
+            "centralHeadOrnament": [
+              2,
+              0,
+              0.9786
+            ],
+            "leftGrip": [
+              7,
+              6,
+              0.9603
+            ]
+          },
+          "146": {
+            "forearmArmor": [
+              4,
+              -2,
+              0.9687
+            ],
+            "wrist": [
+              4,
+              -1,
+              0.9263
+            ],
+            "centralHeadOrnament": [
+              5,
+              0,
+              0.9447
+            ],
+            "leftGrip": [
+              5,
+              8,
+              0.9802
+            ]
+          },
+          "162": {
+            "forearmArmor": [
+              5,
+              -3,
+              0.9744
+            ],
+            "wrist": [
+              3,
+              -2,
+              0.9669
+            ],
+            "centralHeadOrnament": [
+              6,
+              0,
+              0.71
+            ],
+            "leftGrip": [
+              -11,
+              14,
+              0.6689
+            ]
+          }
+        },
+        "manualBowTipPixelCenters": {
+          "135": [
+            212,
+            39
+          ],
+          "138": [
+            254,
+            22
+          ]
+        }
+      }
+    },
+    "independentClaimsChecked": {
+      "visibleReleaseCue": "В обоих вариантах подтверждена смена положения тетивы при почти неподвижной правой кисти. На 84 в X и на 146 в Y отслеживаемая деталь запястья остаётся в пределах двух пикселей относительно детали головы в сравнении с кадром натяжения. Ракурс не подтверждает отдельный отвод кисти на этих кадрах.",
+      "endPose": "На X 239 правая рука уходит от стартовой позы на талии вниз, лук стоит иначе. Сопоставление с кадром 0 на том же листе расходится с наблюдением о совпадении. Y возвращает правую руку и лук ближе к исходному силуэту."
+    }
+  },
+  "retake": {
+    "status": "prompt_ready",
+    "inputImage": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png",
+    "prompt": "Одно непрерывное видео. Неподвижная горизонтальная камера показывает игровую миниатюру Медузы в три четверти. Обе кисти и вся низкая круглая подставка остаются в кадре. Сохрани серебристый металл, исходные пропорции, змеи в короне, неподвижную опору обеих стоп и лук в левой кисти. Медуза поднимает лук вперёд, подводит правую кисть к щеке и на коротком акценте отчётливо отводит её от щеки и линии лица. Сделай жест различимым по силуэту кисти. Стрелы и следа полёта в кадре нет. Лук и тетива сохраняют форму. Левая кисть держит рукоять на протяжении движения. Обе руки и лук возвращаются в исходную стойку, затем фигура замирает. Камера и подставка неподвижны.",
+    "inputSHA256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103"
+  },
+  "unrealHandoff": {
+    "gameTiming": {
+      "fps": 24,
+      "intervals": 14,
+      "loop": false,
+      "lastPose": "rest",
+      "contactFrame": 8
+    },
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+      "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3"
+    },
+    "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton",
+    "rigProfile": "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-h2anim.json",
+    "envelopeReport": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+    "currentLungeRadiusUU": 36.887702195924206,
+    "maximumRadiusUU": 33.6,
+    "checks": [
+      "Сохранить упор стоп, правую кисть у щеки перед выпуском и короткий различимый отвод кисти на кадре Contact.",
+      "Удерживать жёсткий лук на weapon.L под hand.L. Выпуск стрелы остаётся за действующим игровым событием.",
+      "Сократить горизонтальный вынос, чтобы вершины во всём клипе оставались в радиусе 33,6 UU при текущем масштабе. Измерить полукадры и сверить возврат в стойку."
+    ],
+    "checkedCurrentPeakOverLimitUU": 3.287702
+  }
+}
