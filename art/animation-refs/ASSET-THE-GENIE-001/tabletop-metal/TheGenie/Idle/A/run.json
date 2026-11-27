@@ -2,9 +2,9 @@
   "id": "TheGenie-Idle-A",
   "clip": "TheGenie-Idle",
   "variant": "A",
-  "status": "prepared",
+  "status": "verified",
   "provider": "Google Gemini",
-  "browser": "Google Chrome",
+  "browser": null,
   "preparedAt": "2026-11-27T19:10:20+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/input/gemini-landscape.png",
@@ -17,5 +17,56 @@
     "aspectRatio": "16:9",
     "format": "Video"
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Лампа неподвижна, дымовая опора цельная, стоп у фигуры нет. Плечи парят над фиксированной лампой, складка дыма меняется мало. Begin in the original pose and show one continuous action. This is a fictional genie sculpted in silver. Keep its two arms and its single solid sculpted smoke column in place of legs. The lower curl stays continuously attached to the spout. The same lamp stays fixed on the same pedestal and holds its original outline. Let the shoulders rise and settle once. Allow only a small bend in the upper portion of the smoke sculpture, then return to the original pose and hold."
+  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Лампа неподвижна, дымовая опора цельная, стоп у фигуры нет. Плечи парят над фиксированной лампой, складка дыма меняется мало. Begin in the original pose and show one continuous action. This is a fictional genie sculpted in silver. Keep its two arms and its single solid sculpted smoke column in place of legs. The lower curl stays continuously attached to the spout. The same lamp stays fixed on the same pedestal and holds its original outline. Let the shoulders rise and settle once. Allow only a small bend in the upper portion of the smoke sculpture, then return to the original pose and hold.",
+  "client": "Gemini desktop app",
+  "submittedAt": "2026-11-28T01:59:36+05:00",
+  "conversationUrl": "https://gemini.google.com/u/1/app/17186acd346b9f78?pli=1",
+  "downloadedAt": "2026-11-28T02:01:41+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/ref.mp4",
+    "sha256": "16e6e0eb2edc78c5e53657ab2d473b82bffe18393d5724f2474c08725a9d8651",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "10.026667",
+      "size": "2060013"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "240"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "470"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 143,
+        "seconds": 5.958
+      },
+      {
+        "frame": 239,
+        "seconds": 9.958
+      }
+    ]
+  },
+  "verifiedAt": "2026-11-28T02:01:47+05:00",
+  "visualCheck": "Desktop Gemini render, original exported from the same conversation in Chrome. Four samples show a locked full-figure shot and stationary pedestal and lamp. The silver smoke column remains connected at the spout. The largest visible beat near 3 seconds is a broad two-arm opening alongside a slight rise, then the figure returns close to the original pose by 6 seconds. The arm gesture is larger than the requested shoulder motion. AAC present at -60.5 dB mean, -41.5 dB peak."
 }
