@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from math import cos, sin, radians
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from build_map_textures import SRC_W, SRC_H, TEX, make_layers, png16
@@ -114,12 +115,29 @@ def graph(key, spec):
                              multizoneCells=sum(len(s["zones"]) > 1 for s in spaces)))
 
 
+def wear_markers(image, ink, forest):
+    key = "Ground076" if forest else "Fabric030"
+    source = REPO / "art/material-library/cc0-raw" / key / f"{key}_2K-JPG_Color.jpg"
+    with Image.open(source) as material:
+        texture = material.convert("L").resize(image.size, Image.Resampling.LANCZOS)
+    values = np.asarray(texture,dtype=np.float32)
+    low, high = np.percentile(values,[5,95])
+    spread = max(1,high-low)
+    detail = np.clip((values-np.median(values))/spread,-.7,.7)
+    weight = np.asarray(ink,dtype=np.float32)/255
+    multiplier = 1+detail*weight*(.16 if forest else .13)
+    colors = np.asarray(image,dtype=np.float32)
+    return Image.fromarray(np.rint(colors*multiplier[...,None]).clip(0,255).astype(np.uint8))
+
+
 def art(key, topo):
     forest = key == "sherwood-forest"
     source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
     with Image.open(source) as rendered:
         image = rendered.convert("RGB").resize((SRC_W, SRC_H), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(image)
+    ink = Image.new("L",image.size)
+    wear = ImageDraw.Draw(ink)
 
     positions = {s["id"]: tuple(s["layout"].values()) for s in topo["spaces"]}
     vec = dict(ring=dict(r_center_px=RADIUS, r_outer_px=RADIUS+4, width_fwhm_px=7),
@@ -145,6 +163,7 @@ def art(key, topo):
         def box(r):
             return x-r, y-r, x+r, y+r
         draw.ellipse(box(RADIUS+5), fill="#211D1C", outline="#181617", width=2)
+        wear.ellipse(box(RADIUS-5),fill=255)
         zones = space["zones"]
         for index, zone in enumerate(zones):
             a, b = -90 + 360*index/len(zones), -90 + 360*(index+1)/len(zones)
@@ -156,10 +175,12 @@ def art(key, topo):
                 vec["dividers"].setdefault(sid, []).append(dict(apex_px=(x,y), end_px=ray))
         for ray in vec["dividers"].get(sid, []):
             draw.line((ray["apex_px"], ray["end_px"]), fill="#3E3731", width=4)
+            wear.line((ray["apex_px"],ray["end_px"]),fill=0,width=7)
         draw.ellipse(box(RADIUS-2), outline="#E7CD9E", width=3)
         if space["start"]:
             draw.text((x, y+2), str(space["start"]), fill="#252020", anchor="mm", font_size=33, stroke_width=1)
-    return image, vec
+            wear.ellipse((x-13,y-14,x+13,y+18),fill=0)
+    return wear_markers(image,ink,forest), vec
 
 
 def build(key, spec):

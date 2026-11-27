@@ -2,8 +2,9 @@
 
 Run with Blender, then run author_mapkit_boards.py and import through the worktree editor.
 """
-from math import cos, sin, pi, radians, exp
+from math import cos, sin, pi, radians, exp, hypot
 from pathlib import Path
+from random import Random
 import sys
 
 import bpy
@@ -13,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(HERE.parent / "env_kit")]
 import k_blender as kit
-from mapkit_scene_data import MAPS, RUNS, SCENE_ANCHOR, SURFACES, scene_name
+from mapkit_prop_refinement import export_variant, smooth_oak
+from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SCENE_ANCHOR, SURFACES, scene_name
 
 OUT = REPO / "scraped-data/derived/maps"
 TEX = REPO / "art/material-library/cc0-raw"
@@ -63,12 +65,61 @@ class Geometry:
         for i,p in enumerate(ring):
             self.face(((x,y,z),p,ring[(i+1)%n]),key)
 
+    def mound(self, x, y, z, rx, ry, height, base, top, seed, segments=11):
+        rng = Random(seed)
+        rim, shoulder = [], []
+        angle = rng.random() * pi
+        for i in range(segments):
+            a = angle + i*2*pi/segments
+            edge = rng.uniform(.79,1.13)
+            mid = rng.uniform(.45,.69)
+            rim.append((x+rx*cos(a)*edge,y+ry*sin(a)*edge,z))
+            shoulder.append((x+rx*cos(a)*mid,y+ry*sin(a)*mid,z+height*rng.uniform(.67,.91)))
+        peak = (x+rx*.11,y-ry*.15,z+height)
+        for i in range(segments):
+            j = (i+1)%segments
+            self.face((rim[i],rim[j],shoulder[j]),base)
+            self.face((rim[i],shoulder[j],shoulder[i]),base)
+            self.face((shoulder[i],shoulder[j],peak),top)
+
+    def arch(self, x, y, spring, radius, width, depth, material):
+        for i in range(13):
+            a,b = i*pi/13,(i+1)*pi/13
+            r = radius+width
+            ring = [(x+radius*cos(a),spring+radius*sin(a)),(x+r*cos(a),spring+r*sin(a)),
+                    (x+r*cos(b),spring+r*sin(b)),(x+radius*cos(b),spring+radius*sin(b))]
+            back = [(a,y,b) for a,b in ring]
+            front = [(a,y+depth,b) for a,b in ring]
+            self.face(back,material,"xz")
+            self.face(front[::-1],material,"xz")
+            for j in range(4):
+                k=(j+1)%4
+                side_axis = "yz" if abs(ring[j][1]-ring[k][1]) > abs(ring[j][0]-ring[k][0]) else "xy"
+                self.face((back[j],front[j],front[k],back[k]),material,side_axis)
+
+    def path(self, points, half_width, height, material):
+        strips=[]
+        for i,(x,y) in enumerate(points):
+            before=points[max(0,i-1)]
+            after=points[min(len(points)-1,i+1)]
+            dx,dy=after[0]-before[0],after[1]-before[1]
+            width=half_width/hypot(dx,dy)
+            strips.append(((x-dy*width,y+dx*width,height),(x+dy*width,y-dx*width,height)))
+        for (a,b),(d,c) in zip(strips,strips[1:]):
+            self.face((a,b,c,d),material)
+
 
 def runner(g, x0, x1, y0, y1, z):
     g.box("runnerbinding",x0,x1,y0,y1,z,z+.4)
     g.box("runner",x0+4,x1-4,y0+4,y1-4,z+.4,z+.8)
     for y in (y0+10,y1-12):
         g.box("runnerbinding",x0+4,x1-4,y,y+2,z+.8,z+1)
+    w=(x1-x0-22)/6
+    for band in (y0+13,y1-20):
+        for i in range(6):
+            x=x0+11+i*w
+            g.face(((x,band,z+1.1),(x+w*.45,band-3,z+1.1),(x+w,band,z+1.1),
+                    (x+w*.45,band+3,z+1.1)),"runnerbinding")
 
 
 def bookshelf(g, x, y, z, width, tiers):
@@ -82,15 +133,55 @@ def bookshelf(g, x, y, z, width, tiers):
             g.box(hue,xx,xx+6,y+29,y+41,shelf_z+4,shelf_z+19+(j*7)%12)
 
 
+def garden_bed(g, x, y, rx, ry, z, seed):
+    g.mound(x,y,z-2,rx,ry,10,"trim","earth",seed)
+    rng=Random(seed)
+    for i in range(7):
+        a=i*2*pi/7
+        px=x+rx*.59*cos(a)
+        py=y+ry*.59*sin(a)
+        g.mound(px,py,z+5,rx*rng.uniform(.28,.43),ry*rng.uniform(.28,.49),
+                rng.uniform(13,24),"leaf","fernleaf" if i%3==0 else "leaf",seed+i,8)
+
+
+def doorway(g, x, y, z, width, height, material):
+    jamb=9
+    r=width/2
+    for sign in (-1,1):
+        pier=x+sign*(r+jamb/2)
+        g.box(material,pier-jamb/2,pier+jamb/2,y,y+16,z,z+height)
+        g.box("trim",pier-8,pier+8,y-2,y+18,z,z+8)
+        g.box("trim",pier-6,pier+6,y-3,y+19,z+height-5,z+height+3)
+    g.arch(x,y,z+height,r,jamb,16,material)
+
+
+def drape(g, x, y, z, width, height):
+    for i in range(9):
+        a=x+i*width/9
+        b=x+(i+1)*width/9
+        d0=y+6*sin(i*pi*.67)
+        d1=y+6*sin((i+1)*pi*.67)
+        g.face(((a+width*.19,d0,z),(b+width*.19,d1,z+2*cos(i)),(b,d1,z+height),
+                (a,d0,z+height)),"drape","xz")
+    g.box("brass",x-3,x+width+3,y-3,y+3,z+height,z+height+3)
+
+
 def manor_scene(g, field):
     """Warm rear/right cutaway, cool stone terraces from the side down to the gate."""
     if field:
         g.box("court",-459,459,-300,300,-11,0)
-        g.box("stone",-440,-87,-275,-190,-2,2)
-        g.box("stone",-388,-295,-194,267,-2,2)
-        g.box("stone",-440,451,179,277,-3,2)
-        for y in (-142,44,129):
-            g.box("leaf",-438,-374,y,y+67,0,13)
+        walk=((-337,-305),(-337,-181),(-356,-64),(-353,89),(-322,171),(-271,225),(-179,240),(70,234),(273,225),(458,217))
+        side=((-446,-242),(-343,-230),(-272,-225),(-180,-214),(-115,-190))
+        for route,size in ((walk,45),(side,39)):
+            g.path(route,size+6,1,"trim")
+            g.path(route,size,2,"stone")
+        for y in (-120,35,137):
+            garden_bed(g,-420,y,32,38,1,300+y)
+        garden_bed(g,-233,-88,53,43,1,367)
+        garden_bed(g,-274,16,38,29,1,411)
+        for offset in (0,1,2,3):
+            g.box("trim",-253,-126,163+offset*6,194-offset*3,0,2+offset*3)
+        g.ellipse("trim",-289,122,32,29,4,24)
         g.box("wood",-136,455,-294,153,-4,3)
         for material,x0,x1,y0,y1 in (
             ("oak",-132,197,-285,-48),("violet",220,447,-285,-48),
@@ -104,6 +195,9 @@ def manor_scene(g, field):
             g.box("wood",x0-1,x1+1,y0-1,y1+1,33,37)
         bookshelf(g,-114,-279,6,74,2)
         bookshelf(g,-30,-279,6,68,2)
+        doorway(g,138,-40,5,47,30,"oak")
+        for x in (-127,202,436):
+            g.box("trim",x-5,x+5,-47,-31,5,30)
         runner(g,-21,176,-199,-81,5)
         runner(g,255,412,-232,-122,5)
         for i in range(8):
@@ -111,7 +205,7 @@ def manor_scene(g, field):
             g.box("wood",43,114,y,y+17,3,7+3*i)
             g.box("brass",45,112,y+15,y+18,7+3*i,8+3*i)
         return
-    g.box("stone",-1110,1110,-880,824,-190,-52)
+    g.box("ashlar",-1110,1110,-880,824,-190,-52)
     g.box("court",-1100,1100,-857,807,-53,-21)
     g.box("moss",-1110,-730,-860,823,-20,-15)
     g.box("moss",740,1100,-830,809,-20,-14)
@@ -119,6 +213,11 @@ def manor_scene(g, field):
     g.box("stone",-760,750,369,508,-24,-16)
     g.box("stone",-681,-491,-476,373,-24,-17)
     g.box("stone",-760,806,-550,-465,-24,-15)
+    g.box("stone",-360,-102,327,506,-23,-14)
+    for step in range(5):
+        y=362-step*18
+        g.box("trim",-369+step*9,-74-step*9,y,y+19,-21,-10+step*3)
+        g.box("ashlar",-374+step*9,-369+step*9,y,y+19,-11,-5+step*3)
     # Raised timber floor open toward the camera.
     g.box("stone",-468,801,-585,-309,-53,-14)
     g.box("wood",-466,797,-582,-312,-15,0)
@@ -129,6 +228,13 @@ def manor_scene(g, field):
     g.box("wood",104,183,-582,-314,-1,1)
     runner(g,-274,21,-455,-321,1)
     runner(g,196,406,-455,-325,1)
+    runner(g,510,725,-241,1,1)
+    for x in (579,610):
+        for y in (-112,-81):
+            g.box("oak",x-2,x+2,y-2,y+2,1,26)
+    g.ellipse("oak",596,-96,25,21,27,24)
+    g.ellipse("trim",596,-96,22,18,28,24)
+    g.box("brass",590,604,-100,-91,28,30)
     # Solid wall segments, inset glass, cap moulding and panel rails.
     g.box("stone",-477,805,-589,-579,-8,31)
     g.box("oak",-475,801,-587,-571,31,146)
@@ -142,6 +248,18 @@ def manor_scene(g, field):
         g.box("windows",x-36,x+36,-560,-556,71,133)
         g.box("wood",x-2,x+2,-556,-550,70,136)
         g.box("wood",x-37,x+37,-557,-551,100,104)
+        g.arch(x,-558,105,36,8,10,"trim")
+        drape(g,x-50,-549,64,24,71)
+        drape(g,x+21,-549,70,24,65)
+    # Interior jambs and low partition walls keep the three areas legible in cutaway.
+    doorway(g,124,-488,1,85,60,"oak")
+    doorway(g,125,-352,1,81,35,"trim")
+    g.box("oak",101,115,-572,-515,0,56)
+    g.box("oak",153,168,-472,-323,0,41)
+    g.box("trim",147,175,-475,-321,39,45)
+    g.box("oak",465,480,-524,-319,0,58)
+    g.box("oak",465,482,-273,-123,0,67)
+    g.box("trim",462,485,-279,-122,65,71)
     # Library shelving and a short return wall enclosing the parlor.
     for x in (-443,-281,119):
         bookshelf(g,x,-548,1,82,4)
@@ -155,6 +273,10 @@ def manor_scene(g, field):
         g.box("wood",431,516,y-11,y,0,7*(i+1))
         g.box("brass",432,515,y-2,y+1,7*(i+1),7*(i+1)+1)
     g.box("wood",427,521,-580,-559,0,70)
+    for i in range(6):
+        y=-457-17*i
+        for x in (422,520):
+            g.box("oak",x,x+3,y,y+3,5+i*10,34+i*10)
     # Low stone garden wall, wrought-iron rail and hedges along the opening.
     for x0,x1 in ((-776,-395),(-66,725)):
         g.box("stone",x0,x1,432,466,-21,-4)
@@ -164,11 +286,11 @@ def manor_scene(g, field):
         for x in range(x0,x1-25,110):
             g.box("stone",x,x+15,437,463,-12,34)
     for y in (-452,-312,-101,66,238,348):
-        g.box("leaf",-780,-711,y,y+74,-19,13)
-        g.ellipse("leaf",-741,y+40,52,59,13,18)
+        garden_bed(g,-753,y+36,69,52,-16,1100+y)
     for x in (-678,-494,64,242,418,647):
-        g.box("leaf",x,x+92,501,550,-19,15)
-        g.ellipse("leaf",x+47,528,49,36,15,18)
+        garden_bed(g,x+42,530,59,42,-16,2400+x)
+    for x,y,rx,ry in ((-703,258,48,47),(-663,-304,59,31),(545,266,62,42),(706,186,74,47),(638,346,55,34)):
+        garden_bed(g,x,y,rx,ry,-17,1600+x+y)
 
 
 def forest_scene(g, field):
@@ -177,13 +299,28 @@ def forest_scene(g, field):
     columns,rows = int(2*extent_x/step)+1,int(2*extent_y/step)+1
     def height(x,y):
         bump=6*sin(x/106)+5*cos(y/97)+3*sin((x+y)/56)
-        return (1 if field else -19)+bump*(0.36 if field else 1)
+        if field:
+            return 1+bump*.64
+        relief=0.0
+        for cx,cy,rx,ry,h in ((-676,-232,142,245,52),(-683,269,135,195,47),
+                              (688,89,132,256,41),(428,-556,217,134,46)):
+            relief+=h*exp(-((x-cx)/rx)**2-((y-cy)/ry)**2)
+        return -23+bump+relief
     for j in range(rows):
         for i in range(columns):
             x,y=-extent_x+i*step,-extent_y+j*step
             a,b,c,d=((u,v,height(u,v)) for u,v in ((x,y),(x+step,y),(x+step,y+step),(x,y+step)))
             g.face((a,b,c),"forestfloor")
             g.face((a,c,d),"forestfloor")
+    banks=((-387,-178,30,24),(-314,154,25,19),(325,105,39,21),(348,-192,35,23)) if field else (
+        (-677,-214,114,80),(-603,-131,52,32),(-603,243,88,68),(-692,283,63,47),
+        (660,161,64,57),(595,186,46,29),(581,-273,52,39),(426,-490,111,79),
+        (416,359,43,31),(-298,467,86,43),(-510,397,46,23))
+    for i,(x,y,rx,ry) in enumerate(banks):
+        z=height(x,y)-ry*.25-13
+        g.mound(x,y,z,rx,ry,ry*.58+14,"forestfloor","forestfloor",4400+i,16)
+        for j in (-1,1):
+            g.mound(x+rx*.49*j,y+ry*.25,z+8,rx*.51,ry*.4,ry*.33+12,"bankstone","forestfloor",5800+i*2+j,11)
     if field:
         return
     g.box("earth",-1285,1290,-967,970,-150,-37)
@@ -264,6 +401,8 @@ def field_assets(spec):
             src=objects[0]
             mesh=src.data.copy()
             mesh.transform(src.matrix_world)
+            if name == "SherwoodOakTree":
+                smooth_oak(mesh)
             mesh.materials.clear()
             mesh.materials.append(prop_material(name,export))
             for polygon in mesh.polygons:
@@ -350,6 +489,9 @@ def run():
         shape(g,False)
         materials=[kit.flat_material(f"MapKit_{key}") for key in SURFACES]
         kit.export(g.mesh.to_object(materials),out/f"{scene_name(spec)}.fbx")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        run_key, source, variant = REFINED_PROPS[key]
+        export_variant(kit,source,variant,CANDIDATES/RUNS[run_key]/"export",out,manor)
         bpy.ops.wm.read_factory_settings(use_empty=True)
         g=Geometry(spec["name"]+"Field",(0,0,0))
         shape(g,True)

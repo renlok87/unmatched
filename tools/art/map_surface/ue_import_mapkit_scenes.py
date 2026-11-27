@@ -13,13 +13,14 @@ import ue_import_env_kit as env
 import ue_import_mapkit_run as importer
 sys.path.insert(0,str(HERE.parent/"concept_paste"))
 import ue_import_concept_paste as paste
-from mapkit_scene_data import MAPS, RUNS, SURFACES, scene_name, scene_package
+from mapkit_scene_data import MAPS, REFINED_PROPS, RUNS, SURFACES, prop_package, scene_name, scene_package
 
 EAL = u.EditorAssetLibrary
 MEL = u.MaterialEditingLibrary
 DECK = ROOT/"scraped-data/derived/maps"
 TAG = "MapKitSceneSource"
 MAT_ROOT = "/Game/EnvMaps/Scene/MapKit"
+SCENE_CLOCK = "/Game/EnvMaps/Scene/MPC_EnvScene"
 
 
 def verified_props():
@@ -53,6 +54,120 @@ def expression(mat, cls, x, y, **props):
     for key,value in props.items():
         node.set_editor_property(key,value)
     return node
+
+
+def custom_output(mat, label, code, property, sources, rgb=True):
+    node=expression(mat,u.MaterialExpressionCustom,0,0,description=label,code=code,
+                    output_type=(u.CustomMaterialOutputType.CMOT_FLOAT3 if rgb else
+                                 u.CustomMaterialOutputType.CMOT_FLOAT1))
+    pins=[]
+    for name in sources:
+        pin=u.CustomInput()
+        pin.set_editor_property("input_name",name)
+        pins.append(pin)
+    node.set_editor_property("inputs",pins)
+    for name,src in sources.items():
+        MEL.connect_material_expressions(src,"",node,name)
+    MEL.connect_material_property(node,"",property)
+
+
+def animated_material(name, revision):
+    path=f"{MAT_ROOT}/{name}"
+    mat=u.load_asset(path) if EAL.does_asset_exist(path) else None
+    if mat is not None and EAL.get_metadata_tag(mat,TAG)==revision:
+        return mat,None
+    if mat is None:
+        mat=u.AssetToolsHelpers.get_asset_tools().create_asset(name,MAT_ROOT,u.Material,u.MaterialFactoryNew())
+    MEL.delete_all_material_expressions(mat)
+    mpc=u.load_asset(SCENE_CLOCK)
+    if mpc is None:
+        raise RuntimeError(f"Missing shared environment animation collection {SCENE_CLOCK}")
+    clock={"Live":expression(mat,u.MaterialExpressionCollectionParameter,-650,290,collection=mpc,parameter_name="Live"),
+           "Seconds":expression(mat,u.MaterialExpressionTime,-650,380),
+           "Pos":expression(mat,u.MaterialExpressionWorldPosition,-650,470)}
+    return mat,clock
+
+
+def save_animated(mat, revision):
+    MEL.recompile_material(mat)
+    EAL.set_metadata_tag(mat,TAG,revision)
+    if not EAL.save_loaded_asset(mat,False):
+        raise RuntimeError(f"Could not save animated material {mat.get_path_name()}")
+    return mat
+
+
+def fountain_water():
+    revision="mapkit-water-3"
+    mat,clock=animated_material("M_MapKit_FountainWater",revision)
+    if clock is None:
+        return mat
+    mat.set_editor_property("tangent_space_normal",False)
+    material=u.MaterialProperty
+    custom_output(mat,"Two cross ripples",
+                  "float t = Seconds * Live;\n"
+                  "float2 p = Pos.xy * 0.117;\n"
+                  "return normalize(float3(0.10*sin(p.x+0.64*p.y-3.4*t)+0.045*cos(p.y+2.3*t),"
+                  "0.09*cos(p.y-0.43*p.x+2.7*t),1.0));",
+                  material.MP_NORMAL,clock)
+    custom_output(mat,"Water highlights",
+                  "float t = Seconds * Live;\n"
+                  "float bands = 0.5+0.5*sin(Pos.x*0.090+Pos.y*0.13-3.1*t);\n"
+                  "return float3(0.019,0.067,0.077)*lerp(0.77,1.18,bands);",
+                  material.MP_BASE_COLOR,clock)
+    for value,prop in ((.36,material.MP_ROUGHNESS),(.48,material.MP_SPECULAR)):
+        MEL.connect_material_property(expression(mat,u.MaterialExpressionConstant,-420,550,r=value),"",prop)
+    return save_animated(mat,revision)
+
+
+def oak_breeze():
+    revision="mapkit-oak-breeze-1"
+    mat,clock=animated_material("M_MapKit_OakBreeze",revision)
+    if clock is None:
+        return mat
+    material=u.MaterialProperty
+    base="/Game/EnvKit/Sherwood/T_Env_SherwoodOakTree_"
+    for i,(suffix,outputs) in enumerate((
+            ("BC",(("RGB",material.MP_BASE_COLOR),)),("N",(("RGB",material.MP_NORMAL),)),
+            ("ORM",(("R",material.MP_AMBIENT_OCCLUSION),("G",material.MP_ROUGHNESS),("B",material.MP_METALLIC))))):
+        texture=u.load_asset(base+suffix)
+        if texture is None:
+            raise RuntimeError(f"Missing oak texture {base+suffix}")
+        args={"texture":texture}
+        if suffix=="N":
+            args["sampler_type"]=u.MaterialSamplerType.SAMPLERTYPE_NORMAL
+        elif suffix=="ORM":
+            args["sampler_type"]=u.MaterialSamplerType.SAMPLERTYPE_MASKS
+        node=expression(mat,u.MaterialExpressionTextureSample,-620,i*120,**args)
+        for output,prop in outputs:
+            MEL.connect_material_property(node,output,prop)
+    clock["Center"]=expression(mat,u.MaterialExpressionObjectPositionWS,-650,560)
+    custom_output(mat,"Canopy gust, fixed roots",
+                  "float weight = saturate((Pos.z-Center.z+22.0)/110.0);\n"
+                  "float t = Seconds;\n"
+                  "float wind = sin(1.7*t+Pos.x*0.013+Pos.y*0.009) + 0.37*sin(4.3*t+Pos.z*0.057);\n"
+                  "return float3(2.5,1.1,0.30)*wind*weight*weight*Live;",
+                  material.MP_WORLD_POSITION_OFFSET,clock)
+    return save_animated(mat,revision)
+
+
+def undergrowth_material():
+    leaf="MI_MapKit_Undergrowth"
+    path=f"{MAT_ROOT}/{leaf}"
+    inst=u.load_asset(path) if EAL.does_asset_exist(path) else None
+    parent=u.load_asset("/Game/EnvKit/Fab/Sarpedon/MI_EnvFab_BushNight")
+    if parent is None:
+        raise RuntimeError("Missing the shared Fab undergrowth material")
+    if inst is None:
+        inst=u.AssetToolsHelpers.get_asset_tools().create_asset(
+            leaf,MAT_ROOT,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew())
+    MEL.set_material_instance_parent(inst,parent)
+    MEL.set_material_instance_scalar_parameter_value(inst,"NightSaturation",.62)
+    MEL.set_material_instance_scalar_parameter_value(inst,"NightValue",.31)
+    MEL.set_material_instance_vector_parameter_value(inst,"NightTint",u.LinearColor(.96,1.21,.50,1))
+    MEL.update_material_instance(inst)
+    if not EAL.save_loaded_asset(inst,False):
+        raise RuntimeError(f"Could not save {path}")
+    return inst.get_path_name()
 
 
 def texture_set(texset):
@@ -144,15 +259,51 @@ def import_scene(spec,key,materials):
     return dict(path=path,slots=actual,sha256=digest)
 
 
+def import_refined_prop(key,spec):
+    _,source,name=REFINED_PROPS[key]
+    basename=f"SM_Env_{name}"
+    path=f"/Game/EnvMaps/{spec['name']}/Scene/{basename}"
+    file=DECK/key/f"{basename}.fbx"
+    original=u.load_asset(prop_package(spec,source))
+    if original is None:
+        raise RuntimeError(f"Missing the source mesh for {path}")
+    fountain=key=="baskerville-manor"
+    materials={"MapKit_Prop":original.get_material(0) if fountain else oak_breeze()}
+    if fountain:
+        materials["MapKit_Water"]=fountain_water()
+    digest=sha256(file.read_bytes()).hexdigest()
+    mesh=u.load_asset(path) if EAL.does_asset_exist(path) else None
+    if mesh is None or EAL.get_metadata_tag(mesh,TAG)!=digest:
+        env.import_mesh(dict(abs=str(file),path=str(file.relative_to(ROOT))),path,1)
+        mesh=u.load_asset(path)
+    if not isinstance(mesh,u.StaticMesh):
+        raise TypeError(f"Expected a static mesh at {path}")
+    actual={}
+    for i,slot in enumerate(mesh.get_editor_property("static_materials")):
+        name=str(slot.get_editor_property("imported_material_slot_name"))
+        if name not in materials:
+            raise RuntimeError(f"Unrecognized slot {name} on {path}")
+        mesh.set_material(i,materials[name])
+        actual[name]=materials[name].get_path_name()
+    if actual.keys()!=materials.keys():
+        raise RuntimeError(f"Unexpected material layout on {path}: {actual}")
+    EAL.set_metadata_tag(mesh,TAG,digest)
+    if not EAL.save_loaded_asset(mesh,False):
+        raise RuntimeError(f"Could not save {path}")
+    return dict(path=path,slots=actual,sha256=digest)
+
+
 def run():
     if Path(u.Paths.project_dir()).resolve()!=ROOT/"unreal/Unmatched":
         raise RuntimeError("This script must run in the checkout's editor")
     props=verified_props()
     materials={k:material(k) for k in SURFACES}
     scenes={key:import_scene(spec,key,materials) for key,spec in MAPS.items()}
+    refined={key:import_refined_prop(key,spec) for key,spec in MAPS.items()}
+    undergrowth=undergrowth_material()
     report=Path(u.Paths.project_saved_dir())/"EnvMaps/mapkit-lit-scene-import.json"
     report.parent.mkdir(parents=True,exist_ok=True)
-    report.write_text(json.dumps(dict(props=props,scenes=scenes),indent=2)+"\n",encoding="utf8")
+    report.write_text(json.dumps(dict(props=props,scenes=scenes,refined=refined,undergrowth=undergrowth),indent=2)+"\n",encoding="utf8")
     u.log(f"MAPKIT-SCENE-IMPORT ok report={report}")
 
 

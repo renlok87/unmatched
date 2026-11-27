@@ -110,42 +110,42 @@
      30,
      0
     ],
-    "intensity": 3.7,
+    "intensity": 4.25,
     "colorLinear": [
-     0.77,
-     0.82,
-     1.0
+     0.59,
+     0.72,
+     1
     ],
     "castShadows": true,
     "shadow": {
      "distanceUU": 3600,
      "cascades": 2,
-     "contactShadowLength": 0.0
+     "contactShadowLength": 0.1
     }
    },
    "sky": {
     "source": "cubemap",
     "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
     "lowerHemisphereIsBlack": false,
-    "intensity": 3.2,
+    "intensity": 1.8,
     "colorLinear": [
-     0.63,
-     0.72,
-     0.99
+     0.52,
+     0.66,
+     1
     ]
    },
    "fog": {
     "colorLinear": [
-     0.13,
      0.17,
-     0.27
+     0.25,
+     0.4
     ],
-    "density": 0.22,
-    "heightFalloff": 0.2,
-    "heightZ": -400,
-    "startDistanceUU": 2900,
-    "endDistanceUU": 6000,
-    "maxOpacity": 1.0
+    "density": 0.18,
+    "heightFalloff": 0.28,
+    "heightZ": -210,
+    "startDistanceUU": 2840,
+    "endDistanceUU": 7000,
+    "maxOpacity": 0.4
    },
    "exposure": {
     "method": "histogram-fixed",
@@ -173,7 +173,7 @@
     },
     "rim": {
      "lux": 3.5,
-     "colorSrgb": "#A8C0FF",
+     "colorSrgb": "#BDD3FF",
      "innerConeDeg": 16,
      "outerConeDeg": 30,
      "heightMul": 1.0,
@@ -190,7 +190,22 @@
     }
    },
    "points": [
-    {"name": "window-fill", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 100, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
+    {
+     "name": "window-fill",
+     "role": "cool",
+     "at": [
+      -0.275,
+      -0.142,
+      565
+     ],
+     "intensity": 45,
+     "radiusUU": 900,
+     "colorLinear": [
+      0.82,
+      0.88,
+      1.0
+     ]
+    }
    ],
    "mapGrade": {
     "nightEV": -0.24,
@@ -228,42 +243,42 @@
      30,
      0
     ],
-    "intensity": 5.2,
+    "intensity": 5.25,
     "colorLinear": [
-     1.0,
-     0.9,
-     0.73
+     0.91,
+     0.95,
+     0.71
     ],
     "castShadows": true,
     "shadow": {
      "distanceUU": 3600,
      "cascades": 2,
-     "contactShadowLength": 0.0
+     "contactShadowLength": 0.09
     }
    },
    "sky": {
     "source": "cubemap",
     "cubemap": "/Game/S08/Render/TC_S08_AmbientDome",
     "lowerHemisphereIsBlack": false,
-    "intensity": 4.3,
+    "intensity": 2.05,
     "colorLinear": [
-     0.77,
-     0.88,
-     0.74
+     0.63,
+     0.79,
+     0.81
     ]
    },
    "fog": {
     "colorLinear": [
-     0.16,
-     0.21,
-     0.16
+     0.19,
+     0.28,
+     0.27
     ],
-    "density": 0.22,
-    "heightFalloff": 0.2,
-    "heightZ": -400,
-    "startDistanceUU": 2900,
-    "endDistanceUU": 6000,
-    "maxOpacity": 1.0
+    "density": 0.2,
+    "heightFalloff": 0.28,
+    "heightZ": -210,
+    "startDistanceUU": 2840,
+    "endDistanceUU": 7000,
+    "maxOpacity": 0.4
    },
    "exposure": {
     "method": "histogram-fixed",
@@ -291,7 +306,7 @@
     },
     "rim": {
      "lux": 3.5,
-     "colorSrgb": "#A8C0FF",
+     "colorSrgb": "#B4D7BF",
      "innerConeDeg": 16,
      "outerConeDeg": 30,
      "heightMul": 1.0,
@@ -308,7 +323,22 @@
     }
    },
    "points": [
-    {"name": "canopy-fill", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 100, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
+    {
+     "name": "canopy-fill",
+     "role": "cool",
+     "at": [
+      -0.129,
+      0.042,
+      675
+     ],
+     "intensity": 45,
+     "radiusUU": 900,
+     "colorLinear": [
+      0.82,
+      0.88,
+      1.0
+     ]
+    }
    ],
    "mapGrade": {
     "nightEV": -0.1,
@@ -498,14 +528,14 @@
     "lit3d": {
      "variant": "scene",
      "required": [
-      "/Game/EnvMaps/BaskervilleManor/Scene/SM_Env_BaskervilleManorScene"
+      "/Game/EnvMaps/BaskervilleManor/Scene/SM_Env_BaskervilleManorScene",
+      "/Game/EnvMaps/BaskervilleManor/Scene/SM_Env_BaskervilleGardenFountainLive"
      ],
      "sky": false,
      "hide": [
       "tray",
       "ground",
       "backdrop",
-      "fog",
       "baseProps",
       "baseFx",
       "layoutLights"
@@ -514,77 +544,105 @@
       {
        "id": "hearth",
        "loc": [
-        -125,
-        -397,
-        78
+        -122,
+        -398,
+        42
        ],
-       "colorSrgb": "#FFAB67",
-       "intensityCd": 63,
-       "radius": 385
+       "colorSrgb": "#FFA452",
+       "intensityCd": 29,
+       "radius": 360,
+       "flicker": {
+        "amp": 0.24,
+        "hz": 3.5
+       }
       },
       {
        "id": "dining",
        "loc": [
-        305,
-        -363,
-        115
+        267,
+        -394,
+        164
        ],
-       "colorSrgb": "#FFCE9E",
-       "intensityCd": 50,
-       "radius": 395
+       "colorSrgb": "#FFC689",
+       "intensityCd": 39,
+       "radius": 382,
+       "flicker": {
+        "amp": 0.08,
+        "hz": 4.1
+       }
       },
       {
        "id": "parlor",
        "loc": [
-        564,
-        -129,
-        115
+        610,
+        -94,
+        99
        ],
-       "colorSrgb": "#FFD6A0",
-       "intensityCd": 57,
-       "radius": 270
+       "colorSrgb": "#FFCBA9",
+       "intensityCd": 39,
+       "radius": 328,
+       "flicker": {
+        "amp": 0.04,
+        "hz": 3.5
+       }
       },
       {
        "id": "garden",
        "loc": [
         -593,
-        303,
-        111
+        301,
+        102
        ],
-       "colorSrgb": "#FFB67A",
-       "intensityCd": 65,
-       "radius": 315
+       "colorSrgb": "#FFB363",
+       "intensityCd": 40,
+       "radius": 302,
+       "flicker": {
+        "amp": 0.07,
+        "hz": 4.3
+       }
       },
       {
        "id": "garden-n",
        "loc": [
         -564,
-        -337,
-        110
+        -363,
+        105
        ],
-       "colorSrgb": "#FFB46F",
-       "intensityCd": 55,
-       "radius": 300
+       "colorSrgb": "#FFBA77",
+       "intensityCd": 42,
+       "radius": 315,
+       "flicker": {
+        "amp": 0.06,
+        "hz": 4.7
+       }
       }
      ],
      "casters": [
-      "hearth-chair",
-      "hearth-chair-e",
-      "library-desk",
-      "library-clock",
-      "chair-w",
-      "chair-e",
-      "chair-n",
-      "parlor-piano",
-      "parlor-sofa",
-      "landing-bust",
-      "garden-fountain",
-      "garden-lamp-n",
-      "garden-lamp-s",
-      "garden-lamp-e",
-      "moor-rock",
+      "room-scene",
+      "hearth*",
+      "library*",
+      "dining-table",
+      "parlor*",
+      "garden*",
       "moor-yew",
-      "garden-gate"
+      "courtyard-*"
+     ],
+     "anims": [
+      {
+       "prop": "courtyard-ferns",
+       "swayDeg": 0.9,
+       "swayHz": 0.29,
+       "axis": "y"
+      },
+      {
+       "prop": "terrace-ferns",
+       "swayDeg": 1.05,
+       "swayHz": 0.23,
+       "axis": "x"
+      }
+     ],
+     "winds": [
+      "courtyard-shrub-*"
      ]
     }
    },
@@ -825,14 +883,14 @@
     "lit3d": {
      "variant": "scene",
      "required": [
-      "/Game/EnvMaps/SherwoodForest/Scene/SM_Env_SherwoodForestScene"
+      "/Game/EnvMaps/SherwoodForest/Scene/SM_Env_SherwoodForestScene",
+      "/Game/EnvMaps/SherwoodForest/Scene/SM_Env_SherwoodOakTreeDressed"
      ],
      "sky": false,
      "hide": [
       "tray",
       "ground",
       "backdrop",
-      "fog",
       "baseProps",
       "baseFx",
       "layoutLights"
@@ -842,70 +900,112 @@
        "id": "camp-fire",
        "loc": [
         122,
-        -381,
-        51
+        -393,
+        31
        ],
-       "colorSrgb": "#FF9E51",
-       "intensityCd": 65,
-       "radius": 376
+       "colorSrgb": "#FF9E54",
+       "intensityCd": 43,
+       "radius": 395,
+       "flicker": {
+        "amp": 0.3,
+        "hz": 3.4
+       }
       },
       {
        "id": "camp-lantern",
        "loc": [
-        270,
-        -469,
-        93
+        266,
+        -490,
+        128
        ],
-       "colorSrgb": "#FFB76D",
-       "intensityCd": 36,
-       "radius": 244
+       "colorSrgb": "#FFD290",
+       "intensityCd": 25,
+       "radius": 246,
+       "flicker": {
+        "amp": 0.08,
+        "hz": 4.8
+       }
       },
       {
        "id": "canopy-w",
        "loc": [
-        -439,
-        -120,
-        370
+        -378,
+        -81,
+        239
        ],
-       "colorSrgb": "#CCDB9A",
-       "intensityCd": 110,
-       "radius": 585
+       "colorSrgb": "#C4E3F3",
+       "intensityCd": 96,
+       "radius": 512
       },
       {
        "id": "canopy-e",
        "loc": [
-        544,
-        148,
-        430
+        558,
+        111,
+        274
        ],
-       "colorSrgb": "#C9D9A4",
-       "intensityCd": 86,
-       "radius": 590
+       "colorSrgb": "#B7D5E4",
+       "intensityCd": 94,
+       "radius": 473
       }
      ],
      "casters": [
       "forest-terrain",
-      "oak-near-left",
-      "oak-near-right",
-      "camp-fire",
-      "camp-bench",
-      "camp-pot",
-      "camp-rack",
-      "camp-lantern",
-      "camp-cart",
-      "trail-post",
+      "oak-*",
+      "camp-*",
+      "rock-*",
       "fallen-log",
-      "rock-clearing",
-      "rock-foot",
-      "rock-gully",
-      "stump-east",
-      "stump-front",
-      "fern-w",
-      "fern-nw",
-      "fern-ne",
-      "fern-e",
-      "fern-sw",
-      "fern-se"
+      "stump-*",
+      "fern-*",
+      "bank-*",
+      "grove-brush-*"
+     ],
+     "anims": [
+      {
+       "prop": "camp-lantern",
+       "swayDeg": 1.25,
+       "swayHz": 0.38,
+       "axis": "y"
+      },
+      {
+       "prop": "fern-w",
+       "swayDeg": 1.6,
+       "swayHz": 0.23,
+       "axis": "x"
+      },
+      {
+       "prop": "fern-ne",
+       "swayDeg": 1.31,
+       "swayHz": 0.29,
+       "axis": "y"
+      },
+      {
+       "prop": "fern-e",
+       "swayDeg": 1.7,
+       "swayHz": 0.25,
+       "axis": "x"
+      },
+      {
+       "prop": "fern-sw",
+       "swayDeg": 1.3,
+       "swayHz": 0.24,
+       "axis": "y"
+      },
+      {
+       "prop": "bank-fern-n",
+       "swayDeg": 1.3,
+       "swayHz": 0.21,
+       "axis": "y"
+      },
+      {
+       "prop": "bank-fern-s",
+       "swayDeg": 1.1,
+       "swayHz": 0.27,
+       "axis": "x"
+      }
+     ],
+     "winds": [
+      "grove-brush-*"
      ]
     }
    },

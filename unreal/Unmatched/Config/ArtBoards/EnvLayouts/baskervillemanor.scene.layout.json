@@ -120,11 +120,11 @@
     "id": "parlor-piano",
     "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleGrandPiano",
     "loc": [
-     557,
-     -150,
-     0
+     588,
+     -227,
+     1
     ],
-    "yawDeg": 180,
+    "yawDeg": 169,
     "scale": 2.5,
     "castShadow": true
    },
@@ -132,12 +132,12 @@
     "id": "parlor-sofa",
     "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleChesterfieldSofa",
     "loc": [
-     631,
-     -62,
-     0
+     671,
+     -94,
+     1
     ],
-    "yawDeg": 0,
-    "scale": 1.7,
+    "yawDeg": 180,
+    "scale": 1.85,
     "castShadow": true
    },
    {
@@ -154,7 +154,7 @@
    },
    {
     "id": "garden-fountain",
-    "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleGardenFountain",
+    "mesh": "/Game/EnvMaps/BaskervilleManor/Scene/SM_Env_BaskervilleGardenFountainLive",
     "loc": [
      -612,
      91,
@@ -235,6 +235,105 @@
     "yawDeg": 90,
     "scale": 2.45,
     "castShadow": true
+   },
+   {
+    "id": "courtyard-ferns",
+    "mesh": "/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster",
+    "loc": [
+     -538,
+     190,
+     -18
+    ],
+    "yawDeg": 84,
+    "scale": 1.43,
+    "castShadow": true
+   },
+   {
+    "id": "terrace-ferns",
+    "mesh": "/Game/EnvKit/Sherwood/SM_Env_SherwoodFernCluster",
+    "loc": [
+     524,
+     281,
+     -18
+    ],
+    "yawDeg": 216,
+    "scale": 1.54,
+    "castShadow": true
+   },
+   {
+    "id": "courtyard-rock-foot",
+    "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleMoorTorBoulder",
+    "loc": [
+     -697,
+     319,
+     -15
+    ],
+    "yawDeg": 103,
+    "scale": 1.02,
+    "castShadow": true
+   },
+   {
+    "id": "parlor-screen-chair",
+    "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleWingbackArmchair",
+    "loc": [
+     551,
+     -98,
+     1
+    ],
+    "yawDeg": 14,
+    "scale": 1.6,
+    "castShadow": true
+   },
+   {
+    "id": "parlor-clock",
+    "mesh": "/Game/EnvKit/Baskerville/SM_Env_BaskervilleGrandfatherClock",
+    "loc": [
+     751,
+     -196,
+     0
+    ],
+    "yawDeg": 180,
+    "scale": 1.55,
+    "castShadow": true
+   },
+   {
+    "id": "courtyard-shrub-n",
+    "mesh": "/Game/EnvKit/Fab/Sarpedon/SM_EnvFab_Bush",
+    "loc": [
+     -656,
+     -304,
+     -24
+    ],
+    "yawDeg": 27,
+    "scale": 0.26,
+    "castShadow": true,
+    "material": "/Game/EnvMaps/Scene/MapKit/MI_MapKit_Undergrowth"
+   },
+   {
+    "id": "courtyard-shrub-s",
+    "mesh": "/Game/EnvKit/Fab/Sarpedon/SM_EnvFab_Bush",
+    "loc": [
+     -707,
+     264,
+     -26
+    ],
+    "yawDeg": 158,
+    "scale": 0.25,
+    "castShadow": true,
+    "material": "/Game/EnvMaps/Scene/MapKit/MI_MapKit_Undergrowth"
+   },
+   {
+    "id": "courtyard-shrub-e",
+    "mesh": "/Game/EnvKit/Fab/Sarpedon/SM_EnvFab_Bush",
+    "loc": [
+     525,
+     293,
+     -25
+    ],
+    "yawDeg": 102,
+    "scale": 0.22,
+    "castShadow": true,
+    "material": "/Game/EnvMaps/Scene/MapKit/MI_MapKit_Undergrowth"
    }
   ],
   "replace": [
@@ -249,6 +348,108 @@
     "yawDeg": 90,
     "scale": 2.7,
     "castShadow": true
+   }
+  ]
+ },
+ "fx": {
+  "add": [
+   {
+    "id": "hearth-core",
+    "system": "/Game/EnvKit/FX/NS_Env_FireCore",
+    "loc": [
+     -122,
+     -398,
+     25
+    ],
+    "yawDeg": 0,
+    "scale": 0.64,
+    "seed": 18540,
+    "warmupS": 2,
+    "reducedMotion": "freeze"
+   },
+   {
+    "id": "hearth-flame",
+    "system": "/Game/EnvKit/FX/NS_Env_FireTongues",
+    "loc": [
+     -122,
+     -398,
+     26
+    ],
+    "yawDeg": 45,
+    "scale": 0.78,
+    "seed": 18541,
+    "warmupS": 2,
+    "reducedMotion": "freeze"
+   },
+   {
+    "id": "hearth-embers",
+    "system": "/Game/EnvKit/FX/NS_Env_FireEmbers",
+    "loc": [
+     -122,
+     -398,
+     38
+    ],
+    "yawDeg": 0,
+    "scale": 0.64,
+    "seed": 18542,
+    "warmupS": 2,
+    "reducedMotion": "off"
+   },
+   {
+    "id": "gas-n",
+    "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+    "loc": [
+     -566,
+     -354,
+     101
+    ],
+    "yawDeg": 0,
+    "scale": 0.42,
+    "seed": 18548,
+    "warmupS": 2,
+    "reducedMotion": "freeze"
+   },
+   {
+    "id": "gas-s",
+    "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+    "loc": [
+     -593,
+     333,
+     100
+    ],
+    "yawDeg": 0,
+    "scale": 0.42,
+    "seed": 18549,
+    "warmupS": 2,
+    "reducedMotion": "freeze"
+   },
+   {
+    "id": "gas-e",
+    "system": "/Game/EnvKit/FX/NS_Env_LanternFlame",
+    "loc": [
+     557,
+     319,
+     87
+    ],
+    "yawDeg": 0,
+    "scale": 0.36,
+    "seed": 18550,
+    "warmupS": 2,
+    "reducedMotion": "freeze"
+   },
+   {
+    "id": "fountain-spray",
+    "system": "/Game/EnvKit/FX/NS_Env_FallsSpray",
+    "loc": [
+     -612,
+     91,
+     94
+    ],
+    "yawDeg": 0,
+    "scale": 0.27,
+    "seed": 18551,
+    "warmupS": 1.5,
+    "reducedMotion": "off"
    }
   ]
  }

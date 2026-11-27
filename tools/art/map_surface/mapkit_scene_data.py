@@ -6,23 +6,33 @@ FOREST = "ASSET-MAPKIT-SHERWOOD-FOREST-001/20261021-smartmesh"
 RUNS = {"p0": P0, "manor": MANOR, "forest": FOREST}
 SCENE_ANCHOR = (0, -462, 0)
 
+REFINED_PROPS = {
+    "baskerville-manor": ("manor", "BaskervilleGardenFountain", "BaskervilleGardenFountainLive"),
+    "sherwood-forest": ("p0", "SherwoodOakTree", "SherwoodOakTreeDressed"),
+}
+
 # The texture sets also exist as /Game/EnvKit/Ground/Sets packages.
 # Tint values are linear multipliers.
 SURFACES = {
-    "stone": ("Rock058", (0.70, 0.81, 0.88), 0.87, 145),
+    "stone": ("PavingStones138", (0.64, 0.71, 0.77), 0.84, 160),
+    "trim": ("Rock058", (0.58, 0.61, 0.61), 0.77, 125),
+    "ashlar": ("PavingStones138", (0.43, 0.44, 0.46), 0.91, 190),
     "court": ("Gravel021", (0.57, 0.69, 0.80), 0.83, 128),
     "wood": ("Planks023A", (0.84, 0.63, 0.49), 0.70, 155),
     "oak": ("Planks023A", (0.48, 0.32, 0.25), 0.66, 132),
     "green": ("Planks023A", (0.37, 0.52, 0.32), 0.79, 148),
     "violet": ("Planks023A", (0.57, 0.39, 0.53), 0.76, 136),
-    "runner": (None, (0.14, 0.04, 0.034), 0.96, 128),
-    "runnerbinding": (None, (0.40, 0.24, 0.09), 0.94, 128),
+    "runner": ("Fabric030", (0.36, 0.075, 0.038), 0.95, 112),
+    "runnerbinding": ("Fabric030", (0.51, 0.29, 0.13), 0.94, 122),
+    "drape": ("Fabric030", (0.26, 0.055, 0.043), 0.92, 112),
     "brass": (None, (0.38, 0.25, 0.08), 0.46, 128),
     "iron": (None, (0.045, 0.049, 0.056), 0.65, 120),
     "windows": (None, (0.045, 0.12, 0.23), 0.31, 120),
     "moss": ("Moss002", (0.75, 0.89, 0.55), 0.92, 165),
-    "leaf": ("Moss002", (0.43, 0.72, 0.30), 0.91, 96),
-    "earth": ("Ground055S", (0.62, 0.56, 0.41), 0.91, 185),
+    "leaf": ("Moss002", (0.28, 0.44, 0.24), 0.91, 96),
+    "fernleaf": ("Moss002", (0.42, 0.51, 0.24), 0.89, 104),
+    "earth": ("Ground076", (0.49, 0.43, 0.34), 0.91, 185),
+    "bankstone": ("Rock058", (0.33, 0.39, 0.33), 0.87, 136),
     "forestfloor": (None, (1.0, 1.0, 1.0), 0.91, 180),
 }
 
@@ -90,18 +100,18 @@ MANOR_FIELD = (
     ("dining-chair", "manor", "BaskervilleDiningChair", (377,-186,1), 180, 1.0),
     ("dining-chair-s", "manor", "BaskervilleDiningChair", (332,-142,1), -90, 1.0),
     ("dining-chair-w", "manor", "BaskervilleDiningChair", (278,-186,5), 0, 1.42),
-    ("garden-fountain", "manor", "BaskervilleGardenFountain", (-289,122,1), 81, 1.33),
+    ("garden-bust", "manor", "BaskervilleMarbleBust", (-289,122,6), 92, 1.62),
     ("garden-lamp", "manor", "BaskervilleGardenGasLamp", (-121,210,2), 48, 1.08),
     ("garden-rock", "manor", "BaskervilleMoorTorBoulder", (-329,-84,2), 63, 1.05),
 )
 FOREST_FIELD = (
     ("fallen-log", "p0", "SherwoodFallenLog", (23,25,1), 30, 2.23),
-    ("boulder-centre", "forest", "SherwoodMossyBoulder", (-110,83,1), 31, 1.5),
+    ("boulder-centre", "forest", "SherwoodRockCluster", (-120,79,1), 142, 2.4),
     ("boulder-e", "forest", "SherwoodRockCluster", (216,73,0), 95, 1.34),
     ("fern-centre", "p0", "SherwoodFernCluster", (-25,-27,0), 43, 1.23),
     ("fern-w", "p0", "SherwoodFernCluster", (-283,-150,0), 7, 1.15),
     ("forest-oak-ne", "p0", "SherwoodOakTree", (317,-210,0), 42, 0.82),
-    ("forest-oak-sw", "p0", "SherwoodOakTree", (-335,186,0), 206, 0.75),
+    ("forest-oak-sw", "p0", "SherwoodMajorOak", (-346,194,0), 206, 0.71),
     ("forest-oak-nw", "p0", "SherwoodMajorOak", (-431,-245,-3), 156, 0.66),
     ("forest-oak-se", "p0", "SherwoodOakTree", (420,225,-1), 22, 0.77),
     ("forest-rock-bank", "forest", "SherwoodRockCluster", (-265,-70,-1), 43, 1.51),
