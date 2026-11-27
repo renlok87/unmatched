@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T01:33:10+05:00",
+  "updatedAt": "2026-11-28T01:43:23+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -61,13 +61,13 @@
     "Charlie",
     "Daisy"
   ],
-  "verifiedVariants": 20,
+  "verifiedVariants": 21,
   "verifiedPairs": 10,
   "lastCompletePair": "KingArthur-LungeAttack",
-  "nextVariant": "KingArthur-HitReact-A",
+  "nextVariant": "KingArthur-HitReact-B",
   "blockers": [
     {
-      "id": "KingArthur-HitReact-A",
+      "id": "KingArthur-HitReact-B",
       "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
     }
   ],
@@ -195,14 +195,16 @@
     },
     {
       "id": "KingArthur-HitReact-A",
-      "status": "blocked",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/run.json",
-      "client": "Gemini desktop app"
+      "client": "Gemini desktop app",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/ref.mp4"
     },
     {
       "id": "KingArthur-HitReact-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/B/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "KingArthur-DeathSettle-A",
