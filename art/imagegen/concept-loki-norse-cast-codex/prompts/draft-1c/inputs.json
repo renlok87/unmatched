@@ -1,0 +1,137 @@
+{
+  "schema": "unmatched.loki-norse-1c-inputs/1",
+  "assetId": "ASSET-LOKI-001",
+  "stage": "1c",
+  "generator": "Google Gemini desktop",
+  "status": "prepared",
+  "generationCount": 0,
+  "perViewLimits": {
+    "thisRun": 2,
+    "allRuns": 4
+  },
+  "geometry": {
+    "tripoDraftJobId": "3896d02b-f34e-4c81-a305-b55b2343fe14",
+    "sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "52301a240209ba7c69686dd76eadbb835929e5c0c33486dfd28f673ec3991048"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/source-specs/tripo-3896d02b-draft.json",
+      "sha256": "62cdeb631adac2da6089d6e66dbcd7d4be91125ca1819e46bc8a6dcd9884c2b0"
+    },
+    "sideSelectionEvidence": {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/ortho-inspection.jpg",
+      "sha256": "c32370989f1be50b60ca665a65b41031447d8a12c8b401dfe9ca477058233311"
+    }
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-norse-cast-front-r1/final.json",
+    "sha256": "1702dd3c3c4e90a1b22b11a3428e7d47e5d6ebbbbad0c7bf209eb92cdccb5bfc"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #B7B6B3",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/front.txt",
+        "sha256": "57e847eeca3235dbabe78f1835f318c6ddb5b4d74f161c8c5ff951b6608cdd6c"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_front.png",
+          "sha256": "36cccfa18c8325edf10b807f066940af6ee6317367c5be5d8707405b4307f710"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+        }
+      ],
+      "expectedOutputName": "loki-front.png",
+      "result": null
+    },
+    {
+      "view": "right",
+      "tripoSlot": "RIGHT",
+      "prompt": {
+        "path": "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/right.txt",
+        "sha256": "2b436e12cb3714a6d19677b4e5745fc63e1cb545371c5b867baeeee18bdbf5dd"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_right.png",
+          "sha256": "7f322f35b5c85b38fda20189df555480add96a1246c88f1a642188914efe5eff"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+        }
+      ],
+      "expectedOutputName": "loki-side.png",
+      "result": null
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/back.txt",
+        "sha256": "73e6e6660cb2f8805991b3175102ea75912e45a8e38d8f291520ac3bc8491482"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_back.png",
+          "sha256": "765dacb895cc6bb9763af009c468ada15102e72ed85ef0bb7e18e1140e85e142"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
+        },
+        {
+          "role": "selected_right_profile_surface_consistency",
+          "path": "art/imagegen/concept-loki-norse-cast-codex/loki-side.png",
+          "sha256": null,
+          "status": "pending selection and checksum from the right view"
+        }
+      ],
+      "expectedOutputName": "loki-back.png",
+      "result": null
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "loki",
+    "role": "hero",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho_right.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-loki-norse-cast-codex/palette.json",
+      "sha256": "45d63701e6b02957e453d58c189c809d6ccb0a3d8ae60a0dfddd748134962843"
+    },
+    "minimumTopPct": 4,
+    "generateSheet": true
+  },
+  "sourceControls": {
+    "allViewsUseSameDraft": true,
+    "leftSlotEmpty": true,
+    "backRequiresFrozenSelectedRightView": true
+  },
+  "productionEligible": false
+}

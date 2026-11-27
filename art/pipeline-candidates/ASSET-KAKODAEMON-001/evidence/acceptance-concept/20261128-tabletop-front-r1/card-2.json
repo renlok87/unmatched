@@ -1,0 +1,89 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
+      "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex/design",
+    "files": ["kakodaemon-front.png", "checks-report.json"]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/design/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. Повторный расчёт воспроизвёл все строки отчёта, SHA-256 фронта совпал."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png при уменьшении полного кадра до 96 × 128 пикселей читаются два рога, маска, оба предплечья, просветы у локтей и цельная S-образная опора на прямой верхней кромке подставки. Открытая кисть справа от зрителя выступает за подставку и хорошо читается на тёмном фоне. У согнутой кисти слева от зрителя пальцы накладываются на грудь и начало завитка. В миниатюре пальцы отделяются от корпуса преимущественно бликом, а их кончики сливаются с рельефом завитка.",
+      "frames": ["kakodaemon-front.png"]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На этапе 1a представлен один вид kakodaemon-front.png. Фиксированное значение по concept-sheet.md §11.",
+      "frames": ["kakodaemon-front.png"]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png рёбра рогов, плоскости маски и литая опора с выпуклыми и вогнутыми участками убедительны как скульпт. В сравнении с medusa-quality-reference.png градации на лбу и плечах местами сводятся к широким ярким бликам, а мягкий рельеф груди и кисти теряется в тенях. У эталона границы мелкого рельефа и крупных форм лучше сохраняются в светлых и тёмных зонах.",
+      "frames": ["kakodaemon-front.png"]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png одна серебряная отделка объединяет маску, парные рога, две кисти, опору и подставку. Присутствуют все заданные формы. Отделка теплее холодных свотчей #ABB1B6, #757D84 и #D2D7DC из заявки. Медианы RGB на стенке подставки (196, 192, 185), теневом участке груди (87, 85, 79) и светлом участке лба (246, 246, 241) показывают смещение в сторону красного относительно синего.",
+      "frames": ["kakodaemon-front.png"]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Итог 7,5 ниже порога 8,0 при G-CHECKS PASS. Балл снизили наложение пальцев согнутой кисти на завиток, потеря рельефа в светах и тенях и тёплый сдвиг серебра относительно свотчей.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "fix": "Turn the inward hand slightly outward and shift its fingertips off the upper curl so they separate at a 96 by 128 thumbnail, preserving both elbow gaps and the single solid join to the pedestal.",
+      "tool": "Gemini 1a"
+    },
+    {
+      "item": "Q",
+      "frame": "kakodaemon-front.png",
+      "fix": "Soften the brightest highlight on the brow and shoulders and lift the dark chest and hand relief enough to keep its major planes legible under diffuse light.",
+      "tool": "Gemini 1a"
+    },
+    {
+      "item": "P",
+      "frame": "kakodaemon-front.png",
+      "fix": "Match the cool satin silver swatches #ABB1B6, #757D84, and #D2D7DC on both figure and pedestal with a neutral key light.",
+      "tool": "Gemini 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "note": "Выступ открытой кисти не мешает читаемости фронта. Габарит в клетке предстоит проверить по мешу в игровом ракурсе."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/kakodaemon_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Фронт r1 возвращён на доработку 1a по итогам независимой визуальной оценки."
+}
