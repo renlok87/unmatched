@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-6fa26c5c-cast",
+  "asset_id": "ASSET-BLACKBEARD-001",
+  "service": "tripo-studio",
+  "task_id": "6fa26c5c-796a-4727-84d8-78c997202877",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/6fa26c5c-796a-4727-84d8-78c997202877",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-front.png",
+        "sha256": "aa2ad55084cebe3a9ea2bd9cfaebedcbc09c1eb48fabaef41d2d3dda373b925d"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-side.png",
+        "sha256": "5295f13a3814fb4d888aeb26347a050a74fac0a83dfafaf8172de8154c45ad12"
+      },
+      "back": {
+        "path": "art/imagegen/concept-blackbeard-tabletop-metal-codex/blackbeard-back.png",
+        "sha256": "53b9bafc957eb0bd66ea1a807ee4d7f58e6b46d5f559d17451c0ed4134919043"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-h2-tripo/generation-request/generation-requests/8dfd8785a4fa615c.json",
+    "concept_prompts": "art/imagegen/concept-blackbeard-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict RIGHT; LEFT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 21545,
+        "balance_after": 21485
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-h2-tripo/source/blackbeard-h2-tripo-6fa26c5c-parts16.glb",
+      "expected_sha256": "7a5668e52d06eecd19cf2c7506706c02c58c1fc9affcb82360e1f46d761f5f6d",
+      "expected_bytes": 48055852,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1995138,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-BLACKBEARD-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

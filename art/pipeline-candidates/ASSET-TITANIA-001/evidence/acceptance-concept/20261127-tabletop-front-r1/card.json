@@ -1,0 +1,100 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-TITANIA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-titania-tabletop-metal-codex/design/titania-front.png",
+      "sha256": "1706e295a9a0767370df6763e0981bfd2984702506840c7decdf9f2d8814eaf9"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-titania-tabletop-metal-codex/design",
+    "files": [
+      "titania-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-titania-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-titania-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-titania-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-titania-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL"
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "All four dragonfly wing tips separate. The leafy train and planted feet survive at board scale. The raised right arm and floral gesture project directly over the upper wing ribs, so the small motif is much harder to separate than the left hand and wings.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a contains one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The layered leaf lobes, draped cuffs, crown botany and raised wing veins are distinct volumes. Crisp petal edges and modeled facial planes hold the scale of detail of the Medusa quality reference in the series silver.",
+      "frames": [
+        "titania-front.png"
+      ]
+    },
+    "P": {
+      "value": 1,
+      "rationale": "Crown, long hair, two wing pairs and leaf-and-petal gown are preserved in neutral satin silver. The required palm-connected cast pollen motif ends in a visibly floating leaf and speck. The leaf is separated from the stem by dark background and spans x258–294 and y101–131 at native size.",
+      "frames": [
+        "titania-front.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "rework_fix_list": [
+    {
+      "item": "P",
+      "frame": "titania-front.png",
+      "fix": "Integrate the pollen motif into one short relief attached directly to the raised right palm. Remove the isolated upper-left leaf and specks. Preserve the crown, four wings and both grounded feet.",
+      "tool": "Codex ImageGen stage 1a"
+    },
+    {
+      "item": "S",
+      "frame": "titania-front.png",
+      "fix": "Bring the raised right palm and connected ornament forward as a separately readable mass and leave at least four percent clean charcoal above the crown and wing tips.",
+      "tool": "Codex ImageGen stage 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "titania-front.png",
+      "note": "The four wing tips overhang both sides of the disc. Verify wing clearances during 1b and in the board camera."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The measured top margin is 3.246% against the 4.0% target. The full silhouette remains visible."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review.",
+  "verdict_reason": "The disconnected leaf and speck defeat the specified single-cast palm motif. The resulting 7.5 falls below 8.0 even though the machine checks pass."
+}

@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-3d4e8f07-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "87376d380d6a388b63cb2e585fc9408331abc53c0ab589f5c880f15b6f429a7e"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-DRACULA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "sha256": "84dd0ea701985eaa798126638a852c1c1b43e93e11365d110f3ea771d46d437c"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "56395348b99bdcbc1713de9677947ce5e261a1087eb007f60b52b8ced2286243"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46653768,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/source/dracula-draft-tripo-3d4e8f07.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "8b6d02cc3610ccab0dab47507a1aca76b88e39f912408d914cbd19584b606db2",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1943928
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1943928
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-dracula-tabletop-metal-codex/design/dracula-front.png",
+          "present": true,
+          "sha256": "b94cc792aac2a42250ad9b6c3d3e619b1dfcaa6424750265c4342bc319aed0c0",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:13:48+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-DRACULA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-DRACULA-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+          "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1943928
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46653768,
+            "expected_sha256": "8b6d02cc3610ccab0dab47507a1aca76b88e39f912408d914cbd19584b606db2",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/source/dracula-draft-tripo-3d4e8f07.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-dracula-tabletop-metal-codex/prompts/dracula-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/generation-request/generation-requests/58f69a45de0852d0.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-dracula-tabletop-metal-codex/design/dracula-front.png",
+              "sha256": "b94cc792aac2a42250ad9b6c3d3e619b1dfcaa6424750265c4342bc319aed0c0"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21785,
+              "balance_before": 21815,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-DRACULA-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-3d4e8f07-draft",
+        "task_id": "3d4e8f07-8938-4613-a8b8-0628b8b2e9e1",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/3d4e8f07-8938-4613-a8b8-0628b8b2e9e1"
+      },
+      "spec_sha256": "8428f7a1479e52763d811d82048b42011cc55ac8c86e342822818fba5f201259"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

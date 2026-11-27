@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-30412ff0-cast",
+  "asset_id": "ASSET-TOMOE-GOZEN-001",
+  "service": "tripo-studio",
+  "task_id": "30412ff0-dc63-418f-8b54-42c9eb64a31f",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/30412ff0-dc63-418f-8b54-42c9eb64a31f",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-front.png",
+        "sha256": "b3671e8a208bf087b81040ffb3c5d5a05324a687e510b75a975e5f8018f8ec4a"
+      },
+      "left": {
+        "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-side.png",
+        "sha256": "a62a4f1c01edb1ffaa8f0c95f7fe0bed1e57d6f653df60aaf6dab29a1c98a7db"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-back.png",
+        "sha256": "92771ee563a13dd1b3487d71a1c506231504711ec00300ea185b7420a85adc52"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-h2-tripo/generation-request/generation-requests/f3d86b3392640597.json",
+    "concept_prompts": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 21605,
+        "balance_after": 21545
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-h2-tripo/source/tomoe-gozen-h2-tripo-30412ff0-parts11.glb",
+      "expected_sha256": "11bd262ffd989a43426a43de011cf7c4418a5c03a5e76c388bf88bbc800965d7",
+      "expected_bytes": 47651648,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 11,
+      "glb_triangles": 1980432,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

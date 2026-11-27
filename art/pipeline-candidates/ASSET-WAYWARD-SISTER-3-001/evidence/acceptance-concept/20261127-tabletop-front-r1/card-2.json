@@ -1,0 +1,84 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/wayward-sister-3-front.png",
+      "sha256": "c352f992a4ad707111248d7eca1f91c63e6f8431f8acac27faa1ee70f2943c25"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design",
+    "files": [
+      "wayward-sister-3-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. Top clearance is 2.624% against the 4% target.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Wayward-sister-3-front.png gives the third witch a broad cauldron-carrying silhouette distinct from the two upright staff silhouettes. Both hands visibly grip the single vessel, both boots seat on the disc, and the face remains readable. The plume tip rises just to chin level beside the braid in projection.",
+      "frames": [
+        "wayward-sister-3-front.png",
+        "checks-report.json"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has a single view. The fixed value follows concept-sheet.md §11.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The separate boot straps, torn folds, stitched patch relief, stern facial planes and broad vessel rim deliver the sculptural detail of the project quality reference. The plume has a coherent sculpted base at the vessel opening.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin-silver material preserves the bent cowl, double grip and broad patched cloak, ring-shaped front boss and cauldron plume of the original design. It adds no independent hand prop.",
+      "frames": [
+        "wayward-sister-3-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-3-front.png",
+      "note": "In the 1b orthos verify that the opaque plume grows from the cauldron, its tip clears the face and braid in depth, and both boots keep contact. Leave at least 4% top clearance in 1c."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a03"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Обе кисти держат котёл. В 1b проверить крепление шлейфа и зазор у косы."
+}

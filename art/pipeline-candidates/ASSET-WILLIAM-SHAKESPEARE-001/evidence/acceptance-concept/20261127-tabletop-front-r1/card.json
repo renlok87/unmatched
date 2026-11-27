@@ -1,0 +1,83 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WILLIAM-SHAKESPEARE-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/design/william-shakespeare-front.png",
+      "sha256": "f97d149b222cba10dc51b089572c0574ac9b672b17893961fb08f354640e016f"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/design",
+    "files": [
+      "william-shakespeare-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-william-shakespeare-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. view.frame_top 4.213%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The quill vane clears the shoulder and face, and the open V and cover identify the book at reduced size. The book's inside corner runs into the doublet and cape outline in front projection.",
+      "frames": [
+        "william-shakespeare-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "william-shakespeare-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The feather's central rib, book spine and page layers, embroidered tailoring, cape edges and beard each have a distinct relief scale. The large cast forms and crisp secondary edges reach the craftsmanship reference.",
+      "frames": [
+        "william-shakespeare-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Balding forehead, side curls, pointed beard, falling collar and Elizabethan costume preserve the project portrait. The right grip holds one quill, the left supports one open book, and both shoes seat in one silver base.",
+      "frames": [
+        "william-shakespeare-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "william-shakespeare-front.png",
+      "note": "Keep the inner book corner clear of the cape and doublet in profile, and verify the spine-to-palm contact and broad quill against the draft."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical contacts and clearances remain for the draft."
+}

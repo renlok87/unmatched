@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-TOMOE-GOZEN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-front.png",
+      "sha256": "b3671e8a208bf087b81040ffb3c5d5a05324a687e510b75a975e5f8018f8ec4a"
+    },
+    {
+      "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-side.png",
+      "sha256": "a62a4f1c01edb1ffaa8f0c95f7fe0bed1e57d6f653df60aaf6dab29a1c98a7db"
+    },
+    {
+      "path": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/tomoe-gozen-back.png",
+      "sha256": "92771ee563a13dd1b3487d71a1c506231504711ec00300ea185b7420a85adc52"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex",
+    "files": [
+      "sheet-tomoe-gozen.png",
+      "tomoe-gozen-front.png",
+      "tomoe-gozen-side.png",
+      "tomoe-gozen-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-tomoe-gozen-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The asymmetrical ponytail and tied ribbons, separated empty left hand, and high naginata produce a recognizable silhouette. The right-hand shaft is continuous and both soles and the pole butt are visible on the pedestal.",
+      "frames": [
+        "tomoe-gozen-front.png",
+        "tomoe-gozen-side.png",
+        "tomoe-gozen-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The chosen left profile faces left like its selected ortho. The same right-hand grip, backward sweep of hair and ribbons, blade height, planted shaft and centered base read across the set. The profile tassel and ribbon folds have minor local differences from the draft.",
+      "frames": [
+        "tomoe-gozen-front.png",
+        "tomoe-gozen-side.png",
+        "tomoe-gozen-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The raised lacing on the o-yoroi plates, knee crests, woven knots, hair and naginata ornament have the form separation of the project quality reference. Larger hair and textile volumes stay visible at reduced size.",
+      "frames": [
+        "sheet-tomoe-gozen.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin silver finish carries the layered o-yoroi, headband with ribbons, long ponytail and single naginata in the figure's own right hand through all views.",
+      "frames": [
+        "tomoe-gozen-front.png",
+        "tomoe-gozen-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "tomoe-gozen-side.png",
+      "note": "Keep tassel attachment and hair ribbon shapes consistent during mesh review. Confirm the visually close pole butt and toe remain separate contacts in 3D."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

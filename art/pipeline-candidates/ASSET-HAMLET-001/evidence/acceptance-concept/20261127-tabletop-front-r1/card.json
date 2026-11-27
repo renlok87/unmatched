@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-HAMLET-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-hamlet-tabletop-metal-codex/design/hamlet-front.png",
+      "sha256": "c1941562c1d92d455ca2f26034d15c7c297adf7d44fb6ac9555935341c5ad69b"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-hamlet-tabletop-metal-codex/design",
+    "files": [
+      "hamlet-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-hamlet-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-hamlet-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.693%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The blade drops diagonally through charcoal and the raised skull clears the head and shoulder. The inner left forearm lies against the cape in projection, and a loop of the sword guard closely approaches the sword wrist cuff.",
+      "frames": [
+        "hamlet-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "hamlet-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The rolled ruff, fine doublet trim, sword guard, skull teeth and sockets, engraved clasp and folded clip of cape show varied relief scales comparable with the quality reference.",
+      "frames": [
+        "hamlet-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "His youthful face, waved hair, high ruff and asymmetric cape match the inherited prince design. The own-right rapier and own-left skull are distinct, and both boots visibly meet a single silver disc.",
+      "frames": [
+        "hamlet-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "hamlet-front.png",
+      "note": "Confirm that the narrow guard loops are continuous and clear of the cuff in depth. Preserve the swept sword and the open charcoal between the skull and shoulder."
+    },
+    {
+      "item": "Q",
+      "frame": "hamlet-front.png",
+      "note": "Inspect the narrow blade section, skull-to-fingers contact and exact level disc framing in the draft."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "hamlet-front.png",
+      "note": "The highest intact point starts 2.693% below the top. Leave at least 4% clear margin in the draft views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical contacts and clearances remain for the draft."
+}

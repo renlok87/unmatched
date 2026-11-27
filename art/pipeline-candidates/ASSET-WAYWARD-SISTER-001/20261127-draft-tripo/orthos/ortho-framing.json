@@ -1,0 +1,147 @@
+{
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+    1152,
+    1536
+  ],
+  "ortho_scale_m": 1.111111,
+  "metres_per_px": 0.0007233796296296296,
+  "axes": "Blender: front -Y, Z up, figure left (.L) = +X (BLENDER-MODEL-HANDBOOK §2.1)",
+  "bounds_m": {
+    "min": [
+      -0.28457,
+      -0.2599,
+      0.0
+    ],
+    "max": [
+      0.28457,
+      0.2599,
+      1.0
+    ]
+  },
+  "height_m": 1.0,
+  "base_center_m": [
+    -0.01069,
+    0.0
+  ],
+  "placement_pct": {
+    "figure_top_y": 4.0,
+    "base_bottom_y": 94.0,
+    "base_top_y_est": 89.5,
+    "base_center_x": 50.0
+  },
+  "light": "world grey 0.5 x1.0 + sun key 3.0 (az -35, el 35) + sun fill 1.2 (az 50, el 10), camera-relative; view transform Standard",
+  "views": {
+    "front": {
+      "file": "ortho_front.png",
+      "camera_location_m": [
+        -0.01069,
+        -3.52517,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "image_right_world_axis": "+X",
+      "base_width_pct": 64.534
+    },
+    "left": {
+      "file": "ortho_left.png",
+      "camera_location_m": [
+        3.51447,
+        0.0,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "image_right_world_axis": "+Y",
+      "base_width_pct": 62.376
+    },
+    "back": {
+      "file": "ortho_back.png",
+      "camera_location_m": [
+        -0.01069,
+        3.52517,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "image_right_world_axis": "-X",
+      "base_width_pct": 64.534
+    },
+    "right": {
+      "file": "ortho_right.png",
+      "camera_location_m": [
+        -3.53586,
+        0.0,
+        0.48889
+      ],
+      "camera_looks_along": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "image_right_world_axis": "-Y",
+      "base_width_pct": 62.376
+    }
+  },
+  "vertices": 949295,
+  "mesh_objects": 1,
+  "schema": "unmatched.draft-orthos/1",
+  "tool": "tools/art/concept/draft_orthos.py",
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261127-draft-tripo/source/wayward-sister-draft-tripo-1e3ad93f.glb",
+    "sha256": "1904aa2dcbc738acab004f5991d0d10c23ff7bb116e46fcea4b7c4e892bd0ad0",
+    "bytes": 45568560
+  },
+  "background_srgb": [
+    46,
+    46,
+    46
+  ],
+  "aspect": "3:4",
+  "outputs": {
+    "front": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261127-draft-tripo/orthos/ortho_front.png",
+      "sha256": "55f1f5247b05899f71eb8b23ae5d2f7979f2ab5e84e323b75dcc44d7b090b623",
+      "size": [
+        1152,
+        1536
+      ]
+    },
+    "left": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261127-draft-tripo/orthos/ortho_left.png",
+      "sha256": "c0a16182b5948a027fde840e0fa01d48744830824403a3f1d939ff2b48aa412a",
+      "size": [
+        1152,
+        1536
+      ]
+    },
+    "back": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261127-draft-tripo/orthos/ortho_back.png",
+      "sha256": "0454f9fc2f07511e980505c3c634a813a2e727925533c5b1a24df717b55d665a",
+      "size": [
+        1152,
+        1536
+      ]
+    },
+    "right": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261127-draft-tripo/orthos/ortho_right.png",
+      "sha256": "d80738386e5d6b9381ac4c8ffefaa5c502b9365c0dd11cdee2724d2142c047dd",
+      "size": [
+        1152,
+        1536
+      ]
+    }
+  },
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+  "prompt_hint": "в промптах этапа 1c: base centered x50%, base top y89.5%, bottom y94.0%, figure top y4.0% (места подставки в % кадра)"
+}

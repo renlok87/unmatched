@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WAYWARD-SISTER-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/design/wayward-sister-front.png",
+      "sha256": "e13cd6f61e022094eb71184d362cd8fe35523b93d4fdf4bc9fa46374d623c2a6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/design",
+    "files": [
+      "wayward-sister-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-wayward-sister-tabletop-metal-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wayward-sister-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL. view.frame_top 2.831%, target >= 4.0%.",
+      "source_defect": null
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The crooked high staff, low hood and open left hand distinguish the figure in a narrow cast outline. The hanging sleeve partly touches the staff contour below the grip and tightens the intended dark channel.",
+      "frames": [
+        "wayward-sister-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a has one view. C is fixed at 1.5 by concept-sheet.md section 11.",
+      "frames": [
+        "wayward-sister-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The wrapped staff grain, moon hook, coarse robe seams, hair locks and belt cauldron all retain crisp edges at different relief depths. The broad wear shapes read as raised sculpted material throughout the cast.",
+      "frames": [
+        "wayward-sister-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The angular stitched hood, aged face, crooked staff in her right hand and attached small belt cauldron preserve the first sister's original identity. The left hand is empty and the staff butt and both boots visibly seat on the disc.",
+      "frames": [
+        "wayward-sister-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "verdict_reason": null,
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "wayward-sister-front.png",
+      "note": "Separate the hanging right sleeve from the staff below the grip and check the lower staff contact and nearby garment edge in profile."
+    },
+    {
+      "item": "Q",
+      "frame": "wayward-sister-front.png",
+      "note": "Verify the shallow crescent attachment at the top of the staff and the tied cauldron handle in depth."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "wayward-sister-front.png",
+      "note": "The highest intact point starts 2.831% below the top. Leave at least 4% clear margin in the draft views."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_second"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent 1a visual review. Physical contacts and clearances remain for the draft."
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-NIKOLA-TESLA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/design/nikola-tesla-front.png",
+      "sha256": "2bde0c4c03d97e79e4419e285f54f0be2fc72bc32b10c2f5dec3333aea58c503"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/design",
+    "files": [
+      "nikola-tesla-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-nikola-tesla-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL"
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The coil and both cast terminal prongs sit well clear of the head. Both arms break outward from the coat and the lower empty left palm reads independently. The open coat hem and separated planted shoes make a clear base silhouette.",
+      "frames": [
+        "nikola-tesla-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a contains one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "nikola-tesla-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The combed hair, moustache, vest buttons, watch chain and coil windings are cleanly resolved. The broad coat panels and trousers offer fewer distinct relief layers and local texture shifts than the Medusa quality reference.",
+      "frames": [
+        "nikola-tesla-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The right hand visibly clasps a ribbed upright coil with two physically joined terminal prongs. The low empty left palm, centre-parted hair, moustache, watch chain and long coat track the project design and use one satin silver.",
+      "frames": [
+        "nikola-tesla-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "nikola-tesla-front.png",
+      "note": "Preserve the distinct joined angles of the two terminal prongs and coil grip in the draft side view."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The measured top margin is 3.867% against the 4.0% target. The full silhouette remains visible."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review."
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ODA-NOBUNAGA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-front.png",
+      "sha256": "41097bbe11a60fec14629a2bc52765d0f133475d69446863913998da4ecc4bef"
+    },
+    {
+      "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-side.png",
+      "sha256": "5ecd470e76c56f3a7ecc28a2142512ff82c3f7a0e149a0d8dcbbf772aa160790"
+    },
+    {
+      "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-back.png",
+      "sha256": "4a2e41863550f03a987b13b4db00c35b5b116e007b92ba7a3fc4fe71a2f54e71"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex",
+    "files": [
+      "sheet-oda-nobunaga.png",
+      "oda-nobunaga-front.png",
+      "oda-nobunaga-side.png",
+      "oda-nobunaga-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The raised crescent, broad lamellar shoulders and flaring cloak produce a distinct silhouette. The right katana reads continuously from the guard to the tip, the left hand separates in relief against the cloak, and both feet are visibly planted.",
+      "frames": [
+        "oda-nobunaga-front.png",
+        "oda-nobunaga-side.png",
+        "oda-nobunaga-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The right profile faces the way the selected Tripo right ortho does. The grip, cape edge, crescent elevation, left scabbard and base contacts stay on the same sides and at aligned heights. Rear cape folds and plate stitching are simplified or recast slightly from the front-facing source, with the same main volumes.",
+      "frames": [
+        "oda-nobunaga-front.png",
+        "oda-nobunaga-side.png",
+        "oda-nobunaga-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Broad satin relief separates the helmet crest, layered lamellae, tassels, knots, guard and chased floral motifs at the project quality reference level. The back reads through the stepped cape hems and cloth ridges.",
+      "frames": [
+        "sheet-oda-nobunaga.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One neutral satin silver covers the figure and disc. Crescent kabuto, lamellar armor, cape, right-hand katana and the left-hip scabbard preserve the key identity anchors in their visible projections.",
+      "frames": [
+        "oda-nobunaga-front.png",
+        "oda-nobunaga-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "oda-nobunaga-back.png",
+      "note": "Use the rear ortho to keep the shallow cape overlap visible when reconstructing the fold relief."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

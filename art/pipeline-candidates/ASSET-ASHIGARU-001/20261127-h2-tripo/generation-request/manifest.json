@@ -1,0 +1,265 @@
+{
+  "asset_id": "ASSET-ASHIGARU-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-ASHIGARU-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T11:13:38+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/3d997d9d32ed98c1.json",
+      "request_key": "3d997d9d32ed98c1f8b5d6f2af06298efcf227ef34de685c3e5b7a0772e522cd",
+      "sha256": "8bb31123e4de4bb387e5ee23451269924dc04ce2bd0fe2d09e9688d3f46429b5",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-87452712-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "5fd184c55bddbb2b0ad2f24c93985f963a838edf268e43b31868c8a9d3f021b8"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "1ecf54ba99596e4afc1cafd06a0f5669312f4dcc69eab52dc320ff357d45cf77"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "1ed80fcdd901ed4f236090ab969def41919d3aafe3d1814aae633fcde2cafa99"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45617244,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/source/ashigaru-h2-tripo-87452712-parts14.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "22304d91c4a2e1ec238cfff2a7b8467b6c4acc7e5467192f0285af8012f7b1a6",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 576465
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 44482
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 165906
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 68983
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 43344
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 354552
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 70169
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 68503
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 128584
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 114106
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 117458
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 60914
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 40527
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 41905
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1895898
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-back.png",
+          "present": true,
+          "sha256": "16ff6f252f320f347bc482a824828ec4a455b8dd8fe2253f4733d2e26331699d",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-front.png",
+          "present": true,
+          "sha256": "00c93b9759671f83f41bdd826cfab1f47e00386cac2bb60c852580a0cc7fb52e",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-side.png",
+          "present": true,
+          "sha256": "8b9aa114d24a546775f84d4cd3a830b423a1d7b199afcb05f37f776841962ec3",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:19:08+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ASHIGARU-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ASHIGARU-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1895898
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45617244,
+            "expected_sha256": "22304d91c4a2e1ec238cfff2a7b8467b6c4acc7e5467192f0285af8012f7b1a6",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/source/ashigaru-h2-tripo-87452712-parts14.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-ashigaru-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/generation-request/generation-requests/3d997d9d32ed98c1.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-back.png",
+              "sha256": "16ff6f252f320f347bc482a824828ec4a455b8dd8fe2253f4733d2e26331699d"
+            },
+            "front": {
+              "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-front.png",
+              "sha256": "00c93b9759671f83f41bdd826cfab1f47e00386cac2bb60c852580a0cc7fb52e"
+            },
+            "left": {
+              "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-side.png",
+              "sha256": "8b9aa114d24a546775f84d4cd3a830b423a1d7b199afcb05f37f776841962ec3"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21425,
+              "balance_before": 21485,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-87452712-cast",
+        "task_id": "87452712-31bd-4590-8af1-99fdfec4daf0",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/87452712-31bd-4590-8af1-99fdfec4daf0"
+      },
+      "spec_sha256": "9a03f464f057bfe52219e2c61cae99ec6dff54b1770eb06a21ed51cc62b9dde6"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

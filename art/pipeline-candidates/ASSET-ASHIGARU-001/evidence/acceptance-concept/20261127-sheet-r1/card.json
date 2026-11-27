@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ASHIGARU-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-front.png",
+      "sha256": "00c93b9759671f83f41bdd826cfab1f47e00386cac2bb60c852580a0cc7fb52e"
+    },
+    {
+      "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-side.png",
+      "sha256": "8b9aa114d24a546775f84d4cd3a830b423a1d7b199afcb05f37f776841962ec3"
+    },
+    {
+      "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-back.png",
+      "sha256": "16ff6f252f320f347bc482a824828ec4a455b8dd8fe2253f4733d2e26331699d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-ashigaru-tabletop-metal-codex",
+    "files": [
+      "sheet-ashigaru.png",
+      "ashigaru-front.png",
+      "ashigaru-side.png",
+      "ashigaru-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-ashigaru-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-ashigaru-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The pointed jingasa, tall right-hand yari and one back banner create a stable and separate silhouette. The free hand stays outside the armor, the shaft stays clear of the leg in front and back, and the two sandals and spear butt meet the disc.",
+      "frames": [
+        "ashigaru-front.png",
+        "ashigaru-side.png",
+        "ashigaru-back.png"
+      ]
+    },
+    "C": {
+      "value": 2,
+      "rationale": "The side faces left as in the selected draft left ortho. Banner mount, yari grip, shaft tip and the base plane align across the same front, profile and rear poses. The back shows the correctly reversed camera projection with the spear on image right.",
+      "frames": [
+        "ashigaru-front.png",
+        "ashigaru-side.png",
+        "ashigaru-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The lamellar ties, folded banner, hand grip and bracer profile are clean and sized for the common silver cast. The plain plate faces and cone edge have less modeled relief than the quality reference. In profile the hat brim and banner pole nearly merge as in the draft.",
+      "frames": [
+        "ashigaru-front.png",
+        "ashigaru-side.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Neutral satin silver is continuous on the figure and low circular base. The simple tied armor, conical jingasa, own-right yari, and one undecorated back banner carry the approved soldier identity.",
+      "frames": [
+        "sheet-ashigaru.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "Q",
+      "frame": "ashigaru-side.png",
+      "note": "Check hat brim clearance against the banner pole and preserve the banner crossbar and both real sole contacts in the mesh."
+    }
+  ],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

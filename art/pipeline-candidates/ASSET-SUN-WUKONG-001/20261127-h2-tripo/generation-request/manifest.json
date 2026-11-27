@@ -30,7 +30,219 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-22b33713-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "b51663356a356a69408d62f14fcfd556120d69fde80d29f518ae9da63fca4b4d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "73ebbee9e031a4273f2a945afe55afaab707258d3cdb5914a8d4b67d3c44083d"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "421a1c598231d0c2f9afcf728e30d733d7dab6512e4f75badca061d7b84351fa"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47701172,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/source/sun-wukong-h2-tripo-22b33713-parts12.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "78d8dade5c5684f9c2aeae29b94e9940f4cc24d55715ec746f088a848602b8d5",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 12,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 319387
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 124933
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 7752
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 250358
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 208460
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 182862
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 175674
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 168823
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 170248
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 106813
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 183621
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 83849
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1982780
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-back.png",
+          "present": true,
+          "sha256": "4c9df0cd7f62a7ce702c4c2fb4bdf82a79b0b8985406398bcfdc84cf58809518",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-front.png",
+          "present": true,
+          "sha256": "8782573b28f40fda324b7c1fa9022cbaaf2644a466091b581dcc8020ff29a0df",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-side.png",
+          "present": true,
+          "sha256": "1555be842f7f98671bbae237cdda85cd75f74e20a7255b0ff6083a74a35213b6",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:08:08+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-SUN-WUKONG-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-SUN-WUKONG-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 12,
+            "glb_skins": 0,
+            "glb_triangles": 1982780
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47701172,
+            "expected_sha256": "78d8dade5c5684f9c2aeae29b94e9940f4cc24d55715ec746f088a848602b8d5",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/source/sun-wukong-h2-tripo-22b33713-parts12.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/generation-request/generation-requests/5b95f31b403351d6.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict LEFT; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-back.png",
+              "sha256": "4c9df0cd7f62a7ce702c4c2fb4bdf82a79b0b8985406398bcfdc84cf58809518"
+            },
+            "front": {
+              "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-front.png",
+              "sha256": "8782573b28f40fda324b7c1fa9022cbaaf2644a466091b581dcc8020ff29a0df"
+            },
+            "left": {
+              "path": "art/imagegen/concept-sun-wukong-tabletop-metal-codex/sun-wukong-side.png",
+              "sha256": "1555be842f7f98671bbae237cdda85cd75f74e20a7255b0ff6083a74a35213b6"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21995,
+              "balance_before": 22055,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-22b33713-cast",
+        "task_id": "22b33713-40ec-4332-863c-a7114495bbae",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/22b33713-40ec-4332-863c-a7114495bbae"
+      },
+      "spec_sha256": "e8f63b167041fae4bbf159a85999a412efc551fad6fd08d09b4a099391f1dde0"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

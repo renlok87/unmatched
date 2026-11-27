@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-PIRATE-CREWMAN-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-front.png",
+      "sha256": "4d5e9b56cab69698dd6b426c25dc08ede6c568a546abe5e6df8daa8cbe88ade7"
+    },
+    {
+      "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-side.png",
+      "sha256": "5bdab639068559b934e58cd67292cd3133ae1d81bafa152fbce7ca72404fab58"
+    },
+    {
+      "path": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/pirate-crewman-back.png",
+      "sha256": "5bb1007b997cd6fcda737d138c9990fda57a6e74dad50d66c454bd19d9fd5a08"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex",
+    "files": [
+      "sheet-pirate-crewman.png",
+      "pirate-crewman-front.png",
+      "pirate-crewman-side.png",
+      "pirate-crewman-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-pirate-crewman-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The axe, bandana tails, beard and divided legs form clear projections. Front and rear show dark gaps around the hands. The near hand on the left profile lies against the trousers in projection.",
+      "frames": [
+        "pirate-crewman-front.png",
+        "pirate-crewman-side.png",
+        "pirate-crewman-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile matches the selected native ortho. Right-hand placement, axe tilt and silhouette, staggered cloth edges, silhouette proportions and both foot-to-base contacts agree. The loop earring appears on the near left profile as well as on the figure's visible right ear in front and back. Bands and fold widths vary slightly.",
+      "frames": [
+        "pirate-crewman-front.png",
+        "pirate-crewman-side.png",
+        "pirate-crewman-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The jaw and braided beard, rolled shirt hems, axe bindings, wood grain and blade edge, and ragged trouser seams resolve at the collection reference level in satin relief.",
+      "frames": [
+        "sheet-pirate-crewman.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin silver palette carries bandana, eyepatch, shirt stripes, uncovered feet and the right-hand boarding axe. Tonal stripes keep the striped shirt legible without introducing another colour.",
+      "frames": [
+        "pirate-crewman-front.png",
+        "pirate-crewman-side.png",
+        "pirate-crewman-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "pirate-crewman-side.png",
+      "note": "Follow the front and rear when resolving the hoop earring on the figure's right. The side also depicts a near-ear hoop."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

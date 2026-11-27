@@ -1,0 +1,189 @@
+{
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-WAYWARD-SISTER-3-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T11:16:19+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/1ad5efd77ca4906f.json",
+      "request_key": "1ad5efd77ca4906f5e0058e419e3e92977e9ac1e98d86586eae8e2a3f474efba",
+      "sha256": "aaf75e27d39d5fe738b1a573cea1fcaaebedcc4ca6fc9a09a02385a07637e805",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-32729591-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/reports/tripo-run.json",
+          "sha256": "9f1a71af0729f20bdfa5b12bbb50f0a1f7b598b232c5264399ea55dd3f41f31d"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "sha256": "7917dcae6c3f70b80ba7bb86d5541b58b85682ef6e6046fb6308b89c4ea04cd6"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "37dd3c8db32dca6c5ae070618999ae6e9fdaf06a796b3937a427cef13172c9c9"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 47123760,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/source/wayward-sister-3-draft-tripo-32729591.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "625193dd3396bd7fcaa9c609e3dbe739a0de2ebb9053653ad73bc052735b2d0b",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1963490
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1963490
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/wayward-sister-3-front.png",
+          "present": true,
+          "sha256": "c352f992a4ad707111248d7eca1f91c63e6f8431f8acac27faa1ee70f2943c25",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:22:26+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+          "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1963490
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 47123760,
+            "expected_sha256": "625193dd3396bd7fcaa9c609e3dbe739a0de2ebb9053653ad73bc052735b2d0b",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/source/wayward-sister-3-draft-tripo-32729591.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/prompts/wayward-sister-3-design-front-g1.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/generation-request/generation-requests/1ad5efd77ca4906f.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/wayward-sister-3-front.png",
+              "sha256": "c352f992a4ad707111248d7eca1f91c63e6f8431f8acac27faa1ee70f2943c25"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21245,
+              "balance_before": 21275,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-32729591-draft",
+        "task_id": "32729591-62ff-48d4-b8bd-a4be99bbbc28",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/32729591-62ff-48d4-b8bd-a4be99bbbc28"
+      },
+      "spec_sha256": "5e6acfd611093df3eae4990e5e1e48c0de524ac8749e6849e435349454c303a8"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

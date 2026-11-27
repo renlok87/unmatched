@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-BESS-HOUDINI-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/bess-houdini-front.png",
+      "sha256": "49716e712a64840e8f9d858711cf5dcbcbab7a9e466f67dfbf601421e2bd7f10"
+    },
+    {
+      "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/bess-houdini-side.png",
+      "sha256": "2a3ccb94bd01fedd1d967ac78e5cf04022f90dcbc73365558e5e9665854cbd54"
+    },
+    {
+      "path": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/bess-houdini-back.png",
+      "sha256": "4541387c35f9dad339d0ce6bf3a90f4aad1561cdddda0f8c6dc4ab85d47c5096"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-bess-houdini-tabletop-metal-codex",
+    "files": [
+      "sheet-bess-houdini.png",
+      "bess-houdini-front.png",
+      "bess-houdini-side.png",
+      "bess-houdini-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-bess-houdini-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-bess-houdini-tabletop-metal-codex/checks-report.json",
+      "note": "summary.FAIL=0, WARN=0, PASS=33."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The raised feather, compact bob, layered hem and key-ring aperture have distinct outlines. Both arms have dark gaps in front and rear, the right-hand ring reads ahead of the chest in profile, and the heel and toe contacts stay on the base.",
+      "frames": [
+        "bess-houdini-front.png",
+        "bess-houdini-side.png",
+        "bess-houdini-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The left profile follows the native ortho. Three keys hang from the right hand at the same height and the feather, headband, shoulder, skirts and heel contacts rotate coherently. Some front-to-back fringe rhythm and back pleat contours are reinterpreted within the same skirt volumes.",
+      "frames": [
+        "bess-houdini-front.png",
+        "bess-houdini-side.png",
+        "bess-houdini-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Individual jacket sequins, shaped keys, headband relief and the layered, beaded fringe reach the collection reference level. The low base, key ring and trim carry readable material definition in satin silver.",
+      "frames": [
+        "sheet-bess-houdini.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The single satin-silver palette preserves the original right-hand key ring, short bob, sequined jacket and stage heels in their visible views. The feather and knee-length fringed costume also carry through.",
+      "frames": [
+        "bess-houdini-front.png",
+        "bess-houdini-side.png",
+        "bess-houdini-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "bess-houdini-back.png",
+      "note": "Use the native side and rear silhouettes for the rear fringe contour. The sheet regularizes several bead runs."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}
