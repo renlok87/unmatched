@@ -1,0 +1,1432 @@
+{
+  "scope": "Legacy Medusa DeathSettle correction and isolated uncooked board validation",
+  "status": "technical-proof",
+  "installed": false,
+  "packagedClientVerified": false,
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "engineModuleSHA256": "578fb2d7a4a76fb59068a4de5338c4919aa9683b03fbd1014de99d5feb3b0030",
+  "boardMapPackageSHA256": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+  "protectedSHA256": {
+    "Config/Heroes/S08HeroesV2.json": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+    "Content/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.uasset": "5e43307b71fe38e5a24e435d48e5c0dbf72cd116736df8cb7cb858b539a6fd80",
+    "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.uasset": "6868422645d274b0944908a8602b5b943bbf8b2af4c33373c28c99653aa67fff",
+    "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base.uasset": "1829b5500023a19e68345f866544f75f6c443c90f4f5344f3c04f54d23516fe8"
+  },
+  "verifiedAfterFreshUnrealOpen": true,
+  "packageFiles": {
+    "candidateFBX": "art/pipeline-candidates/ASSET-MEDUSA-001/20261128-tabletop-death-fit-proof/AM_Medusa_DeathSettle_TabletopFitProbe.fbx",
+    "candidateUEPackage": "art/pipeline-candidates/ASSET-MEDUSA-001/20261128-tabletop-death-fit-proof/ue-candidate/AM_Medusa_DeathSettle.uasset",
+    "gameTarget": "unreal/Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_DeathSettle.uasset"
+  },
+  "geometryFit": {
+    "sourceHashes": {
+      "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+      "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SM_Medusa_H2LD_Base.fbx": "9c776780ae1b9df1cd5ee025cb3b6f309367cc557301053bd0b38fe98667a133",
+      "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2anim/export/AM_Medusa_DeathSettle.fbx": "7174a6bcece71831c853a6cd30c68bf8ec634dc8b7f882862f70504b3637d31e"
+    },
+    "canonicalGameSourceCheck": {
+      "body": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.uasset",
+        "sha256": "6868422645d274b0944908a8602b5b943bbf8b2af4c33373c28c99653aa67fff",
+        "sourceMd5": "1587854bd6b1e5481d63afd8467d4612"
+      },
+      "clip": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_DeathSettle.uasset",
+        "sha256": "855ff0c069d6371a81c7f592c443d289271dab8d9fe1f3ce7ea486a942a58c30",
+        "sourceMd5": "efa0e1d711fe9fe3a626b01b22fef242"
+      }
+    },
+    "fps": 24,
+    "intervals": 21,
+    "durationSeconds": 0.875,
+    "sampleRateHz": 192,
+    "sampleCount": 169,
+    "heroScale": 1.5997201204299927,
+    "radiusLimitUU": 33.6,
+    "pedestal": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base.uasset",
+      "sha256": "1829b5500023a19e68345f866544f75f6c443c90f4f5344f3c04f54d23516fe8",
+      "scaledRadiusFromGameProofUU": 33.27417984792506
+    },
+    "peakSourceRadiusUU": 35.526588230870836,
+    "peakCandidateRadiusUU": 33.45732837107019,
+    "candidatePeakFrame": 20.0,
+    "samplesOverLimitBefore": 95,
+    "samplesOverLimitAfter": 0,
+    "correction": {
+      "bone": "hand.L",
+      "onlyChangedCurveRawLocalEulerChannel": "Z",
+      "keysWithDegreeDelta": {
+        "8": -0.17999999993480742,
+        "9": -1.8500000153726432,
+        "10": -5.649999792833114,
+        "11": -10.049999597526039,
+        "12": -13.10000044904882,
+        "13": -14.599999881334952,
+        "14": -13.099999815545743,
+        "15": -11.000000107320375,
+        "16": -8.799999938171823,
+        "17": -8.350000342325075,
+        "18": -7.999999880208634,
+        "19": -7.799999881404801,
+        "20": -7.4999999574502,
+        "21": -7.199999826902058
+      },
+      "componentBranch": [
+        "hand.L",
+        "weapon.L"
+      ],
+      "otherFBXFieldsEqual": true
+    },
+    "terminal": {
+      "frame24fps": 21.0,
+      "timeSeconds": 0.875,
+      "before": {
+        "bodyUU": 33.352908614917425,
+        "bowUU": 34.45151635133952,
+        "pedestalUU": 33.27417984792506,
+        "combinedUU": 34.45151635133952,
+        "bowEnds": [
+          [
+            8.335991567292727,
+            14.571566783790866,
+            14.200472512358859
+          ],
+          [
+            11.196390222334179,
+            8.98452408100461,
+            49.712522193353514
+          ]
+        ],
+        "bowAngleFromHorizontal": 79.97658554983136,
+        "peakSkinVertex": {
+          "name": "SK_Medusa_H2_Bow",
+          "index": 1791,
+          "weights": {
+            "weapon.L": 1.0
+          },
+          "coordinatesUU": [
+            17.123168840433216,
+            13.061197215845658,
+            37.00358496847429
+          ]
+        },
+        "bowAgainstBodyPairs": 0
+      },
+      "after": {
+        "bodyUU": 33.352908614917425,
+        "bowUU": 33.41243732204015,
+        "pedestalUU": 33.27417984792506,
+        "combinedUU": 33.41243732204015,
+        "bowEnds": [
+          [
+            9.227311766946912,
+            14.380937202489974,
+            14.215457616965544
+          ],
+          [
+            10.381244936357648,
+            8.692137690115493,
+            49.80771032415401
+          ]
+        ],
+        "bowAngleFromHorizontal": 80.73731850595236,
+        "peakSkinVertex": {
+          "name": "SK_Medusa_H2_Bow",
+          "index": 1786,
+          "weights": {
+            "weapon.L": 1.0
+          },
+          "coordinatesUU": [
+            17.071335148438518,
+            12.033800065509032,
+            36.44111941086131
+          ]
+        },
+        "bowAgainstBodyPairs": 0
+      },
+      "offBranchComponentMatrix": 0.0,
+      "otherLocalMatrix": 0.0,
+      "headAndPelvisComponentMatrix": 0.0,
+      "rootFromRest": 1.6292068494294654e-07,
+      "objectTransformDelta": 0.0,
+      "footVertexMaxDeltaUU": 0.0,
+      "leftPalmOriginDeltaUU": 0.0,
+      "bowHandleOriginDeltaUU": 0.20934432867242936,
+      "bowGripTransformMaxDelta": 1.5795230865478516e-06,
+      "bowGripMarkerDistanceMaxDeltaUU": 3.5060348657633966e-06,
+      "bowComponentRotationDeltaDeg": 7.199782073644461,
+      "handComponentRotationDeltaDeg": 7.199890853507365,
+      "addedLeftHandEdgeWarnings": 0,
+      "addedLeftHandEdgeFailures": 0
+    },
+    "preserved": {
+      "offBranchComponentMatrix": 0.0,
+      "otherLocalMatrix": 0.0,
+      "headAndPelvisComponentMatrix": 0.0,
+      "rootFromRest": 1.6292068494294654e-07,
+      "objectTransformDelta": 0.0,
+      "footVertexMaxDeltaUU": 0.0,
+      "leftPalmOriginDeltaUU": 0.0,
+      "bowGripTransformMaxDelta": 9.417533874511719e-06,
+      "bowGripMarkerDistanceMaxDeltaUU": 1.060323208978975e-05,
+      "handComponentRotationDeltaDeg": 14.599909292148322,
+      "bowComponentRotationDeltaDeg": 14.599963046053087,
+      "bowHandleOriginDeltaUU": 0.42363440904976785,
+      "addedLeftHandEdgeWarnings": 0,
+      "addedLeftHandEdgeFailures": 0
+    },
+    "radiiByFrameUU": [
+      [
+        0.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        0.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        1.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        2.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        3.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        4.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        5.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        6.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        7.875,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.0,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.125,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.25,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.375,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.5,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.625,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.75,
+        33.27417984792506,
+        33.27417984792506
+      ],
+      [
+        8.875,
+        33.32707583321954,
+        33.27417984792506
+      ],
+      [
+        9.0,
+        33.43009563684615,
+        33.27417984792506
+      ],
+      [
+        9.125,
+        33.51959088489993,
+        33.27417984792506
+      ],
+      [
+        9.25,
+        33.609718401158005,
+        33.27417984792506
+      ],
+      [
+        9.375,
+        33.70048495264891,
+        33.27417984792506
+      ],
+      [
+        9.5,
+        33.79190069737352,
+        33.27417984792506
+      ],
+      [
+        9.625,
+        33.883974492089195,
+        33.27417984792506
+      ],
+      [
+        9.75,
+        33.97672165388333,
+        33.27417984792506
+      ],
+      [
+        9.875,
+        34.07013701712405,
+        33.285559846355696
+      ],
+      [
+        10.0,
+        34.16422303224478,
+        33.31309079857702
+      ],
+      [
+        10.125,
+        34.24468492944563,
+        33.31606639928576
+      ],
+      [
+        10.25,
+        34.32560479516131,
+        33.31864973588447
+      ],
+      [
+        10.375,
+        34.40699160477616,
+        33.32088244847476
+      ],
+      [
+        10.5,
+        34.488849328485315,
+        33.322775407357035
+      ],
+      [
+        10.625,
+        34.571178857816996,
+        33.32435575065213
+      ],
+      [
+        10.75,
+        34.65397422752306,
+        33.32563054932469
+      ],
+      [
+        10.875,
+        34.73723603238203,
+        33.32661481237024
+      ],
+      [
+        11.0,
+        34.82095384266328,
+        33.3272980269786
+      ],
+      [
+        11.125,
+        34.88963099608116,
+        33.3386541609828
+      ],
+      [
+        11.25,
+        34.958571079155455,
+        33.34988789001979
+      ],
+      [
+        11.375,
+        35.02774954182205,
+        33.36099966319592
+      ],
+      [
+        11.5,
+        35.09717361852902,
+        33.37196341316846
+      ],
+      [
+        11.625,
+        35.16680451860633,
+        33.38275605897128
+      ],
+      [
+        11.75,
+        35.23664276111436,
+        33.393359806934576
+      ],
+      [
+        11.875,
+        35.30667211266084,
+        33.40375628435636
+      ],
+      [
+        12.0,
+        35.37687076395485,
+        33.41391840979895
+      ],
+      [
+        12.125,
+        35.39564978286003,
+        33.40042074382983
+      ],
+      [
+        12.25,
+        35.41512952409319,
+        33.38658948816696
+      ],
+      [
+        12.375,
+        35.434365953703676,
+        33.37242556436604
+      ],
+      [
+        12.5,
+        35.45333696844209,
+        33.35791137503652
+      ],
+      [
+        12.625,
+        35.47205971259498,
+        33.34304581528574
+      ],
+      [
+        12.75,
+        35.490506825943484,
+        33.32781125593328
+      ],
+      [
+        12.875,
+        35.50869521715706,
+        33.31221304003398
+      ],
+      [
+        13.0,
+        35.526588230870836,
+        33.29622709694771
+      ],
+      [
+        13.125,
+        35.50585756433677,
+        33.30310756153108
+      ],
+      [
+        13.25,
+        35.4843711806322,
+        33.30927316245827
+      ],
+      [
+        13.375,
+        35.46215477606396,
+        33.31473833692087
+      ],
+      [
+        13.5,
+        35.43920873298259,
+        33.319504729008095
+      ],
+      [
+        13.625,
+        35.41555204649251,
+        33.32358669763089
+      ],
+      [
+        13.75,
+        35.391183385252035,
+        33.32698079557559
+      ],
+      [
+        13.875,
+        35.36610612376253,
+        33.32969088903569
+      ],
+      [
+        14.0,
+        35.3403392125107,
+        33.3317303554895
+      ],
+      [
+        14.125,
+        35.29805601063165,
+        33.329879819154755
+      ],
+      [
+        14.25,
+        35.2550142732817,
+        33.32724020306853
+      ],
+      [
+        14.375,
+        35.21124418286517,
+        33.323828184560504
+      ],
+      [
+        14.5,
+        35.16675413192136,
+        33.31964301492271
+      ],
+      [
+        14.625,
+        35.12154179141549,
+        33.31470082372436
+      ],
+      [
+        14.75,
+        35.075641175454216,
+        33.309030991534314
+      ],
+      [
+        14.875,
+        35.02904063111908,
+        33.302621579663786
+      ],
+      [
+        15.0,
+        34.981762871722495,
+        33.29549890137022
+      ],
+      [
+        15.125,
+        34.94525349509376,
+        33.30522806601912
+      ],
+      [
+        15.25,
+        34.90845046305812,
+        33.31719559143901
+      ],
+      [
+        15.375,
+        34.871345741692686,
+        33.32872106174561
+      ],
+      [
+        15.5,
+        34.833945652788465,
+        33.33980938031213
+      ],
+      [
+        15.625,
+        34.796241526127986,
+        33.35044984648306
+      ],
+      [
+        15.75,
+        34.75825259877543,
+        33.36066277617084
+      ],
+      [
+        15.875,
+        34.7199781003712,
+        33.37044078971354
+      ],
+      [
+        16.0,
+        34.68141819014054,
+        33.3798024902204
+      ],
+      [
+        16.125,
+        34.672222527979436,
+        33.38046341187423
+      ],
+      [
+        16.25,
+        34.66292956876606,
+        33.38100933828127
+      ],
+      [
+        16.375,
+        34.6535476216079,
+        33.38145383105467
+      ],
+      [
+        16.5,
+        34.644091052384866,
+        33.38179086878156
+      ],
+      [
+        16.625,
+        34.63453968776115,
+        33.38202469802254
+      ],
+      [
+        16.75,
+        34.62490026797451,
+        33.38215784906061
+      ],
+      [
+        16.875,
+        34.61516740099968,
+        33.382171674670275
+      ],
+      [
+        17.0,
+        34.605351663242566,
+        33.3820915845898
+      ],
+      [
+        17.125,
+        34.6027897647526,
+        33.38663386913341
+      ],
+      [
+        17.25,
+        34.60018106629766,
+        33.39111569711472
+      ],
+      [
+        17.375,
+        34.59751525398863,
+        33.39553199820012
+      ],
+      [
+        17.5,
+        34.594810571258456,
+        33.39989042280842
+      ],
+      [
+        17.625,
+        34.592039521782475,
+        33.404178328869484
+      ],
+      [
+        17.75,
+        34.589229160214266,
+        33.40841343093861
+      ],
+      [
+        17.875,
+        34.58636115336381,
+        33.41257803693639
+      ],
+      [
+        18.0,
+        34.5834458808973,
+        33.416682327739586
+      ],
+      [
+        18.125,
+        34.58274712732317,
+        33.41982395931754
+      ],
+      [
+        18.25,
+        34.582019757897925,
+        33.42294484414743
+      ],
+      [
+        18.375,
+        34.58127331674422,
+        33.4260324349511
+      ],
+      [
+        18.5,
+        34.58050259287047,
+        33.42909084431971
+      ],
+      [
+        18.625,
+        34.57971498874012,
+        33.43213617927648
+      ],
+      [
+        18.75,
+        34.578904369955666,
+        33.435141557416834
+      ],
+      [
+        18.875,
+        34.57806378069549,
+        33.43812535001842
+      ],
+      [
+        19.0,
+        34.57720696623835,
+        33.44108181870607
+      ],
+      [
+        19.125,
+        34.57345313014298,
+        33.44314936501926
+      ],
+      [
+        19.25,
+        34.56968862244453,
+        33.44520045318188
+      ],
+      [
+        19.375,
+        34.56592139808068,
+        33.44724868522
+      ],
+      [
+        19.5,
+        34.56215574833516,
+        33.449280663407826
+      ],
+      [
+        19.625,
+        34.55838130268026,
+        33.45131471634816
+      ],
+      [
+        19.75,
+        34.55459932537136,
+        33.45332916420616
+      ],
+      [
+        19.875,
+        34.55081654733768,
+        33.45533480065812
+      ],
+      [
+        20.0,
+        34.54703114539244,
+        33.45732837107019
+      ],
+      [
+        20.125,
+        34.53511806764159,
+        33.45174656346906
+      ],
+      [
+        20.25,
+        34.52319985307164,
+        33.44615570743736
+      ],
+      [
+        20.375,
+        34.511270976490074,
+        33.44055481252897
+      ],
+      [
+        20.5,
+        34.49933641458066,
+        33.43494314033588
+      ],
+      [
+        20.625,
+        34.48739422658255,
+        33.429327449926966
+      ],
+      [
+        20.75,
+        34.47543991328726,
+        33.42370248499669
+      ],
+      [
+        20.875,
+        34.463481116973256,
+        33.41807028278614
+      ],
+      [
+        21.0,
+        34.45151635133952,
+        33.41243732204015
+      ]
+    ]
+  },
+  "rigValidation": {
+    "result": "pass",
+    "warnings": []
+  },
+  "contactValidation": {
+    "result": "pass",
+    "sameAsOriginal": true,
+    "checks": [
+      {
+        "check": "foot_slide_L",
+        "status": "pass",
+        "max_of_height": 0.002823,
+        "frame": 3,
+        "pinned_frames": 22,
+        "tol": 0.005,
+        "foot_vertices": 844
+      },
+      {
+        "check": "foot_slide_R",
+        "status": "pass",
+        "max_of_height": 0.002819,
+        "frame": 3,
+        "pinned_frames": 22,
+        "tol": 0.005,
+        "foot_vertices": 893
+      },
+      {
+        "check": "weapon_body",
+        "status": "pass",
+        "soft_violations": [],
+        "soft_frames": 0,
+        "rest_pairs": 0,
+        "rest_bones": {},
+        "max_pairs": 0,
+        "frame": 0,
+        "body_bones": {},
+        "violations": [],
+        "violating_frames": 0,
+        "excluded_grip_bones": [
+          "arm_lower.L",
+          "hand.L"
+        ]
+      },
+      {
+        "check": "limb_body_L",
+        "status": "pass",
+        "rest_regions": {},
+        "max_pairs": 0,
+        "frame": 0,
+        "regions": {},
+        "new_region_frames": 0,
+        "pair_violations": [],
+        "soft_violations": [],
+        "wings": false,
+        "level": "fail"
+      },
+      {
+        "check": "limb_body_R",
+        "status": "pass",
+        "rest_regions": {
+          "spine": 248
+        },
+        "max_pairs": 248,
+        "frame": 0,
+        "regions": {
+          "spine": 248
+        },
+        "new_region_frames": 0,
+        "pair_violations": [],
+        "soft_violations": [],
+        "wings": false,
+        "level": "fail"
+      },
+      {
+        "check": "skin_weight_bleed",
+        "status": "info",
+        "frames": [],
+        "frame": 0,
+        "max_bleed_fail_edges": 0,
+        "bleed_vertices": 0,
+        "bleed_regions": {},
+        "radius_of_height": 0.1,
+        "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+      },
+      {
+        "check": "skin_stretch",
+        "status": "warn",
+        "fail_frames": [],
+        "torn_frames": [],
+        "warn_frames": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "frame": 17,
+        "visible_torn_edges": 0,
+        "visible_regions": {},
+        "visible_xyz_cm": [],
+        "fail_edges": 0,
+        "fail_regions": {},
+        "fail_z_of_height": null,
+        "warn_edges": 59,
+        "warn_regions": {
+          "hips|hips": 39,
+          "head|spine": 10,
+          "hips|leg_upper.R": 3,
+          "foot.L|leg_lower.L": 3
+        },
+        "warn_z_of_height": 0.026,
+        "max_ratio": 5.004,
+        "max_growth_of_height": 0.07515,
+        "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+        "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+        "warn_rule": "ребро > 3× rest и > 1.0 % H"
+      },
+      {
+        "check": "weapon_tip",
+        "status": "info",
+        "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+      },
+      {
+        "check": "weapon_below_base_top_outside",
+        "status": "pass",
+        "max_of_height": 0.0,
+        "frame": 0,
+        "tol": 0.002,
+        "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки"
+      },
+      {
+        "check": "below_base_top",
+        "status": "pass",
+        "rest_penetration_of_height": 0.0,
+        "max_penetration_of_height": 0.000866,
+        "frame": 14,
+        "worst_bone": "foot.L",
+        "tol": 0.002,
+        "base_top_cm": 5.764,
+        "base_radius_cm": 14.702,
+        "base_top_max_vertex_cm": 5.924
+      },
+      {
+        "check": "hem_below_base_top",
+        "status": "warn",
+        "rest_penetration_of_height": 0.000234,
+        "max_penetration_of_height": 0.003974,
+        "frame": 16,
+        "warn_above": 0.002234,
+        "fail_above": 0.015,
+        "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+      },
+      {
+        "check": "below_ground",
+        "status": "pass",
+        "max_of_height": 0.0,
+        "frame": 0
+      },
+      {
+        "check": "loop_seam",
+        "status": "info",
+        "note": "не петля (terminal)"
+      }
+    ],
+    "informationFieldsChanged": [
+      "weapon_tip"
+    ]
+  },
+  "unrealReadback": {
+    "objectPath": "/Game/PipelineCandidates/Medusa/H2Anim/AM_Medusa_DeathSettle.AM_Medusa_DeathSettle",
+    "installedOriginalSHA256": "855ff0c069d6371a81c7f592c443d289271dab8d9fe1f3ce7ea486a942a58c30",
+    "candidateFBXSHA256": "d908f94b3d1a14fb8636565a75de6cd3587419506fe8b8388cba150107e87c20",
+    "privatePackageSHA256": "0adc197ba57bb2df738c69b9fa15b5a1663a8b1a2a87b185c75dda6ec846fc5e",
+    "terminalFrame": 21,
+    "terminalSeconds": 0.875,
+    "keyCount": 22,
+    "durationSeconds": 0.875,
+    "metadata": {
+      "properties": {
+        "force_root_lock": true,
+        "enable_root_motion": false,
+        "rate_scale": 1.0,
+        "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+        "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings",
+        "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton"
+      },
+      "notifies": [],
+      "notifyTracks": [
+        "1"
+      ]
+    },
+    "preservedPoseMaxDelta": {
+      "translationUU": 0.0,
+      "rotationDegrees": 3.4150945850063755e-06,
+      "scale": 0.0
+    },
+    "maxLeftPalmTranslationUU": 2.7483251524508026e-06,
+    "terminalPoseDelta": {
+      "root": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "SKEL_UM_Humanoid": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "hips": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "spine": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "head": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "foot_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "foot_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "arm_upper_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "arm_lower_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "hand_L": {
+        "translationUU": 2.7483251499579338e-06,
+        "rotationDegrees": 7.199897988622683,
+        "scale": 3.2098076149728194e-07
+      },
+      "arm_upper_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "arm_lower_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "hand_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "weapon_L": {
+        "translationUU": 0.20934056478921842,
+        "rotationDegrees": 7.19989703494844,
+        "scale": 3.2098076677506144e-07
+      },
+      "local_grip": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "local_arm_lower_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "local_hand_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 1.7075472925031877e-06,
+        "scale": 0.0
+      }
+    }
+  },
+  "boards": {
+    "marmoreal": {
+      "projectCandidatePackageSHA256": "0adc197ba57bb2df738c69b9fa15b5a1663a8b1a2a87b185c75dda6ec846fc5e",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchMarmoreal-TabletopMetalPilot.json",
+      "fixtureSHA256": "7d7f9169376cd37e963c038794516e82f74c5ea886d563a52db20ce66147c19f",
+      "clientExit": "exit=0 seconds=54",
+      "traceSHA256": "045e579792d018bc60cd898268070a62a6e000030a762918b9f65ed1b63ace10",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalPilot.json board=7x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=13 t=0.542 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=20 t=0.833 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "13": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "20": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "21": [
+          872,
+          398,
+          175,
+          244
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "8ebef4f293d8ffc8e1bc3de71be9a07a0d432c4f12000599394fc9d590ee97aa",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "b0e794ce99c3d782497324c624ecdfebcfd1876548de6748eb7f7125bece8344",
+        "bench-K1-DeathSettle-f13-1920x1080.png": "b1598b70142ec1f30b4bc914065ea6f93549e5b5e3a53874c5ede6b48a956251",
+        "bench-K2x1.6-DeathSettle-f13-1920x1080.png": "859038e24746873692b293d6e7180e7b0a2aa00856c7c3bd1b2a76371428d1ed",
+        "bench-K1-DeathSettle-f20-1920x1080.png": "6200cfd55d55d361459ef93efa59fbca35d4ddaf83519982b9a34b8d380b9d75",
+        "bench-K2x1.6-DeathSettle-f20-1920x1080.png": "f3bd406cc4307b23e40f0b488711d9aa786dc7b405dd9aa5982ec9dfb3994f87",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "d4e80c3612516647cce546ad72b421922edb90336ab6dbf89d3c604327788ecb",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "fc73f4935b9d5e3579e8d8f209c06228ae4d5c7b208c709f263efbf85adb2c7f"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-DeathSettle-settled-marmoreal.jpg",
+        "sha256": "8ffefafcfa0502b10ff891e415da5f870301e77193c9aac5ecd182e8e5350e1b"
+      }
+    },
+    "sarpedon": {
+      "projectCandidatePackageSHA256": "0adc197ba57bb2df738c69b9fa15b5a1663a8b1a2a87b185c75dda6ec846fc5e",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchSarpedon-TabletopMetalPilot.json",
+      "fixtureSHA256": "19151d490fdde2d59ba91b6eb09ee0809d386e38a52ffb16f3cc95fcd87ee9d6",
+      "clientExit": "exit=0 seconds=54",
+      "traceSHA256": "d874575b8500db223f384a578d237918ef1b5f4beed068ce229e9b7a9ee64368",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalPilot.json board=9x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=13 t=0.542 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=20 t=0.833 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "13": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "20": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "21": [
+          869,
+          395,
+          182,
+          249
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "75188007ecc533eed65741aa78d311b5ebaceb2056578fd43c6e939b1c867607",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "d0f0ae12c3575abb63b845ecb0c0856bee8ea73fdf2416d622808f75177e7ecb",
+        "bench-K1-DeathSettle-f13-1920x1080.png": "30056bf84ff00cb394289122083bf6c00f4986a0b3dab111bda80ce482340d76",
+        "bench-K2x1.6-DeathSettle-f13-1920x1080.png": "d8e89b2c23935aef4ac8c60dd129cead187f477e275c738c52fcc68162fcf03c",
+        "bench-K1-DeathSettle-f20-1920x1080.png": "eeb43b077bdc32efd516df6071b0e4033adadc6e5182f213a4b84951e14b20aa",
+        "bench-K2x1.6-DeathSettle-f20-1920x1080.png": "27e8ec0a3f795e437631b348ebfa878eedb37079aeed28f6639ba69987991657",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "0fd80ac32780e67ed4f151c04928ef4babeeb04784e11bedfb5d76cf5051b01c",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "309cb08d2601df8ccfb07fa6a5b65ca92c6fb4e6361318ae71d74e9437745d19"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Medusa-DeathSettle-settled-sarpedon.jpg",
+        "sha256": "bdb4175e65326300ce7c59ecef7c0b97a45f8537f380822f68f0c7f60d60bdd6"
+      }
+    }
+  }
+}

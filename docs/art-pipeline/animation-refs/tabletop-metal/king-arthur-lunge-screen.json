@@ -1,0 +1,236 @@
+{
+  "clip": "KingArthur-LungeAttack",
+  "status": "technical_screen_requires_matched_generation",
+  "comparisonValid": false,
+  "winner": null,
+  "sourceVideoFrames": [
+    0,
+    24,
+    36,
+    44,
+    52,
+    60,
+    68,
+    72,
+    76,
+    84,
+    92,
+    100,
+    112,
+    128,
+    144,
+    176,
+    208,
+    239
+  ],
+  "sourceVideoFPS": 24,
+  "sourcePicture": [
+    1280,
+    720
+  ],
+  "variants": {
+    "A": {
+      "run": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/run.json",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/A/ref.mp4",
+      "videoSHA256": "f6cb8b754a39d7352d6f88541f0a00a0451273c6c5614da0aae25c42617e008f",
+      "inputSHA256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "settings": {
+        "modeLabel": "Neon",
+        "durationSeconds": 10,
+        "aspectRatio": "16:9",
+        "format": "Video"
+      },
+      "frameSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/KingArthur-LungeAttack-screen-A.jpg",
+      "frameSheetSHA256": "1cd1f6c89deea8294037c0ab8e611d0a32decf42bae69bd860108df0d3a2a8cd",
+      "observations": [
+        {
+          "frames": [
+            24,
+            36
+          ],
+          "meaning": "Клинок поднимается и проходит перед корпусом. Свободная рука раскрывается."
+        },
+        {
+          "frames": [
+            44,
+            52
+          ],
+          "meaning": "Клинок пересекает силуэт по нисходящей дуге. Кадр 52 обозначает окончание рубящего акцента."
+        },
+        {
+          "frames": [
+            60,
+            68,
+            72,
+            76
+          ],
+          "meaning": "Правая рука полностью раскрыта. Острие далеко за проекцией подставки."
+        },
+        {
+          "frames": [
+            92,
+            112,
+            128
+          ],
+          "meaning": "Клинок возвращается к корпусу и поднимается в стойку."
+        },
+        {
+          "frames": [
+            0,
+            239
+          ],
+          "meaning": "Подставка и видимая опора на месте. Рука с мечом в финале отстоит от исходного положения."
+        }
+      ]
+    },
+    "B": {
+      "run": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4",
+      "videoSHA256": "0813fe6b7250d1191c5dbe4bc4f312cb13dc5d0a605e6bda6da5c7493f05c94e",
+      "inputSHA256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "settings": {
+        "modeLabel": "Neon Высокий",
+        "durationSeconds": 10,
+        "aspectRatio": "16:9",
+        "format": "Video"
+      },
+      "frameSheet": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/KingArthur-LungeAttack-screen-B.jpg",
+      "frameSheetSHA256": "249d1b818bec01872e67cfb8de6b510e5d7064d070dfd2a12d78bc11c5ae23b5",
+      "observations": [
+        {
+          "frames": [
+            24,
+            44,
+            60
+          ],
+          "meaning": "Кисть подводит меч поперёк груди. Локоть остаётся ближе к корпусу."
+        },
+        {
+          "frames": [
+            68,
+            84,
+            92
+          ],
+          "meaning": "Корпус разворачивается, меч проходит вниз. Кадр 92 показывает завершение среза в почти горизонтальном положении."
+        },
+        {
+          "frames": [
+            100,
+            112
+          ],
+          "meaning": "Меч остаётся выдвинутым сбоку перед возвратом. При переносе следует сократить эту часть."
+        },
+        {
+          "frames": [
+            112,
+            128,
+            144
+          ],
+          "meaning": "Меч возвращается в вертикальную стойку."
+        },
+        {
+          "frames": [
+            0,
+            239
+          ],
+          "meaning": "Подставка и видимая опора на месте. Вертикальный меч в финале смещён относительно исходного кадра."
+        }
+      ]
+    }
+  },
+  "renderPairBlocker": "A and B use different Gemini modeLabel values.",
+  "measurementScope": "Frame sheets show projected motion. The radius limit is checked separately in Blender with the actual mesh and original clip.",
+  "legacyGeometry": {
+    "evidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+    "sourceClip": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2anim/export/AM_KingArthur_LungeAttack.fbx",
+    "sourceClipSHA256": "eef934baf0d4a675cc52c703b15c81b1b2ae7bc9b828b101091f9b840823c417",
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+      "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced"
+    },
+    "scale": 1.5999817848205566,
+    "limitUU": 33.6,
+    "sourcePeakRadiusUU": 59.56117917575393,
+    "sourceContactRadiusUU": 58.23651885986328,
+    "contactFrame": 7,
+    "contactSeconds": 0.2916666666666667,
+    "originalWeaponTip": {
+      "mesh": "SK_KingArthur_H2_Sword",
+      "radiusUU": 58.23651885986328,
+      "vertex": 412,
+      "xyz": [
+        36.397586822509766,
+        -0.21818271279335022,
+        27.273956298828125
+      ],
+      "weights": {
+        "weapon.R": 1.0
+      }
+    },
+    "rawShoulderForwardUU": 8.2598,
+    "rawHandForwardUU": 14.0661,
+    "rawWeaponTipForwardUU": 36.397586822509766,
+    "minimumScaledRadiusIfKeepingExactWorldWeaponOrientationAndWristAtOrAheadOfShoulderUU": 48.945501690236746,
+    "conditionalBound": "The original tip-to-wrist vector stays fixed under pure translation. Its positive forward coordinate, plus a wrist no farther back than the shoulder, already exceeds the radius. This does not exclude a new blade trajectory.",
+    "firstSixGeometricTrials": [
+      {
+        "trial": 1,
+        "peakRadiusUU": 36.524172198992346,
+        "peakFrame": 5.25,
+        "radiusAtContactUU": 33.27962246746846
+      },
+      {
+        "trial": 2,
+        "peakRadiusUU": 37.95298588855076,
+        "peakFrame": 5.5,
+        "radiusAtContactUU": 33.27962246746846
+      },
+      {
+        "trial": 3,
+        "peakRadiusUU": 37.971842485399065,
+        "peakFrame": 5.5,
+        "radiusAtContactUU": 33.27962246746846
+      },
+      {
+        "trial": 4,
+        "peakRadiusUU": 36.79623025894216,
+        "peakFrame": 5.5,
+        "radiusAtContactUU": 33.27962246746846
+      },
+      {
+        "trial": 5,
+        "peakRadiusUU": 40.82896633020937,
+        "peakFrame": 5.5,
+        "radiusAtContactUU": 33.27962246746846
+      },
+      {
+        "trial": 6,
+        "peakRadiusUU": 41.293228012541476,
+        "peakFrame": 5.5,
+        "radiusAtContactUU": 33.27962246746846
+      }
+    ],
+    "tighterWristTargets": {
+      "attempts": 6,
+      "result": "No complete reachable pose sequence."
+    },
+    "newClipReady": false
+  },
+  "handoff": {
+    "firstComparableRerender": "KingArthur-LungeAttack-A",
+    "preserveExistingSource": true,
+    "matchToExistingVariant": "KingArthur-LungeAttack-B",
+    "settings": {
+      "modeLabel": "Neon Высокий",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "reviewCue": "A даёт читаемый нисходящий акцент, но широко раскрывает руку. У B локоть компактнее в начале, но завершающая дуга тоже уходит далеко. Будущий игровой клип удерживает локоть ближе к корпусу, сокращает дугу, сохраняет положение стоп и возвращает меч точно в исходную стойку.",
+    "gameTiming": {
+      "fps": 24,
+      "intervals": 14,
+      "contactFrame": 7
+    }
+  }
+}
