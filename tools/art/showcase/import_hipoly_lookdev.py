@@ -6,7 +6,8 @@
 #   MI_<Key>_HP_<part>_<P1|P2> children of the game MIs MI_<Key>_H2LD_<P1|P2> (same master M_UM_Figure_v2, the same LUT,
 #                          team colour, dye and accent settings) with the part's maps; UseUV1Metres off (no UV1 on the
 #                          high-poly). The mesh slots default to the P1 instances; the showcase swaps them by team.
-# Run: UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script="<this file>" -unattended -nosplash -nullrhi
+# Run: UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script="<this file> [--hero MuhammadAli]" -unattended -nosplash -nullrhi
+import argparse
 import json
 import os
 import re
@@ -17,6 +18,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 HEROES = {
     "KingArthur": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20261016-hp-showcase",
     "Medusa": "art/pipeline-candidates/ASSET-MEDUSA-001/20261016-hp-showcase",
+    "MuhammadAli": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261128-hp-showcase",
 }
 MAP_PARAM = {"BC": "BaseColorTexture", "N": "NormalTexture", "ORM": "ORMTexture", "MatID": "MatIDTexture",
              "EdgeMask": "EdgeMaskTexture", "TeamAccent": "TeamAccentTexture"}
@@ -159,9 +161,22 @@ def run(key, rel):
         json.dump(report, f, ensure_ascii=False, indent=1)
 
 
-for k, r in HEROES.items():
-    if os.path.isfile(os.path.join(REPO, r, "export", "SM_%s_HP_Showcase.fbx" % k)):
-        run(k, r)
-    else:
-        log("%s: no export yet" % k)
-log("done")
+def main():
+    parser = argparse.ArgumentParser(description="Import an HPLD showcase into an Unreal project.")
+    parser.add_argument("--hero", choices=HEROES)
+    args = parser.parse_args()
+    keys = (args.hero,) if args.hero else ("KingArthur", "Medusa")
+    for key in keys:
+        rel = HEROES[key]
+        source = os.path.join(REPO, rel, "export", f"SM_{key}_HP_Showcase.fbx")
+        if os.path.isfile(source):
+            run(key, rel)
+        elif args.hero:
+            raise FileNotFoundError(source)
+        else:
+            log(f"{key}: no export yet")
+    log("done")
+
+
+if __name__ == "__main__":
+    main()
