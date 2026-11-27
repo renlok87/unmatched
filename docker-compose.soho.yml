@@ -1,0 +1,55 @@
+name: unmatched-soho
+
+services:
+  soho-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: soho_test
+      POSTGRES_PASSWORD: soho_local_only
+      POSTGRES_DB: unmatched_soho_test
+    ports:
+      - "127.0.0.1:55389:5432"
+    volumes:
+      - soho_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U soho_test -d unmatched_soho_test]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  soho-redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6389:6379"
+    volumes:
+      - soho_redis:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  soho-backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://soho_test:soho_local_only@soho-postgres:5432/unmatched_soho_test?schema=public
+      REDIS_HOST: soho-redis
+      REDIS_PORT: 6379
+      JWT_SECRET: soho-local-test-access
+      JWT_REFRESH_SECRET: soho-local-test-refresh
+      NODE_ENV: development
+      PORT: 3000
+      FRONTEND_URL: http://127.0.0.1:3019
+      DISABLE_CACHE: "true"
+      S08_SOHO_TEST_BOARD: "1"
+    ports:
+      - "127.0.0.1:3019:3000"
+    depends_on:
+      soho-postgres:
+        condition: service_healthy
+      soho-redis:
+        condition: service_healthy
+
+volumes:
+  soho_postgres:
+  soho_redis:

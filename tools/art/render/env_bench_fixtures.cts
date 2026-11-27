@@ -53,7 +53,7 @@ const BACKEND = path.join(REPO, 'backend');
 const { GameInitializationService } = require(
   path.join(BACKEND, 'src', 'games', 'services', 'game-initialization.service'),
 );
-const { fixtureFiles, loadTopologyFixture, topologyBoardRow } = require(
+const { TOPOLOGY_FIXTURE_DIR, fixtureFiles, loadTopologyFixture, topologyBoardRow } = require(
   path.join(BACKEND, 'prisma', 'seed-env-map-boards'),
 );
 /* eslint-enable @typescript-eslint/no-var-requires */
@@ -65,6 +65,7 @@ const MAPS: Array<{ key: string; file: string }> = [
   { key: 'sarpedon', file: 'S08BenchSarpedon.json' },
   { key: 'baskerville-manor', file: 'S08BenchBaskervilleManor.json' },
   { key: 'sherwood-forest', file: 'S08BenchSherwoodForest.json' },
+  { key: 'soho', file: 'S08BenchSoho.json' },
 ];
 
 interface Fighter {
@@ -79,7 +80,9 @@ interface Fighter {
 }
 
 async function serverStart(mapKey: string, cobbleState: any): Promise<any> {
-  const file = fixtureFiles(undefined, true).find((f: string) => f.endsWith(`${mapKey}.topology.json`));
+  const file = mapKey === 'soho'
+    ? path.join(TOPOLOGY_FIXTURE_DIR, 'soho.topology.json')
+    : fixtureFiles(undefined, true).find((f: string) => f.endsWith(`${mapKey}.topology.json`));
   const { fixture, sha256 } = loadTopologyFixture(file);
   // Board row exactly as the seed writes it (Json column = plain JSON copy).
   const board = JSON.parse(JSON.stringify(topologyBoardRow(fixture, sha256, file)));
@@ -262,7 +265,7 @@ async function main(): Promise<void> {
       sidekickName: argValue(argv, '--sidekick-name'),
     };
     checkVariantSpec(v);
-    const want = (argValue(argv, '--maps') ?? MAPS.map((m) => m.key).join(',')).split(',').filter(Boolean);
+    const want = (argValue(argv, '--maps') ?? MAPS.filter((m) => m.key !== 'soho').map((m) => m.key).join(',')).split(',').filter(Boolean);
     for (const k of want) if (!MAPS.some((m) => m.key === k)) throw new UsageError(`--maps: unknown map ${k}`);
     fs.mkdirSync(outDir, { recursive: true });
     for (const m of MAPS.filter((x) => want.includes(x.key))) {
@@ -279,7 +282,9 @@ async function main(): Promise<void> {
   }
 
   let drift = 0;
-  for (const m of MAPS) {
+  const wanted = argValue(argv, '--maps')?.split(',').filter(Boolean) ?? MAPS.map((m) => m.key);
+  for (const k of wanted) if (!MAPS.some((m) => m.key === k)) throw new UsageError(`--maps: unknown map ${k}`);
+  for (const m of MAPS.filter((entry) => wanted.includes(entry.key))) {
     const { doc, summary } = built.get(m.key)!;
     const text = JSON.stringify(doc, null, 1) + '\n';
     const dst = path.join(BENCH_DIR, m.file);

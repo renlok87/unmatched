@@ -79,6 +79,17 @@
     {"name": "moon-pool", "role": "cool", "at": [0.0, 0.0, 750], "intensity": 260, "radiusUU": 1250, "colorLinear": [0.82, 0.88, 1.0]}
    ]
   },
+  "soho-night": {
+   "source": "Soho first artistic pass (Victorian London 1880s after rain): cool wet-night moonlight key (-55,30,0) + low slate sky + cold Thames moon fill point; warm gas lamps and flickering pools live in EnvLayouts/soho.layout.json and conceptPaste.lights (1 + 5 = 6 points max)",
+   "units": {"point": "candelas", "directional": "lux"},
+   "directional": {"name": "key", "posUU": [-350, -150, 600], "rotation": [-55, 30, 0], "intensity": 3.4, "colorLinear": [0.58, 0.7, 0.96], "castShadows": true, "shadow": {"distanceUU": 3600, "cascades": 2, "contactShadowLength": 0.1}},
+   "sky": {"source": "cubemap", "cubemap": "/Game/S08/Render/TC_S08_AmbientDome", "lowerHemisphereIsBlack": false, "intensity": 2.6, "colorLinear": [0.54, 0.66, 0.96]},
+   "fog": {"colorLinear": [0.16, 0.22, 0.36], "density": 0.24, "heightFalloff": 0.24, "heightZ": -260, "startDistanceUU": 2860, "endDistanceUU": 6400, "maxOpacity": 0.55},
+   "exposure": {"method": "histogram-fixed", "ev100": 2.05, "minBrightness": 4.14106, "maxBrightness": 4.14106, "bias": 0.0},
+   "heroLight": {"enabled": true, "note": "Pass 2 T3 verified (2026-11-27): key 32 lux / rim 12 lux at original directions, colors, cones (22/32, 16/30), radiusMul (2.2, 2.0), specularScale (0.5, 0.8), contactShadowLength 0.1, litPedestal=false; orchestrator measured D4edge 1.1899 / 1.1811 (>= 1.15) and added clipping 0.253% / 0.496% (<= 0.5%) on K2x1.6 / K2x2.5.", "cameraAzimuthDeg": 90, "aimHeight": 0.55, "litPedestal": false, "key": {"lux": 32.0, "colorSrgb": "#FFF0E0", "innerConeDeg": 22, "outerConeDeg": 32, "heightMul": 2.5, "azimuthDeg": 60, "elevationDeg": 42, "radiusMul": 2.2, "specularScale": 0.5, "contactShadowLength": 0.1}, "rim": {"lux": 12.0, "colorSrgb": "#B8D0FF", "innerConeDeg": 16, "outerConeDeg": 30, "heightMul": 1.0, "azimuthDeg": 165, "elevationDeg": 22, "radiusMul": 2.0, "specularScale": 0.8}, "states": {"activeMul": 1.15, "breathHz": 0.4, "breathAmp": 0.04, "defeatedMul": 0.0}},
+   "mapGrade": {"nightEV": -0.22, "nightSaturation": 0.88, "lift": 1.55, "nightTintLinear": [1.02, 1.0, 0.98], "maskSaturation": 1.38, "liftSaturation": 1.25, "maskInverseTintLinear": [1.02, 1.0, 0.96]},
+   "points": [{"name": "thames-moon-fill", "role": "cool", "at": [0.0, 0.35, 680], "intensity": 190, "radiusUU": 1200, "colorLinear": [0.68, 0.8, 1.0]}]
+  },
   "sarpedon-night": {
    "source": "ENV-MAPS night bay (concept ENV-U8, scraped-data/derived/concepts/env-v1/sarpedon-v2.png); rev 9 = ENV-MAPS P2 night calibration (2026-10-01, same method and values as marmoreal-night; key colour slightly bluer): the cool water-rim point became the shared moon pool over the map; the warm pools are the env layout lights (EnvLayouts/sarpedon.layout.json: 2 campfires + 3 hull lanterns OUTSIDE the map); profile + layout = 6 points",
    "units": {"point": "candelas", "directional": "lux"},
@@ -1060,6 +1071,91 @@
      "orange": 7,
      "yellow": 5
     }
+   }
+  },
+  {
+   "id": "soho-authored",
+   "label": "Soho",
+   "fixture": "backend/prisma/fixtures/boards/soho.topology.json",
+   "match": {"boardIds": ["cc92745cc858c94223a24c9be"]},
+   "surface": "map-image",
+   "light": "soho-night",
+   "k1DistanceMul": 1.25,
+   "zoneIconSrgb": {"blue": "#568FAE", "brown": "#A87754", "gray": "#8995A4", "green": "#708765", "orange": "#D2874C", "violet": "#8875AB", "yellow": "#D3AE60"},
+   "moveSelection": {"plate": {"colorSrgb": "#FFC857"}, "path": {"colorSrgb": "#FFC857"}, "choice": {"colorSrgb": "#4CD2DC", "token": "board.choice"}},
+   "conceptPaste": {
+    "note": "Soho second artistic pass (ENV-BACKDROP-RULES EN-18 paste default): painted Victorian London surround upgraded to 8064x4536 (T_Soho_ConceptPlateB, 3x of 2688x1512, T4 K2x2.5 >= 1.06) + animated Thames ripples (T_Soho_ConceptWater), synced gaslight flicker & drifting mist (T_Soho_ConceptAnim), with enclosed corner warehouses, grounded flanking walls/sidewalks, and seamless wharf pier from EnvLayouts/soho.layout.json.",
+    "default": "on",
+    "mode": "paste",
+    "variant": "concept",
+    "offVariant": "base",
+    "material": "/Game/EnvMaps/ConceptPaste/M_ConceptPaste",
+    "sheetMesh": "/Game/EnvMaps/Soho/ConceptPaste/SM_Soho_ConceptSheet/StaticMeshes/SM_Soho_ConceptSheet",
+    "plateB": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB",
+    "waterMask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptWater",
+    "camera": {"distanceUU": 2340.0, "focus": [0, 0, 0], "pitch": -55, "yaw": -90, "hfov": 35, "sizePx": [1920, 1080]},
+    "homography": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+    "rectB": [-384, -216, 2688, 1512],
+    "featherPx": 24,
+    "outside": "clamp",
+    "cut": {"underFrameUU": 2, "minZ": -60},
+    "grade": {"mode": "aces-inverse", "gainLinear": 0.34, "emissiveScale": 1.0, "fitScale": [3.0302, 2.8923, 3.1758], "fitPower": [1.0578, 1.0701, 1.0398], "devignette": 0.4},
+    "hide": ["tray", "ground", "backdrop", "fog", "layoutLights"],
+    "lights": [
+     {"id": "lamp-west-gate", "loc": [-524.0, -48.0, 92.0], "colorSrgb": "#FFA84C", "intensityCd": 44, "radius": 430, "flicker": {"amp": 0.09, "hz": 3.7}},
+     {"id": "lamp-market-north", "loc": [-85.0, -338.0, 102.0], "colorSrgb": "#FFAA4A", "intensityCd": 36, "radius": 440, "flicker": {"amp": 0.11, "hz": 4.3}},
+     {"id": "lamp-east-gate", "loc": [528.0, 22.0, 118.0], "colorSrgb": "#FFA648", "intensityCd": 46, "radius": 440, "flicker": {"amp": 0.10, "hz": 4.9}},
+     {"id": "lamp-warehouse-ne", "loc": [365.0, -352.0, 92.0], "colorSrgb": "#E8893E", "intensityCd": 32, "radius": 380, "flicker": {"amp": 0.08, "hz": 5.4}},
+     {"id": "quay-cold-lamp", "loc": [-165.0, 355.0, 86.0], "colorSrgb": "#9BB8D8", "intensityCd": 38, "radius": 430, "flicker": {"amp": 0.05, "hz": 3.1}}
+    ],
+    "anims": [
+     {"prop": "thames-rowboat", "swayDeg": 2.4, "swayHz": 0.32, "axis": "x"}
+    ],
+    "shadowBlobs": [
+     {"id": "pillar-box-west", "loc": [-524, 38, -5], "diameterUU": 56, "strength": 0.42, "softness": 0.6},
+     {"id": "lamp-east-gate", "loc": [528, 22, -5], "diameterUU": 52, "strength": 0.38, "softness": 0.6},
+     {"id": "market-awning-so13", "loc": [-18, -360, -5], "diameterUU": 150, "strength": 0.48, "softness": 0.65},
+     {"id": "thames-rowboat", "loc": [148, 412, -5], "diameterUU": 125, "strength": 0.45, "softness": 0.65}
+    ],
+    "flow": {
+     "regions": [
+      {"id": "thames-wharf-ripples", "rectPx": [-384.0, 971.2, 2688.0, 324.8], "velocityPx": [10.0, 2.8], "ampPx": 2.0}
+     ]
+    },
+    "anim": {
+     "mask": "/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptAnim",
+     "lanterns": [
+      {"id": "lamp-west-gate", "c0Px": [287.5, 494.0], "radiusPx": 185, "light": "lamp-west-gate"},
+      {"id": "lamp-market-north", "c0Px": [858.1, 212.1], "radiusPx": 215, "light": "lamp-market-north"},
+      {"id": "lamp-east-gate", "c0Px": [1649.3, 568.0], "radiusPx": 195, "light": "lamp-east-gate"},
+      {"id": "lamp-warehouse-ne", "c0Px": [1396.4, 199.4], "radiusPx": 170, "light": "lamp-warehouse-ne"},
+      {"id": "quay-cold-lamp", "c0Px": [725.4, 958.4], "radiusPx": 185, "light": "quay-cold-lamp"}
+     ],
+     "wind": {"ampPx": 0.35, "hz": 0.22, "gustHz": 0.55, "gustAmp": 0.30, "wavePx": 420},
+     "mist": {"opacity": 0.22, "panPxPerS": [7.5, -1.2], "noisePx": 240, "colorSrgb": "#283750"}
+    }
+   },
+   "mapImage": {
+    "name": "Soho",
+    "bc": "/Game/EnvMaps/Soho/T_Soho_Map_BC_4K",
+    "mask": "/Game/EnvMaps/Soho/T_Soho_Map_GameMask_4K",
+    "sdf": "/Game/EnvMaps/Data/Soho/T_Soho_Map_GameSDF_4K",
+    "id": "/Game/EnvMaps/Data/Soho/T_Soho_Map_SpaceID_4K",
+    "materialInstance": "/Game/EnvMaps/Soho/MI_Soho_MapBoard",
+    "manifest": "tools/art/map_surface/manifest.soho.json",
+    "srcSize": [1337, 866],
+    "uuPerPx": 0.6666667,
+    "frameUU": 24,
+    "trayOffsetUU": [0, 0]
+   },
+   "readability": {"labelPlates": true, "leaderPip": true, "reach": {"colorSrgb": "#FFC857", "strokeSrgb": "#14110C", "segments": 48, "widthUU": 3.5, "strokeUU": 1.5}, "contactShadow": {"diameterUU": 52, "strength": 0.25, "softness": 0.55}, "frameWood": {"valueScaleSrgb": 0.7, "saturation": 0.75}},
+   "mapFrame": {"kit": "frame-002"},
+   "expect": {
+    "spaces": 29,
+    "links": 36,
+    "zones": ["blue", "brown", "gray", "green", "orange", "violet", "yellow"],
+    "multizoneCells": 12,
+    "zoneCellCounts": {"blue": 8, "brown": 7, "gray": 7, "green": 5, "orange": 5, "violet": 5, "yellow": 4}
    }
   }
  ]

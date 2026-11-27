@@ -1,4 +1,5 @@
 #include "S08FlowGameMode.h"
+#include "UI/UmScreenLobby.h"
 #include "S08DevExec.h"
 #include "S08DisplaySettings.h"
 #include "S08BoardActor.h"
@@ -783,6 +784,10 @@ void AS08FlowGameMode::SyncBoardFromApplied() {
   // W4-A -Bench has no room: the fixture names the board row and the viewer.
   const FString RoomBoardId = bBench ? BenchBoardId : Flow->GetRoom().BoardId;
   const FString ViewerId = bBench ? BenchViewerId : Flow->GetUserId();
+  if (RoomBoardId == UmLobby::SohoId && BoardModel.bHasTopology) {
+    BoardModel.SetLayoutFrame(FVector2D(FS08LayoutFrame::DefaultSrcWidthPx, FS08LayoutFrame::DefaultSrcHeightPx),
+                              FS08LayoutFrame::DefaultUuPerPx, 51.0f);
+  }
   if (!BoardActor) {
     FActorSpawnParameters Params;
     Params.Owner = this;

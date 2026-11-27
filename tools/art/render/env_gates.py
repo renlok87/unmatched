@@ -546,8 +546,13 @@ def g6(run: Path, concept: Path, exclude: dict | None = None) -> dict:
 
 
 def map_key_of(run: Path) -> str:
-    """measure.py frames: Marmoreal when the trace says so, else Sarpedon."""
-    return "marmoreal" if "map=Marmoreal" in trace_path(run).read_text(encoding="utf-8", errors="replace") else "sarpedon"
+    """Read the last applied map profile, including after an initial lobby background."""
+    trace = trace_path(run).read_text(encoding="utf-8", errors="replace")
+    known = {"Marmoreal": "marmoreal", "Sarpedon": "sarpedon", "Soho": "soho"}
+    for name in reversed(re.findall(r"ARTPREVIEW board profile=.*\bmap=(\S+)", trace)):
+        if name in known:
+            return known[name]
+    return "marmoreal" if "map=Marmoreal" in trace else "sarpedon"
 
 
 def g5(run: Path, map_key: str | None = None) -> dict:
@@ -1152,18 +1157,29 @@ def parse_exclude(items: list[str] | None) -> dict | None:
 
 def cmd_gates(a) -> dict:
     run = Path(a.run)
+    map_key = a.map or map_key_of(run)
     res = {"run": str(run)}
     if a.off:
         res["G1"] = g1(run, Path(a.off))
-    res["G2"] = g2(run)
-    if a.concept:
-        res["G4"] = g4(run, Path(a.concept))
-    res["G5measure"] = g5(run, a.map)
+    if map_key != "soho":
+        res["G2"] = g2(run)
+        if a.concept:
+            res["G4"] = g4(run, Path(a.concept))
+    res["G5measure"] = g5(run, map_key)
     if (run / "bench-K1-1920x1080.png").is_file():
         try:
-            res["G5zones"] = zone_min_de(run, a.map)
-        except Exception as exc:  # noqa: BLE001 - derived maps missing etc.
+            res["G5zones"] = zone_min_de(run, map_key)
+        except (Exception, SystemExit) as exc:
             res["G5zones"] = {"error": str(exc)}
+    if map_key == "soho":
+        res["G5zonesK2"] = {}
+        for view in ("K2x1p6", "K2x2p5"):
+            if (run / f"bench-{view}-1920x1080.png").is_file():
+                try:
+                    res["G5zonesK2"][view] = zone_min_de(run, map_key, view)
+                except (Exception, SystemExit) as exc:
+                    res["G5zonesK2"][view] = {"error": str(exc)}
+        return res
     if a.concept:
         res["G6"] = g6(run, Path(a.concept), parse_exclude(a.g6_exclude))
     live = g7(run, Path(a.g7_diff_out) if a.g7_diff_out else None)
@@ -1189,7 +1205,7 @@ def main(argv=None) -> int:
     p.add_argument("run")
     p.add_argument("--concept")
     p.add_argument("--off")
-    p.add_argument("--map", choices=["marmoreal", "sarpedon"])
+    p.add_argument("--map", choices=["marmoreal", "sarpedon", "soho"])
     p.add_argument("--g6-exclude", action="append", metavar="NAME=x,y;x,y;...")
     p.add_argument("--g7-diff-out")
     p = sub.add_parser("crit")

@@ -1,4 +1,4 @@
-"""Build the Baskerville and Sherwood terrain markers and gameplay topology.
+"""Compile authored map graphs and export their gameplay surface layers.
 
 Edit lattice, zones, spaces and edges in the topology JSON, or supply --map KEY --graph PATH.
 Use --check for validation only. To rebuild, render scene-field.png with build_mapkit_scenes.py,
@@ -33,7 +33,12 @@ MAPS = {
         "asset": "SherwoodForest", "title": "Sherwood Forest", "set": "robin-hood-vs-bigfoot",
         "grade": {"ev": -0.10, "saturation": 0.93, "lift": 1.16, "tint_lin": [1.0, 1.02, 0.93]},
     },
+    "soho": {
+        "asset": "Soho", "title": "Soho", "set": "cobble-and-fog",
+        "grade": {"ev": -0.16, "saturation": 0.94, "lift": 1.20, "tint_lin": [1.03, 1.0, 0.97]},
+    },
 }
+DEFAULT_MAPS = ("baskerville-manor", "sherwood-forest")
 
 
 def fixture_path(key):
@@ -168,10 +173,12 @@ def wear_markers(image, ink, forest):
     return Image.fromarray(np.rint(colors*multiplier[...,None]).clip(0,255).astype(np.uint8))
 
 
-def art(key, topo, *, markers_only=False):
+def art(key, topo, *, technical=False, markers_only=False):
     forest = key == "sherwood-forest"
     if markers_only:
         image = Image.new("RGBA", (SRC_W, SRC_H))
+    elif technical:
+        image = Image.new("RGB", (SRC_W, SRC_H), "#292D35")
     else:
         source = REPO / "scraped-data/derived/maps" / key / "scene-field.png"
         with Image.open(source) as rendered:
@@ -214,7 +221,7 @@ def art(key, topo, *, markers_only=False):
             else:
                 draw.pieslice(box(RADIUS-2), a, b, fill=colors[zone])
                 ray = (x + (RADIUS-2)*cos(radians(a)), y + (RADIUS-2)*sin(radians(a)))
-                vec["dividers"].setdefault(sid, []).append(dict(apex_px=(x,y), end_px=ray))
+                vec["dividers"].setdefault(sid, []).append(dict(apex_px=(x,y), end_px=ray, angle_deg=a))
         for ray in vec["dividers"].get(sid, []):
             draw.line((ray["apex_px"], ray["end_px"]), fill="#3E3731", width=4)
             wear.line((ray["apex_px"],ray["end_px"]),fill=0,width=7)
@@ -226,7 +233,7 @@ def art(key, topo, *, markers_only=False):
         colored = wear_markers(image.convert("RGB"), ink, forest)
         colored.putalpha(image.getchannel("A"))
         return colored, vec
-    return wear_markers(image,ink,forest), vec
+    return (image if technical else wear_markers(image, ink, forest)), vec
 
 
 def build_markers(key, spec, topo, fixture_sha):
@@ -241,16 +248,21 @@ def build_markers(key, spec, topo, fixture_sha):
     print(f"{key}: {path.name} ({len(topo['spaces'])} spaces, {len(topo['edges'])} edges)", flush=True)
 
 
-def build(key, spec, topo):
-    image, vec = art(key, topo)
+def build(key, spec, topo, *, technical=False):
+    image, vec = art(key, topo, technical=technical)
     source_rel = f"scraped-data/derived/maps/{key}/authored-field.png"
     source = REPO / source_rel
     source.parent.mkdir(parents=True, exist_ok=True)
     image.save(source)
     image.resize((384, 249), Image.Resampling.LANCZOS).save(source.with_name("authored-thumb.png"))
-    paint(key, source.with_name("authored-surround.png"))
+    if key in DEFAULT_MAPS:
+        paint(key, source.with_name("authored-surround.png"))
     topo["source"] = dict(image=source_rel, sha256=sha256(source.read_bytes()).hexdigest(),
                           size=[SRC_W, SRC_H], provenance={"kind": "authored"})
+    if technical:
+        topo["source"]["provenance"]["stage"] = "technical"
+    if key == "soho":
+        write_json(source.with_name("soho.vector-layer.json"), vec)
     layers = make_layers(vec)
     images = {"BC": image.resize((TEX, TEX), Image.Resampling.LANCZOS), "GameMask": Image.fromarray(layers["mask8"])}
     outputs = {}
@@ -273,24 +285,32 @@ def build(key, spec, topo):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--map", action="append", choices=MAPS, help="map key (default: both maps)")
+    parser.add_argument("--map", action="append", choices=MAPS, help="map key (default: Baskerville and Sherwood)")
     parser.add_argument("--graph", type=Path, help="read explicit graph values from a JSON file for one selected map")
     parser.add_argument("--check", action="store_true", help="validate graph data without rendering or writing files")
+    parser.add_argument("--technical", action="store_true", help="render Soho's technical field without scene artwork")
     parser.add_argument("--markers-only", action="store_true", help="export transparent board markers from committed topology")
     args = parser.parse_args(argv)
-    keys = args.map or MAPS
+    keys = args.map or DEFAULT_MAPS
+    if args.technical and (keys != ["soho"] or args.markers_only):
+        parser.error("--technical requires --map soho without --markers-only")
     if args.graph and (not args.map or len(args.map) != 1):
         parser.error("--graph requires exactly one --map")
     if args.markers_only and args.graph:
         parser.error("--markers-only reads the committed topology used by GameMask")
     compiled = []
     for key in keys:
-        source = args.graph or fixture_path(key)
+        source = args.graph or (
+            REPO / "docs/art-pipeline/map-kits/soho/soho.graph.json" if key == "soho" else fixture_path(key)
+        )
         try:
             fixture = source.read_bytes()
             graph = json.loads(fixture.decode("utf-8"))
             topo = compile_graph(key, MAPS[key], graph)
             if (args.check or args.markers_only) and not args.graph:
+                if key == "soho":
+                    fixture = fixture_path(key).read_bytes()
+                    graph = json.loads(fixture.decode("utf-8"))
                 drift = [field for field, value in topo.items() if graph.get(field) != value]
                 if drift:
                     raise ValueError(f"generated fields are out of sync: {', '.join(drift)}")
@@ -303,7 +323,7 @@ def main(argv=None):
         elif args.markers_only:
             build_markers(key, MAPS[key], topo, sha256(fixture).hexdigest())
         else:
-            build(key, MAPS[key], topo)
+            build(key, MAPS[key], topo, technical=args.technical)
 
 
 if __name__ == "__main__":

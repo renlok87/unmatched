@@ -100,8 +100,8 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
   for (const FString& E : Errors) AddError(E);
   TestTrue("shipped Config/ArtBoards/S08ArtBoardProfiles.json parses without errors", bOk);
   TestTrue("revision >= 1", Data.Revision >= 1);
-  TestEqual("four board profiles", Data.Boards.Num(), 4);
-  TestEqual("four light profiles", Data.Lights.Num(), 4);
+  TestEqual("five board profiles", Data.Boards.Num(), 5);
+  TestEqual("five light profiles", Data.Lights.Num(), 5);
   for (const TCHAR* Gone : {TEXT("cobble-city"), TEXT("sherwood-forest-art-fixture"), TEXT("t-rex-paddock-art-fixture")}) {
     TestNull(FString::Printf(TEXT("synthetic board %s is gone"), Gone),
              Data.Boards.FindByPredicate([&](const FS08BoardArtProfile& B) { return B.Id == Gone; }));
@@ -184,13 +184,14 @@ bool FS08BoardArtShippedTest::RunTest(const FString&) {
     TestEqual(FString::Printf(TEXT("%s: glyphs unique per board"), *B.Id), Glyphs.Num(), B.MatchZoneKeys.Num());
     TestEqual(FString::Printf(TEXT("%s: expect.cells = W*H"), *B.Id), B.Expect.Cells, B.MatchWidth * B.MatchHeight);
   }
-  TestEqual("four map-image profiles", MapProfiles, 4);
+  TestEqual("five map-image profiles", MapProfiles, 5);
   struct FMapProfileId {
     const TCHAR* Profile;
     const TCHAR* BoardId;  // backend/prisma/fixtures/boards/<key>.topology.json boardId
   };
   for (const FMapProfileId& Map : {FMapProfileId{TEXT("marmoreal-original"), TEXT("c121b47f8d6eb28daccb76d05")},
-                                   FMapProfileId{TEXT("sarpedon-original"), TEXT("c7fa64a26c29a0835f2383e63")}}) {
+                                   FMapProfileId{TEXT("sarpedon-original"), TEXT("c7fa64a26c29a0835f2383e63")},
+                                   FMapProfileId{TEXT("soho-authored"), TEXT("cc92745cc858c94223a24c9be")}}) {
     const FS08BoardArtProfile* P = Data.Boards.FindByPredicate([&](const FS08BoardArtProfile& B) { return B.Id == Map.Profile; });
     if (TestNotNull(FString(Map.Profile) + TEXT(" profile"), P)) {
       TestTrue(FString(Map.Profile) + TEXT(": map-image surface matched by the topology fixture's board id"),
@@ -1433,7 +1434,7 @@ bool FS08BoardArtMapCameraTest::RunTest(const FString&) {
         TestTrue(FString::Printf(TEXT("%s: k1DistanceMul %.3f = %s"), *B.Id, B.K1DistanceMul, bMap ? TEXT("1.25") : TEXT("1")),
                  B.K1DistanceMul == (bMap ? 1.25f : 1.0f));
       }
-      TestEqual("four map-image profiles", Maps, 4);
+      TestEqual("five map-image profiles", Maps, 5);
       TestEqual("only map-image profiles ship", Shipped.Boards.Num(), Maps);
     }
   }
@@ -2168,7 +2169,7 @@ bool FS08BoardArtReadabilityGeometryTest::RunTest(const FString&) {
       TestTrue(FString::Printf(TEXT("%s: frame darker (V x %.2f, about -30 %%)"), *B.Id, R.FrameValueScaleSrgb),
                R.FrameValueScaleSrgb >= 0.6f && R.FrameValueScaleSrgb <= 0.8f && R.FrameSaturation < 1.0f);
     }
-    TestEqual("four map-image profiles with readability", Maps, 4);
+    TestEqual("five map-image profiles with readability", Maps, 5);
   }
   return true;
 }
@@ -2548,7 +2549,7 @@ bool FS08BoardArtFrameBackdropParserTest::RunTest(const FString&) {
         TestTrue("marmoreal: soft moon disc", B.Backdrop.Moon.DiscSoftness > 0.3f && B.Backdrop.Moon.DiscLimb > 0.0f);
       }
     }
-    TestEqual("four map-image profiles", Maps, 4);
+    TestEqual("five map-image profiles", Maps, 5);
   }
   return true;
 }

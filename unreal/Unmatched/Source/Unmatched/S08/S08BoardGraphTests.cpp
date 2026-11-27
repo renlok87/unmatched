@@ -1304,4 +1304,70 @@ bool FS09RangedTargetsOriginalMapsTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08SohoBoardGraphTest, "Unmatched.S08.BoardGraph.Soho",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08SohoBoardGraphTest::RunTest(const FString&) {
+  TSharedPtr<FJsonObject> Fixture;
+  TSharedPtr<FJsonValue> State;
+  if (!TestTrue(TEXT("load Soho fixture"), BgLoadJsonObject(BgTopologyFixturePath(TEXT("soho")), Fixture)) ||
+      !TestTrue(TEXT("read Soho board state"), BgFixtureBoardState(Fixture, State))) return false;
+  FS08BoardModel Board;
+  if (!TestTrue(TEXT("decode Soho graph"), Board.Decode(State) && Board.bHasTopology)) return false;
+  Board.SetLayoutFrame(FVector2D(1337, 866), 2.0f / 3.0f, 51.0f);
+
+  int32 Spaces = 0, LinkEnds = 0, X = -1, Y = -1;
+  for (int32 Row = 0; Row < Board.Height; ++Row) {
+    for (int32 Col = 0; Col < Board.Width; ++Col) {
+      if (!Board.IsBoardSpace(Col, Row)) continue;
+      ++Spaces;
+      LinkEnds += Board.Neighbours(FIntPoint(Col, Row)).Num();
+      TestTrue(Board.CellLabel(Col, Row), Board.WorldToCell(Board.CellToWorld(Col, Row), X, Y) && X == Col && Y == Row);
+    }
+  }
+  TestEqual(TEXT("playable spaces"), Spaces, 29);
+  TestEqual(TEXT("directed link ends"), LinkEnds, 72);
+  const FIntPoint From = BgSpacePos(Board, TEXT("SO26"));
+  const FIntPoint Via = BgSpacePos(Board, TEXT("SO12"));
+  const FIntPoint To = BgSpacePos(Board, TEXT("SO11"));
+  const FVector Centre = Board.CellToWorld(From.X, From.Y);
+  const FVector ViaCentre = Board.CellToWorld(Via.X, Via.Y);
+  const FVector AlongLink = (ViaCentre - Centre).GetSafeNormal() * Board.LayoutFrame.UuPerPx;
+  TestTrue(TEXT("50px inner edge hits SO26"), Board.WorldToCell(Centre + AlongLink * 50, X, Y) && FIntPoint(X, Y) == From);
+  TestFalse(TEXT("52px outer edge misses"), Board.WorldToCell(Centre + AlongLink * 52, X, Y));
+  TestFalse(TEXT("connection midpoint misses"), Board.WorldToCell((Centre + ViaCentre) / 2, X, Y));
+  TestFalse(TEXT("empty region misses"), Board.WorldToCell(Board.LayoutFrame.ToWorld(FVector2D(285, 290)), X, Y));
+
+  FS08BoardFighter Mover;
+  Mover.Id = TEXT("m");
+  Mover.X = From.X;
+  Mover.Y = From.Y;
+  Mover.Health = 10;
+  const TArray<FS08BoardFighter> Fighters = {Mover};
+  TArray<FIntPoint> Path;
+  TestTrue(TEXT("diagonal link costs one"),
+      FS08BoardModel::BuildManeuverPath(Board, Fighters, Mover.Id, 1, Via.X, Via.Y, Path) &&
+      Path == TArray<FIntPoint>{Via});
+  TestFalse(TEXT("SO11 out of range at one"), FS08BoardModel::BuildManeuverPath(Board, Fighters, Mover.Id, 1, To.X, To.Y, Path));
+  TestTrue(TEXT("SO11 costs two via SO12"),
+      FS08BoardModel::BuildManeuverPath(Board, Fighters, Mover.Id, 2, To.X, To.Y, Path) &&
+      Path == TArray<FIntPoint>{Via, To});
+
+  auto CheckRange = [&](const TCHAR* A, const TCHAR* B, bool bMelee, bool bRanged) {
+    const FIntPoint P = BgSpacePos(Board, A), Q = BgSpacePos(Board, B);
+    FS08BoardFighter Attacker = Mover, Target = Mover;
+    Attacker.X = P.X; Attacker.Y = P.Y;
+    Target.X = Q.X; Target.Y = Q.Y;
+    Attacker.AttackType = TEXT("melee");
+    TestEqual(FString::Printf(TEXT("%s melee %s"), A, B), FS09CommandUi::IsTargetInAttackRange(Board, Attacker, Target), bMelee);
+    Attacker.AttackType = TEXT("ranged");
+    TestEqual(FString::Printf(TEXT("%s ranged %s"), A, B), FS09CommandUi::IsTargetInAttackRange(Board, Attacker, Target), bRanged);
+  };
+  for (bool bSwap : {false, true}) {
+    CheckRange(bSwap ? TEXT("SO13") : TEXT("SO05"), bSwap ? TEXT("SO05") : TEXT("SO13"), true, true);
+    CheckRange(bSwap ? TEXT("SO24") : TEXT("SO18"), bSwap ? TEXT("SO18") : TEXT("SO24"), false, true);
+    CheckRange(bSwap ? TEXT("SO25") : TEXT("SO02"), bSwap ? TEXT("SO02") : TEXT("SO25"), false, false);
+  }
+  return true;
+}
+
 #endif // WITH_AUTOMATION_TESTS

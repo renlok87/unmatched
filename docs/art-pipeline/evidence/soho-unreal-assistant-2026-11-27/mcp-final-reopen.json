@@ -1,0 +1,80 @@
+{
+  "owner": "orchestrator",
+  "tool": "editor_toolset.toolsets.python_scripting.PythonScriptingTools.execute_python",
+  "script": "import json, unreal as u\nworld=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()\nactors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()\nprint('SOHO_QA '+json.dumps({'world':world.get_path_name(),'uproject':u.Paths.get_project_file_path(),'actorCount':len(actors),'objects':[(a.get_actor_label(),str(a.get_actor_location())) for a in actors if any(tag in a.get_actor_label().lower() for tag in ('rowboat','pillar','corner','smoke','market-north','wharf'))], 'plateSize': [(u.load_asset('/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB').blueprint_get_size_x()),(u.load_asset('/Game/EnvMaps/Soho/ConceptPaste/T_Soho_ConceptPlateB').blueprint_get_size_y())]}))",
+  "result": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"returnValue\":\"\"}"
+        }
+      ],
+      "structuredContent": {
+        "returnValue": ""
+      }
+    }
+  },
+  "editorLogTimestamp": "2026.11.27-14.16.11:689",
+  "observed": {
+    "world": "/Game/EnvMaps/Soho/L_Soho_Final.L_Soho_Final",
+    "uproject": "../../../../../../tmp/wt-soho-unreal-assistant/unreal/Unmatched/Unmatched.uproject",
+    "actorCount": 56,
+    "objects": [
+      [
+        "SohoProp_warehouse-corner-w",
+        "<Struct 'Vector' (0x0000019808B63DA8) {x: -548.000000, y: -422.000000, z: -3.000000}>"
+      ],
+      [
+        "SohoLight_lamp-market-north",
+        "<Struct 'Vector' (0x0000019808B63DA8) {x: -85.000000, y: -338.000000, z: 102.000000}>"
+      ],
+      [
+        "SohoProp_warehouse-corner-e",
+        "<Struct 'Vector' (0x0000019808B63DA8) {x: 572.000000, y: -422.000000, z: -3.000000}>"
+      ],
+      [
+        "SohoProp_pillar-box-west",
+        "<Struct 'Vector' (0x0000019808B63808) {x: -524.000000, y: 38.000000, z: 0.000000}>"
+      ],
+      [
+        "SohoProp_wharf-bridge",
+        "<Struct 'Vector' (0x0000019808B60298) {x: 0.000000, y: 318.000000, z: -3.000000}>"
+      ],
+      [
+        "SohoProp_wharf-pier-main",
+        "<Struct 'Vector' (0x0000019808B62DB8) {x: 0.000000, y: 326.000000, z: -74.000000}>"
+      ],
+      [
+        "SohoProp_wharf-pier-ext",
+        "<Struct 'Vector' (0x0000019808B63FD8) {x: 0.000000, y: 408.000000, z: -76.000000}>"
+      ],
+      [
+        "SohoProp_wharf-pilings-w",
+        "<Struct 'Vector' (0x0000019808B62C28) {x: -98.000000, y: 492.000000, z: -76.000000}>"
+      ],
+      [
+        "SohoProp_thames-rowboat",
+        "<Struct 'Vector' (0x0000019808B62C28) {x: 148.000000, y: 412.000000, z: -14.000000}>"
+      ],
+      [
+        "SohoFX_smoke-chimney-c",
+        "<Struct 'Vector' (0x0000019808B63358) {x: 68.000000, y: -482.000000, z: 224.000000}>"
+      ],
+      [
+        "SohoFX_smoke-chimney-nw",
+        "<Struct 'Vector' (0x0000019808B60838) {x: -345.000000, y: -460.000000, z: 208.000000}>"
+      ],
+      [
+        "SohoFX_wharf-water-mist",
+        "<Struct 'Vector' (0x0000019808B63D08) {x: 8.000000, y: 386.000000, z: 4.000000}>"
+      ]
+    ],
+    "plateSize": [
+      8064,
+      4536
+    ]
+  }
+}

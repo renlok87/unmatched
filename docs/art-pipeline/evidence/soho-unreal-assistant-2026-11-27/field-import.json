@@ -1,0 +1,88 @@
+{
+  "project": "C:/tmp/wt-soho-unreal-assistant/unreal/Unmatched",
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "surface": {
+    "layers": {
+      "bc": {
+        "action": "imported",
+        "srgb": true,
+        "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+        "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lodGroup": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "sizeX": 4096,
+        "sizeY": 4096
+      },
+      "mask": {
+        "action": "imported",
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_GRAYSCALE: 3>",
+        "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lodGroup": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "sizeX": 4096,
+        "sizeY": 4096
+      },
+      "sdf": {
+        "action": "imported",
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_HDR: 6>",
+        "mipGen": "<TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP: 0>",
+        "filter": "<TextureFilter.TF_DEFAULT: 3>",
+        "lodGroup": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "sizeX": 4096,
+        "sizeY": 4096
+      },
+      "id": {
+        "action": "imported",
+        "srgb": false,
+        "compression": "<TextureCompressionSettings.TC_HALF_FLOAT: 12>",
+        "mipGen": "<TextureMipGenSettings.TMGS_NO_MIPMAPS: 13>",
+        "filter": "<TextureFilter.TF_NEAREST: 0>",
+        "lodGroup": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+        "sizeX": 4096,
+        "sizeY": 4096
+      }
+    },
+    "masterMaterial": {
+      "action": "unchanged",
+      "path": "/Game/EnvMaps/M_MapBoard",
+      "graphVersion": "2"
+    },
+    "materialInstance": {
+      "action": "created",
+      "path": "/Game/EnvMaps/Soho/MI_Soho_MapBoard",
+      "parent": "/Game/EnvMaps/M_MapBoard",
+      "params": {
+        "NightEV": -0.16,
+        "NightSaturation": 0.94,
+        "Lift": 1.2,
+        "MaskSaturation": 1.0,
+        "LiftSaturation": 1.0,
+        "NightTint": [
+          1.03,
+          1.0,
+          0.97
+        ],
+        "MaskInverseTint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "BaseColor": "/Game/EnvMaps/Soho/T_Soho_Map_BC_4K.T_Soho_Map_BC_4K",
+        "GameMask": "/Game/EnvMaps/Soho/T_Soho_Map_GameMask_4K.T_Soho_Map_GameMask_4K"
+      }
+    }
+  },
+  "thumbnail": {
+    "action": "imported",
+    "srgb": true,
+    "compression": "<TextureCompressionSettings.TC_BC7: 11>",
+    "address": [
+      "<TextureAddress.TA_CLAMP: 1>",
+      "<TextureAddress.TA_CLAMP: 1>"
+    ],
+    "sizeX": 384,
+    "sizeY": 249
+  }
+}

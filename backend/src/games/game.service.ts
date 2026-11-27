@@ -21,7 +21,10 @@ import {
   DEFAULT_BOARD_ID,
   DEFAULT_BOARD_NAME,
   REAL_BOARD_IDS,
+  SOHO_TEST_BOARD_ID,
   hasApprovedBoardTopology,
+  isSohoTestBoardDisabled,
+  isSohoTestBoardEnabled,
 } from './default-board';
 import * as crypto from 'node:crypto';
 
@@ -108,6 +111,9 @@ export class GameService {
     }
 
     const boardId = dto.boardId || DEFAULT_BOARD_ID;
+    if (isSohoTestBoardDisabled(boardId)) {
+      throw new BadRequestException('Доска доступна только в художественном превью');
+    }
 
     // Проверяем количество активных игр пользователя
     const activeGamesCount = await this.prisma.game.count({
@@ -698,6 +704,9 @@ export class GameService {
     if (game.status !== GameStatus.LOBBY) {
       throw new BadRequestException('Игру можно начать только из лобби');
     }
+    if (isSohoTestBoardDisabled(game.boardId)) {
+      throw new BadRequestException('Выберите игровую доску в лобби');
+    }
     if (AUTHORED_BOARD_IDS.includes(game.boardId)) {
       const board = await this.prisma.board.findUnique({ where: { id: game.boardId }, select: { features: true } });
       if (!hasApprovedBoardTopology(game.boardId, board?.features)) {
@@ -743,10 +752,13 @@ export class GameService {
       await tx.$queryRaw`SELECT id FROM "Game" WHERE id = ${gameId} FOR UPDATE`;
       const locked = await tx.game.findUnique({
         where: { id: gameId },
-        select: { status: true },
+        select: { status: true, boardId: true },
       });
       if (!locked || locked.status !== GameStatus.LOBBY) {
         throw new BadRequestException('Игру можно начать только из лобби');
+      }
+      if (isSohoTestBoardDisabled(locked.boardId)) {
+        throw new BadRequestException('Выберите игровую доску в лобби');
       }
       const roster = await tx.gamePlayer.findMany({
         where: { gameId },
@@ -1000,7 +1012,7 @@ export class GameService {
     if (game.hostId !== userId) {
       throw new ForbiddenException('Поле выбирает хост');
     }
-    if (!REAL_BOARD_IDS.includes(boardId)) {
+    if (!REAL_BOARD_IDS.includes(boardId) && !(boardId === SOHO_TEST_BOARD_ID && isSohoTestBoardEnabled())) {
       throw new BadRequestException('Выбрать можно только утверждённые игровые доски');
     }
     const board = await this.prisma.board.findUnique({ where: { id: boardId }, select: { id: true, features: true } });

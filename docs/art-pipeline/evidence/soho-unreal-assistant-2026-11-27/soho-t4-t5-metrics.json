@@ -1,0 +1,240 @@
+{
+  "T4": {
+    "plateResolution": [
+      8064,
+      4536
+    ],
+    "rectB": [
+      -384.0,
+      -216.0,
+      2688.0,
+      1512.0
+    ],
+    "texelsPerC0Px": [
+      3.0,
+      3.0
+    ],
+    "scaleFactorVsPass1": 1.5,
+    "projectedFromFirstBenchExact": {
+      "K1": 2.99984,
+      "K2x1p6": 1.69596,
+      "K2x2p5": 1.06262
+    },
+    "analyticalBand300Px": {
+      "K1": {
+        "minimum": 3.0002,
+        "p05": 3.00021,
+        "median": 3.00024,
+        "pixelsUnderThreshold0p8": 0,
+        "sampledGridPoints": 77127,
+        "pass": true
+      },
+      "K2x1p6": {
+        "minimum": 1.75574,
+        "p05": 1.77096,
+        "median": 1.91589,
+        "pixelsUnderThreshold0p8": 0,
+        "sampledGridPoints": 27410,
+        "pass": true
+      },
+      "K2x2p5": {
+        "minimum": 1.08352,
+        "p05": 1.09528,
+        "median": 1.21251,
+        "pixelsUnderThreshold0p8": 0,
+        "sampledGridPoints": 24885,
+        "pass": true
+      }
+    },
+    "threshold": 0.8,
+    "pass": true
+  },
+  "T5": {
+    "mode": "paste",
+    "lit3dTransitionRequired": false,
+    "reason": "All tall roofs, warehouses, chimneys, side walls, fences, lamps, and pillar box inside or adjacent to the shared K1/K2x1.6 visible zone are real 3D StaticMeshes (0.0 px parallax mismatch). The painted distant London skyline on T_Soho_ConceptPlateB ends at c0_y <= 120.0 px (world Y <= -425 UU), strictly outside the K2x1.6 top frustum edge (c0_y = 185.4 px, world Y = -367.6 UU). All painted elements inside the shared K1/K2x1.6 zone lie flat on the ground sheet Z = -6 UU (measured shift = 0.00 px <= 6.0 px).",
+    "k2x1p6GroundBoundsWorld": {
+      "x": [
+        -904.9,
+        153.5
+      ],
+      "y": [
+        -367.6,
+        278.9
+      ]
+    },
+    "k2x1p6TopC0Y": 185.38,
+    "k2x1p6BottomC0Y": 863.16,
+    "paintedSkylineMaxC0Y": 120.0,
+    "skylineClearanceOutsideK2x1p6Px": 65.38,
+    "maxPaintedShiftInSharedZonePx": 0.0,
+    "thresholdPx": 6.0,
+    "pass": true,
+    "detailPositions": [
+      {
+        "id": "west-sidewalk-curb",
+        "kind": "painted-ground",
+        "world": [
+          -510.0,
+          -45.0,
+          -6.0
+        ],
+        "c0Px": [
+          305.01,
+          497.08
+        ],
+        "k1Px": [
+          305.06,
+          497.08
+        ],
+        "k2x1p6Px": [
+          686.12,
+          471.86
+        ],
+        "inSharedK1K2": true,
+        "shiftPx": 0.0
+      },
+      {
+        "id": "west-alley-threshold",
+        "kind": "painted-ground",
+        "world": [
+          -520.0,
+          -210.0,
+          -6.0
+        ],
+        "c0Px": [
+          317.8,
+          331.8
+        ],
+        "k1Px": [
+          317.85,
+          331.82
+        ],
+        "k2x1p6Px": [
+          683.27,
+          216.77
+        ],
+        "inSharedK1K2": true,
+        "shiftPx": 0.0
+      },
+      {
+        "id": "sw-curb-corner",
+        "kind": "painted-ground",
+        "world": [
+          -510.0,
+          195.0,
+          -6.0
+        ],
+        "c0Px": [
+          264.63,
+          762.49
+        ],
+        "k1Px": [
+          264.69,
+          762.47
+        ],
+        "k2x1p6Px": [
+          658.31,
+          906.48
+        ],
+        "inSharedK1K2": true,
+        "shiftPx": 0.0
+      },
+      {
+        "id": "north-market-curb",
+        "kind": "painted-ground",
+        "world": [
+          -95.0,
+          -332.0,
+          -6.0
+        ],
+        "c0Px": [
+          845.91,
+          217.53
+        ],
+        "k1Px": [
+          845.92,
+          217.56
+        ],
+        "k2x1p6Px": [
+          1475.43,
+          46.89
+        ],
+        "inSharedK1K2": true,
+        "shiftPx": 0.0
+      }
+    ],
+    "real3DTallObjectsInSharedZone": [
+      {
+        "id": "warehouse-corner-w",
+        "world": [
+          -548,
+          -422,
+          176
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoWarehouseCornerW)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "warehouse-nw",
+        "world": [
+          -310,
+          -458,
+          182
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoWarehouseNorth)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "chimney-warehouse-nw",
+        "world": [
+          -345,
+          -460,
+          210
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoChimneyStack)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "sidewall-w",
+        "world": [
+          -548,
+          -192,
+          74
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoWarehouseSideWall)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "flank-link-nw",
+        "world": [
+          -548,
+          -320,
+          63
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoFlankCurbWall)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "pillar-box-west",
+        "world": [
+          -524,
+          38,
+          60
+        ],
+        "representation": "3D StaticMesh (SM_Env_SohoPillarBox)",
+        "shiftPx": 0.0
+      },
+      {
+        "id": "lamp-west-street",
+        "world": [
+          -524,
+          -48,
+          102
+        ],
+        "representation": "3D StaticMesh (SM_PH_StreetLamp01)",
+        "shiftPx": 0.0
+      }
+    ]
+  }
+}

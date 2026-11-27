@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 import k1_mock  # noqa: E402
 
 MAIN_DERIVED = Path("C:/Users/ren/WebstormProjects/unmached/unmached/scraped-data/derived/maps")
+MAP_KEYS = ("marmoreal", "sarpedon", "soho")
 SRC = (1337, 866)
 UU_PER_PX = 2.0 / 3.0
 LUMA = np.array([0.2126, 0.7152, 0.0722])
@@ -141,8 +142,11 @@ class MapData:
     def __init__(self, key: str, derived: Path | None = None):
         self.key = key
         self.topo = json.loads((REPO / f"backend/prisma/fixtures/boards/{key}.topology.json").read_text(encoding="utf-8"))
-        self.vec = json.loads((HERE / f"{key}.vector-layer.json").read_text(encoding="utf-8"))
-        root = Path(derived) if derived else MAIN_DERIVED
+        root = Path(derived) if derived else (
+            REPO / "scraped-data/derived/maps" if key == "soho" else MAIN_DERIVED
+        )
+        vec_dir = root / key if key == "soho" else HERE
+        self.vec = json.loads((vec_dir / f"{key}.vector-layer.json").read_text(encoding="utf-8"))
         name = key.capitalize()
         self.bc = np.asarray(Image.open(root / key / f"T_{name}_Map_BC_4K.png").convert("RGB")).astype(np.float64)
         self.mask = np.asarray(Image.open(root / key / f"T_{name}_Map_GameMask_4K.png").convert("L")).astype(np.float64) / 255
@@ -354,13 +358,13 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("measure", "fit"):
         s = sub.add_parser(name)
-        s.add_argument("map", choices=("marmoreal", "sarpedon"))
+        s.add_argument("map", choices=MAP_KEYS)
         s.add_argument("frame")
         s.add_argument("trace")
         s.add_argument("--derived", default=None)
         s.add_argument("--json" if name == "measure" else "--out", dest="out", default=None)
     s = sub.add_parser("predict")
-    s.add_argument("map", choices=("marmoreal", "sarpedon"))
+    s.add_argument("map", choices=MAP_KEYS)
     s.add_argument("--model", required=True)
     s.add_argument("--measured", required=True)
     s.add_argument("--grade-json", default=None, help="grade dict (zone_separation format); default: the profile")

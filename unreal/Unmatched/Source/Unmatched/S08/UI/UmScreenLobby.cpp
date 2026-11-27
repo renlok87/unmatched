@@ -28,6 +28,8 @@
 #include "HAL/PlatformTime.h"
 #include "Internationalization/Culture.h"
 #include "Internationalization/Internationalization.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 const TCHAR* const UUmScreenLobby::WidgetBlueprintPath = TEXT("/Game/S08/UI/Screens/WBP_UI_SCR_LOBBY");
 
@@ -47,12 +49,20 @@ int32 BoardIndex(const FString& Id) {
   return INDEX_NONE;
 }
 
-bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id) {
+bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id, const TCHAR* CommandLine) {
+  if (Id == SohoId) {
+    FString Api;
+    const TCHAR* Cmd = CommandLine ? CommandLine : FCommandLine::Get();
+    return FParse::Param(Cmd, TEXT("S08SohoTest")) &&
+           FParse::Value(Cmd, TEXT("S08Api="), Api) &&
+           Api == TEXT("http://127.0.0.1:3019/graphql") && Names.Contains(Id);
+  }
   return Id == MarmorealId || Id == SarpedonId || Names.Contains(Id);
 }
 
 const TCHAR* BoardKey(const FString& Id) {
-  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville_manor"), TEXT("sherwood_forest")};
+  static const TCHAR* Keys[] = {TEXT("marmoreal"), TEXT("sarpedon"), TEXT("baskerville_manor"), TEXT("sherwood_forest"),
+                               TEXT("soho")};
   static_assert(UE_ARRAY_COUNT(Keys) == BoardCount);
   const int32 I = BoardIndex(Id);
   return I == INDEX_NONE ? TEXT("other") : Keys[I];
@@ -63,6 +73,7 @@ FString BoardName(const FString& Id) {
   if (Id == SarpedonId) return SarpedonName();
   if (Id == BaskervilleId) return NSLOCTEXT("UnmatchedBoards", "BaskervilleManor", "Baskerville Manor").ToString();
   if (Id == SherwoodId) return NSLOCTEXT("UnmatchedBoards", "SherwoodForest", "Sherwood Forest").ToString();
+  if (Id == SohoId) return NSLOCTEXT("UnmatchedBoards", "Soho", "Soho").ToString();
   return Id;
 }
 

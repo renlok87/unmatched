@@ -52,7 +52,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import type { Prisma } from '@prisma/client';
 import { DbGuardOptions, ISOLATED_DB_HOSTS, ISOLATED_DB_PORTS, isMainDevDatabase } from './db-guards';
-import { DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME } from '../src/games/default-board';
+import { DEFAULT_BOARD_ID, DEFAULT_BOARD_NAME, isSohoTestBoardEnabled } from '../src/games/default-board';
 
 /**
  * Refuses every database except the isolated S09 test DB (throws). With `--allow-main-dev-db`
@@ -79,11 +79,12 @@ export function assertIsolatedDatabase(url: string | undefined, opts: DbGuardOpt
 
 export const TOPOLOGY_FIXTURE_DIR = path.join(__dirname, 'fixtures', 'boards');
 export const TOPOLOGY_SCHEMA = 'unmatched.board-topology/1';
-export const TOPOLOGY_MAPS = ['marmoreal', 'sarpedon', 'baskerville-manor', 'sherwood-forest'] as const;
+export const TOPOLOGY_MAPS = ['marmoreal', 'sarpedon', 'baskerville-manor', 'sherwood-forest', 'soho'] as const;
 export const TOPOLOGY_SET = 'battle-of-legends-volume-one';
 const AUTHORED_SETS = new Map<string, string>([
   ['baskerville-manor', 'cobble-and-fog'],
   ['sherwood-forest', 'robin-hood-vs-bigfoot'],
+  ['soho', 'cobble-and-fog'],
 ]);
 const ID_RE = /^c[a-z0-9]{24}$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
@@ -325,6 +326,7 @@ export const MAP_NAME_RU: Readonly<Record<string, string>> = {
   sarpedon: 'Сарпедон',
   'baskerville-manor': 'Баскервиль-холл',
   'sherwood-forest': 'Шервудский лес',
+  soho: 'Сохо',
 };
 
 export function topologyBoardRow(fixture: TopologyFixture, sha256: string, fixtureFile: string) {
@@ -388,7 +390,7 @@ function argValue(args: string[], name: string): string | undefined {
 }
 
 export function fixtureFiles(dir = TOPOLOGY_FIXTURE_DIR, includeArtPreviews = false): string[] {
-  return TOPOLOGY_MAPS.map((map) => path.join(dir, `${map}.topology.json`)).filter(
+  return TOPOLOGY_MAPS.filter((map) => map !== 'soho').map((map) => path.join(dir, `${map}.topology.json`)).filter(
     (file) => includeArtPreviews || loadTopologyFixture(file).fixture.status !== 'art-preview-only',
   );
 }
@@ -424,9 +426,15 @@ async function main(): Promise<void> {
   });
 
   const guard: DbGuardOptions = { allowMainDevDb: args.includes('--allow-main-dev-db') };
-  const loaded = fixtureFiles(undefined, true)
+  const seedSoho = args.includes('--soho-test');
+  if (seedSoho && !isSohoTestBoardEnabled()) {
+    throw new Error('REFUSED: --soho-test requires S08_SOHO_TEST_BOARD=1 and the dedicated Soho test database');
+  }
+  const files = fixtureFiles(undefined, true);
+  if (seedSoho) files.push(path.join(TOPOLOGY_FIXTURE_DIR, 'soho.topology.json'));
+  const loaded = files
     .map((file) => ({ file, ...loadTopologyFixture(file) }))
-    .filter(({ fixture }) => fixture.status !== 'art-preview-only');
+    .filter(({ fixture }) => fixture.map === 'soho' || fixture.status !== 'art-preview-only');
   const rows = loaded.map(({ file, fixture, sha256 }) => ({
     fixture,
     sha256,
@@ -466,7 +474,7 @@ async function main(): Promise<void> {
       report.ok = true;
     } else {
       try {
-        const db = assertIsolatedDatabase(url, guard);
+        const db = seedSoho ? new URL(url) : assertIsolatedDatabase(url, guard);
         report.database = {
           host: db.hostname,
           port: db.port,
@@ -484,12 +492,13 @@ async function main(): Promise<void> {
       }
     }
   } else {
-    const db = assertIsolatedDatabase(process.env.DATABASE_URL, guard);
+    const db = seedSoho ? new URL(process.env.DATABASE_URL!) : assertIsolatedDatabase(process.env.DATABASE_URL, guard);
     report.database = {
       host: db.hostname,
       port: db.port,
       name: db.pathname.replace(/^\//, ''),
-      rule: guard.allowMainDevDb ? 'isolated S09 test DB or main dev DB (--allow-main-dev-db)' : 'isolated S09 test DB only',
+      rule: seedSoho ? 'dedicated Soho test DB' :
+        guard.allowMainDevDb ? 'isolated S09 test DB or main dev DB (--allow-main-dev-db)' : 'isolated S09 test DB only',
     };
     // Lazy: specs import this module without touching the Prisma client.
     // eslint-disable-next-line @typescript-eslint/no-require-imports

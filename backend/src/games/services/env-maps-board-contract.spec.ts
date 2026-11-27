@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { GameInitializationService } from './game-initialization.service';
 import { AdjacencyService } from '../../game-engine/engine/adjacency.service';
+import { AStarService } from '../../game-engine/movement/astar.service';
 import { graphDistance, hasTopology, isAdjacent } from '../../game-engine/engine/board-topology';
 import { AiDecisionService } from '../../game-engine/services/ai-decision.service';
 import { getCellZones } from '../../game-engine/models';
@@ -25,6 +26,7 @@ import { Zone } from '../../content/interfaces';
 import {
   fixtureFiles,
   loadTopologyFixture,
+  TOPOLOGY_FIXTURE_DIR,
   topologyBoardId,
   topologyBoardRow,
   validateTopologyFixture,
@@ -538,6 +540,48 @@ describe.each(Object.keys(MAPS) as MapKey[])('ENV-MAPS original map %s', (map) =
       );
       expect(done.success).toBe(true);
     });
+  });
+});
+
+describe('Soho authored board on the server', () => {
+  const file = resolve(TOPOLOGY_FIXTURE_DIR, 'soho.topology.json');
+  const { fixture, sha256 } = loadTopologyFixture(file);
+  const row = topologyBoardRow(fixture, sha256, file);
+  const o = oracle(fixture);
+
+  it('uses the SO26 diagonal as one step and reaches SO11 only at budget two', async () => {
+    const state = await initialize(row, ['arthur', 'medusa']);
+    const fighter = { ...state.fighters[0], position: o.at('SO26') };
+    const open = { ...state, fighters: [fighter] };
+    const path = new AStarService();
+    const to12 = path.findPath(open, fighter.id, fighter.position, o.at('SO12'), 1);
+    expect(to12).toMatchObject({ exists: true, cost: 1, path: [o.at('SO26'), o.at('SO12')] });
+    expect(path.findPath(open, fighter.id, fighter.position, o.at('SO11'), 1).exists).toBe(false);
+    expect(path.findPath(open, fighter.id, fighter.position, o.at('SO11'), 2)).toMatchObject({
+      exists: true,
+      cost: 2,
+      path: [o.at('SO26'), o.at('SO12'), o.at('SO11')],
+    });
+  });
+
+  it.each([
+    ['SO05', 'SO13', true, true],
+    ['SO18', 'SO24', false, true],
+    ['SO02', 'SO25', false, false],
+  ])('uses the expected melee and ranged rules for %s / %s', async (a, b, melee, ranged) => {
+    for (const [hero, other, expected] of [['arthur', 'medusa', melee], ['medusa', 'arthur', ranged]] as const) {
+      for (const [from, to] of [[a, b], [b, a]]) {
+        const state = await initialize(row, [hero, other]);
+        const attackerId = 'f-0-hero';
+        const targetId = 'f-1-hero';
+        const fighters = state.fighters.filter((f) => f.id === attackerId || f.id === targetId)
+          .map((f) => ({ ...f, position: o.at(f.id === attackerId ? from : to) }));
+        const result = await s03Engine().executor.executeAttack({
+          gameId: state.gameId, attackerId, targetId, cardId: state.handZones['seat-0'].cards[0].id,
+        }, { gameId: state.gameId, userId: 'seat-0', currentState: { ...state, fighters } });
+        expect(result.success).toBe(expected);
+      }
+    }
   });
 });
 

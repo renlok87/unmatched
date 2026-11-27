@@ -79,11 +79,13 @@ inline const TCHAR* const MarmorealId = TEXT("c121b47f8d6eb28daccb76d05");  // A
 inline const TCHAR* const SarpedonId = TEXT("c7fa64a26c29a0835f2383e63");
 inline const TCHAR* const BaskervilleId = TEXT("c925f5c36344a7239262d4c44");
 inline const TCHAR* const SherwoodId = TEXT("c21e8cafc978d16d3f55accd4");
-inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId, BaskervilleId, SherwoodId};
+inline const TCHAR* const SohoId = TEXT("cc92745cc858c94223a24c9be");
+inline const TCHAR* const BoardIds[] = {MarmorealId, SarpedonId, BaskervilleId, SherwoodId, SohoId};
 inline constexpr int32 BoardCount = UE_ARRAY_COUNT(BoardIds);
 
 UNMATCHED_API int32 BoardIndex(const FString& Id);
-UNMATCHED_API bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id);
+UNMATCHED_API bool IsBoardAvailable(const TMap<FString, FString>& Names, const FString& Id,
+                                    const TCHAR* CommandLine = nullptr);
 UNMATCHED_API const TCHAR* BoardKey(const FString& Id);
 UNMATCHED_API FString BoardName(const FString& Id);
 UNMATCHED_API FString BoardName(const TMap<FString, FString>& Names, const FString& Id);
