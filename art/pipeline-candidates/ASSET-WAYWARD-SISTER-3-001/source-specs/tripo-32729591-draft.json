@@ -1,0 +1,82 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-32729591-draft",
+  "asset_id": "ASSET-WAYWARD-SISTER-3-001",
+  "service": "tripo-studio",
+  "task_id": "32729591-62ff-48d4-b8bd-a4be99bbbc28",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/32729591-62ff-48d4-b8bd-a4be99bbbc28",
+  "date": "2026-11-27",
+  "iteration": "Stage 1b silver cast draft for orthographic views",
+  "model_version": {
+    "ui_label": "H3.1",
+    "backend": null,
+    "note": "Studio form"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/design/wayward-sister-3-front.png",
+        "sha256": "c352f992a4ad707111248d7eca1f91c63e6f8431f8acac27faa1ee70f2943c25"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/generation-request/generation-requests/1ad5efd77ca4906f.json",
+    "concept_prompts": "art/imagegen/concept-wayward-sister-3-tabletop-metal-codex/prompts/wayward-sister-3-design-front-g1.txt",
+    "slot_note": "Front only from accepted silver cast design",
+    "settings": {
+      "output": "Geometry & Texture",
+      "generate_parts": false,
+      "parts_mode": null,
+      "texture_8k": false,
+      "privacy": true,
+      "topology": "triangle",
+      "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, single-image, H3.1",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 21275,
+        "balance_after": 21245
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/source/wayward-sister-3-draft-tripo-32729591.glb",
+      "expected_sha256": "625193dd3396bd7fcaa9c609e3dbe739a0de2ebb9053653ad73bc052735b2d0b",
+      "expected_bytes": 47123760,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1963490,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/evidence/acceptance-concept/20261127-tabletop-front-r1/final.json",
+    "art/pipeline-candidates/ASSET-WAYWARD-SISTER-3-001/20261127-draft-tripo/orthos/ortho-framing.json"
+  ]
+}

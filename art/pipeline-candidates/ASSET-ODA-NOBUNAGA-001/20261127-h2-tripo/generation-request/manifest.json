@@ -30,7 +30,227 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-d18f3699-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "15dea201cbc029f1eecc696cd51e7a886ffac3b99332331561aa5b734836f009"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "08de195a977f241044099794128aeca2155c5824933149ded84b639adb5a7b5d"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "1ed80fcdd901ed4f236090ab969def41919d3aafe3d1814aae633fcde2cafa99"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45553352,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/source/oda-nobunaga-h2-tripo-d18f3699-parts14.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "5994020424c618a077b46224a91a4f1010c8389f6a37e54166c5b6de5713c4a9",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 568390
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 48936
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 47583
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 58894
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 29370
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 247957
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 184735
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 195283
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 113156
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 106545
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 105967
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 67478
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 65960
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 50146
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1890400
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-back.png",
+          "present": true,
+          "sha256": "4a2e41863550f03a987b13b4db00c35b5b116e007b92ba7a3fc4fe71a2f54e71",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-front.png",
+          "present": true,
+          "sha256": "41097bbe11a60fec14629a2bc52765d0f133475d69446863913998da4ecc4bef",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-side.png",
+          "present": true,
+          "sha256": "5ecd470e76c56f3a7ecc28a2142512ff82c3f7a0e149a0d8dcbbf772aa160790",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T11:19:07+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ODA-NOBUNAGA-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1890400
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45553352,
+            "expected_sha256": "5994020424c618a077b46224a91a4f1010c8389f6a37e54166c5b6de5713c4a9",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/source/oda-nobunaga-h2-tripo-d18f3699-parts14.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/generation-request/generation-requests/02775b0187033dbb.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-back.png",
+              "sha256": "4a2e41863550f03a987b13b4db00c35b5b116e007b92ba7a3fc4fe71a2f54e71"
+            },
+            "front": {
+              "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-front.png",
+              "sha256": "41097bbe11a60fec14629a2bc52765d0f133475d69446863913998da4ecc4bef"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-oda-nobunaga-tabletop-metal-codex/oda-nobunaga-side.png",
+              "sha256": "5ecd470e76c56f3a7ecc28a2142512ff82c3f7a0e149a0d8dcbbf772aa160790"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21605,
+              "balance_before": 21665,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-d18f3699-cast",
+        "task_id": "d18f3699-936f-45ea-b6bc-d6cae31d62cd",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/d18f3699-936f-45ea-b6bc-d6cae31d62cd"
+      },
+      "spec_sha256": "f9a5f5c7a58f3782144c94e1b3e398a028e2e8332a4c99c784b30845da72b6c3"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

@@ -7,6 +7,7 @@ written by this recipe. Batch 03 is the default. Set batch="batch-04" to import
 Alice, Huntsman and The Genie, or batch="batch-05" for Bigfoot, Robin Hood,
 Chupacabra and Bloody Mary. Batch 06 imports Little Red, Sun Wukong and Yennenga.
 Huntsman is already imported by batch 04 and can be used as a comparator.
+Batch 07 imports Oda Nobunaga, Tomoe Gozen, Blackbeard and one shared Ashigaru mesh.
 """
 
 import hashlib
@@ -36,6 +37,10 @@ BATCHES = {
         "LittleRed": ("ASSET-LITTLE-RED-001", True), "SunWukong": ("ASSET-SUN-WUKONG-001", True),
         "Yennenga": ("ASSET-YENNENGA-001", True),
     },
+    "batch-07": {
+        "OdaNobunaga": ("ASSET-ODA-NOBUNAGA-001", True), "TomoeGozen": ("ASSET-TOMOE-GOZEN-001", True),
+        "Blackbeard": ("ASSET-BLACKBEARD-001", True), "Ashigaru": ("ASSET-ASHIGARU-001", False),
+    },
 }
 SOURCE_TAG = "UM_SourceFbxSha256"
 CONTACT_TOLERANCE_UU = 0.35
@@ -43,8 +48,11 @@ EXTENT_TOLERANCE_UU = 0.15
 IDLE_FPS = 24
 FEET = {"left_foot", "right_foot"}
 LAMP_ANCHORS = {"lamp_left", "lamp_right", "lamp_front"}
-GROUNDED_PROPS = {"SunWukong": {"staff"}, "Yennenga": {"spear"}}
-STRICT_HERO_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"]
+GROUNDED_PROPS = {
+    "SunWukong": {"staff"}, "Yennenga": {"spear"},
+    "TomoeGozen": {"naginata"}, "Ashigaru": {"yari"},
+}
+STRICT_CAST_SPECS = BATCHES["batch-05"] | BATCHES["batch-06"] | BATCHES["batch-07"]
 
 
 def shared_recipe(script):
@@ -72,7 +80,7 @@ def check_export_contacts(name, anchors, base):
     if any(not all(math.isfinite(v) for v in xyz) or math.hypot(*xyz[:2]) > radius
            for xyz in anchors.values()):
         raise RuntimeError(f"{name} exported contact is outside the round pedestal")
-    if name in STRICT_HERO_SPECS and any(math.dist(a[:2], b[:2]) <= 2 * CONTACT_TOLERANCE_UU
+    if name in STRICT_CAST_SPECS and any(math.dist(a[:2], b[:2]) <= 2 * CONTACT_TOLERANCE_UU
                                         for a, b in combinations(anchors.values(), 2)):
         raise RuntimeError(f"{name} pedestal contacts coincide within the import tolerance")
     if name == "TheGenie":
@@ -110,11 +118,13 @@ def read_contract(source_dir, name, asset_id, expected_diameter):
         item["file"] = path.as_posix()
     base = contract["base"]
     diameter = base["diameter_uu"]
-    if name in STRICT_HERO_SPECS:
+    if name in STRICT_CAST_SPECS:
         bottom, top = base["bottom_uu"], base["top_uu"]
+        _, is_hero = STRICT_CAST_SPECS[name]
+        expected_top = 6 if is_hero else 5
         if (not all(math.isfinite(dim) for dim in (diameter, bottom, top))
-                or abs(bottom) > EXTENT_TOLERANCE_UU or abs(top - 6) > EXTENT_TOLERANCE_UU):
-            raise RuntimeError(f"{name} exported pedestal must extend from Z=0 to Z=6 UU")
+                or abs(bottom) > EXTENT_TOLERANCE_UU or abs(top - expected_top) > EXTENT_TOLERANCE_UU):
+            raise RuntimeError(f"{name} exported pedestal must extend from Z=0 to Z={expected_top} UU")
     if abs(diameter - expected_diameter) > EXTENT_TOLERANCE_UU:
         raise RuntimeError(f"{name} exported pedestal does not fit its team ring")
     check_export_contacts(name, contract["anchors_uu"], base)

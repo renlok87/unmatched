@@ -1,0 +1,86 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-PANDORA-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-pandora-tabletop-metal-codex/design/pandora-front.png",
+      "sha256": "fb3fddbf8fce25d17c583e73a8e62e9e6784e224230a2a1639fc1654aa3e6854"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-pandora-tabletop-metal-codex/design",
+    "files": [
+      "pandora-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-pandora-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-pandora-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-pandora-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-pandora-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL"
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The half-open box and upright curl clearly identify Pandora. The lower forearms read independently and both sandals are visible. The forearms converge around the box directly in front of the chiton, compressing the dark separation between the silhouette of the box and the body.",
+      "frames": [
+        "pandora-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a contains one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "pandora-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The sewn-looking laurel borders, layered chiton folds, braid segments, finger edges and circular box relief have the depth and craft of the Medusa reference. The plain disc and smooth metal curl read as part of one satin casting.",
+      "frames": [
+        "pandora-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "One ornate chest with two natural supporting hands, a visibly raised lid with left contact, a connected smoke curl, twin braids and a clasped chiton all match the local source. Both feet appear seated and the palette reads as one neutral satin silver.",
+      "frames": [
+        "pandora-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "pandora-front.png",
+      "note": "The front clearly shows lid contact at the left and an opening on the right. Confirm depth separation and actual hinge continuity in 1b so the box, smoke and chest remain distinct."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The measured top margin is 3.108% against the 4.0% target. The full silhouette remains visible."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review."
+}

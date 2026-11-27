@@ -30,7 +30,151 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-4ad356a7-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "sha256": "e72a8b01dff0ec87d42efade6dac9889af64bcc815f6c549932cec49b0531062"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-WIGLAF-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+          "sha256": "4f6deb4665a536e2e7ec1b0358480b3dfd08050a3d1c6c2b3f9afc2816047695"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/orthos/ortho-framing.json",
+          "sha256": "4ecdbcb3f69b872f31768e366b882e9b5990a30944badc3b56f556912482b199"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46185792,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export",
+          "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/source/wiglaf-draft-tripo-4ad356a7.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "cba9333ac0f63ee5bba39a255ae7da5ddf89ebaa79d7ac7d218d79ca4f8b8144",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1924400
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1924400
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design/wiglaf-front.png",
+          "present": true,
+          "sha256": "7675ed5158333e18937b3df38f6536027a6f71094c02c800523f9b7decdda385",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-27T11:21:55+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-WIGLAF-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-WIGLAF-001/evidence/acceptance-concept/20261127-tabletop-front-r2/card.json",
+          "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1924400
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46185792,
+            "expected_sha256": "cba9333ac0f63ee5bba39a255ae7da5ddf89ebaa79d7ac7d218d79ca4f8b8144",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export",
+            "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/source/wiglaf-draft-tripo-4ad356a7.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/prompts/wiglaf-design-front-g2.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/generation-request/generation-requests/5311189813e0da31.json",
+          "mode": "single-image",
+          "settings": {
+            "generate_parts": false,
+            "output": "Geometry & Texture",
+            "parts_mode": null,
+            "privacy": true,
+            "settings_note": "H3.1 Private, one accepted Front, parts off, 8K off",
+            "texture_8k": false,
+            "topology": "triangle"
+          },
+          "slot_note": "Front only from accepted silver cast design",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-wiglaf-tabletop-metal-r2-codex/design/wiglaf-front.png",
+              "sha256": "7675ed5158333e18937b3df38f6536027a6f71094c02c800523f9b7decdda385"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "Raw draft GLB is local and can be recovered via task_url with the recorded SHA-256.",
+        "iteration": "Stage 1b silver cast draft for orthographic views",
+        "model_version": {
+          "backend": null,
+          "note": "Studio form",
+          "ui_label": "H3.1"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 21395,
+              "balance_before": 21425,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-WIGLAF-001/20261127-r2-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, single-image, H3.1",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-4ad356a7-draft",
+        "task_id": "4ad356a7-310e-459a-9f64-dbf72bf415c0",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/4ad356a7-310e-459a-9f64-dbf72bf415c0"
+      },
+      "spec_sha256": "da1fdf100467182acf784e6dd2012fdd8d235e5e2010e797d9ea9038ce71a1df"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",

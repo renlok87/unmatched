@@ -1,0 +1,94 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-87452712-cast",
+  "asset_id": "ASSET-ASHIGARU-001",
+  "service": "tripo-studio",
+  "task_id": "87452712-31bd-4590-8af1-99fdfec4daf0",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/87452712-31bd-4590-8af1-99fdfec4daf0",
+  "date": "2026-11-27",
+  "iteration": "Stage 2 geometry for rigid cast miniature preview",
+  "model_version": {
+    "ui_label": "H3.1 - Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-front.png",
+        "sha256": "00c93b9759671f83f41bdd826cfab1f47e00386cac2bb60c852580a0cc7fb52e"
+      },
+      "left": {
+        "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-side.png",
+        "sha256": "8b9aa114d24a546775f84d4cd3a830b423a1d7b199afcb05f37f776841962ec3"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-ashigaru-tabletop-metal-codex/ashigaru-back.png",
+        "sha256": "16ff6f252f320f347bc482a824828ec4a455b8dd8fe2253f4733d2e26331699d"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/generation-request/generation-requests/3d997d9d32ed98c1.json",
+    "concept_prompts": "art/imagegen/concept-ashigaru-tabletop-metal-codex/prompts.md",
+    "slot_note": "The side is strict LEFT; RIGHT is empty.",
+    "settings": {
+      "output": "untextured triangle geometry for the Unreal satin metal finish",
+      "generate_parts": true,
+      "parts_mode": "Balanced",
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": "triangle",
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images."
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model, Balanced parts",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 21485,
+        "balance_after": 21425
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/source/ashigaru-h2-tripo-87452712-parts14.glb",
+      "expected_sha256": "22304d91c4a2e1ec238cfff2a7b8467b6c4acc7e5467192f0285af8012f7b1a6",
+      "expected_bytes": 45617244,
+      "produced_by": "generate",
+      "origin": "Unmodified Studio GLB export from the private job",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1895898,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ASHIGARU-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+    "art/pipeline-candidates/ASSET-ASHIGARU-001/20261127-h2-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

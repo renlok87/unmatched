@@ -1,0 +1,86 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ANNIE-CHRISTMAS-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design/annie-christmas-front.png",
+      "sha256": "678927ff221d60d9f36687cd4aab5f0e9a2173fbda7f4042d84748d5c71781e3"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design",
+    "files": [
+      "annie-christmas-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-annie-christmas-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-annie-christmas-tabletop-metal-codex/design/checks-report.json",
+      "note": "12 PASS, 1 WARN, 0 FAIL"
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The raised right fist, tall pole and broad knot make an immediate board silhouette. The free left hand clears the wrapped skirt. The pole nearly grazes the skirt near mid-height and the right boot at the base, leaving a much narrower gap than the upper silhouette.",
+      "frames": [
+        "annie-christmas-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a contains one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "annie-christmas-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The crisp knotted wrap, multiple individually modeled bead strands and rope bindings read at different scales. Layering at the rolled sleeves, asymmetric waist fold, boot seams and face holds the craftsmanship of the project Medusa reference in silver.",
+      "frames": [
+        "annie-christmas-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The correct right-hand pole, tied head wrap, bead strands, rolled sleeves and tucked skirt carry the local captain's design. The pole butt reaches the disc next to a separately visible boot and the left hand is visibly empty. Finish matches the satin silver reference.",
+      "frames": [
+        "annie-christmas-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "annie-christmas-front.png",
+      "note": "Confirm the pole at the skirt and lower right boot retains depth clearance in the Tripo side. The frontal outline nearly touches the skirt and boot at those points."
+    },
+    {
+      "item": "G-CHECKS",
+      "frame": "checks-report.json",
+      "note": "The measured top margin is 3.798% against the 4.0% target. The full silhouette remains visible."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review."
+}

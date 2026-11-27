@@ -1,0 +1,81 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DR-JILL-TRENT-001",
+  "clip": null,
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/dr-jill-trent-front.png",
+      "sha256": "f372de8ac4d0c413262fadf641840e6189504bb4aa933b8b64d76dec004fa639"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design",
+    "files": [
+      "dr-jill-trent-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/checks-report.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/verification.json"
+  ],
+  "executor_session_id": "codex:01a21c5d-fd51-77a3-899b-d7046e76ea68",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-dr-jill-trent-tabletop-metal-codex/design/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL"
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "The outward raised ray instrument clears the hair and the round goggles and outward coat cuts read quickly. The left clipboard remains legible, but its inner corner projects against the lapel and the left forearm hugs the torso, shortening the charcoal gap.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Stage 1a contains one view. Use the fixed C value of 1.5 from concept-sheet.md section 11.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Victory rolls, goggles, concentric instrument ridges and the clipboard clip are crisply sculpted. Broad repeating folds across the lower coat and skirt give less regional variation and depth than the Medusa quality reference, especially below the pocket line.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The fictional ray instrument is in the own right hand. The plain clipboard and clamp are distinctly visible in the left hand. The goggles, victory rolls, lab coat and pocket tools preserve the local design in consistent neutral satin silver. Both shoe soles meet the low disc.",
+      "frames": [
+        "dr-jill-trent-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "dr-jill-trent-front.png",
+      "note": "Use the 1b views to check that the clipboard edge and forearm retain independent geometry where the front overlaps the left lapel."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/next_front_primary"
+  },
+  "decided_by": "User instruction of 2026-11-27 to continue without Opus.",
+  "status_note": "First independent stage 1a visual review. A second blind card is required."
+}

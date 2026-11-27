@@ -125,6 +125,51 @@ CASTS = {
         "figure_top_uu": 55,
         "base_top_uu": 6,
     },
+    "OdaNobunaga": {
+        "asset_id": "ASSET-ODA-NOBUNAGA-001",
+        "filename": "oda-nobunaga-h2-tripo-d18f3699-parts14.glb",
+        "sha256": "5994020424c618a077b46224a91a4f1010c8389f6a37e54166c5b6de5713c4a9",
+        "base": 4,
+        "head": 2,
+        "contacts": {"left_foot": (6,), "right_foot": (5,)},
+        "weapon": {"katana": (12,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "TomoeGozen": {
+        "asset_id": "ASSET-TOMOE-GOZEN-001",
+        "filename": "tomoe-gozen-h2-tripo-30412ff0-parts11.glb",
+        "sha256": "11bd262ffd989a43426a43de011cf7c4418a5c03a5e76c388bf88bbc800965d7",
+        "base": 5,
+        "head": 1,
+        "contacts": {"left_foot": (3,), "right_foot": (2,), "naginata": (10,)},
+        "weapon": {"naginata": (4, 10)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Blackbeard": {
+        "asset_id": "ASSET-BLACKBEARD-001",
+        "filename": "blackbeard-h2-tripo-6fa26c5c-parts16.glb",
+        "sha256": "7a5668e52d06eecd19cf2c7506706c02c58c1fc9affcb82360e1f46d761f5f6d",
+        "base": 2,
+        "head": 3,
+        "contacts": {"left_foot": (6,), "right_foot": (5,)},
+        "weapon": {"cutlass": (9,)},
+        "figure_top_uu": 55,
+        "base_top_uu": 6,
+    },
+    "Ashigaru": {
+        "asset_id": "ASSET-ASHIGARU-001",
+        "filename": "ashigaru-h2-tripo-87452712-parts14.glb",
+        "sha256": "22304d91c4a2e1ec238cfff2a7b8467b6c4acc7e5467192f0285af8012f7b1a6",
+        "base": 6,
+        "head": 10,
+        "contacts": {"left_foot": (2,), "right_foot": (12,), "yari": (13,)},
+        "weapon": {"yari": (3, 13)},
+        "back_mount": {"part": 11, "center_blender_uu": (3.36, 4.41, 33.55), "radius_uu": 2.0, "forward_uu": 0.24},
+        "figure_top_uu": 45,
+        "base_top_uu": 5,
+    },
 }
 SOURCE_CONTACT_TOLERANCE_UU = 0.3
 LAMP_CONTACT_BAND_M = 0.00018
@@ -344,6 +389,16 @@ def seat_h2(parts, center, spec):
             coords[:, 2] += adjustment * weights * weights * (3 - 2 * weights)
         contacts[name] = preview.support_anchor(vertices_for(positions, numbers))
         shifts[name] = round(adjustment * 100, 6)
+    diagnostics = {"factory_pedestal": part_name(spec["base"]), "source_support_min_z_m": source_lows}
+    if mount := spec.get("back_mount"):
+        # Seat the existing lower banner pole at the backplate locally. The
+        # banner and its clearance at jingasa height lie beyond this patch.
+        coords = positions[part_name(mount["part"])]
+        distances_uu = np.linalg.norm(coords * 100 - mount["center_blender_uu"], axis=1)
+        weights = np.clip(1 - distances_uu / mount["radius_uu"], 0, 1)
+        shift_uu = mount["forward_uu"] * weights * weights * (3 - 2 * weights)
+        coords[:, 1] -= shift_uu / 100
+        diagnostics["back_mount_seating"] = {**mount, "max_forward_shift_uu": round(float(shift_uu.max()), 6)}
     if "weapon" in spec:
         authored_side = spec.get("weapon_side", "right")
         expected_sign = {"left": 1, "right": -1}[authored_side]
@@ -353,7 +408,6 @@ def seat_h2(parts, center, spec):
     for name, obj in parts.items():
         obj.data.vertices.foreach_set("co", positions[name].ravel())
         obj.data.update()
-    diagnostics = {"factory_pedestal": part_name(spec["base"]), "source_support_min_z_m": source_lows}
     return contacts, shifts, scale, diagnostics
 
 
