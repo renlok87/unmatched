@@ -80,6 +80,8 @@ $script = (Resolve-Path 'tools/art/tabletop_metal/verify_genie_idle_ue.py').Path
 
 Радиус выпада Achilles уменьшился с 43,35 до 33,28 UU при прежнем масштабе. Проверка на 57 точках охватывает наконечник и нижнюю часть копья, которая входит в меш тела. На кадре 7 сохранились хват, направление копья по доске и штатный `S08ContactAnimNotify`. Острие поднято на 9,24°. Замах, контакт и возврат в стойку сняты на обеих досках в отдельной копии клиента. Пакет сохранён для установки и приёмки в игре. [Замеры](achilles-lunge-fit-board-check.json) · [Marmoreal](timing-samples/Achilles-LungeAttack-contact-marmoreal.jpg) · [Sarpedon](timing-samples/Achilles-LungeAttack-contact-sarpedon.jpg).
 
+При оседании Beowulf радиус уменьшился с 47,19 до 33,40 UU. Изменён поворот правого плеча. В финальной позе клинок направлен вперёд и к центру клетки, хват, положение стоп и длительность 0,875 с сохранены. Все 169 замеров габарита уложились в лимит. Штатная проверка контактов прошла с прежним предупреждением о растяжении сетки. Пакет повторно открыт в UE 5.9 и проверен на обеих досках в отдельной копии клиента. [Замеры](beowulf-death-fit-board-check.json) · [Marmoreal](timing-samples/Beowulf-DeathSettle-settled-marmoreal.jpg) · [Sarpedon](timing-samples/Beowulf-DeathSettle-settled-sarpedon.jpg).
+
 ## Передача в Unreal Assistant
 
 - По каждому победителю передать выбранный MP4, стартовый кадр, ключевые кадры и их таймкоды, ключи фигурки и скелета, точки опоры и хват. Поставить фазы движения ключами на целевом риге. Итоговый AnimSequence именуется по контракту AM_<Key>_<Clip>. [Библиотека анимаций](../../animation-library/README.md).

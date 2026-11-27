@@ -1,0 +1,1585 @@
+{
+  "scope": "Legacy Beowulf DeathSettle correction and isolated uncooked board validation",
+  "status": "technical-proof",
+  "installed": false,
+  "packagedClientVerified": false,
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "engineModuleSHA256": "578fb2d7a4a76fb59068a4de5338c4919aa9683b03fbd1014de99d5feb3b0030",
+  "boardMapPackageSHA256": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+  "protectedSHA256": {
+    "Config/Heroes/S08HeroesV2.json": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+    "Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c",
+    "Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c",
+    "Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+  },
+  "verifiedAfterFreshUnrealOpen": true,
+  "packageFiles": {
+    "candidateFBX": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-death-fit-proof/AM_Beowulf_DeathSettle_TabletopFitProbe.fbx",
+    "candidateUEPackage": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-death-fit-proof/ue-candidate/AM_Beowulf_DeathSettle.uasset",
+    "gameTarget": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.uasset"
+  },
+  "geometryFit": {
+    "inputs": {
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+        "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+      },
+      "source": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/export/AM_Beowulf_DeathSettle.fbx",
+        "sha256": "8c9b9af7c68a857f7d37bcb902494edf689b8c4f60ab8fed5b7c7ecf2288595a"
+      },
+      "lookdevBaseFbx": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
+        "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+      },
+      "canonicalGameBaseUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
+        "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2",
+        "registeredRadiusUU": 33.27962246746846
+      },
+      "registry": {
+        "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+        "sha256": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f"
+      }
+    },
+    "canonicalGameSourceCheck": {
+      "clip": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.uasset",
+        "sha256": "463ef6313b6ed1ee21d40f72e8610639ee57316c6bb21ed562fb58c94e8a01f6",
+        "sourceMd5": "f86d907b2931ecb9f3cbd787af83576b"
+      },
+      "body": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
+        "sha256": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c",
+        "sourceMd5": "c0945d3472574e788579ff1df15a4187"
+      }
+    },
+    "fps": 24,
+    "intervals": 21,
+    "durationSeconds": 0.875,
+    "sampleRateHz": 192,
+    "sampleCount": 169,
+    "heroScale": 1.5999817848205566,
+    "radiusLimitUU": 33.6,
+    "pedestalRadiusUU": 33.27962246746846,
+    "peakSourceRadiusUU": 47.185060121055315,
+    "peakCandidateRadiusUU": 33.398322000950316,
+    "candidatePeakFrame": 6.625,
+    "samplesOverLimitBefore": 129,
+    "samplesOverLimitAfter": 0,
+    "exactOriginalTerminalPoseWouldRequire": {
+      "radialRetractionOfExistingTerminalTipMinUU": 8.490759238599036,
+      "hypotheticalFixedGripYawChangeAtOriginalElevationMinDeg": 49.31150024504207,
+      "hypotheticalFixedGripElevationMagnitudeAtOriginalYawMinDeg": 54.34022602130676,
+      "scope": "Terminal rigid tip only. Other mesh vertices, collisions and contacts may tighten these lower bounds."
+    },
+    "correction": {
+      "onlyLocalBoneRotationChanged": "arm_upper.R",
+      "changedRawFbxCurvesByAxis": {
+        "X": {
+          "4": -0.100830078125,
+          "5": -3.0798797607421875,
+          "6": -25.7935791015625,
+          "7": -63.51683044433594,
+          "8": -73.45811462402344,
+          "9": -73.30542755126953,
+          "10": -68.08735656738281,
+          "11": -58.93474578857422,
+          "12": -52.58518981933594,
+          "13": -52.570068359375,
+          "14": -55.949134826660156,
+          "15": -59.681602478027344,
+          "16": -61.35163879394531,
+          "17": -61.959083557128906,
+          "18": -62.37451934814453,
+          "19": -62.60517120361328,
+          "20": -62.888587951660156,
+          "21": -63.419960021972656
+        },
+        "Y": {
+          "4": 0.3573455810546875,
+          "5": 5.601650238037109,
+          "6": 24.488052368164062,
+          "7": 30.220149993896484,
+          "8": 30.6224365234375,
+          "9": 31.243709564208984,
+          "10": 32.20125198364258,
+          "11": 32.84296417236328,
+          "12": 32.408538818359375,
+          "13": 31.346599578857422,
+          "14": 29.815505981445312,
+          "15": 28.023052215576172,
+          "16": 26.567665100097656,
+          "17": 25.85312271118164,
+          "18": 25.456562042236328,
+          "19": 25.234344482421875,
+          "20": 25.04465103149414,
+          "21": 24.759735107421875
+        },
+        "Z": {
+          "4": -0.28664398193359375,
+          "5": -5.992176055908203,
+          "6": -38.799232482910156,
+          "7": -81.95685195922852,
+          "8": -91.5320930480957,
+          "9": -89.79232788085938,
+          "10": -82.77344131469727,
+          "11": -71.9278564453125,
+          "12": -64.87986373901367,
+          "13": -65.48336791992188,
+          "14": -70.4330825805664,
+          "15": -76.10726928710938,
+          "16": -79.23855590820312,
+          "17": -80.54566955566406,
+          "18": -81.36055374145508,
+          "19": -81.81477355957031,
+          "20": -82.29708862304688,
+          "21": -83.13870620727539
+        }
+      },
+      "intendedComponentBranch": [
+        "arm_lower.R",
+        "arm_upper.R",
+        "hand.R",
+        "weapon.R"
+      ],
+      "unaffectedComponentBones": [
+        "arm_lower.L",
+        "arm_upper.L",
+        "foot.L",
+        "foot.R",
+        "hand.L",
+        "head",
+        "hips",
+        "leg_lower.L",
+        "leg_lower.R",
+        "leg_upper.L",
+        "leg_upper.R",
+        "root",
+        "spine"
+      ],
+      "allOtherParsedFbxNodesAndDataEqual": true,
+      "method": "Rotate the shoulder around a line through the shoulder and original sword grip. Retain the original wrist/elbow articulation and turn the held blade forward and inboard during settle."
+    },
+    "terminal": {
+      "frame": 21.0,
+      "timeSeconds": 0.875,
+      "radiiUU": {
+        "before": {
+          "sword": 47.185060121055315,
+          "body": 30.746473417886982,
+          "pedestal": 33.27962246746846,
+          "combined": 47.185060121055315,
+          "peakVertex": {
+            "name": "SK_Beowulf_H2_Sword",
+            "index": 16,
+            "weights": {
+              "weapon.R": 1.0
+            },
+            "coordinatesUU": [
+              24.0175224606811,
+              -17.113666950671643,
+              30.736541501485277
+            ]
+          }
+        },
+        "after": {
+          "sword": 33.07322618182138,
+          "body": 30.746473417886982,
+          "pedestal": 33.27962246746846,
+          "combined": 33.27962246746846,
+          "peakVertex": {
+            "name": "SK_Beowulf_H2_Sword",
+            "index": 16,
+            "weights": {
+              "weapon.R": 1.0
+            },
+            "coordinatesUU": [
+              20.368603604967745,
+              3.5228253079807037,
+              26.106914374274826
+            ]
+          }
+        }
+      },
+      "unaffectedComponentTransformsMaxDelta": 0.0,
+      "otherRawBoneLocalTransformsMaxDelta": 0.0,
+      "rootVsRest": 1.6292068494294654e-07,
+      "armatureWorldTransformDelta": 0.0,
+      "footVerticesMaxDeltaUU": 0.0,
+      "relativeGripTransformMaxDelta": 1.3113021850585938e-06,
+      "gripMarkerDistancesMaxDeltaUU": 4.45317210126246e-06,
+      "rightBranchComponent": {
+        "arm_lower.R": {
+          "rotationDeltaDeg": 55.00000506731263,
+          "boneHeadTranslationDeltaUU": 1.4342459558938214
+        },
+        "arm_upper.R": {
+          "rotationDeltaDeg": 55.00000506731263,
+          "boneHeadTranslationDeltaUU": 0.0
+        },
+        "hand.R": {
+          "rotationDeltaDeg": 54.999975483291855,
+          "boneHeadTranslationDeltaUU": 0.42236536235328176
+        },
+        "weapon.R": {
+          "rotationDeltaDeg": 54.99999027530408,
+          "boneHeadTranslationDeltaUU": 1.2118650480816604e-05
+        }
+      },
+      "wristLocalDeviationDegrees": {
+        "baseline": 24.69282813951662,
+        "candidate": 24.69282813951662
+      },
+      "rightElbowBendDegrees": {
+        "baseline": 152.42218943215116,
+        "candidate": 152.42217467862207
+      },
+      "blade": {
+        "baseline": {
+          "handle": [
+            1.793806791305542,
+            -11.001337051391602,
+            25.75200843811035
+          ],
+          "tip": [
+            24.0175224606811,
+            -17.113666950671643,
+            30.736541501485277
+          ],
+          "pitch": 12.20278703916353,
+          "yaw": -15.37818812062615
+        },
+        "candidate": {
+          "handle": [
+            1.7938182353973389,
+            -11.001334190368652,
+            25.752010345458984
+          ],
+          "tip": [
+            20.368603604967745,
+            3.5228253079807037,
+            26.106914374274826
+          ],
+          "pitch": 0.8623301713921999,
+          "yaw": 38.02287571102351
+        }
+      }
+    },
+    "preserved": {
+      "unaffectedComponentTransformsMaxDelta": 0.0,
+      "otherRawBoneLocalTransformsMaxDelta": 0.0,
+      "rootVsRest": 1.6292068494294654e-07,
+      "armatureWorldTransformDelta": 0.0,
+      "footVerticesMaxDeltaUU": 0.0,
+      "relativeGripTransformMaxDelta": 8.58306884765625e-06,
+      "gripMarkerDistancesMaxDeltaUU": 1.1659576105420765e-05
+    },
+    "radiiByFrameUU": [
+      [
+        0.0,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.125,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.25,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.375,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.5,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.625,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.75,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        0.875,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.0,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.125,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.25,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.375,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.5,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.625,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.75,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        1.875,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.0,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.125,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.25,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.375,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.5,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.625,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.75,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        2.875,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.0,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.125,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.25,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.375,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.5,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.625,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.75,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        3.875,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.0,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.125,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.25,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.375,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.5,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.625,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.75,
+        33.27962246746846,
+        33.27962246746846
+      ],
+      [
+        4.875,
+        33.42331168676417,
+        33.27962246746846
+      ],
+      [
+        5.0,
+        33.80809939361059,
+        33.27962246746846
+      ],
+      [
+        5.125,
+        34.16646050979364,
+        33.27962246746846
+      ],
+      [
+        5.25,
+        34.52740364096695,
+        33.27962246746846
+      ],
+      [
+        5.375,
+        34.890320744545384,
+        33.27962246746846
+      ],
+      [
+        5.5,
+        35.2546477715698,
+        33.27962246746846
+      ],
+      [
+        5.625,
+        35.61981141601323,
+        33.27962246746846
+      ],
+      [
+        5.75,
+        35.98526280055178,
+        33.27962246746846
+      ],
+      [
+        5.875,
+        36.350470477394786,
+        33.27962246746846
+      ],
+      [
+        6.0,
+        36.71493468303995,
+        33.27962246746846
+      ],
+      [
+        6.125,
+        37.02717908422813,
+        33.27962246746846
+      ],
+      [
+        6.25,
+        37.34437153230773,
+        33.27962246746846
+      ],
+      [
+        6.375,
+        37.66547736645755,
+        33.27962246746846
+      ],
+      [
+        6.5,
+        37.989471578813664,
+        33.34890636432492
+      ],
+      [
+        6.625,
+        38.31538906053176,
+        33.398322000950316
+      ],
+      [
+        6.75,
+        38.642230780629355,
+        33.395394699114355
+      ],
+      [
+        6.875,
+        38.96906632600662,
+        33.34020490466844
+      ],
+      [
+        7.0,
+        39.29494290559286,
+        33.27962246746846
+      ],
+      [
+        7.125,
+        39.680609035916774,
+        33.281710913124854
+      ],
+      [
+        7.25,
+        40.05620482803955,
+        33.31248920704369
+      ],
+      [
+        7.375,
+        40.42138247223781,
+        33.32514895460774
+      ],
+      [
+        7.5,
+        40.77584350283051,
+        33.31978921513303
+      ],
+      [
+        7.625,
+        41.11926709928776,
+        33.296601282820504
+      ],
+      [
+        7.75,
+        41.451369311057455,
+        33.27962246746846
+      ],
+      [
+        7.875,
+        41.77183758436367,
+        33.27962246746846
+      ],
+      [
+        8.0,
+        42.08042761497621,
+        33.27962246746846
+      ],
+      [
+        8.125,
+        42.39452340459205,
+        33.27962246746846
+      ],
+      [
+        8.25,
+        42.69517381051898,
+        33.27962246746846
+      ],
+      [
+        8.375,
+        42.98213620715342,
+        33.27962246746846
+      ],
+      [
+        8.5,
+        43.25525536200802,
+        33.27962246746846
+      ],
+      [
+        8.625,
+        43.51432446980669,
+        33.27962246746846
+      ],
+      [
+        8.75,
+        43.759189133499085,
+        33.27962246746846
+      ],
+      [
+        8.875,
+        43.99032618067308,
+        33.27962246746846
+      ],
+      [
+        9.0,
+        44.21066325203554,
+        33.27962246746846
+      ],
+      [
+        9.125,
+        44.3633730267842,
+        33.27962246746846
+      ],
+      [
+        9.25,
+        44.50586804557045,
+        33.27962246746846
+      ],
+      [
+        9.375,
+        44.637981286265784,
+        33.27962246746846
+      ],
+      [
+        9.5,
+        44.759534102413966,
+        33.27962246746846
+      ],
+      [
+        9.625,
+        44.87043329147875,
+        33.27962246746846
+      ],
+      [
+        9.75,
+        44.97049940460675,
+        33.27962246746846
+      ],
+      [
+        9.875,
+        45.05961546055878,
+        33.27962246746846
+      ],
+      [
+        10.0,
+        45.13766043742548,
+        33.27962246746846
+      ],
+      [
+        10.125,
+        45.186818996495894,
+        33.27962246746846
+      ],
+      [
+        10.25,
+        45.227391101091435,
+        33.27962246746846
+      ],
+      [
+        10.375,
+        45.25926181070246,
+        33.27962246746846
+      ],
+      [
+        10.5,
+        45.28233198939763,
+        33.27962246746846
+      ],
+      [
+        10.625,
+        45.29654031456163,
+        33.27962246746846
+      ],
+      [
+        10.75,
+        45.30257989636338,
+        33.27962246746846
+      ],
+      [
+        10.875,
+        45.30029999550482,
+        33.27962246746846
+      ],
+      [
+        11.0,
+        45.28887749360704,
+        33.27962246746846
+      ],
+      [
+        11.125,
+        45.295091996093774,
+        33.27962246746846
+      ],
+      [
+        11.25,
+        45.297340487899206,
+        33.27962246746846
+      ],
+      [
+        11.375,
+        45.29559578461969,
+        33.27962246746846
+      ],
+      [
+        11.5,
+        45.289805163833634,
+        33.27962246746846
+      ],
+      [
+        11.625,
+        45.27999035388671,
+        33.27962246746846
+      ],
+      [
+        11.75,
+        45.26608437474478,
+        33.27962246746846
+      ],
+      [
+        11.875,
+        45.24808769533736,
+        33.27962246746846
+      ],
+      [
+        12.0,
+        45.225991671473,
+        33.27962246746846
+      ],
+      [
+        12.125,
+        45.256833408872154,
+        33.27962246746846
+      ],
+      [
+        12.25,
+        45.28721125675498,
+        33.27962246746846
+      ],
+      [
+        12.375,
+        45.317128073716,
+        33.27962246746846
+      ],
+      [
+        12.5,
+        45.34657959819512,
+        33.27962246746846
+      ],
+      [
+        12.625,
+        45.37555454889023,
+        33.27962246746846
+      ],
+      [
+        12.75,
+        45.40404661117684,
+        33.27962246746846
+      ],
+      [
+        12.875,
+        45.432056317532535,
+        33.27962246746846
+      ],
+      [
+        13.0,
+        45.45958050390805,
+        33.27962246746846
+      ],
+      [
+        13.125,
+        45.51733890514329,
+        33.27962246746846
+      ],
+      [
+        13.25,
+        45.57503029140046,
+        33.27962246746846
+      ],
+      [
+        13.375,
+        45.63265939842412,
+        33.27962246746846
+      ],
+      [
+        13.5,
+        45.69022017037842,
+        33.27962246746846
+      ],
+      [
+        13.625,
+        45.74772592847837,
+        33.27962246746846
+      ],
+      [
+        13.75,
+        45.80517474576955,
+        33.27962246746846
+      ],
+      [
+        13.875,
+        45.8625280775922,
+        33.27962246746846
+      ],
+      [
+        14.0,
+        45.91983215843405,
+        33.27962246746846
+      ],
+      [
+        14.125,
+        45.98336881621916,
+        33.27962246746846
+      ],
+      [
+        14.25,
+        46.04665957554843,
+        33.27962246746846
+      ],
+      [
+        14.375,
+        46.10970384969509,
+        33.27962246746846
+      ],
+      [
+        14.5,
+        46.17249425446849,
+        33.27962246746846
+      ],
+      [
+        14.625,
+        46.23502468467745,
+        33.27962246746846
+      ],
+      [
+        14.75,
+        46.29732328568173,
+        33.27962246746846
+      ],
+      [
+        14.875,
+        46.35936480465017,
+        33.27962246746846
+      ],
+      [
+        15.0,
+        46.42116209477882,
+        33.27962246746846
+      ],
+      [
+        15.125,
+        46.466487825730816,
+        33.27962246746846
+      ],
+      [
+        15.25,
+        46.51168103539234,
+        33.27962246746846
+      ],
+      [
+        15.375,
+        46.55673208876408,
+        33.27962246746846
+      ],
+      [
+        15.5,
+        46.60169400087744,
+        33.27962246746846
+      ],
+      [
+        15.625,
+        46.64651312630177,
+        33.27962246746846
+      ],
+      [
+        15.75,
+        46.69120859614579,
+        33.27962246746846
+      ],
+      [
+        15.875,
+        46.73580084295603,
+        33.27962246746846
+      ],
+      [
+        16.0,
+        46.78025207433442,
+        33.27962246746846
+      ],
+      [
+        16.125,
+        46.79962487597371,
+        33.27962246746846
+      ],
+      [
+        16.25,
+        46.81896701979212,
+        33.27962246746846
+      ],
+      [
+        16.375,
+        46.83831954520498,
+        33.27962246746846
+      ],
+      [
+        16.5,
+        46.85766045972666,
+        33.27962246746846
+      ],
+      [
+        16.625,
+        46.87697604377944,
+        33.27962246746846
+      ],
+      [
+        16.75,
+        46.896303082068286,
+        33.27962246746846
+      ],
+      [
+        16.875,
+        46.915609258219966,
+        33.27962246746846
+      ],
+      [
+        17.0,
+        46.93491339094414,
+        33.27962246746846
+      ],
+      [
+        17.125,
+        46.94644408025162,
+        33.27962246746846
+      ],
+      [
+        17.25,
+        46.95796491305766,
+        33.27962246746846
+      ],
+      [
+        17.375,
+        46.969477558286215,
+        33.27962246746846
+      ],
+      [
+        17.5,
+        46.980992423359616,
+        33.27962246746846
+      ],
+      [
+        17.625,
+        46.99250623343098,
+        33.27962246746846
+      ],
+      [
+        17.75,
+        47.004008378997305,
+        33.27962246746846
+      ],
+      [
+        17.875,
+        47.01550310819937,
+        33.27962246746846
+      ],
+      [
+        18.0,
+        47.02698755598736,
+        33.27962246746846
+      ],
+      [
+        18.125,
+        47.03392683131969,
+        33.27962246746846
+      ],
+      [
+        18.25,
+        47.04085121966008,
+        33.27962246746846
+      ],
+      [
+        18.375,
+        47.047773820409546,
+        33.27962246746846
+      ],
+      [
+        18.5,
+        47.05470950463567,
+        33.27962246746846
+      ],
+      [
+        18.625,
+        47.06163242542935,
+        33.27962246746846
+      ],
+      [
+        18.75,
+        47.06855638705878,
+        33.27962246746846
+      ],
+      [
+        18.875,
+        47.07546933464018,
+        33.27962246746846
+      ],
+      [
+        19.0,
+        47.08238261983496,
+        33.27962246746846
+      ],
+      [
+        19.125,
+        47.08793293736229,
+        33.27962246746846
+      ],
+      [
+        19.25,
+        47.09347605338236,
+        33.27962246746846
+      ],
+      [
+        19.375,
+        47.09901443542034,
+        33.27962246746846
+      ],
+      [
+        19.5,
+        47.10455095072243,
+        33.27962246746846
+      ],
+      [
+        19.625,
+        47.110079185772264,
+        33.27962246746846
+      ],
+      [
+        19.75,
+        47.115621502066,
+        33.27962246746846
+      ],
+      [
+        19.875,
+        47.121152020741356,
+        33.27962246746846
+      ],
+      [
+        20.0,
+        47.12667602573521,
+        33.27962246746846
+      ],
+      [
+        20.125,
+        47.13401145729999,
+        33.27962246746846
+      ],
+      [
+        20.25,
+        47.14132916046422,
+        33.27962246746846
+      ],
+      [
+        20.375,
+        47.14864544529443,
+        33.27962246746846
+      ],
+      [
+        20.5,
+        47.15594859964889,
+        33.27962246746846
+      ],
+      [
+        20.625,
+        47.163235797169634,
+        33.27962246746846
+      ],
+      [
+        20.75,
+        47.170519433897084,
+        33.27962246746846
+      ],
+      [
+        20.875,
+        47.17779668359025,
+        33.27962246746846
+      ],
+      [
+        21.0,
+        47.185060121055315,
+        33.27962246746846
+      ]
+    ]
+  },
+  "rigValidation": {
+    "result": "pass",
+    "warnings": []
+  },
+  "contactValidation": {
+    "result": "pass",
+    "checks": [
+      {
+        "check": "foot_slide_L",
+        "status": "pass",
+        "max_of_height": 0.002758,
+        "frame": 12,
+        "pinned_frames": 22,
+        "tol": 0.005,
+        "foot_vertices": 352
+      },
+      {
+        "check": "foot_slide_R",
+        "status": "pass",
+        "max_of_height": 0.002314,
+        "frame": 12,
+        "pinned_frames": 22,
+        "tol": 0.005,
+        "foot_vertices": 364
+      },
+      {
+        "check": "weapon_body",
+        "status": "pass",
+        "soft_violations": [],
+        "soft_frames": 0,
+        "rest_pairs": 0,
+        "rest_bones": {},
+        "max_pairs": 0,
+        "frame": 0,
+        "body_bones": {},
+        "violations": [],
+        "violating_frames": 0,
+        "excluded_grip_bones": [
+          "arm_lower.R",
+          "hand.R"
+        ],
+        "parts": [
+          {
+            "part": "SK_Beowulf_H2_Sword",
+            "kind": "mesh",
+            "triangles": 1399
+          },
+          {
+            "part": "weapon.R",
+            "kind": "body_bone",
+            "bone": "weapon.R",
+            "islands": false,
+            "triangles": 499,
+            "vertices": 276,
+            "excluded_attach_bones": [
+              "weapon.R"
+            ]
+          },
+          {
+            "part": "arm_lower.L#islands",
+            "kind": "body_bone",
+            "bone": "arm_lower.L",
+            "islands": true,
+            "triangles": 2699,
+            "vertices": 1475,
+            "excluded_attach_bones": [
+              "arm_lower.L",
+              "hand.L"
+            ]
+          }
+        ],
+        "rest_parts_bones": {
+          "SK_Beowulf_H2_Sword": {},
+          "weapon.R": {},
+          "arm_lower.L#islands": {}
+        },
+        "parts_bones": {
+          "SK_Beowulf_H2_Sword": {},
+          "weapon.R": {},
+          "arm_lower.L#islands": {}
+        }
+      },
+      {
+        "check": "limb_body_L",
+        "status": "pass",
+        "rest_regions": {},
+        "max_pairs": 0,
+        "frame": 0,
+        "regions": {},
+        "new_region_frames": 0,
+        "pair_violations": [],
+        "soft_violations": [],
+        "wings": false,
+        "level": "fail"
+      },
+      {
+        "check": "limb_body_R",
+        "status": "pass",
+        "rest_regions": {},
+        "max_pairs": 0,
+        "frame": 0,
+        "regions": {},
+        "new_region_frames": 0,
+        "pair_violations": [],
+        "soft_violations": [],
+        "wings": false,
+        "level": "fail"
+      },
+      {
+        "check": "skin_weight_bleed",
+        "status": "info",
+        "frames": [],
+        "frame": 0,
+        "max_bleed_fail_edges": 0,
+        "bleed_vertices": 0,
+        "bleed_regions": {},
+        "radius_of_height": 0.1,
+        "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+      },
+      {
+        "check": "skin_stretch",
+        "status": "warn",
+        "fail_frames": [],
+        "torn_frames": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "warn_frames": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "frame": 12,
+        "visible_torn_edges": 0,
+        "visible_regions": {},
+        "visible_xyz_cm": [],
+        "fail_edges": 7,
+        "fail_regions": {},
+        "fail_z_of_height": 0.074,
+        "warn_edges": 39,
+        "warn_regions": {
+          "foot.R|leg_lower.R": 18,
+          "foot.L|leg_lower.L": 17,
+          "arm_lower.R|arm_upper.R": 4
+        },
+        "warn_z_of_height": 0.071,
+        "max_ratio": 8.148,
+        "max_growth_of_height": 0.06949,
+        "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+        "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+        "warn_rule": "ребро > 3× rest и > 1.0 % H"
+      },
+      {
+        "check": "weapon_tip",
+        "status": "info",
+        "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+      },
+      {
+        "check": "weapon_below_base_top_outside",
+        "status": "pass",
+        "max_of_height": 0.0,
+        "frame": 0,
+        "tol": 0.002,
+        "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки",
+        "parts": [
+          "SK_Beowulf_H2_Sword",
+          "weapon.R",
+          "arm_lower.L#islands"
+        ]
+      },
+      {
+        "check": "below_base_top",
+        "status": "pass",
+        "rest_penetration_of_height": 0.00034,
+        "max_penetration_of_height": 0.00034,
+        "frame": 0,
+        "worst_bone": "foot.L",
+        "tol": 0.002,
+        "base_top_cm": 5.687,
+        "base_radius_cm": 14.7,
+        "base_top_max_vertex_cm": 6.0
+      },
+      {
+        "check": "hem_below_base_top",
+        "status": "pass",
+        "rest_penetration_of_height": 0.0,
+        "max_penetration_of_height": 0.0,
+        "frame": 0,
+        "warn_above": 0.002,
+        "fail_above": 0.015,
+        "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+      },
+      {
+        "check": "below_ground",
+        "status": "pass",
+        "max_of_height": 0.0,
+        "frame": 0
+      },
+      {
+        "check": "loop_seam",
+        "status": "info",
+        "note": "не петля (terminal)"
+      }
+    ]
+  },
+  "unrealReadback": {
+    "objectPath": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.AM_Beowulf_DeathSettle",
+    "installedOriginalSHA256": "463ef6313b6ed1ee21d40f72e8610639ee57316c6bb21ed562fb58c94e8a01f6",
+    "candidateFBXSHA256": "f13e0860a515aca92b530e63e88b32ae2414b90a3c9f9db1144d7aa7a7d38e5d",
+    "privatePackageSHA256": "279f788c650830615125fc16b79ab2f6398e6c3c88aba0c9cd4e76b3d1803ece",
+    "terminalFrame": 21,
+    "terminalSeconds": 0.875,
+    "keyCount": 22,
+    "durationSeconds": 0.875,
+    "metadata": {
+      "properties": {
+        "force_root_lock": true,
+        "enable_root_motion": false,
+        "rate_scale": 1.0,
+        "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+        "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings",
+        "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton"
+      },
+      "notifies": [],
+      "notifyTracks": [
+        "1"
+      ]
+    },
+    "preservedPoseMaxDelta": {
+      "translationUU": 0.0,
+      "rotationDegrees": 8.365239156607494e-06,
+      "scale": 0.0
+    },
+    "maxWeaponGripOriginTranslationUU": 0.36660076135947317,
+    "terminalPoseDelta": {
+      "root": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "SKEL_UM_Humanoid": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "hips": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "spine": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "head": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "foot_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "foot_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "arm_upper_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "arm_lower_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "hand_L": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "arm_upper_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 54.99997790176274,
+        "scale": 0.0
+      },
+      "arm_lower_R": {
+        "translationUU": 1.4342468845830592,
+        "rotationDegrees": 54.99997790176276,
+        "scale": 0.0
+      },
+      "hand_R": {
+        "translationUU": 0.42236855611341556,
+        "rotationDegrees": 54.99997813455709,
+        "scale": 0.0
+      },
+      "weapon_R": {
+        "translationUU": 2.220319355418582e-05,
+        "rotationDegrees": 54.999978134557125,
+        "scale": 0.0
+      },
+      "local_grip": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      },
+      "local_arm_lower_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 2.4148365394514667e-06,
+        "scale": 0.0
+      },
+      "local_hand_R": {
+        "translationUU": 0.0,
+        "rotationDegrees": 0.0,
+        "scale": 0.0
+      }
+    }
+  },
+  "boards": {
+    "marmoreal": {
+      "projectCandidatePackageSHA256": "279f788c650830615125fc16b79ab2f6398e6c3c88aba0c9cd4e76b3d1803ece",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-10/fixtures/S08BenchMarmoreal-TabletopMetalBatch10.json",
+      "fixtureSHA256": "01399491927f8215e934ac9b680e38d76015901da57008545e98bbbcd1d979ef",
+      "clientExit": "exit=0 seconds=54",
+      "traceSHA256": "1543fb5117eaa7d1f54f6a64098330f1d30b6d4b08a92a8c4908bff0a1ad7ec6",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Beowulf hero=1 look=P1 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4 boundsTop=88.02 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalBatch10.json board=7x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=7 t=0.292 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=13 t=0.542 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "7": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "13": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "21": [
+          857,
+          386,
+          206,
+          268
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "7c59fef302cc9c667293bcfed70766d6f0af9098688c20e080f6ae5f2cbabae3",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "db249ce2b5bee82befcc14790532d7422f2681e1865fbcf36728e8f19ca09893",
+        "bench-K1-DeathSettle-f07-1920x1080.png": "7a876bc2732148a4d051540891129d4870236f909ed99d6cc012568fab5fef66",
+        "bench-K2x1.6-DeathSettle-f07-1920x1080.png": "a46b6ae53e6a0fa704e77b9d597f48517c9e1ce1103d28a10b9670fe72f2a6d1",
+        "bench-K1-DeathSettle-f13-1920x1080.png": "e3d8fb5dff17367771fddcce5057afcc44bc82f7228f73d5266623b425c56456",
+        "bench-K2x1.6-DeathSettle-f13-1920x1080.png": "3ff43a641a31d1da4c63ff8262e2be67725c8cfe53a8ce4212edd7fc56711b74",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "02e4e94c2a9e24d604f067f4e076017da08ae3576beef1757de4d83b9ca7fa1c",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "d00916ecd3b29b14553bb307147b3e4289c486abf1593bead7cf7c52ba07cdf0"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Beowulf-DeathSettle-settled-marmoreal.jpg",
+        "sha256": "fad7bb7010ec85058d184b581bf70e59a35a83353335a82e66ba730519f3d93a"
+      }
+    },
+    "sarpedon": {
+      "projectCandidatePackageSHA256": "279f788c650830615125fc16b79ab2f6398e6c3c88aba0c9cd4e76b3d1803ece",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-10/fixtures/S08BenchSarpedon-TabletopMetalBatch10.json",
+      "fixtureSHA256": "7410c3faa7396ef0f05974be1564736b1d9ef9ead03c20e1e8c536642cdb0336",
+      "clientExit": "exit=0 seconds=52",
+      "traceSHA256": "3756304a635373bb5628c1acad0ae17f76918a26e456b89b301d7dd7d4bd119f",
+      "figureTrace": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Beowulf hero=1 look=P1 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4 boundsTop=88.02 figureTop=88.00 budget=88.0",
+      "sceneTrace": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalBatch10.json board=9x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "poseTrace": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=7 t=0.292 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=13 t=0.542 len=0.875 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "7": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "13": [
+          857,
+          386,
+          206,
+          268
+        ],
+        "21": [
+          857,
+          386,
+          206,
+          268
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "a8ea2344ddd3df1058769697f6d73f51af85d36897bb9d530e1e0cb4bb242f6f",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "8a41f3c309f0be559a14f185c8cf41c23da7bf8f7bfc17f81bd4a10ba69cdb09",
+        "bench-K1-DeathSettle-f07-1920x1080.png": "dbacae8d217f050c72c60c6b97237259ab10b4028c84f54f0c176ea6d0497275",
+        "bench-K2x1.6-DeathSettle-f07-1920x1080.png": "5d8618d60c7a3d816f2c0ad42727ed1030c1388d8d513bbc022b400b93878bc6",
+        "bench-K1-DeathSettle-f13-1920x1080.png": "e555812d564fe5980524e1f5d8bc7ab8a2bee72a9eeb8e2476b01a938d2c2218",
+        "bench-K2x1.6-DeathSettle-f13-1920x1080.png": "b7b6091695373f51d3117853c8433899ca148dcd3ec9972899c8e3e7a9619d3e",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "0f6d4aed1dda945ea96a1935fde34293f4de03792860c1a90f227824f799c951",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "9d33b92223d3c9f58c4655049fabbe434560cb78ae5ecd222fca7ea5de77a5f9"
+      },
+      "review": {
+        "file": "docs/art-pipeline/animation-refs/tabletop-metal/timing-samples/Beowulf-DeathSettle-settled-sarpedon.jpg",
+        "sha256": "2b283f355f6f72c9c7d32c8fa87bbdb6ec7074b76fef04c18f046c63d49c290c"
+      }
+    }
+  }
+}
