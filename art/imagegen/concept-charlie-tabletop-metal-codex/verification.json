@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-CHARLIE-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_gate": "source_identified",
+  "art_hub": "registered",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "role": "silver cast standard",
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62"
+    },
+    {
+      "role": "project sculpt QUALITY_REFERENCE, craftsmanship only",
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    {
+      "role": "verified original project design for identity and prop hand",
+      "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/design/charlie-front.png",
+      "sha256": "b5ffe9d3f2485dc062ffad80a79af1f40f429c81fd2f2f5ec9f0a18f0d6b6da6"
+    }
+  ],
+  "brief": {
+    "role": "registered original asset brief",
+    "path": "art/imagegen/concept-charlie-tabletop-metal-codex/briefs/asset-card-1a.yaml",
+    "sha256": "3593386f119fe4ebddc5f565f00a5adeeb553c6e390fd313607a40a7e5118bf4"
+  },
+  "historical_evidence": [
+    {
+      "role": "точная запись исходной генерации",
+      "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/generation-records.json",
+      "sha256": "a2167e9661d840074acdfdf43a70d3456d6105a96119b171bcd18c6b461d4fa3"
+    },
+    {
+      "role": "ограничения исторического референса",
+      "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/verification.json",
+      "sha256": "80ef5794f3e66579596573269499c5e828e103601dd777634aa9661032182e89"
+    },
+    {
+      "role": "контрольные суммы исходного пакета",
+      "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/manifest-sha256.json",
+      "sha256": "ac1ce729ce2f7b3d9cffb18374af2c39901d43344fff43234dd5332a2acd21ce"
+    },
+    {
+      "role": "происхождение исходника и игровая связь",
+      "path": "art/imagegen/limit-burst-20261015/heroes-wave2/charlie/provenance.json",
+      "sha256": "96fd614ade70cde00a982c880937a2c9d9a29f721e7288be748a56e78deef5d8"
+    }
+  ],
+  "figure_id": "Annie Christmas/sidekick/charlie",
+  "game_role": "sidekick",
+  "game_hero": "Annie Christmas",
+  "game_figure": "Charlie",
+  "instances": 1,
+  "weapon_hand": "right",
+  "prop_hand": "right",
+  "planned_side_view": "right",
+  "selected": {
+    "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/charlie-front.png",
+    "sha256": "1a0a99a1dfa28b00fd36e13b953276f07f5ab621c573916fb65428a111774a7d"
+  },
+  "generation_executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "checks": {
+    "path": "art/imagegen/concept-charlie-tabletop-metal-codex/design/checks-report.json",
+    "pass": 13,
+    "warn": 0,
+    "fail": 0
+  },
+  "raw_file_mode": "RGB",
+  "production_eligible": false,
+  "tripo_jobs": [],
+  "selected_attempt_id": "ASSET-CHARLIE-001-tabletop-metal-1a-design-front-g2",
+  "selection_change": "Increased top clearance while preserving the original prop hand and coat silhouette.",
+  "plannedSideView": {
+    "name": "right",
+    "reason": "Native RIGHT resolves the near right gripping fingers, handle and outward point of the period prop. In native LEFT the near idle left hand overlays the far grip.",
+    "source": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/orthos/ortho_right.png"
+  },
+  "draft": "art/pipeline-candidates/ASSET-CHARLIE-001/20261127-draft-tripo/reports/tripo-run.json",
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-CHARLIE-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+  "stage_1c": {
+    "side_view": "right",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-charlie.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
+}

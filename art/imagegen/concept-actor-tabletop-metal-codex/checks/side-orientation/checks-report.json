@@ -1,0 +1,278 @@
+{
+  "schema": "unmatched.concept-checks/1",
+  "tool": "tools/art/concept/check_concept_views.py",
+  "generated_at": "2026-11-27T12:12:06+00:00",
+  "set": "art/imagegen/concept-actor-tabletop-metal-codex",
+  "key": "actor",
+  "role": "hero",
+  "views": [
+    "side"
+  ],
+  "inputs": [
+    {
+      "view": "side",
+      "path": "art/imagegen/concept-actor-tabletop-metal-codex/actor-side.png",
+      "sha256": "939def4fd770cb205b1584e6e4d199729040e28d03b449bb68d4a79f2299dc22",
+      "format": "PNG",
+      "mode": "RGB",
+      "size": [
+        1086,
+        1448
+      ]
+    }
+  ],
+  "raw_files_modified": false,
+  "tolerances": {
+    "size_rel_pct": 0.5,
+    "border_band_pct": 2.0,
+    "border_share_min": 0.99,
+    "border_tone_warn": 12,
+    "border_tone_fail": 20,
+    "bg_neutral_max": 6,
+    "bg_between_views_max": 12,
+    "bg_dark_luma_warn": 96,
+    "top_min_pct": 1.0,
+    "bottom_max_pct": 99.0,
+    "side_min_pct": 1.0,
+    "base_bottom_spread_warn_pct": 1.5,
+    "base_bottom_spread_fail_pct": 3.5,
+    "base_center_spread_warn_pct": 2.0,
+    "base_center_spread_fail_pct": 6.5,
+    "height_spread_warn_pct": 3.0,
+    "height_spread_fail_pct": 5.0,
+    "extra_component_warn_pct": 0.5,
+    "mask_area_min_pct": 2.0,
+    "mask_area_max_pct": 90.0,
+    "segment_tone": 14,
+    "segment_min_component_pct": 0.02,
+    "facing_margin": 0.05,
+    "facing_iou_warn": 0.5
+  },
+  "tolerances_note": "решение скилла (DECISIONS Р-9), калибровка на art/imagegen/hero-quality-v1 — tools/art/concept/README.md",
+  "frame": {
+    "min_top_pct": null
+  },
+  "facing": {
+    "verdict": "OK",
+    "iou_direct": 0.9705,
+    "iou_mirror": 0.687,
+    "ortho_size": [
+      1152,
+      1536
+    ],
+    "margin": 0.05,
+    "view": "side",
+    "ortho": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/orthos/ortho_left.png",
+    "ortho_sha256": "6b4ea1e4e7a12cbec1c6cd2cd735442e077d18f0cf941e26628f1f0236db2baa"
+  },
+  "measurements": {
+    "side": {
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGB",
+      "alpha": {
+        "present": false,
+        "min": 255
+      },
+      "border": {
+        "band_px": 22,
+        "median_rgb": [
+          40.0,
+          40.0,
+          40.0
+        ],
+        "share_within_tone_warn": 1.0,
+        "share_within_tone_fail": 1.0,
+        "p99_deviation": 2.0,
+        "neutral_delta": 0.0,
+        "luma": 40.0
+      },
+      "background_model": {
+        "fit": "quadratic per channel",
+        "residual_std": [
+          0.77,
+          0.76,
+          0.76
+        ],
+        "segment_tone": 14
+      },
+      "mask": {
+        "area_pct": 14.542,
+        "filled_area_pct": 14.542,
+        "components_kept": 1,
+        "main_component_pct": 14.542,
+        "other_components_pct": [],
+        "bbox_px": [
+          240,
+          58,
+          845,
+          1365
+        ],
+        "top_pct": 4.006,
+        "bottom_pct": 94.268,
+        "left_pct": 22.099,
+        "right_pct": 77.808,
+        "height_pct": 90.262,
+        "base_center_x_pct": 49.954,
+        "base_width_pct": 55.709,
+        "base_top_pct_est": 90.815
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "set.size",
+      "scope": "set",
+      "result": "PASS",
+      "value": {
+        "sizes": {
+          "side": [
+            1086,
+            1448
+          ]
+        },
+        "max_delta_pct": 0.0
+      },
+      "limit": "<= 0.5 %",
+      "message": "все виды одного размера и аспекта"
+    },
+    {
+      "id": "set.size_exact",
+      "scope": "set",
+      "result": "PASS",
+      "value": {
+        "side": [
+          1086,
+          1448
+        ]
+      },
+      "limit": "равны до пикселя",
+      "message": "размеры отличаются на пиксели: сравнение идёт в % кадра"
+    },
+    {
+      "id": "view.alpha",
+      "scope": "side",
+      "result": "PASS",
+      "value": {
+        "present": false,
+        "min": 255
+      },
+      "limit": "без прозрачности",
+      "message": "альфа-канал с прозрачностью: Tripo и image_gen ждут RGB"
+    },
+    {
+      "id": "view.border_uniform",
+      "scope": "side",
+      "result": "PASS",
+      "value": {
+        "share_warn_tone": 1.0,
+        "share_fail_tone": 1.0,
+        "p99_deviation": 2.0
+      },
+      "limit": ">= 0.99 при ±20 (WARN при ±12)",
+      "message": "рамка 2 % кадра — ровный фон без объектов"
+    },
+    {
+      "id": "view.bg_neutral",
+      "scope": "side",
+      "result": "PASS",
+      "value": [
+        40.0,
+        40.0,
+        40.0
+      ],
+      "limit": "|R-G|,|G-B| <= 6",
+      "message": "фон нейтрально-серый"
+    },
+    {
+      "id": "view.bg_dark",
+      "scope": "side",
+      "result": "PASS",
+      "value": 40.0,
+      "limit": "<= 96",
+      "message": "фон тёмно-серый (норма hero-quality-v1)"
+    },
+    {
+      "id": "view.mask",
+      "scope": "side",
+      "result": "PASS",
+      "value": 14.542,
+      "limit": "2.0..90.0 %",
+      "message": "маска фигуры правдоподобна"
+    },
+    {
+      "id": "view.top_margin",
+      "scope": "side",
+      "result": "PASS",
+      "value": 4.006,
+      "limit": ">= 1.0 %",
+      "message": "верх фигуры не касается края"
+    },
+    {
+      "id": "view.bottom_margin",
+      "scope": "side",
+      "result": "PASS",
+      "value": 94.268,
+      "limit": "<= 99.0 %",
+      "message": "низ подставки в кадре"
+    },
+    {
+      "id": "view.side_margin",
+      "scope": "side",
+      "result": "PASS",
+      "value": 22.099,
+      "limit": ">= 1.0 %",
+      "message": "фигура не обрезана по бокам"
+    },
+    {
+      "id": "view.single_component",
+      "scope": "side",
+      "result": "PASS",
+      "value": [],
+      "limit": "прочие < 0.5 %",
+      "message": "одна крупная связная фигура"
+    },
+    {
+      "id": "set.bg_same",
+      "scope": "set",
+      "result": "PASS",
+      "value": 0.0,
+      "limit": "<= 12",
+      "message": "один фон на набор"
+    },
+    {
+      "id": "view.facing",
+      "scope": "side",
+      "result": "PASS",
+      "value": {
+        "verdict": "OK",
+        "iou_direct": 0.9705,
+        "iou_mirror": 0.687,
+        "ortho": "art/pipeline-candidates/ASSET-SHAKESPEARE-ACTOR-001/20261127-draft-tripo/orthos/ortho_left.png"
+      },
+      "limit": "IoU прямо > зеркало + 0.05 (WARN: оба < 0.5)",
+      "message": "боковой вид смотрит в ту же сторону, что ортопроекция SIDE_VIEW черновика (F8)"
+    }
+  ],
+  "summary": {
+    "PASS": 13,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "verdict": "PASS",
+  "palette": {
+    "path": "art/imagegen/concept-actor-tabletop-metal-codex/palette.json",
+    "asset_id": null,
+    "swatches": [
+      {
+        "name": "satin silver",
+        "hex": "#B7B6B3",
+        "role": "main",
+        "figure_share_within_40_pct": 33.85
+      }
+    ]
+  },
+  "sheet": null
+}

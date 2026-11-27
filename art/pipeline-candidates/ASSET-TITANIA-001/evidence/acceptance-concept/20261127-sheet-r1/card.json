@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-TITANIA-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-front.png",
+      "sha256": "5ada36e9d4c89e5b36f1366be374b1d36ea83303148160f2cebb263d540d0a90"
+    },
+    {
+      "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-side.png",
+      "sha256": "3d1c62b62a8dfa8bfb4f12c9a636752e6c2d38ac7de60b831a9dfc7d46242ba1"
+    },
+    {
+      "path": "art/imagegen/concept-titania-tabletop-metal-r3-codex/titania-back.png",
+      "sha256": "35a28dc2a5dbd6519eb47f0781d59e15cef23facf1fb3199730b7c6880b4502a"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-titania-tabletop-metal-r3-codex",
+    "files": [
+      "sheet-titania.png",
+      "titania-front.png",
+      "titania-side.png",
+      "titania-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/checks-report.json",
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/generation-records.json",
+    "art/imagegen/concept-titania-tabletop-metal-r3-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-titania-tabletop-metal-r3-codex/checks-report.json",
+      "note": "Selected sheet recheck matches 33 PASS, 0 WARN, 0 FAIL. The dedicated strict RIGHT report records 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "Front and rear show the shaft entering the closed right grip with dark clearance from the drape and lower wing. Native front and rear show the same contact, and the native right profile shows the wings sweeping behind the upper arm. The glTF triangle-index component containing the sampling points on the sprig, grip and forearm includes the figure body.",
+      "frames": [
+        "titania-front.png",
+        "titania-side.png",
+        "titania-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Right-facing profile matches the native RIGHT: the near hand grips low, the stem runs down and forward, and the heel, cape and crown land at corresponding levels. The sheer rear drape and leaf layering agree in mass, but individual leaf tips and wing venation are redrawn between views.",
+      "frames": [
+        "titania-front.png",
+        "titania-side.png",
+        "titania-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Raised coarse and fine wing veins, distinct waxy petal layers, hair strands, bracelet petals and sculpted drape edges have the definition and relief hierarchy of the quality reference in a monochrome render.",
+      "frames": [
+        "sheet-titania.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The satin-silver sheet preserves the approved floral crown, long swept hair, four dragonfly wings, overlapping leaf gown, low untextured circular plinth and right-held two-flower sprig in relief.",
+      "frames": [
+        "titania-front.png",
+        "titania-side.png",
+        "titania-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "titania-side.png",
+      "note": "The flowers project over the skirt in right profile. Preserve the free span of the stalk and use front/rear apertures to check their three-dimensional separation in H2."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-DAISY-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-front.png",
+      "sha256": "7763d92e657a8f63aa3607a61c73c604c91b640183e688ea9f916b84b04ed199"
+    },
+    {
+      "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-side.png",
+      "sha256": "8ba7e8fe2f6817406cde31d0ca6d8f423afdda8b7103320f3d35d20db7636110"
+    },
+    {
+      "path": "art/imagegen/concept-daisy-tabletop-metal-codex/daisy-back.png",
+      "sha256": "7352addbdfef951971a60bf60b6825a76901dbba13a3820127d34c2f43d2f8dc"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-daisy-tabletop-metal-codex",
+    "files": [
+      "sheet-daisy.png",
+      "daisy-front.png",
+      "daisy-side.png",
+      "daisy-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-daisy-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-daisy-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-daisy-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-daisy-tabletop-metal-codex/checks-report.json",
+      "note": "Aggregate sheet 33 PASS, 0 WARN, 0 FAIL; strict native RIGHT check 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The front and rear show both jaws distinctly and leave a clear gutter to the thigh. The right profile keeps the shaft in a closed near-hand grip with both jaw forms legible. Boots, arms and short wavy hair give a clean rest silhouette.",
+      "frames": [
+        "daisy-front.png",
+        "daisy-side.png",
+        "daisy-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Native right and the sheet agree on the turn, wrench angle, grip, jaw heights, and visible near sole. Bib pocket and cuff heights are stable across views. Hair curls and rear garment seams are refined, and the side base reads a little narrower than the front/rear silhouettes.",
+      "frames": [
+        "daisy-front.png",
+        "daisy-side.png",
+        "daisy-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Layered short curls, broad strap buckles, two opposed wrench jaws and full boot-lace relief retain visibly separate planes and purposeful detail at the quality-reference level in silver.",
+      "frames": [
+        "sheet-daisy.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Satin silver is consistent with the swatch. The broad headband, bob, rolled blouse sleeves, bib overalls, work boots and single double-ended wrench all carry through from the approved front.",
+      "frames": [
+        "daisy-front.png",
+        "daisy-side.png",
+        "daisy-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "daisy-side.png",
+      "note": "The right profile projects the wrench over the trouser leg. Use the native front and rear clearance to confirm that H2 does not fuse the shaft or either jaw to the leg."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

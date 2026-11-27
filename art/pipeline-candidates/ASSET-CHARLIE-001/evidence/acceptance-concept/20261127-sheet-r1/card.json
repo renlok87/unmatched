@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-CHARLIE-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-charlie-tabletop-metal-codex/charlie-front.png",
+      "sha256": "c44cd3d3f81509222448c79333d5190b80af6b0299d725cd7e6d1b85d08de1d1"
+    },
+    {
+      "path": "art/imagegen/concept-charlie-tabletop-metal-codex/charlie-side.png",
+      "sha256": "87c38f7aad75fd0656a5858f7e53c24a32286d56ece097c11910fb872b87eb89"
+    },
+    {
+      "path": "art/imagegen/concept-charlie-tabletop-metal-codex/charlie-back.png",
+      "sha256": "206d7dd716d48b4fa56263e9a786c38903a8af89209844b90bac4f0d89027cb1"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-charlie-tabletop-metal-codex",
+    "files": [
+      "sheet-charlie.png",
+      "charlie-front.png",
+      "charlie-side.png",
+      "charlie-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-charlie-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-charlie-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-charlie-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/a01"
+  },
+  "executor_session_id": "codex:01a21c76-3a5f-7352-80f8-6259c05a7471",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-charlie-tabletop-metal-codex/checks-report.json",
+      "note": "Aggregate sheet 33 PASS, 0 WARN, 0 FAIL; strict native RIGHT check 13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The deck cap, planted work boots and low right-held prop make a clear outline. Both front and rear show a distinct gap between the prop and thigh. The empty left hand separates from the hip and the chosen profile shows the right-hand grip cleanly.",
+      "frames": [
+        "charlie-front.png",
+        "charlie-side.png",
+        "charlie-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The three views and native right ortho agree on the grip, downward barrel angle, rounded butt, cap height and arm/leg placement. The frame positions match closely. Profile pedestal width is slightly narrower than the frontal and rear drawn disc, and some collar and cuff seams are reinterpreted.",
+      "frames": [
+        "charlie-front.png",
+        "charlie-side.png",
+        "charlie-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "The hat, knot, lapels, button relief and scuffed boot shapes read cleanly in silver. Several face and fabric details rely on fine shading and grain more than on the stronger sculpted groove edges of the quality reference.",
+      "frames": [
+        "sheet-charlie.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The proposed riverboat costume, knotted neckerchief, low deck cap, open waistcoat and rolled sleeves are retained, with satin silver across every view. The approved single period prop stays in his own right hand and the left hand remains open and empty.",
+      "frames": [
+        "charlie-front.png",
+        "charlie-side.png",
+        "charlie-back.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "charlie-side.png",
+      "note": "The side disc is shown narrower than the front/rear disc. Use the common sidekick base in H2 and retain the two visible boot landings."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

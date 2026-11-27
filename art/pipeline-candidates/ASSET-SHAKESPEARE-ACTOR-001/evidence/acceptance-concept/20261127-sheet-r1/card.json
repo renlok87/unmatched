@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-SHAKESPEARE-ACTOR-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-actor-tabletop-metal-codex/actor-front.png",
+      "sha256": "3a1cb626584a9ee13fcf26abac9e503605c5ff0ddd8521fd2ab5113403b273ff"
+    },
+    {
+      "path": "art/imagegen/concept-actor-tabletop-metal-codex/actor-side.png",
+      "sha256": "939def4fd770cb205b1584e6e4d199729040e28d03b449bb68d4a79f2299dc22"
+    },
+    {
+      "path": "art/imagegen/concept-actor-tabletop-metal-codex/actor-back.png",
+      "sha256": "494045d23a157971e7ad62b260ede4102bfd1888cf276523ab780fbd6fde8dad"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-actor-tabletop-metal-codex",
+    "files": [
+      "sheet-actor.png",
+      "actor-front.png",
+      "actor-side.png",
+      "actor-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-actor-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-actor-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-actor-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:01a21ceb-de59-70c1-be67-afe18c1027a1"
+  },
+  "executor_session_id": "codex:01a21cd2-c72d-7233-acd0-43c4a952fa48",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-actor-tabletop-metal-codex/checks-report.json",
+      "note": "32 PASS, 1 WARN, 0 FAIL. Strict native LEFT 13 PASS, 0 WARN, 0 FAIL (direct IoU 0.9705). The sole warning is the 2.141% final base-bottom spread."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "Front and back retain open space on both sides below the elbows and between the mask and the thigh. The left thumb and fingers meet the mask rim; the opposite hand is empty. The exact native FRONT and BACK show the same rim attachment and two planted shoes, while LEFT presents the attached mask in profile.",
+      "frames": [
+        "actor-front.png",
+        "actor-side.png",
+        "actor-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The mask stays in the figure’s left hand in all three views, and the cap, high ruff, shoulder panel and foot stance carry through the native LEFT profile into the rear. The mask projects over the front of the thigh in LEFT, while front and rear preserve the actual spatial gap. The ground-line difference is 2.141%, mainly the slightly higher front base edge.",
+      "frames": [
+        "actor-front.png",
+        "actor-side.png",
+        "actor-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The rolled folds of the ruff, curled locks, inset doublet seams and raised panels are molded in relief. Front and rear articulate the convex face, paired eye openings and recessed reverse of the mask. Broad forms and the fine relief reach the project reference’s craft level in the requested silver.",
+      "frames": [
+        "sheet-actor.png",
+        "actor-front.png",
+        "actor-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "The satin silver remains consistent across garment, hair, skin, mask and plinth. The soft cap, pleated ruff, broad doublet panels, asymmetric left-held mask and two planted shoes remain identifiable where visible.",
+      "frames": [
+        "actor-front.png",
+        "actor-side.png",
+        "actor-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "actor-front.png",
+      "note": "The bottom of the base sits 2.141% of frame height above the lowest view. Use one circular source pedestal during the mesh build, and preserve the thumb-to-mask attachment."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

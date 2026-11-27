@@ -1,0 +1,265 @@
+{
+  "asset_id": "ASSET-OBERON-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-OBERON-001_h2-parts-glb",
+    "primary_role": "h2-parts-glb",
+    "primary_source": "cast",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-27T12:14:13+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/57eee202563d86de.json",
+      "request_key": "57eee202563d86de7db954a9780e61496930074a6db85ec3c13d8effd57b315e",
+      "sha256": "8cae7e52a6b8dd6a54c8fa1c935190a06b515d9253ecb3b9eed535366ccec5b3",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-bc9e8ff7-cast": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "sha256": "3ac39baae0781ef20c13721b6b1d66374c6c2c5eae629229ca3a0708f82bd338"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/reports/tripo-run.json",
+          "sha256": "0ca67bbc10d70e076708ecdacbae8aa48eabc49e67da1084ae26124c4d08cc11"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "2e3d2f79827fded247841a0b6eb6a2f96c420ebb01eceaa45eb492b4245419b8"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45614844,
+          "hash_check": "matches_evidence",
+          "origin": "Unmodified Studio GLB export from the private job",
+          "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/source/oberon-h2-tripo-bc9e8ff7-parts14.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "409ea7c3c69c331d45d71301201a84db050b66e6b114957c6acec87d90e2175f",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 632383
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 50615
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 69576
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 34483
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 28065
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 310057
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 132588
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 113929
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 114498
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 102913
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 102516
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 83607
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 66461
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 51949
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1893640
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-back.png",
+          "present": true,
+          "sha256": "0d05830c5fb22bd4dcd58e148a0e2b86a99b70960cd6ada19f2c29290c767b23",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-front.png",
+          "present": true,
+          "sha256": "14619c613c0e567ee1f84b61b9c4922891e38d541e3a78730348bf8256f96242",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-side.png",
+          "present": true,
+          "sha256": "5545b15a6fefb5b4978f6b9ce5ec744fc15efea8c08fc174d635c69af83848a5",
+          "view": "right"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-27T12:17:51+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-OBERON-001",
+        "date": "2026-11-27",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-OBERON-001/evidence/acceptance-concept/20261127-sheet-r1/card.json",
+          "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1893640
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45614844,
+            "expected_sha256": "409ea7c3c69c331d45d71301201a84db050b66e6b114957c6acec87d90e2175f",
+            "in_git": false,
+            "origin": "Unmodified Studio GLB export from the private job",
+            "path": "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/source/oberon-h2-tripo-bc9e8ff7-parts14.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-oberon-tabletop-metal-codex/prompts.md",
+          "input_manifest": "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/generation-request/generation-requests/57eee202563d86de.json",
+          "mode": "multi-view",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": true,
+            "output": "untextured triangle geometry for the Unreal satin metal finish",
+            "parts_mode": "Balanced",
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "Studio HD Model, H3.1, Geometry & Texture. The exported GLB readback has no images.",
+            "texture_8k": false,
+            "topology": "triangle",
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "The side is strict RIGHT; LEFT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-back.png",
+              "sha256": "0d05830c5fb22bd4dcd58e148a0e2b86a99b70960cd6ada19f2c29290c767b23"
+            },
+            "front": {
+              "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-front.png",
+              "sha256": "14619c613c0e567ee1f84b61b9c4922891e38d541e3a78730348bf8256f96242"
+            },
+            "left": null,
+            "right": {
+              "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-side.png",
+              "sha256": "5545b15a6fefb5b4978f6b9ce5ec744fc15efea8c08fc174d635c69af83848a5"
+            }
+          }
+        },
+        "git_policy": "Raw Studio GLB remains local, pinned by hash and recoverable from the private Studio task.",
+        "iteration": "Stage 2 geometry for rigid cast miniature preview",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI",
+          "ui_label": "H3.1 - Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19505,
+              "balance_before": 19565,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-OBERON-001/20261127-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model, Balanced parts",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-bc9e8ff7-cast",
+        "task_id": "bc9e8ff7-c26a-4f36-8c50-a955646ec238",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/bc9e8ff7-c26a-4f36-8c50-a955646ec238"
+      },
+      "spec_sha256": "a4529805cb72e2efd2597603694b3ee3d02a4e1c6f31f9acbc81a91a75eddfee"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

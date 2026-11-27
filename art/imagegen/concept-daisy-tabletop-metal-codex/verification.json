@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-27",
+  "card_id": "ASSET-DAISY-001",
+  "stage": "1a",
+  "status": "1c views generated and automatically checked",
+  "source_gate": "source_identified",
+  "art_hub": "registered",
+  "source_unchanged": true,
+  "source_checks": [
+    {
+      "role": "silver cast standard",
+      "path": "art/imagegen/concept-merlin-codex/design/merlin-front.png",
+      "sha256": "8189f8df69a744fc60cecd9479c0cee2f9c7f89521e6bbf7ecdaa6be38b40a62"
+    },
+    {
+      "role": "project sculpt QUALITY_REFERENCE, craftsmanship only",
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    {
+      "role": "verified original project design for identity and prop hand",
+      "path": "art/imagegen/limit-burst-20261015/heroes/daisy/design/daisy-front.png",
+      "sha256": "56c4cadf49fd0ac57ffa337d5f3ad1810917fb4fc6fdfc5216a073c537ae1236"
+    }
+  ],
+  "brief": {
+    "role": "registered original asset brief",
+    "path": "art/imagegen/concept-daisy-tabletop-metal-codex/briefs/asset-card-1a.yaml",
+    "sha256": "dffd828f05d7956204d6f5d7ff02d82c68f9720ab75493cc4cb6f734ca3e83cc"
+  },
+  "historical_evidence": [
+    {
+      "role": "точная запись исходной генерации",
+      "path": "art/imagegen/limit-burst-20261015/heroes/daisy/generation-records.json",
+      "sha256": "f181b7c6f0ca20374fba99438140e6d801fd3ebbb086b72db442520d987972c9"
+    },
+    {
+      "role": "ограничения исторического референса",
+      "path": "art/imagegen/limit-burst-20261015/heroes/daisy/verification.json",
+      "sha256": "6f12138d8bb7e5f58d803a79cad02b8705093704e7632fa84d9d63ac7d0834f7"
+    },
+    {
+      "role": "контрольные суммы исходного пакета",
+      "path": "art/imagegen/limit-burst-20261015/heroes/daisy/manifest-sha256.json",
+      "sha256": "afe855ba3ef302176cc9cff9fab39bf450bf157221b88bb160456e9184bfd0c5"
+    },
+    {
+      "role": "происхождение исходника и игровая связь",
+      "path": "art/imagegen/limit-burst-20261015/heroes/daisy/provenance.json",
+      "sha256": "db0e69745a0bb2fc19e60909c2724f0f6d410bbca87d1918b87325178b486b76"
+    }
+  ],
+  "figure_id": "Dr. Jill Trent/sidekick/daisy",
+  "game_role": "sidekick",
+  "game_hero": "Dr. Jill Trent",
+  "game_figure": "Daisy",
+  "instances": 1,
+  "weapon_hand": "right",
+  "prop_hand": "right",
+  "planned_side_view": "right",
+  "selected": {
+    "path": "art/imagegen/concept-daisy-tabletop-metal-codex/design/daisy-front.png",
+    "sha256": "a099819c71eac6f6d0e57e7fcbe946fbdab190cab28a1d408330ab66ec20fb8c"
+  },
+  "generation_executor_session_id": "codex:01a21c76-4c1f-7131-9fbb-b751024cff72",
+  "checks": {
+    "path": "art/imagegen/concept-daisy-tabletop-metal-codex/design/checks-report.json",
+    "pass": 12,
+    "warn": 1,
+    "fail": 0
+  },
+  "raw_file_mode": "RGB",
+  "production_eligible": false,
+  "tripo_jobs": [],
+  "selected_attempt_id": "ASSET-DAISY-001-tabletop-metal-1a-design-front-g2",
+  "selection_change": "Opened the right wrench-to-thigh gap. Upper clearance remains 3.867%, just below the 4% warning threshold.",
+  "plannedSideView": {
+    "name": "right",
+    "reason": "Native RIGHT exposes the near right grip, shaft and low open jaw. Native LEFT occludes most of the far wrench against the nearer leg and hand.",
+    "source": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/orthos/ortho_right.png"
+  },
+  "draft": "art/pipeline-candidates/ASSET-DAISY-001/20261127-draft-tripo/reports/tripo-run.json",
+  "visual_acceptance_card": "art/pipeline-candidates/ASSET-DAISY-001/evidence/acceptance-concept/20261127-tabletop-front-r1/card.json",
+  "stage_1c": {
+    "side_view": "right",
+    "checks": "checks-report.json",
+    "side_orientation": "checks/side-orientation/checks-report.json",
+    "sheet": "sheet-daisy.png",
+    "visual_acceptance": "pending",
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "machine_checks_passed": true
+  }
+}

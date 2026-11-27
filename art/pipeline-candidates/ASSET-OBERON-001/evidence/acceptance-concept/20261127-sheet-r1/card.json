@@ -1,0 +1,98 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-OBERON-001",
+  "cycle": "r1",
+  "date": "2026-11-27",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-front.png",
+      "sha256": "14619c613c0e567ee1f84b61b9c4922891e38d541e3a78730348bf8256f96242"
+    },
+    {
+      "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-side.png",
+      "sha256": "5545b15a6fefb5b4978f6b9ce5ec744fc15efea8c08fc174d635c69af83848a5"
+    },
+    {
+      "path": "art/imagegen/concept-oberon-tabletop-metal-codex/oberon-back.png",
+      "sha256": "0d05830c5fb22bd4dcd58e148a0e2b86a99b70960cd6ada19f2c29290c767b23"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-oberon-tabletop-metal-codex",
+    "files": [
+      "sheet-oberon.png",
+      "oberon-front.png",
+      "oberon-side.png",
+      "oberon-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-oberon-tabletop-metal-codex/checks-report.json",
+    "art/imagegen/concept-oberon-tabletop-metal-codex/generation-records.json",
+    "art/imagegen/concept-oberon-tabletop-metal-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:01a21ceb-de59-70c1-be67-afe18c1027a1"
+  },
+  "executor_session_id": "codex:01a21cd2-c72d-7233-acd0-43c4a952fa48",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-oberon-tabletop-metal-codex/checks-report.json",
+      "note": "33 PASS, 0 WARN, 0 FAIL. Strict native RIGHT 13 PASS, 0 WARN, 0 FAIL (direct IoU 0.9464)."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "The native RIGHT and selected side show the closed right hand meeting a single staff angled away from the coat, with the bulb above the plinth. The front and rear show a continuous grip, a full staff-to-coat gap below the fist, a free left hand and two boots contacting the base.",
+      "frames": [
+        "oberon-front.png",
+        "oberon-side.png",
+        "oberon-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "The right-hand grip, backward sweep of the hair, long split tails, boot stance and unsupported staff tip persist in native and selected views. The exact profile matches native RIGHT. Fine cuff-leaf spacing and the rear hair-strand layout vary slightly, and the native/profile plinth projection is narrower than the other two views.",
+      "frames": [
+        "oberon-front.png",
+        "oberon-side.png",
+        "oberon-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "The branch coronet, separated hair locks, boot seams, tapered twisted staff, and raised leaf molding on the coat seams and cuffs read as multiple relief depths at the reference’s craft level. The open spaces around the finial and below the split tails remain defined.",
+      "frames": [
+        "sheet-oberon.png",
+        "oberon-front.png",
+        "oberon-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Satin silver is maintained across all frames, with pointed ears, a branch coronet, split leaf-trimmed coat, single right-hand staff, free left hand and grounded boots. All approved form anchors appear in the applicable views.",
+      "frames": [
+        "oberon-front.png",
+        "oberon-side.png",
+        "oberon-back.png"
+      ]
+    }
+  },
+  "score": 9.4,
+  "verdict": "pass",
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "oberon-side.png",
+      "note": "The tip is held above the pedestal and forward of the boot. Preserve this clearance when checking the steel cast and its held-weapon contact."
+    }
+  ],
+  "rework_fix_list": [],
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}
