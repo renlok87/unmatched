@@ -738,7 +738,7 @@ describe('GenericHeroAbilityHandler', () => {
         fighterName: 'Test Hero', // имя бойца из ctx.attackerFighterId
         targetsOpponent: false,
       });
-      expect(pending[0].id).toBe('ability-test-hero-move-p0');
+      expect(pending[0].id).toBe(`ability-test-hero-move-${state.sequenceNumber}-p0`);
       // sequenceNumber НЕ меняется (pendingEffects никогда не бампят seq)
       expect(next.sequenceNumber).toBe(state.sequenceNumber);
       // исходный state не мутирован
@@ -773,7 +773,7 @@ describe('GenericHeroAbilityHandler', () => {
         targetsOpponent: false,
       });
       expect(pending[0].fighterName).toBeUndefined(); // any own fighter
-      expect(pending[0].id).toBe('ability-test-hero-move-p0');
+      expect(pending[0].id).toBe(`ability-test-hero-move-${state.sequenceNumber}-p0`);
     });
 
     // turn-end pending-move 'own-hero' → MOVE pending с именем HERO-бойца
@@ -894,12 +894,13 @@ describe('GenericHeroAbilityHandler', () => {
         ],
       };
       const handler = new GenericHeroAbilityHandler(config, makeDeps());
-      const next = await handler.onTurnStart(makeState(), 'player1');
+      const state = makeState();
+      const next = await handler.onTurnStart(state, 'player1');
 
       const pending = next.metadata.pendingEffects ?? [];
       expect(pending).toHaveLength(2);
-      expect(pending[0].id).toBe('ability-test-hero-move-p0');
-      expect(pending[1].id).toBe('ability-test-hero-move-p1');
+      expect(pending[0].id).toBe(`ability-test-hero-move-${state.sequenceNumber}-p0`);
+      expect(pending[1].id).toBe(`ability-test-hero-move-${state.sequenceNumber}-p1`);
     });
   });
 

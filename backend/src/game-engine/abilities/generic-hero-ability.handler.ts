@@ -938,10 +938,12 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     // fighterName только когда он задан (executor для MOVE всегда пишет ключ,
     // но для 'any-own' семантика — «без ограничения» → ключ опускаем).
     const pending = {
-      id: `ability-${this.heroId}-move-p${len}`,
+      // The client remembers a draft by pending ID. Each activation needs its own draft.
+      id: `ability-${this.heroId}-move-${state.sequenceNumber}-p${len}`,
       type: 'MOVE' as const,
       playerId,
       value: effect.maxSpaces,
+      optional: true,
       ...(fighterName !== undefined ? { fighterName } : {}),
       targetsOpponent: false,
       text: `${this.abilityName} — move`,

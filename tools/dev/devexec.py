@@ -233,7 +233,14 @@ def main() -> int:
     p.set_defaults(fn=cmd_log)
     p = sub.add_parser("stop")
     p.set_defaults(fn=cmd_stop)
-    a = ap.parse_args()
+    args = sys.argv[1:]
+    if args[:1] == ["start"] and "--extra" in args:
+        extra_index = args.index("--extra")
+        if extra_index + 1 < len(args):
+            value = args[extra_index + 1]
+            if value.startswith("-") and not value.startswith("--"):
+                args[extra_index:extra_index + 2] = [f"--extra={value}"]
+    a = ap.parse_args(args)
     return a.fn(a)
 
 

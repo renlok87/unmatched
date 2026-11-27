@@ -80,13 +80,16 @@ void FS08FlowController::FetchHeroDetails(const FString& HeroId) {
              (*H)->TryGetStringField(TEXT("name"), D.Name);
              D.Health = UmRoomInt(*H, TEXT("health"));
              D.Movement = UmRoomInt(*H, TEXT("movement"));
+             bool bHasSidekick = true;
              if (const TSharedPtr<FJsonValue> Props = UmRoomParseJsonString(*H, TEXT("properties")); Props.IsValid() && Props->Type == EJson::Object) {
                Props->AsObject()->TryGetStringField(TEXT("attackType"), D.AttackType);
+               Props->AsObject()->TryGetBoolField(TEXT("hasSidekick"), bHasSidekick);
              }
              if (const TSharedPtr<FJsonValue> Ability = UmRoomParseJsonString(*H, TEXT("ability")); Ability.IsValid() && Ability->Type == EJson::Object) {
                if (!Ability->AsObject()->TryGetStringField(TEXT("description"), D.Ability)) Ability->AsObject()->TryGetStringField(TEXT("effect"), D.Ability);
              }
-             if (const TSharedPtr<FJsonValue> Kicks = UmRoomParseJsonString(*H, TEXT("sidekicks")); Kicks.IsValid() && Kicks->Type == EJson::Array) {
+             if (const TSharedPtr<FJsonValue> Kicks = UmRoomParseJsonString(*H, TEXT("sidekicks"));
+                 bHasSidekick && Kicks.IsValid() && Kicks->Type == EJson::Array) {
                for (const TSharedPtr<FJsonValue>& V : Kicks->AsArray()) {
                  if (!V.IsValid() || V->Type != EJson::Object) continue;
                  const TSharedPtr<FJsonObject> K = V->AsObject();
