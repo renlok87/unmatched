@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-27T19:20:26+05:00",
+  "updatedAt": "2026-11-27T19:31:47+05:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -42,13 +42,39 @@
     "SisterWife",
     "InvisibleMan",
     "DrJekyll",
-    "MrHyde"
+    "MrHyde",
+    "LittleJohn",
+    "Wiglaf",
+    "Hamlet",
+    "WilliamShakespeare",
+    "Pandora",
+    "WaywardSister",
+    "WaywardSister2",
+    "WaywardSister3",
+    "AnnieChristmas",
+    "NikolaTesla",
+    "DrJillTrent",
+    "SunWukongClone",
+    "Titania",
+    "Oberon",
+    "ShakespeareActor",
+    "Charlie",
+    "Daisy"
   ],
   "verifiedVariants": 8,
   "verifiedPairs": 4,
   "lastCompletePair": "Medusa-DeathSettle",
   "nextVariant": "Merlin-Idle-A",
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "Merlin-Idle-A",
+      "message": "I couldn't do that because I'm getting a lot of requests right now. Please try again later."
+    },
+    {
+      "id": "Merlin-Idle-B",
+      "message": "I couldn't do that because I'm getting a lot of requests right now. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "Medusa-Idle-A",
@@ -100,12 +126,12 @@
     },
     {
       "id": "Merlin-Idle-A",
-      "status": "submitted",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/A/run.json"
     },
     {
       "id": "Merlin-Idle-B",
-      "status": "prepared",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/Idle/B/run.json"
     },
     {
@@ -257,6 +283,46 @@
       "id": "Chupacabra-DeathSettle-B",
       "status": "prepared",
       "meta": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/DeathSettle/B/run.json"
+    },
+    {
+      "id": "Harpy-Idle-A",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/A/run.json"
+    },
+    {
+      "id": "Harpy-Idle-B",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/run.json"
+    },
+    {
+      "id": "Harpy-LungeAttack-A",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/A/run.json"
+    },
+    {
+      "id": "Harpy-LungeAttack-B",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/B/run.json"
+    },
+    {
+      "id": "Harpy-HitReact-A",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/A/run.json"
+    },
+    {
+      "id": "Harpy-HitReact-B",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/B/run.json"
+    },
+    {
+      "id": "Harpy-DeathSettle-A",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/run.json"
+    },
+    {
+      "id": "Harpy-DeathSettle-B",
+      "status": "prepared",
+      "meta": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/run.json"
     }
   ]
 }
