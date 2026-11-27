@@ -286,12 +286,11 @@ measurements: `docs/art-pipeline/evidence/parallel-pipeline-2026-10-21/README.md
   wait (`--shot-delay 0`, default); a new hero's K1 covers only its own card poses.
 - **Packaging:** `package-client.ps1` waits for UAT itself, not its process tree (the ~14 min tail after UAT is gone).
   UAT takes about 3–3.5 min; the "73 min per figure" is 7a editor work (import, look-dev, clip frames), not packaging.
-- **C++ and Live Coding:** C++ enters a hero only in 7b, once per batch window (`Specs()` row, tests, audio keys). An
-  incremental UnmatchedEditor build takes 16–31 s. Live Coding compiles the same file just as long; it saves the
-  restart, not the build. It cannot register a hero: `Specs()` is a function-local static table, the acceptance frames
-  come from the packaged `-Bench`, and a live `-LiveCoding` session blocks UnmatchedEditor builds in every checkout.
-  For game-code fixes Live Coding stays the default (section "Live Coding dev loop" below). Next step after wave A: the
-  hero table in a JSON config, so that registering a hero needs no C++ at all.
+- **Hero registry and Live Coding:** register the figure, audio mapping and showcase mesh in
+  `unreal/Unmatched/Config/Heroes/S08HeroesV2.json`. The registry is read once per process. With current game and
+  editor binaries, adding a row requires a fresh process and `package-client.ps1 -SkipBuild` for the acceptance
+  `-Bench`. Live Coding stays the default for game-code fixes. An active Live Coding session can block standard
+  UnmatchedEditor builds in other checkouts.
 - Blender stays at most 2 headless runs until a measurement after wave A (`run_h2_bake.py` is part of the `reuse.py`
   code fingerprint, so editing it mid-wave would force recomputation). Tripo API instead of Studio clicks needs the user's
   key, credits and decision (`references/tripo3d-stages.md` §10).
@@ -470,7 +469,7 @@ The user's words: «добавь в проект основное правило
     default. Reviewers: two independent Opus agents in fresh contexts, «Opus xhigh» and «Opus high» (user decision
     2026-10-21). GPT Astra served until 2026-10-20. Z-Code failed calibration on 2026-10-21 ("AI tools and side
     models").
-  - **Registered and cooked.** The path is registered in `UmShowcase::HiPolyPath` and its folder is in
+  - **Registered and cooked.** The path is registered in `showcaseMeshPath` in `Config/Heroes/S08HeroesV2.json` and its folder is in
     `DirectoriesToAlwaysCook`.
 - A hero without a finished showcase high-poly falls back to its H2LD figure in the niche. Treat that as an open item,
   not as done.

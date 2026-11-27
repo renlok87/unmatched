@@ -2,12 +2,19 @@
 
 #include "S08ArtPreviewMedusa.h"
 #include "S08BoardModel.h"
+#include "S08Contracts.h"
 #include "S08HudTokens.generated.h"
 #include "S08IconMotion.h"
 #include "Animation/AnimSequenceBase.h"
 #include "Components/PrimitiveComponent.h"
+#include "Dom/JsonObject.h"
+#include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/Paths.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogS08HeroesV2, Log, All);
 
 namespace S08HeroesV2 {
 namespace {
@@ -94,34 +101,182 @@ float IdlePhase(const FString& FighterId) {
   return static_cast<float>(Hash % 10000u) / 10000.0f;
 }
 
-const TArray<FHeroSpec>& Specs() {
-  // Budgets: figure_height_m of the look-dev C ue-import profiles (0.55 / 0.45 / 0.55 / 0.42 m) and the card
-  // ranges of 17-art-production-spec §4.2. Measured tops: king-arthur-lookdev-v2.md (crown 55.0, sword 60.06),
-  // merlin-lookdev-v2.md + merlin-h2-lookdev-ue-import.json (hood 44.986, staff crystal 49.42),
-  // medusa-lookdev-v2.md (55.009 / 55.01), harpy-lookdev-v2.md (42.00, wings do not rise above it).
-  // Idle lengths: anim-v2 decisions (4) / the H2Anim tables of the look-dev reports.
-  // Contact frames (DE-010): LungeAttack "design" of the *-h2anim.json build profiles (01 F-03).
-  static const TArray<FHeroSpec> Table = {
-      {TEXT("King Arthur"), TEXT("KingArthur"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 60.06f, 2.5f, 7},
-      {TEXT("Merlin"), TEXT("Merlin"), TEXT("H2LD"), false, 45.0f, 40.0f, 48.0f, 44.986f, 49.42f, 3.0f, 8},
-      {TEXT("Medusa"), TEXT("Medusa"), TEXT("H2LD"), true, 55.0f, 50.0f, 55.0f, 55.009f, 55.01f, 56.0f / 24.0f, 8},
-      {TEXT("Harpies"), TEXT("Harpy"), TEXT("H3LD"), false, 42.0f, 35.0f, 42.0f, 42.0f, 42.0f, 2.0f, 7},
-      // Skill pilot 2026-10-14 (3d-model-pipeline stage 7b): asset-card budgets, tops from ue-import-report.json of
-      // the live import runs (Angel r3: head 55.0 / sword 55.909; Ancient Leshen r5: skull 55.003 / antlers 73.56;
-      // Achilles r4: crest 55.0 / mesh bounds 54.9931), Idle and contact frame from the clip specs in UE.
-      {TEXT("Angel"), TEXT("Angel"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 55.909f, 2.5f, 7},
-      {TEXT("Ancient Leshen"), TEXT("AncientLeshen"), TEXT("H2LD"), true, 55.0f, 50.0f, 55.0f, 55.003f, 73.56f,
-       56.0f / 24.0f, 8},
-      {TEXT("Achilles"), TEXT("Achilles"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 54.9931f, 2.5f, 7},
-      // Skill check figure 2026-10-14 (stage 7b): Beowulf, ue-import-report.json of 20261014-h2ld-ue-import
-      // (helmet dome 55.0 / skeletal top 55.0149), Idle 2.5 s and contact k.7 from beowulf-h2anim.json.
-      {TEXT("Beowulf"), TEXT("Beowulf"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 55.0149f, 2.5f, 7},
-      // Wave A 2026-10-21 (stage 7b, REGISTRATION-7.md): ue-import-report.json of 20261021-h2ld-ue-import.
-      // Bruce Lee: head with hair 55.0 / skeletal top 54.9994, Idle 2.5 s, contact k.7 (bruce-lee-h2anim.json).
-      // Dr. Watson (sidekick of Sherlock Holmes): bowler top 45.0 / skeletal top 45.0007, Idle 56/24 s, contact k.8.
-      {TEXT("Bruce Lee"), TEXT("BruceLee"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 54.9994f, 2.5f, 7},
-      {TEXT("Dr. Watson"), TEXT("DrWatson"), TEXT("H2LD"), false, 45.0f, 40.0f, 48.0f, 45.0f, 45.0007f, 56.0f / 24.0f, 8},
+namespace {
+// The shipped figures remain usable when an old installation has no registry, or an edit is invalid.
+TArray<FHeroSpec> BuiltinSpecs() {
+  return {
+      {TEXT("King Arthur"), TEXT("KingArthur"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 60.06f, 2.5f, 7,
+       TEXT("ARTHUR"), TEXT("BLADE"), TEXT("arthur"), TEXT("/Game/PipelineCandidates/KingArthur/HP2/king-arthur-h2-tripo-4f059621-tex8k-pbr-clean.king-arthur-h2-tripo-4f059621-tex8k-pbr-clean")},
+      {TEXT("Merlin"), TEXT("Merlin"), TEXT("H2LD"), false, 45.0f, 40.0f, 48.0f, 44.986f, 49.42f, 3.0f, 8,
+       TEXT("MERLIN"), TEXT("MAGIC"), TEXT("merlin"), FString()},
+      {TEXT("Medusa"), TEXT("Medusa"), TEXT("H2LD"), true, 55.0f, 50.0f, 55.0f, 55.009f, 55.01f, 56.0f / 24.0f, 8,
+       TEXT("MEDUSA"), TEXT("ARROW"), TEXT("medusa"), TEXT("/Game/PipelineCandidates/Medusa/HPLD/SM_Medusa_HP_Showcase.SM_Medusa_HP_Showcase")},
+      {TEXT("Harpies"), TEXT("Harpy"), TEXT("H3LD"), false, 42.0f, 35.0f, 42.0f, 42.0f, 42.0f, 2.0f, 7,
+       TEXT("HARPY"), TEXT("CLAW"), TEXT("harp"), FString()},
+      {TEXT("Angel"), TEXT("Angel"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 55.909f, 2.5f, 7,
+       TEXT("ANGEL"), TEXT("BLADE"), TEXT("angel"), FString()},
+      {TEXT("Ancient Leshen"), TEXT("AncientLeshen"), TEXT("H2LD"), true, 55.0f, 50.0f, 55.0f, 55.003f, 73.56f, 56.0f / 24.0f, 8,
+       TEXT("ANCIENTLESHEN"), TEXT("MAGIC"), TEXT("leshen"), FString()},
+      {TEXT("Achilles"), TEXT("Achilles"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 54.9931f, 2.5f, 7,
+       TEXT("ACHILLES"), TEXT("BLADE"), TEXT("achilles"), FString()},
+      {TEXT("Beowulf"), TEXT("Beowulf"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 55.0149f, 2.5f, 7,
+       TEXT("BEOWULF"), TEXT("BLADE"), TEXT("beowulf"), FString()},
+      {TEXT("Bruce Lee"), TEXT("BruceLee"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 54.9994f, 2.5f, 7,
+       TEXT("BRUCELEE"), TEXT("CLAW"), TEXT("bruce"), TEXT("/Game/PipelineCandidates/BruceLee/HP2/bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean.bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean")},
+      {TEXT("Dr. Watson"), TEXT("DrWatson"), TEXT("H2LD"), false, 45.0f, 40.0f, 48.0f, 45.0f, 45.0007f, 56.0f / 24.0f, 8,
+       TEXT("WATSON"), TEXT("ARROW"), TEXT("watson"), FString()},
   };
+}
+
+bool IsPathToken(const FString& Value) {
+  if (Value.IsEmpty()) return false;
+  for (TCHAR Ch : Value) {
+    if (!((Ch >= 'a' && Ch <= 'z') || (Ch >= 'A' && Ch <= 'Z') || (Ch >= '0' && Ch <= '9') || Ch == '_')) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
+  const struct {
+    const TCHAR* Field;
+    FString FHeroSpec::* Member;
+    bool bRequired;
+  } Strings[] = {
+      {TEXT("fighterName"), &FHeroSpec::FighterName, true},
+      {TEXT("key"), &FHeroSpec::Key, true},
+      {TEXT("stage"), &FHeroSpec::Stage, true},
+      {TEXT("audioKey"), &FHeroSpec::AudioKey, true},
+      {TEXT("hitType"), &FHeroSpec::HitType, true},
+      {TEXT("legacyAudioMatch"), &FHeroSpec::LegacyAudioMatch, false},
+      {TEXT("showcaseMeshPath"), &FHeroSpec::ShowcaseMeshPath, false},
+  };
+  for (const auto& Item : Strings) {
+    if (!Item.bRequired && !Json.HasField(Item.Field)) continue;
+    FString& Value = Spec.*Item.Member;
+    if (!Json.HasTypedField<EJson::String>(Item.Field) || !Json.TryGetStringField(Item.Field, Value) ||
+        Value.IsEmpty() || Value != Value.TrimStartAndEnd()) {
+      Error = FString(Item.Field) + TEXT(" must be a non-empty string without surrounding whitespace");
+      return false;
+    }
+  }
+  if (!IsPathToken(Spec.Key) || !IsPathToken(Spec.Stage) || !IsPathToken(Spec.AudioKey)) {
+    Error = TEXT("key, stage and audioKey may only use ASCII letters, digits and underscores");
+    return false;
+  }
+  if (Spec.HitType != TEXT("BLADE") && Spec.HitType != TEXT("CLAW") && Spec.HitType != TEXT("ARROW") &&
+      Spec.HitType != TEXT("MAGIC") && Spec.HitType != TEXT("BLUNT")) {
+    Error = TEXT("unknown hitType");
+    return false;
+  }
+  Spec.AudioKey.ToUpperInline();
+  Spec.HitType.ToUpperInline();
+  if (!Spec.ShowcaseMeshPath.IsEmpty() && !FPackageName::IsValidObjectPath(Spec.ShowcaseMeshPath)) {
+    Error = TEXT("showcaseMeshPath must be an Unreal object path");
+    return false;
+  }
+  if (!Json.HasTypedField<EJson::Boolean>(TEXT("isHero")) || !Json.TryGetBoolField(TEXT("isHero"), Spec.bHero)) {
+    Error = TEXT("isHero must be a boolean");
+    return false;
+  }
+  const struct {
+    const TCHAR* Field;
+    float FHeroSpec::* Member;
+  } Numbers[] = {
+      {TEXT("budgetUU"), &FHeroSpec::BudgetUU},
+      {TEXT("budgetMinUU"), &FHeroSpec::BudgetMinUU},
+      {TEXT("budgetMaxUU"), &FHeroSpec::BudgetMaxUU},
+      {TEXT("figureTopUU"), &FHeroSpec::FigureTopUU},
+      {TEXT("boundsTopUU"), &FHeroSpec::BoundsTopUU},
+      {TEXT("idleSeconds"), &FHeroSpec::IdleSeconds},
+  };
+  for (const auto& Item : Numbers) {
+    double Value = 0.0;
+    if (!Json.HasTypedField<EJson::Number>(Item.Field) || !Json.TryGetNumberField(Item.Field, Value) ||
+        !FMath::IsFinite(Value) || Value > TNumericLimits<float>::Max() || static_cast<float>(Value) <= 0.0f) {
+      Error = FString(Item.Field) + TEXT(" must be a positive finite number");
+      return false;
+    }
+    Spec.*Item.Member = static_cast<float>(Value);
+  }
+  if (Spec.BudgetUU < Spec.BudgetMinUU || Spec.BudgetUU > Spec.BudgetMaxUU) {
+    Error = TEXT("budgetUU must sit within budgetMinUU and budgetMaxUU");
+    return false;
+  }
+  double Contact = 0.0;
+  const float LungeFrames = ExpectedClipSeconds(Spec, EClip::LungeAttack) * ClipFps;
+  if (!Json.HasTypedField<EJson::Number>(TEXT("lungeContactFrame")) ||
+      !Json.TryGetNumberField(TEXT("lungeContactFrame"), Contact) || !FMath::IsFinite(Contact) ||
+      Contact < 1.0 || Contact >= LungeFrames || Contact != static_cast<int32>(Contact)) {
+    Error = TEXT("lungeContactFrame must be a whole frame inside LungeAttack");
+    return false;
+  }
+  Spec.LungeContactFrame = static_cast<int32>(Contact);
+  return true;
+}
+}  // namespace
+
+FString RegistryPath() {
+  return FPaths::Combine(FPaths::ProjectConfigDir(), TEXT("Heroes"), TEXT("S08HeroesV2.json"));
+}
+
+bool TryParseRegistry(const FString& Text, TArray<FHeroSpec>& Out, FString& OutError) {
+  OutError.Reset();
+  TSharedPtr<FJsonObject> Root;
+  if (!FS08Contracts::TryParseJsonObject(Text, Root, OutError)) return false;
+  double Version = 0.0;
+  if (!Root->HasTypedField<EJson::Number>(TEXT("schemaVersion")) ||
+      !Root->TryGetNumberField(TEXT("schemaVersion"), Version) || Version != 1.0) {
+    OutError = TEXT("expected schemaVersion 1");
+    return false;
+  }
+  const TArray<TSharedPtr<FJsonValue>>* Fighters = nullptr;
+  if (!Root->TryGetArrayField(TEXT("fighters"), Fighters) || Fighters->IsEmpty()) {
+    OutError = TEXT("fighters must be a non-empty array");
+    return false;
+  }
+  TArray<FHeroSpec> Parsed;
+  Parsed.Reserve(Fighters->Num());
+  TSet<FString> Names, Keys, AudioKeys;
+  for (int32 Index = 0; Index < Fighters->Num(); ++Index) {
+    const TSharedPtr<FJsonValue>& Value = (*Fighters)[Index];
+    FHeroSpec Spec;
+    FString Error;
+    if (!Value.IsValid() || Value->Type != EJson::Object || !Value->AsObject().IsValid()) {
+      Error = TEXT("expected an object");
+    } else if (ParseFighter(*Value->AsObject(), Spec, Error)) {
+      if (Names.Contains(Spec.FighterName) || Keys.Contains(Spec.Key) || AudioKeys.Contains(Spec.AudioKey)) {
+        Error = TEXT("duplicate fighterName, key or audioKey");
+      } else {
+        Names.Add(Spec.FighterName);
+        Keys.Add(Spec.Key);
+        AudioKeys.Add(Spec.AudioKey);
+        Parsed.Add(MoveTemp(Spec));
+        continue;
+      }
+    }
+    OutError = FString::Printf(TEXT("fighters[%d]: %s"), Index, *Error);
+    return false;
+  }
+  Out = MoveTemp(Parsed);
+  return true;
+}
+
+const TArray<FHeroSpec>& Specs() {
+  static const TArray<FHeroSpec> Table = [] {
+    const FString Path = RegistryPath();
+    FString Text, Error;
+    TArray<FHeroSpec> Parsed;
+    if (!FFileHelper::LoadFileToString(Text, *Path)) {
+      Error = TEXT("file missing or unreadable");
+    } else if (TryParseRegistry(Text, Parsed, Error)) {
+      UE_LOG(LogS08HeroesV2, Display, TEXT("HERO_REGISTRY source=json count=%d path=%s"), Parsed.Num(), *Path);
+      return Parsed;
+    }
+    UE_LOG(LogS08HeroesV2, Warning, TEXT("HERO_REGISTRY source=builtin path=%s reason=%s"), *Path, *Error);
+    return BuiltinSpecs();
+  }();
   return Table;
 }
 
@@ -139,34 +294,34 @@ float FigureScale(const FHeroSpec& Spec) {
 }
 
 static FString StageRoot(const FHeroSpec& Spec) {
-  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/%s"), Spec.Key, Spec.Stage);
+  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/%s"), *Spec.Key, *Spec.Stage);
 }
 
 FString MeshPath(const FHeroSpec& Spec) {
-  return FString::Printf(TEXT("%s/Meshes/SK_%s_%s"), *StageRoot(Spec), Spec.Key, Spec.Stage);
+  return FString::Printf(TEXT("%s/Meshes/SK_%s_%s"), *StageRoot(Spec), *Spec.Key, *Spec.Stage);
 }
 
 FString PedestalPath(const FHeroSpec& Spec) {
-  return FString::Printf(TEXT("%s/Meshes/SM_%s_%s_Base"), *StageRoot(Spec), Spec.Key, Spec.Stage);
+  return FString::Printf(TEXT("%s/Meshes/SM_%s_%s_Base"), *StageRoot(Spec), *Spec.Key, *Spec.Stage);
 }
 
 FString BodyMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look) {
-  return FString::Printf(TEXT("%s/Materials/MI_%s_%s_%s"), *StageRoot(Spec), Spec.Key, Spec.Stage,
+  return FString::Printf(TEXT("%s/Materials/MI_%s_%s_%s"), *StageRoot(Spec), *Spec.Key, *Spec.Stage,
                          S08TeamSlotName(Look));
 }
 
 FString PedestalMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look) {
-  return FString::Printf(TEXT("%s/Materials/MI_%s_%s_Base_%s"), *StageRoot(Spec), Spec.Key, Spec.Stage,
+  return FString::Printf(TEXT("%s/Materials/MI_%s_%s_Base_%s"), *StageRoot(Spec), *Spec.Key, *Spec.Stage,
                          S08TeamSlotName(Look));
 }
 
 FString SkeletonPath(const FHeroSpec& Spec) {
-  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/Rig/SK_%s_Skeleton"), Spec.Key, Spec.Key);
+  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/Rig/SK_%s_Skeleton"), *Spec.Key, *Spec.Key);
 }
 
 FString ClipPath(const FHeroSpec& Spec, EClip Clip) {
   if (Clip == EClip::None) return FString();
-  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/H2Anim/AM_%s_%s"), Spec.Key, Spec.Key, ClipName(Clip));
+  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/H2Anim/AM_%s_%s"), *Spec.Key, *Spec.Key, ClipName(Clip));
 }
 
 float ExpectedClipSeconds(const FHeroSpec& Spec, EClip Clip) {
@@ -209,7 +364,7 @@ FString DeathLookField() {
 const TCHAR* DissolveStyleName(EDissolveStyle Style) { return Style == EDissolveStyle::Ash ? TEXT("ash") : TEXT("fade"); }
 
 FString DissolveMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look) {
-  return FString::Printf(TEXT("/Game/UM/Materials/v2/Dissolve/MI_%s_%s_%s_Dissolve"), Spec.Key, Spec.Stage,
+  return FString::Printf(TEXT("/Game/UM/Materials/v2/Dissolve/MI_%s_%s_%s_Dissolve"), *Spec.Key, *Spec.Stage,
                          S08TeamSlotName(Look));
 }
 

@@ -1,5 +1,6 @@
 // AU-S4: the game's sound bank - see S08AudioBank.h.
 #include "S08AudioBank.h"
+#include "S08HeroesV2.h"
 
 namespace {
 struct FBankRow {
@@ -52,32 +53,19 @@ const FS08VoLine* S08AudioBank::FindVoLineByPath(const FString& SoftPath) {
 }
 
 FString S08AudioBank::CharacterKey(const FString& Name) {
-  if (Name.Contains(TEXT("arthur"), ESearchCase::IgnoreCase)) return TEXT("ARTHUR");
-  if (Name.Contains(TEXT("merlin"), ESearchCase::IgnoreCase)) return TEXT("MERLIN");
-  if (Name.Contains(TEXT("medusa"), ESearchCase::IgnoreCase)) return TEXT("MEDUSA");
-  if (Name.Contains(TEXT("harp"), ESearchCase::IgnoreCase)) return TEXT("HARPY");
-  // skill pilot 2026-10-14 (3d-model-pipeline stage 7b, registration R7-5): AUDIO_KEY of the asset cards
-  if (Name.Contains(TEXT("angel"), ESearchCase::IgnoreCase)) return TEXT("ANGEL");
-  if (Name.Contains(TEXT("leshen"), ESearchCase::IgnoreCase)) return TEXT("ANCIENTLESHEN");
-  if (Name.Contains(TEXT("achilles"), ESearchCase::IgnoreCase)) return TEXT("ACHILLES");
-  if (Name.Contains(TEXT("beowulf"), ESearchCase::IgnoreCase)) return TEXT("BEOWULF");  // skill check figure 2026-10-14
-  // wave A 2026-10-21 (stage 7b, registration R7-5)
-  if (Name.Contains(TEXT("bruce"), ESearchCase::IgnoreCase)) return TEXT("BRUCELEE");
-  if (Name.Contains(TEXT("watson"), ESearchCase::IgnoreCase)) return TEXT("WATSON");
+  if (const S08HeroesV2::FHeroSpec* Spec = S08HeroesV2::Find(true, true, Name)) return Spec->AudioKey;
+  for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
+    if (!Spec.LegacyAudioMatch.IsEmpty() && Name.Contains(Spec.LegacyAudioMatch, ESearchCase::IgnoreCase)) {
+      return Spec.AudioKey;
+    }
+  }
   return FString();
 }
 
 FString S08AudioBank::HitType(const FString& Key) {
-  if (Key == TEXT("ARTHUR")) return TEXT("BLADE");
-  if (Key == TEXT("HARPY")) return TEXT("CLAW");
-  if (Key == TEXT("MEDUSA")) return TEXT("ARROW");
-  if (Key == TEXT("MERLIN")) return TEXT("MAGIC");
-  if (Key == TEXT("ANGEL")) return TEXT("BLADE");
-  if (Key == TEXT("ANCIENTLESHEN")) return TEXT("MAGIC");
-  if (Key == TEXT("ACHILLES")) return TEXT("BLADE");
-  if (Key == TEXT("BEOWULF")) return TEXT("BLADE");
-  if (Key == TEXT("BRUCELEE")) return TEXT("CLAW");
-  if (Key == TEXT("WATSON")) return TEXT("ARROW");
+  for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
+    if (Key == Spec.AudioKey) return Spec.HitType;
+  }
   return TEXT("BLUNT");
 }
 

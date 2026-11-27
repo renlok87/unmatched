@@ -80,7 +80,7 @@
 | `tools/tripo-pipeline/anim/validate_clip.py` | проверки клипа для нового скелета |
 | `tools/tripo-pipeline/blender/h2_bake/st_rig.py`, `st_seams.py`, стадия `probes` (`run_h2_bake.py`) | риг, швы, пробы деформации |
 | `tools/tripo-pipeline/anim/clip_manifest.py`, `docs/art-pipeline/animation-library/clip-manifest.schema.json` | персонаж и клипы |
-| `unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2.cpp` (`Specs()`), клипы D-11 | подключение и набор клипов |
+| `unreal/Unmatched/Config/Heroes/S08HeroesV2.json`, клипы D-11 | подключение и набор клипов |
 
 ## Оценка работ
 <число файлов и тестов; что нужно проверить регрессом Medusa, Arthur, Merlin, Harpy>

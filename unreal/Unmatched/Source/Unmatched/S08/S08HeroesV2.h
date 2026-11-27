@@ -97,29 +97,36 @@ inline float LegacyFigureYawDeg(double CellY) { return CellY < 0.0 ? 0.0f : 180.
 inline float FigureYawDeg(double CellY) { return LegacyFigureYawDeg(CellY) + FacingYawOffsetDeg; }
 
 struct FHeroSpec {
-  const TCHAR* FighterName;  // FS08BoardFighter::Name (server data), case-insensitive
-  const TCHAR* Key;          // asset key: KingArthur / Merlin / Medusa / Harpy
-  const TCHAR* Stage;        // H2LD / H3LD (look-dev C folder)
-  bool bHero;                // hero (true) or sidekick
+  FString FighterName;  // FS08BoardFighter::Name (server data), case-insensitive
+  FString Key;          // asset key: KingArthur / Merlin / Medusa / Harpy
+  FString Stage;        // H2LD / H3LD (look-dev C folder)
+  bool bHero = false;   // hero (true) or sidekick
   // Height budget (uu): the build profile figure_height_m (art/pipeline-candidates/ASSET-*/build-profiles/
   // *-ue-import.json), inside the card range of 17 §4.2 (BudgetMinUU..BudgetMaxUU, proposal until GD-058).
-  float BudgetUU;
-  float BudgetMinUU;
-  float BudgetMaxUU;
+  float BudgetUU = 0.0f;
+  float BudgetMinUU = 0.0f;
+  float BudgetMaxUU = 0.0f;
   // Measured in UE (look-dev C reports, docs/art-pipeline/<hero>-lookdev-v2.md "UE (look-dev C)"):
   // top of the FIGURE above the pedestal bottom (crown / hood / head, not the weapon)
-  float FigureTopUU;
+  float FigureTopUU = 0.0f;
   // and the imported skeletal bounds top (sword tip of Arthur, staff crystal of Merlin).
-  float BoundsTopUU;
-  float IdleSeconds;  // AM_<Key>_Idle play length (anim-v2 decisions (4))
+  float BoundsTopUU = 0.0f;
+  float IdleSeconds = 0.0f;  // AM_<Key>_Idle play length (anim-v2 decisions (4))
   // DE-010 (01 F-03): contact frame of AM_<Key>_LungeAttack at ClipFps, from the clip build profile
   // (art/pipeline-candidates/ASSET-*/build-profiles/*-h2anim.json): Arthur's chop k.7, Merlin's staff thrust k.8,
   // Medusa's arrow release k.8, the Harpy's claw strike k.7 (its strike window is k.7-9: contact = first frame).
-  int32 LungeContactFrame;
+  int32 LungeContactFrame = 0;
+  FString AudioKey;
+  FString HitType;
+  FString LegacyAudioMatch;  // alias for already shipped names such as "Harpies 2"
+  FString ShowcaseMeshPath;  // optional static high-poly mesh for the selection screens
 };
 
-/** The four look-dev C heroes (King Arthur, Merlin, Medusa, Harpies). */
+/** The stored fighter registry. References are stable for the life of the process. */
 UNMATCHED_API const TArray<FHeroSpec>& Specs();
+UNMATCHED_API FString RegistryPath();
+/** Reads a complete registry and only updates Out on success. */
+UNMATCHED_API bool TryParseRegistry(const FString& Text, TArray<FHeroSpec>& Out, FString& OutError);
 /** Spec for a fighter name, or nullptr (unmapped hero / v2 off / no art board: the grey board or a board without a
  *  registered profile - bArtBoard is the board actor's bArtActive). */
 UNMATCHED_API const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName);

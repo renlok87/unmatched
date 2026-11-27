@@ -340,7 +340,7 @@ FString AS08FlowGameMode::S08FxBenchFocus(const TCHAR* Cmd, const FString& HeroI
     if (!Wanted.Equals(Spec.Key, ESearchCase::IgnoreCase)) continue;
     for (const FS08BoardFighter& F : Fighters) {
       if (F.Name.Equals(Spec.FighterName, ESearchCase::IgnoreCase)) {
-        FS08Trace::Write(FString::Printf(TEXT("BENCH focus fighter=%s (%s)"), *F.Id, Spec.Key));
+        FS08Trace::Write(FString::Printf(TEXT("BENCH focus fighter=%s (%s)"), *F.Id, *Spec.Key));
         return F.Id;
       }
     }

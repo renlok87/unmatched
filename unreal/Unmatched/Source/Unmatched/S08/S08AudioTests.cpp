@@ -46,7 +46,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestTrue("an effort has no subtitle", Effort && Effort->En.IsEmpty() && Effort->Ru.IsEmpty());
   TestEqual("character key", S08AudioBank::CharacterKey(TEXT("King Arthur")), FString(TEXT("ARTHUR")));
   TestEqual("harpy key", S08AudioBank::CharacterKey(TEXT("Harpies 2")), FString(TEXT("HARPY")));
-  TestEqual("unknown hero", S08AudioBank::CharacterKey(TEXT("Robin Hood")), FString());
+  TestEqual("unknown hero", S08AudioBank::CharacterKey(TEXT("Unregistered Figure Test")), FString());
   TestEqual("angel key", S08AudioBank::CharacterKey(TEXT("Angel")), FString(TEXT("ANGEL")));
   TestEqual("ancient leshen key", S08AudioBank::CharacterKey(TEXT("Ancient Leshen")), FString(TEXT("ANCIENTLESHEN")));
   TestEqual("achilles key", S08AudioBank::CharacterKey(TEXT("Achilles")), FString(TEXT("ACHILLES")));

@@ -37,12 +37,8 @@ VFX и SFX, 7 = упаковка, импорт в UE и подключение S
   NOTES (ДС-2, `docs/game-design/decisions/2026-10-14-skill-refinement-delegated-decisions.md`). Вопрос пользователю —
   только решения вне делегирования, как новая кость выше.
 - Окружение и задники досок к этому файлу не относятся (трек ENV-MAPS, AGENTS.md «Board scenes and heroes»).
-- **Имя бойца в автотестах — до правки `Specs()`.** Автотесты берут имена вне ростера как «незнакомый герой»:
-  `S08AudioTests.cpp:49` — `Robin Hood`, `S08HeroesV2Tests.cpp:108` и `:490` — `Sinbad`. Если `FIGHTER_NAME` нового
-  персонажа совпадает с таким именем, его строка `Specs()` ломает эти тесты, и этап 7 не проходит (`EXIT CODE` ≠ 0).
-  Поэтому до Р7-3 — `grep -n '"<FighterName>"' unreal/Unmatched/Source/Unmatched/S08/*Tests.cpp` (без учёта
-  регистра: `grep -in`). Каждое совпадение вне строк, которые добавляет сам персонаж (Р7-4, Р7-5), — замена имени в
-  тесте на имя не из ростера и не из `scraped-data/api/heroes` (решение скилла: `Unknown Fighter`). Это рутина, не стоп.
+- **Имя бойца** в `fighterName` должно совпадать с серверным. Тесты перебирают записи реестра и используют
+  вымышленное имя `Unregistered Figure Test` для проверки неизвестного бойца.
 - **Помощник без нового героя** (например, `ASSET-SIR-GAWAIN-001`; `GAME_ROLE` sidekick, владелец — уже подключённый
   герой). Правило скилла: в заявке `OWNER_HERO_SLUG` — слаг героя-владельца (из заявки пользователя; не задан —
   решение по делегированию, ближайший по сюжету герой ростера, `decided_by: delegated (ВР-реестр 2026-10-06)`);
@@ -72,7 +68,7 @@ VFX и SFX, 7 = упаковка, импорт в UE и подключение S
 | `<AUDIO_KEY>` | `AUDIO_KEY` (решение скилла: `<Character>` заглавными) | `ARTHUR` | `MEDUSA` | банк звука `DTH-<AUDIO_KEY>`, `VO-<AUDIO_KEY>-…`; совпадает с правилом у всех четырёх существующих |
 | `<HIT_TYPE>` | `HIT_TYPE` (слот `hit_type`, этап 6, `references/animation-vfx-sfx.md` §9) | `BLADE` | `ARROW` | `S08AudioBank::HitType` |
 | `<owner_slug>` | `OWNER_HERO_SLUG` (только помощник без нового героя; иначе `null`) | — | — | `--hero-slug` варианта bench-фикстуры (Д-2 «Только помощник»), ключ владельца в `S08FighterNames.json` (Р7-8) |
-| `<owner_name>` | `FighterName` героя-владельца из `Specs()` (`S08HeroesV2.cpp:105-108`; у `king-arthur` — `King Arthur`) | — | — | `--hero-name` варианта bench-фикстуры (Д-2 «Только помощник») |
+| `<owner_name>` | `FighterName` героя-владельца из `Specs()` (`Config/Heroes/S08HeroesV2.json`; у `king-arthur` — `King Arthur`) | — | — | `--hero-name` варианта bench-фикстуры (Д-2 «Только помощник») |
 | `<slug>` | `HERO_SLUG` | `king-arthur` | `medusa` | ключ `S08FighterNames.json` (Р7-8), `heroSlug` бойца в варианте bench-фикстуры (Д-2) |
 | `<имя по-русски>` | `FIGHTER_NAME_RU` | `Король Артур` | `Медуза` | `S08FighterNames.json` (Р7-8) |
 | `<socket_bone>` | `WEAPON_SOCKET_BONE` (только при `WEAPON_BONE` = `null`) | — | — | сокет `Weapon` в профиле ue-import (Harpy — `foot.R`), запись `sockets_v2` (Р3-1) |
@@ -96,7 +92,7 @@ python -c "import json;print(sorted(json.load(open('docs/art-pipeline/rig/rig-co
 От `CHARACTER` выводятся `AUDIO_KEY` (заглавными: `ROBINHOOD`) и `CLIP_PREFIX` (3–4 заглавные, не из занятых в
 `clip_manifest.py` `CHARS`: `ROB`).
 
-Значения существующих персонажей выписаны из `unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2.cpp:105-108`:
+Значения существующих персонажей взяты из `unreal/Unmatched/Config/Heroes/S08HeroesV2.json`:
 
 | Персонаж | bHero | Бюджет, uu (диапазон) | Верх фигуры / bounds, uu | Idle, с | Кадр контакта |
 |---|---|---|---|---|---|
@@ -364,7 +360,7 @@ LungeAttack 14 кадров, HitReact 10, DeathSettle 21 при 24 fps (HANDBOOK
 ## 5. Обязательно: этап 7 (импорт и подключение S08)
 
 Порядок: импорт меша, MI и клипов и приёмка клипов (7a, `references/ue-import-package.md` §4, ДС-1) → базовая линия
-`validate_registry.py` → de010/de011 `--only <Key>` → C++ и тесты → cue-table → конфиги → запись `asset-registry.json`
+`validate_registry.py` → de010/de011 `--only <Key>` → JSON-реестр и тесты → cue-table → конфиги → запись `asset-registry.json`
 (§10) → `registration_check.py --heroes <Key>` → упаковка и кадры в игре. Всё ниже обязательно для героя и помощника:
 подключение S08 входит в выход этапа 7. Логи и сырые кадры — в `$W` = `C:/tmp/<ASSET_ID>-stage7` (блок «Среда UE» в
 `references/ue-import-package.md`). Правки общих файлов пачки (этот раздел, `anim.csv`, манифест) делает один
@@ -428,29 +424,29 @@ python tools/art/material_library/ue_lock.py --step "de011 apply <Key>" -- \
 - Пока notify нет, рантайм берёт кадр контакта из `LungeContactFrame` (`S08HeroesV2.cpp:167-181`, `ContactSeconds`), и
   тайминг удара не ломается. Тест Contact при этом всё равно падает, поэтому шаг обязателен.
 
-### 5.2 C++: таблица героев и автотесты
+### 5.2 Реестр игровых фигур
 
-| № | Файл:строка | Что добавить (по образцу) | Проверка |
-|---|---|---|---|
-| Р7-3 | `unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2.cpp:104-109` (`Specs()`) | `{TEXT("<FighterName>"), TEXT("<Key>"), TEXT("<Stage>"), <bHero>, <BudgetUU>f, <MinUU>f, <MaxUU>f, <FigureTopUU>f, <BoundsTopUU>f, <IdleSeconds>f, <ContactFrame>},` — все 11 полей `FHeroSpec` (`S08HeroesV2.h:99-119`); `FigureTopUU` и `BoundsTopUU` — измеренные в UE после импорта (`ue-import-report.json` / отчёт look-dev), не прогноз | тесты 5.3 |
-| Р7-4 | `unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2Tests.cpp:111` (на 2026-10-14 — `TestEqual("seven heroes", Specs().Num(), 7);`) | `TestEqual("eight heroes", Specs().Num(), 8);` (число = новое число строк) | `HeroesV2.Mapping` |
-| Р7-4 | там же `:102` (цикл имён Mapping) | `TEXT("<FighterName>")` в список `{TEXT("King Arthur"), …}` | `HeroesV2.Mapping` |
-| Р7-4 | там же `:199` (цикл отношения помощник/герой) | только для помощника: `TEXT("<FighterName>")` в `{TEXT("Merlin"), TEXT("Harpies")}`. Правило 0,78 ± 0,06 (HANDBOOK §2.10) иначе для нового помощника не проверяется | `HeroesV2.Scale` |
-| Р7-4 | там же `:514-515` (`WantMs`) | `{TEXT("<Key>"), <ContactFrame> × 1000 / 24 f}` (к.7 → `291.667f`, к.8 → `333.333f`) | `HeroesV2.Contact` |
-| Р7-4 | там же `:108` (`FS08HeroesV2MappingTest`) и `:490` (`FS08HeroesV2ActorTest`) — `Sinbad` как незнакомый герой | только если `<FighterName>` = `Sinbad` (или другое имя из `grep -in '"<FighterName>"' …/S08/*Tests.cpp`, раздел 0): заменить имя-образец в обоих местах на `Unknown Fighter` (решение скилла: имени нет в ростере и в `scraped-data/api/heroes`) | `HeroesV2.Mapping`, `HeroesV2.Actor` |
-| Р7-4 | там же `:721-722` (`WantSeconds`) | `{TEXT("<Key>"), 0.5f}` для героя, `0.4f` для помощника (`S08HeroesV2.h:202-203`) | `HeroesV2.Dissolve` |
-| Р7-5 | `unreal/Unmatched/Source/Unmatched/S08/S08AudioBank.cpp:54-60` (`CharacterKey`) | `if (Name.Contains(TEXT("<подстрока имени>"), ESearchCase::IgnoreCase)) return TEXT("<AUDIO_KEY>");`. Правило подстрочное: имя с «harp», «arthur», «merlin», «medusa» перехватит чужой ключ. Новую строку ставить выше пересекающейся | `Unmatched.S08.Audio` |
-| Р7-5 | там же `:62-68` (`HitType`) | `if (Key == TEXT("<AUDIO_KEY>")) return TEXT("<HIT_TYPE>");`. Без строки тип BLUNT: удар звучит `CMB-HIT-BLUNT`, а выпад молчит, потому что банка `CMB-LUNGE-BLUNT` нет (`S08FlowGameModeAudio.cpp:526-527`). Слот `hit_type` обязателен по `docs/game-design/audio/02-audio-design.md` §8.1 | `Unmatched.S08.Audio` |
-| Р7-5 | `unreal/Unmatched/Source/Unmatched/S08/S08AudioTests.cpp:47-51` | `TestEqual("<имя> key", S08AudioBank::CharacterKey(TEXT("<FighterName>")), FString(TEXT("<AUDIO_KEY>")));` и такой же для `HitType`. Тест `:49` берёт `"Robin Hood"` как незнакомого героя: если новый персонаж — Robin Hood, заменить имя в этом тесте | `Unmatched.S08.Audio` |
+Добавь объект в массив `fighters` файла `unreal/Unmatched/Config/Heroes/S08HeroesV2.json` (`schemaVersion: 1`).
+`Specs()` загружает файл один раз на процесс и использует встроенный реестр при ошибке чтения или валидации.
 
-`S08FlowGameModeFigures.cpp` своей таблицы не держит: `-BenchClipPoseFighter=<Key>` разрешается по `Specs()`
-(`S08FlowGameModeFigures.cpp:84-92`). Блок `heroMaterials` профилей света (`S08BoardArt.cpp:171-172`) и
-`S08AbilityFx::HeroKeyOfName` (`S08AbilityFx.cpp:51-56`) тоже читают `Specs()`.
+| № | Поля | Откуда |
+|---|---|---|
+| Р7-3 | `fighterName`, `key`, `stage`, `isHero` | Серверное имя, KEY, папка look-dev и роль из заявки. Для помощника `isHero: false`. |
+| Р7-3 | `budgetUU`, `budgetMinUU`, `budgetMaxUU` | FIGURE_HEIGHT_M и FIGURE_HEIGHT_RANGE_M в сантиметрах Unreal. |
+| Р7-3 | `figureTopUU`, `boundsTopUU` | Верх фигуры без оружия и верх bounds скелетного меша. Возьми фактические замеры UE из отчёта импорта. |
+| Р7-3 | `idleSeconds`, `lungeContactFrame` | Длительность Idle в секундах и кадр контакта LungeAttack при 24 fps. Дробную длительность запиши числом, например `2.3333333333333335`. |
+| Р7-3 | `showcaseMeshPath` | Путь к статическому мешу витрины в формате `/Game/…/Asset.Asset`. Поле пропускается у существующих фигур без витрины. |
+| Р7-4 | `Unmatched.S08.HeroesV2` | Тесты перебирают весь реестр. Они проверяют ассеты, масштаб, клипы и кадр контакта каждой фигуры. |
+| Р7-5 | `audioKey`, `hitType` | AUDIO_KEY и HIT_TYPE из заявки. Валидатор проверяет, что для типа есть банки `CMB-LUNGE-*` и `CMB-HIT-*`. |
+
+`fighterName`, `key` и `audioKey` уникальны без учёта регистра. Звук сначала ищется по точному имени.
+`legacyAudioMatch` используется для прежних вариантов имени, например `Harpies 2`. Для новых записей поле можно опустить.
+`-BenchClipPoseFighter=<Key>`, эффекты способностей и `heroMaterials` продолжают обращаться к `Specs()`.
 
 ### 5.3 Сборка и автотесты
 
 ```bash
-# сборка редактора (Build.bat отдаёт 0 и при ошибке компиляции: в выводе искать "Result: Succeeded")
+# Сборка нужна, если изменился код или нет актуального бинарника. Проверь "Result: Succeeded".
 node tools/s08/build-editor.cjs UnmatchedEditor Win64 Development \
     -Project=<абсолютный путь>/unreal/Unmatched/Unmatched.uproject -WaitMutex -NoXGE -MaxParallelActions=4
 node tools/s08/run-ue-tests.cjs "Unmatched.S08" $W/ue-tests-s08.log   # весь набор (references/ue-import-package.md §5 п.4)
@@ -465,7 +461,7 @@ node tools/s08/run-ue-tests.cjs "Unmatched.S08" $W/ue-tests-s08.log   # весь
 | Scale | `:187` | `MinUU ≤ BudgetUU ≤ MaxUU` |
 | Scale | `:191` | `BoundsTopUU + 0,01 ≥ FigureTopUU` |
 | Scale | `:196` | каждый герой выше каждого помощника: сейчас новый герой выше 45 uu (Merlin), новый помощник ниже 55 uu (Medusa, Arthur) |
-| Scale | `:204` | помощник / Medusa = 0,78 ± 0,06 (после правки `:199`) |
+| Scale | `:204` | помощник / Medusa = 0,78 ± 0,06 для каждой записи помощника |
 | Assets | `:277`, `:280` | верх bounds SK = `BoundsTopUU` ± 0,5 uu; низ bounds в 0…8 uu |
 | Assets | `:310` | длины четырёх клипов ± 0,02 с; клипы на скелете меша `Rig/SK_<Key>_Skeleton` |
 | Assets | — | MI тела и подставки P1/P2 на `M_UM_Figure_v2` |
@@ -580,8 +576,7 @@ HitReact и смерти выдаёт `missing` (`cue_contract.py:342-345`). К�
 [ ] этап 7: базовая линия validate_registry до de010; de010.HEROES + de011.CAPTURE_LOOKS → de010/de011 apply
             --only <Key> (шаг 7b, под ue_lock, редактор чекаута закрыт; MVP не пересохранены);
             grep имени бойца в S08/*Tests.cpp (Robin Hood :49, Sinbad :108/:490 → Unknown Fighter);
-            Specs() (11 полей) + S08HeroesV2Tests (счётчик, имена, ratio, WantMs, WantSeconds);
-            S08AudioBank CharacterKey/HitType + S08AudioTests; сборка + HeroesV2/Audio PASS;
+            S08HeroesV2.json (Р7-3…Р7-5), включая audioKey/hitType; новый процесс редактора и HeroesV2/Audio PASS;
             cue-table CUE-011/013 → validate-table PASS, pytest PASS; DefaultGame.ini ×3; S08FighterNames.json;
             asset-registry.json (§10, registry_writer.py entry); registration_check.py --heroes <Key> → код 0
             (в т. ч. колонка card: блок STAGE7A заявки); 03-asset-registry.csv (registry_writer.py rows); git add -f; варианты фикстуры Р7-11 → -Bench обеих досок (--fixture),

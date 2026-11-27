@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Полнота регистрации героя в коде и конфигах (RB-04): одна таблица «герой × место регистрации», код 1 при пропуске.
 
-    python tools/art/registration_check.py                       # каждый герой Specs() (S08HeroesV2.cpp)
+    python tools/art/registration_check.py                       # каждая фигура из S08HeroesV2.json
     python tools/art/registration_check.py --heroes Angel,Achilles [--json] [--repo <checkout>]
 
 Зачем: пропуск строки регистрации не падает, а тихо откатывает героя — legacy-фигура (нет Specs), молчащий выпад
@@ -10,9 +10,9 @@
 INI, JSON, Python через ast — модули не импортируются), ничего не меняет и не запускает UE.
 
 Пункты (колонки):
-  specs     строка Specs() в S08HeroesV2.cpp (FighterName, Key, Stage, …)
-  audio     S08AudioBank: CharacterKey(FighterName) = AUDIO_KEY (порядок подстрок), явная строка HitType,
-            банки CMB-LUNGE-<тип> и CMB-HIT-<тип> в S08AudioBankData.inl, тип = HIT_TYPE заявки
+  specs     запись в S08HeroesV2.json (fighterName, key, stage, …)
+  audio     audioKey и hitType из S08HeroesV2.json, сверка с заявкой и банками CMB-LUNGE-<тип> и CMB-HIT-<тип>
+            в S08AudioBankData.inl
   cue       cue-table.json CUE-011 / CUE-013 clip.sequence_by_fighter[<Key>] = AM_<Key>_HitReact / _DeathSettle,
             .uasset в Content
   cook      DefaultGame.ini +DirectoriesToAlwaysCook для /Game/PipelineCandidates/<Key>/{<Stage>,Rig,H2Anim}
@@ -39,7 +39,7 @@ INI, JSON, Python через ast — модули не импортируютс�
 
 Персонаж (CHARACTER), ASSET_ID, AUDIO_KEY, HIT_TYPE и слаги берутся из заявки art/pipeline-candidates/*/asset-card.yaml
 (поле KEY), иначе из спеки de010 и clip_review_sheet (у MVP заявок нет); AUDIO_KEY по умолчанию — CHARACTER
-заглавными. Код выхода: 0 — всё PASS/SKIP, 1 — есть FAIL, 2 — ошибка входа (нет файла Specs и т. п.).
+заглавными. Код выхода: 0 — всё PASS/SKIP, 1 — есть FAIL, 2 — ошибка входа (нет файла реестра и т. п.).
 Запуск: шаг 7b скилла (после регистрации, до упаковки) и перед safe-integrate.
 """
 from __future__ import annotations
@@ -76,8 +76,7 @@ MAPS = ("Marmoreal", "Sarpedon")
 UE_STATUSES = ("технически импортировано", "художественно принято")
 UE_STAGES = ("ue-editor-import", "ue-editor-frames", "live-packaged-probe")
 PATHS = {
-    "specs": "unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2.cpp",
-    "audio": "unreal/Unmatched/Source/Unmatched/S08/S08AudioBank.cpp",
+    "specs": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
     "audio_data": "unreal/Unmatched/Source/Unmatched/S08/S08AudioBankData.inl",
     "cue": "docs/unreal/contracts/cue-dispatcher/cue-table.json",
     "ini": "unreal/Unmatched/Config/DefaultGame.ini",
@@ -154,67 +153,60 @@ def module_constants(text: str, names) -> dict:
     return env
 
 
-def _strip_cpp_comments(text: str) -> str:
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    return re.sub(r"//[^\n]*", "", text)
-
-
-def _cpp_number(expr: str) -> float:
-    expr = re.sub(r"(\d(?:\.\d*)?(?:[eE][-+]?\d+)?)[fF]\b", r"\1", expr.strip())
-    return float(_literal(ast.parse(expr, mode="eval").body, {}))
-
-
-_SPEC_RE = re.compile(
-    r"\{\s*TEXT\(\"([^\"]*)\"\)\s*,\s*TEXT\(\"([^\"]*)\"\)\s*,\s*TEXT\(\"([^\"]*)\"\)\s*,\s*(true|false)\s*,"
-    r"\s*([^,{}]+),\s*([^,{}]+),\s*([^,{}]+),\s*([^,{}]+),\s*([^,{}]+),\s*([^,{}]+),\s*(\d+)\s*\}")
-
-
-def parse_specs(text: str) -> list[dict]:
-    """Строки таблицы Specs() (S08HeroesV2.cpp): 11 полей FHeroSpec."""
-    m = re.search(r"Specs\(\)\s*\{(.*?)return\s+Table\s*;", text, re.S)
-    if not m:
-        raise InputError("S08HeroesV2.cpp: не найдена таблица Specs() (… return Table;)")
-    out = []
-    for g in _SPEC_RE.findall(_strip_cpp_comments(m.group(1))):
-        out.append({"fighter": g[0], "key": g[1], "stage": g[2], "hero": g[3] == "true",
-                    "budget_uu": _cpp_number(g[4]), "min_uu": _cpp_number(g[5]), "max_uu": _cpp_number(g[6]),
-                    "figure_top_uu": _cpp_number(g[7]), "bounds_top_uu": _cpp_number(g[8]),
-                    "idle_s": _cpp_number(g[9]), "contact_frame": int(g[10])})
-    if not out:
-        raise InputError("S08HeroesV2.cpp: в Specs() нет ни одной строки FHeroSpec")
-    return out
-
-
-def _cpp_function_body(text: str, name: str) -> str:
-    m = re.search(re.escape(name) + r"\s*\([^)]*\)\s*(?:const\s*)?\{", text)
-    if not m:
-        return ""
-    depth, i = 1, m.end()
-    while i < len(text) and depth:
-        depth += {"{": 1, "}": -1}.get(text[i], 0)
-        i += 1
-    return text[m.end():i - 1]
-
-
-def parse_audio(text: str) -> dict:
-    """CharacterKey: [(подстрока, без учёта регистра, ключ)] по порядку; HitType: {ключ: тип} и тип по умолчанию."""
-    ck = _strip_cpp_comments(_cpp_function_body(text, "S08AudioBank::CharacterKey"))
-    ht = _strip_cpp_comments(_cpp_function_body(text, "S08AudioBank::HitType"))
-    rules = [(n, bool(ic), k) for n, ic, k in re.findall(
-        r"Name\.Contains\(\s*TEXT\(\"([^\"]*)\"\)\s*(,\s*ESearchCase::IgnoreCase)?\s*\)\s*\)\s*return\s+TEXT\(\"([^\"]*)\"\)",
-        ck)]
-    hit = dict(re.findall(r"Key\s*==\s*TEXT\(\"([^\"]*)\"\)\s*\)\s*return\s+TEXT\(\"([^\"]*)\"\)", ht))
-    plain = re.findall(r"(?:^|;|\})\s*return\s+TEXT\(\"([^\"]*)\"\)\s*;", ht)
-    return {"rules": rules, "hit": hit, "hit_default": plain[-1] if plain else None}
-
-
-def character_key(rules: list, fighter: str) -> tuple[str, str | None]:
-    """Эмуляция S08AudioBank::CharacterKey: первая подходящая подстрока → (ключ, подстрока); нет — ("", None)."""
-    for needle, ignore_case, key in rules:
-        hay, nd = (fighter.lower(), needle.lower()) if ignore_case else (fighter, needle)
-        if nd in hay:
-            return key, needle
-    return "", None
+def parse_specs(data) -> list[dict]:
+    """Reads registry v1; reject an invalid roster as a whole, like Unreal."""
+    if not isinstance(data, dict) or type(data.get("schemaVersion")) not in (int, float) or data["schemaVersion"] != 1:
+        raise InputError(f"{PATHS['specs']}: ожидается schemaVersion 1")
+    fighters = data.get("fighters")
+    if not isinstance(fighters, list) or not fighters:
+        raise InputError(f"{PATHS['specs']}: fighters должен быть непустым массивом")
+    text_fields = {"fighterName": "fighter", "key": "key", "stage": "stage", "audioKey": "audio_key",
+                   "hitType": "hit_type"}
+    optional_fields = {"legacyAudioMatch": "legacy_audio_match", "showcaseMeshPath": "showcase_mesh_path"}
+    numbers = {"budgetUU": "budget_uu", "budgetMinUU": "min_uu", "budgetMaxUU": "max_uu",
+               "figureTopUU": "figure_top_uu", "boundsTopUU": "bounds_top_uu", "idleSeconds": "idle_s"}
+    unique_fields = {key: set() for key in ("fighter", "key", "audio_key")}
+    specs = []
+    for index, fighter in enumerate(fighters):
+        prefix = f"{PATHS['specs']}: fighters[{index}]"
+        if not isinstance(fighter, dict):
+            raise InputError(f"{prefix}: ожидается объект")
+        row = {}
+        for field, key in {**text_fields, **optional_fields}.items():
+            if field in optional_fields and field not in fighter:
+                continue
+            value = fighter.get(field)
+            if not isinstance(value, str) or not value or value != value.strip():
+                raise InputError(f"{prefix}: {field} должен быть непустой строкой без пробелов по краям")
+            row[key] = value
+        for token in ("key", "stage", "audio_key"):
+            if not re.fullmatch(r"[A-Za-z0-9_]+", row[token]):
+                raise InputError(f"{prefix}: {token} допускает только латиницу, цифры и подчёркивания")
+        row["audio_key"] = row["audio_key"].upper()
+        row["hit_type"] = row["hit_type"].upper()
+        if row["hit_type"] not in {"BLADE", "CLAW", "ARROW", "MAGIC", "BLUNT"}:
+            raise InputError(f"{prefix}: неизвестный hitType")
+        if type(fighter.get("isHero")) is not bool:
+            raise InputError(f"{prefix}: isHero должен быть логическим значением")
+        row["hero"] = fighter["isHero"]
+        for field, key in numbers.items():
+            value = fighter.get(field)
+            if type(value) not in (int, float) or not 0.0 < value <= 3.4028234663852886e38:
+                raise InputError(f"{prefix}: {field} должен быть положительным конечным числом")
+            row[key] = value
+        if not row["min_uu"] <= row["budget_uu"] <= row["max_uu"]:
+            raise InputError(f"{prefix}: budgetUU должен быть в диапазоне budgetMinUU..budgetMaxUU")
+        frame = fighter.get("lungeContactFrame")
+        if type(frame) not in (int, float) or not 1 <= frame < 14 or frame != int(frame):
+            raise InputError(f"{prefix}: lungeContactFrame должен быть целым кадром внутри LungeAttack")
+        row["contact_frame"] = int(frame)
+        for key, seen in unique_fields.items():
+            value = row[key].casefold()
+            if value in seen:
+                raise InputError(f"{prefix}: повтор {key} {row[key]!r}")
+            seen.add(value)
+        specs.append(row)
+    return specs
 
 
 def parse_cook_dirs(ini_text: str) -> list[str]:
@@ -384,42 +376,28 @@ def _verdict(fails: list, ok_msgs=None) -> dict:
 
 def check_specs(ident, spec_row) -> dict:
     if spec_row is None:
-        return _res("FAIL", [f"нет строки Specs() с Key {ident['key']!r} ({PATHS['specs']}, Р7-3): в игре legacy-фигура"])
+        return _res("FAIL", [f"нет записи реестра с key {ident['key']!r} ({PATHS['specs']}, Р7-3): в игре legacy-фигура"])
     f = []
-    if not spec_row["min_uu"] <= spec_row["budget_uu"] <= spec_row["max_uu"]:
-        f.append(f"MinUU ≤ BudgetUU ≤ MaxUU нарушено: {spec_row['min_uu']} / {spec_row['budget_uu']} / {spec_row['max_uu']}")
     if spec_row["bounds_top_uu"] + 0.01 < spec_row["figure_top_uu"]:
         f.append(f"BoundsTopUU {spec_row['bounds_top_uu']} ниже FigureTopUU {spec_row['figure_top_uu']}")
     return _verdict(f, [f"{spec_row['fighter']!r} {spec_row['stage']}, Idle {spec_row['idle_s']:.4g} с, "
                         f"контакт к.{spec_row['contact_frame']}"])
 
 
-def check_audio(repo: Repo, ident) -> dict:
-    text = repo.text("audio")
-    if text is None:
-        return _res("FAIL", [f"нет {PATHS['audio']}"])
-    a = parse_audio(text)
-    banks = set(re.findall(r"S08_AUDIO_BANK\(\s*TEXT\(\"([^\"]+)\"\)", repo.text("audio_data") or ""))
-    fighter, want = ident["fighter"], ident["audio_key"]
-    if not fighter:
-        return _res("FAIL", ["нет имени бойца (ни Specs(), ни FIGHTER_NAME заявки) — CharacterKey не проверить"])
-    got, needle = character_key(a["rules"], fighter)
-    f = []
-    if not got:
-        f.append(f"CharacterKey({fighter!r}) = \"\" — нет строки Name.Contains (Р7-5): звук героя пуст")
-    elif want and got != want:
-        f.append(f"CharacterKey({fighter!r}) = {got!r} (подстрока {needle!r} стоит выше), ожидается {want!r}")
-    key = got or want
-    typ = a["hit"].get(key) if key else None
-    if typ is None:
-        f.append(f"HitType({key!r}): нет явной строки, по умолчанию {a['hit_default']!r} (Р7-5)")
-        typ = a["hit_default"]
-    if ident["hit_type"] and typ != ident["hit_type"]:
-        f.append(f"HitType({key!r}) = {typ!r}, в заявке HIT_TYPE {ident['hit_type']!r}")
-    for bank in (f"CMB-LUNGE-{typ}", f"CMB-HIT-{typ}"):
+def check_audio(repo: Repo, ident, spec_row) -> dict:
+    if spec_row is None:
+        return _res("FAIL", ["нет записи в реестре фигур (Р7-3, Р7-5)"])
+    banks = set(re.findall(r'S08_AUDIO_BANK\(\s*TEXT\("([^"]+)"\)', repo.text("audio_data") or ""))
+    key, kind = spec_row["audio_key"], spec_row["hit_type"]
+    fails = []
+    if ident["audio_key"] and key != ident["audio_key"]:
+        fails.append(f"audioKey {key!r}, ожидается {ident['audio_key']!r}")
+    if ident["hit_type"] and kind != ident["hit_type"]:
+        fails.append(f"hitType {kind!r}, в заявке HIT_TYPE {ident['hit_type']!r}")
+    for bank in (f"CMB-LUNGE-{kind}", f"CMB-HIT-{kind}"):
         if bank not in banks:
-            f.append(f"банка {bank} нет в S08AudioBankData.inl: " + ("выпад молчит" if "LUNGE" in bank else "удар молчит"))
-    return _verdict(f, [f"{fighter!r} → {got}, удар {typ}"])
+            fails.append(f"банка {bank} нет в S08AudioBankData.inl: " + ("выпад молчит" if "LUNGE" in bank else "удар молчит"))
+    return _verdict(fails, [f"{ident['fighter']!r} → {key}, удар {kind}"])
 
 
 def _find_cue(table, cue_id):
@@ -752,10 +730,10 @@ def check_card(repo: Repo, ident) -> dict:
 # ------------------------------------------------------------------------------------------------------ сборка
 def check_all(repo_root: Path, heroes: list[str] | None = None) -> dict:
     repo = Repo(repo_root)
-    spec_text = repo.text("specs")
-    if spec_text is None:
+    registry = repo.json("specs")
+    if registry is None:
         raise InputError(f"нет {PATHS['specs']} в {repo.root}")
-    specs = parse_specs(spec_text)
+    specs = parse_specs(registry)
     by_key = {s["key"]: s for s in specs}
     keys = heroes or [s["key"] for s in specs]
     consts = {"de010": repo.consts("de010", {"HEROES"}), "de011": repo.consts("de011", {"CAPTURE_LOOKS"}),
@@ -765,7 +743,7 @@ def check_all(repo_root: Path, heroes: list[str] | None = None) -> dict:
     for key in keys:
         row = by_key.get(key)
         ident = identity(repo, key, row, consts)
-        res = {"specs": check_specs(ident, row), "audio": check_audio(repo, ident), "cue": check_cue(repo, ident),
+        res = {"specs": check_specs(ident, row), "audio": check_audio(repo, ident, row), "cue": check_cue(repo, ident),
                "cook": check_cook(repo, ident), "names": check_names(repo, ident),
                "de010": check_de010(repo, ident, row, consts), "de011": check_de011(ident, consts),
                "manifest": check_manifest(repo, ident, consts), "sheet": check_sheet(repo, ident, row, consts),

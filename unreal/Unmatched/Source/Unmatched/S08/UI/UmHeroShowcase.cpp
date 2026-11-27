@@ -54,7 +54,7 @@ FString FighterForSlug(FName Slug, const FString& Fallback) {
   const FString Want = Slug.ToString().ToLower();
   if (!Want.IsEmpty()) {
     for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
-      if (FString(Spec.FighterName).ToLower().Replace(TEXT(" "), TEXT("-")) == Want) return Spec.FighterName;
+      if (Spec.FighterName.ToLower().Replace(TEXT(" "), TEXT("-")) == Want) return Spec.FighterName;
     }
   }
   return Fallback;
@@ -69,20 +69,11 @@ float PushFov(float BaseFov, double Seconds) {
 }
 bool HiPolyRequested() { return !FParse::Param(FCommandLine::Get(), V2FlagName); }
 FString HiPolyPath(const TCHAR* Key) {
-  // the H2 Tripo sources of the in-game H2LD figures, repaired and baked with the game look (06-HIPOLY-LOOKDEV.md,
-  // tools/art/showcase/hp_lookdev_bake.py + import_hipoly_lookdev.py)
-  // King Arthur: the regenerated H2 4f059621 (side in the LEFT slot, no phantoms; 2026-10-16) with its own Tripo 8K
-  // materials - no game low-poly shares its frame, so the game maps are not baked onto it (06-HIPOLY-LOOKDEV.md)
-  const FString K(Key);
-  if (K == TEXT("KingArthur")) {
-    return TEXT("/Game/PipelineCandidates/KingArthur/HP2/king-arthur-h2-tripo-4f059621-tex8k-pbr-clean.king-arthur-h2-tripo-4f059621-tex8k-pbr-clean");
+  if (!Key) return FString();
+  for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
+    if (Spec.Key == Key) return Spec.ShowcaseMeshPath;
   }
-  // Bruce Lee (wave A 2026-10-21, stage 7b): the cleaned H2 Tripo 14235c8d source with its own Tripo 8K materials (HP2)
-  if (K == TEXT("BruceLee")) {
-    return TEXT("/Game/PipelineCandidates/BruceLee/HP2/bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean.bruce-lee-h2-tripo-14235c8d-tex8k-pbr-clean");
-  }
-  if (K != TEXT("Medusa")) return FString();
-  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/HPLD/SM_%s_HP_Showcase.SM_%s_HP_Showcase"), Key, Key, Key);
+  return FString();
 }
 FString HiPolyMaterialPath(const TCHAR* Key, const FString& Part, ES08TeamSlot Look) {
   return FString::Printf(TEXT("/Game/PipelineCandidates/%s/HPLD/Materials/MI_%s_HP_%s_%s.MI_%s_HP_%s_%s"), Key, Key, *Part,
@@ -286,7 +277,7 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
   // default: the static high-poly source in place of the skeletal figure (rollback -S08ShowcaseV2; no source = v2)
   UStaticMesh* Hi = nullptr;
   if (Spec[Side] && UmShowcase::HiPolyRequested()) {
-    const FString HiPath = UmShowcase::HiPolyPath(Spec[Side]->Key);
+    const FString HiPath = UmShowcase::HiPolyPath(*Spec[Side]->Key);
     Hi = HiPath.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *HiPath, nullptr, LOAD_NoWarn | LOAD_Quiet);
     FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d hipoly=%s path=%s"), Side, Hi ? TEXT("1") : TEXT("missing"), *HiPath));
   }
@@ -304,7 +295,7 @@ void AUmHeroShowcase::SetHero(int32 Side, const FString& FighterName, ES08TeamSl
       int32 End = 11;
       while (End < Part.Len() && FChar::IsDigit(Part[End])) ++End;
       Part = Part.Left(End);
-      if (UMaterialInterface* Mi = LoadObject<UMaterialInterface>(nullptr, *UmShowcase::HiPolyMaterialPath(Spec[Side]->Key, Part, Look),
+      if (UMaterialInterface* Mi = LoadObject<UMaterialInterface>(nullptr, *UmShowcase::HiPolyMaterialPath(*Spec[Side]->Key, Part, Look),
                                                                   nullptr, LOAD_NoWarn | LOAD_Quiet)) {
         HiPoly[Side]->SetMaterial(I, Mi);
         ++Set;
@@ -345,7 +336,7 @@ void AUmHeroShowcase::Frame(int32 Side) {
     // measured on the live frames 2026-10-16: the imported source faces the camera at yaw 90 (180 = left profile,
     // 315 = back), so three quarters to the image right is 45 (side 0) and to the image left 135 (side 1)
     float HiYaw = Side == 0 ? HiPolyYawSide0Deg : HiPolyYawSide1Deg;
-    if (Spec[Side] && FCString::Strcmp(Spec[Side]->Key, TEXT("KingArthur")) == 0) {
+    if (Spec[Side] && Spec[Side]->Key.Equals(TEXT("KingArthur"), ESearchCase::CaseSensitive)) {
       const float Live = (Side == 0 ? CVarArthurYaw0 : CVarArthurYaw1).GetValueOnGameThread();
       HiYaw = Live >= 0.0f ? Live : (Side == 0 ? ArthurYawSide0Deg : ArthurYawSide1Deg);
     }
@@ -422,7 +413,7 @@ void AUmHeroShowcase::Tick(float DeltaSeconds) {
 }
 
 UTextureRenderTarget2D* AUmHeroShowcase::GetTarget(int32 Side) const { return Side >= 0 && Side < 2 ? Target[Side].Get() : nullptr; }
-FString AUmHeroShowcase::GetHeroKey(int32 Side) const { return Side >= 0 && Side < 2 && Spec[Side] ? FString(Spec[Side]->Key) : FString(); }
+FString AUmHeroShowcase::GetHeroKey(int32 Side) const { return Side >= 0 && Side < 2 && Spec[Side] ? Spec[Side]->Key : FString(); }
 bool AUmHeroShowcase::HasFigure(int32 Side) const { return Side >= 0 && Side < 2 && Spec[Side] != nullptr; }
 const TCHAR* AUmHeroShowcase::GetClipName(int32 Side) const {
   return Side >= 0 && Side < 2 ? S08HeroesV2::ClipName(Clip[Side]) : TEXT("None");
@@ -430,6 +421,6 @@ const TCHAR* AUmHeroShowcase::GetClipName(int32 Side) const {
 
 void AUmHeroShowcase::TraceSide(int32 Side) const {
   FS08Trace::Write(FString::Printf(TEXT("SHOWCASE side=%d hero=%s look=%s clip=%s rt=%dx%d active=%d"), Side,
-                                   Spec[Side] ? Spec[Side]->Key : TEXT("none"), S08TeamSlotName(SideLook[Side]),
+                                   Spec[Side] ? *Spec[Side]->Key : TEXT("none"), S08TeamSlotName(SideLook[Side]),
                                    S08HeroesV2::ClipName(Clip[Side]), UmShowcase::TargetW, UmShowcase::TargetH, bActive ? 1 : 0));
 }

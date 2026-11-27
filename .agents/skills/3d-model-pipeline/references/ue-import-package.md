@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | Вход | принятый H2LD-набор этапа 3 (карточка этапа 4 с вердиктом `pass`), 4 клипа этапа 6 авторены и прошли валидаторы (`validate_clip`, `clip_contact_check`, `clip_manifest.py check`), звуки и FX этапа 6. Карточки клипов `pass` — не вход, а выход 7a: приёмке клипа нужен UE-импорт (ДС-1, §4.5) |
-| Выход | ассеты в `/Game/PipelineCandidates/<Key>/{<Stage>,Rig,H2Anim}`, 4 карточки клипов `pass` (7a), правки C++ и конфигов из регистрации, кадры `-Bench` обеих досок, строки реестров, evidence |
+| Выход | ассеты в `/Game/PipelineCandidates/<Key>/{<Stage>,Rig,H2Anim}`, 4 карточки клипов `pass` (7a), конфиги регистрации, кадры `-Bench` обеих досок, строки реестров, evidence |
 | Критерий выхода | `ue-import-report.json` → `technically_imported` и все checks passed; 4 карточки клипов `pass` (§4.5); `registration_check.py` PASS; автотесты `Unmatched.S08` PASS (в том числе `HeroesV2.Contact` и `HeroesV2.Dissolve`); кадры `-Bench` Marmoreal и Sarpedon открыты и осмотрены; трассы без отката; реестры обновлены |
 | Исполнитель | запускающий агент; слоты редакторов 7a поднимает и закрывает оркестратор, свой слот на героя (§1 п.1, ДС-3a) |
 
@@ -50,7 +50,7 @@ README evidence их не записывать. Отступлениями от 
 | 7.3 | импортировать: скелет, меш, клипы, замеры, сверка | §4.1–4.2 | 7a |
 | 7.4 | look-dev съёмка в редакторе | §4.3 | 7a |
 | 7.4a | UE-кадры клипов и приёмка 4 клипов (шаг 7a.2 SKILL.md, ДС-1) | §4.5 | 7a |
-| 7.5 | подключить S08: de010/de011, C++, сборка, автотесты | §5 | 7b |
+| 7.5 | подключить S08: de010/de011, JSON-реестр, автотесты | §5 | 7b |
 | 7.6 | упаковать один раз | §6.1 | 7b |
 | 7.7 | снять кадры `-Bench` обеих досок, осмотреть, проверить трассы | §6.2–6.4 | 7b |
 | 7.8 | обновить реестры и evidence, закоммитить, интегрировать | §7 | 7b |
@@ -158,21 +158,19 @@ netstat -ano | grep ":$((8123 + <N>)) .*LISTEN"                    # MCP ред�
 3. **Не оборачивать** `ue_hero_lookdev.py review`, `verify` и `apply-mi`: они берут ту же блокировку сами
    (`ue_hero_lookdev.py:448`, `:733`, `:1041`). Если обернуть, команда упрётся в собственную блокировку и простоит до
    предела удержания внешней обёртки (`--max-hold`, по умолчанию 2 ч).
-4. **Шаги без редактора (7b).** Это сборка `UnmatchedEditor` (`build-editor.cjs`), автотесты (`run-ue-tests.cjs`,
+4. **Шаги без редактора (7b).** Это сборка `UnmatchedEditor` при изменении C++, автотесты (`run-ue-tests.cjs`,
    `UnrealEditor-Cmd`), `de010.py apply` и `de011.py apply` (каждый запускает свой `UnrealEditor-Cmd` проекта своего
    checkout: `de010.py:42-43`, `:195-210` `run_editor`; `de011.py` — тот же раннер) и кук упаковки. Условия:
    - на этом checkout нет GUI-редактора: `UnrealEditor-Cmd` рядом с ним запрещён (HANDBOOK §0.1);
-   - ни один `UnrealEditor.exe` движка не держит сессию Live Coding. Иначе сборка `UnmatchedEditor` падает во **всех**
-     checkout с «Unable to build while Live Coding is active…» (`docs/unreal/UE-SESSION-DESIGN.md` F9). Игровой
-     target `Unmatched` этим мьютексом не блокируется (там же), но автотестам и de010/de011 нужна собранная
-     `UnmatchedEditor` с новой строкой `Specs()`.
+   - автотестам и de010/de011 нужен актуальный `UnmatchedEditor` с поддержкой JSON-реестра. При необходимости
+     пересборки стандартная команда UBT проверяет мьютекс Live Coding во всех checkout
+     (`docs/unreal/UE-SESSION-DESIGN.md` F9). Игровой target `Unmatched` использует свой исполняемый файл.
 
    Порядок: сначала все MCP-шаги §4 (7a), затем `git add -f` новых `.uasset` и коммит (§7.3), затем шаги 7b.
    Сборка и `UnrealEditor-Cmd` пачки идут одним окном 7b на несколько героев (5–10), когда все их 7a закрыты.
    - Редактор агентский (редактор пачки или брошенный, п.1) — оркестратор закрывает его по п.1 (0 dirty-пакетов) и
      выполняет 7b.
-   - Открыт интерактивный редактор (п.1, «Чужой редактор») — это гейт стопа SKILL.md §5 п.7. Worktree его не обходит: сборка `UnmatchedEditor`
-     в worktree упирается в тот же мьютекс Live Coding, без неё автотесты проверяют старую таблицу `Specs()`, а
+   - Открыт интерактивный редактор того же checkout (п.1, «Чужой редактор») — это гейт стопа SKILL.md §5 п.7.
      `tools/git/safe-integrate.sh` при изменениях в `unreal/` отказывает, пока запущен UnrealEditor главного checkout
      (`safe-integrate.sh:52-57`, «UE/UBT processes of the main checkout are running»). Агент сохраняет и коммитит
      результат 7a и отдаёт пользователю пакет: «Закройте редактор (или разрешите агенту закрыть его при 0
@@ -560,7 +558,7 @@ python tools/tripo-pipeline/anim/h2anim_ue.py sheet $S    # лист из сня
 даёт: фигура стоит, а трасса пишет `clips=N/4` (`:911`) и `ARTPREVIEW anim fighter=<id> clip=… missing=1` (`:934`).
 Поэтому чек-лист требует `clips=4/4`.
 
-Правки без сборки C++ — CUE-таблица, `DefaultGame.ini`, `S08FighterNames.json`, варианты фикстур (Р7-11), `git add -f` —
+Правки без сборки C++ — `S08HeroesV2.json`, CUE-таблица, `DefaultGame.ini`, `S08FighterNames.json`, варианты фикстур (Р7-11), `git add -f` —
 можно сделать ещё в 7a (SKILL.md, 7a п.3). Всё остальное в разделе — подэтап 7b (§1 п.4).
 
 1. **Строки этапа 7 из `references/new-character-registration.md`** (§5 там) — все, с их проверками:
@@ -570,8 +568,7 @@ python tools/tripo-pipeline/anim/h2anim_ue.py sheet $S    # лист из сня
      героев списка (пилот: 12 файлов MVP, ERROR `validate_registry` 1 → 5; F157, RC-14; откат — §7.3). Мастер `M_UM_Figure_v2`
      пересохраняется только при новом графе (`tools/art/de010/master-builds.json`). Порядок: после импорта клипов и MI
      тела (§4);
-   - таблица `Specs()` и автотесты `S08HeroesV2Tests.cpp` (счётчик «seven heroes» `:111` на 2026-10-14, имена,
-     отношение помощник/герой, `WantMs`, `WantSeconds`), `S08AudioBank` и его тесты (Р7-3…Р7-5);
+   - запись в `Config/Heroes/S08HeroesV2.json` с данными фигуры, звука и витрины (Р7-3…Р7-5);
    - CUE-таблица (Р7-6), три строки `+DirectoriesToAlwaysCook` (`<Key>/<Stage>`, `<Key>/Rig`, `<Key>/H2Anim` в
      `unreal/Unmatched/Config/DefaultGame.ini`; у Harpy стадия `H3LD`, анимации в `H2Anim`), `S08FighterNames.json`
      (Р7-7, Р7-8), `git add -f` (Р7-10);
@@ -584,21 +581,20 @@ python tools/tripo-pipeline/anim/h2anim_ue.py sheet $S    # лист из сня
      python tools/art/registration_check.py --heroes <Key>     # код 0 — все пункты PASS/SKIP, 1 — пропуск, 2 — ошибка входа
      ```
 
-     Он ловит тихие откаты, которых не видят автотесты: нет строки `Specs()` (legacy-фигура), `HitType` по умолчанию
-     BLUNT (выпад молчит), нет ключа CUE-011/013, нет строк cook, пропуски de010/de011, манифеста, листа, контракта рига,
+     Он ловит тихие откаты, которых не видят автотесты: нет записи реестра (legacy-фигура), нет банка выпада для `hitType`, нет ключа CUE-011/013, нет строк cook, пропуски de010/de011, манифеста, листа, контракта рига,
      вариантов bench и записи реестра.
-2. **Строка `Specs()` — все 11 полей `FHeroSpec`** (`unreal/Unmatched/Source/Unmatched/S08/S08HeroesV2.h:99-119`):
+2. **Поля фигуры в `S08HeroesV2.json`** (звук и витрина — в §5.2 регистрации):
 
    | Поле | Откуда |
    |---|---|
-   | `FighterName` | FIGHTER_NAME заявки (`Find()` сравнивает без учёта регистра; «Harpies» — имя бойца, `Harpy` — ключ) |
-   | `Key`, `Stage` | KEY, стадия UE_NAMES |
-   | `bHero` | GAME_ROLE: hero → `true`, sidekick → `false`. От него зависят растворение 0,5/0,4 с (`S08HeroesV2.h:202-204`) и автотест «герой выше помощника» (HANDBOOK §2.10, отношение помощник/герой) |
-   | `BudgetUU`, `BudgetMinUU`, `BudgetMaxUU` | FIGURE_HEIGHT_M × 100 и FIGURE_HEIGHT_RANGE_M × 100 |
-   | `FigureTopUU` | верх фигуры без оружия, измеренный в UE (`figure_height_as_profile` / `skeletal_top_as_build` отчёта ue-import) |
-   | `BoundsTopUU` | верх bounds меша с оружием (тот же отчёт) |
-   | `IdleSeconds` | IDLE_SECONDS заявки = длина `AM_<Key>_Idle` |
-   | `LungeContactFrame` | LUNGE_CONTACT_FRAME заявки = кадр контакта спеки h2anim |
+   | `fighterName` | FIGHTER_NAME заявки (`Find()` сравнивает без учёта регистра; «Harpies» — имя бойца, `Harpy` — ключ) |
+   | `key`, `stage` | KEY, стадия UE_NAMES |
+   | `isHero` | GAME_ROLE: hero → `true`, sidekick → `false`. От него зависят растворение 0,5/0,4 с (`S08HeroesV2.h:202-204`) и автотест «герой выше помощника» (HANDBOOK §2.10, отношение помощник/герой) |
+   | `budgetUU`, `budgetMinUU`, `budgetMaxUU` | FIGURE_HEIGHT_M × 100 и FIGURE_HEIGHT_RANGE_M × 100 |
+   | `figureTopUU` | верх фигуры без оружия, измеренный в UE (`figure_height_as_profile` / `skeletal_top_as_build` отчёта ue-import) |
+   | `boundsTopUU` | верх bounds меша с оружием (тот же отчёт) |
+   | `idleSeconds` | IDLE_SECONDS заявки = длина `AM_<Key>_Idle` |
+   | `lungeContactFrame` | LUNGE_CONTACT_FRAME заявки = кадр контакта спеки h2anim |
 
    `FigureScale = BudgetUU / FigureTopUU` зажат в [0,5; 2] (`S08HeroesV2.cpp:121-124`). Автотест требует, чтобы верх
    фигуры попадал в бюджет с точностью 1 % (HANDBOOK §2.10).
@@ -612,9 +608,10 @@ python tools/tripo-pipeline/anim/h2anim_ue.py sheet $S    # лист из сня
    повторить (§4.4 п.4). Для кадров редактора в 7a notify можно поставить задачей живого редактора
    (`references/animation-vfx-sfx.md`, раздел «Notify `Contact` для нового героя»); шаг `de010.py apply` в 7b это не
    отменяет.
-4. **Сборка и автотесты:**
+4. **Автотесты** (используй актуальный бинарник `UnmatchedEditor`):
 
    ```bash
+   # Если изменился C++ или ещё нет актуального бинарника:
    node tools/s08/build-editor.cjs UnmatchedEditor Win64 Development \
        -Project="$ROOT/unreal/Unmatched/Unmatched.uproject" -WaitMutex -NoXGE -MaxParallelActions=4
    #   EXIT=0 ничего не доказывает: в выводе искать "Result: Succeeded", нет "Result: Failed" (HANDBOOK §4.7).
@@ -625,9 +622,8 @@ python tools/tripo-pipeline/anim/h2anim_ue.py sheet $S    # лист из сня
    python tools/s08/cue_contract/cue_contract.py validate-table      # если регистрация меняла cue-table.json
    ```
 
-   `$ROOT` — корень текущего checkout (§1): в worktree это worktree, а не главный checkout. C++ изменился, поэтому
-   UE-тесты обязательны и в лёгком режиме (AGENTS.md «Iteration speed»). Прогоняется весь набор `Unmatched.S08`, а не
-   только `HeroesV2`: новый боец меняет и другие наборы (ArtLook, Audio, bench-фикстуры).
+   `$ROOT` — корень текущего checkout (§1). Прогоняется весь набор `Unmatched.S08` с проверками фигур, ArtLook,
+   Audio и bench-фикстур. Новый процесс читает реестр заново.
 
 ## 6. Упаковка и кадры в игре (шаги 7.6–7.7)
 
@@ -641,10 +637,9 @@ touch unreal/Unmatched/Source/Unmatched/Unmatched.Build.cs
 node tools/s08/build-editor.cjs Unmatched Win64 Development \
     -Project="$ROOT/unreal/Unmatched/Unmatched.uproject" -WaitMutex -NoXGE -MaxParallelActions=4
 # упаковка (Development, cook + stage + pak; ставит BuildStamp.json):
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/s08/package-client.ps1 -Log $W/package.log
-#   -SkipBuild — если сборку UnmatchedEditor внутри BuildCookRun блокирует Live Coding чужого редактора
-#   (package-client.ps1:2-4). Тогда сначала собрать игровой target командой build-editor.cjs Unmatched … выше
-#   (она нужна и без нового JSON), затем package-client.ps1 -SkipBuild. Автотесты §5 п.4 это не заменяет.
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/s08/package-client.ps1 -SkipBuild -Log $W/package.log
+#   Для новой записи в S08HeroesV2.json достаточно актуального бинарника и записи в receipt, добавленной при сборке.
+#   Без актуального игрового бинарника сначала собери Unmatched или запусти package-client.ps1 без -SkipBuild.
 #   Игровой target никогда не собирать с -NoLiveCoding: пакет падает при старте (package-client.ps1:40-52, HANDBOOK §4.7)
 ```
 
@@ -882,8 +877,8 @@ Run импорта: art/pipeline-candidates/<ASSET_ID>/<YYYYMMDD>-h2ld-ue-import
       registration_check.py --heroes <Key> → код 0
 - [ ] Базовая линия validate_registry до de010; de010.py apply --only <Key> (notify Contact) и de011.py apply
       --only <Key> (MIC растворения) — после последнего импорта клипов и MI; MVP не пересохранены
-- [ ] Specs(): 11 полей FHeroSpec из заявки и замеров; DefaultGame.ini: 3 строки cook
-- [ ] Сборка UnmatchedEditor: "Result: Succeeded"; Unmatched.S08: EXIT CODE 0, нет Result={Fail};
+- [ ] S08HeroesV2.json: поля фигуры, звука и витрины из заявки и замеров; DefaultGame.ini: 3 строки cook
+- [ ] Актуальный UnmatchedEditor и Unmatched.S08 с EXIT CODE 0, без Result={Fail}.
       HeroesV2.Contact PASS (notify на LungeAttack), HeroesV2.Dissolve PASS
 - [ ] Одна упаковка; listing .utoc содержит <Key>/<Stage>, Rig, H2Anim, MIC растворения
 - [ ] Варианты фикстуры Р7-11 (env_bench_fixtures.cts --check ok); bench --packaged --fixture Marmoreal и Sarpedon

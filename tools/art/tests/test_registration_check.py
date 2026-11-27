@@ -1,5 +1,5 @@
 """registration_check.py на синтетическом чекауте (без живых данных репозитория, RB-03): полный набор — PASS, каждая
-выпавшая строка регистрации — FAIL своего пункта, разбор C++/INI/Python без импорта.
+выпавшая строка регистрации — FAIL своего пункта, разбор JSON/INI/Python без импорта.
 
     python -m pytest tools/art/tests/test_registration_check.py -q
 """
@@ -19,31 +19,17 @@ import registration_check as R  # noqa: E402
 KEY, FIGHTER, CHAR, AID, PRE = "Testo", "Test Hero", "Testo", "ASSET-TESTO-001", "TST"
 SPEC_REL = f"{AID}/build-profiles/testo-h2anim.json"
 
-SPECS_CPP = """
-const TArray<FHeroSpec>& Specs() {
-  // comment {TEXT("Ghost"), TEXT("Ghost"), TEXT("H2LD"), true, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 7},
-  static const TArray<FHeroSpec> Table = {
-      {TEXT("King Arthur"), TEXT("KingArthur"), TEXT("H2LD"), true, 55.0f, 52.0f, 56.0f, 55.0f, 60.06f, 2.5f, 7},
-      {TEXT("Test Hero"), TEXT("Testo"), TEXT("H2LD"), true, 55.0f, 50.0f, 55.0f, 55.003f, 73.56f,
-       56.0f / 24.0f, 8},
-  };
-  return Table;
+SPECS = {
+    "schemaVersion": 1,
+    "fighters": [
+        {"fighterName": "King Arthur", "key": "KingArthur", "stage": "H2LD", "isHero": True,
+         "budgetUU": 55, "budgetMinUU": 52, "budgetMaxUU": 56, "figureTopUU": 55, "boundsTopUU": 60.06,
+         "idleSeconds": 2.5, "lungeContactFrame": 7, "audioKey": "ARTHUR", "hitType": "BLADE"},
+        {"fighterName": FIGHTER, "key": KEY, "stage": "H2LD", "isHero": True,
+         "budgetUU": 55, "budgetMinUU": 50, "budgetMaxUU": 55, "figureTopUU": 55.003, "boundsTopUU": 73.56,
+         "idleSeconds": 56 / 24, "lungeContactFrame": 8, "audioKey": "TESTO", "hitType": "MAGIC"},
+    ],
 }
-"""
-
-AUDIO_CPP = """
-FString S08AudioBank::CharacterKey(const FString& Name) {
-  if (Name.Contains(TEXT("arthur"), ESearchCase::IgnoreCase)) return TEXT("ARTHUR");
-  if (Name.Contains(TEXT("test"), ESearchCase::IgnoreCase)) return TEXT("TESTO");
-  return FString();
-}
-
-FString S08AudioBank::HitType(const FString& Key) {
-  if (Key == TEXT("ARTHUR")) return TEXT("BLADE");
-  if (Key == TEXT("TESTO")) return TEXT("MAGIC");
-  return TEXT("BLUNT");
-}
-"""
 
 BANKS = "\n".join(f'S08_AUDIO_BANK(TEXT("{b}"), TEXT("/Game/Audio/x"))' for b in (
     "CMB-HIT-BLADE", "CMB-HIT-BLUNT", "CMB-HIT-MAGIC", "CMB-LUNGE-BLADE", "CMB-LUNGE-MAGIC"))
@@ -100,8 +86,7 @@ def fixture_name(name: str) -> str:
 
 def make_repo(root: Path) -> Path:
     P = R.PATHS
-    _w(root, P["specs"], SPECS_CPP)
-    _w(root, P["audio"], AUDIO_CPP)
+    _wj(root, P["specs"], SPECS)
     _w(root, P["audio_data"], BANKS)
     seq = {k: {c: f"/Game/PipelineCandidates/{k}/H2Anim/AM_{k}_{c}.AM_{k}_{c}" for c in ("HitReact", "DeathSettle")}
            for k in ("KingArthur", KEY)}
@@ -187,8 +172,8 @@ def test_complete_registration_passes(repo, capsys):
     assert "PASS: героев 2" in out
 
 
-def test_parse_specs_skips_comments_and_evaluates_fractions():
-    rows = R.parse_specs(SPECS_CPP)
+def test_parse_specs_reads_registry_values():
+    rows = R.parse_specs(SPECS)
     assert [r["key"] for r in rows] == ["KingArthur", KEY]
     assert rows[1]["idle_s"] == pytest.approx(56 / 24) and rows[1]["contact_frame"] == 8
 
@@ -202,19 +187,28 @@ def test_module_constants_without_import():
     assert h["Testo"][0] == "Testo" and h["Testo"][2] == pytest.approx(56 / 24)
 
 
-def test_hit_type_default_blunt_fails_audio(repo):
-    edit(repo, "audio", '  if (Key == TEXT("TESTO")) return TEXT("MAGIC");\n', "")
-    rep = R.check_all(repo, [KEY])
-    assert status(rep)["audio"] == "FAIL"
-    msgs = " ".join(rep["heroes"][KEY]["checks"]["audio"]["messages"])
-    assert "BLUNT" in msgs and "CMB-LUNGE-BLUNT" in msgs
+def test_audio_requires_both_hit_and_lunge_banks(repo):
+    edit(repo, "specs", '"hitType": "MAGIC"', '"hitType": "BLUNT"')
+    result = R.check_all(repo, [KEY])["heroes"][KEY]["checks"]["audio"]
+    assert result["status"] == "FAIL"
+    assert any("CMB-LUNGE-BLUNT" in message for message in result["messages"])
 
 
-def test_character_key_shadowed_by_earlier_substring(repo):
-    edit(repo, "audio", 'TEXT("arthur")', 'TEXT("hero")')
-    rep = R.check_all(repo, [KEY])
-    assert status(rep)["audio"] == "FAIL"
-    assert "ARTHUR" in rep["heroes"][KEY]["checks"]["audio"]["messages"][0]
+def test_audio_key_must_match_asset_card(repo):
+    edit(repo, "specs", '"audioKey": "TESTO"', '"audioKey": "OTHER"')
+    result = R.check_all(repo, [KEY])["heroes"][KEY]["checks"]["audio"]
+    assert result["status"] == "FAIL"
+    assert any("OTHER" in message and "TESTO" in message for message in result["messages"])
+
+
+@pytest.mark.parametrize("key,value", [
+    ("key", "kingarthur"), ("audioKey", "arthur"), ("fighterName", "king arthur"),
+    ("lungeContactFrame", 7.5), ("budgetUU", None), ("isHero", 1),
+])
+def test_invalid_registry_is_rejected_as_a_whole(key, value):
+    rows = [SPECS["fighters"][0], {**SPECS["fighters"][1], key: value}]
+    with pytest.raises(R.InputError, match=r"fighters\[1\]"):
+        R.parse_specs({"schemaVersion": 1, "fighters": rows})
 
 
 def test_missing_cue_key_and_cook_dir(repo):

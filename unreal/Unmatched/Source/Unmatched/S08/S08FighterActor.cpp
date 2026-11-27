@@ -619,7 +619,7 @@ void AS08FighterActor::ApplyRestFacing(const TCHAR* Src, bool bLegacy, const FVe
 }
 
 double AS08FighterActor::RestCapDeg() const {
-  return S08Facing::RestMaxOffDeg(bHeroV2Visual && HeroV2Spec ? HeroV2Spec->Key : nullptr);
+  return S08Facing::RestMaxOffDeg(bHeroV2Visual && HeroV2Spec ? *HeroV2Spec->Key : nullptr);
 }
 
 void AS08FighterActor::StartFacingTurn(double WantYawDeg, double Ms) {
@@ -1010,7 +1010,7 @@ FBox AS08FighterActor::GetV2FigureBox() const {
 // ---- AN-31 (ВР-07, ВР-72): the harpy number on the base ---------------------------------------------------------
 
 void AS08FighterActor::UpdateBaseDigit() {
-  const bool bHarpy = bHeroV2Visual && HeroV2Spec && FCString::Strcmp(HeroV2Spec->Key, TEXT("Harpy")) == 0;
+  const bool bHarpy = bHeroV2Visual && HeroV2Spec && HeroV2Spec->Key.Equals(TEXT("Harpy"), ESearchCase::CaseSensitive);
   // D3: hidden for the whole Place transfer (the fade-out, the jump, the fade-in), not only while the MIC fades.
   const bool bPlacing = bMoving && MovePlan.Kind == ES08MoveKind::Place;
   const bool bShow = bHarpy && !FParse::Param(FCommandLine::Get(), S08HeroesV2::BaseDigitLegacyFlagName) &&
@@ -1106,7 +1106,7 @@ void AS08FighterActor::ApplyHeroMaterials(const FS08HeroMaterialFix* Fix) {
                         HeroMatClassB, HeroMatGainB, HeroMatSpecB)
       : FString(TEXT("A=none B=none"));
   FS08Trace::Write(FString::Printf(TEXT("ARTPREVIEW heroMat fighter=%s hero=%s look=%s %s"), *Fighter.Id,
-                                   HeroV2Spec->Key, S08TeamSlotName(Look), *Sides));
+                                   *HeroV2Spec->Key, S08TeamSlotName(Look), *Sides));
 }
 
 void AS08FighterActor::ApplyHeroMaterialMids() {

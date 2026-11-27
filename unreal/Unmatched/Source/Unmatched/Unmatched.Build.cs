@@ -59,6 +59,7 @@ public class Unmatched : ModuleRules {
     RuntimeDependencies.Add("$(ProjectDir)/Config/Cards/S08CardMedia.json", StagedFileType.UFS);
     // VS-4 HB-46: the fighter plate names (UI/UmWorldLayer.h)
     RuntimeDependencies.Add("$(ProjectDir)/Config/Cards/S08FighterNames.json", StagedFileType.UFS);
+    RuntimeDependencies.Add("$(ProjectDir)/Config/Heroes/S08HeroesV2.json", StagedFileType.UFS);
     // VS-2 HB-12: the hot spots of the software cursors (UUmCursor reads them; tools/art/hud_skins_import.py --cursors)
     RuntimeDependencies.Add("$(ProjectDir)/Config/Cursors/S08CursorHotspots.json", StagedFileType.UFS);
     // HI-07 and docs/game-design/18 (THIRD_PARTY_NOTICES registry): the notices and license texts of the

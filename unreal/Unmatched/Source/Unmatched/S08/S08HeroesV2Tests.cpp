@@ -9,6 +9,7 @@
 #if WITH_AUTOMATION_TESTS
 
 #include "S08HeroesV2.h"
+#include "S08AudioBank.h"
 #include "S08BoardModel.h"
 #include "S08ContactAnimNotify.h"
 #include "S08FighterActor.h"
@@ -31,6 +32,7 @@
 #include "Materials/MaterialExpressionStaticSwitchParameter.h"
 #include "Materials/MaterialExpressionVectorParameter.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/FileHelper.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "S08IconMotion.h"
@@ -99,23 +101,25 @@ bool FS08HeroesV2MappingTest::RunTest(const FString&) {
     FFlagScope On(true);
     TestTrue("override on", FlagEnabled());
   }
-  for (const TCHAR* Name : {TEXT("King Arthur"), TEXT("Merlin"), TEXT("Medusa"), TEXT("Harpies"), TEXT("Angel"),
-                            TEXT("Ancient Leshen"), TEXT("Achilles"), TEXT("Beowulf"), TEXT("Bruce Lee"),
-                            TEXT("Dr. Watson")}) {
-    TestNull(FString::Printf(TEXT("%s: no mapping with -S08HeroesLegacy"), Name), Find(true, false, Name));
-    TestNull(FString::Printf(TEXT("%s: no mapping on the grey board"), Name), Find(false, true, Name));
-    TestNotNull(FString::Printf(TEXT("%s: mapped on an art board (default)"), Name), Find(true, true, Name));
+  for (const FHeroSpec& Spec : Specs()) {
+    const FString& Name = Spec.FighterName;
+    TestNull(Name + TEXT(": no mapping with -S08HeroesLegacy"), Find(true, false, Name));
+    TestNull(Name + TEXT(": no mapping on the grey board"), Find(false, true, Name));
+    TestTrue(Name + TEXT(": mapped on an art board (default)"), Find(true, true, Name) == &Spec);
   }
-  TestNull("unmapped hero stays legacy", Find(true, true, TEXT("Sinbad")));
+  TestNull("unmapped hero stays legacy", Find(true, true, TEXT("Unregistered Figure Test")));
   TestNull("a Harpy label is not a fighter name", Find(true, true, TEXT("Harpies 2")));
   TestNotNull("case-insensitive name", Find(true, true, TEXT("king arthur")));
-  TestEqual("ten heroes", Specs().Num(), 10);
 
   const FHeroSpec* Arthur = Find(true, true, TEXT("King Arthur"));
   const FHeroSpec* Merlin = Find(true, true, TEXT("Merlin"));
   const FHeroSpec* Medusa = Find(true, true, TEXT("Medusa"));
   const FHeroSpec* Harpy = Find(true, true, TEXT("Harpies"));
-  if (!Arthur || !Merlin || !Medusa || !Harpy) return true;
+  TestNotNull("Arthur", Arthur);
+  TestNotNull("Merlin", Merlin);
+  TestNotNull("Medusa", Medusa);
+  TestNotNull("Harpies", Harpy);
+  if (!Arthur || !Merlin || !Medusa || !Harpy) return false;
   TestEqual("Arthur mesh", MeshPath(*Arthur),
             FString(TEXT("/Game/PipelineCandidates/KingArthur/H2LD/Meshes/SK_KingArthur_H2LD")));
   TestEqual("Arthur pedestal", PedestalPath(*Arthur),
@@ -146,6 +150,59 @@ bool FS08HeroesV2MappingTest::RunTest(const FString&) {
   TestTrue("Arthur / Medusa are heroes", Arthur->bHero && Medusa->bHero);
   TestFalse("Merlin is a sidekick", Merlin->bHero);
   TestFalse("Harpies are sidekicks", Harpy->bHero);
+  return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HeroesV2RegistryTest,
+    "Unmatched.S08.HeroesV2.Registry loads data, and rejects an invalid registry without partial registration",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
+  using namespace S08HeroesV2;
+  TArray<FHeroSpec> Parsed;
+  FString Text, Error;
+  if (!TestTrue("project registry is readable", FFileHelper::LoadFileToString(Text, *RegistryPath()))) return false;
+  const bool bParsed = TryParseRegistry(Text, Parsed, Error);
+  if (!TestTrue(TEXT("project registry parses: ") + Error, bParsed)) return false;
+  TestEqual("runtime registry has the configured fighters", Specs().Num(), Parsed.Num());
+  for (const FHeroSpec& Expected : Parsed) {
+    const FHeroSpec* Actual = Find(true, true, Expected.FighterName);
+    if (!TestNotNull(Expected.Key + TEXT(" resolved from config"), Actual)) continue;
+    TestEqual(Expected.Key + TEXT(" model path"), MeshPath(*Actual), MeshPath(Expected));
+    TestEqual(Expected.Key + TEXT(" showcase path"), Actual->ShowcaseMeshPath, Expected.ShowcaseMeshPath);
+    TestEqual(Expected.Key + TEXT(" contact frame"), Actual->LungeContactFrame, Expected.LungeContactFrame);
+    TestEqual(Expected.Key + TEXT(" audio key"), S08AudioBank::CharacterKey(Expected.FighterName), Expected.AudioKey);
+    TestEqual(Expected.Key + TEXT(" hit type"), S08AudioBank::HitType(Expected.AudioKey), Expected.HitType);
+  }
+
+  const FString Row = TEXT("{\"fighterName\":\"Registry Test Figure\",\"key\":\"RegistryTest\",\"stage\":\"H2LD\",\"isHero\":true,")
+                      TEXT("\"budgetUU\":55,\"budgetMinUU\":52,\"budgetMaxUU\":56,\"figureTopUU\":55,\"boundsTopUU\":55,")
+                      TEXT("\"idleSeconds\":2.5,\"lungeContactFrame\":7,\"audioKey\":\"REGISTRYTEST\",\"hitType\":\"MAGIC\"}");
+  const auto Document = [](const FString& Rows) { return TEXT("{\"schemaVersion\":1,\"fighters\":[") + Rows + TEXT("]}"); };
+  if (!TestTrue("a new figure needs only a registry row", TryParseRegistry(Document(Row), Parsed, Error)) ||
+      !TestEqual("one new figure", Parsed.Num(), 1)) {
+    return false;
+  }
+  TestEqual("new figure mesh key", MeshPath(Parsed[0]),
+            FString(TEXT("/Game/PipelineCandidates/RegistryTest/H2LD/Meshes/SK_RegistryTest_H2LD")));
+  TestEqual("new figure hit type", Parsed[0].HitType, FString(TEXT("MAGIC")));
+  TestTrue("legacy alias and showcase are optional", Parsed[0].LegacyAudioMatch.IsEmpty() && Parsed[0].ShowcaseMeshPath.IsEmpty());
+
+  const auto CheckRejected = [&](const TCHAR* Label, const FString& Invalid, const TCHAR* Field) {
+    TestFalse(Label, TryParseRegistry(Invalid, Parsed, Error));
+    TestTrue(FString(Label) + TEXT(" identifies the problem"), Error.Contains(Field));
+    if (TestEqual("previous registry remains intact", Parsed.Num(), 1)) {
+      TestEqual("previous figure remains intact", Parsed[0].Key, FString(TEXT("RegistryTest")));
+    }
+  };
+  const FString Duplicate = Row.Replace(TEXT("Registry Test Figure"), TEXT("registry test figure"))
+                               .Replace(TEXT("RegistryTest"), TEXT("registrytest"))
+                               .Replace(TEXT("REGISTRYTEST"), TEXT("registrytest"));
+  CheckRejected(TEXT("case-insensitive duplicate"), Document(Row + TEXT(",") + Duplicate), TEXT("duplicate"));
+  CheckRejected(TEXT("invalid contact frame"), Document(Row.Replace(TEXT("Frame\":7"), TEXT("Frame\":7.5"))),
+                TEXT("lungeContactFrame"));
+  CheckRejected(TEXT("unsafe asset key"), Document(Row.Replace(TEXT("\"RegistryTest\""), TEXT("\"../registry\""))), TEXT("key"));
+  CheckRejected(TEXT("unknown schema"), Document(Row).Replace(TEXT("Version\":1"), TEXT("Version\":2")), TEXT("schemaVersion"));
+  CheckRejected(TEXT("empty registry"), Document(FString()), TEXT("non-empty"));
   return true;
 }
 
@@ -183,14 +240,14 @@ bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
     const float K = FigureScale(Spec);
     const float Visible = Spec.FigureTopUU * K;
     AddInfo(FString::Printf(TEXT("%s: budget %.1f uu (card %.0f..%.0f), measured figure top %.3f uu, bounds top %.2f uu -> scale %.4f, visible %.2f uu, with weapon %.2f uu"),
-                            Spec.Key, Spec.BudgetUU, Spec.BudgetMinUU, Spec.BudgetMaxUU, Spec.FigureTopUU,
+                            *Spec.Key, Spec.BudgetUU, Spec.BudgetMinUU, Spec.BudgetMaxUU, Spec.FigureTopUU,
                             Spec.BoundsTopUU, K, Visible, Spec.BoundsTopUU * K));
-    TestTrue(FString::Printf(TEXT("%s visible height == budget"), Spec.Key), FMath::IsNearlyEqual(Visible, Spec.BudgetUU, 0.01f));
-    TestTrue(FString::Printf(TEXT("%s budget inside the 17 4.2 card"), Spec.Key),
+    TestTrue(FString::Printf(TEXT("%s visible height == budget"), *Spec.Key), FMath::IsNearlyEqual(Visible, Spec.BudgetUU, 0.01f));
+    TestTrue(FString::Printf(TEXT("%s budget inside the 17 4.2 card"), *Spec.Key),
              Spec.BudgetUU >= Spec.BudgetMinUU && Spec.BudgetUU <= Spec.BudgetMaxUU);
-    TestTrue(FString::Printf(TEXT("%s scale is a normalisation, not a resize (|k-1| < 1%%)"), Spec.Key),
+    TestTrue(FString::Printf(TEXT("%s scale is a normalisation, not a resize (|k-1| < 1%%)"), *Spec.Key),
              FMath::Abs(K - 1.0f) < 0.01f);
-    TestTrue(FString::Printf(TEXT("%s weapon/wing top not below the figure"), Spec.Key),
+    TestTrue(FString::Printf(TEXT("%s weapon/wing top not below the figure"), *Spec.Key),
              Spec.BoundsTopUU + 0.01f >= Spec.FigureTopUU);
     if (Spec.bHero) HeroMin = FMath::Min(HeroMin, Visible);
     else SidekickMax = FMath::Max(SidekickMax, Visible);
@@ -198,10 +255,10 @@ bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
   TestTrue("every hero taller than every sidekick", HeroMin > SidekickMax);
   // The legacy candidate drew sidekicks at 0.78 of the hero; the v2 budgets keep that proportion (+-0.06).
   const FHeroSpec* Medusa = Find(true, true, TEXT("Medusa"));
-  for (const TCHAR* Name : {TEXT("Merlin"), TEXT("Harpies"), TEXT("Dr. Watson")}) {
-    const FHeroSpec* Side = Find(true, true, Name);
-    if (!Medusa || !Side) continue;
-    const float Ratio = Side->BudgetUU / Medusa->BudgetUU;
+  for (const FHeroSpec& Side : Specs()) {
+    if (!Medusa || Side.bHero) continue;
+    const TCHAR* Name = *Side.FighterName;
+    const float Ratio = Side.BudgetUU / Medusa->BudgetUU;
     AddInfo(FString::Printf(TEXT("%s / hero = %.3f (legacy sidekick scale 0.78)"), Name, Ratio));
     TestTrue(FString::Printf(TEXT("%s near the legacy 0.78 sidekick ratio"), Name), FMath::Abs(Ratio - 0.78f) <= 0.06f);
   }
@@ -264,52 +321,52 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
   using namespace S08HeroesV2Test;
   for (const FHeroSpec& Spec : Specs()) {
     USkeletalMesh* Mesh = LoadObject<USkeletalMesh>(nullptr, *MeshPath(Spec));
-    TestNotNull(FString::Printf(TEXT("%s mesh loads"), Spec.Key), Mesh);
+    TestNotNull(FString::Printf(TEXT("%s mesh loads"), *Spec.Key), Mesh);
     if (!Mesh) continue;
     const USkeleton* Skeleton = Mesh->GetSkeleton();
-    TestNotNull(FString::Printf(TEXT("%s mesh has a skeleton"), Spec.Key), Skeleton);
+    TestNotNull(FString::Printf(TEXT("%s mesh has a skeleton"), *Spec.Key), Skeleton);
     if (Skeleton) {
-      TestEqual(FString::Printf(TEXT("%s canonical skeleton"), Spec.Key), Skeleton->GetPathName(),
+      TestEqual(FString::Printf(TEXT("%s canonical skeleton"), *Spec.Key), Skeleton->GetPathName(),
                 SkeletonPath(Spec) + TEXT(".") + FPaths::GetBaseFilename(SkeletonPath(Spec)));
     }
     const FBox Box = Mesh->GetBounds().GetBox();
     AddInfo(FString::Printf(TEXT("%s SK bounds (%.2f, %.2f, %.2f)..(%.2f, %.2f, %.2f) uu, top %.2f (report %.2f), figure top %.3f, scale %.4f"),
-                            Spec.Key, Box.Min.X, Box.Min.Y, Box.Min.Z, Box.Max.X, Box.Max.Y, Box.Max.Z, Box.Max.Z,
+                            *Spec.Key, Box.Min.X, Box.Min.Y, Box.Min.Z, Box.Max.X, Box.Max.Y, Box.Max.Z, Box.Max.Z,
                             Spec.BoundsTopUU, Spec.FigureTopUU, FigureScale(Spec)));
-    TestTrue(FString::Printf(TEXT("%s bounds top %.2f == look-dev C report %.2f (+-0.5)"), Spec.Key, Box.Max.Z,
+    TestTrue(FString::Printf(TEXT("%s bounds top %.2f == look-dev C report %.2f (+-0.5)"), *Spec.Key, Box.Max.Z,
                              Spec.BoundsTopUU),
              FMath::IsNearlyEqual(static_cast<float>(Box.Max.Z), Spec.BoundsTopUU, 0.5f));
     TestTrue(FString::Printf(TEXT("%s stands on the cell (bounds min z %.2f in 0..8 uu: body above the pedestal)"),
-                             Spec.Key, Box.Min.Z),
+                             *Spec.Key, Box.Min.Z),
              Box.Min.Z >= -0.5 && Box.Min.Z <= 8.0);
     UStaticMesh* Pedestal = LoadObject<UStaticMesh>(nullptr, *PedestalPath(Spec));
-    TestNotNull(FString::Printf(TEXT("%s pedestal loads"), Spec.Key), Pedestal);
+    TestNotNull(FString::Printf(TEXT("%s pedestal loads"), *Spec.Key), Pedestal);
     if (Pedestal) {
       const FBox PBox = Pedestal->GetBoundingBox();
-      AddInfo(FString::Printf(TEXT("%s pedestal %.2f x %.2f x %.2f uu, z %.2f..%.2f"), Spec.Key, PBox.GetSize().X,
+      AddInfo(FString::Printf(TEXT("%s pedestal %.2f x %.2f x %.2f uu, z %.2f..%.2f"), *Spec.Key, PBox.GetSize().X,
                               PBox.GetSize().Y, PBox.GetSize().Z, PBox.Min.Z, PBox.Max.Z));
     }
     for (const ES08TeamSlot Look : {ES08TeamSlot::P1, ES08TeamSlot::P2}) {
       UMaterialInterface* Body = LoadObject<UMaterialInterface>(nullptr, *BodyMaterialPath(Spec, Look));
       UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, *PedestalMaterialPath(Spec, Look));
-      TestNotNull(FString::Printf(TEXT("%s body MI %s"), Spec.Key, S08TeamSlotName(Look)), Body);
-      TestNotNull(FString::Printf(TEXT("%s pedestal MI %s"), Spec.Key, S08TeamSlotName(Look)), Base);
+      TestNotNull(FString::Printf(TEXT("%s body MI %s"), *Spec.Key, S08TeamSlotName(Look)), Body);
+      TestNotNull(FString::Printf(TEXT("%s pedestal MI %s"), *Spec.Key, S08TeamSlotName(Look)), Base);
       if (Body) {
         const UMaterial* Master = Body->GetMaterial();
-        TestTrue(FString::Printf(TEXT("%s body MI %s on M_UM_Figure_v2"), Spec.Key, S08TeamSlotName(Look)),
+        TestTrue(FString::Printf(TEXT("%s body MI %s on M_UM_Figure_v2"), *Spec.Key, S08TeamSlotName(Look)),
                  Master && Master->GetPathName().StartsWith(TEXT("/Game/UM/Materials/v2/M_UM_Figure_v2")));
       }
     }
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
       UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(Spec, Clip));
-      TestNotNull(FString::Printf(TEXT("%s %s loads"), Spec.Key, ClipName(Clip)), Anim);
+      TestNotNull(FString::Printf(TEXT("%s %s loads"), *Spec.Key, ClipName(Clip)), Anim);
       if (!Anim) continue;
-      TestTrue(FString::Printf(TEXT("%s %s on the mesh skeleton"), Spec.Key, ClipName(Clip)),
+      TestTrue(FString::Printf(TEXT("%s %s on the mesh skeleton"), *Spec.Key, ClipName(Clip)),
                Anim->GetSkeleton() == Skeleton);
       const float Len = Anim->GetPlayLength();
-      AddInfo(FString::Printf(TEXT("%s %s len %.3f s (expected %.3f)"), Spec.Key, ClipName(Clip), Len,
+      AddInfo(FString::Printf(TEXT("%s %s len %.3f s (expected %.3f)"), *Spec.Key, ClipName(Clip), Len,
                               ExpectedClipSeconds(Spec, Clip)));
-      TestTrue(FString::Printf(TEXT("%s %s length %.3f == %.3f (+-0.02)"), Spec.Key, ClipName(Clip), Len,
+      TestTrue(FString::Printf(TEXT("%s %s length %.3f == %.3f (+-0.02)"), *Spec.Key, ClipName(Clip), Len,
                                ExpectedClipSeconds(Spec, Clip)),
                FMath::IsNearlyEqual(Len, ExpectedClipSeconds(Spec, Clip), 0.02f));
     }
@@ -488,7 +545,7 @@ bool FS08HeroesV2ActorTest::RunTest(const FString&) {
     // An unmapped hero keeps the legacy grey mannequin path.
     AS08FighterActor* Other = World->SpawnActor<AS08FighterActor>(AS08FighterActor::StaticClass(), Near, FRotator::ZeroRotator);
     if (Other) {
-      Other->ApplyFighter(MakeFighter(TEXT("f-0-hero"), TEXT("Sinbad"), true, 2, 2), Near, true, true);
+      Other->ApplyFighter(MakeFighter(TEXT("f-0-hero"), TEXT("Unregistered Figure Test"), true, 2, 2), Near, true, true);
       TestFalse("unmapped hero is not v2", Other->IsHeroV2());
       Other->Destroy();
     }
@@ -512,45 +569,34 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08HeroesV2ContactTest,
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08HeroesV2ContactTest::RunTest(const FString&) {
   using namespace S08HeroesV2;
-  // Build profiles (*-h2anim.json, 24 fps): Arthur k.7 = 292 ms, Merlin k.8 = 333, Medusa k.8 = 333, Harpy k.7 = 292.
-  const TMap<FString, float> WantMs = {{TEXT("KingArthur"), 291.667f}, {TEXT("Merlin"), 333.333f},
-                                       {TEXT("Medusa"), 333.333f}, {TEXT("Harpy"), 291.667f},
-                                       {TEXT("Angel"), 291.667f}, {TEXT("AncientLeshen"), 333.333f},
-                                       {TEXT("Achilles"), 291.667f}, {TEXT("Beowulf"), 291.667f},
-                                       {TEXT("BruceLee"), 291.667f}, {TEXT("DrWatson"), 333.333f}};
   const FName Contact(ContactNotifyName);
   for (const FHeroSpec& Spec : Specs()) {
-    const float* Want = WantMs.Find(Spec.Key);
-    TestNotNull(FString::Printf(TEXT("%s has a contact frame"), Spec.Key), Want);
-    if (!Want) continue;
-    TestTrue(FString::Printf(TEXT("%s profile contact %.1f ms == %.1f"), Spec.Key, ProfileContactSeconds(Spec) * 1000.0f, *Want),
-             FMath::IsNearlyEqual(ProfileContactSeconds(Spec) * 1000.0f, *Want, 0.5f));
-    TestEqual(FString::Printf(TEXT("%s fallback without a clip"), Spec.Key), ContactSeconds(Spec, nullptr),
+    TestEqual(FString::Printf(TEXT("%s fallback without a clip"), *Spec.Key), ContactSeconds(Spec, nullptr),
               ProfileContactSeconds(Spec));
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
       const UAnimSequenceBase* Anim = LoadObject<UAnimSequenceBase>(nullptr, *ClipPath(Spec, Clip));
-      TestNotNull(FString::Printf(TEXT("%s %s loads"), Spec.Key, ClipName(Clip)), Anim);
+      TestNotNull(FString::Printf(TEXT("%s %s loads"), *Spec.Key, ClipName(Clip)), Anim);
       if (!Anim) continue;
       int32 Count = 0;
       for (const FAnimNotifyEvent& Event : Anim->Notifies) {
         if (Event.NotifyName != Contact) continue;
         ++Count;
-        TestTrue(FString::Printf(TEXT("%s %s Contact is a US08ContactAnimNotify"), Spec.Key, ClipName(Clip)),
+        TestTrue(FString::Printf(TEXT("%s %s Contact is a US08ContactAnimNotify"), *Spec.Key, ClipName(Clip)),
                  Event.Notify && Event.Notify->IsA<US08ContactAnimNotify>());
       }
       if (Clip != EClip::LungeAttack) {
-        TestEqual(FString::Printf(TEXT("%s %s has no Contact notify"), Spec.Key, ClipName(Clip)), Count, 0);
+        TestEqual(FString::Printf(TEXT("%s %s has no Contact notify"), *Spec.Key, ClipName(Clip)), Count, 0);
         continue;
       }
-      TestEqual(FString::Printf(TEXT("%s LungeAttack has one Contact notify"), Spec.Key), Count, 1);
+      TestEqual(FString::Printf(TEXT("%s LungeAttack has one Contact notify"), *Spec.Key), Count, 1);
       const float At = NotifyContactSeconds(Anim);
-      AddInfo(FString::Printf(TEXT("%s LungeAttack Contact at %.1f ms (profile %.1f), clip %.3f s"), Spec.Key,
+      AddInfo(FString::Printf(TEXT("%s LungeAttack Contact at %.1f ms (profile %.1f), clip %.3f s"), *Spec.Key,
                               At * 1000.0f, ProfileContactSeconds(Spec) * 1000.0f, Anim->GetPlayLength()));
-      TestTrue(FString::Printf(TEXT("%s Contact %.1f ms == profile %.1f ms (+-half a frame)"), Spec.Key, At * 1000.0f,
+      TestTrue(FString::Printf(TEXT("%s Contact %.1f ms == profile %.1f ms (+-half a frame)"), *Spec.Key, At * 1000.0f,
                                ProfileContactSeconds(Spec) * 1000.0f),
                FMath::IsNearlyEqual(At, ProfileContactSeconds(Spec), 0.5f / ClipFps));
-      TestTrue(FString::Printf(TEXT("%s Contact inside the clip"), Spec.Key), At > 0.0f && At < Anim->GetPlayLength());
-      TestEqual(FString::Printf(TEXT("%s ContactSeconds reads the notify"), Spec.Key), ContactSeconds(Spec, Anim), At);
+      TestTrue(FString::Printf(TEXT("%s Contact inside the clip"), *Spec.Key), At > 0.0f && At < Anim->GetPlayLength());
+      TestEqual(FString::Printf(TEXT("%s ContactSeconds reads the notify"), *Spec.Key), ContactSeconds(Spec, Anim), At);
     }
   }
   return true;
@@ -723,15 +769,8 @@ bool FS08HeroesV2DissolveTest::RunTest(const FString&) {
   TestEqual("slot 14 has only CPD_DissolveStyle", OnSlot.FindRef(DissolveStyleCpdIndex), 1);
 #endif
   // 01 F-09: hero 500 ms, sidekick 400 ms.
-  const TMap<FString, float> WantSeconds = {{TEXT("KingArthur"), 0.5f}, {TEXT("Merlin"), 0.4f},
-                                            {TEXT("Medusa"), 0.5f}, {TEXT("Harpy"), 0.4f},
-                                            {TEXT("Angel"), 0.5f}, {TEXT("AncientLeshen"), 0.5f},
-                                            {TEXT("Achilles"), 0.5f}, {TEXT("Beowulf"), 0.5f},
-                                            {TEXT("BruceLee"), 0.5f}, {TEXT("DrWatson"), 0.4f}};
   for (const FHeroSpec& Spec : Specs()) {
-    const float* Want = WantSeconds.Find(Spec.Key);
-    TestNotNull(FString::Printf(TEXT("%s has a dissolve length"), Spec.Key), Want);
-    if (Want) TestEqual(FString::Printf(TEXT("%s dissolve seconds"), Spec.Key), DissolveSeconds(Spec), *Want);
+    TestEqual(Spec.Key + TEXT(" dissolve seconds"), DissolveSeconds(Spec), Spec.bHero ? 0.5f : 0.4f);
     for (const ES08TeamSlot Look : {ES08TeamSlot::P1, ES08TeamSlot::P2}) {
       const FString BodyPath = BodyMaterialPath(Spec, Look);
       const FString MicPath = DissolveMaterialPath(Spec, Look);
@@ -741,23 +780,23 @@ bool FS08HeroesV2DissolveTest::RunTest(const FString&) {
       TestNotNull(FString::Printf(TEXT("%s loads"), *MicPath), Mic);
       if (!Body || !Mic) continue;
       TestTrue(FString::Printf(TEXT("%s is a child of %s"), *MicPath, *BodyPath), Mic->Parent == Body);
-      TestEqual(FString::Printf(TEXT("%s body MI stays Opaque"), Spec.Key), static_cast<int32>(Body->GetBlendMode()),
+      TestEqual(FString::Printf(TEXT("%s body MI stays Opaque"), *Spec.Key), static_cast<int32>(Body->GetBlendMode()),
                 static_cast<int32>(BLEND_Opaque));
-      TestEqual(FString::Printf(TEXT("%s dissolve MIC is Masked"), Spec.Key), static_cast<int32>(Mic->GetBlendMode()),
+      TestEqual(FString::Printf(TEXT("%s dissolve MIC is Masked"), *Spec.Key), static_cast<int32>(Mic->GetBlendMode()),
                 static_cast<int32>(BLEND_Masked));
 #if WITH_EDITORONLY_DATA
       for (const TCHAR* Name : {DissolveSwitchName, TEXT("UseTeamAccent"), TEXT("UseUV1Metres")}) {
         bool bBody = false, bMic = false;
         FGuid Guid;
         const FHashedMaterialParameterInfo Info{FName(Name)};
-        TestTrue(FString::Printf(TEXT("%s %s on the body MI"), Spec.Key, Name),
+        TestTrue(FString::Printf(TEXT("%s %s on the body MI"), *Spec.Key, Name),
                  Body->GetStaticSwitchParameterValue(Info, bBody, Guid));
-        TestTrue(FString::Printf(TEXT("%s %s on the dissolve MIC"), Spec.Key, Name),
+        TestTrue(FString::Printf(TEXT("%s %s on the dissolve MIC"), *Spec.Key, Name),
                  Mic->GetStaticSwitchParameterValue(Info, bMic, Guid));
         const bool bDissolveSwitch = FCString::Strcmp(Name, DissolveSwitchName) == 0;
-        TestEqual(FString::Printf(TEXT("%s %s: dissolve MIC %d, body %d"), Spec.Key, Name, bMic ? 1 : 0, bBody ? 1 : 0),
+        TestEqual(FString::Printf(TEXT("%s %s: dissolve MIC %d, body %d"), *Spec.Key, Name, bMic ? 1 : 0, bBody ? 1 : 0),
                   bMic, bDissolveSwitch ? true : bBody);
-        if (bDissolveSwitch) TestFalse(FString::Printf(TEXT("%s body MI keeps the dissolve off"), Spec.Key), bBody);
+        if (bDissolveSwitch) TestFalse(FString::Printf(TEXT("%s body MI keeps the dissolve off"), *Spec.Key), bBody);
       }
 #endif
     }
