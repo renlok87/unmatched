@@ -1,0 +1,125 @@
+{
+  "asset_id": "ASSET-LOKI-001",
+  "baseline": {
+    "open_rims": 14,
+    "largest_new_backface_blob_px": 636
+  },
+  "contact_closure": {
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/reports/contact-closure.json",
+    "sha256": "d83a80979ddda67e1d8297e8f798118118053f7b1ad55afbc606255f22755f27"
+  },
+  "runs": [
+    {
+      "change": "contact-repair",
+      "profile": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/profiles/contact-repair.json",
+        "sha256": "6fa8d52615012327c00f33ee5812961c1e6cc88f31af3e248d994d1ff1adcb95"
+      },
+      "seams": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/reports/contact-repair.json",
+        "sha256": "4a3381b841a30fa02f1c0d1f9a15ca50347fff678acd56dc0eb565c9e5399ece"
+      },
+      "rig_passed": true,
+      "seam_checks": {
+        "fbx_polygons_matched_to_authored": true,
+        "no_see_through_holes_in_probe_poses": false,
+        "open_loops_do_not_open_in_probe_poses": false
+      },
+      "open_rims": 4,
+      "largest_new_backface_blob_px": 51,
+      "triangles": {
+        "SK_Loki_H2_Body": 36328,
+        "SK_Loki_H2_Dagger": 1899,
+        "SM_Loki_H2_Base": 2260
+      },
+      "over_limit_poses": {
+        "arm_l_raise": {
+          "largest_blob_px": 51,
+          "view": "left_lo"
+        },
+        "arm_r_raise": {
+          "largest_blob_px": 14,
+          "view": "front_lo"
+        },
+        "forearm_l_bend": {
+          "largest_blob_px": 20,
+          "view": "front_hi"
+        }
+      }
+    },
+    {
+      "change": "narrow-sleeve-weights",
+      "profile": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/profiles/narrow-sleeve-weights.json",
+        "sha256": "2331676d19d0df51b59ee82309f64f9ade3a74bdd6cdb6243a74e1d1edd5c490"
+      },
+      "seams": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/reports/narrow-sleeve-weights.json",
+        "sha256": "d1eeb9e277fadaa83980c441ed8d4ba084f5e3561791a01f73b7d9704617c51a"
+      },
+      "rig_passed": true,
+      "seam_checks": {
+        "fbx_polygons_matched_to_authored": true,
+        "no_see_through_holes_in_probe_poses": false,
+        "open_loops_do_not_open_in_probe_poses": true
+      },
+      "open_rims": 0,
+      "largest_new_backface_blob_px": 214,
+      "triangles": {
+        "SK_Loki_H2_Body": 36328,
+        "SK_Loki_H2_Dagger": 1899,
+        "SM_Loki_H2_Base": 2260
+      },
+      "over_limit_poses": {
+        "arm_l_raise": {
+          "largest_blob_px": 214,
+          "view": "left_lo"
+        },
+        "arm_r_raise": {
+          "largest_blob_px": 12,
+          "view": "front_lo"
+        },
+        "forearm_l_bend": {
+          "largest_blob_px": 45,
+          "view": "front_l"
+        }
+      }
+    },
+    {
+      "change": "thin-sleeve-walls",
+      "profile": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/profiles/thin-sleeve-walls.json",
+        "sha256": "569c6fc53d68d07020c3c44fe5881f91e12ea4d3d99ee4820407b3fe148601bb"
+      },
+      "seams": {
+        "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-seam-repair/reports/thin-sleeve-walls.json",
+        "sha256": "60fb2ca3a908e7fa77680eba2f30260668cd4dd0e0ea8e9e92efa9dc24d2f66d"
+      },
+      "rig_passed": true,
+      "seam_checks": {
+        "fbx_polygons_matched_to_authored": true,
+        "no_see_through_holes_in_probe_poses": false,
+        "open_loops_do_not_open_in_probe_poses": true
+      },
+      "open_rims": 0,
+      "largest_new_backface_blob_px": 128,
+      "triangles": {
+        "SK_Loki_H2_Body": 40512,
+        "SK_Loki_H2_Dagger": 1899,
+        "SM_Loki_H2_Base": 2260
+      },
+      "over_limit_poses": {
+        "arm_l_raise": {
+          "largest_blob_px": 128,
+          "view": "back_lo"
+        },
+        "forearm_l_bend": {
+          "largest_blob_px": 39,
+          "view": "left_lo"
+        }
+      }
+    }
+  ],
+  "game_acceptance": "pending",
+  "finding": "Local closures and weights remove all flagged open rims in the narrow variants. The sleeve-wall candidate still exposes rear faces around the left sleeve during lifting and elbow bend. Artist work is required on the shape and overlap of the left sleeve where it meets the mantle and wrist."
+}
