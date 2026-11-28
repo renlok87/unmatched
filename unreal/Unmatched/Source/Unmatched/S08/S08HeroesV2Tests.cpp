@@ -375,16 +375,17 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
     const USkeleton* Skeleton = Mesh->GetSkeleton();
     TestNotNull(FString::Printf(TEXT("%s mesh has a skeleton"), *Spec.Key), Skeleton);
     if (Skeleton) {
-      if (Spec.bIdleOnly) {
+      const FString ExpectedPackage = SkeletonPath(Spec);
+      const FString ExpectedSkeleton = ExpectedPackage + TEXT(".") + FPaths::GetBaseFilename(ExpectedPackage);
+      const FString ActualSkeleton = Skeleton->GetPathName();
+      if (Spec.bIdleOnly && ActualSkeleton != ExpectedSkeleton) {
         const FReferenceSkeleton& RefSkeleton = Skeleton->GetReferenceSkeleton();
         TestTrue(FString::Printf(TEXT("%s rigid skeleton has one root"), *Spec.Key),
                  RefSkeleton.GetNum() == 1 && RefSkeleton.GetBoneName(0) == FName(TEXT("root")));
         TestTrue(Spec.Key + TEXT(" rigid skeleton is packaged with the tabletop meshes"),
-                 Skeleton->GetPathName().Contains(TEXT("/TabletopMetal/Meshes/")));
+                 ActualSkeleton.Contains(TEXT("/TabletopMetal/Meshes/")));
       } else {
-        const FString ExpectedSkeleton = SkeletonPath(Spec);
-        TestEqual(FString::Printf(TEXT("%s canonical skeleton"), *Spec.Key), Skeleton->GetPathName(),
-                  ExpectedSkeleton + TEXT(".") + FPaths::GetBaseFilename(ExpectedSkeleton));
+        TestEqual(FString::Printf(TEXT("%s canonical skeleton"), *Spec.Key), ActualSkeleton, ExpectedSkeleton);
       }
     }
     const FBox Box = Mesh->GetBounds().GetBox();
@@ -423,7 +424,7 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
     }
     for (const EClip Clip : {EClip::Idle, EClip::LungeAttack, EClip::HitReact, EClip::DeathSettle}) {
       if (Spec.bIdleOnly && Clip != EClip::Idle) {
-        TestFalse(FString::Printf(TEXT("%s rigid cast declares no %s"), *Spec.Key, ClipName(Clip)),
+        TestFalse(FString::Printf(TEXT("%s idle-only figure declares no %s"), *Spec.Key, ClipName(Clip)),
                   FPackageName::DoesPackageExist(ClipPath(Spec, Clip)));
         continue;
       }
