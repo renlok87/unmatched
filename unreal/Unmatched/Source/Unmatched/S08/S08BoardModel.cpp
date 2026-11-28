@@ -516,6 +516,7 @@ FS08ReachMap FS08BoardModel::ComputeReachMap(const FS08BoardModel& Board,
   if (!Options.bPassThroughEnemies) {
     for (const FS08BoardFighter& Other : Fighters) {
       if (SameId(Other.Id, MoverId) || !Other.IsAliveBlocker() || Other.X < 0) continue;
+      if (Options.bPassThroughEnemySidekicks && Other.bIsSidekick) continue;
       if (!SameId(Other.OwnerId, Mover->OwnerId)) EnemyCells.Add(CellKey(Other.X, Other.Y));
     }
   }
@@ -756,7 +757,9 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
     Entry.Id = Fighter->GetStringField(TEXT("id"));
     Entry.OwnerId = Fighter->GetStringField(TEXT("ownerId"));
     Entry.Name = Fighter->GetStringField(TEXT("name"));
-    Entry.bIsHero = Fighter->GetStringField(TEXT("type")) == TEXT("HERO");
+    const FString Type = Fighter->GetStringField(TEXT("type"));
+    Entry.bIsHero = Type == TEXT("HERO");
+    Entry.bIsSidekick = Type == TEXT("MINION");
     bool Present = false;
     FS08Contracts::ReadIntLike(Fighter, TEXT("health"), Entry.Health, Present);
     FS08Contracts::ReadIntLike(Fighter, TEXT("maxHealth"), Entry.MaxHealth, Present);

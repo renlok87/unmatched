@@ -90,6 +90,7 @@ struct UNMATCHED_API FS08BoardFighter {
   FString OwnerId;
   FString Name;
   bool bIsHero = false;
+  bool bIsSidekick = false;
   int32 Health = 0;
   int32 MaxHealth = 0;
   int32 X = -1;
@@ -143,6 +144,7 @@ struct UNMATCHED_API FS08ReachOptions {
   /** Living enemies do not block steps (Winged Frenzy, pending
    *  canPassThroughEnemies). The END cell rule is unchanged. */
   bool bPassThroughEnemies = false;
+  bool bPassThroughEnemySidekicks = false;
 };
 
 /** 04 §3.1 computeReach result: BFS distances from the mover's cell. Only

@@ -724,6 +724,7 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
   Entry.FighterName = Obj->GetStringField(TEXT("fighterName"));
   if (Obj->TryGetBoolField(TEXT("targetsOpponent"), bFlag)) Entry.bTargetsOpponent = bFlag;
   if (Obj->TryGetBoolField(TEXT("canPassThroughEnemies"), bFlag)) Entry.bCanPassThroughEnemies = bFlag;
+  if (Obj->TryGetBoolField(TEXT("canPassThroughEnemySidekicks"), bFlag)) Entry.bCanPassThroughEnemySidekicks = bFlag;
   if (Obj->TryGetBoolField(TEXT("restoreFullHealth"), bFlag)) Entry.bRestoreFullHealth = bFlag;
   if (Obj->TryGetBoolField(TEXT("anyOwner"), bFlag)) Entry.bAnyOwner = bFlag;
   Entry.ZoneFighterName = Obj->GetStringField(TEXT("zoneFighterName"));

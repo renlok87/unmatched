@@ -829,7 +829,7 @@ private:
   TSet<uint64> PendingMoveCells(const FS08BoardModel& Board,
                                 const TArray<FS08BoardFighter>& Fighters,
                                 const FS08BoardFighter& Mover, int32 Allowance,
-                                bool bPassThroughEnemies) const;
+                                const FS08ReachOptions& Options) const;
   /** ComputePendingCells for MOVE / PLACE of the given fighter (not only the picked one). */
   TSet<uint64> PendingCellsFor(const FString& FighterId, const FS08BoardModel& Board,
                                const TArray<FS08BoardFighter>& Fighters) const;

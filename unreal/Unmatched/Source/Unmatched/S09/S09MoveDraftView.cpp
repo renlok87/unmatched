@@ -41,6 +41,7 @@ FS08MoveDraftInput BuildInput(const FS09CommandUi& Ui, const FS08BoardModel& Boa
         if (!bPlace) {
           FS08ReachOptions Options;
           Options.bPassThroughEnemies = Ui.PendingChoice.bCanPassThroughEnemies;
+          Options.bPassThroughEnemySidekicks = Ui.PendingChoice.bCanPassThroughEnemySidekicks;
           const FS08ReachMap Reach = FS08BoardModel::ComputeReachMap(
               Board, Fighters, Ui.PendingFighterId, Ui.PendingChoice.bHasValue ? Ui.PendingChoice.Value : 1, Options);
           FS08BoardModel::BuildCanonicalPath(Board, Fighters, Reach, Dest, Out.Path);

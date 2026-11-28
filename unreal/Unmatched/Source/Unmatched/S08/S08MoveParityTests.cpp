@@ -1428,6 +1428,16 @@ bool FS08MoveParityReachAndKeyTest::RunTest(const FString&) {
                  Path == MpPath({FIntPoint(1, 0), FIntPoint(2, 0), FIntPoint(3, 0)}));
     TestFalse(TEXT("pass-through never ends on the enemy"),
               FS08BoardModel::BuildCanonicalPath(Board, Fighters, Through, FIntPoint(2, 0), Path));
+    FS08ReachOptions PassSidekicks;
+    PassSidekicks.bPassThroughEnemySidekicks = true;
+    TestFalse(TEXT("sidekick pass-through still blocks an enemy hero"),
+              FS08BoardModel::ComputeReachMap(Board, Fighters, TEXT("a"), 9, PassSidekicks).Reaches(FIntPoint(3, 0)));
+    Fighters[2].bIsSidekick = true;
+    const FS08ReachMap ThroughSidekick = FS08BoardModel::ComputeReachMap(Board, Fighters, TEXT("a"), 9, PassSidekicks);
+    TestTrue(TEXT("sidekick pass-through reaches the free cell behind the sidekick"),
+             FS08BoardModel::BuildCanonicalPath(Board, Fighters, ThroughSidekick, FIntPoint(3, 0), Path));
+    TestFalse(TEXT("sidekick pass-through preserves the occupied endpoint rule"),
+              FS08BoardModel::BuildCanonicalPath(Board, Fighters, ThroughSidekick, FIntPoint(2, 0), Path));
     const FS08ReachMap Theirs = FS08BoardModel::ComputeReachMap(Board, Fighters, TEXT("e"), 5);
     TestTrue(TEXT("moving the opponent's fighter: p1 fighters are ITS enemies"),
              Theirs.Dist.Num() == 2 && Theirs.Reaches(FIntPoint(3, 0)));
