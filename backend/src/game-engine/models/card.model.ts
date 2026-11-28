@@ -105,6 +105,10 @@ export interface CardEffect {
   /** ZONE_AREA_DAMAGE: условный добор при ≥1 повержённом («draw 1 card») */
   readonly drawIfDefeated?: number;
   readonly recoverSourceOnDefeat?: boolean;
+  readonly healPerDamage?: boolean;
+  readonly damagePerAdjacentAlly?: string;
+  readonly fogMove?: FogMove;
+  readonly moveFogOnDecline?: boolean;
   readonly opposingCardValue?: 'boost' | 'printed' | 'zero' | 'ignore';
   /** Swap the defending fighter with its named ally, keeping the committed defense. */
   readonly replaceDefenderOnSwap?: boolean;
@@ -143,9 +147,12 @@ export type EffectConditionKind =
   | 'HEALTH_AT_MOST'
   // «started this turn in a different space» (Momentous Shift и др.)
   | 'MOVED_THIS_TURN'
+  | 'FIRST_ACTION'
   | 'THIRD_ACTION'
   | 'LEFT_START_ZONE'
   | 'MATCHED_COMBAT_VALUES'
+  | 'ON_FOG'
+  | 'STARTED_ON_FOG'
   | 'OPPONENT_IS_HERO'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
   | 'SHARES_ZONE_WITH_OPPONENT'
@@ -178,6 +185,7 @@ export interface ChooseOption {
 export type CountSource =
   // «for each other friendly fighter adjacent to the opposing fighter»
   | 'FRIENDLY_ADJACENT_TO_OPPONENT'
+  | 'NAMED_ALLIES_IN_OPPONENT_ZONE'
   // «equal to the number of cards in your hand» (вместе с SET_VALUE 0)
   | 'CARDS_IN_HAND'
   // «for each other VOYAGE card in your discard pile» (namePrefix)
@@ -191,6 +199,15 @@ export interface CountSpec {
   readonly namePrefix?: string;
   /** Множитель за единицу счётчика (default 1) */
   readonly per?: number;
+}
+
+export interface FogMove {
+  readonly distance?: number;
+  readonly opponent?: boolean;
+  readonly different?: boolean;
+  readonly fromFighter?: boolean;
+  readonly bringFighter?: boolean;
+  readonly all?: boolean;
 }
 
 /**
@@ -215,6 +232,8 @@ export type CardChoice =
   | 'SHUFFLE_FROM_OPPONENT_HAND'
   | 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE'
   | 'DISCARD_SELECTED_OR_DAMAGE'
+  | 'STACK_FROM_HAND'
+  | 'REPLACE_ATTACK'
   | 'DISCARD_OWN_AND_DAMAGE_HERO';
 
 export enum EffectType {
@@ -241,6 +260,10 @@ export enum EffectType {
   // вернуть ЭТУ карту из сброса в руку
   RETURN_TO_HAND = 'RETURN_TO_HAND',
   REVEALED_CARD_CHOICE = 'REVEALED_CARD_CHOICE',
+  DISCARD_FOR_VALUE = 'DISCARD_FOR_VALUE',
+  MOVE_FOG = 'MOVE_FOG',
+  PLACE_ON_FOG = 'PLACE_ON_FOG',
+  VANISH_FIGHTER = 'VANISH_FIGHTER',
   TURN_ATTACK_BONUS = 'TURN_ATTACK_BONUS',
   SWAP_SPACES = 'SWAP_SPACES',
   SET_OPPONENT_CARD_VALUE = 'SET_OPPONENT_CARD_VALUE',
@@ -312,6 +335,8 @@ export enum EffectTarget {
   FIGHTERS_ADJACENT_TO_SELF = 'FIGHTERS_ADJACENT_TO_SELF',
   // один смежный враг (MVP: первый валидный + warn, до pendingEffects)
   ADJACENT_ENEMY = 'ADJACENT_ENEMY',
+  ENEMIES_ON_FOG = 'ENEMIES_ON_FOG',
+  ANY_FIGHTER = 'ANY_FIGHTER',
   ANY_ADJACENT_FIGHTER = 'ANY_ADJACENT_FIGHTER',
   // «Move Daredevil…» / «Dr. Watson recovers…» — по fighterName
   NAMED_FIGHTER = 'NAMED_FIGHTER',

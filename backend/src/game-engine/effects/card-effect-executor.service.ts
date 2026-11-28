@@ -49,6 +49,7 @@ import { numberCardOptions } from './card-value-choice';
 import { abilityConfigOfPlayer, isCardUncancellable, toggleHeroStance } from '../abilities/ability-rules';
 import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { bannerAllows } from '../validators/game-rules.validator';
+import { fogPending, hasFog, isOffBoard } from '../engine/invisible-man';
 
 /**
  * Результат выполнения одного эффекта
@@ -558,8 +559,19 @@ export class CardEffectExecutorService {
 
       case EffectType.MODIFY_VALUE:
       case EffectType.MODIFY_ATTACK:
-      case EffectType.MODIFY_DEFENSE:
-        return { state, result: ok({ valueApplied: value }), valueDelta: value };
+      case EffectType.MODIFY_DEFENSE: {
+        const delta = effect.opposingCardValue === 'boost' ? context.opposingBoostValue ?? 0 : value;
+        return { state, result: ok({ valueApplied: delta }), valueDelta: delta };
+      }
+
+      case EffectType.DISCARD_FOR_VALUE: {
+        const hand = state.handZones[context.playerId]?.cards ?? [];
+        if (!context.combat || !hand.length) return noTargets();
+        const queue = state.metadata.pendingEffects ?? [];
+        const pending: PendingEffect = { id: `${effect.id}-p${queue.length}`, playerId: context.playerId,
+          type: 'DISCARD_CARDS', optional: true, discardForValue: true, value: hand.length, text: effect.text };
+        return { state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } }, result: ok({}) };
+      }
 
       case EffectType.VALUE_PER_COUNT: {
         const count = await this.computeCount(state, effect, context);
@@ -738,6 +750,12 @@ export class CardEffectExecutorService {
         }
         let next = state;
         for (const t of targets) next = this.applyDamage(next, t, value);
+        if (effect.healPerDamage && context.fighterId) {
+          const dealt = targets.reduce((sum, id) => sum + Math.max(0,
+            (state.fighters.find(fighter => fighter.id === id)?.health ?? 0) -
+            (next.fighters.find(fighter => fighter.id === id)?.health ?? 0)), 0);
+          next = this.applyHeal(next, context.fighterId, dealt);
+        }
         if (this.abilityRegistry) next = await this.abilityRegistry.triggerNewDefeats(state, next);
         return { state: next, result: ok({ targetIds: targets, valueApplied: value }) };
       }
@@ -813,6 +831,9 @@ export class CardEffectExecutorService {
         const count = value || 1;
         const hand = state.handZones[opponentId]?.cards ?? [];
         if (hand.length === 0) {
+          if (effect.moveFogOnDecline) {
+            return this.applyOneEffectRaw(state, { ...effect, type: EffectType.MOVE_FOG, fogMove: { all: true }, optional: true }, context);
+          }
           if (effect.drawOnDecline) {
             const next = await this.deckManagement.drawCards(state, context.playerId, effect.drawOnDecline);
             return { state: next, result: ok({ targetIds: [context.playerId], valueApplied: effect.drawOnDecline }) };
@@ -830,6 +851,7 @@ export class CardEffectExecutorService {
           value: count,
           ...(effect.optional && { optional: true }),
           ...(effect.drawOnDecline && { declineDraw: { playerId: context.playerId, count: effect.drawOnDecline } }),
+          ...(effect.moveFogOnDecline && { declineFogPlayerId: context.playerId, effectContext: context }),
           text: effect.text,
         };
         const next: GameState = {
@@ -872,6 +894,31 @@ export class CardEffectExecutorService {
       case EffectType.RETURN_TO_HAND:
         return this.applyReturnToHand(state, effect, context);
 
+      case EffectType.VANISH_FIGHTER: {
+        if (!context.fighterId) return noTargets();
+        const next = { ...state, fighters: state.fighters.map(fighter => fighter.id === context.fighterId
+          ? { ...fighter, position: { x: -1, y: -1 } } : fighter) };
+        return { state: next, result: ok({ targetIds: [context.fighterId] }) };
+      }
+
+      case EffectType.MOVE_FOG:
+      case EffectType.PLACE_ON_FOG: {
+        const fighter = state.fighters.find(candidate => candidate.id === context.fighterId);
+        const move = effect.fogMove;
+        const opponent = move?.opponent || move?.different ? this.opponentPlayerId(state, context) : undefined;
+        if (!fighter || ((move?.opponent || move?.different) && !opponent)) return noTargets();
+        const queue = state.metadata.pendingEffects ?? [];
+        const pending = fogPending(state, `${effect.id}-p${queue.length}`, move?.opponent ? opponent! : context.playerId, {
+          mode: effect.type === EffectType.PLACE_ON_FOG ? 'teleport' : move?.fromFighter ? 'destination' : 'source',
+          fighterId: fighter.id,
+          ...(move?.fromFighter && { source: fighter.position }),
+          distance: move?.distance, bringFighter: move?.bringFighter, all: move?.all,
+          ...(move?.different && { opponentNext: opponent }),
+        }, effect.optional);
+        if (!pending) return noTargets();
+        return { state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } }, result: ok({}) };
+      }
+
       case EffectType.TURN_ATTACK_BONUS: {
         const targets = await this.resolveTargets(state, effect, context);
         if (targets.length === 0) return noTargets();
@@ -885,6 +932,9 @@ export class CardEffectExecutorService {
       }
 
       case EffectType.REVEALED_CARD_CHOICE: {
+        if (effect.cardChoice === 'REPLACE_ATTACK' || effect.cardChoice === 'STACK_FROM_HAND') {
+          return this.openHandChoice(state, effect, context);
+        }
         const fromDiscard = effect.cardChoice === 'RECOVER_FROM_DISCARD' ||
           effect.cardChoice === 'SHUFFLE_NON_SCHEME_FROM_DISCARD';
         const ownerId = fromDiscard ? context.playerId : this.opponentPlayerId(state, context);
@@ -1102,8 +1152,8 @@ export class CardEffectExecutorService {
 
         // Skirmish (GD-023): «choose one of the fighters in the combat» —
         // ОДИН pending с выбором ЛЮБОГО живого участника боя (anyOwner).
-        if (effect.type === EffectType.MOVE && effect.target === EffectTarget.COMBAT_FIGHTER) {
-          const participants = context.combat
+        if (effect.type === EffectType.MOVE && (effect.target === EffectTarget.COMBAT_FIGHTER || effect.target === EffectTarget.ANY_FIGHTER)) {
+          const participants = effect.target === EffectTarget.ANY_FIGHTER ? fighterIds : context.combat
             ? [context.combat.attackerFighterId, context.combat.targetFighterId]
             : [];
           const living = participants.filter((id) =>
@@ -1119,6 +1169,7 @@ export class CardEffectExecutorService {
             fighterIds: living,
             value: value || undefined,
             anyOwner: true,
+            damagePerAdjacentAlly: effect.damagePerAdjacentAlly,
             optional: effect.optional,
             text,
           };
@@ -1450,8 +1501,18 @@ export class CardEffectExecutorService {
       case 'PREDICTED_ATTACK_VALUE':
         return state.metadata.combatInfo?.predictedAttackValue !== undefined &&
           state.metadata.combatInfo.predictedAttackValue === context.opposingPrintedValue;
+      case 'FIRST_ACTION':
+        return context.playerId === state.currentTurnPlayerId && !state.metadata.actionsTakenThisTurn;
       case 'THIRD_ACTION':
         return context.playerId === state.currentTurnPlayerId && state.metadata.actionsTakenThisTurn === 3;
+      case 'ON_FOG': {
+        const fighter = conditionFighter();
+        if (!fighter) return false;
+        const standingOnFog = hasFog(state.boardState, fighter.position);
+        return when.negate ? !standingOnFog : standingOnFog;
+      }
+      case 'STARTED_ON_FOG':
+        return context.playerId === state.currentTurnPlayerId && state.metadata.startedOnFog === true;
       case 'LEFT_START_ZONE': {
         const fighter = conditionFighter();
         const start = fighter ? state.metadata.turnStartPositions?.[fighter.id] : undefined;
@@ -1573,6 +1634,13 @@ export class CardEffectExecutorService {
         }
         return count;
       }
+      case 'NAMED_ALLIES_IN_OPPONENT_ZONE': {
+        const opponent = state.fighters.find(fighter => fighter.id === context.opposingFighterId);
+        if (!opponent) return 0;
+        return state.fighters.filter(fighter => fighter.ownerId === context.playerId && !fighter.isDefeated && fighter.health > 0 &&
+          this.nameMatches(fighter.name, spec.namePrefix ?? '') &&
+          this.adjacencyService.isInSameZone(state, fighter.position, opponent.position)).length;
+      }
       case 'DISCARD_NAME_PREFIX': {
         const prefix = (spec.namePrefix ?? '').toLowerCase();
         if (!prefix) return 0;
@@ -1619,7 +1687,8 @@ export class CardEffectExecutorService {
 
       case EffectTarget.OPPONENT_HERO: {
         const ownerId = this.opponentPlayerId(state, context);
-        return liveTarget(state.fighters.find(fighter => fighter.ownerId === ownerId && fighter.type === FighterType.HERO)?.id);
+        return liveTarget(state.fighters.find(fighter => fighter.ownerId === ownerId &&
+          fighter.type === FighterType.HERO && !isOffBoard(fighter))?.id);
       }
       case EffectTarget.OPPONENT_FIGHTERS_IN_ZONE: {
         const anchor = state.fighters.find(fighter => fighter.ownerId === context.playerId &&
@@ -1635,9 +1704,11 @@ export class CardEffectExecutorService {
       case EffectTarget.DEFENDER:
         return liveTarget(context.combat?.targetFighterId);
 
+      case EffectTarget.ENEMIES_ON_FOG:
       case EffectTarget.ALL_ENEMIES:
         return state.fighters
-          .filter((f) => f.ownerId !== context.playerId && !f.isDefeated && f.health > 0)
+          .filter((f) => f.ownerId !== context.playerId && !f.isDefeated && f.health > 0 && !isOffBoard(f) &&
+            (target !== EffectTarget.ENEMIES_ON_FOG || hasFog(state.boardState, f.position)))
           .map((f) => f.id);
 
       case EffectTarget.ALL_ALLIES:
@@ -1708,9 +1779,10 @@ export class CardEffectExecutorService {
       }
 
       // Command the Storms (GD-022): ВСЕ живые бойцы, обе стороны
+      case EffectTarget.ANY_FIGHTER:
       case EffectTarget.EACH_FIGHTER: {
         return state.fighters
-          .filter((f) => !f.isDefeated && f.health > 0)
+          .filter((f) => !f.isDefeated && f.health > 0 && !isOffBoard(f))
           .map((f) => f.id);
       }
 
@@ -1880,6 +1952,46 @@ export class CardEffectExecutorService {
       },
       valueDelta: boost,
     };
+  }
+
+  private openHandChoice(state: GameState, effect: CardEffect, context: EffectContext): ApplyOutcome {
+    const replacing = effect.cardChoice === 'REPLACE_ATTACK';
+    const ownerId = replacing ? context.combat?.attackerPlayerId : context.playerId;
+    const unavailable: ApplyOutcome = { state, result: { success: false, effectId: effect.id, targetIds: [], message: NO_VALID_TARGETS_MESSAGE } };
+    if (!ownerId) return unavailable;
+    let next = state;
+    if (replacing) {
+      const original = state.discardPiles[ownerId]?.find(card => card.id === context.combat?.attackCardId);
+      if (!original) return unavailable;
+      next = this.applyReturnToHand(state, effect, { ...context, playerId: ownerId, card: original }).state;
+    }
+    const revealed = next.handZones[ownerId]?.cards ?? [];
+    const attacker = replacing ? state.fighters.find(fighter => fighter.id === context.combat?.attackerFighterId) : undefined;
+    const selectable = replacing ? revealed.filter(card => attacker &&
+      (card.cardType === CardType.ATTACK || card.cardType === CardType.VERSATILE || card.cardType === CardType.UNIVERSAL) &&
+      (!card.bannerName || /^any$/i.test(card.bannerName) || bannerAllows(card.bannerName, attacker))) : revealed;
+    const count = Math.min(selectable.length, effect.value ?? 1);
+    if (!count) return unavailable;
+    const queue = next.metadata.pendingEffects ?? [];
+    const pending: PendingEffect = {
+      id: `${effect.id}-p${queue.length}`, type: 'REVEALED_CARD_CHOICE', cardChoice: effect.cardChoice,
+      playerId: context.playerId, cardOwnerId: ownerId, value: count, revealedCards: revealed,
+      ...(replacing && { selectableCardIds: selectable.map(card => card.id) }), text: effect.text,
+    };
+    return {
+      state: { ...next, metadata: { ...next.metadata, pendingEffects: [...queue, pending] } },
+      result: { success: true, effectId: effect.id, targetIds: [ownerId] },
+    };
+  }
+
+  rebuildAttackReveal(state: GameState, attack: Card, defense: Card | null, combat: CombatContext): GameState {
+    const active = state.metadata.combatEffectContinuation;
+    if (!active || active.stage !== 'ON_REVEAL') return state;
+    const revealed = this.createCombatQueue(state, 'ON_REVEAL', attack, defense, combat);
+    return { ...state, metadata: { ...state.metadata, combatEffectContinuation: {
+      ...active, finalAttack: combat.attackValue,
+      remaining: [...active.remaining.filter(item => !item.isAttacker), ...revealed.remaining.filter(item => item.isAttacker)],
+    } } };
   }
 
   /** Return matching discard cards to hand; the hand limit applies at turn end. */

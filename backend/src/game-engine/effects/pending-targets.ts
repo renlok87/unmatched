@@ -126,7 +126,7 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
 function hasDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): boolean {
   if (fighter.effects.some(effect => effect.type === 'immobilized')) return false;
   const zoneAnchor = pending.zoneFighterName
-    ? state.fighters.find((f) => fighterNameMatches(f.name, pending.zoneFighterName!))
+    ? state.fighters.find((f) => (!pending.restoreFullHealth || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
     : undefined;
   if (pending.zoneFighterName && !zoneAnchor) return false;
   const revive = pending.restoreFullHealth === true && (fighter.isDefeated === true || fighter.health <= 0);

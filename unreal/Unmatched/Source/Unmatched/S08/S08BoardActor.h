@@ -571,6 +571,10 @@ private:
   TObjectPtr<UBoxComponent> MapPickBox;       // invisible QueryOnly / Visibility cursor surface over the map
   UPROPERTY()
   TObjectPtr<UInstancedStaticMeshComponent> TopologyDiscs;     // grey view: one disc per space
+  UPROPERTY(Transient)
+  TObjectPtr<UInstancedStaticMeshComponent> FogTokenDiscs;
+  TSet<FIntPoint> DrawnFogCells;
+  void SyncFogTokens(const FS08BoardModel& Board);
   UPROPERTY()
   TObjectPtr<UInstancedStaticMeshComponent> TopologyLinkBars;  // grey view: one bar per link
   UPROPERTY()

@@ -114,7 +114,7 @@ async function importHero(heroKey: string) {
             // движок нормализует через normalizeAttackType (range → ranged)
             attackType: hero.attack,
           },
-          hasTokens: hero.hasTokens,
+          hasTokens: hero.name === 'Invisible Man' || hero.hasTokens,
           sidekicks: hero.sidekicks || [],
           additionalMinis: {
             images: hero.additionalMiniImages || [],

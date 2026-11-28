@@ -11,7 +11,8 @@
  * создавался вообще, и все игровые мутации падали на loadState.
  */
 
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, Optional } from '@nestjs/common';
+import { HeroAbilityRegistry } from '../../game-engine/abilities/hero-ability-registry';
 import { PrismaService } from '../../database/prisma.service';
 import {
   Card,
@@ -39,6 +40,7 @@ import { parseCardEffectTexts, upgradeStaleParserEffects } from '../../game-engi
 import { handSizeLimitsFor } from '../../game-engine/abilities/ability-rules';
 import { distancesFrom, hasTopology, posKey } from '../../game-engine/engine/board-topology';
 import { randomRngState, rngShuffle, type RngState } from '../../game-engine/engine/rng';
+import { fogPending, isInvisibleMan } from '../../game-engine/engine/invisible-man';
 import type { Board } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
@@ -73,6 +75,7 @@ export class GameInitializationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly gameStateService: GameStateService,
+    @Optional() private readonly abilityRegistry?: HeroAbilityRegistry,
   ) {}
 
   /**
@@ -270,7 +273,7 @@ export class GameInitializationService {
       });
     }
 
-    const state: GameState = {
+    let state: GameState = {
       gameId,
       sequenceNumber: 1,
       phase: GamePhase.ACTION_MANEUVER,
@@ -297,6 +300,16 @@ export class GameInitializationService {
         rng,
       },
     };
+
+    const fogSetup = fighters.filter(isInvisibleMan).flatMap(fighter => {
+      const pending = fogPending(state, `fog-setup:${fighter.id}`, fighter.ownerId,
+        { mode: 'setup', fighterId: fighter.id, left: 3 });
+      return pending ? [pending] : [];
+    });
+    if (fogSetup.length) state = { ...state, metadata: { ...state.metadata, pendingEffects: fogSetup } };
+    if (fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId && fighter.heroSlug === 'dracula') && this.abilityRegistry) {
+      state = await this.abilityRegistry.triggerOnTurnStartExtended('dracula', state, state.currentTurnPlayerId);
+    }
 
     // DET-2: стартовый снимок реплея (GameStateSnapshot) — в той же транзакции
     await this.gameStateService.saveState(gameId, state, { startSnapshot: true });
@@ -738,7 +751,7 @@ export class GameInitializationService {
     const value = typeof raw === 'string' ? this.tryParse(raw) : raw;
     if (!Array.isArray(value)) return [];
     // Разворачиваем записи с count/quantity в отдельных бойцов
-    return value.flatMap((sk: any) => {
+    const sidekicks = value.flatMap((sk: any) => {
       const count = Math.min(4, Math.max(1, Number(sk?.count ?? sk?.quantity ?? 1) || 1));
       return Array.from({ length: count }, (_, i) => ({
         name: count > 1 && sk?.name ? `${sk.name} ${i + 1}` : sk?.name,
@@ -748,6 +761,9 @@ export class GameInitializationService {
         attackType: normalizeAttackType(sk?.attackType),
       }));
     });
+    let sisterNumber = 0;
+    return sidekicks.map(sidekick => sidekick.name?.trim().toLowerCase() === 'the sisters'
+      ? { ...sidekick, name: `The Sisters ${++sisterNumber}` } : sidekick);
   }
 
   private tryParse(value: string): unknown {

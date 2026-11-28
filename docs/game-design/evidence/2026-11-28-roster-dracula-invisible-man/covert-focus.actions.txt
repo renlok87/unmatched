@@ -1,0 +1,25 @@
+ROOM roster-fog-covert-focus 39JTH5
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Invisible Man', True], ['King Arthur', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15)]
+39JTH5 seq=1 seat=0 FOG_CHOICE setup M01
+39JTH5 seq=2 seat=0 FOG_CHOICE setup M07
+39JTH5 seq=3 seat=0 FOG_CHOICE setup M08
+{"code":"39JTH5","sequence":5,"fixture":{"positions":{"Invisible Man":{"x":0,"y":3},"King Arthur":{"x":1,"y":5},"Merlin":{"x":2,"y":3}},"hands":{"Invisible Man":{"hand":["Covert Preparation","Coded Notes","Impossible to See","Emerge From Mist","Lurking"],"top":[]},"King Arthur":{"hand":["Excalibur","Swift Strike","Feint","Skirmish","The Lady of the Lake"],"top":[]}},"startSeq":4,"fog":[{"x":0,"y":3},{"x":3,"y":3},{"x":3,"y":5}],"startedOnFog":true}}
+39JTH5 seq=5 seat=0 Invisible Man: Covert Preparation vs King Arthur
+39JTH5 seq=6 seat=1 no defense
+39JTH5 seq=7 seat=0 FOG_CHOICE source M20
+39JTH5 seq=8 seat=0 FOG_CHOICE destination M27
+39JTH5 seq=9 seat=1 FOG_CHOICE source M29
+39JTH5 seq=10 seat=1 FOG_CHOICE destination M30
+COMBAT {"n": 1, "seq": 11, "attackerWon": true, "finalAttack": 2, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "DRAW_CARD", "side": "ATTACKER", "text": "Draw 1 card.", "value": 1, "source": {"kind": "CARD", "name": "Covert Preparation", "cardId": "cmq7d7b0100mhwi741vno6dct::2", "catalogId": "cmq7d7b0100mhwi741vno6dct"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["cmq7d4b3z000ewi205ca0fphl"], "effectId": "cmq7d7b0100mhwi741vno6dct-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}, {"i": 1, "kind": "MOVE_FOG", "side": "ATTACKER", "text": "Move 1 fog token up to 2 spaces, then your opponent moves a different fog token up to 2 spaces.", "source": {"kind": "CARD", "name": "Covert Preparation", "cardId": "cmq7d7b0100mhwi741vno6dct::2", "catalogId": "cmq7d7b0100mhwi741vno6dct"}, "timing": "AFTER", "outcome": "CHOICE", "targets": [], "effectId": "cmq7d7b0100mhwi741vno6dct-after-1", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b0100mhwi741vno6dct::2", "defenderDamage": 2, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK 39JTH5 11 both-picks [('Invisible Man', 15, []), ('King Arthur', 16, []), ('Merlin', 7, [])]
+39JTH5 seq=11 seat=0 begin maneuver
+39JTH5 seq=12 seat=0 commit maneuver with no movement
+39JTH5 seq=13 seat=1 King Arthur: Excalibur vs Invisible Man
+39JTH5 seq=14 seat=0 defense Coded Notes
+CHOICE 16 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b0000mfwi74u9a7wyam-after-1-p0 optional=None options=[]
+REVEALED ['Impossible to See', 'Emerge From Mist', 'Lurking', 'Reign of Terror', 'Confound', 'Emerge From Mist', 'Slip Away', 'Surprise Attack']
+39JTH5 seq=16 seat=0 REVEALED_CARD_CHOICE
+COMBAT {"n": 2, "seq": 17, "attackerWon": true, "finalAttack": 6, "finalDefense": 3, "appliedEffects": [{"i": 0, "kind": "DRAW_CARD", "side": "DEFENDER", "text": "Draw 3 cards, then choose 2 cards from your hand and put them on top of your deck in any order.", "value": 3, "source": {"kind": "CARD", "name": "Coded Notes", "cardId": "cmq7d7b0000mfwi74u9a7wyam::0", "catalogId": "cmq7d7b0000mfwi74u9a7wyam"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["cmq7d4b3z000ewi205ca0fphl"], "effectId": "cmq7d7b0000mfwi74u9a7wyam-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}, {"i": 1, "kind": "REVEALED_CARD_CHOICE", "side": "DEFENDER", "text": "Draw 3 cards, then choose 2 cards from your hand and put them on top of your deck in any order.", "source": {"kind": "CARD", "name": "Coded Notes", "cardId": "cmq7d7b0000mfwi74u9a7wyam::0", "catalogId": "cmq7d7b0000mfwi74u9a7wyam"}, "timing": "AFTER", "outcome": "CHOICE", "targets": ["cmq7d4b3z000ewi205ca0fphl"], "effectId": "cmq7d7b0000mfwi74u9a7wyam-after-1", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b1500nrwi74c9su6mck::0", "defenderCardId": "cmq7d7b0000mfwi74u9a7wyam::0", "defenderDamage": 3, "targetFighterId": "f-0-hero", "attackerPlayerId": "cmq7d4b260007wi20tutudxoa", "defenderPlayerId": "cmq7d4b3z000ewi205ca0fphl", "attackerFighterId": "f-1-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK 39JTH5 17 coded-notes [('Invisible Man', 12, []), ('King Arthur', 16, []), ('Merlin', 7, [])]
+FOCUS_PASS covert 39JTH5 17

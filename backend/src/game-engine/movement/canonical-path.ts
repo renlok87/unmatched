@@ -35,7 +35,8 @@
 
 import type { Fighter, Position } from '../models';
 import { getFighterMovement } from '../models';
-import { hasTopology, isInBounds, neighbours, posKey } from '../engine/board-topology';
+import { hasTopology, isInBounds, posKey } from '../engine/board-topology';
+import { movementNeighbours } from '../engine/invisible-man';
 import type { TopologyBoard } from '../engine/board-topology';
 import { isCellPassable, isFreeEndpoint, isLivingFighter } from './traversal';
 
@@ -88,7 +89,7 @@ export function computeReach(
   const dist = new Map<string, number>([[startKey, 0]]);
   const parent = new Map<string, string | null>([[startKey, null]]);
   const result: ReachMap = { moverId, ownerId: mover.ownerId, start, maxSteps, dist, parent };
-  if (!board) return result;
+  if (!board || !isInBounds(board, start)) return result;
 
   const enemyCells = new Set<string>(
     opts.passThroughEnemies
@@ -104,7 +105,7 @@ export function computeReach(
     const currentKey = posKey(current);
     const d = dist.get(currentKey) ?? 0;
     if (d >= maxSteps) continue;
-    for (const next of neighbours(board, current)) {
+    for (const next of movementNeighbours(board, mover, current)) {
       const nextKey = posKey(next);
       if (dist.has(nextKey)) continue;
       if (!isPassableSpace(board, next)) continue;
@@ -163,11 +164,12 @@ export function canonicalPath(
   const steps = reachDistance(reach, dest);
   if (steps === undefined || !isEndpoint(state, reach, dest)) return null;
   const board = state.boardState;
+  const mover = state.fighters.find(fighter => fighter.id === reach.moverId);
   const path: Position[] = [{ x: dest.x, y: dest.y }];
   let current: Position = dest;
   for (let d = steps; d > 1; d--) {
     let best: Position | null = null;
-    for (const candidate of neighbours(board, current)) {
+    for (const candidate of movementNeighbours(board, mover, current)) {
       if (reach.dist.get(posKey(candidate)) !== d - 1) continue;
       if (!best || compareCanonical(board, candidate, best) < 0) best = candidate;
     }

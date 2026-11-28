@@ -1,0 +1,48 @@
+ROOM roster-fog-fogcards-focus MKTNME
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Invisible Man', True], ['King Arthur', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15)]
+MKTNME seq=1 seat=0 FOG_CHOICE setup M01
+MKTNME seq=2 seat=0 FOG_CHOICE setup M07
+MKTNME seq=3 seat=0 FOG_CHOICE setup M08
+{"code":"MKTNME","sequence":5,"fixture":{"positions":{"Invisible Man":{"x":0,"y":3},"King Arthur":{"x":1,"y":5},"Merlin":{"x":2,"y":3}},"hands":{"Invisible Man":{"hand":["Confound","Step Lightly","Lurking","Emerge From Mist","Dreaming of Revenge","Step Lightly"],"top":[]},"King Arthur":{"hand":["Excalibur","Swift Strike","Feint","Skirmish","The Lady of the Lake"],"top":[]}},"startSeq":4,"fog":[{"x":0,"y":3},{"x":1,"y":5},{"x":2,"y":3}],"startedOnFog":true}}
+MKTNME seq=5 seat=0 Invisible Man: Confound vs King Arthur
+MKTNME seq=6 seat=1 no defense
+MKTNME seq=7 seat=1 decline Confound
+MKTNME seq=8 seat=0 FOG_CHOICE source M20
+MKTNME seq=9 seat=0 FOG_CHOICE destination M21
+MKTNME seq=10 seat=0 FOG_CHOICE source M27
+MKTNME seq=11 seat=0 FOG_CHOICE destination M28
+MKTNME seq=12 seat=0 FOG_CHOICE source M17
+MKTNME seq=14 seat=0 scheme Step Lightly
+MKTNME seq=15 seat=0 TARGET_FIGHTER
+MKTNME seq=16 seat=1 FOG_CHOICE source M28
+MKTNME seq=17 seat=1 FOG_CHOICE destination M27
+COMBAT {"n": 1, "seq": 14, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "OPPONENT_DISCARD", "side": "ATTACKER", "text": "Your opponent may choose to discard 1 card. If they do not, you may move each fog token to any other space.", "value": 1, "hidden": {"note": "Оппонент выбирает 1 карт(у) для сброса"}, "source": {"kind": "CARD", "name": "Confound", "cardId": "cmq7d7azt00m3wi742cazabnf::0", "catalogId": "cmq7d7azt00m3wi742cazabnf"}, "timing": "AFTER", "outcome": "CHOICE", "targets": ["cmq7d4b260007wi20tutudxoa"], "effectId": "cmq7d7azt00m3wi742cazabnf-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7azt00m3wi742cazabnf::0", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK MKTNME 18 step-lightly-off-fog [('Invisible Man', 15, []), ('King Arthur', 14, []), ('Merlin', 7, [])]
+MKTNME seq=18 seat=1 King Arthur: Excalibur vs Invisible Man
+MKTNME seq=19 seat=0 defense Lurking
+OPTIONS_PICK 21 1 move 1 fog token up to 3 spaces
+MKTNME seq=21 seat=0 CHOOSE_ONE Lurking move fog
+MKTNME seq=22 seat=0 FOG_CHOICE source M21
+MKTNME seq=23 seat=0 FOG_CHOICE destination M20
+MKTNME seq=24 seat=1 begin maneuver
+MKTNME seq=25 seat=1 commit maneuver with no movement
+MKTNME seq=26 seat=0 Invisible Man: Emerge From Mist vs King Arthur
+MKTNME seq=27 seat=1 no defense
+COMBAT {"n": 3, "seq": 28, "attackerWon": true, "finalAttack": 5, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "SET_VALUE", "side": "ATTACKER", "text": "If Invisible Man started this turn on a space with a fog token, this card's value is 5 instead.", "value": 5, "source": {"kind": "CARD", "name": "Emerge From Mist", "cardId": "cmq7d7b0300mjwi74j5uwit5p::1", "catalogId": "cmq7d7b0300mjwi74j5uwit5p"}, "timing": "DURING", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b0300mjwi74j5uwit5p-during-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b0300mjwi74j5uwit5p::1", "defenderDamage": 5, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK MKTNME 28 emerge-from-fog [('Invisible Man', 11, []), ('King Arthur', 9, []), ('Merlin', 7, [])]
+MKTNME seq=28 seat=0 Invisible Man: Dreaming of Revenge vs King Arthur
+MKTNME seq=29 seat=1 no defense
+COMBAT {"n": 4, "seq": 30, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "DAMAGE", "side": "ATTACKER", "text": "If Invisible Man is on a space with a fog token, all opposing fighters on spaces with fog tokens take 1 damage.", "value": 1, "source": {"kind": "CARD", "name": "Dreaming of Revenge", "cardId": "cmq7d7azu00m5wi74uucf0id1::1", "catalogId": "cmq7d7azu00m5wi74uucf0id1"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["f-1-hero", "f-1-sk0"], "effectId": "cmq7d7azu00m5wi74uucf0id1-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7azu00m5wi74uucf0id1::1", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK MKTNME 30 revenge-on-fog [('Invisible Man', 11, []), ('King Arthur', 5, []), ('Merlin', 6, [])]
+MKTNME seq=30 seat=1 begin maneuver
+MKTNME seq=31 seat=1 commit maneuver with no movement
+MKTNME seq=32 seat=1 begin maneuver
+MKTNME seq=33 seat=1 commit maneuver with no movement
+MKTNME seq=34 seat=0 scheme Step Lightly
+MKTNME seq=35 seat=0 TARGET_FIGHTER
+MKTNME seq=36 seat=1 FOG_CHOICE source M17
+MKTNME seq=37 seat=1 FOG_CHOICE destination M22
+COMBAT {"n": 4, "seq": 30, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "DAMAGE", "side": "ATTACKER", "text": "If Invisible Man is on a space with a fog token, all opposing fighters on spaces with fog tokens take 1 damage.", "value": 1, "source": {"kind": "CARD", "name": "Dreaming of Revenge", "cardId": "cmq7d7azu00m5wi74uucf0id1::1", "catalogId": "cmq7d7azu00m5wi74uucf0id1"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["f-1-hero", "f-1-sk0"], "effectId": "cmq7d7azu00m5wi74uucf0id1-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7azu00m5wi74uucf0id1::1", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK MKTNME 38 step-lightly-on-fog [('Invisible Man', 11, []), ('King Arthur', 2, []), ('Merlin', 6, [])]
+FOCUS_PASS fogcards MKTNME 38

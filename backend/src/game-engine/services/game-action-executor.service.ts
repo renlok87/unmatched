@@ -56,6 +56,7 @@ import { canonicalPath, cardBoost, computeReach, reachDistance } from '../moveme
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { AdjacencyService } from '../engine/adjacency.service';
 import { boardDistance, hasTopology } from '../engine/board-topology';
+import { fogChoiceCells, fogPending, hasFog, isInvisibleMan, isOffBoard, resolveFogSelection } from '../engine/invisible-man';
 import { DeckManagementService } from './deck-management.service';
 import { applyTerminalState } from '../engine/terminal-state';
 import { beowulfRage, changeRage, damageFighter, playerBeowulf } from '../engine/fighter-damage';
@@ -403,6 +404,7 @@ export class GameActionExecutorService {
     const turnStartPositions = Object.fromEntries(
       fightersCleaned.map((f) => [f.id, { x: f.position.x, y: f.position.y }]),
     );
+    const invisible = fightersCleaned.find(fighter => fighter.ownerId === nextPlayerId && isInvisibleMan(fighter));
 
     let started: GameState = {
       ...next,
@@ -417,6 +419,7 @@ export class GameActionExecutorService {
         lastActionBy: userId,
         actionsRemaining: ACTIONS_PER_TURN, // новый ход — 2 действия
         actionsTakenThisTurn: undefined,
+        startedOnFog: invisible ? hasFog(next.boardState, invisible.position) : undefined,
         pendingManeuver: undefined,
         pendingHandDiscard: undefined,
         turnStartPositions,
@@ -445,6 +448,11 @@ export class GameActionExecutorService {
     // (фаза остаётся ACTION_MANEUVER). seq НЕ инкрементируется отдельно —
     // мутация-хук «прицеплена» к той же передаче хода (контракт saveState).
     started = await this.triggerHeroTurnStart(started, nextPlayerId);
+    if (invisible && isOffBoard(invisible)) {
+      const pending = fogPending(started, `fog-return:${invisible.id}:${started.turnCount}`, nextPlayerId,
+        { mode: 'return', fighterId: invisible.id });
+      if (pending) started = { ...started, metadata: { ...started.metadata, pendingEffects: [pending, ...(started.metadata.pendingEffects ?? [])] } };
+    }
 
     // TURN_START-способность могла нанести смертельный урон (damage-эффект):
     // герой противника повержен, его игрок isAlive=false. Пере-проверяем
@@ -825,7 +833,7 @@ export class GameActionExecutorService {
       // делить зону с указанным бойцом.
       if (pending.zoneFighterName) {
         const zoneAnchor = currentState.fighters.find((f) =>
-          fighterNameMatches(f.name, pending.zoneFighterName!),
+          (!pending.restoreFullHealth || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!),
         );
         if (!zoneAnchor || !this.adjacencyService.isInSameZone(currentState, zoneAnchor.position, target)) {
           return {
@@ -857,6 +865,17 @@ export class GameActionExecutorService {
           ),
         },
       };
+
+      if (pending.damagePerAdjacentAlly && !staysInPlace) {
+        const adjacent = await Promise.all(newState.fighters.filter(candidate => candidate.id !== fighter.id &&
+          candidate.ownerId === userId && isLivingFighter(candidate) &&
+          fighterNameMatches(candidate.name, pending.damagePerAdjacentAlly!))
+          .map(candidate => this.adjacencyService.isAdjacent(newState, candidate.position, target)));
+        const damage = adjacent.filter(Boolean).length;
+        if (damage) newState = await this.abilityRegistry.triggerNewDefeats(newState, {
+          ...newState, fighters: newState.fighters.map(candidate => candidate.id === fighter.id ? damageFighter(candidate, damage) : candidate),
+        });
+      }
 
       // РЕАКТИВНЫЕ on-move хуки (РЕАНИМАЦИЯ): MOVE/PLACE-эффект сдвинул бойца —
       // диффим позиции (currentState ДО vs newState ПОСЛЕ) и даём ДРУГИМ героям
@@ -955,6 +974,11 @@ export class GameActionExecutorService {
     if (pending.declineDraw) {
       newState = await this.deckManagement.drawCards(newState, pending.declineDraw.playerId, pending.declineDraw.count);
     }
+    if (pending.declineFogPlayerId && pending.effectContext?.fighterId) {
+      const fog = fogPending(newState, `${pending.id}-fog`, pending.declineFogPlayerId,
+        { mode: 'source', fighterId: pending.effectContext.fighterId, all: true }, true);
+      if (fog) newState = { ...newState, metadata: { ...newState.metadata, pendingEffects: [fog, ...(newState.metadata.pendingEffects ?? [])] } };
+    }
     if (pending.cardChoice === 'DISCARD_SELECTED_OR_DAMAGE') {
       const card = pending.revealedCards?.[0];
       const stillInHand = card && currentState.handZones[userId]?.cards.some(candidate => candidate.id === card.id);
@@ -1043,12 +1067,13 @@ export class GameActionExecutorService {
         return { cardIds: revealed.map((c) => c.id) };
       }
       case 'REVEALED_CARD_CHOICE': {
-        const revealed = pending.revealedCards ?? [];
+        const revealed = (pending.revealedCards ?? []).filter(card => !pending.selectableCardIds || pending.selectableCardIds.includes(card.id));
         const count = pending.value ?? 1;
         if (revealed.length < count) return null;
         return { cardIds: revealed.slice(0, count).map((card) => card.id) };
       }
       case 'CHOOSE_SPACE': {
+        if (pending.fogChoice) return fogChoiceCells(state, pending.fogChoice)[0] ?? null;
         if (pending.stage !== 2) {
           const anchor = state.fighters.find((f) =>
             fighterNameMatches(f.name, pending.zoneFighterName ?? ''),
@@ -1075,7 +1100,7 @@ export class GameActionExecutorService {
         }
         const zoneAnchor = pending.zoneFighterName
           ? state.fighters.find((f) =>
-              fighterNameMatches(f.name, pending.zoneFighterName),
+              (!pending.restoreFullHealth || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName),
             )
           : undefined;
         if (pending.zoneFighterName && !zoneAnchor) return null;
@@ -1384,10 +1409,12 @@ export class GameActionExecutorService {
     context: ActionContext,
   ): Promise<ActionResult> {
     const { userId, currentState } = context;
-    const count = pending.value ?? 1;
+    const limit = pending.value ?? 1;
+    const count = pending.discardForValue ? cardIds?.length ?? 0 : limit;
     const hand = currentState.handZones[userId]?.cards ?? [];
     if (
       !Array.isArray(cardIds) ||
+      (pending.discardForValue && (count < 1 || count > limit)) ||
       cardIds.length !== count ||
       new Set(cardIds).size !== count ||
       cardIds.some((id) => !hand.some((c) => c.id === id))
@@ -1401,6 +1428,15 @@ export class GameActionExecutorService {
     let next = currentState;
     for (const id of cardIds) {
       next = await this.deckManagement.discardCard(next, userId, id);
+    }
+    if (pending.discardForValue) {
+      const chain = next.metadata.combatEffectContinuation;
+      if (!chain || chain.stage !== 'DURING_COMBAT') return { success: false, error: 'Бой больше не ждёт сброса', code: 'STATE_CHANGED' };
+      const attackSide = next.fighters.some(fighter => fighter.id === next.metadata.combatInfo?.attackerId && fighter.ownerId === userId);
+      const field = attackSide ? 'finalAttack' : 'finalDefense';
+      const locked = attackSide ? chain.attackValueLocked : chain.defenseValueLocked;
+      next = { ...next, metadata: { ...next.metadata,
+        combatEffectContinuation: { ...chain, [field]: chain[field] + (locked ? 0 : count) } } };
     }
 
     let newState: GameState = {
@@ -1570,6 +1606,19 @@ export class GameActionExecutorService {
       return { success: false, error: 'CHOOSE_SPACE требует x, y' };
     }
     const target = { x, y };
+    if (pending.fogChoice) {
+      const resolved = resolveFogSelection(currentState, pending, target);
+      if (!resolved) return { success: false, error: 'Эта клетка недоступна для эффекта тумана', code: 'INVALID_POSITION' };
+      const applied = await this.applyMoveReactions(currentState, {
+        ...resolved, sequenceNumber: currentState.sequenceNumber + 1,
+        metadata: { ...resolved.metadata, lastActionAt: new Date(), lastActionBy: userId },
+      });
+      const gameState = await this.drainAfterChoice(applied, context);
+      return { success: true, gameState, metadata: {
+        action: 'resolvePendingEffect', performedAt: new Date(), performedBy: userId,
+        sequenceNumber: gameState.sequenceNumber, effectText: pending.text,
+      } };
+    }
     if (
       target.x < 0 || target.y < 0 ||
       target.x >= currentState.boardState.width || target.y >= currentState.boardState.height
@@ -1725,8 +1774,9 @@ export class GameActionExecutorService {
     const choice = pending.cardChoice;
     const ownerId = pending.cardOwnerId;
     const ownerHand = ownerId ? state.handZones[ownerId] : undefined;
-    const expected = choice === 'INSPECT_OPPONENT_HAND' ? 0 : 1;
-    if (cardIds.length !== expected || cardIds.some(id => !pending.revealedCards?.some(card => card.id === id))) {
+    const expected = pending.value ?? (choice === 'INSPECT_OPPONENT_HAND' ? 0 : 1);
+    if (cardIds.length !== expected || new Set(cardIds).size !== expected || cardIds.some(id =>
+      !pending.revealedCards?.some(card => card.id === id) || (pending.selectableCardIds && !pending.selectableCardIds.includes(id)))) {
       return { success: false, error: `Выберите ровно ${expected} карт из показанных` };
     }
     if (!choice || !ownerId || !ownerHand) {
@@ -1734,7 +1784,33 @@ export class GameActionExecutorService {
     }
 
     let next = state;
-    if (choice === 'RECOVER_FROM_DISCARD') {
+    if (choice === 'STACK_FROM_HAND') {
+      const cards = cardIds.map(id => ownerHand.cards.find(card => card.id === id));
+      const deck = state.decks[ownerId];
+      if (ownerId !== userId || !deck || cards.some(card => !card)) {
+        return { success: false, error: 'Карты для возврата в колоду недоступны', code: 'STATE_CHANGED' };
+      }
+      const drawPile = [...cards.map(card => ({ ...card!, isVisible: false })), ...deck.drawPile];
+      next = { ...state, decks: { ...state.decks, [ownerId]: { ...deck, drawPile, topCard: drawPile[0] } },
+        handZones: { ...state.handZones, [ownerId]: { ...ownerHand, cards: ownerHand.cards.filter(card => !cardIds.includes(card.id)) } } };
+    } else if (choice === 'REPLACE_ATTACK') {
+      const card = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
+      const info = state.metadata.combatInfo;
+      const fighter = state.fighters.find(candidate => candidate.id === info?.attackerId);
+      if (!card || !info || !fighter || ownerId === userId || fighter.ownerId !== ownerId || !info.targetFighterId ||
+          state.metadata.combatEffectContinuation?.stage !== 'ON_REVEAL') {
+        return { success: false, error: 'Бой больше не ждёт новой атаки', code: 'STATE_CHANGED' };
+      }
+      const attackValue = card.attackValue ?? 0;
+      next = await this.deckManagement.discardCard(state, ownerId, card.id);
+      next = { ...next, metadata: { ...next.metadata, combatInfo: { ...info, attackerCardId: card.id, attackValue } } };
+      const defense = info.defenderCardId ? this.findCardAnywhere(state, info.defenderCardId) : null;
+      next = this.cardEffectExecutor.rebuildAttackReveal(next, card, defense, {
+        attackerFighterId: info.attackerId, targetFighterId: info.targetFighterId,
+        attackerPlayerId: ownerId, defenderPlayerId: info.defenderId,
+        attackCardId: card.id, defenseCardId: info.defenderCardId, attackValue, defenseValue: info.defenseValue,
+      });
+    } else if (choice === 'RECOVER_FROM_DISCARD') {
       const discard = state.discardPiles[ownerId] ?? [];
       const card = discard.find(candidate => candidate.id === cardIds[0]);
       if (!card || ownerId !== userId) {
@@ -1997,9 +2073,9 @@ export class GameActionExecutorService {
   }
 
   private nextActionCount(state: GameState): number | undefined {
-    const maryTurn = state.fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId &&
-      (fighter.heroSlug ?? fighter.heroId) === 'bloody-mary' && fighter.type === FighterType.HERO);
-    return maryTurn ? (state.metadata.actionsTakenThisTurn ?? 0) + 1 : undefined;
+    const tracksActions = state.fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId &&
+      fighter.type === FighterType.HERO && ((fighter.heroSlug ?? fighter.heroId) === 'bloody-mary' || isInvisibleMan(fighter)));
+    return tracksActions ? (state.metadata.actionsTakenThisTurn ?? 0) + 1 : undefined;
   }
 
   /**
@@ -3036,7 +3112,8 @@ export class GameActionExecutorService {
         const finalDefense = progress.damage?.finalDefense ??
           (ignoresOpposingCombatValue(attackerCard, attacker.ownerId, reveal.appliedEffects)
             ? 0
-            : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense));
+            : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense +
+              (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
 
         // Only the attack deals combat damage; prevention determines the winner.
         const attackerDamage = 0;

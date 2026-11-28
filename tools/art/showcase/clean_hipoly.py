@@ -43,6 +43,10 @@ JOBS = {
                    "robin-hood-h2-tripo-9b24d073-parts16.glb", {5}),
     "BloodyMary": ("art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/"
                     "bloody-mary-h2-tripo-0f4d6979-parts16.glb", {4}),
+    "Dracula": ("art/pipeline-candidates/ASSET-DRACULA-001/20261127-h2-tripo/source/"
+                "dracula-h2-tripo-629e3e8b-parts12.glb", {2}),
+    "InvisibleMan": ("art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261127-h2-tripo/source/"
+                     "invisible-man-h2-tripo-62e01e95-parts16.glb", {2}),
 }
 
 

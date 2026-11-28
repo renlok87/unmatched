@@ -713,6 +713,8 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
   Entry.Type = Obj->GetStringField(TEXT("type"));
   bool bFlag = false;
   if (Obj->TryGetBoolField(TEXT("optional"), bFlag)) Entry.bOptional = bFlag;
+  if (Obj->TryGetBoolField(TEXT("discardForValue"), bFlag)) Entry.bDiscardForValue = bFlag;
+  Obj->TryGetStringField(TEXT("cardChoice"), Entry.CardChoice);
   int32 Number = 0;
   bool bPresent = false;
   if (FS08Contracts::ReadIntLike(Obj, TEXT("value"), Number, bPresent) && bPresent) {
@@ -755,6 +757,21 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
     }
   }
   const TArray<TSharedPtr<FJsonValue>>* Ids = nullptr;
+  if (Obj->TryGetArrayField(TEXT("selectableCardIds"), Ids) && Ids) {
+    for (const TSharedPtr<FJsonValue>& Id : *Ids) if (Id.IsValid() && Id->Type == EJson::String) Entry.SelectableCardIds.Add(Id->AsString());
+  }
+  const TArray<TSharedPtr<FJsonValue>>* Spaces = nullptr;
+  if (Obj->TryGetArrayField(TEXT("allowedCells"), Spaces) && Spaces) {
+    Entry.bHasAllowedCells = true;
+    for (const TSharedPtr<FJsonValue>& Space : *Spaces) {
+      const TSharedPtr<FJsonObject>* Cell = nullptr;
+      if (!Space.IsValid() || !Space->TryGetObject(Cell) || !Cell->IsValid()) continue;
+      FIntPoint Position;
+      bool bX = false, bY = false;
+      if (FS08Contracts::ReadIntLike(Cell->ToSharedRef(), TEXT("x"), Position.X, bX) && bX &&
+          FS08Contracts::ReadIntLike(Cell->ToSharedRef(), TEXT("y"), Position.Y, bY) && bY) Entry.AllowedCells.Add(Position);
+    }
+  }
   if (Obj->TryGetArrayField(TEXT("fighterIds"), Ids) && Ids) {
     for (const TSharedPtr<FJsonValue>& Id : *Ids) {
       const FString Parsed = Id.IsValid() ? Id->AsString() : FString();

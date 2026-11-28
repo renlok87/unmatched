@@ -605,7 +605,7 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     // 2026-10-21 playtest F5b: the two steps of CHOOSE_SPACE («Беспокойные духи») named in the title - both steps showed
     // the same text, the step 2 question went unnoticed
     const bool bSpaceStep2 = H.Type == TEXT("CHOOSE_SPACE") && H.Stage == 2;
-    if (H.Type == TEXT("CHOOSE_SPACE")) {
+    if (H.Type == TEXT("CHOOSE_SPACE") && !H.bHasAllowedCells) {
       FFormatNamedArguments SA;
       SA.Add(TEXT("k"), FText::AsNumber(bSpaceStep2 ? 2 : 1));
       SA.Add(TEXT("n"), FText::AsNumber(2));
@@ -640,7 +640,7 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.ConfirmWhy = Busy(M.Selected >= 0 ? FS09Reason() : Count(1, 0));
       M.bBack = M.Selected >= 0 && !In.BusyWhy.IsSet();
     } else if (H.IsRevealedCardChoice()) {
-      const bool bOrder = H.Mode == TEXT("ORDER");
+      const bool bOrder = H.Mode == TEXT("ORDER") || H.CardChoice == TEXT("STACK_FROM_HAND");
       M.View = EUmPendingView::Modal;
       M.Body = bOrder ? EUmPendingBody::Order : EUmPendingBody::Pick;
       // 2026-10-15 playtest: the ORDER step showed the same card text as the pick and nothing on what to click
@@ -697,7 +697,7 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       const TCHAR* const PickKey = bSpaceStep2 ? TEXT("why.space.pick.adjacent") : TEXT("why.space.pick");
       const FString Hint = UmPdString(PickKey);
       // F5b: step 2 asks for the space next to the chosen one (the card text was the step 1 question)
-      M.Text = bSpaceStep2 && !Hint.IsEmpty() ? Hint : Hint.IsEmpty() ? FirstSentence(Printed) : FirstSentence(Printed) + TEXT(" ") + Hint;
+      M.Text = H.bHasAllowedCells ? H.Text : bSpaceStep2 && !Hint.IsEmpty() ? Hint : Hint.IsEmpty() ? FirstSentence(Printed) : FirstSentence(Printed) + TEXT(" ") + Hint;
       M.bConfirm = true;
       M.ConfirmWhy = Busy(bPicked ? FS09Reason() : FS09Reason::Make(PickKey));
     } else if (T == TEXT("DISCARD_CARDS")) {
@@ -708,9 +708,11 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       FFormatNamedArguments A;
       A.Add(TEXT("n"), FText::AsNumber(Need));
       A.Add(TEXT("h"), FText::AsNumber(Have));
-      M.Text = UmPdString(TEXT("hud.pending.discard.count"), &A);
+      M.Text = H.bDiscardForValue ? FString::Printf(TEXT("Выберите карты для сброса. Бонус к атаке +%d"), Have)
+                                  : UmPdString(TEXT("hud.pending.discard.count"), &A);
       M.bConfirm = true;
-      M.ConfirmWhy = Busy(Have == Need ? FS09Reason()
+      const bool bValidCount = H.bDiscardForValue ? Have > 0 && Have <= Need : Have == Need;
+      M.ConfirmWhy = Busy(bValidCount ? FS09Reason()
                                        : FS09Reason::Make(TEXT("why.discard.count")).Arg(TEXT("need"), Need).Arg(TEXT("have"), Have));
       M.bCollapse = false;  // HB-34 discard: «Подтвердить» only (C still collapses)
     } else if (T == TEXT("BOOST_CHOICE")) {
@@ -1120,8 +1122,11 @@ void UUmHudPending::SetFrame(const FUmPendingFrame& InFrame) {
 
 void UUmHudPending::ApplyModel(const FUmPendingModel& InModel) {
   if (bHasModel && Model == InModel) return;
+  const bool bSameBody = bHasModel && Model.View == InModel.View && Model.Body == InModel.Body &&
+                         Model.HeadId == InModel.HeadId;
   Model = InModel;
   bHasModel = true;
+  if (Body && !bSameBody) Body->ScrollToStart();
   Relayout();
   // the change line (no names, no texts): the form, the kind, the head and what the buttons do
   const FString Key = FString::Printf(TEXT("view=%s kind=%s head=%s body=%s queue=%d pick=%d/%d sel=%d"),
@@ -1302,7 +1307,6 @@ void UUmHudPending::Relayout() {
     }
     // the 4 su bar only when the body scrolls (HB-34: «прокрутка только при превышении cap»)
     Body->SetScrollBarVisibility(P.ScrollSu > 0.5f ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
-    Body->ScrollToStart();
   }
   ApplyCards();
   // ---- the counter (PICK) ----
@@ -1341,12 +1345,32 @@ void UUmHudPending::ApplyCards() {
       if (Self && Inspected && Self->Callbacks.OnInspect) Self->Callbacks.OnInspect(Inspected->GetCard());
     });
   }
+  if (bCards && Model.Body == EUmPendingBody::Order && BodyCanvas && WidgetTree) {
+    const UUmHudTheme& Theme = UUmHudTheme::Get();
+    while (ChipPool.Num() < Model.Cards.Num()) {
+      UBorder* Chip = WidgetTree->ConstructWidget<UBorder>();
+      UTextBlock* Number = WidgetTree->ConstructWidget<UTextBlock>();
+      FSlateFontInfo Font = Theme.Font(TEXT("font.card"));
+      Font.Size = UmHudTheme::PointsFromSu(20.0f);
+      Number->SetFont(Font);
+      Number->SetColorAndOpacity(FSlateColor(Theme.Color(TEXT("card.navy"))));
+      Chip->SetHorizontalAlignment(HAlign_Center);
+      Chip->SetVerticalAlignment(VAlign_Center);
+      Chip->SetPadding(FMargin(0.0f));
+      Chip->SetBrush(FSlateRoundedBoxBrush(Theme.Color(TEXT("card.glyph")), 0.5f * OrderChipSu,
+                                          Theme.Color(TEXT("mark.keyline")), 1.0f));
+      Chip->SetContent(Number);
+      BodyCanvas->AddChildToCanvas(Chip);
+      ChipPool.Add(Chip);
+      ChipText.Add(Number);
+    }
+  }
   for (int32 I = 0; I < CardPool.Num(); ++I) {
     UUmCardWidget* C = CardPool[I];
     const bool bOn = bCards && Model.Cards.IsValidIndex(I) && PlanNow.Cards.IsValidIndex(I);
     UmPdShow(C, bOn, ESlateVisibility::Visible);
     const bool bChip = bOn && Model.Body == EUmPendingBody::Order && Model.Cards[I].Order > 0 && PlanNow.Chips.IsValidIndex(I);
-    if (ChipPool.IsValidIndex(I)) UmPdShow(ChipPool[I], bChip);
+    if (ChipPool.IsValidIndex(I)) UmPdShow(ChipPool[I], bChip, ESlateVisibility::HitTestInvisible);
     if (!bOn || !C) continue;
     const FUmPendingCard& Card = Model.Cards[I];
     FUmCardState S;

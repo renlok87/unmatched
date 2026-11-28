@@ -1,0 +1,37 @@
+ROOM roster-fog-vanish-focus BBF4BZ
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Invisible Man', True], ['King Arthur', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15)]
+BBF4BZ seq=1 seat=0 FOG_CHOICE setup M01
+BBF4BZ seq=2 seat=0 FOG_CHOICE setup M07
+BBF4BZ seq=3 seat=0 FOG_CHOICE setup M08
+{"code":"BBF4BZ","sequence":5,"fixture":{"positions":{"Invisible Man":{"x":0,"y":3},"King Arthur":{"x":4,"y":5},"Merlin":{"x":2,"y":3}},"hands":{"Invisible Man":{"hand":["Vanish","Vanish","Rolling Fog","Emerge From Mist","Covert Preparation"],"top":[]},"King Arthur":{"hand":["Excalibur","Swift Strike","Feint","Skirmish","The Lady of the Lake"],"top":[]}},"startSeq":4,"fog":[{"x":0,"y":3},{"x":3,"y":3},{"x":3,"y":5}],"startedOnFog":true,"health":{"Invisible Man":12}}}
+BBF4BZ seq=5 seat=0 scheme Vanish
+CHECK BBF4BZ 6 vanished-first-action [('Invisible Man', 13, []), ('King Arthur', 18, []), ('Merlin', 7, [])]
+BBF4BZ seq=6 seat=1 begin maneuver
+BBF4BZ seq=7 seat=1 commit maneuver with no movement
+BBF4BZ seq=8 seat=1 begin maneuver
+BBF4BZ seq=9 seat=1 commit maneuver with no movement
+BBF4BZ seq=10 seat=0 FOG_CHOICE return M20
+CHECK BBF4BZ 11 returned [('Invisible Man', 13, []), ('King Arthur', 18, []), ('Merlin', 7, [])]
+BBF4BZ seq=11 seat=0 begin fog maneuver
+BBF4BZ seq=12 seat=0 M20 to M29 over fog
+CHECK BBF4BZ 13 fog-traversal [('Invisible Man', 13, []), ('King Arthur', 18, []), ('Merlin', 7, [])]
+BBF4BZ seq=13 seat=0 Invisible Man: Emerge From Mist vs King Arthur
+BBF4BZ seq=14 seat=1 no defense
+COMBAT {"n": 1, "seq": 15, "attackerWon": true, "finalAttack": 5, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "SET_VALUE", "side": "ATTACKER", "text": "If Invisible Man started this turn on a space with a fog token, this card's value is 5 instead.", "value": 5, "source": {"kind": "CARD", "name": "Emerge From Mist", "cardId": "cmq7d7b0300mjwi74j5uwit5p::1", "catalogId": "cmq7d7b0300mjwi74j5uwit5p"}, "timing": "DURING", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b0300mjwi74j5uwit5p-during-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b0300mjwi74j5uwit5p::1", "defenderDamage": 5, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK BBF4BZ 15 emerge-after-moving [('Invisible Man', 13, []), ('King Arthur', 13, []), ('Merlin', 7, [])]
+BBF4BZ seq=15 seat=1 begin maneuver
+BBF4BZ seq=16 seat=1 commit maneuver with no movement
+BBF4BZ seq=17 seat=1 begin maneuver
+BBF4BZ seq=18 seat=1 commit maneuver with no movement
+BBF4BZ seq=19 seat=0 scheme Rolling Fog
+BBF4BZ seq=19 seat=1 hand limit
+BBF4BZ seq=20 seat=0 scheme Rolling Fog
+BBF4BZ seq=21 seat=0 FOG_CHOICE source M22
+BBF4BZ seq=22 seat=0 FOG_CHOICE destination M17
+BBF4BZ seq=23 seat=0 scheme Vanish
+COMBAT {"n": 1, "seq": 15, "attackerWon": true, "finalAttack": 5, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "SET_VALUE", "side": "ATTACKER", "text": "If Invisible Man started this turn on a space with a fog token, this card's value is 5 instead.", "value": 5, "source": {"kind": "CARD", "name": "Emerge From Mist", "cardId": "cmq7d7b0300mjwi74j5uwit5p::1", "catalogId": "cmq7d7b0300mjwi74j5uwit5p"}, "timing": "DURING", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b0300mjwi74j5uwit5p-during-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b0300mjwi74j5uwit5p::1", "defenderDamage": 5, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK BBF4BZ 24 vanished-second-action [('Invisible Man', 14, []), ('King Arthur', 13, []), ('Merlin', 7, [])]
+BBF4BZ seq=24 seat=0 begin maneuver
+BBF4BZ seq=25 seat=0 commit maneuver with no movement
+FOCUS_PASS vanish BBF4BZ 26

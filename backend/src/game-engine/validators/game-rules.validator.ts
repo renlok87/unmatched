@@ -10,7 +10,8 @@ import { getFighterMovement, positionEqual, getActionsRemaining } from '../model
 import { AdjacencyService } from '../engine/adjacency.service';
 import { isCellPassable, isFreeEndpoint, isLivingFighter, isTraversable } from '../movement/traversal';
 import { computeReach, reachDistance } from '../movement/canonical-path';
-import { isAdjacent, isWithinDistance } from '../engine/board-topology';
+import { isWithinDistance } from '../engine/board-topology';
+import { isMovementAdjacent, isOffBoard } from '../engine/invisible-man';
 import { getManeuverMovement } from '../abilities/ability-rules';
 import { canDefendWithBasket } from '../engine/little-red-basket';
 
@@ -103,6 +104,9 @@ export class GameRulesValidator {
     if (!target) {
       return { valid: false, error: 'Target not found', code: 'TARGET_NOT_FOUND' };
     }
+    if (isOffBoard(attacker) || isOffBoard(target)) {
+      return { valid: false, error: 'Fighter is off the board', code: 'OUT_OF_RANGE' };
+    }
 
     // Проверяем фазу игры
     if (state.phase !== 'ACTION_ATTACK') {
@@ -164,6 +168,9 @@ export class GameRulesValidator {
 
     if (attacker.ownerId !== userId) {
       return { valid: false, error: 'Not your attacker', code: 'NOT_YOUR_FIGHTER' };
+    }
+    if (isOffBoard(attacker) || isOffBoard(target)) {
+      return { valid: false, error: 'Fighter is off the board', code: 'OUT_OF_RANGE' };
     }
 
     // Проверяем фазу игры: атака разрешена из любой action-фазы
@@ -358,7 +365,7 @@ export class GameRulesValidator {
     // исключает дубли позиции
     let prev = fighter.position;
     for (const pos of path) {
-      if (!isAdjacent(state.boardState, prev, pos)) {
+      if (!isMovementAdjacent(state.boardState, fighter, prev, pos)) {
         return {
           valid: false,
           error: `Шаг (${prev.x},${prev.y})→(${pos.x},${pos.y}) не является ходом на соседнюю клетку`,
