@@ -3,8 +3,8 @@
   "assetId": "ASSET-KAKODAEMON-001",
   "stage": "1c",
   "generator": "Codex ImageGen",
-  "status": "prepared",
-  "generationCount": 0,
+  "status": "generated_pending_acceptance",
+  "generationCount": 3,
   "perViewLimits": {
     "thisRun": 2,
     "allRuns": 4
@@ -92,7 +92,20 @@
         }
       ],
       "expectedOutputName": "kakodaemon-front.png",
-      "result": null
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-front-g1.png",
+        "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/front-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 12,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
     },
     {
       "view": "left",
@@ -114,7 +127,20 @@
         }
       ],
       "expectedOutputName": "kakodaemon-side.png",
-      "result": null
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-side-g1.png",
+        "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/side-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 13,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
     },
     {
       "view": "back",
@@ -137,12 +163,25 @@
         {
           "role": "selected_left_profile_horn_hand_and_curl_consistency",
           "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
-          "sha256": null,
-          "status": "awaiting_selected_left_view"
+          "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b",
+          "status": "frozen_before_back_call"
         }
       ],
       "expectedOutputName": "kakodaemon-back.png",
-      "result": null
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-back-g1.png",
+        "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/back-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 12,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
     }
   ],
   "checks": {
@@ -165,7 +204,11 @@
       "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
     },
     "minimumTopPct": 4,
-    "generateSheet": true
+    "generateSheet": true,
+    "aggregatePalette": {
+      "path": "art/imagegen/concept-kakodaemon-codex/palette.json",
+      "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+    }
   },
   "sourceControls": {
     "allViewsUseSameDraft": true,

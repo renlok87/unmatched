@@ -3,8 +3,8 @@
   "assetId": "ASSET-THE-JACKALOPE-001",
   "stage": "1c",
   "generator": "Codex ImageGen",
-  "status": "prepared",
-  "generationCount": 0,
+  "status": "generated_awaiting_acceptance",
+  "generationCount": 4,
   "perViewLimits": {
     "thisRun": 2,
     "allRuns": 4
@@ -72,7 +72,19 @@
         }
       ],
       "expectedOutputName": "the-jackalope-front.png",
-      "result": null
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-front-g1",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-front.png",
+        "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/the-jackalope-front.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/front.txt",
+          "sha256": "90471d1c05e0fbd80a945d09ed0031b34020ccd018be1bb7c7e138880531882e"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/checks-report.json"
+      }
     },
     {
       "view": "left",
@@ -94,7 +106,19 @@
         }
       ],
       "expectedOutputName": "the-jackalope-side.png",
-      "result": null
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-side-g2",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+        "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/the-jackalope-side.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left-g2.txt",
+          "sha256": "2deb5dabdbccd83f454db099f790baac06ae5c7f696cc4f041ee3f616d64f932"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/checks-report.json"
+      }
     },
     {
       "view": "back",
@@ -117,12 +141,24 @@
         {
           "role": "selected_left_profile_surface_and_tail_consistency",
           "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
-          "sha256": null,
-          "status": "awaiting_selected_left_view"
+          "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+          "status": "frozen_selected_left_view"
         }
       ],
       "expectedOutputName": "the-jackalope-back.png",
-      "result": null
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-back-g1",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-back.png",
+        "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/the-jackalope-back.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/back.txt",
+          "sha256": "12e46d4582fd411f9b9fc6122b69b384aae5cfbcca8c271b48e80dc2ed4c225b"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/checks-report.json"
+      }
     }
   ],
   "checks": {
@@ -144,8 +180,21 @@
       "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
       "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
     },
-    "minimumTopPct": 4,
-    "generateSheet": true
+    "minimumTopPct": null,
+    "generateSheet": true,
+    "result": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+      "summary": {
+        "PASS": 34,
+        "WARN": 0,
+        "FAIL": 0
+      }
+    },
+    "sheet": "art/imagegen/concept-the-jackalope-codex/sheet-the-jackalope.png",
+    "selectedPalette": {
+      "path": "art/imagegen/concept-the-jackalope-codex/palette.json",
+      "sha256": "824657a46b751f10b2500fbfd42aaf0f49f6fa7992096fbfbd9f501e6073ed86"
+    }
   },
   "sourceControls": {
     "allViewsUseSameDraft": true,

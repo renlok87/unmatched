@@ -1,33 +1,296 @@
 {
   "figureId": "Pandora/sidekick/kakodaemon",
-  "stage": "1a",
-  "status": "анфас 1a принят, контракт рига ожидает согласования",
-  "selected": {
-    "id": "design-front-g4",
+  "stage": "1c",
+  "status": "предложено к приёмке 1c",
+  "design_front": {
     "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
-    "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+    "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f",
+    "acceptance_final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
   },
-  "checks": {
-    "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
-    "summary": {
-      "PASS": 13,
-      "WARN": 0,
-      "FAIL": 0
+  "draft": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/reports/tripo-run.json",
+  "tripoJobId": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+  "draft_sha256": "c3f8ba0568679a7f226d0eea102bbca504a3f1aaf6db1e8666b9b811b1d01cbb",
+  "side_view": "left",
+  "side_ortho": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png",
+  "selected": {
+    "front": {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+      "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-front-g1.png",
+      "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41",
+      "tripo_slot": "FRONT"
+    },
+    "side": {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+      "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-side-g1.png",
+      "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b",
+      "tripo_slot": "LEFT"
+    },
+    "back": {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+      "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-back-g1.png",
+      "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae",
+      "tripo_slot": "BACK"
     }
   },
-  "visibleWatermark": false,
-  "visualObservation": "Маска, два рога, локтевые просветы и цельный завиток читаются в миниатюре. Крайний палец кисти слева частично перекрывает завиток.",
+  "slots": {
+    "FRONT": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+    "LEFT": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+    "BACK": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+    "RIGHT": null
+  },
+  "palette": {
+    "path": "art/imagegen/concept-kakodaemon-codex/palette.json",
+    "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+  },
+  "source_unchanged": true,
+  "source_hashes_before": "art/imagegen/concept-kakodaemon-codex/source-hashes-before.json",
+  "input_manifest": {
+    "path": "art/imagegen/concept-kakodaemon-codex/prompts/draft-1c/inputs.json",
+    "sha256": "08ec9adf17e4d003e8ff6d93fae4cc886613fe1c07615511df696b98b25ae2fb"
+  },
+  "outside_folder": [],
+  "checks": [
+    {
+      "view": "front",
+      "generation": 1,
+      "exit_code": 0,
+      "report": "art/imagegen/concept-kakodaemon-codex/checks/front-g1/checks-report.json",
+      "summary": {
+        "PASS": 12,
+        "WARN": 1,
+        "FAIL": 0
+      }
+    },
+    {
+      "view": "side",
+      "generation": 1,
+      "exit_code": 0,
+      "report": "art/imagegen/concept-kakodaemon-codex/checks/side-g1/checks-report.json",
+      "summary": {
+        "PASS": 13,
+        "WARN": 1,
+        "FAIL": 0
+      }
+    },
+    {
+      "view": "back",
+      "generation": 1,
+      "exit_code": 0,
+      "report": "art/imagegen/concept-kakodaemon-codex/checks/back-g1/checks-report.json",
+      "summary": {
+        "PASS": 12,
+        "WARN": 1,
+        "FAIL": 0
+      }
+    },
+    {
+      "view": "set",
+      "generation": null,
+      "exit_code": 0,
+      "report": "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+      "summary": {
+        "PASS": 34,
+        "WARN": 3,
+        "FAIL": 0
+      },
+      "palette": {
+        "path": "art/imagegen/concept-kakodaemon-codex/palette.json",
+        "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+      }
+    }
+  ],
+  "checklist": [
+    {
+      "view": "front",
+      "item": "Ракурс",
+      "passed": true,
+      "note": "Камера на уровне, строгий анфас и ровная кромка подставки. Текста и водяного знака не видно."
+    },
+    {
+      "view": "front",
+      "item": "Силуэт черновика",
+      "passed": true,
+      "note": "Асимметрия локтей и кистей сохранена. Между локтем и торсом видны просветы, завиток цельный."
+    },
+    {
+      "view": "front",
+      "item": "Дизайн и материал",
+      "passed": true,
+      "note": "Два закрученных фактурных рога, острые уши, исходное лицо и серебристый рельеф G4."
+    },
+    {
+      "view": "front",
+      "item": "Свободные кисти",
+      "passed": true,
+      "note": "Обе кисти пусты, кисть слева в кадре частично перекрывает завиток, правая читается на фоне."
+    },
+    {
+      "view": "front",
+      "item": "Кадр",
+      "passed": true,
+      "note": "Обе кисти, верх рогов и подставка целиком; верхнее поле 3,729 %."
+    },
+    {
+      "view": "front",
+      "item": "Фон",
+      "passed": true,
+      "note": "Ровный тёмно-серый фон. Проверки фона прошли."
+    },
+    {
+      "view": "side",
+      "item": "Ракурс",
+      "passed": true,
+      "note": "Строгий левый профиль, нос обращён влево. Текста и водяного знака не видно."
+    },
+    {
+      "view": "side",
+      "item": "Силуэт черновика",
+      "passed": true,
+      "note": "Дальняя кисть видна на фоне. Ближняя перекрывает изгиб и отделена от него рельефом."
+    },
+    {
+      "view": "side",
+      "item": "Дизайн и материал",
+      "passed": true,
+      "note": "Кольцевые рога, профиль лица и серебристый рельеф соответствуют G4."
+    },
+    {
+      "view": "side",
+      "item": "Свободные кисти",
+      "passed": true,
+      "note": "Две пустые кисти. В зоне перекрытия видны запястье и отдельные пальцы."
+    },
+    {
+      "view": "side",
+      "item": "Кадр",
+      "passed": true,
+      "note": "Рога, кисти и весь низ подставки в кадре; верхнее поле 3,936 %."
+    },
+    {
+      "view": "side",
+      "item": "Фон",
+      "passed": true,
+      "note": "Ровный тёмно-серый фон. Проверки фона прошли."
+    },
+    {
+      "view": "back",
+      "item": "Ракурс",
+      "passed": true,
+      "note": "Строгий вид сзади, затылок и спина по центру. Текста и водяного знака не видно."
+    },
+    {
+      "view": "back",
+      "item": "Силуэт черновика",
+      "passed": true,
+      "note": "Сохранены ориентация изгиба, асимметрия кистей и отверстия по сторонам корпуса."
+    },
+    {
+      "view": "back",
+      "item": "Дизайн и материал",
+      "passed": true,
+      "note": "Тот же литой серебристый рельеф, парные рога, уши и непрерывная опора."
+    },
+    {
+      "view": "back",
+      "item": "Свободные кисти",
+      "passed": true,
+      "note": "Обе пустые кисти читаются с задней стороны, ближние к завитку пальцы видны на фоне."
+    },
+    {
+      "view": "back",
+      "item": "Кадр",
+      "passed": true,
+      "note": "Вся фигура и подставка видны; верхнее поле 3,798 %."
+    },
+    {
+      "view": "back",
+      "item": "Фон",
+      "passed": true,
+      "note": "Ровный тёмно-серый фон. Проверки фона прошли."
+    }
+  ],
+  "facing": {
+    "verdict": "OK",
+    "iou_direct": 0.9477,
+    "iou_mirror": 0.5342,
+    "ortho_size": [
+      1152,
+      1536
+    ],
+    "margin": 0.05,
+    "view": "side",
+    "ortho": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png",
+    "ortho_sha256": "1e7af110e2e9f495cf8b9b12e4674fa4d683b72de02436a4f22379d30527970a"
+  },
+  "warnings": [
+    {
+      "view": "front",
+      "check": "view.frame_top",
+      "value": 3.729,
+      "limit": ">= 4.0 %"
+    },
+    {
+      "view": "side",
+      "check": "view.frame_top",
+      "value": 3.936,
+      "limit": ">= 4.0 %"
+    },
+    {
+      "view": "back",
+      "check": "view.frame_top",
+      "value": 3.798,
+      "limit": ">= 4.0 %"
+    }
+  ],
+  "checks_report": "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+  "sheet": "art/imagegen/concept-kakodaemon-codex/sheet-kakodaemon.png",
+  "generations": {
+    "front": 1,
+    "side": 1,
+    "back": 1
+  },
+  "limit_reached": [],
   "acceptance": {
-    "visualScore": 8.1,
-    "verdict": "pass",
-    "reason": "Две независимые оценки Codex. Использован один профиль по указанию продолжать без Opus.",
-    "final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
+    "status": "pending",
+    "productionEligible": false
   },
-  "tripoJobId": null,
-  "previousSelected": {
-    "id": "design-front-g3",
-    "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
-    "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
-  },
-  "nextCorrection": "Требуется утверждённый контактный риг духа. Габарит раскрытой кисти и контакт завитка с подставкой проверяются на меше."
+  "previous_runs": [
+    {
+      "figureId": "Pandora/sidekick/kakodaemon",
+      "stage": "1a",
+      "status": "анфас 1a принят, контракт рига ожидает согласования",
+      "selected": {
+        "id": "design-front-g4",
+        "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+        "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+      },
+      "checks": {
+        "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
+        "summary": {
+          "PASS": 13,
+          "WARN": 0,
+          "FAIL": 0
+        }
+      },
+      "visibleWatermark": false,
+      "visualObservation": "Маска, два рога, локтевые просветы и цельный завиток читаются в миниатюре. Крайний палец кисти слева частично перекрывает завиток.",
+      "acceptance": {
+        "visualScore": 8.1,
+        "verdict": "pass",
+        "reason": "Две независимые оценки Codex. Использован один профиль по указанию продолжать без Opus.",
+        "final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
+      },
+      "tripoJobId": null,
+      "previousSelected": {
+        "id": "design-front-g3",
+        "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
+        "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
+      },
+      "nextCorrection": "Требуется утверждённый контактный риг духа. Габарит раскрытой кисти и контакт завитка с подставкой проверяются на меше."
+    }
+  ],
+  "palette_source": {
+    "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/palette.json",
+    "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+  }
 }

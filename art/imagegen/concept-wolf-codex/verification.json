@@ -1,7 +1,7 @@
 {
   "figureId": "Ancient Leshen/sidekick/wolf",
-  "stage": "1a",
-  "status": "анфас 1a принят, контракт рига ожидает согласования",
+  "stage": "1c",
+  "status": "лист 1c проверен автоматически, ожидает визуальной приёмки",
   "selected": {
     "id": "design-front-g3",
     "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
@@ -29,5 +29,27 @@
     "reason": "Две независимые оценки Codex. Использован один профиль по указанию продолжать без Opus.",
     "final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json"
   },
-  "tripoJobId": null
+  "tripoJobId": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+  "design_front": {
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+    "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb",
+    "acceptance_final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json"
+  },
+  "draft": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/reports/tripo-run.json",
+  "side_view": "left",
+  "sheet_1c": {
+    "selected": {
+      "front": "wolf-tabletop-metal-1c-front-g1",
+      "side": "wolf-tabletop-metal-1c-side-g2",
+      "back": "wolf-tabletop-metal-1c-back-g1"
+    },
+    "checks": "art/imagegen/concept-wolf-codex/checks-report.json",
+    "summary": {
+      "PASS": 34,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "productionEligible": false,
+    "observation": "Проекция хвоста G2 выходит на 6 пикселей за край подставки. Полный габарит, включая морду, предстоит измерить на меше."
+  }
 }

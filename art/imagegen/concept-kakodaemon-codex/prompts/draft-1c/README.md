@@ -7,7 +7,7 @@
 После выбора PNG выполните команду из корня репозитория.
 
 ```powershell
-python -B -X utf8 tools/art/concept/check_concept_views.py --set art/imagegen/concept-kakodaemon-codex --key kakodaemon --views front,side,back --role creature --palette art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/palette.json --side-ortho art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png --min-top-pct 4 --sheet
+python -B -X utf8 tools/art/concept/check_concept_views.py --set art/imagegen/concept-kakodaemon-codex --key kakodaemon --views front,side,back --role creature --palette art/imagegen/concept-kakodaemon-codex/palette.json --side-ortho art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png --min-top-pct 4 --sheet
 ```
 
-Для штатной приёмки листа проверьте, что design/kakodaemon-front.png содержит утверждённый G4 и совпадает с ним по SHA-256. Для передачи в Tripo нужны 0 FAIL, оценка от 8,0 и отсутствие вето.
+Лист сгенерирован. Для приёмки используйте версионный G4 из поля `design_front` в [verification.json](../../verification.json). Для передачи в Tripo нужны 0 FAIL, оценка от 8,0 и отсутствие вето.

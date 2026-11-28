@@ -1,0 +1,111 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-front.png",
+      "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3"
+    },
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+      "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029"
+    },
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-back.png",
+      "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jackalope-codex",
+    "files": [
+      "sheet-the-jackalope.png",
+      "the-jackalope-front.png",
+      "the-jackalope-side.png",
+      "the-jackalope-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+    "art/imagegen/concept-the-jackalope-codex/generation-records.json",
+    "art/imagegen/concept-the-jackalope-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 0, FAIL 0. Левый профиль, прямой IoU 0.9345 против 0.5062 у зеркала."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "На the-jackalope-front.png ясно отделены уши от развилок рогов и видны четыре группы пальцев на одной опорной линии. На the-jackalope-side.png видны линия морды, просвет между передней и задней опорами, крупное бедро и отдельный короткий хвост. У the-jackalope-back.png читаются обе задние опоры и хвост. Тонкие концы роговых ветвей сохраняют тёмные просветы на sheet-the-jackalope.png.",
+      "frames": [
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png",
+        "sheet-the-jackalope.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На sheet-the-jackalope.png сходятся уровни подставки, вершин рогов, ушей и посадка корпуса. the-jackalope-front.png повторяет утверждённую фронтальную форму, the-jackalope-side.png и the-jackalope-back.png выдерживают строгие ракурсы. В боковом и заднем виде круглое бедро приподнято над базой, а хвост чуть компактнее и ближе к телу, чем на 1b, где бедро касается базы и хвост выступает за задний край.",
+      "frames": [
+        "sheet-the-jackalope.png",
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На the-jackalope-front.png и the-jackalope-side.png различимы веки, нос, основания рогов, пальцы и крупные переходы шерсти, металл сатиновый. На the-jackalope-back.png и на боку широкие поверхности бёдер и стволы рогов дают меньше вторичного рельефа, чем на коллекционном эталоне Medusa.",
+      "frames": [
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "На sheet-the-jackalope.png представлены все три заданных тона #ABB1B6, #757D84, #D2D7DC, и они читаются как база, тень и блик одного серебра. Пара раздвоенных рогов, два уха, четыре опоры, задние бёдра и круглый хвост различимы. На the-jackalope-front.png вершины доминирующих ветвей рогов на 52 пикселя выше ушей, поэтому рога воспринимаются длиннее описания short forked antlers. Пропорция повторяет утверждённый дизайн.",
+      "frames": [
+        "sheet-the-jackalope.png",
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "the-jackalope-side.png",
+      "note": "На листе хвост помещается внутри подставки, а бедро имеет просвет до подставки. Геометрия 1b сохраняет вынос хвоста и контакт бедра с базой. Профиль сохраняет передний вынос морды видимый в 1b, его следует учесть в фактическом габарите."
+    },
+    {
+      "item": "Q",
+      "frame": "the-jackalope-back.png",
+      "note": "На бёдрах и стволах рогов меньше вторичного скульптурного рельефа, чем на эталоне. Крупные формы и сатиновый металл читаются."
+    },
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "note": "Кончики основных ветвей выше ушей. Внешний вид повторяет утверждённый 1a дизайн, где рога длиннее буквального описания в заявке."
+    }
+  ],
+  "status_note": "Лист 1c художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)."
+}

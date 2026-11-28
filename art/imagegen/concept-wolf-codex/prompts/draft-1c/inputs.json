@@ -3,8 +3,8 @@
   "assetId": "ASSET-WOLF-001",
   "stage": "1c",
   "generator": "Codex ImageGen",
-  "status": "prepared",
-  "generationCount": 0,
+  "status": "rendered_pending_visual_review",
+  "generationCount": 4,
   "perViewLimits": {
     "thisRun": 2,
     "allRuns": 4
@@ -71,7 +71,14 @@
         }
       ],
       "expectedOutputName": "wolf-front.png",
-      "result": null
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-front-g1",
+        "path": "art/imagegen/concept-wolf-codex/wolf-front.png",
+        "sha256": "a55b172d3bb9a81c908d527e11df1235b30940bc093c9c69482823b98cfcffae"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-front-g1"
+      ]
     },
     {
       "view": "left",
@@ -93,7 +100,15 @@
         }
       ],
       "expectedOutputName": "wolf-side.png",
-      "result": null
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-side-g2",
+        "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
+        "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-side-g1",
+        "wolf-tabletop-metal-1c-side-g2"
+      ]
     },
     {
       "view": "back",
@@ -116,12 +131,19 @@
         {
           "role": "selected_left_profile_surface_and_tail_consistency",
           "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
-          "sha256": null,
-          "status": "awaiting_selected_left_view"
+          "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a",
+          "status": "selected_generation_attachment"
         }
       ],
       "expectedOutputName": "wolf-back.png",
-      "result": null
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-back-g1",
+        "path": "art/imagegen/concept-wolf-codex/wolf-back.png",
+        "sha256": "8172122a322d8e426ab1cc625827343b651d32a3311bd855265db1ac26f0ca7e"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-back-g1"
+      ]
     }
   ],
   "checks": {

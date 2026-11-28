@@ -12,6 +12,20 @@
 - Для The Jabberwock, The Jackalope и Kakodaemon сохранены брифы стадии 1a, оригиналы Gemini, промпты и контрольные листы. Действующие версии Wolf, Kakodaemon, The Jackalope и The Jabberwock получены с помощью встроенного Codex ImageGen. Все четыре прошли по 13 автоматических проверок. Два игровых экземпляра Kakodaemon используют один дизайн. [Брифы помощников](missing-sidekick-briefs.md).
 - Контрольный подсчёт выполнен read-only-запросом `Hero JOIN Card ON Card.heroId = Hero.id AND Card.count > 0` в рабочей PostgreSQL. Реестр сохраняет фактическое количество карт, включая отклонения от 30.
 
+## Три ракурса пилотных существ
+
+Листы Wolf, The Jackalope и Kakodaemon собраны из анфаса, левого профиля и вида сзади. Для каждого вида зафиксированы исходная ортопроекция и история генерации. В запрос вида сзади включён выбранный левый профиль.
+
+| Фигура | Автоматические проверки | Визуальная приёмка | Материалы |
+| --- | --- | --- | --- |
+| Wolf | 34 PASS, 0 WARN, 0 FAIL | Нужны правки, 7,5 из 10 | [Лист](../../../../art/imagegen/concept-wolf-codex/sheet-wolf.png) · [Проверка](../../../../art/imagegen/concept-wolf-codex/checks-report.json) · [Итог](../../../../art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-sheet-r1/final.json) |
+| The Jackalope | 34 PASS, 0 WARN, 0 FAIL | Принят, 8,1 из 10 | [Лист](../../../../art/imagegen/concept-the-jackalope-codex/sheet-the-jackalope.png) · [Проверка](../../../../art/imagegen/concept-the-jackalope-codex/checks-report.json) · [Итог](../../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-sheet-r1/final.json) |
+| Kakodaemon | 34 PASS, 3 WARN, 0 FAIL | Принят, 8,1 из 10 | [Лист](../../../../art/imagegen/concept-kakodaemon-codex/sheet-kakodaemon.png) · [Проверка](../../../../art/imagegen/concept-kakodaemon-codex/checks-report.json) · [Итог](../../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-sheet-r1/final.json) |
+
+В левом профиле Wolf хвост выступает за кромку подставки на 6 пикселей, в предыдущем варианте вынос составлял 61 пиксель. У The Jackalope хвост в пределах подставки, вынос морды предстоит измерить на меше. У Kakodaemon три предупреждения касаются верхнего поля от 3,729 до 3,936% при ориентире 4%. Все фигуры целиком входят в кадр.
+
+Визуальные оценки даны двумя независимыми сессиями Codex по одному комплекту файлов. Для The Jackalope и Kakodaemon проверены слоты Front, Left и Back и совпадения с 128 записями источников Tripo. Обе заявки подготовлены без отправки. [The Jackalope](../../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/generation-requests/dd80b77a67a5ba3e.json) · [Kakodaemon](../../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/generation-requests/ac32bd53572a292a.json).
+
 ## Пилот A01
 
 Achilles и Medusa идут по маршруту адаптации исходной геометрии в Unreal. Merlin идёт по маршруту ImageGen → Tripo Studio. Для фронта Merlin использованы проектный дизайн и эталон мастерства, а также отдельный промпт для сатинового серебра и упрощённого рельефа.

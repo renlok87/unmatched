@@ -1,0 +1,110 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+      "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41"
+    },
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+      "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b"
+    },
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+      "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex",
+    "files": [
+      "sheet-kakodaemon.png",
+      "kakodaemon-front.png",
+      "kakodaemon-side.png",
+      "kakodaemon-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 3 (верхний отступ), FAIL 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Маска, два загнутых рога, согнутые руки и единая S-образная опора читаются сразу. Просветы у локтей различимы с фаса и тыла. В левом профиле ближняя кисть проецируется на литой завиток, как на черновой орто, и отделяется только рельефом, а ближние к телу пальцы другой руки частично перекрываются на фронте.",
+      "frames": [
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Строгий левый вид соответствует орто по наклону головы, чередованию кистей по глубине и ходу опоры. Тыл правильно обращает асимметрию рук и завитка, а фас близок утверждённому дизайну. В трёх видах верх рогов расположен на 3,73–3,94% от края при целевом отступе 4%, что даёт три WARN без обрезки.",
+      "frames": [
+        "sheet-kakodaemon.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png",
+        "checks-report.json"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Плоскости лица, сегменты рогов, суставы пальцев и плечевой пояс хорошо промоделированы и читаются в серебре. По сравнению с детализацией Medusa нижняя часть завитка и тыльный переход спины представлены широкими сглаженными плоскостями с одним основным направлением рельефа.",
+      "frames": [
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Холодные серебристые полутона, тени и светлые кромки соответствуют трём свотчам одного металла. В нужных ракурсах видны маска, короткие загнутые рога, две разные кисти и просветы у локтей. Толстый завиток образует одно широкое соединение с подставкой во всех видах.",
+      "frames": [
+        "sheet-kakodaemon.png",
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-side.png",
+      "note": "Ближняя кисть зрительно перекрывает завиток и на орто черновика. На этапе модели проверить фактический зазор между пальцами и завитком в проблемном ракурсе."
+    },
+    {
+      "item": "C",
+      "frame": "sheet-kakodaemon.png",
+      "note": "Во всех трёх кадрах рога полностью видны, но поля 3,73–3,94% немного меньше целевых 4%. При следующем экспорте выдержать общий отступ."
+    },
+    {
+      "item": "Q",
+      "frame": "kakodaemon-back.png",
+      "note": "Переход от спины к завитку читается крупной формой; вторичный рельеф здесь заметно проще, чем на лице и рогах."
+    }
+  ],
+  "status_note": "Лист 1c художественно принят, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)."
+}
