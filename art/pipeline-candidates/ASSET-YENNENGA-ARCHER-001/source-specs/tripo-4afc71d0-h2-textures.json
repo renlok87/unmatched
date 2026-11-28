@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-4afc71d0-h2-textures",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "service": "tripo-studio",
+  "task_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/texture-pbr/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+  "date": "2026-11-28",
+  "iteration": "8K/PBR export of the same H3.1 geometry task",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Texture and PBR refinement of the same asset"
+  },
+  "geometry_source_spec": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/source-specs/tripo-4afc71d0-h2.json",
+  "operations": [
+    {
+      "op": "texture",
+      "resolution": "8K",
+      "remove_lighting": true,
+      "url": "https://studio.tripo3d.ai/workspace/texture/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19200,
+        "balance_after": 19170
+      },
+      "evidence": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/texture-run.json"
+    },
+    {
+      "op": "pbr",
+      "url": "https://studio.tripo3d.ai/workspace/texture-pbr/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 5,
+        "observed_debit": 5,
+        "balance_before": 19170,
+        "balance_after": 19165
+      },
+      "evidence": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/texture-run.json"
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-tex8k-pbr-glb",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr.glb",
+      "expected_sha256": "5ae18a0597bf642d5f15766179ec95f70955fee28388111b93eeef282e89e9ee",
+      "expected_bytes": 69209240,
+      "produced_by": "pbr",
+      "origin": "Native Studio 8K/PBR GLB",
+      "in_git": false
+    }
+  ],
+  "expectations": {
+    "h2-tex8k-pbr-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1877384,
+      "glb_materials": 14,
+      "glb_images": 42,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/texture-run.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/stage-3/texture-transfer-readback.json"
+  ]
+}

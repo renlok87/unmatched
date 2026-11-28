@@ -1,0 +1,933 @@
+{
+  "base_part": "tripo_part_2",
+  "bounds_final_m": [
+    [
+      -0.208,
+      -0.208,
+      0.0
+    ],
+    [
+      0.208,
+      0.208,
+      0.45
+    ]
+  ],
+  "checks": {
+    "geometry_identical_parts_vs_textured": {
+      "measured": "per part: triangles equal and unique vertex position sets equal (float32)",
+      "note": "the textured GLB splits vertices along UV seams (more vertices, same positions)",
+      "passed": true
+    },
+    "orientation_inside_out_parts_as_profile": {
+      "expected": [],
+      "measured": [],
+      "passed": true
+    },
+    "part_sets_match": {
+      "expected": [
+        "tripo_part_0",
+        "tripo_part_1",
+        "tripo_part_2",
+        "tripo_part_3",
+        "tripo_part_4",
+        "tripo_part_5",
+        "tripo_part_6",
+        "tripo_part_7",
+        "tripo_part_8",
+        "tripo_part_9",
+        "tripo_part_10",
+        "tripo_part_11",
+        "tripo_part_12",
+        "tripo_part_13"
+      ],
+      "measured": {
+        "parts_glb": [
+          "tripo_part_0",
+          "tripo_part_1",
+          "tripo_part_2",
+          "tripo_part_3",
+          "tripo_part_4",
+          "tripo_part_5",
+          "tripo_part_6",
+          "tripo_part_7",
+          "tripo_part_8",
+          "tripo_part_9",
+          "tripo_part_10",
+          "tripo_part_11",
+          "tripo_part_12",
+          "tripo_part_13"
+        ],
+        "tex_glb": [
+          "tripo_part_0",
+          "tripo_part_1",
+          "tripo_part_2",
+          "tripo_part_3",
+          "tripo_part_4",
+          "tripo_part_5",
+          "tripo_part_6",
+          "tripo_part_7",
+          "tripo_part_8",
+          "tripo_part_9",
+          "tripo_part_10",
+          "tripo_part_11",
+          "tripo_part_12",
+          "tripo_part_13"
+        ]
+      },
+      "passed": true
+    },
+    "parts_glb_sha256_as_source_spec": {
+      "expected": {
+        "bytes": 45187704,
+        "sha256": "c6390fb770fd9687c27a92b2ff999aeaae3d76787eb9b24fdb4f3a076e110034"
+      },
+      "measured": {
+        "bytes": 45187704,
+        "sha256": "c6390fb770fd9687c27a92b2ff999aeaae3d76787eb9b24fdb4f3a076e110034"
+      },
+      "passed": true
+    },
+    "tex_glb_sha256_as_source_spec": {
+      "expected": {
+        "bytes": 69209240,
+        "sha256": "6ae1363dffe8ba1a925f625924571ff5f48c25cc3f287ea5dad11669dd6aa967"
+      },
+      "measured": {
+        "bytes": 69209240,
+        "sha256": "6ae1363dffe8ba1a925f625924571ff5f48c25cc3f287ea5dad11669dd6aa967"
+      },
+      "passed": true
+    }
+  },
+  "figure_bounds_final_m": [
+    [
+      -0.10158,
+      -0.04416,
+      0.05822
+    ],
+    [
+      0.12909,
+      0.04974,
+      0.45
+    ]
+  ],
+  "frame_map": {
+    "base_bottom_src": 0.0,
+    "base_height_m": 0.06,
+    "base_scale": [
+      0.80428809,
+      0.96169351,
+      1.20653021
+    ],
+    "base_top_src": 0.04972938,
+    "centre_xy_src": [
+      -0.02796438,
+      0.0
+    ],
+    "figure_scale": 0.41040941,
+    "figure_top_m": 0.45,
+    "figure_top_src": 1.0
+  },
+  "frame_note": "Tripo GLB metres (glTF +Z front -> Blender -Y) to final metres: base -> diameter x diameter x height of card 04 (non-uniform), other parts uniform x figure_scale about the base centre, feet contact with the base top kept from the source",
+  "orientation": {
+    "tripo_part_0": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000222802,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_1": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000263163,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_10": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000663518,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_11": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000554932,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_12": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000412669,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_13": {
+      "in_area_m2": 2.3e-08,
+      "out_area_m2": 0.001605201,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_2": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.009312954,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_3": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000320963,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_4": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000392901,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_5": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000256074,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_6": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000194111,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_7": {
+      "in_area_m2": 3.5e-08,
+      "out_area_m2": 0.000232562,
+      "sampled_polygons": 4000,
+      "score": 0.9997
+    },
+    "tripo_part_8": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000273661,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    },
+    "tripo_part_9": {
+      "in_area_m2": 0.0,
+      "out_area_m2": 0.000264098,
+      "sampled_polygons": 4000,
+      "score": 1.0
+    }
+  },
+  "parts": {
+    "tripo_part_0": {
+      "final_area_cm2": 466.847,
+      "final_bounds_m": [
+        [
+          -0.05693,
+          -0.02984,
+          0.13183
+        ],
+        [
+          0.07031,
+          0.04974,
+          0.39244
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.16668,
+          -0.07271,
+          0.22474
+        ],
+        [
+          0.14335,
+          0.12119,
+          0.85976
+        ]
+      ],
+      "triangles": [
+        538315,
+        538315
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        270271,
+        270271
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        270271,
+        277043
+      ]
+    },
+    "tripo_part_1": {
+      "final_area_cm2": 439.098,
+      "final_bounds_m": [
+        [
+          -0.05299,
+          -0.04061,
+          0.13158
+        ],
+        [
+          0.05114,
+          0.04089,
+          0.36254
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.15708,
+          -0.09896,
+          0.22414
+        ],
+        [
+          0.09664,
+          0.09964,
+          0.78689
+        ]
+      ],
+      "triangles": [
+        402187,
+        402187
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        202367,
+        202367
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        202367,
+        208908
+      ]
+    },
+    "tripo_part_10": {
+      "final_area_cm2": 99.86,
+      "final_bounds_m": [
+        [
+          -0.058,
+          -0.01434,
+          0.10191
+        ],
+        [
+          -0.0108,
+          0.03006,
+          0.21296
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.16929,
+          -0.03493,
+          0.15183
+        ],
+        [
+          -0.05429,
+          0.07325,
+          0.42244
+        ]
+      ],
+      "triangles": [
+        47646,
+        47646
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        23992,
+        23992
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        23992,
+        24840
+      ]
+    },
+    "tripo_part_11": {
+      "final_area_cm2": 99.475,
+      "final_bounds_m": [
+        [
+          0.00893,
+          -0.01441,
+          0.10207
+        ],
+        [
+          0.05582,
+          0.03006,
+          0.21305
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.00622,
+          -0.03512,
+          0.15224
+        ],
+        [
+          0.10805,
+          0.07324,
+          0.42264
+        ]
+      ],
+      "triangles": [
+        47442,
+        47442
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        23882,
+        23882
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        23882,
+        24769
+      ]
+    },
+    "tripo_part_12": {
+      "final_area_cm2": 60.747,
+      "final_bounds_m": [
+        [
+          0.09166,
+          -0.03806,
+          0.10382
+        ],
+        [
+          0.12329,
+          0.00358,
+          0.25815
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          0.19537,
+          -0.09274,
+          0.15651
+        ],
+        [
+          0.27244,
+          0.00871,
+          0.53255
+        ]
+      ],
+      "triangles": [
+        44734,
+        44734
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        22436,
+        22436
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        22442,
+        23325
+      ]
+    },
+    "tripo_part_13": {
+      "final_area_cm2": 38.633,
+      "final_bounds_m": [
+        [
+          0.09388,
+          -0.00358,
+          0.12887
+        ],
+        [
+          0.09905,
+          0.00235,
+          0.42281
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          0.20079,
+          -0.00873,
+          0.21753
+        ],
+        [
+          0.21337,
+          0.00574,
+          0.93376
+        ]
+      ],
+      "triangles": [
+        7421,
+        7421
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        3799,
+        3799
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        3799,
+        4445
+      ]
+    },
+    "tripo_part_2": {
+      "final_area_cm2": 3375.59,
+      "final_bounds_m": [
+        [
+          -0.208,
+          -0.208,
+          0.0
+        ],
+        [
+          0.208,
+          0.208,
+          0.06
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.28658,
+          -0.21629,
+          0.0
+        ],
+        [
+          0.23065,
+          0.21629,
+          0.04973
+        ]
+      ],
+      "triangles": [
+        131980,
+        131980
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        66446,
+        66446
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        66446,
+        68734
+      ]
+    },
+    "tripo_part_3": {
+      "final_area_cm2": 132.386,
+      "final_bounds_m": [
+        [
+          -0.10158,
+          -0.04416,
+          0.21654
+        ],
+        [
+          -0.03433,
+          0.02297,
+          0.36963
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.27547,
+          -0.10761,
+          0.43115
+        ],
+        [
+          -0.11162,
+          0.05597,
+          0.80417
+        ]
+      ],
+      "triangles": [
+        122081,
+        122081
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        61217,
+        61217
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        61217,
+        62707
+      ]
+    },
+    "tripo_part_4": {
+      "final_area_cm2": 71.016,
+      "final_bounds_m": [
+        [
+          0.09226,
+          -0.04073,
+          0.27604
+        ],
+        [
+          0.12909,
+          0.00375,
+          0.44887
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          0.19685,
+          -0.09925,
+          0.57614
+        ],
+        [
+          0.28658,
+          0.00913,
+          0.99725
+        ]
+      ],
+      "triangles": [
+        59732,
+        59732
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        29948,
+        29948
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        29948,
+        31054
+      ]
+    },
+    "tripo_part_5": {
+      "final_area_cm2": 127.749,
+      "final_bounds_m": [
+        [
+          -0.02999,
+          -0.02108,
+          0.37419
+        ],
+        [
+          0.02014,
+          0.04731,
+          0.45
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.10104,
+          -0.05137,
+          0.81528
+        ],
+        [
+          0.02111,
+          0.11528,
+          1.0
+        ]
+      ],
+      "triangles": [
+        158702,
+        158702
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        79542,
+        79542
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        79542,
+        81784
+      ]
+    },
+    "tripo_part_6": {
+      "final_area_cm2": 85.331,
+      "final_bounds_m": [
+        [
+          -0.07243,
+          -0.02151,
+          0.20744
+        ],
+        [
+          -0.02824,
+          0.01395,
+          0.30427
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.20444,
+          -0.05242,
+          0.40898
+        ],
+        [
+          -0.09678,
+          0.03398,
+          0.64491
+        ]
+      ],
+      "triangles": [
+        91166,
+        91166
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        45822,
+        45822
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        45822,
+        48252
+      ]
+    },
+    "tripo_part_7": {
+      "final_area_cm2": 84.593,
+      "final_bounds_m": [
+        [
+          0.03387,
+          -0.04358,
+          0.25246
+        ],
+        [
+          0.12353,
+          0.03016,
+          0.32829
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          0.05455,
+          -0.1062,
+          0.51866
+        ],
+        [
+          0.27303,
+          0.07349,
+          0.70344
+        ]
+      ],
+      "triangles": [
+        89577,
+        89577
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        45100,
+        45100
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        45100,
+        46629
+      ]
+    },
+    "tripo_part_8": {
+      "final_area_cm2": 67.363,
+      "final_bounds_m": [
+        [
+          -0.08001,
+          -0.04331,
+          0.05822
+        ],
+        [
+          -0.03342,
+          0.0289,
+          0.10461
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          -0.22291,
+          -0.10553,
+          0.04539
+        ],
+        [
+          -0.10939,
+          0.07042,
+          0.15843
+        ]
+      ],
+      "triangles": [
+        67902,
+        67902
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        34261,
+        34261
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        34261,
+        34776
+      ]
+    },
+    "tripo_part_9": {
+      "final_area_cm2": 67.381,
+      "final_bounds_m": [
+        [
+          0.03143,
+          -0.0433,
+          0.05822
+        ],
+        [
+          0.07758,
+          0.02879,
+          0.10462
+        ]
+      ],
+      "materials": [
+        1,
+        1
+      ],
+      "source_bounds_m": [
+        [
+          0.04861,
+          -0.1055,
+          0.0454
+        ],
+        [
+          0.16108,
+          0.07015,
+          0.15845
+        ]
+      ],
+      "triangles": [
+        68499,
+        68499
+      ],
+      "unique_position_sets_equal": true,
+      "unique_positions": [
+        34519,
+        34519
+      ],
+      "uv_layers": [
+        [],
+        [
+          "UVMap"
+        ]
+      ],
+      "vertices": [
+        34519,
+        35253
+      ]
+    }
+  },
+  "passed": true,
+  "sources": {
+    "parts_glb": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-bowstring-and-soles-scout.glb",
+      "sha256": "c6390fb770fd9687c27a92b2ff999aeaae3d76787eb9b24fdb4f3a076e110034"
+    },
+    "tex_glb": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-tex8k-pbr-clearance.glb",
+      "sha256": "6ae1363dffe8ba1a925f625924571ff5f48c25cc3f287ea5dad11669dd6aa967"
+    }
+  },
+  "stage": "prepare",
+  "status": "измерено"
+}

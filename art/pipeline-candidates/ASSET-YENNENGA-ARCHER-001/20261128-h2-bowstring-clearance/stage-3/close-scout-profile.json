@@ -1,0 +1,311 @@
+{
+  "schema": "unmatched.h2-bake-profile/1",
+  "profile_id": "yennenga-archer-h2-close-scout/1",
+  "profile_version": 2,
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "status": "Diagnostic closure candidates for the repaired source. No material or rig passes.",
+  "expected_part_count": 14,
+  "sources": {
+    "parts_glb": {
+      "role": "geometry-only-scout",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-bowstring-and-soles-scout.glb",
+      "sha256": "c6390fb770fd9687c27a92b2ff999aeaae3d76787eb9b24fdb4f3a076e110034",
+      "bytes": 45187704
+    },
+    "tex_glb": {
+      "role": "repaired-8k-pbr-twin",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-tex8k-pbr-clearance.glb",
+      "sha256": "6ae1363dffe8ba1a925f625924571ff5f48c25cc3f287ea5dad11669dd6aa967",
+      "bytes": 69209240
+    }
+  },
+  "parts": {
+    "tripo_part_0": {
+      "mesh": "body",
+      "role": "Mantle"
+    },
+    "tripo_part_1": {
+      "mesh": "body",
+      "role": "Tunic and belt"
+    },
+    "tripo_part_2": {
+      "mesh": "base",
+      "role": "Pedestal"
+    },
+    "tripo_part_3": {
+      "mesh": "body",
+      "role": "Right arm"
+    },
+    "tripo_part_4": {
+      "mesh": "weapon",
+      "role": "Upper bow"
+    },
+    "tripo_part_5": {
+      "mesh": "body",
+      "role": "Head and neck"
+    },
+    "tripo_part_6": {
+      "mesh": "body",
+      "role": "Quiver"
+    },
+    "tripo_part_7": {
+      "mesh": "body",
+      "role": "Left arm and grip"
+    },
+    "tripo_part_8": {
+      "mesh": "body",
+      "role": "Right sandal"
+    },
+    "tripo_part_9": {
+      "mesh": "body",
+      "role": "Left sandal"
+    },
+    "tripo_part_10": {
+      "mesh": "body",
+      "role": "Right leg"
+    },
+    "tripo_part_11": {
+      "mesh": "body",
+      "role": "Left leg"
+    },
+    "tripo_part_12": {
+      "mesh": "body",
+      "role": "Lower bow"
+    },
+    "tripo_part_13": {
+      "mesh": "body",
+      "role": "Bowstring"
+    }
+  },
+  "scale": {
+    "figure_top_m": 0.45,
+    "base_diameter_m": 0.416,
+    "base_height_m": 0.06
+  },
+  "orientation": {
+    "method": "ray-escape",
+    "samples_per_part": 4000,
+    "seed": 0,
+    "flip_below_score": -0.5,
+    "expected_inside_out_parts": [],
+    "min_score_after_fix": 0.5
+  },
+  "retopo": {
+    "method": "decimate-collapse",
+    "seed": 0,
+    "deviation_samples": 12000,
+    "measure_hi_topology": false,
+    "target_tris": {
+      "tripo_part_0": 6300,
+      "tripo_part_1": 6800,
+      "tripo_part_2": 1800,
+      "tripo_part_3": 3600,
+      "tripo_part_4": 2200,
+      "tripo_part_5": 6100,
+      "tripo_part_6": 1800,
+      "tripo_part_7": 3700,
+      "tripo_part_8": 1150,
+      "tripo_part_9": 1150,
+      "tripo_part_10": 1550,
+      "tripo_part_11": 1550,
+      "tripo_part_12": 1850,
+      "tripo_part_13": 1000
+    },
+    "cleanup": {
+      "merge_distance_m": 1e-06,
+      "degenerate_distance_m": 1e-07,
+      "tiny_island_area_m2": 2e-07,
+      "degenerate_area_m2": 1e-10
+    }
+  },
+  "uv": {
+    "density_reference_part": "tripo_part_1"
+  },
+  "bake": {},
+  "textures": {
+    "team_mask": {
+      "base_band": {
+        "part": "tripo_part_2"
+      }
+    }
+  },
+  "rig": {
+    "character": "YennengaArcher",
+    "skeleton": "UM_HUMANOID_17_v2",
+    "weapon_bone": "weapon.L",
+    "bones": [
+      [
+        "root",
+        null,
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.05
+        ]
+      ],
+      [
+        "weapon.L",
+        "root",
+        [
+          0.11,
+          -0.025,
+          0.27
+        ],
+        [
+          0.11,
+          -0.025,
+          0.32
+        ]
+      ]
+    ],
+    "weights": {
+      "tripo_part_0": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_1": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_3": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_4": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      },
+      "tripo_part_5": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_6": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_7": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_8": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_9": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_10": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_11": {
+        "kind": "rigid",
+        "bone": "root"
+      },
+      "tripo_part_12": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      },
+      "tripo_part_13": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      }
+    }
+  },
+  "exports": {
+    "fbx_preset": "blender/_tools/presets/UM_FBX_v1.json"
+  },
+  "meshes": {
+    "body": "Scout_Body",
+    "base": "Scout_Base",
+    "weapon": "Scout_Bow"
+  },
+  "materials": {},
+  "preview": {
+    "frame": {
+      "checks_report": "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+      "side": "left"
+    }
+  },
+  "closure": {
+    "spacing_m": 0.005,
+    "bulge_m": 0,
+    "ring_m": 0.006,
+    "min_perimeter_cm": 1.0,
+    "max_median_mm": 1.5,
+    "inventory_min_perimeter_cm": 0.5,
+    "degenerate_area_m2": 1e-10,
+    "rest_visibility": {
+      "pitch_m": 0.001,
+      "max_covers_front_share": 0.0001,
+      "max_covers_front_blob_px": 9
+    },
+    "contact_caps": [
+      {
+        "name": "string_at_wrist",
+        "part": "tripo_part_13",
+        "covered_by": "tripo_part_7",
+        "expect": 1,
+        "min_perimeter_cm": 4.0,
+        "max_median_mm": 1.5,
+        "shape": "harmonic",
+        "spacing_m": 0.0015,
+        "bulge_m": -0.0002
+      },
+      {
+        "name": "wrist_under_string",
+        "part": "tripo_part_7",
+        "covered_by": "tripo_part_13",
+        "expect": 1,
+        "min_perimeter_cm": 4.0,
+        "max_median_mm": 1.5,
+        "shape": "harmonic",
+        "spacing_m": 0.0015,
+        "bulge_m": -0.0004
+      },
+      {
+        "name": "right_sandal_sole",
+        "part": "tripo_part_8",
+        "covered_by": "tripo_part_2",
+        "expect": 1,
+        "min_perimeter_cm": 17,
+        "max_median_mm": 1.0,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": 0
+      },
+      {
+        "name": "left_sandal_sole",
+        "part": "tripo_part_9",
+        "covered_by": "tripo_part_2",
+        "expect": 1,
+        "min_perimeter_cm": 17,
+        "max_median_mm": 1.0,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": 0
+      }
+    ],
+    "rebuild_retopo_caps": [
+      {
+        "name": "pedestal_contact_openings",
+        "part": "tripo_part_2",
+        "z_band_m": [
+          0.055,
+          0.061
+        ],
+        "expect": 2,
+        "shape": "harmonic",
+        "min_perimeter_cm": 40,
+        "spacing_m": 0.012,
+        "bulge_m": 0
+      }
+    ]
+  }
+}

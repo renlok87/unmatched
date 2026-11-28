@@ -14677,11 +14677,47 @@
       "result_path": "https://studio.tripo3d.ai/workspace/segmentation/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
       "status": "ok",
       "note": "YennengaArcher accepted 1c H2 geometry Front Left Back private Balanced Parts on Texture off; Studio job and debit observed."
+    },
+    {
+      "date": "2026-11-28T07:38:49+05:00",
+      "service": "Tripo",
+      "model": "Tripo Studio H3.1",
+      "template": "T-TRIPO-PART",
+      "task_id": "AN-170",
+      "units": "8K texture on the same H2 job, Remove Lighting enabled",
+      "quoted": 30,
+      "cost": 30,
+      "balance_before": 19200,
+      "balance_after": 19170,
+      "service_task_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253#texture-8k",
+      "seed": null,
+      "prompt_file": "",
+      "result_path": "https://studio.tripo3d.ai/workspace/texture/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+      "status": "ok",
+      "note": "Stage 2 H2 UV texture twin queued on the same private geometry task."
+    },
+    {
+      "date": "2026-11-28T07:42:01+05:00",
+      "service": "Tripo",
+      "model": "Tripo Studio H3.1",
+      "template": "T-TRIPO-PART",
+      "task_id": "AN-170",
+      "units": "PBR on same H2 8K texture job",
+      "quoted": 5,
+      "cost": 5,
+      "balance_before": 19170,
+      "balance_after": 19165,
+      "service_task_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253#pbr",
+      "seed": null,
+      "prompt_file": "",
+      "result_path": "https://studio.tripo3d.ai/workspace/texture-pbr/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+      "status": "ok",
+      "note": "Stage 2 H2 PBR generation observed on the same private job."
     }
   ],
   "totals": {
     "syntx_spent": 6.0,
-    "tripo_spent": 25315.0,
+    "tripo_spent": 25350.0,
     "codex_packages": 149,
     "gemini_generations": 14,
     "stiva_generations": 0

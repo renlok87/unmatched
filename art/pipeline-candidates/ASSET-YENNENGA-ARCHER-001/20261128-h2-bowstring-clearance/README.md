@@ -15,3 +15,5 @@ $source = "$asset/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb
 $script = "$asset/20261128-h2-bowstring-clearance/reproduce/clear_bowstring.py"
 & $blender -b --factory-startup -t 4 --python-exit-code 2 --python $script -- $source --out 'C:/tmp/archer-clearance-repeat'
 ```
+
+Штатная пробная ретопология сохранила зазор тетивы, оба её крепления и четыре контакта стоп и щиколоток после локальной посадки подошв. [Профиль, замеры и повтор](stage-3/stage-3-preparation.md).
