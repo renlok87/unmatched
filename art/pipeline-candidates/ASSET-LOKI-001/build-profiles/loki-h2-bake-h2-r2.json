@@ -1,0 +1,1942 @@
+{
+  "schema": "unmatched.h2-bake-profile/1",
+  "profile_id": "loki-h2-bake/2",
+  "profile_version": 2,
+  "asset_id": "ASSET-LOKI-001",
+  "status": "proposed",
+  "status_note": "Mantle lining with a 41 mm local proximal sleeve transition and the pinned cuff anchor. Existing 4K bake and all acceptance settings are unchanged.",
+  "expected_part_count": 16,
+  "sources": {
+    "source_spec": "art/pipeline-candidates/ASSET-LOKI-001/source-specs/tripo-a2bc0b7d-h2.json",
+    "parts_glb": {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-parts16.glb",
+      "sha256": "ba09b0e5045eeb934c50c7e67c321a9eadc4435fbe26accc1d0ecf0d462670fa",
+      "bytes": 44828228
+    },
+    "tex_glb": {
+      "role": "h2-tex8k-pbr-glb",
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-tex8k-pbr.glb",
+      "sha256": "263fa0058f4e8d971c84a7cdcf66a893b2b174c341db0ae3273e87e84614ab65",
+      "bytes": 65583172
+    }
+  },
+  "parts": {
+    "tripo_part_0": {
+      "mesh": "body",
+      "role": "Mantle, torso drape and long outer garment.",
+      "cloth": true
+    },
+    "tripo_part_1": {
+      "mesh": "body",
+      "role": "Joined fitted leggings with folds below the overgarment.",
+      "cloth": true
+    },
+    "tripo_part_2": {
+      "mesh": "body",
+      "role": "Face, swept hair, circlet and braided beard."
+    },
+    "tripo_part_3": {
+      "mesh": "base",
+      "role": "Round plinth."
+    },
+    "tripo_part_4": {
+      "mesh": "body",
+      "role": "Left folded boot and cuff."
+    },
+    "tripo_part_5": {
+      "mesh": "body",
+      "role": "Right folded boot and cuff."
+    },
+    "tripo_part_6": {
+      "mesh": "body",
+      "role": "Right forearm, cuff and dagger grip fingers."
+    },
+    "tripo_part_7": {
+      "mesh": "body",
+      "role": "Left forearm and wrist at the open palm."
+    },
+    "tripo_part_8": {
+      "mesh": "body",
+      "role": "Right upper sleeve and elbow section."
+    },
+    "tripo_part_9": {
+      "mesh": "weapon",
+      "role": "Complete right-hand dagger including blade and hilt."
+    },
+    "tripo_part_10": {
+      "mesh": "body",
+      "role": "Left palm and major fingers."
+    },
+    "tripo_part_11": {
+      "mesh": "body",
+      "role": "Belt and buckle."
+    },
+    "tripo_part_12": {
+      "mesh": "body",
+      "role": "Upper torso and collar toward nape. Part boundary requires coloured inspection.",
+      "cloth": true
+    },
+    "tripo_part_13": {
+      "mesh": "body",
+      "role": "Small left open-hand segment along the fingers. Confirm exact boundary."
+    },
+    "tripo_part_14": {
+      "mesh": "body",
+      "role": "Small left arm/sleeve segment behind forearm. Confirm exact boundary."
+    },
+    "tripo_part_15": {
+      "mesh": "body",
+      "role": "Small left elbow/inner-sleeve segment. Confirm exact boundary."
+    }
+  },
+  "scale": {
+    "figure_top_m": 0.55,
+    "base_diameter_m": 0.3,
+    "base_height_m": 0.05,
+    "note": "Delegated 55 uu total height. Standard 30 uu diameter and the 5 uu low end of the documented hero-plinth range. Part 2 is the tallest; part 9 dagger points below the hand."
+  },
+  "orientation": {
+    "method": "ray-escape",
+    "samples_per_part": 4000,
+    "seed": 0,
+    "flip_below_score": -0.5,
+    "expected_inside_out_parts": [],
+    "min_score_after_fix": 0.5
+  },
+  "retopo": {
+    "method": "decimate-collapse",
+    "seed": 0,
+    "deviation_samples": 40000,
+    "target_tris": {
+      "tripo_part_0": 4300,
+      "tripo_part_1": 4800,
+      "tripo_part_2": 6050,
+      "tripo_part_3": 1800,
+      "tripo_part_4": 2300,
+      "tripo_part_5": 2300,
+      "tripo_part_6": 3300,
+      "tripo_part_7": 1550,
+      "tripo_part_8": 1550,
+      "tripo_part_9": 1900,
+      "tripo_part_10": 1750,
+      "tripo_part_11": 1150,
+      "tripo_part_12": 2850,
+      "tripo_part_13": 900,
+      "tripo_part_14": 800,
+      "tripo_part_15": 450
+    },
+    "dense_regions": [
+      {
+        "part": "tripo_part_2",
+        "name": "face",
+        "box_m": [
+          [
+            -0.023469,
+            -0.035714,
+            0.463265
+          ],
+          [
+            0.023469,
+            -0.008163,
+            0.517347
+          ]
+        ],
+        "target_tris": 1600,
+        "note": "Part 2 slice bounds across the face and the forward surface visible in the right ortho. Check eyebrows, mouth, circlet and braid retention on retopo."
+      }
+    ],
+    "cleanup": {
+      "merge_distance_m": 1e-06,
+      "degenerate_distance_m": 1e-07,
+      "tiny_island_area_m2": 2e-07,
+      "degenerate_area_m2": 1e-10
+    },
+    "caps": [],
+    "target_tris_note": "Requested initial figure/body+dagger 37850 plus base 1800. Final limits are 45,000 figure and 2,500 base; budget closed seams, dense-region overage and any needed shell after measured retopo. Redistribute the mantle budget toward two physical sides; the original H2 maps transfer the existing fabric relief."
+  },
+  "closure": {
+    "note": "Close the four moving sole rims and the four stationary plinth rim openings first. Use matching skin weights at the other observed interfaces. Shoulder/collar cap candidates await close/rest and pose inspection.",
+    "spacing_m": 0.006,
+    "bulge_m": -0.001,
+    "ring_m": 0.008,
+    "min_perimeter_cm": 3,
+    "max_median_mm": 1,
+    "inventory_min_perimeter_cm": 1,
+    "degenerate_area_m2": 1e-10,
+    "texel_priority": 0.7,
+    "rest_visibility": {
+      "pitch_m": 0.001,
+      "max_covers_front_share": 0.0001,
+      "max_covers_front_blob_px": 9
+    },
+    "contact_caps": [
+      {
+        "name": "sole_l",
+        "part": "tripo_part_4",
+        "covered_by": "tripo_part_3",
+        "expect": 2,
+        "min_perimeter_cm": 7.5,
+        "max_median_mm": 2.0,
+        "spacing_m": 0.008,
+        "bulge_m": 0,
+        "rim_ring_m": [
+          0.004,
+          0.009,
+          4
+        ],
+        "note": "Two observed boot sole openings, 11.96 cm at 1.65 mm, 8.78 cm at 1.57 mm. Close against the stationary plinth at rest without changing boot weights."
+      },
+      {
+        "name": "sole_r",
+        "part": "tripo_part_5",
+        "covered_by": "tripo_part_3",
+        "expect": 2,
+        "min_perimeter_cm": 7.5,
+        "max_median_mm": 2.0,
+        "spacing_m": 0.008,
+        "bulge_m": 0,
+        "rim_ring_m": [
+          0.004,
+          0.009,
+          4
+        ],
+        "note": "Two observed boot sole openings, 12.29 cm at 1.58 mm, 9.16 cm at 1.82 mm. Close against the stationary plinth at rest without changing boot weights."
+      },
+      {
+        "name": "left_sleeve_mantle_insert",
+        "part": "tripo_part_7",
+        "covered_by": "tripo_part_0",
+        "expect": 1,
+        "min_perimeter_cm": 17,
+        "max_median_mm": 3.0,
+        "shape": "harmonic",
+        "spacing_m": 0.005,
+        "bulge_m": -0.002,
+        "rim_ring_m": [
+          0.003,
+          0.007,
+          4
+        ],
+        "note": "Recessed surface connects the measured 20.70 cm sleeve cut under the mantle. Keep the rest silhouette."
+      },
+      {
+        "name": "left_sleeve_cuff_insert",
+        "part": "tripo_part_7",
+        "covered_by": "tripo_part_10",
+        "expect": 1,
+        "min_perimeter_cm": 5.2,
+        "max_median_mm": 1.0,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": -0.0015,
+        "rim_ring_m": [
+          0.002,
+          0.005,
+          3
+        ],
+        "note": "Close the 5.70 cm cuff contact. Preserve the wrist probe and existing neighboring skin weights."
+      }
+    ],
+    "rebuild_retopo_caps": [
+      {
+        "name": "base_foot_opening",
+        "part": "tripo_part_3",
+        "z_band_m": [
+          0.046,
+          0.0505
+        ],
+        "expect": 4,
+        "shape": "harmonic",
+        "bulge_m": 0,
+        "min_perimeter_cm": 10.0,
+        "spacing_m": 0.012,
+        "note": "Four raw GLB plinth loops have source-transformed vertex ranges from 0.04685 to 0.05000 m. The existing low-poly report locates all four by matching centers and 12.81–17.36 cm circumferences. Close on exact rim at stage close."
+      }
+    ],
+    "rim_sample_fraction": 0.35
+  },
+  "uv": {
+    "atlas_px": 4096,
+    "runtime_px": 2048,
+    "min_gap_px": 8,
+    "pack_margin_fraction": 0.0013,
+    "max_overlap_px": 0,
+    "density_reference_part": "tripo_part_0",
+    "charts": {
+      "unwrap_method": "MINIMUM_STRETCH",
+      "normal_penalty": 3,
+      "max_rounds": 6,
+      "max_overlap_share": 0,
+      "max_stretch_log_p95": 0.5,
+      "chart_area_cm2": {
+        "default": 18,
+        "tripo_part_0": 48,
+        "tripo_part_2": 9,
+        "tripo_part_3": 175,
+        "tripo_part_6": 12,
+        "tripo_part_9": 9
+      },
+      "regions": [
+        {
+          "part": "tripo_part_2",
+          "name": "face",
+          "box_m": [
+            [
+              -0.023469,
+              -0.035714,
+              0.463265
+            ],
+            [
+              0.023469,
+              -0.008163,
+              0.517347
+            ]
+          ],
+          "chart_area_cm2": 38
+        }
+      ],
+      "stretch_min_faces": 12,
+      "smooth_iterations": 4
+    },
+    "texel_priority": {
+      "default": 1,
+      "parts": {
+        "tripo_part_3": 0.45,
+        "tripo_part_6": 1.75,
+        "tripo_part_9": 1.5,
+        "tripo_part_10": 1.75,
+        "tripo_part_13": 1.75
+      },
+      "regions": [
+        {
+          "part": "tripo_part_2",
+          "name": "face",
+          "box_m": [
+            [
+              -0.023469,
+              -0.035714,
+              0.463265
+            ],
+            [
+              0.023469,
+              -0.008163,
+              0.517347
+            ]
+          ],
+          "factor": 2
+        }
+      ]
+    }
+  },
+  "bake": {
+    "device": "GPU",
+    "resolution": 4096,
+    "ao": {
+      "samples": 128,
+      "distance_m": 0.044,
+      "seed": 0
+    },
+    "normal": {
+      "space": "TANGENT",
+      "include_tripo_normal_map": true,
+      "samples": 1
+    },
+    "emission": {
+      "samples": 1
+    },
+    "cage": {
+      "extrusion_from": "retopo lo_to_hi p99 and hi_to_lo p99 by part",
+      "factor": 1.5,
+      "min_m": 0.0006,
+      "max_m": 0.004,
+      "max_ray_factor": 2.5
+    },
+    "hit_check": {
+      "max_miss_share_warn": 0.01
+    },
+    "ao_exclusions": []
+  },
+  "textures": {
+    "prefix": "T_Loki_H2",
+    "pad_fill": "8-neighbour dilation edge_extend_px, then pull-push pyramid",
+    "maps": {
+      "BC": "sRGB RGB, from delighted BaseColor",
+      "N": "DirectX for Unreal",
+      "N_OpenGL": "OpenGL for Blender",
+      "ORM": "R = AO, G = Roughness, B = Metallic",
+      "TeamMask": "Legacy RGBA. R = 0 for cast metal. G = plinth rim classification."
+    },
+    "ao_gate": {
+      "min_range_p1_p99": 32,
+      "min_occluded_fraction": 0.02,
+      "occluded_below": 250
+    },
+    "team_mask": {
+      "cloth_parts": [],
+      "base_band": {
+        "part": "tripo_part_3",
+        "normal_z_abs_max": 0.35
+      },
+      "blur": 3
+    },
+    "edge_extend_px": 16,
+    "materials": {
+      "note": "Monochrome satin silver. Treat the folds, hair, face and costume as metal relief. Retain the accepted #B7B6B3 appearance in look-dev; linear reflectance input is intentionally slightly brighter for the existing >= 0.5 H2 plausibility gate. Validate after actual PBR bake.",
+      "ao_exclusions": [],
+      "rim_filters": [],
+      "metal": {
+        "hue_deg": [
+          -10,
+          370
+        ],
+        "hue_ramp_deg": 1,
+        "ramp": 0.04,
+        "local_radius_px": 3,
+        "close_px": 0,
+        "blur": 1,
+        "parts": {
+          "tripo_part_0": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_1": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_2": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_3": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            },
+            "half_spaces": [
+              {
+                "point_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "min_m": 0.003
+              }
+            ],
+            "note": "The underside contact face stays in the non-metal control region used by the generic H2 material check. Visible rim/top and all 15 figure parts use silver. Confirm via texture and preview reports."
+          },
+          "tripo_part_4": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_5": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_6": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_7": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_8": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_9": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_10": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_11": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_12": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_13": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_14": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_15": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          }
+        },
+        "basecolor": {
+          "target_srgb": "#BEBDBA",
+          "detail_gamma": 0.75,
+          "detail_clip": [
+            0.65,
+            1.3
+          ]
+        },
+        "metallic": {
+          "min": 0.94,
+          "max": 1
+        },
+        "roughness": {
+          "min": 0.35,
+          "max": 0.45,
+          "detail_weight": 0.6
+        }
+      },
+      "checks": {
+        "metal_core_metallic_min": 0.89,
+        "metal_core_roughness": [
+          0.3,
+          0.46
+        ],
+        "non_metal_metallic_max_8bit": 1,
+        "metal_core_bc_linear_max_channel_p50_min": 0.5
+      }
+    }
+  },
+  "rig": {
+    "skeleton": "UM_HUMANOID_17_v2",
+    "armature_object": "SKEL_UM_Humanoid",
+    "character": "Loki",
+    "weapon_bone": "weapon.R",
+    "max_influences": 4,
+    "clean_below": 0.01,
+    "bones": [
+      [
+        "root",
+        null,
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.06
+        ]
+      ],
+      [
+        "hips",
+        "root",
+        [
+          0,
+          0.008163,
+          0.24898
+        ],
+        [
+          0,
+          0.006122,
+          0.3
+        ]
+      ],
+      [
+        "spine",
+        "hips",
+        [
+          0,
+          0.006122,
+          0.3
+        ],
+        [
+          0,
+          0.004082,
+          0.44898
+        ]
+      ],
+      [
+        "head",
+        "spine",
+        [
+          0,
+          0.004082,
+          0.459184
+        ],
+        [
+          0,
+          0.007143,
+          0.533673
+        ]
+      ],
+      [
+        "arm_upper.L",
+        "spine",
+        [
+          0.061224,
+          0.009184,
+          0.422449
+        ],
+        [
+          0.061224,
+          0.011224,
+          0.354082
+        ]
+      ],
+      [
+        "arm_lower.L",
+        "arm_upper.L",
+        [
+          0.061224,
+          0.011224,
+          0.354082
+        ],
+        [
+          0.041837,
+          -0.053061,
+          0.347959
+        ]
+      ],
+      [
+        "hand.L",
+        "arm_lower.L",
+        [
+          0.041837,
+          -0.053061,
+          0.347959
+        ],
+        [
+          0.027551,
+          -0.092857,
+          0.347959
+        ]
+      ],
+      [
+        "arm_upper.R",
+        "spine",
+        [
+          -0.055102,
+          0.011224,
+          0.421429
+        ],
+        [
+          -0.065306,
+          0.008163,
+          0.361224
+        ]
+      ],
+      [
+        "arm_lower.R",
+        "arm_upper.R",
+        [
+          -0.065306,
+          0.008163,
+          0.361224
+        ],
+        [
+          -0.081633,
+          -0.010204,
+          0.294898
+        ]
+      ],
+      [
+        "hand.R",
+        "arm_lower.R",
+        [
+          -0.081633,
+          -0.010204,
+          0.294898
+        ],
+        [
+          -0.080246,
+          -0.019154,
+          0.269882
+        ]
+      ],
+      [
+        "leg_upper.L",
+        "hips",
+        [
+          0.034694,
+          0.008163,
+          0.243878
+        ],
+        [
+          0.039796,
+          0.014286,
+          0.162245
+        ]
+      ],
+      [
+        "leg_lower.L",
+        "leg_upper.L",
+        [
+          0.039796,
+          0.014286,
+          0.162245
+        ],
+        [
+          0.045918,
+          0.013265,
+          0.076531
+        ]
+      ],
+      [
+        "foot.L",
+        "leg_lower.L",
+        [
+          0.045918,
+          0.013265,
+          0.076531
+        ],
+        [
+          0.053061,
+          -0.035714,
+          0.055102
+        ]
+      ],
+      [
+        "leg_upper.R",
+        "hips",
+        [
+          -0.034694,
+          0.008163,
+          0.243878
+        ],
+        [
+          -0.039796,
+          0.014286,
+          0.162245
+        ]
+      ],
+      [
+        "leg_lower.R",
+        "leg_upper.R",
+        [
+          -0.039796,
+          0.014286,
+          0.162245
+        ],
+        [
+          -0.045918,
+          0.013265,
+          0.076531
+        ]
+      ],
+      [
+        "foot.R",
+        "leg_lower.R",
+        [
+          -0.045918,
+          0.013265,
+          0.076531
+        ],
+        [
+          -0.053061,
+          -0.035714,
+          0.055102
+        ]
+      ],
+      [
+        "weapon.R",
+        "hand.R",
+        [
+          -0.080246,
+          -0.019154,
+          0.269882
+        ],
+        [
+          -0.078588,
+          -0.109772,
+          0.199237
+        ]
+      ]
+    ],
+    "weights": {
+      "tripo_part_0": {
+        "kind": "cloth",
+        "base_bone": "hips",
+        "top_bone": "spine",
+        "top_blend_z": [
+          0.297959,
+          0.361224
+        ],
+        "legs": {
+          "L": "leg_upper.L",
+          "R": "leg_upper.R"
+        },
+        "leg_start_z": 0.245918,
+        "leg_full_z": 0.171429,
+        "leg_max": 0.58,
+        "side_band_m": 0.014
+      },
+      "tripo_part_1": {
+        "kind": "cloth",
+        "base_bone": "hips",
+        "top_bone": "spine",
+        "top_blend_z": [
+          0.266327,
+          0.302041
+        ],
+        "legs": {
+          "L": "leg_upper.L",
+          "R": "leg_upper.R"
+        },
+        "leg_start_z": 0.259184,
+        "leg_full_z": 0.231633,
+        "leg_max": 1,
+        "side_band_m": 0.014,
+        "leg_chains": {
+          "L": [
+            "leg_upper.L",
+            "leg_lower.L",
+            "foot.L"
+          ],
+          "R": [
+            "leg_upper.R",
+            "leg_lower.R",
+            "foot.R"
+          ],
+          "bands_m": [
+            0.013,
+            0.011,
+            0.009
+          ]
+        }
+      },
+      "tripo_part_2": {
+        "kind": "zblend",
+        "stops": [
+          [
+            "spine",
+            0.440816
+          ],
+          [
+            "head",
+            0.472449
+          ]
+        ]
+      },
+      "tripo_part_4": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.L",
+          "leg_lower.L",
+          "foot.L"
+        ],
+        "bands_m": [
+          0.013,
+          0.011,
+          0.009
+        ]
+      },
+      "tripo_part_5": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.R",
+          "leg_lower.R",
+          "foot.R"
+        ],
+        "bands_m": [
+          0.013,
+          0.011,
+          0.009
+        ]
+      },
+      "tripo_part_6": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.R",
+          "arm_lower.R",
+          "hand.R"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_7": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_8": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.R",
+          "arm_lower.R",
+          "hand.R"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_9": {
+        "kind": "rigid",
+        "bone": "weapon.R"
+      },
+      "tripo_part_10": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_11": {
+        "kind": "rigid",
+        "bone": "hips"
+      },
+      "tripo_part_12": {
+        "kind": "zblend",
+        "stops": [
+          [
+            "spine",
+            0.440816
+          ],
+          [
+            "head",
+            0.472449
+          ]
+        ]
+      },
+      "tripo_part_13": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_14": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      },
+      "tripo_part_15": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.01,
+          0.009,
+          0.007
+        ]
+      }
+    },
+    "seam_radius_m": 0.001,
+    "continuity_radius_m": 0.0015,
+    "seam_pairs": [
+      [
+        "tripo_part_2",
+        "tripo_part_12"
+      ],
+      [
+        "tripo_part_12",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_8",
+        "tripo_part_12"
+      ],
+      [
+        "tripo_part_8",
+        "tripo_part_6"
+      ],
+      [
+        "tripo_part_14",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_14",
+        "tripo_part_7"
+      ],
+      [
+        "tripo_part_15",
+        "tripo_part_7"
+      ],
+      [
+        "tripo_part_7",
+        "tripo_part_10"
+      ],
+      [
+        "tripo_part_10",
+        "tripo_part_13"
+      ],
+      [
+        "tripo_part_11",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_0",
+        "tripo_part_1"
+      ],
+      [
+        "tripo_part_1",
+        "tripo_part_4"
+      ],
+      [
+        "tripo_part_1",
+        "tripo_part_5"
+      ],
+      [
+        "tripo_part_6",
+        "tripo_part_9"
+      ],
+      [
+        "tripo_part_0",
+        "tripo_part_7"
+      ],
+      [
+        "tripo_part_0",
+        "tripo_part_15"
+      ]
+    ],
+    "junctions": [
+      {
+        "part": "tripo_part_0",
+        "with": "tripo_part_1",
+        "band_m": 0.022,
+        "max_distance_mm": 3.0,
+        "note": "Mantle rim follows the thigh at the coincident leg cut. Covers both sides of the 40.36/42.13 cm interface."
+      },
+      {
+        "part": "tripo_part_11",
+        "with": "tripo_part_0",
+        "band_m": 0.022,
+        "max_distance_mm": 3.0,
+        "note": "Keep the belt on the drape at their 53.51/67.63 cm interface through spine flex; retain the original hips rule outside the contact."
+      },
+      {
+        "part": "tripo_part_12",
+        "with": "tripo_part_0",
+        "band_m": 0.022,
+        "max_distance_mm": 3.0,
+        "note": "Lower collar/back flap follows adjacent mantle along 44.05/28.43 cm contact; neck remains independently weighted higher up."
+      },
+      {
+        "part": "tripo_part_7",
+        "with": "tripo_part_0",
+        "band_m": 0.041,
+        "max_distance_mm": 3.0,
+        "note": "Support the proximal sleeve where it covers the inside of the opposite collar in the arm-lift probe. Keep the later wrist anchor."
+      },
+      {
+        "part": "tripo_part_14",
+        "with": "tripo_part_0",
+        "band_m": 0.03,
+        "max_distance_mm": 3.0,
+        "note": "Keep left sleeve fragment attached at its 16.64 cm edge as the arm lifts."
+      },
+      {
+        "part": "tripo_part_15",
+        "with": "tripo_part_0",
+        "band_m": 0.032,
+        "max_distance_mm": 3.0,
+        "note": "Keep inner left elbow fragment attached at its 12.51 cm edge; 2.46 mm median requires 3 mm contact tolerance."
+      },
+      {
+        "part": "tripo_part_8",
+        "with": "tripo_part_12",
+        "band_m": 0.016,
+        "max_distance_mm": 3.0,
+        "note": "Keep the upper right sleeve attached at its 18.25 cm collar edge as the arm lifts. Narrowed the transition so the independent adjacent sleeve cut retains its matching arm weights."
+      },
+      {
+        "part": "tripo_part_7",
+        "with": "tripo_part_10",
+        "band_m": 0.018,
+        "max_distance_mm": 1.5,
+        "note": "Use the original left arm chain at the 5.70 cm cuff seam. Applied after the mantle junction so shoulder weights cannot spread into the opposite cuff rim."
+      }
+    ],
+    "note": "Anatomical pivots estimated within source vertex cross-sections and existing front/right orthos. Grip uses the median where part 6 and part 9 approach; all 17 joints and weights require posed probes. Figure clothing roles are for deformation, not dye or roughness.",
+    "cloth_shell": {
+      "parts": [
+        "tripo_part_8",
+        "tripo_part_0"
+      ],
+      "offset_mm": 0.5
+    }
+  },
+  "seams": {
+    "exposure_threshold_mm": 1.5,
+    "max_open_share": 0.05,
+    "loop_min_perimeter_cm": 1,
+    "raycast": {
+      "pitch_m": 0.0015,
+      "margin_m": 0.1,
+      "posed_clearance_m": 0.005
+    },
+    "frames": [
+      {
+        "name": "collar_front",
+        "pose": "head_turn",
+        "target_m": [
+          0,
+          -0.020408,
+          0.447959
+        ],
+        "dir": [
+          0.3,
+          -1,
+          0.3
+        ],
+        "ortho_m": 0.13
+      },
+      {
+        "name": "collar_back",
+        "pose": "head_turn",
+        "target_m": [
+          0,
+          0.02551,
+          0.459184
+        ],
+        "dir": [
+          0.2,
+          1,
+          0.3
+        ],
+        "ortho_m": 0.14
+      },
+      {
+        "name": "shoulder_l",
+        "pose": "arm_l_raise",
+        "target_m": [
+          0.053061,
+          0.010204,
+          0.409184
+        ],
+        "dir": [
+          0.65,
+          -1,
+          0.2
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "shoulder_r",
+        "pose": "arm_r_raise",
+        "target_m": [
+          -0.053061,
+          0.012245,
+          0.405102
+        ],
+        "dir": [
+          -0.7,
+          -1,
+          0.22
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "armpit_back_l",
+        "pose": "arm_l_raise",
+        "target_m": [
+          0.05102,
+          0.033673,
+          0.376531
+        ],
+        "dir": [
+          0.6,
+          1,
+          0.1
+        ],
+        "ortho_m": 0.17
+      },
+      {
+        "name": "armpit_back_r",
+        "pose": "arm_r_raise",
+        "target_m": [
+          -0.053061,
+          0.032653,
+          0.376531
+        ],
+        "dir": [
+          -0.6,
+          1,
+          0.1
+        ],
+        "ortho_m": 0.17
+      },
+      {
+        "name": "open_hand",
+        "pose": "forearm_l_bend",
+        "target_m": [
+          0.038776,
+          -0.062245,
+          0.34898
+        ],
+        "dir": [
+          0.6,
+          -1,
+          0.2
+        ],
+        "ortho_m": 0.15
+      },
+      {
+        "name": "knee_l",
+        "pose": "thigh_l_flex",
+        "target_m": [
+          0.040816,
+          0.010204,
+          0.171429
+        ],
+        "dir": [
+          0.5,
+          -1,
+          0.12
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "knee_r",
+        "pose": "thigh_r_flex",
+        "target_m": [
+          -0.040816,
+          0.010204,
+          0.171429
+        ],
+        "dir": [
+          -0.5,
+          -1,
+          0.12
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "mantle_and_belt",
+        "pose": "spine_bend_fwd",
+        "target_m": [
+          0,
+          0.005102,
+          0.335714
+        ],
+        "dir": [
+          1,
+          -0.3,
+          0.17
+        ],
+        "ortho_m": 0.32
+      }
+    ],
+    "k2_frames": [
+      "arm_r_raise",
+      "arm_l_raise",
+      "head_turn",
+      "thigh_r_flex",
+      "thigh_l_flex",
+      "spine_bend_fwd"
+    ],
+    "max_new_blob_px": 8
+  },
+  "sockets": [
+    {
+      "name": "Weapon",
+      "bone": "weapon.R",
+      "target": "bone_head",
+      "location_uu": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "bone": "head",
+      "target_m": [
+        0,
+        0.004082,
+        0.507143
+      ],
+      "location_uu": null
+    }
+  ],
+  "exports": {
+    "fbx_preset": "blender/_tools/presets/UM_FBX_v1.json",
+    "skeletal_fbx": "SK_Loki_H2.fbx",
+    "base_fbx": "SM_Loki_H2_Base.fbx"
+  },
+  "meshes": {
+    "body": "SK_Loki_H2_Body",
+    "weapon": "SK_Loki_H2_Dagger",
+    "base": "SM_Loki_H2_Base"
+  },
+  "materials": {
+    "atlas": "M_Loki_H2_Atlas",
+    "slots_note": "One common atlas per exported asset."
+  },
+  "axes": {
+    "blender_front": "-Y",
+    "blender_bow_side": "-X",
+    "expected_ue_front": "+X",
+    "expected_ue_bow_side": "+Y"
+  },
+  "preview": {
+    "label": "Loki H2 r2",
+    "concepts": {
+      "front": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+      "side": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+      "back": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png"
+    },
+    "frame": {
+      "checks_report": "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+      "side": "right"
+    },
+    "quality_reference": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+    "k2": {
+      "fov_deg_horizontal": 35,
+      "pitch_deg": -55,
+      "distances_uu": {
+        "k2-5x": 386,
+        "k2-1p6": 1207
+      },
+      "focus_z_m": 0.28,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "source": "docs/art-pipeline/evidence/p17-control-scene-2026-09-28/frames/p17-k2-5x-medusa-ue-editor.evidence.json, p17-k2-1p6-medusa-ue-editor.evidence.json"
+    },
+    "samples": 64,
+    "closeups": [
+      {
+        "name": "face_front",
+        "target_m": [
+          0,
+          -0.022449,
+          0.49898
+        ],
+        "dir": [
+          0,
+          -1,
+          0.06
+        ],
+        "ortho_m": 0.11
+      },
+      {
+        "name": "circlet",
+        "target_m": [
+          0.009184,
+          -0.019388,
+          0.518367
+        ],
+        "dir": [
+          0.55,
+          -0.8,
+          0.2
+        ],
+        "ortho_m": 0.11
+      },
+      {
+        "name": "braid_and_brooch",
+        "target_m": [
+          0.019388,
+          -0.031633,
+          0.446939
+        ],
+        "dir": [
+          0.34,
+          -1,
+          0.1
+        ],
+        "ortho_m": 0.12
+      },
+      {
+        "name": "head_back",
+        "target_m": [
+          0,
+          0.026531,
+          0.5
+        ],
+        "dir": [
+          0,
+          1,
+          0.05
+        ],
+        "ortho_m": 0.11
+      },
+      {
+        "name": "dagger_grip",
+        "target_m": [
+          -0.080246,
+          -0.019154,
+          0.269882
+        ],
+        "dir": [
+          -1,
+          -0.16,
+          0.15
+        ],
+        "ortho_m": 0.11
+      },
+      {
+        "name": "dagger_profile",
+        "target_m": [
+          -0.079592,
+          -0.063265,
+          0.240816
+        ],
+        "dir": [
+          -1,
+          -0.08,
+          0.1
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "open_palm",
+        "target_m": [
+          0.030612,
+          -0.085714,
+          0.34898
+        ],
+        "dir": [
+          0.3,
+          -0.8,
+          0.4
+        ],
+        "ortho_m": 0.1
+      },
+      {
+        "name": "belt",
+        "target_m": [
+          0,
+          -0.031633,
+          0.346939
+        ],
+        "dir": [
+          0,
+          -1,
+          0.08
+        ],
+        "ortho_m": 0.13
+      },
+      {
+        "name": "mantle_back",
+        "target_m": [
+          0.004082,
+          0.046939,
+          0.310204
+        ],
+        "dir": [
+          0,
+          1,
+          0.13
+        ],
+        "ortho_m": 0.38
+      },
+      {
+        "name": "boots",
+        "target_m": [
+          0,
+          -0.008163,
+          0.095918
+        ],
+        "dir": [
+          0.2,
+          -1,
+          0.05
+        ],
+        "ortho_m": 0.18
+      },
+      {
+        "name": "plinth_contact",
+        "target_m": [
+          0,
+          -0.004,
+          0.053
+        ],
+        "dir": [
+          0.4,
+          -1,
+          0.44
+        ],
+        "ortho_m": 0.33
+      }
+    ],
+    "backface_culling": true,
+    "pose_closeups": [],
+    "channel_views": [
+      {
+        "name": "metallic",
+        "channel": "Blue",
+        "view": "front"
+      },
+      {
+        "name": "metallic",
+        "channel": "Blue",
+        "view": "back"
+      },
+      {
+        "name": "roughness",
+        "channel": "Green",
+        "view": "front"
+      }
+    ]
+  },
+  "proposed_budget": {
+    "hero_triangles": [
+      30000,
+      45000
+    ],
+    "base_triangles_max": 2500,
+    "atlas_master_px": 4096,
+    "atlas_runtime_px": 2048,
+    "material_slots_max": 2,
+    "base_diameter_m": 0.3,
+    "base_height_m": 0.05
+  },
+  "history": {
+    "previous_profiles": [
+      "loki-h2-bake/1"
+    ],
+    "geometry_evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/preview-geometry/ortho-framing.json",
+    "accepted_concept": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+    "reference_profiles": [
+      "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-h2-bake-h2.json",
+      "art/pipeline-candidates/ASSET-BEOWULF-001/build-profiles/beowulf-h2-bake-h2.json",
+      "art/pipeline-candidates/ASSET-PATROCLUS-001/build-profiles/patroclus-h2-bake-h2.json"
+    ],
+    "measurements": "Source geometry read from GLB POSITION float32 using tools/art/pipeline_batch/_batch.py. glTF (x,y,z) becomes Blender (x,-z,y). Base top at glTF y 0.038220193, source figure top 1.0. Final body scale about 0.5198695. The right grip uses 949 vertices within 1 mm of the dagger in Tripo source units. Actual bone pivots are estimates within measured sections, with palm, arm and collar assignments awaiting coloured inspection.",
+    "pending": "8K/PBR sibling file was absent during this draft, so its SHA-256 and byte count are intentionally null. Register sources and rig contract. Confirm part appearances, actual normals, caps and shell requirements, skinning and seams in poses, and material response using the generic stages.",
+    "seam_repair_scout": {
+      "baseline_close": "C:\\tmp\\loki-norse-sheet-1c\\h2-prepare-scout\\reports\\close-report.json",
+      "baseline_seams": "C:\\tmp\\loki-norse-sheet-1c\\h2-prepare-scout\\reports\\seams-report.json",
+      "open_loops": [
+        {
+          "centre_cm": [
+            1.35,
+            -0.51,
+            35.43
+          ],
+          "covered_by": "tripo_part_11",
+          "part": "tripo_part_0",
+          "perimeter_cm": 67.63,
+          "worst": {
+            "max_mm": 23.52,
+            "open_share": 0.6673,
+            "pose": "spine_bend_fwd"
+          },
+          "close_median_to_cover_mm": 0.16,
+          "proposed_coverage": "belt 11 takes mantle 0 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            0.36,
+            0.67,
+            23.9
+          ],
+          "covered_by": "tripo_part_1",
+          "part": "tripo_part_0",
+          "perimeter_cm": 40.36,
+          "worst": {
+            "max_mm": 16.04,
+            "open_share": 0.5022,
+            "pose": "thigh_r_flex"
+          },
+          "close_median_to_cover_mm": 0.06,
+          "proposed_coverage": "mantle 0 takes leggings 1 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            -0.51,
+            0.85,
+            42.35
+          ],
+          "covered_by": "tripo_part_12",
+          "part": "tripo_part_0",
+          "perimeter_cm": 28.43,
+          "worst": {
+            "max_mm": 7.34,
+            "open_share": 0.1859,
+            "pose": "head_turn"
+          },
+          "close_median_to_cover_mm": 0.1,
+          "proposed_coverage": "collar 12 takes mantle 0 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            0.33,
+            0.66,
+            23.85
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_1",
+          "perimeter_cm": 42.13,
+          "worst": {
+            "max_mm": 16.25,
+            "open_share": 0.4869,
+            "pose": "thigh_r_flex"
+          },
+          "close_median_to_cover_mm": 0.09,
+          "proposed_coverage": "same mantle–leggings adjustment"
+        },
+        {
+          "centre_cm": [
+            -0.16,
+            -0.83,
+            34.86
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_11",
+          "perimeter_cm": 53.51,
+          "worst": {
+            "max_mm": 29.42,
+            "open_share": 0.8082,
+            "pose": "spine_bend_fwd"
+          },
+          "close_median_to_cover_mm": 0.14,
+          "proposed_coverage": "same belt–mantle adjustment"
+        },
+        {
+          "centre_cm": [
+            -1.71,
+            1.0,
+            42.21
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_12",
+          "perimeter_cm": 44.05,
+          "worst": {
+            "max_mm": 8.24,
+            "open_share": 0.1424,
+            "pose": "head_turn"
+          },
+          "close_median_to_cover_mm": 0.16,
+          "proposed_coverage": "same collar–mantle adjustment"
+        },
+        {
+          "centre_cm": [
+            5.9,
+            -0.08,
+            37.81
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_14",
+          "perimeter_cm": 16.64,
+          "worst": {
+            "max_mm": 34.53,
+            "open_share": 0.6772,
+            "pose": "arm_l_raise"
+          },
+          "close_median_to_cover_mm": 0.12,
+          "proposed_coverage": "left sleeve 14 takes mantle 0 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            4.05,
+            1.75,
+            35.46
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_15",
+          "perimeter_cm": 12.51,
+          "worst": {
+            "max_mm": 33.16,
+            "open_share": 0.5364,
+            "pose": "arm_l_raise"
+          },
+          "close_median_to_cover_mm": 2.46,
+          "proposed_coverage": "left sleeve 15 takes mantle 0 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            5.22,
+            -1.95,
+            4.9
+          ],
+          "covered_by": "tripo_part_3",
+          "part": "tripo_part_4",
+          "perimeter_cm": 11.96,
+          "worst": {
+            "max_mm": 63.22,
+            "open_share": 0.7091,
+            "pose": "thigh_l_flex"
+          },
+          "close_median_to_cover_mm": 1.65,
+          "proposed_coverage": "left sole contact caps, two loops expected"
+        },
+        {
+          "centre_cm": [
+            4.49,
+            1.93,
+            4.93
+          ],
+          "covered_by": "tripo_part_3",
+          "part": "tripo_part_4",
+          "perimeter_cm": 8.78,
+          "worst": {
+            "max_mm": 36.92,
+            "open_share": 0.7162,
+            "pose": "thigh_l_flex"
+          },
+          "close_median_to_cover_mm": 1.57,
+          "proposed_coverage": "left sole contact caps, two loops expected"
+        },
+        {
+          "centre_cm": [
+            -5.32,
+            -2.0,
+            4.9
+          ],
+          "covered_by": "tripo_part_3",
+          "part": "tripo_part_5",
+          "perimeter_cm": 12.29,
+          "worst": {
+            "max_mm": 62.82,
+            "open_share": 0.6927,
+            "pose": "thigh_r_flex"
+          },
+          "close_median_to_cover_mm": 1.58,
+          "proposed_coverage": "right sole contact caps, two loops expected"
+        },
+        {
+          "centre_cm": [
+            -4.48,
+            2.1,
+            4.93
+          ],
+          "covered_by": "tripo_part_3",
+          "part": "tripo_part_5",
+          "perimeter_cm": 9.16,
+          "worst": {
+            "max_mm": 36.95,
+            "open_share": 0.7067,
+            "pose": "thigh_r_flex"
+          },
+          "close_median_to_cover_mm": 1.82,
+          "proposed_coverage": "right sole contact caps, two loops expected"
+        },
+        {
+          "centre_cm": [
+            5.05,
+            0.0,
+            35.99
+          ],
+          "covered_by": "tripo_part_0",
+          "part": "tripo_part_7",
+          "perimeter_cm": 20.7,
+          "worst": {
+            "max_mm": 39.28,
+            "open_share": 0.4922,
+            "pose": "arm_l_raise"
+          },
+          "close_median_to_cover_mm": 2.03,
+          "proposed_coverage": "left sleeve 7 takes mantle 0 weights near observed contact"
+        },
+        {
+          "centre_cm": [
+            -4.55,
+            1.24,
+            41.02
+          ],
+          "covered_by": "tripo_part_12",
+          "part": "tripo_part_8",
+          "perimeter_cm": 18.25,
+          "worst": {
+            "max_mm": 30.12,
+            "open_share": 0.5591,
+            "pose": "arm_r_raise"
+          },
+          "close_median_to_cover_mm": 0.05,
+          "proposed_coverage": "right sleeve 8 takes collar 12 weights near observed contact"
+        }
+      ],
+      "base_openings": [
+        {
+          "centre_cm": [
+            -7.1,
+            -2.75,
+            4.74
+          ],
+          "closed_by_cap": null,
+          "nearest": [
+            [
+              "tripo_part_5",
+              10.32
+            ],
+            [
+              "tripo_part_1",
+              93.81
+            ]
+          ],
+          "perimeter_cm": 17.36
+        },
+        {
+          "centre_cm": [
+            7.01,
+            -2.74,
+            4.76
+          ],
+          "closed_by_cap": null,
+          "nearest": [
+            [
+              "tripo_part_4",
+              10.12
+            ],
+            [
+              "tripo_part_1",
+              91.29
+            ]
+          ],
+          "perimeter_cm": 17.2
+        },
+        {
+          "centre_cm": [
+            -6.03,
+            2.74,
+            4.83
+          ],
+          "closed_by_cap": null,
+          "nearest": [
+            [
+              "tripo_part_5",
+              12.0
+            ],
+            [
+              "tripo_part_1",
+              81.76
+            ]
+          ],
+          "perimeter_cm": 12.93
+        },
+        {
+          "centre_cm": [
+            5.93,
+            2.63,
+            4.83
+          ],
+          "closed_by_cap": null,
+          "nearest": [
+            [
+              "tripo_part_4",
+              11.24
+            ],
+            [
+              "tripo_part_1",
+              80.81
+            ]
+          ],
+          "perimeter_cm": 12.81
+        }
+      ],
+      "prior_triangle_counts": {
+        "base": 1800,
+        "body": 35940,
+        "weapon": 1899
+      },
+      "baseline_fbx_new_backface_blobs_px": {
+        "arm_l_raise": {
+          "max_blob_px": 636,
+          "view": "front_lo"
+        },
+        "arm_r_raise": {
+          "max_blob_px": 187,
+          "view": "back_lo"
+        },
+        "forearm_l_bend": {
+          "max_blob_px": 55,
+          "view": "left_lo"
+        },
+        "head_turn": {
+          "max_blob_px": 67,
+          "view": "back_hi"
+        },
+        "spine_bend_fwd": {
+          "max_blob_px": 320,
+          "view": "front"
+        },
+        "thigh_l_flex": {
+          "max_blob_px": 337,
+          "view": "front_lo"
+        },
+        "thigh_r_flex": {
+          "max_blob_px": 347,
+          "view": "front_lo"
+        }
+      },
+      "unverified": [
+        "Close must select four sole loops and four plinth loops. Contact cap winding, wedge visibility, and final triangle counts require measurement.",
+        "Pose-dependent shoulder separation is visible in the workbench frames. Weight strips are provisional and do not by themselves prove that any existing backface blob is closed.",
+        "If residual arm holes remain after the weight junctions, possible scoped caps: right sleeve 8/12 expect 1 at <=1 mm; left sleeve 14/0 expect 1 at <=1 mm; left sleeve 7/0 expect 1 at <=2.15 mm; left strip 15/0 expect 1 at <=2.6 mm. Apply only at the residual affected view, with geometry-based selection and close rest gates.",
+        "Large mantle, leggings, and collar perimeters cross moving cloth interfaces. If local weights and scoped caps do not remove remaining backside pixels, distinguish open sheets from enclosed walls before selecting cloth shell. Recheck the 45k limit if shelling part 0.",
+        "Confirm no see-through on the standalone base with its own base-seethrough gate after look-dev."
+      ]
+    }
+  }
+}

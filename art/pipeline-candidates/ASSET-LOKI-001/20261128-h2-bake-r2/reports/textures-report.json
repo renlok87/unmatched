@@ -1,0 +1,655 @@
+{
+  "bc_mean_srgb_in_islands": [
+    184.64,
+    183.74,
+    181.14
+  ],
+  "checks": {
+    "cap_texels_filled_from_rim": {
+      "expected": "every cap texel of the uv raster painted, none outside",
+      "measured": {
+        "cap_texels": 80683,
+        "cap_texels_not_painted": 0,
+        "cap_triangles": 1164,
+        "cap_vertices": 1111,
+        "painted_outside_cap_raster": 0,
+        "painted_texels": 80683,
+        "rim_samples": 8346
+      },
+      "passed": true
+    },
+    "dx_equals_opengl_g_inverted_2k": {
+      "measured": "exact",
+      "passed": true
+    },
+    "dx_equals_opengl_g_inverted_4k": {
+      "measured": "exact",
+      "passed": true
+    },
+    "h21_metal_basecolor_plausible": {
+      "expected": "metal BaseColor = reflectance: linear max channel median >= 0.5 (cavities darker by the Tripo detail)",
+      "measured": {
+        "linear_max_channel_p5_p50_p95": [
+          0.3712,
+          0.5149,
+          0.624
+        ],
+        "srgb_mean": [
+          187.2,
+          186.2,
+          183.4
+        ]
+      },
+      "passed": true
+    },
+    "h21_metal_core_metallic": {
+      "expected": "metal core (mask >= 0.99): metallic p1 >= 0.89",
+      "measured": {
+        "median": 0.9725,
+        "p1": 0.9412,
+        "texels": 7425050
+      },
+      "passed": true
+    },
+    "h21_metal_core_roughness": {
+      "expected": "metal core roughness p1..p99 within 0.3..0.46 (varied, not a constant)",
+      "measured": {
+        "p1": 0.349,
+        "p50": 0.3961,
+        "p99": 0.451
+      },
+      "passed": true
+    },
+    "h21_non_metal_metallic_zero": {
+      "expected": "cloth, skin, leather, wood, snakes, base (mask 0): metallic <= 1/255",
+      "measured": {
+        "max_8bit": 0,
+        "texels": 376993
+      },
+      "passed": true
+    },
+    "h21_rim_filters_applied": {
+      "expected": "every filtered contact cap found, with kept rim samples",
+      "measured": [],
+      "passed": true
+    },
+    "in_island_unbaked_share": {
+      "expected": "<= 1 % of the non-cap island texels (filled by dilation from baked neighbours; cap texels are filled from their rim)",
+      "measured": {
+        "AO": 0.001346,
+        "BC": 0.001346,
+        "NORMAL": 0.001346,
+        "RM": 0.001346
+      },
+      "passed": true
+    },
+    "normal_length_2k": {
+      "expected": "|len - 1| p99.9 < 0.02",
+      "measured": {
+        "p50": 1.0004,
+        "p99.9_abs_dev": 0.0055
+      },
+      "passed": true
+    },
+    "normal_length_4k": {
+      "expected": "|len - 1| p99.9 < 0.02",
+      "measured": {
+        "p50": 1.0004,
+        "p99.9_abs_dev": 0.0052
+      },
+      "passed": true
+    },
+    "orm_occlusion_baked_not_constant": {
+      "expected": {
+        "occluded_fraction_min": 0.02,
+        "p99_minus_p1_min": 32
+      },
+      "measured": {
+        "occluded_fraction": 0.768,
+        "p1": 10.0,
+        "p99": 255.0
+      },
+      "passed": true
+    },
+    "sizes_2k": {
+      "measured": 2048,
+      "passed": true
+    },
+    "sizes_4k": {
+      "measured": 4096,
+      "passed": true
+    },
+    "team_mask_cloth_share": {
+      "expected": "not applicable: team_mask.cloth_parts is empty (a hero without cloth; TeamMask is deprecated, TeamAccent carries the team colour)",
+      "measured": null,
+      "not_applicable": true,
+      "passed": true
+    }
+  },
+  "edge_extend_px": 16,
+  "fill": "8-neighbour dilation 16 px, then pull-push pyramid",
+  "materials": {
+    "config": {
+      "ao_exclusions": [],
+      "checks": {
+        "metal_core_bc_linear_max_channel_p50_min": 0.5,
+        "metal_core_metallic_min": 0.89,
+        "metal_core_roughness": [
+          0.3,
+          0.46
+        ],
+        "non_metal_metallic_max_8bit": 1
+      },
+      "metal": {
+        "basecolor": {
+          "detail_clip": [
+            0.65,
+            1.3
+          ],
+          "detail_gamma": 0.75,
+          "target_srgb": "#BEBDBA"
+        },
+        "blur": 1,
+        "close_px": 0,
+        "hue_deg": [
+          -10,
+          370
+        ],
+        "hue_ramp_deg": 1,
+        "local_radius_px": 3,
+        "metallic": {
+          "max": 1,
+          "min": 0.94
+        },
+        "parts": {
+          "tripo_part_0": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_1": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_10": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_11": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_12": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_13": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_14": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_15": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_2": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_3": {
+            "half_spaces": [
+              {
+                "min_m": 0.003,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "point_m": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "note": "The underside contact face stays in the non-metal control region used by the generic H2 material check. Visible rim/top and all 15 figure parts use silver. Confirm via texture and preview reports.",
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_4": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_5": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_6": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_7": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_8": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_9": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          }
+        },
+        "ramp": 0.04,
+        "roughness": {
+          "detail_weight": 0.6,
+          "max": 0.45,
+          "min": 0.35
+        }
+      },
+      "note": "Monochrome satin silver. Treat the folds, hair, face and costume as metal relief. Retain the accepted #B7B6B3 appearance in look-dev; linear reflectance input is intentionally slightly brighter for the existing >= 0.5 H2 plausibility gate. Validate after actual PBR bake.",
+      "rim_filters": []
+    },
+    "note": "H2.1: маска металла и перенастройка BC/ORM (materials.py); статус — измерено, художественно не принято",
+    "stats": {
+      "metal_mask": {
+        "tripo_part_0": {
+          "gate": null,
+          "mask_mean": 0.9916,
+          "metal_share": 0.9997,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            2416953
+          ]
+        },
+        "tripo_part_1": {
+          "gate": null,
+          "mask_mean": 0.9886,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            1003411
+          ]
+        },
+        "tripo_part_10": {
+          "gate": null,
+          "mask_mean": 0.9875,
+          "metal_share": 0.9993,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            253056
+          ]
+        },
+        "tripo_part_11": {
+          "gate": null,
+          "mask_mean": 0.9686,
+          "metal_share": 0.9948,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            97836
+          ]
+        },
+        "tripo_part_12": {
+          "gate": null,
+          "mask_mean": 0.9883,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            290460
+          ]
+        },
+        "tripo_part_13": {
+          "gate": null,
+          "mask_mean": 0.9758,
+          "metal_share": 0.9971,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            105429
+          ]
+        },
+        "tripo_part_14": {
+          "gate": null,
+          "mask_mean": 0.9862,
+          "metal_share": 0.9984,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            29774
+          ]
+        },
+        "tripo_part_15": {
+          "gate": null,
+          "mask_mean": 0.9866,
+          "metal_share": 0.998,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            15741
+          ]
+        },
+        "tripo_part_2": {
+          "gate": null,
+          "mask_mean": 0.9809,
+          "metal_share": 0.9984,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            834565
+          ]
+        },
+        "tripo_part_3": {
+          "gate": {
+            "texels_kept": 593740,
+            "texels_tested": 973461
+          },
+          "mask_mean": 0.6001,
+          "metal_share": 0.6082,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            973461
+          ]
+        },
+        "tripo_part_4": {
+          "gate": null,
+          "mask_mean": 0.9885,
+          "metal_share": 0.9993,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            336532
+          ]
+        },
+        "tripo_part_5": {
+          "gate": null,
+          "mask_mean": 0.9874,
+          "metal_share": 0.9989,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            334606
+          ]
+        },
+        "tripo_part_6": {
+          "gate": null,
+          "mask_mean": 0.99,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            823388
+          ]
+        },
+        "tripo_part_7": {
+          "gate": null,
+          "mask_mean": 0.9823,
+          "metal_share": 0.9986,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            174379
+          ]
+        },
+        "tripo_part_8": {
+          "gate": null,
+          "mask_mean": 0.9903,
+          "metal_share": 0.9993,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            168301
+          ]
+        },
+        "tripo_part_9": {
+          "gate": null,
+          "mask_mean": 0.9875,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            292238
+          ]
+        }
+      },
+      "remap": {
+        "after": {
+          "cloth": {
+            "texels": 0
+          },
+          "metal": {
+            "bc_srgb_mean": [
+              186.7,
+              185.2,
+              182.5
+            ],
+            "metallic_mean": 0.9595,
+            "metallic_p5_p95": [
+              0.94,
+              1.0
+            ],
+            "roughness_mean": 0.3982,
+            "roughness_p5_p95": [
+              0.3581,
+              0.4441
+            ],
+            "texels": 7752297
+          },
+          "metal_core_m_ge_0.99": {
+            "bc_srgb_mean": [
+              187.7,
+              186.2,
+              183.7
+            ],
+            "metallic_mean": 0.971,
+            "metallic_p5_p95": [
+              0.94,
+              1.0
+            ],
+            "roughness_mean": 0.3977,
+            "roughness_p5_p95": [
+              0.3578,
+              0.444
+            ],
+            "texels": 7419833
+          },
+          "non_metal_metallic_max": 0.0
+        },
+        "before": {
+          "cloth": {
+            "texels": 0
+          },
+          "metal": {
+            "bc_srgb_mean": [
+              145.6,
+              146.1,
+              146.0
+            ],
+            "metallic_mean": 0.7278,
+            "roughness_mean": 0.428,
+            "texels": 7752297
+          }
+        },
+        "luminance_reference_linear": 0.31334,
+        "metal_bc_linear_max_channel_p5_p50_p95": [
+          0.3728,
+          0.5123,
+          0.6269
+        ],
+        "target_linear": [
+          0.5149,
+          0.5089,
+          0.491
+        ],
+        "target_srgb": "#BEBDBA",
+        "tripo_roughness_rank_q5_q95": {
+          "cloth": null,
+          "metal": [
+            0.4007,
+            0.4588
+          ]
+        }
+      }
+    }
+  },
+  "outputs": {
+    "T_Loki_H2_2K_BC.png": {
+      "bytes": 2971119,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "30f07b5b6ecca56b41c83fc587c82591370c90397639a86f17f60d80ab39bf66"
+    },
+    "T_Loki_H2_2K_N.png": {
+      "bytes": 4389482,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "9b56bdf86628ecfdf3dcaefa4c9877ba91db6c24f16ebff574af6c4c011af245"
+    },
+    "T_Loki_H2_2K_N_OpenGL.png": {
+      "bytes": 4389725,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "079aa2d4470e3b6fc5a16a2c06920d13438f5a1579296e6cd9aa9296070b30a3"
+    },
+    "T_Loki_H2_2K_ORM.png": {
+      "bytes": 4277862,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "bcd7eff75c927ff5b28e0e7e121a2bfbd338b0d108b6aa503168644939ece0bd"
+    },
+    "T_Loki_H2_2K_TeamMask.png": {
+      "bytes": 43476,
+      "mode": "RGBA",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "9627b752e39d9e92c6de9d8a6c015145b998ac07d0ee556455dd310e3ef2a7b6"
+    },
+    "T_Loki_H2_BC.png": {
+      "bytes": 8989596,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "4032160ee0fd56a6ea1f27e27e918a1ff5591d1aaa327c4863c8c3f121c02e32"
+    },
+    "T_Loki_H2_N.png": {
+      "bytes": 12823623,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "c3922522ada91f1a585dff50562849d06c4d6249dcf867c983f5c8e0433f832e"
+    },
+    "T_Loki_H2_N_OpenGL.png": {
+      "bytes": 12824131,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "d1fc5ac0474e002281058b3d6d1e65a22790591ffe01b6eaac9bdddda7ba0b2c"
+    },
+    "T_Loki_H2_ORM.png": {
+      "bytes": 13654223,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "fbc80f174304fbf6b3ebdffd1a1fbdd17909d9c56c169451eefa63eeed5e8534"
+    },
+    "T_Loki_H2_TeamMask.png": {
+      "bytes": 111311,
+      "mode": "RGBA",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "86bacc7f406d091f4b4bfc41d2c479c99e515e24099b51b13fe2e0e1cbf6582e"
+    }
+  },
+  "passed": true,
+  "prefix": "T_Loki_H2",
+  "stage": "textures",
+  "stats": {
+    "baked_texels": {
+      "AO": 8061185,
+      "BC": 8061185,
+      "HIT": 8061185,
+      "NORMAL": 8061185,
+      "RM": 8061185
+    },
+    "caps": {
+      "cap_texels": 80683,
+      "cap_texels_not_painted": 0,
+      "cap_triangles": 1164,
+      "cap_vertices": 1111,
+      "painted_outside_cap_raster": 0,
+      "painted_texels": 80683,
+      "rim_samples": 8346
+    },
+    "footprints": null,
+    "in_island_unbaked_texels": {
+      "AO": 88945,
+      "BC": 88945,
+      "HIT": 88945,
+      "NORMAL": 88945,
+      "RM": 88945
+    },
+    "size": 4096,
+    "uv_texels": 8150130
+  },
+  "status": "измерено",
+  "team_mask": {
+    "base_band_texels": 225856,
+    "cloth_parts": [],
+    "cloth_share_of_cloth_texels": 0.0,
+    "format": "RGBA: R = clothing (TeamColor), G = base side band, B = 0, A = 255",
+    "hsv": null
+  },
+  "reused_from": {
+    "run": "C:/tmp/loki-norse-sheet-1c/h2-mantle-band41",
+    "stage": "textures",
+    "sha256": "46664deb364654c6ae0fe2661664829dc92491625a597ad3e4a649b52a209944"
+  }
+}

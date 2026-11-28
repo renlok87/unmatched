@@ -1,0 +1,3088 @@
+{
+  "checks": {
+    "fbx_polygons_matched_to_authored": {
+      "expected": "< 0.1 mm (nearest polygon centre)",
+      "measured": 0.00012,
+      "passed": true
+    },
+    "no_see_through_holes_in_probe_poses": {
+      "expected": "no 8-connected blob of new back-face pixels (pose and not rest, same view) larger than 8 px (1.5 mm pitch, 17 views), .blend and FBX; the sum of new back-face pixels is reported (rim-edge grazing rays leave scattered single pixels)",
+      "measured": {
+        "largest_new_blob_px": {
+          "blend": 8,
+          "fbx": 8
+        },
+        "new_backface_px_sum_of_views": {
+          "blend": 75,
+          "fbx": 56
+        }
+      },
+      "passed": true
+    },
+    "open_loops_do_not_open_in_probe_poses": {
+      "expected": "every rim loop not closed by a cap opens (> 1.5 mm) on <= 0.05 of its perimeter",
+      "measured": "none",
+      "passed": true
+    }
+  },
+  "frames": {
+    "label": null,
+    "raw_dir": "<run>/work/seams_raw",
+    "shots": [
+      "collar_front-rest-view",
+      "collar_front-head_turn-view",
+      "collar_back-rest-view",
+      "collar_back-head_turn-view",
+      "shoulder_l-rest-view",
+      "shoulder_l-arm_l_raise-view",
+      "shoulder_r-rest-view",
+      "shoulder_r-arm_r_raise-view",
+      "armpit_back_l-rest-view",
+      "armpit_back_l-arm_l_raise-view",
+      "armpit_back_r-rest-view",
+      "armpit_back_r-arm_r_raise-view",
+      "open_hand-rest-view",
+      "open_hand-forearm_l_bend-view",
+      "knee_l-rest-view",
+      "knee_l-thigh_l_flex-view",
+      "knee_r-rest-view",
+      "knee_r-thigh_r_flex-view",
+      "mantle_and_belt-rest-view",
+      "mantle_and_belt-spine_bend_fwd-view",
+      "k2-rest",
+      "k2-arm_r_raise",
+      "k2-arm_l_raise",
+      "k2-head_turn",
+      "k2-thigh_r_flex",
+      "k2-thigh_l_flex",
+      "k2-spine_bend_fwd"
+    ]
+  },
+  "junction_vertices": {
+    "tripo_part_0|tripo_part_1": 321,
+    "tripo_part_0|tripo_part_15": 46,
+    "tripo_part_0|tripo_part_7": 78,
+    "tripo_part_10|tripo_part_13": 252,
+    "tripo_part_11|tripo_part_0": 444,
+    "tripo_part_12|tripo_part_0": 285,
+    "tripo_part_14|tripo_part_0": 212,
+    "tripo_part_14|tripo_part_7": 96,
+    "tripo_part_15|tripo_part_7": 55,
+    "tripo_part_1|tripo_part_4": 109,
+    "tripo_part_1|tripo_part_5": 113,
+    "tripo_part_2|tripo_part_12": 164,
+    "tripo_part_6|tripo_part_9": 0,
+    "tripo_part_7|tripo_part_10": 131,
+    "tripo_part_8|tripo_part_12": 343,
+    "tripo_part_8|tripo_part_6": 224
+  },
+  "loops": {
+    "closed_by_cap": 6,
+    "count": 22,
+    "cover_rule": "per_vertex",
+    "open": 16,
+    "rows": [
+      {
+        "centre_cm": [
+          0.33,
+          0.66,
+          23.85
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 0.098,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.25,
+          "open_share": 0.0,
+          "pose": "thigh_l_flex"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 333
+        },
+        "part": "tripo_part_1",
+        "perimeter_cm": 42.13,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.04,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.25,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.21,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.25,
+          "open_share": 0.0,
+          "pose": "thigh_l_flex"
+        }
+      },
+      {
+        "centre_cm": [
+          -4.26,
+          1.73,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_5",
+        "median_to_cover_mm": 0.042,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_5": 111
+        },
+        "part": "tripo_part_1",
+        "perimeter_cm": 12.24,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          4.29,
+          1.79,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_4",
+        "median_to_cover_mm": 0.073,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_4": 99
+        },
+        "part": "tripo_part_1",
+        "perimeter_cm": 11.13,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          2.28,
+          -8.07,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_13",
+        "median_to_cover_mm": 0.006,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_13": 240
+        },
+        "part": "tripo_part_10",
+        "perimeter_cm": 14.61,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          4.01,
+          -5.34,
+          35.06
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_7",
+        "median_to_cover_mm": 0.034,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_7": 83
+        },
+        "part": "tripo_part_10",
+        "perimeter_cm": 5.76,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          -0.16,
+          -0.83,
+          34.86
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 0.9027,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 0.154,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 9.37,
+          "open_share": 0.0622,
+          "pose": "arm_l_raise"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 424,
+          "tripo_part_15": 18,
+          "tripo_part_7": 28
+        },
+        "part": "tripo_part_11",
+        "perimeter_cm": 53.51,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.15,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.15,
+          "open_share": 0.0,
+          "pose": "spine_bend_fwd"
+        }
+      },
+      {
+        "centre_cm": [
+          -1.71,
+          1.0,
+          42.21
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 0.6601,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 0.158,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 272,
+          "tripo_part_8": 126
+        },
+        "part": "tripo_part_12",
+        "perimeter_cm": 44.05,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          -0.02,
+          0.18,
+          46.19
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_2",
+        "median_to_cover_mm": 0.04,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.71,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_2": 159
+        },
+        "part": "tripo_part_12",
+        "perimeter_cm": 16.9,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.71,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.71,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          2.25,
+          -8.09,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_10",
+        "median_to_cover_mm": 0.006,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_10": 224
+        },
+        "part": "tripo_part_13",
+        "perimeter_cm": 14.59,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          5.9,
+          -0.08,
+          37.81
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 0.7342,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 0.152,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 3.7,
+          "open_share": 0.0604,
+          "pose": "forearm_l_bend"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 162,
+          "tripo_part_7": 75
+        },
+        "part": "tripo_part_14",
+        "perimeter_cm": 16.64,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          4.05,
+          1.75,
+          35.46
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 0.5364,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 2.502,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 8.62,
+          "open_share": 0.3041,
+          "pose": "arm_l_raise"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 66,
+          "tripo_part_11": 37,
+          "tripo_part_7": 45
+        },
+        "part": "tripo_part_15",
+        "perimeter_cm": 12.51,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.21,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.21,
+          "open_share": 0.0,
+          "pose": "spine_bend_fwd"
+        }
+      },
+      {
+        "centre_cm": [
+          0.03,
+          0.13,
+          46.14
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_12",
+        "median_to_cover_mm": 0.036,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 1.73,
+          "open_share": 0.0112,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_12": 160
+        },
+        "part": "tripo_part_2",
+        "perimeter_cm": 17.08,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 1.73,
+            "open_share": 0.0112
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 1.73,
+          "open_share": 0.0112,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          5.22,
+          -1.95,
+          4.9
+        ],
+        "closed_by_cap": "sole_l_1",
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_3",
+        "median_to_cover_mm": 1.555,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 63.25,
+          "open_share": 1.0,
+          "pose": "thigh_l_flex"
+        },
+        "nearest_parts": {
+          "tripo_part_3": 96
+        },
+        "part": "tripo_part_4",
+        "perimeter_cm": 11.96,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 63.25,
+            "open_share": 1.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 63.25,
+          "open_share": 1.0,
+          "pose": "thigh_l_flex"
+        }
+      },
+      {
+        "centre_cm": [
+          4.32,
+          1.84,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_1",
+        "median_to_cover_mm": 0.058,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_1": 84
+        },
+        "part": "tripo_part_4",
+        "perimeter_cm": 11.1,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          4.49,
+          1.93,
+          4.93
+        ],
+        "closed_by_cap": "sole_l_2",
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_3",
+        "median_to_cover_mm": 1.153,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 36.92,
+          "open_share": 1.0,
+          "pose": "thigh_l_flex"
+        },
+        "nearest_parts": {
+          "tripo_part_3": 67
+        },
+        "part": "tripo_part_4",
+        "perimeter_cm": 8.78,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 36.92,
+            "open_share": 1.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 36.92,
+          "open_share": 1.0,
+          "pose": "thigh_l_flex"
+        }
+      },
+      {
+        "centre_cm": [
+          -5.32,
+          -2.0,
+          4.9
+        ],
+        "closed_by_cap": "sole_r_1",
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_3",
+        "median_to_cover_mm": 1.553,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 62.82,
+          "open_share": 1.0,
+          "pose": "thigh_r_flex"
+        },
+        "nearest_parts": {
+          "tripo_part_3": 98
+        },
+        "part": "tripo_part_5",
+        "perimeter_cm": 12.29,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 62.82,
+            "open_share": 1.0
+          }
+        },
+        "worst": {
+          "max_mm": 62.82,
+          "open_share": 1.0,
+          "pose": "thigh_r_flex"
+        }
+      },
+      {
+        "centre_cm": [
+          -4.24,
+          1.76,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_1",
+        "median_to_cover_mm": 0.054,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_1": 109
+        },
+        "part": "tripo_part_5",
+        "perimeter_cm": 12.21,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          -4.48,
+          2.1,
+          4.93
+        ],
+        "closed_by_cap": "sole_r_2",
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_3",
+        "median_to_cover_mm": 1.072,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 36.95,
+          "open_share": 1.0,
+          "pose": "thigh_r_flex"
+        },
+        "nearest_parts": {
+          "tripo_part_3": 85
+        },
+        "part": "tripo_part_5",
+        "perimeter_cm": 9.16,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 36.95,
+            "open_share": 1.0
+          }
+        },
+        "worst": {
+          "max_mm": 36.95,
+          "open_share": 1.0,
+          "pose": "thigh_r_flex"
+        }
+      },
+      {
+        "centre_cm": [
+          -8.14,
+          -1.73,
+          27.02
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_9",
+        "median_to_cover_mm": 0.033,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_9": 235
+        },
+        "part": "tripo_part_6",
+        "perimeter_cm": 18.05,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          -6.51,
+          0.69,
+          36.14
+        ],
+        "closed_by_cap": null,
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_8",
+        "median_to_cover_mm": 0.007,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_8": 100
+        },
+        "part": "tripo_part_6",
+        "perimeter_cm": 9.77,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      },
+      {
+        "centre_cm": [
+          5.05,
+          0.0,
+          35.99
+        ],
+        "closed_by_cap": "left_sleeve_mantle_insert",
+        "contact_mm": 3.0,
+        "contact_share": 0.4864,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_0",
+        "median_to_cover_mm": 2.359,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 9.52,
+          "open_share": 0.2223,
+          "pose": "arm_l_raise"
+        },
+        "nearest_parts": {
+          "tripo_part_0": 81,
+          "tripo_part_11": 35,
+          "tripo_part_14": 46,
+          "tripo_part_15": 30
+        },
+        "part": "tripo_part_7",
+        "perimeter_cm": 20.7,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.14,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.14,
+          "open_share": 0.0,
+          "pose": "spine_bend_fwd"
+        }
+      },
+      {
+        "centre_cm": [
+          3.97,
+          -5.31,
+          35.01
+        ],
+        "closed_by_cap": "left_sleeve_cuff_insert",
+        "contact_mm": 3.0,
+        "contact_share": 1.0,
+        "cover_rule": "per_vertex",
+        "covered_by": "tripo_part_10",
+        "median_to_cover_mm": 0.017,
+        "nearest_part_opening": {
+          "gating": false,
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        },
+        "nearest_parts": {
+          "tripo_part_10": 64
+        },
+        "part": "tripo_part_7",
+        "perimeter_cm": 5.7,
+        "poses": {
+          "arm_l_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "arm_r_raise": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "forearm_l_bend": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "head_turn": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "spine_bend_fwd": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_l_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          },
+          "thigh_r_flex": {
+            "max_mm": 0.0,
+            "open_share": 0.0
+          }
+        },
+        "worst": {
+          "max_mm": 0.0,
+          "open_share": 0.0,
+          "pose": "head_turn"
+        }
+      }
+    ],
+    "threshold_mm": 1.5
+  },
+  "note": "junction opening = distance to the posed neighbour surface minus the rest distance; loops: rim loops of real (non-cap) faces; see-through = first ray hit on a back face (UE one-sided); figure height 0.55 m",
+  "pairs": [
+    [
+      "tripo_part_2",
+      "tripo_part_12"
+    ],
+    [
+      "tripo_part_12",
+      "tripo_part_0"
+    ],
+    [
+      "tripo_part_8",
+      "tripo_part_12"
+    ],
+    [
+      "tripo_part_8",
+      "tripo_part_6"
+    ],
+    [
+      "tripo_part_14",
+      "tripo_part_0"
+    ],
+    [
+      "tripo_part_14",
+      "tripo_part_7"
+    ],
+    [
+      "tripo_part_15",
+      "tripo_part_7"
+    ],
+    [
+      "tripo_part_7",
+      "tripo_part_10"
+    ],
+    [
+      "tripo_part_10",
+      "tripo_part_13"
+    ],
+    [
+      "tripo_part_11",
+      "tripo_part_0"
+    ],
+    [
+      "tripo_part_0",
+      "tripo_part_1"
+    ],
+    [
+      "tripo_part_1",
+      "tripo_part_4"
+    ],
+    [
+      "tripo_part_1",
+      "tripo_part_5"
+    ],
+    [
+      "tripo_part_6",
+      "tripo_part_9"
+    ],
+    [
+      "tripo_part_0",
+      "tripo_part_7"
+    ],
+    [
+      "tripo_part_0",
+      "tripo_part_15"
+    ]
+  ],
+  "passed": true,
+  "poses": {
+    "arm_l_raise": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.245,
+        "p95_mm": 0.024,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 4.963,
+        "p95_mm": 3.785,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 3.7,
+        "p95_mm": 3.529,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "arm_r_raise": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.167,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "forearm_l_bend": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.001,
+        "p95_mm": 0.0,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 3.712,
+        "p95_mm": 2.755,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 1.171,
+        "p95_mm": 0.638,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "head_turn": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 1.728,
+        "p95_mm": 1.135,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "spine_bend_fwd": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.087,
+        "p95_mm": 0.008,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.058,
+        "p95_mm": 0.021,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.023,
+        "p95_mm": 0.012,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.152,
+        "p95_mm": 0.039,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 0.012,
+        "p95_mm": 0.0,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "thigh_l_flex": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.144,
+        "p95_mm": 0.018,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    },
+    "thigh_r_flex": {
+      "tripo_part_0|tripo_part_1": {
+        "max_mm": 0.184,
+        "p95_mm": 0.0,
+        "vertices": 321
+      },
+      "tripo_part_0|tripo_part_15": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 46
+      },
+      "tripo_part_0|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 78
+      },
+      "tripo_part_10|tripo_part_13": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 252
+      },
+      "tripo_part_11|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 444
+      },
+      "tripo_part_12|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 285
+      },
+      "tripo_part_14|tripo_part_0": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 212
+      },
+      "tripo_part_14|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 96
+      },
+      "tripo_part_15|tripo_part_7": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 55
+      },
+      "tripo_part_1|tripo_part_4": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 109
+      },
+      "tripo_part_1|tripo_part_5": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 113
+      },
+      "tripo_part_2|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 164
+      },
+      "tripo_part_7|tripo_part_10": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 131
+      },
+      "tripo_part_8|tripo_part_12": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 343
+      },
+      "tripo_part_8|tripo_part_6": {
+        "max_mm": 0.0,
+        "p95_mm": 0.0,
+        "vertices": 224
+      }
+    }
+  },
+  "radius_m": 0.001,
+  "see_through": {
+    "blend": {
+      "pitch_m": 0.0015,
+      "poses": {
+        "arm_l_raise": {
+          "backface_px": 110,
+          "largest_new_blob_px": 8,
+          "largest_new_blob_view": "left_lo",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 1,
+            "tripo_part_12": 11,
+            "tripo_part_14": 15,
+            "tripo_part_15": 2,
+            "tripo_part_3": -1
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 0,
+            "back_l": 0,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": 3,
+            "front_hi": 0,
+            "front_l": 3,
+            "front_lo": 3,
+            "front_r": 2,
+            "k2": 0,
+            "left": 3,
+            "left_hi": 0,
+            "left_lo": 16,
+            "right": 0,
+            "right_hi": 0,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 30,
+          "per_part": {
+            "tripo_part_0": 56,
+            "tripo_part_1": 2,
+            "tripo_part_10": 1,
+            "tripo_part_11": 5,
+            "tripo_part_12": 16,
+            "tripo_part_14": 16,
+            "tripo_part_15": 2,
+            "tripo_part_3": 4,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 13,
+            "front_hi": 1,
+            "front_l": 6,
+            "front_lo": 15,
+            "front_r": 17,
+            "k2": 4,
+            "left": 6,
+            "left_hi": 0,
+            "left_lo": 25,
+            "right": 2,
+            "right_hi": 2,
+            "right_lo": 3
+          }
+        },
+        "arm_r_raise": {
+          "backface_px": 85,
+          "largest_new_blob_px": 1,
+          "largest_new_blob_view": "back_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_3": 2,
+            "tripo_part_6": 5,
+            "tripo_part_9": -2
+          },
+          "new_vs_rest_by_view": {
+            "back": 1,
+            "back_hi": 0,
+            "back_l": 1,
+            "back_lo": -1,
+            "back_r": 0,
+            "front": -1,
+            "front_hi": 1,
+            "front_l": 0,
+            "front_lo": 1,
+            "front_r": 1,
+            "k2": 1,
+            "left": -1,
+            "left_hi": 0,
+            "left_lo": -1,
+            "right": 1,
+            "right_hi": 2,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 5,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 7,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_6": 5
+          },
+          "per_view": {
+            "back": 8,
+            "back_hi": 1,
+            "back_l": 3,
+            "back_lo": 4,
+            "back_r": 1,
+            "front": 9,
+            "front_hi": 2,
+            "front_l": 3,
+            "front_lo": 13,
+            "front_r": 16,
+            "k2": 5,
+            "left": 2,
+            "left_hi": 0,
+            "left_lo": 8,
+            "right": 3,
+            "right_hi": 4,
+            "right_lo": 3
+          }
+        },
+        "forearm_l_bend": {
+          "backface_px": 125,
+          "largest_new_blob_px": 6,
+          "largest_new_blob_view": "front_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_11": 1,
+            "tripo_part_14": -1,
+            "tripo_part_3": 3,
+            "tripo_part_7": 42
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 2,
+            "back_l": 3,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": 2,
+            "front_hi": 5,
+            "front_l": 8,
+            "front_lo": 2,
+            "front_r": 4,
+            "k2": 1,
+            "left": 5,
+            "left_hi": 6,
+            "left_lo": 4,
+            "right": 1,
+            "right_hi": 2,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 45,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 5,
+            "tripo_part_12": 5,
+            "tripo_part_3": 8,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_7": 42,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 3,
+            "back_l": 5,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 12,
+            "front_hi": 6,
+            "front_l": 11,
+            "front_lo": 14,
+            "front_r": 19,
+            "k2": 5,
+            "left": 8,
+            "left_hi": 6,
+            "left_lo": 13,
+            "right": 3,
+            "right_hi": 4,
+            "right_lo": 3
+          }
+        },
+        "head_turn": {
+          "backface_px": 79,
+          "largest_new_blob_px": 0,
+          "largest_new_blob_view": null,
+          "new_vs_rest_by_part": {
+            "tripo_part_12": -2,
+            "tripo_part_2": 1
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 0,
+            "back_l": 0,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": -1,
+            "front_hi": 0,
+            "front_l": 0,
+            "front_lo": 0,
+            "front_r": 0,
+            "k2": 0,
+            "left": 0,
+            "left_hi": 0,
+            "left_lo": 0,
+            "right": 0,
+            "right_hi": 0,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": -1,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 3,
+            "tripo_part_14": 1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 5,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 9,
+            "front_hi": 1,
+            "front_l": 3,
+            "front_lo": 12,
+            "front_r": 15,
+            "k2": 4,
+            "left": 3,
+            "left_hi": 0,
+            "left_lo": 9,
+            "right": 2,
+            "right_hi": 2,
+            "right_lo": 3
+          }
+        },
+        "rest": {
+          "backface_px": 80,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 5,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 10,
+            "front_hi": 1,
+            "front_l": 3,
+            "front_lo": 12,
+            "front_r": 15,
+            "k2": 4,
+            "left": 3,
+            "left_hi": 0,
+            "left_lo": 9,
+            "right": 2,
+            "right_hi": 2,
+            "right_lo": 3
+          }
+        },
+        "spine_bend_fwd": {
+          "backface_px": 93,
+          "largest_new_blob_px": 4,
+          "largest_new_blob_view": "front_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": -7,
+            "tripo_part_1": -1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 21,
+            "tripo_part_12": -4,
+            "tripo_part_14": -1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 2,
+            "tripo_part_6": 2,
+            "tripo_part_7": 1,
+            "tripo_part_9": -2
+          },
+          "new_vs_rest_by_view": {
+            "back": -1,
+            "back_hi": 2,
+            "back_l": -1,
+            "back_lo": -4,
+            "back_r": 3,
+            "front": 1,
+            "front_hi": 2,
+            "front_l": 5,
+            "front_lo": 0,
+            "front_r": 5,
+            "k2": 0,
+            "left": -1,
+            "left_hi": 0,
+            "left_lo": -2,
+            "right": 2,
+            "right_hi": 0,
+            "right_lo": 2
+          },
+          "new_vs_rest_px": 13,
+          "per_part": {
+            "tripo_part_0": 48,
+            "tripo_part_1": 1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 25,
+            "tripo_part_12": 1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 7,
+            "tripo_part_4": 1,
+            "tripo_part_5": 5,
+            "tripo_part_6": 2,
+            "tripo_part_7": 1
+          },
+          "per_view": {
+            "back": 6,
+            "back_hi": 3,
+            "back_l": 1,
+            "back_lo": 1,
+            "back_r": 4,
+            "front": 11,
+            "front_hi": 3,
+            "front_l": 8,
+            "front_lo": 12,
+            "front_r": 20,
+            "k2": 4,
+            "left": 2,
+            "left_hi": 0,
+            "left_lo": 7,
+            "right": 4,
+            "right_hi": 2,
+            "right_lo": 5
+          }
+        },
+        "thigh_l_flex": {
+          "backface_px": 137,
+          "largest_new_blob_px": 7,
+          "largest_new_blob_view": "back_hi",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 17,
+            "tripo_part_1": 17,
+            "tripo_part_3": 10,
+            "tripo_part_4": 11,
+            "tripo_part_5": 2
+          },
+          "new_vs_rest_by_view": {
+            "back": 2,
+            "back_hi": 11,
+            "back_l": 2,
+            "back_lo": 3,
+            "back_r": 1,
+            "front": 5,
+            "front_hi": 1,
+            "front_l": 5,
+            "front_lo": 3,
+            "front_r": 6,
+            "k2": -1,
+            "left": 4,
+            "left_hi": 4,
+            "left_lo": 8,
+            "right": 0,
+            "right_hi": 2,
+            "right_lo": 1
+          },
+          "new_vs_rest_px": 57,
+          "per_part": {
+            "tripo_part_0": 72,
+            "tripo_part_1": 19,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 15,
+            "tripo_part_4": 12,
+            "tripo_part_5": 7,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 9,
+            "back_hi": 12,
+            "back_l": 4,
+            "back_lo": 8,
+            "back_r": 2,
+            "front": 15,
+            "front_hi": 2,
+            "front_l": 8,
+            "front_lo": 15,
+            "front_r": 21,
+            "k2": 3,
+            "left": 7,
+            "left_hi": 4,
+            "left_lo": 17,
+            "right": 2,
+            "right_hi": 4,
+            "right_lo": 4
+          }
+        },
+        "thigh_r_flex": {
+          "backface_px": 155,
+          "largest_new_blob_px": 5,
+          "largest_new_blob_view": "left_lo",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 36,
+            "tripo_part_1": 4,
+            "tripo_part_3": 4,
+            "tripo_part_5": 31
+          },
+          "new_vs_rest_by_view": {
+            "back": 2,
+            "back_hi": 6,
+            "back_l": 4,
+            "back_lo": 3,
+            "back_r": 6,
+            "front": 13,
+            "front_hi": 2,
+            "front_l": 3,
+            "front_lo": 4,
+            "front_r": 11,
+            "k2": 3,
+            "left": 1,
+            "left_hi": 0,
+            "left_lo": 7,
+            "right": 3,
+            "right_hi": 1,
+            "right_lo": 6
+          },
+          "new_vs_rest_px": 75,
+          "per_part": {
+            "tripo_part_0": 91,
+            "tripo_part_1": 6,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 9,
+            "tripo_part_4": 1,
+            "tripo_part_5": 36,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 9,
+            "back_hi": 7,
+            "back_l": 6,
+            "back_lo": 8,
+            "back_r": 7,
+            "front": 23,
+            "front_hi": 3,
+            "front_l": 6,
+            "front_lo": 16,
+            "front_r": 26,
+            "k2": 7,
+            "left": 4,
+            "left_hi": 0,
+            "left_lo": 16,
+            "right": 5,
+            "right_hi": 3,
+            "right_lo": 9
+          }
+        }
+      },
+      "views": [
+        "front",
+        "front_l",
+        "left",
+        "back_l",
+        "back",
+        "back_r",
+        "right",
+        "front_r",
+        "front_hi",
+        "left_hi",
+        "back_hi",
+        "right_hi",
+        "k2",
+        "front_lo",
+        "left_lo",
+        "back_lo",
+        "right_lo"
+      ]
+    },
+    "fbx": {
+      "pitch_m": 0.0015,
+      "poses": {
+        "arm_l_raise": {
+          "backface_px": 114,
+          "largest_new_blob_px": 8,
+          "largest_new_blob_view": "left_lo",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 1,
+            "tripo_part_12": 11,
+            "tripo_part_14": 15,
+            "tripo_part_15": 2,
+            "tripo_part_3": -1,
+            "tripo_part_5": -1
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 0,
+            "back_l": 0,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": 3,
+            "front_hi": 0,
+            "front_l": 3,
+            "front_lo": 3,
+            "front_r": 2,
+            "k2": 0,
+            "left": 3,
+            "left_hi": -1,
+            "left_lo": 16,
+            "right": 0,
+            "right_hi": 0,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 29,
+          "per_part": {
+            "tripo_part_0": 56,
+            "tripo_part_1": 2,
+            "tripo_part_10": 1,
+            "tripo_part_11": 5,
+            "tripo_part_12": 16,
+            "tripo_part_14": 16,
+            "tripo_part_15": 2,
+            "tripo_part_3": 5,
+            "tripo_part_4": 1,
+            "tripo_part_5": 8,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 13,
+            "front_hi": 2,
+            "front_l": 6,
+            "front_lo": 15,
+            "front_r": 18,
+            "k2": 4,
+            "left": 6,
+            "left_hi": 0,
+            "left_lo": 25,
+            "right": 2,
+            "right_hi": 4,
+            "right_lo": 3
+          }
+        },
+        "arm_r_raise": {
+          "backface_px": 91,
+          "largest_new_blob_px": 1,
+          "largest_new_blob_view": "back_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_3": 2,
+            "tripo_part_5": 1,
+            "tripo_part_6": 5,
+            "tripo_part_9": -2
+          },
+          "new_vs_rest_by_view": {
+            "back": 1,
+            "back_hi": 0,
+            "back_l": 1,
+            "back_lo": -1,
+            "back_r": 0,
+            "front": -1,
+            "front_hi": 1,
+            "front_l": 0,
+            "front_lo": 1,
+            "front_r": 1,
+            "k2": 1,
+            "left": -1,
+            "left_hi": 0,
+            "left_lo": -1,
+            "right": 1,
+            "right_hi": 3,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 6,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 8,
+            "tripo_part_4": 1,
+            "tripo_part_5": 10,
+            "tripo_part_6": 5
+          },
+          "per_view": {
+            "back": 8,
+            "back_hi": 1,
+            "back_l": 3,
+            "back_lo": 4,
+            "back_r": 1,
+            "front": 9,
+            "front_hi": 3,
+            "front_l": 3,
+            "front_lo": 13,
+            "front_r": 17,
+            "k2": 5,
+            "left": 2,
+            "left_hi": 1,
+            "left_lo": 8,
+            "right": 3,
+            "right_hi": 7,
+            "right_lo": 3
+          }
+        },
+        "forearm_l_bend": {
+          "backface_px": 130,
+          "largest_new_blob_px": 6,
+          "largest_new_blob_view": "front_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_11": 1,
+            "tripo_part_14": -1,
+            "tripo_part_3": 2,
+            "tripo_part_5": 1,
+            "tripo_part_7": 42
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 2,
+            "back_l": 3,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": 2,
+            "front_hi": 5,
+            "front_l": 8,
+            "front_lo": 2,
+            "front_r": 3,
+            "k2": 1,
+            "left": 5,
+            "left_hi": 6,
+            "left_lo": 4,
+            "right": 1,
+            "right_hi": 3,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": 45,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 5,
+            "tripo_part_12": 5,
+            "tripo_part_3": 8,
+            "tripo_part_4": 1,
+            "tripo_part_5": 10,
+            "tripo_part_7": 42,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 3,
+            "back_l": 5,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 12,
+            "front_hi": 7,
+            "front_l": 11,
+            "front_lo": 14,
+            "front_r": 19,
+            "k2": 5,
+            "left": 8,
+            "left_hi": 7,
+            "left_lo": 13,
+            "right": 3,
+            "right_hi": 7,
+            "right_lo": 3
+          }
+        },
+        "head_turn": {
+          "backface_px": 84,
+          "largest_new_blob_px": 0,
+          "largest_new_blob_view": null,
+          "new_vs_rest_by_part": {
+            "tripo_part_12": -2,
+            "tripo_part_2": 1
+          },
+          "new_vs_rest_by_view": {
+            "back": 0,
+            "back_hi": 0,
+            "back_l": 0,
+            "back_lo": 0,
+            "back_r": 0,
+            "front": -1,
+            "front_hi": 0,
+            "front_l": 0,
+            "front_lo": 0,
+            "front_r": 0,
+            "k2": 0,
+            "left": 0,
+            "left_hi": 0,
+            "left_lo": 0,
+            "right": 0,
+            "right_hi": 0,
+            "right_lo": 0
+          },
+          "new_vs_rest_px": -1,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 3,
+            "tripo_part_14": 1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 6,
+            "tripo_part_4": 1,
+            "tripo_part_5": 9,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 9,
+            "front_hi": 2,
+            "front_l": 3,
+            "front_lo": 12,
+            "front_r": 16,
+            "k2": 4,
+            "left": 3,
+            "left_hi": 1,
+            "left_lo": 9,
+            "right": 2,
+            "right_hi": 4,
+            "right_lo": 3
+          }
+        },
+        "rest": {
+          "backface_px": 85,
+          "per_part": {
+            "tripo_part_0": 55,
+            "tripo_part_1": 2,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 6,
+            "tripo_part_4": 1,
+            "tripo_part_5": 9,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 7,
+            "back_hi": 1,
+            "back_l": 2,
+            "back_lo": 5,
+            "back_r": 1,
+            "front": 10,
+            "front_hi": 2,
+            "front_l": 3,
+            "front_lo": 12,
+            "front_r": 16,
+            "k2": 4,
+            "left": 3,
+            "left_hi": 1,
+            "left_lo": 9,
+            "right": 2,
+            "right_hi": 4,
+            "right_lo": 3
+          }
+        },
+        "spine_bend_fwd": {
+          "backface_px": 98,
+          "largest_new_blob_px": 4,
+          "largest_new_blob_view": "front_l",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": -7,
+            "tripo_part_1": -1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 21,
+            "tripo_part_12": -4,
+            "tripo_part_14": -1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 2,
+            "tripo_part_6": 2,
+            "tripo_part_7": 1,
+            "tripo_part_9": -2
+          },
+          "new_vs_rest_by_view": {
+            "back": -1,
+            "back_hi": 2,
+            "back_l": -1,
+            "back_lo": -4,
+            "back_r": 3,
+            "front": 1,
+            "front_hi": 2,
+            "front_l": 5,
+            "front_lo": 0,
+            "front_r": 5,
+            "k2": 0,
+            "left": -1,
+            "left_hi": 0,
+            "left_lo": -2,
+            "right": 2,
+            "right_hi": 0,
+            "right_lo": 2
+          },
+          "new_vs_rest_px": 13,
+          "per_part": {
+            "tripo_part_0": 48,
+            "tripo_part_1": 1,
+            "tripo_part_10": 1,
+            "tripo_part_11": 25,
+            "tripo_part_12": 1,
+            "tripo_part_2": 1,
+            "tripo_part_3": 8,
+            "tripo_part_4": 1,
+            "tripo_part_5": 9,
+            "tripo_part_6": 2,
+            "tripo_part_7": 1
+          },
+          "per_view": {
+            "back": 6,
+            "back_hi": 3,
+            "back_l": 1,
+            "back_lo": 1,
+            "back_r": 4,
+            "front": 11,
+            "front_hi": 4,
+            "front_l": 8,
+            "front_lo": 12,
+            "front_r": 21,
+            "k2": 4,
+            "left": 2,
+            "left_hi": 1,
+            "left_lo": 7,
+            "right": 4,
+            "right_hi": 4,
+            "right_lo": 5
+          }
+        },
+        "thigh_l_flex": {
+          "backface_px": 135,
+          "largest_new_blob_px": 7,
+          "largest_new_blob_view": "back_hi",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 17,
+            "tripo_part_1": 17,
+            "tripo_part_3": 9,
+            "tripo_part_4": 6,
+            "tripo_part_5": 1
+          },
+          "new_vs_rest_by_view": {
+            "back": 2,
+            "back_hi": 11,
+            "back_l": 2,
+            "back_lo": 3,
+            "back_r": 1,
+            "front": 5,
+            "front_hi": 1,
+            "front_l": 3,
+            "front_lo": 2,
+            "front_r": 6,
+            "k2": -1,
+            "left": 4,
+            "left_hi": 2,
+            "left_lo": 6,
+            "right": 0,
+            "right_hi": 2,
+            "right_lo": 1
+          },
+          "new_vs_rest_px": 50,
+          "per_part": {
+            "tripo_part_0": 72,
+            "tripo_part_1": 19,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 15,
+            "tripo_part_4": 7,
+            "tripo_part_5": 10,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 9,
+            "back_hi": 12,
+            "back_l": 4,
+            "back_lo": 8,
+            "back_r": 2,
+            "front": 15,
+            "front_hi": 3,
+            "front_l": 6,
+            "front_lo": 14,
+            "front_r": 22,
+            "k2": 3,
+            "left": 7,
+            "left_hi": 3,
+            "left_lo": 15,
+            "right": 2,
+            "right_hi": 6,
+            "right_lo": 4
+          }
+        },
+        "thigh_r_flex": {
+          "backface_px": 141,
+          "largest_new_blob_px": 5,
+          "largest_new_blob_view": "left_lo",
+          "new_vs_rest_by_part": {
+            "tripo_part_0": 36,
+            "tripo_part_1": 4,
+            "tripo_part_3": 3,
+            "tripo_part_5": 13
+          },
+          "new_vs_rest_by_view": {
+            "back": 2,
+            "back_hi": 7,
+            "back_l": 4,
+            "back_lo": 3,
+            "back_r": 6,
+            "front": 5,
+            "front_hi": 1,
+            "front_l": 1,
+            "front_lo": 1,
+            "front_r": 8,
+            "k2": 3,
+            "left": 1,
+            "left_hi": -1,
+            "left_lo": 7,
+            "right": 3,
+            "right_hi": -1,
+            "right_lo": 6
+          },
+          "new_vs_rest_px": 56,
+          "per_part": {
+            "tripo_part_0": 91,
+            "tripo_part_1": 6,
+            "tripo_part_11": 4,
+            "tripo_part_12": 5,
+            "tripo_part_14": 1,
+            "tripo_part_3": 9,
+            "tripo_part_4": 1,
+            "tripo_part_5": 22,
+            "tripo_part_9": 2
+          },
+          "per_view": {
+            "back": 9,
+            "back_hi": 8,
+            "back_l": 6,
+            "back_lo": 8,
+            "back_r": 7,
+            "front": 15,
+            "front_hi": 3,
+            "front_l": 4,
+            "front_lo": 13,
+            "front_r": 24,
+            "k2": 7,
+            "left": 4,
+            "left_hi": 0,
+            "left_lo": 16,
+            "right": 5,
+            "right_hi": 3,
+            "right_lo": 9
+          }
+        }
+      },
+      "views": [
+        "front",
+        "front_l",
+        "left",
+        "back_l",
+        "back",
+        "back_r",
+        "right",
+        "front_r",
+        "front_hi",
+        "left_hi",
+        "back_hi",
+        "right_hi",
+        "k2",
+        "front_lo",
+        "left_lo",
+        "back_lo",
+        "right_lo"
+      ]
+    }
+  },
+  "stage": "seams",
+  "status": "измерено",
+  "worst_by_pair": {
+    "tripo_part_0|tripo_part_1": {
+      "max_mm": 0.184,
+      "p95_mm": 0.0,
+      "pose": "thigh_r_flex"
+    },
+    "tripo_part_0|tripo_part_15": {
+      "max_mm": 0.058,
+      "p95_mm": 0.021,
+      "pose": "spine_bend_fwd"
+    },
+    "tripo_part_0|tripo_part_7": {
+      "max_mm": 0.245,
+      "p95_mm": 0.024,
+      "pose": "arm_l_raise"
+    },
+    "tripo_part_10|tripo_part_13": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_11|tripo_part_0": {
+      "max_mm": 0.152,
+      "p95_mm": 0.039,
+      "pose": "spine_bend_fwd"
+    },
+    "tripo_part_12|tripo_part_0": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_14|tripo_part_0": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_14|tripo_part_7": {
+      "max_mm": 4.963,
+      "p95_mm": 3.785,
+      "pose": "arm_l_raise"
+    },
+    "tripo_part_15|tripo_part_7": {
+      "max_mm": 3.7,
+      "p95_mm": 3.529,
+      "pose": "arm_l_raise"
+    },
+    "tripo_part_1|tripo_part_4": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_1|tripo_part_5": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_2|tripo_part_12": {
+      "max_mm": 1.728,
+      "p95_mm": 1.135,
+      "pose": "head_turn"
+    },
+    "tripo_part_7|tripo_part_10": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    },
+    "tripo_part_8|tripo_part_12": {
+      "max_mm": 0.167,
+      "p95_mm": 0.0,
+      "pose": "arm_r_raise"
+    },
+    "tripo_part_8|tripo_part_6": {
+      "max_mm": 0.0,
+      "p95_mm": 0.0,
+      "pose": "head_turn"
+    }
+  },
+  "reused_from": {
+    "run": "C:/tmp/loki-norse-sheet-1c/h2-mantle-band41",
+    "stage": "seams",
+    "sha256": "e2931407be9d66500df585b13283adbca2acaa4b836f3932f5a2f1653f9a6a47"
+  }
+}

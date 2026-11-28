@@ -1,0 +1,971 @@
+{
+  "checks": {
+    "all_parts_outward_low_poly": {
+      "expected": ">= 0.5",
+      "measured": {
+        "tripo_part_0": 1.0,
+        "tripo_part_1": 1.0,
+        "tripo_part_10": 1.0,
+        "tripo_part_11": 1.0,
+        "tripo_part_12": 1.0,
+        "tripo_part_13": 1.0,
+        "tripo_part_14": 1.0,
+        "tripo_part_15": 1.0,
+        "tripo_part_2": 1.0,
+        "tripo_part_3": 0.9998,
+        "tripo_part_4": 1.0,
+        "tripo_part_5": 1.0,
+        "tripo_part_6": 0.9995,
+        "tripo_part_7": 0.999,
+        "tripo_part_8": 1.0,
+        "tripo_part_9": 0.9999
+      },
+      "passed": true
+    },
+    "flipped_low_poly_parts": {
+      "expected": [],
+      "measured": [],
+      "note": "decimation keeps the high-poly winding; a flip here would mean a collapse error",
+      "passed": true
+    },
+    "near_degenerate_faces": {
+      "expected": 0,
+      "measured": {
+        "tripo_part_0": 0,
+        "tripo_part_1": 0,
+        "tripo_part_10": 0,
+        "tripo_part_11": 0,
+        "tripo_part_12": 0,
+        "tripo_part_13": 0,
+        "tripo_part_14": 0,
+        "tripo_part_15": 0,
+        "tripo_part_2": 0,
+        "tripo_part_3": 0,
+        "tripo_part_4": 0,
+        "tripo_part_5": 0,
+        "tripo_part_6": 0,
+        "tripo_part_7": 0,
+        "tripo_part_8": 0,
+        "tripo_part_9": 0
+      },
+      "passed": true
+    }
+  },
+  "method": "decimate-collapse",
+  "parts": {
+    "tripo_part_0": {
+      "area_cm2": 915.821,
+      "cleanup": {
+        "loose_removed": 12,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 2.084,
+          "p50": 0.0909,
+          "p95": 0.3096,
+          "p99": 0.4741
+        },
+        "lo_samples": 6758,
+        "lo_to_hi_mm": {
+          "max": 0.9552,
+          "p50": 0.1161,
+          "p95": 0.3316,
+          "p99": 0.4428
+        }
+      },
+      "hi_triangles": 578370,
+      "orientation": {
+        "after": {
+          "in_area_m2": 1.577e-06,
+          "out_area_m2": 0.063871007,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 1.577e-06,
+          "out_area_m2": 0.063871007,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 4300,
+      "topology": {
+        "boundary_edges": 625,
+        "islands": 1,
+        "non_manifold_edges": 625
+      },
+      "topology_hi": {
+        "boundary_edges": 2634,
+        "islands": 1,
+        "non_manifold_edges": 2634
+      },
+      "triangles": 4299,
+      "vertices": 2459
+    },
+    "tripo_part_1": {
+      "area_cm2": 380.112,
+      "cleanup": {
+        "loose_removed": 2,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 0.493,
+          "p50": 0.043,
+          "p95": 0.1382,
+          "p99": 0.1929
+        },
+        "lo_samples": 7469,
+        "lo_to_hi_mm": {
+          "max": 0.6567,
+          "p50": 0.0512,
+          "p95": 0.152,
+          "p99": 0.1984
+        }
+      },
+      "hi_triangles": 228081,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.020584257,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.020584257,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 4800,
+      "topology": {
+        "boundary_edges": 543,
+        "islands": 1,
+        "non_manifold_edges": 543
+      },
+      "topology_hi": {
+        "boundary_edges": 1159,
+        "islands": 1,
+        "non_manifold_edges": 1159
+      },
+      "triangles": 4799,
+      "vertices": 2670
+    },
+    "tripo_part_10": {
+      "area_cm2": 31.304,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 13155,
+        "hi_to_lo_mm": {
+          "max": 0.1823,
+          "p50": 0.0206,
+          "p95": 0.0609,
+          "p99": 0.0796
+        },
+        "lo_samples": 2785,
+        "lo_to_hi_mm": {
+          "max": 0.1901,
+          "p50": 0.0219,
+          "p95": 0.0633,
+          "p99": 0.0763
+        }
+      },
+      "hi_triangles": 25941,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.002303825,
+          "sampled_polygons": 1749,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.002303825,
+          "sampled_polygons": 1749,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 1750,
+      "topology": {
+        "boundary_edges": 323,
+        "islands": 1,
+        "non_manifold_edges": 323
+      },
+      "topology_hi": {
+        "boundary_edges": 369,
+        "islands": 1,
+        "non_manifold_edges": 369
+      },
+      "triangles": 1749,
+      "vertices": 1036
+    },
+    "tripo_part_11": {
+      "area_cm2": 37.099,
+      "cleanup": {
+        "loose_removed": 4,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 17608,
+        "hi_to_lo_mm": {
+          "max": 1.1842,
+          "p50": 0.0586,
+          "p95": 0.2149,
+          "p99": 0.3722
+        },
+        "lo_samples": 1957,
+        "lo_to_hi_mm": {
+          "max": 0.5296,
+          "p50": 0.0558,
+          "p95": 0.184,
+          "p99": 0.2727
+        }
+      },
+      "hi_triangles": 34207,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.001452165,
+          "sampled_polygons": 1149,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.001452165,
+          "sampled_polygons": 1149,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 1150,
+      "topology": {
+        "boundary_edges": 473,
+        "islands": 1,
+        "non_manifold_edges": 473
+      },
+      "topology_hi": {
+        "boundary_edges": 1015,
+        "islands": 1,
+        "non_manifold_edges": 1015
+      },
+      "triangles": 1149,
+      "vertices": 808
+    },
+    "tripo_part_12": {
+      "area_cm2": 110.036,
+      "cleanup": {
+        "loose_removed": 2,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 0.5175,
+          "p50": 0.0395,
+          "p95": 0.1266,
+          "p99": 0.1832
+        },
+        "lo_samples": 4552,
+        "lo_to_hi_mm": {
+          "max": 0.49,
+          "p50": 0.0457,
+          "p95": 0.1361,
+          "p99": 0.1877
+        }
+      },
+      "hi_triangles": 96148,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.009535569,
+          "sampled_polygons": 2849,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.009535569,
+          "sampled_polygons": 2849,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 2850,
+      "topology": {
+        "boundary_edges": 557,
+        "islands": 1,
+        "non_manifold_edges": 557
+      },
+      "topology_hi": {
+        "boundary_edges": 1182,
+        "islands": 1,
+        "non_manifold_edges": 1182
+      },
+      "triangles": 2849,
+      "vertices": 1703
+    },
+    "tripo_part_13": {
+      "area_cm2": 13.053,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 7499,
+        "hi_to_lo_mm": {
+          "max": 0.2092,
+          "p50": 0.0272,
+          "p95": 0.0795,
+          "p99": 0.1041
+        },
+        "lo_samples": 1463,
+        "lo_to_hi_mm": {
+          "max": 0.1511,
+          "p50": 0.031,
+          "p95": 0.0854,
+          "p99": 0.0999
+        }
+      },
+      "hi_triangles": 14732,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.00087959,
+          "sampled_polygons": 900,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.00087959,
+          "sampled_polygons": 900,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 900,
+      "topology": {
+        "boundary_edges": 224,
+        "islands": 1,
+        "non_manifold_edges": 224
+      },
+      "topology_hi": {
+        "boundary_edges": 264,
+        "islands": 1,
+        "non_manifold_edges": 264
+      },
+      "triangles": 900,
+      "vertices": 563
+    },
+    "tripo_part_14": {
+      "area_cm2": 11.282,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 4313,
+        "hi_to_lo_mm": {
+          "max": 0.1483,
+          "p50": 0.0146,
+          "p95": 0.0452,
+          "p99": 0.0592
+        },
+        "lo_samples": 1318,
+        "lo_to_hi_mm": {
+          "max": 0.1062,
+          "p50": 0.0128,
+          "p95": 0.0454,
+          "p99": 0.0602
+        }
+      },
+      "hi_triangles": 8342,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.000586695,
+          "sampled_polygons": 799,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.000586695,
+          "sampled_polygons": 799,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 800,
+      "topology": {
+        "boundary_edges": 237,
+        "islands": 1,
+        "non_manifold_edges": 237
+      },
+      "topology_hi": {
+        "boundary_edges": 282,
+        "islands": 1,
+        "non_manifold_edges": 282
+      },
+      "triangles": 799,
+      "vertices": 519
+    },
+    "tripo_part_15": {
+      "area_cm2": 5.965,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 2412,
+        "hi_to_lo_mm": {
+          "max": 0.0894,
+          "p50": 0.0127,
+          "p95": 0.042,
+          "p99": 0.0544
+        },
+        "lo_samples": 750,
+        "lo_to_hi_mm": {
+          "max": 0.0656,
+          "p50": 0.0109,
+          "p95": 0.0401,
+          "p99": 0.0522
+        }
+      },
+      "hi_triangles": 4650,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.000113248,
+          "sampled_polygons": 450,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.000113248,
+          "sampled_polygons": 450,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 450,
+      "topology": {
+        "boundary_edges": 148,
+        "islands": 1,
+        "non_manifold_edges": 148
+      },
+      "topology_hi": {
+        "boundary_edges": 172,
+        "islands": 1,
+        "non_manifold_edges": 172
+      },
+      "triangles": 450,
+      "vertices": 300
+    },
+    "tripo_part_2": {
+      "area_cm2": 212.93,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "dense_region": {
+        "after_step1_triangles": 1300,
+        "box_m": [
+          [
+            -0.023469,
+            -0.035714,
+            0.463265
+          ],
+          [
+            0.023469,
+            -0.008163,
+            0.517347
+          ]
+        ],
+        "final_triangles": 1300,
+        "hi_triangles": 37352,
+        "name": "face",
+        "target_triangles": 1600
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 2.4261,
+          "p50": 0.0726,
+          "p95": 0.2393,
+          "p99": 0.3273
+        },
+        "lo_samples": 9154,
+        "lo_to_hi_mm": {
+          "max": 0.4806,
+          "p50": 0.0761,
+          "p95": 0.2342,
+          "p99": 0.3103
+        }
+      },
+      "hi_triangles": 296001,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.011594934,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.011594934,
+          "sampled_polygons": 4000,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 6050,
+      "topology": {
+        "boundary_edges": 160,
+        "islands": 1,
+        "non_manifold_edges": 160
+      },
+      "topology_hi": {
+        "boundary_edges": 309,
+        "islands": 1,
+        "non_manifold_edges": 309
+      },
+      "triangles": 6050,
+      "vertices": 3104
+    },
+    "tripo_part_3": {
+      "area_cm2": 1769.73,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 0.6537,
+          "p50": 0.0197,
+          "p95": 0.1059,
+          "p99": 0.1541
+        },
+        "lo_samples": 2916,
+        "lo_to_hi_mm": {
+          "max": 0.8091,
+          "p50": 0.049,
+          "p95": 0.1466,
+          "p99": 0.2485
+        }
+      },
+      "hi_triangles": 140183,
+      "orientation": {
+        "after": {
+          "in_area_m2": 2.0189e-05,
+          "out_area_m2": 0.166769413,
+          "sampled_polygons": 1800,
+          "score": 0.9998
+        },
+        "before": {
+          "in_area_m2": 2.0189e-05,
+          "out_area_m2": 0.166769413,
+          "sampled_polygons": 1800,
+          "score": 0.9998
+        }
+      },
+      "target_triangles": 1800,
+      "topology": {
+        "boundary_edges": 436,
+        "islands": 1,
+        "non_manifold_edges": 436
+      },
+      "topology_hi": {
+        "boundary_edges": 777,
+        "islands": 1,
+        "non_manifold_edges": 777
+      },
+      "triangles": 1800,
+      "vertices": 1116
+    },
+    "tripo_part_4": {
+      "area_cm2": 120.673,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 1.0439,
+          "p50": 0.0533,
+          "p95": 0.1667,
+          "p99": 0.2349
+        },
+        "lo_samples": 3571,
+        "lo_to_hi_mm": {
+          "max": 0.5179,
+          "p50": 0.0668,
+          "p95": 0.1808,
+          "p99": 0.2336
+        }
+      },
+      "hi_triangles": 103308,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.007859583,
+          "sampled_polygons": 2299,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.007859583,
+          "sampled_polygons": 2299,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 2300,
+      "topology": {
+        "boundary_edges": 247,
+        "islands": 1,
+        "non_manifold_edges": 247
+      },
+      "topology_hi": {
+        "boundary_edges": 644,
+        "islands": 1,
+        "non_manifold_edges": 644
+      },
+      "triangles": 2299,
+      "vertices": 1272
+    },
+    "tripo_part_5": {
+      "area_cm2": 119.735,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 0.5893,
+          "p50": 0.0539,
+          "p95": 0.1659,
+          "p99": 0.224
+        },
+        "lo_samples": 3595,
+        "lo_to_hi_mm": {
+          "max": 0.5045,
+          "p50": 0.065,
+          "p95": 0.1828,
+          "p99": 0.2354
+        }
+      },
+      "hi_triangles": 101546,
+      "orientation": {
+        "after": {
+          "in_area_m2": 1.45e-07,
+          "out_area_m2": 0.007773225,
+          "sampled_polygons": 2300,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 1.45e-07,
+          "out_area_m2": 0.007773225,
+          "sampled_polygons": 2300,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 2300,
+      "topology": {
+        "boundary_edges": 292,
+        "islands": 1,
+        "non_manifold_edges": 292
+      },
+      "topology_hi": {
+        "boundary_edges": 600,
+        "islands": 1,
+        "non_manifold_edges": 600
+      },
+      "triangles": 2300,
+      "vertices": 1295
+    },
+    "tripo_part_6": {
+      "area_cm2": 101.871,
+      "cleanup": {
+        "loose_removed": 2,
+        "merged_vertices": 3,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 2,
+        "tiny_islands_removed": 1,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 40000,
+        "hi_to_lo_mm": {
+          "max": 0.5858,
+          "p50": 0.0367,
+          "p95": 0.1112,
+          "p99": 0.1503
+        },
+        "lo_samples": 5112,
+        "lo_to_hi_mm": {
+          "max": 0.2464,
+          "p50": 0.0441,
+          "p95": 0.1213,
+          "p99": 0.152
+        }
+      },
+      "hi_triangles": 92665,
+      "orientation": {
+        "after": {
+          "in_area_m2": 1.869e-06,
+          "out_area_m2": 0.007015132,
+          "sampled_polygons": 3297,
+          "score": 0.9995
+        },
+        "before": {
+          "in_area_m2": 1.869e-06,
+          "out_area_m2": 0.007015132,
+          "sampled_polygons": 3297,
+          "score": 0.9995
+        }
+      },
+      "target_triangles": 3300,
+      "topology": {
+        "boundary_edges": 335,
+        "islands": 1,
+        "non_manifold_edges": 335
+      },
+      "topology_hi": {
+        "boundary_edges": 593,
+        "islands": 1,
+        "non_manifold_edges": 593
+      },
+      "triangles": 3297,
+      "vertices": 1815
+    },
+    "tripo_part_7": {
+      "area_cm2": 59.7,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 26585,
+        "hi_to_lo_mm": {
+          "max": 0.5187,
+          "p50": 0.0458,
+          "p95": 0.1372,
+          "p99": 0.1838
+        },
+        "lo_samples": 2455,
+        "lo_to_hi_mm": {
+          "max": 0.5921,
+          "p50": 0.0562,
+          "p95": 0.1477,
+          "p99": 0.1824
+        }
+      },
+      "hi_triangles": 52706,
+      "orientation": {
+        "after": {
+          "in_area_m2": 1.421e-06,
+          "out_area_m2": 0.002932112,
+          "sampled_polygons": 1550,
+          "score": 0.999
+        },
+        "before": {
+          "in_area_m2": 1.421e-06,
+          "out_area_m2": 0.002932112,
+          "sampled_polygons": 1550,
+          "score": 0.999
+        }
+      },
+      "target_triangles": 1550,
+      "topology": {
+        "boundary_edges": 260,
+        "islands": 1,
+        "non_manifold_edges": 260
+      },
+      "topology_hi": {
+        "boundary_edges": 464,
+        "islands": 1,
+        "non_manifold_edges": 464
+      },
+      "triangles": 1550,
+      "vertices": 905
+    },
+    "tripo_part_8": {
+      "area_cm2": 63.748,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 23179,
+        "hi_to_lo_mm": {
+          "max": 0.2403,
+          "p50": 0.0332,
+          "p95": 0.0994,
+          "p99": 0.1333
+        },
+        "lo_samples": 2466,
+        "lo_to_hi_mm": {
+          "max": 0.2136,
+          "p50": 0.0389,
+          "p95": 0.1047,
+          "p99": 0.1331
+        }
+      },
+      "hi_triangles": 45866,
+      "orientation": {
+        "after": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.005374721,
+          "sampled_polygons": 1550,
+          "score": 1.0
+        },
+        "before": {
+          "in_area_m2": 0.0,
+          "out_area_m2": 0.005374721,
+          "sampled_polygons": 1550,
+          "score": 1.0
+        }
+      },
+      "target_triangles": 1550,
+      "topology": {
+        "boundary_edges": 282,
+        "islands": 1,
+        "non_manifold_edges": 282
+      },
+      "topology_hi": {
+        "boundary_edges": 492,
+        "islands": 1,
+        "non_manifold_edges": 492
+      },
+      "triangles": 1550,
+      "vertices": 916
+    },
+    "tripo_part_9": {
+      "area_cm2": 49.22,
+      "cleanup": {
+        "loose_removed": 0,
+        "merged_vertices": 0,
+        "near_degenerate_faces_left": 0,
+        "tiny_island_faces_removed": 0,
+        "tiny_islands_removed": 0,
+        "triangulated_ngons": 0
+      },
+      "deviation": {
+        "hi_samples": 19622,
+        "hi_to_lo_mm": {
+          "max": 0.2496,
+          "p50": 0.023,
+          "p95": 0.0772,
+          "p99": 0.1088
+        },
+        "lo_samples": 2993,
+        "lo_to_hi_mm": {
+          "max": 0.2769,
+          "p50": 0.0285,
+          "p95": 0.0843,
+          "p99": 0.1164
+        }
+      },
+      "hi_triangles": 38829,
+      "orientation": {
+        "after": {
+          "in_area_m2": 2.42e-07,
+          "out_area_m2": 0.003431351,
+          "sampled_polygons": 1899,
+          "score": 0.9999
+        },
+        "before": {
+          "in_area_m2": 2.42e-07,
+          "out_area_m2": 0.003431351,
+          "sampled_polygons": 1899,
+          "score": 0.9999
+        }
+      },
+      "target_triangles": 1900,
+      "topology": {
+        "boundary_edges": 287,
+        "islands": 1,
+        "non_manifold_edges": 287
+      },
+      "topology_hi": {
+        "boundary_edges": 413,
+        "islands": 1,
+        "non_manifold_edges": 413
+      },
+      "triangles": 1899,
+      "vertices": 1094
+    }
+  },
+  "passed": true,
+  "stage": "retopo",
+  "status": "измерено",
+  "triangles_by_mesh": {
+    "base": 1800,
+    "body": 34040,
+    "weapon": 1899
+  },
+  "triangles_figure": 35939,
+  "triangles_total": 37739,
+  "reused_from": {
+    "run": "C:/tmp/loki-norse-sheet-1c/h2-mantle-band41",
+    "stage": "retopo",
+    "sha256": "88ea738a06367cec473038dd4244aeaf296f1bae4761295781574a0e7b416adc"
+  }
+}

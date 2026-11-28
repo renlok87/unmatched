@@ -1,0 +1,1220 @@
+{
+  "armature_object": "SKEL_UM_Humanoid",
+  "bones": {
+    "arm_lower.L": {
+      "head_m": [
+        0.061224,
+        0.011224,
+        0.354082
+      ],
+      "parent": "arm_upper.L",
+      "tail_m": [
+        0.041837,
+        -0.053061,
+        0.347959
+      ]
+    },
+    "arm_lower.R": {
+      "head_m": [
+        -0.065306,
+        0.008163,
+        0.361224
+      ],
+      "parent": "arm_upper.R",
+      "tail_m": [
+        -0.081633,
+        -0.010204,
+        0.294898
+      ]
+    },
+    "arm_upper.L": {
+      "head_m": [
+        0.061224,
+        0.009184,
+        0.422449
+      ],
+      "parent": "spine",
+      "tail_m": [
+        0.061224,
+        0.011224,
+        0.354082
+      ]
+    },
+    "arm_upper.R": {
+      "head_m": [
+        -0.055102,
+        0.011224,
+        0.421429
+      ],
+      "parent": "spine",
+      "tail_m": [
+        -0.065306,
+        0.008163,
+        0.361224
+      ]
+    },
+    "foot.L": {
+      "head_m": [
+        0.045918,
+        0.013265,
+        0.076531
+      ],
+      "parent": "leg_lower.L",
+      "tail_m": [
+        0.053061,
+        -0.035714,
+        0.055102
+      ]
+    },
+    "foot.R": {
+      "head_m": [
+        -0.045918,
+        0.013265,
+        0.076531
+      ],
+      "parent": "leg_lower.R",
+      "tail_m": [
+        -0.053061,
+        -0.035714,
+        0.055102
+      ]
+    },
+    "hand.L": {
+      "head_m": [
+        0.041837,
+        -0.053061,
+        0.347959
+      ],
+      "parent": "arm_lower.L",
+      "tail_m": [
+        0.027551,
+        -0.092857,
+        0.347959
+      ]
+    },
+    "hand.R": {
+      "head_m": [
+        -0.081633,
+        -0.010204,
+        0.294898
+      ],
+      "parent": "arm_lower.R",
+      "tail_m": [
+        -0.080246,
+        -0.019154,
+        0.269882
+      ]
+    },
+    "head": {
+      "head_m": [
+        0,
+        0.004082,
+        0.459184
+      ],
+      "parent": "spine",
+      "tail_m": [
+        0,
+        0.007143,
+        0.533673
+      ]
+    },
+    "hips": {
+      "head_m": [
+        0,
+        0.008163,
+        0.24898
+      ],
+      "parent": "root",
+      "tail_m": [
+        0,
+        0.006122,
+        0.3
+      ]
+    },
+    "leg_lower.L": {
+      "head_m": [
+        0.039796,
+        0.014286,
+        0.162245
+      ],
+      "parent": "leg_upper.L",
+      "tail_m": [
+        0.045918,
+        0.013265,
+        0.076531
+      ]
+    },
+    "leg_lower.R": {
+      "head_m": [
+        -0.039796,
+        0.014286,
+        0.162245
+      ],
+      "parent": "leg_upper.R",
+      "tail_m": [
+        -0.045918,
+        0.013265,
+        0.076531
+      ]
+    },
+    "leg_upper.L": {
+      "head_m": [
+        0.034694,
+        0.008163,
+        0.243878
+      ],
+      "parent": "hips",
+      "tail_m": [
+        0.039796,
+        0.014286,
+        0.162245
+      ]
+    },
+    "leg_upper.R": {
+      "head_m": [
+        -0.034694,
+        0.008163,
+        0.243878
+      ],
+      "parent": "hips",
+      "tail_m": [
+        -0.039796,
+        0.014286,
+        0.162245
+      ]
+    },
+    "root": {
+      "head_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": null,
+      "tail_m": [
+        0,
+        0,
+        0.06
+      ]
+    },
+    "spine": {
+      "head_m": [
+        0,
+        0.006122,
+        0.3
+      ],
+      "parent": "hips",
+      "tail_m": [
+        0,
+        0.004082,
+        0.44898
+      ]
+    },
+    "weapon.R": {
+      "head_m": [
+        -0.080246,
+        -0.019154,
+        0.269882
+      ],
+      "parent": "hand.R",
+      "tail_m": [
+        -0.078588,
+        -0.109772,
+        0.199237
+      ]
+    }
+  },
+  "bounds_authored_m": {
+    "base": [
+      [
+        -0.14999,
+        -0.14999,
+        3e-05
+      ],
+      [
+        0.15005,
+        0.15004,
+        0.05
+      ]
+    ],
+    "skeletal": [
+      [
+        -0.09752,
+        -0.10988,
+        0.04856
+      ],
+      [
+        0.07703,
+        0.05785,
+        0.54991
+      ]
+    ]
+  },
+  "bow_centroid_authored_m": [
+    -0.08141,
+    -0.02339,
+    0.26554
+  ],
+  "checks": {
+    "armature_object_is_bone0_name": {
+      "expected": [
+        "SKEL_UM_Humanoid"
+      ],
+      "measured": [
+        "SKEL_UM_Humanoid.001"
+      ],
+      "passed": true
+    },
+    "authored_bounds_after_inverse_rotation": {
+      "expected": {
+        "max_cm": [
+          7.703,
+          5.785,
+          54.991
+        ],
+        "min_cm": [
+          -9.752,
+          -10.988,
+          4.856
+        ]
+      },
+      "measured": {
+        "max_cm": [
+          7.703,
+          5.785,
+          54.991
+        ],
+        "min_cm": [
+          -9.752,
+          -10.988,
+          4.856
+        ]
+      },
+      "passed": true
+    },
+    "bones_and_parents_as_profile": {
+      "expected": 17,
+      "measured": 17,
+      "passed": true
+    },
+    "export_frame_bow_on_rotated_right": {
+      "expected": "weapon on -Y of the export frame (UE +Y)",
+      "measured": {
+        "bow_centroid_cm": [
+          0.02339,
+          -0.08141,
+          0.26554
+        ],
+        "rotated_bow_side": [
+          -0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "passed": true
+    },
+    "export_frame_face_points_along_rotated_front": {
+      "expected": "dot > 0.5 (UE +X)",
+      "measured": {
+        "face_normal": [
+          0.6568,
+          0.0053,
+          -0.1322
+        ],
+        "rotated_front": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "passed": true
+    },
+    "material_slots": {
+      "expected": "1 per mesh (<= 2 total)",
+      "measured": {
+        "SK_Loki_H2_Body": [
+          "M_Loki_H2_Atlas"
+        ],
+        "SK_Loki_H2_Dagger": [
+          "M_Loki_H2_Atlas"
+        ],
+        "SM_Loki_H2_Base": [
+          "M_Loki_H2_Atlas"
+        ]
+      },
+      "passed": true
+    },
+    "max_influences": {
+      "expected": "<= 4",
+      "measured": 4,
+      "passed": true
+    },
+    "no_unweighted_vertices": {
+      "expected": 0,
+      "measured": 0,
+      "passed": true
+    },
+    "triangles_round_trip": {
+      "expected": {
+        "SK_Loki_H2_Body": 42407,
+        "SK_Loki_H2_Dagger": 1899,
+        "SM_Loki_H2_Base": 2260
+      },
+      "measured": {
+        "SK_Loki_H2_Body": 42407,
+        "SK_Loki_H2_Dagger": 1899,
+        "SM_Loki_H2_Base": 2260
+      },
+      "passed": true
+    },
+    "unit_scale_1_and_height": {
+      "expected": {
+        "base_top_cm": 5.0,
+        "skeletal_top_cm": 54.991
+      },
+      "measured": {
+        "base_top_cm": 5.0,
+        "skeletal_top_cm": 54.991
+      },
+      "passed": true
+    },
+    "uv0_present_in_unit_square": {
+      "expected": "UV0 in [0,1]",
+      "measured": {
+        "SK_Loki_H2_Body": [
+          "UVMap"
+        ],
+        "SK_Loki_H2_Dagger": [
+          "UVMap"
+        ],
+        "SM_Loki_H2_Base": [
+          "UVMap"
+        ]
+      },
+      "passed": true
+    },
+    "weapon_bone_by_side_v2": {
+      "expected": "hand.R",
+      "measured": "hand.R",
+      "passed": true
+    }
+  },
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false
+  },
+  "cloth_shell": {
+    "face_tag": {
+      "bridge_faces": 1814,
+      "file": "work/rig/body_face_shell.npy",
+      "inner_faces": 5849,
+      "uv_checks": "leave tags 1 and 2 out of UV measures (flips, overlap, islands): the inner copy repeats the UV0 of its face with reversed winding, a bridge has zero UV area; the FBX carries no tag — there the copy is the UV0 triangle repeated with the opposite UV winding within offset_mm of its face (tools/art/acceptance/_framing.shell_copy_mask)",
+      "values": {
+        "0": "real face",
+        "1": "inner copy",
+        "2": "rim bridge"
+      }
+    },
+    "note": "decision П3-3: inner copy offset against the normal, reversed winding, same UV0, weights copied, rim bridged (closed shell)",
+    "parts": {
+      "tripo_part_0": {
+        "faces": 4299,
+        "offset_mm": 0.5,
+        "rim_edges_bridged": 625,
+        "vertices": 2459
+      },
+      "tripo_part_8": {
+        "faces": 1550,
+        "offset_mm": 0.5,
+        "rim_edges_bridged": 282,
+        "vertices": 916
+      }
+    }
+  },
+  "expected_ue_bounds_uu_at_import_scale_1": {
+    "base": {
+      "max": [
+        14.999,
+        14.999,
+        5.0
+      ],
+      "min": [
+        -15.004,
+        -15.005,
+        0.003
+      ]
+    },
+    "skeletal": {
+      "max": [
+        10.988,
+        9.752,
+        54.991
+      ],
+      "min": [
+        -5.785,
+        -7.703,
+        4.856
+      ]
+    }
+  },
+  "exports": {
+    "base_fbx": {
+      "bytes": 107276,
+      "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/export/SM_Loki_H2_Base.fbx",
+      "sha256": "4a5c597507a4e461673637bd279954387b9e92b44eef0875f8334f1d83eb0fe6"
+    },
+    "settings": {
+      "add_leaf_bones": false,
+      "apply_scale_options": "FBX_SCALE_UNITS",
+      "apply_unit_scale": true,
+      "axis_forward": "-Y",
+      "axis_up": "Z",
+      "bake_anim": false,
+      "bone_rotation": "EditBone.transform(roll=True): rest pose rotated rigidly",
+      "colors_type": "SRGB",
+      "creation_time_pinned": "2000-01-01T00:00:00",
+      "data_scale": 100.0,
+      "deviations_from_preset": {
+        "bake_anim": "off: the candidate FBX carries no clips",
+        "path_mode": "STRIP instead of AUTO: bare texture names; textures reach UE from the atlas stage, not through the FBX"
+      },
+      "embed_textures": false,
+      "export_space_rotation_z_degrees": 90.0,
+      "mesh_smooth_type": "FACE",
+      "path_mode": "STRIP",
+      "preset": {
+        "name": "UM_FBX_v1",
+        "path": "blender/_tools/presets/UM_FBX_v1.json",
+        "sha256": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9",
+        "version": "1.0.0"
+      },
+      "primary_bone_axis": "Y",
+      "secondary_bone_axis": "X",
+      "unit_scale_factor_after_patch": 1.0,
+      "use_triangles": true
+    },
+    "skeletal_fbx": {
+      "bytes": 1715228,
+      "path": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/export/SK_Loki_H2.fbx",
+      "sha256": "3f3df4ee9c36a88aa6677cbdf78603565c9b702ee4a91781fe0d082cec698d6a"
+    }
+  },
+  "face_mean_normal_authored": [
+    0.0053,
+    -0.6568,
+    -0.1322
+  ],
+  "face_polygons": 976,
+  "failed": [],
+  "junctions": [
+    {
+      "band_m": 0.022,
+      "note": "Mantle rim follows the thigh at the coincident leg cut. Covers both sides of the 40.36/42.13 cm interface.",
+      "part": "tripo_part_0",
+      "rim_points": 161,
+      "with": "tripo_part_1"
+    },
+    {
+      "band_m": 0.022,
+      "note": "Keep the belt on the drape at their 53.51/67.63 cm interface through spine flex; retain the original hips rule outside the contact.",
+      "part": "tripo_part_11",
+      "rim_points": 431,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.022,
+      "note": "Lower collar/back flap follows adjacent mantle along 44.05/28.43 cm contact; neck remains independently weighted higher up.",
+      "part": "tripo_part_12",
+      "rim_points": 285,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.041,
+      "note": "Support the proximal sleeve where it covers the inside of the opposite collar in the arm-lift probe. Keep the later wrist anchor.",
+      "part": "tripo_part_7",
+      "rim_points": 102,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.03,
+      "note": "Keep left sleeve fragment attached at its 16.64 cm edge as the arm lifts.",
+      "part": "tripo_part_14",
+      "rim_points": 175,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.032,
+      "note": "Keep inner left elbow fragment attached at its 12.51 cm edge; 2.46 mm median requires 3 mm contact tolerance.",
+      "part": "tripo_part_15",
+      "rim_points": 77,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.016,
+      "note": "Keep the upper right sleeve attached at its 18.25 cm collar edge as the arm lifts. Narrowed the transition so the independent adjacent sleeve cut retains its matching arm weights.",
+      "part": "tripo_part_8",
+      "rim_points": 166,
+      "with": "tripo_part_12"
+    },
+    {
+      "band_m": 0.018,
+      "note": "Use the original left arm chain at the 5.70 cm cuff seam. Applied after the mantle junction so shoulder weights cannot spread into the opposite cuff rim.",
+      "part": "tripo_part_7",
+      "rim_points": 64,
+      "with": "tripo_part_10"
+    }
+  ],
+  "meshes_pre_export": {
+    "SK_Loki_H2_Body": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_Loki_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 5,
+      "polygons": 42407,
+      "triangles": 42407,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 23399
+    },
+    "SK_Loki_H2_Dagger": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_Loki_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 1,
+      "polygons": 1899,
+      "triangles": 1899,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 1094
+    },
+    "SM_Loki_H2_Base": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_Loki_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 0,
+      "polygons": 2260,
+      "triangles": 2260,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 1568
+    }
+  },
+  "passed": true,
+  "roundtrip": {
+    "base": {
+      "armature_objects": [],
+      "armatures": 0,
+      "bones": {},
+      "meshes": {
+        "SM_Loki_H2_Base": {
+          "bounds_m": {
+            "max": [
+              0.14999,
+              0.15005,
+              0.05
+            ],
+            "min": [
+              -0.15004,
+              -0.14999,
+              3e-05
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_Loki_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 0,
+          "polygons": 2260,
+          "triangles": 2260,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 1568,
+          "weights": null
+        }
+      }
+    },
+    "bounds_export_frame_cm": {
+      "max": [
+        10.988,
+        7.703,
+        54.991
+      ],
+      "min": [
+        -5.785,
+        -9.752,
+        4.856
+      ]
+    },
+    "skeletal": {
+      "armature_objects": [
+        "SKEL_UM_Humanoid"
+      ],
+      "armatures": 1,
+      "bones": {
+        "arm_lower.L": {
+          "head_m": [
+            -0.01122,
+            0.06122,
+            0.35408
+          ],
+          "parent": "arm_upper.L",
+          "tail_m": [
+            0.05306,
+            0.04184,
+            0.34796
+          ]
+        },
+        "arm_lower.R": {
+          "head_m": [
+            -0.00816,
+            -0.06531,
+            0.36122
+          ],
+          "parent": "arm_upper.R",
+          "tail_m": [
+            0.0102,
+            -0.08163,
+            0.2949
+          ]
+        },
+        "arm_upper.L": {
+          "head_m": [
+            -0.00918,
+            0.06122,
+            0.42245
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.01122,
+            0.06122,
+            0.35408
+          ]
+        },
+        "arm_upper.R": {
+          "head_m": [
+            -0.01122,
+            -0.0551,
+            0.42143
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.00816,
+            -0.06531,
+            0.36122
+          ]
+        },
+        "foot.L": {
+          "head_m": [
+            -0.01327,
+            0.04592,
+            0.07653
+          ],
+          "parent": "leg_lower.L",
+          "tail_m": [
+            0.06477,
+            0.0573,
+            0.04239
+          ]
+        },
+        "foot.R": {
+          "head_m": [
+            -0.01327,
+            -0.04592,
+            0.07653
+          ],
+          "parent": "leg_lower.R",
+          "tail_m": [
+            0.06477,
+            -0.0573,
+            0.04239
+          ]
+        },
+        "hand.L": {
+          "head_m": [
+            0.05306,
+            0.04184,
+            0.34796
+          ],
+          "parent": "arm_lower.L",
+          "tail_m": [
+            0.11652,
+            0.01906,
+            0.34796
+          ]
+        },
+        "hand.R": {
+          "head_m": [
+            0.0102,
+            -0.08163,
+            0.2949
+          ],
+          "parent": "arm_lower.R",
+          "tail_m": [
+            0.01915,
+            -0.08025,
+            0.26988
+          ]
+        },
+        "head": {
+          "head_m": [
+            -0.00408,
+            -0.0,
+            0.45918
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.00996,
+            -0.0,
+            0.60226
+          ]
+        },
+        "hips": {
+          "head_m": [
+            -0.00816,
+            -0.0,
+            0.24898
+          ],
+          "parent": "root",
+          "tail_m": [
+            -0.00655,
+            -0.0,
+            0.28935
+          ]
+        },
+        "leg_lower.L": {
+          "head_m": [
+            -0.01429,
+            0.0398,
+            0.16224
+          ],
+          "parent": "leg_upper.L",
+          "tail_m": [
+            -0.01327,
+            0.04592,
+            0.07653
+          ]
+        },
+        "leg_lower.R": {
+          "head_m": [
+            -0.01429,
+            -0.0398,
+            0.16225
+          ],
+          "parent": "leg_upper.R",
+          "tail_m": [
+            -0.01327,
+            -0.04592,
+            0.07653
+          ]
+        },
+        "leg_upper.L": {
+          "head_m": [
+            -0.00816,
+            0.03469,
+            0.24388
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.01429,
+            0.0398,
+            0.16224
+          ]
+        },
+        "leg_upper.R": {
+          "head_m": [
+            -0.00816,
+            -0.03469,
+            0.24388
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.01429,
+            -0.0398,
+            0.16225
+          ]
+        },
+        "root": {
+          "head_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": null,
+          "tail_m": [
+            0.0,
+            0.0,
+            0.24911
+          ]
+        },
+        "spine": {
+          "head_m": [
+            -0.00612,
+            -0.0,
+            0.3
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.00416,
+            -0.0,
+            0.44318
+          ]
+        },
+        "weapon.R": {
+          "head_m": [
+            0.01915,
+            -0.08025,
+            0.26988
+          ],
+          "parent": "hand.R",
+          "tail_m": [
+            0.04013,
+            -0.07986,
+            0.25353
+          ]
+        }
+      },
+      "meshes": {
+        "SK_Loki_H2_Body": {
+          "bounds_m": {
+            "max": [
+              0.10375,
+              0.07703,
+              0.54991
+            ],
+            "min": [
+              -0.05785,
+              -0.09752,
+              0.04856
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_Loki_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 5,
+          "polygons": 42407,
+          "triangles": 42407,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 23399,
+          "weights": {
+            "bones_used": {
+              "arm_lower.L": 1194,
+              "arm_lower.R": 1584,
+              "arm_upper.L": 495,
+              "arm_upper.R": 1605,
+              "foot.L": 805,
+              "foot.R": 856,
+              "hand.L": 1880,
+              "hand.R": 936,
+              "head": 3978,
+              "hips": 4491,
+              "leg_lower.L": 1386,
+              "leg_lower.R": 1406,
+              "leg_upper.L": 1414,
+              "leg_upper.R": 1623,
+              "spine": 8909
+            },
+            "max_influences": 4,
+            "not_normalised_vertices": 0,
+            "unweighted_vertices": 0,
+            "vertices": 23399,
+            "weight_share": {
+              "arm_lower.L": 0.0203,
+              "arm_lower.R": 0.0489,
+              "arm_upper.L": 0.0039,
+              "arm_upper.R": 0.0466,
+              "foot.L": 0.0287,
+              "foot.R": 0.0303,
+              "hand.L": 0.0721,
+              "hand.R": 0.0335,
+              "head": 0.1496,
+              "hips": 0.087,
+              "leg_lower.L": 0.0505,
+              "leg_lower.R": 0.0504,
+              "leg_upper.L": 0.0389,
+              "leg_upper.R": 0.0455,
+              "spine": 0.294
+            }
+          }
+        },
+        "SK_Loki_H2_Dagger": {
+          "bounds_m": {
+            "max": [
+              0.10988,
+              -0.07389,
+              0.30183
+            ],
+            "min": [
+              -0.02106,
+              -0.08991,
+              0.19882
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_Loki_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 1,
+          "polygons": 1899,
+          "triangles": 1899,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 1094,
+          "weights": {
+            "bones_used": {
+              "weapon.R": 1094
+            },
+            "max_influences": 1,
+            "not_normalised_vertices": 0,
+            "unweighted_vertices": 0,
+            "vertices": 1094,
+            "weight_share": {
+              "weapon.R": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "skeleton": "UM_HUMANOID_17_v2",
+  "sockets": [
+    {
+      "bone": "weapon.R",
+      "location_uu_for_ue": [
+        0,
+        0,
+        0
+      ],
+      "name": "Weapon",
+      "offset_blender_bone_uu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "profile",
+      "target_blender_m": [
+        -0.08025,
+        -0.01915,
+        0.26988
+      ],
+      "target_ue_component_uu": [
+        1.915,
+        8.025,
+        26.988
+      ],
+      "ue_bone": "weapon_R"
+    },
+    {
+      "bone": "head",
+      "location_uu_for_ue": [
+        0.0,
+        -4.792,
+        0.197
+      ],
+      "name": "Head",
+      "offset_blender_bone_uu": [
+        0.0,
+        4.792,
+        0.197
+      ],
+      "source": "build prediction (x, -y, z)",
+      "target_blender_m": [
+        0.0,
+        0.00408,
+        0.50714
+      ],
+      "target_ue_component_uu": [
+        -0.408,
+        -0.0,
+        50.714
+      ],
+      "ue_bone": "head"
+    }
+  ],
+  "stage": "rig",
+  "status": "измерено",
+  "weight_continuity_at_part_junctions": {
+    "tripo_part_0|tripo_part_1": {
+      "max_l1": 0.0475,
+      "p95_l1": 0.0223,
+      "pairs": 162
+    },
+    "tripo_part_0|tripo_part_11": {
+      "max_l1": 0.0498,
+      "p95_l1": 0.0153,
+      "pairs": 238
+    },
+    "tripo_part_0|tripo_part_12": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 125
+    },
+    "tripo_part_0|tripo_part_14": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 52
+    },
+    "tripo_part_0|tripo_part_15": {
+      "max_l1": 0.0101,
+      "p95_l1": 0.0067,
+      "pairs": 23
+    },
+    "tripo_part_0|tripo_part_7": {
+      "max_l1": 0.0083,
+      "p95_l1": 0.0055,
+      "pairs": 42
+    },
+    "tripo_part_0|tripo_part_8": {
+      "max_l1": 0.5083,
+      "p95_l1": 0.4161,
+      "pairs": 13
+    },
+    "tripo_part_10|tripo_part_13": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 271
+    },
+    "tripo_part_10|tripo_part_7": {
+      "max_l1": 0.2045,
+      "p95_l1": 0.0864,
+      "pairs": 94
+    },
+    "tripo_part_11|tripo_part_15": {
+      "max_l1": 1.1863,
+      "p95_l1": 1.0302,
+      "pairs": 22
+    },
+    "tripo_part_11|tripo_part_7": {
+      "max_l1": 1.0993,
+      "p95_l1": 1.0344,
+      "pairs": 37
+    },
+    "tripo_part_12|tripo_part_2": {
+      "max_l1": 0.5474,
+      "p95_l1": 0.4662,
+      "pairs": 167
+    },
+    "tripo_part_12|tripo_part_8": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 148
+    },
+    "tripo_part_14|tripo_part_7": {
+      "max_l1": 1.2574,
+      "p95_l1": 0.3714,
+      "pairs": 103
+    },
+    "tripo_part_15|tripo_part_7": {
+      "max_l1": 0.7963,
+      "p95_l1": 0.6943,
+      "pairs": 59
+    },
+    "tripo_part_1|tripo_part_4": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 109
+    },
+    "tripo_part_1|tripo_part_5": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 113
+    },
+    "tripo_part_6|tripo_part_8": {
+      "max_l1": 0.1821,
+      "p95_l1": 0.0147,
+      "pairs": 103
+    },
+    "tripo_part_6|tripo_part_9": {
+      "max_l1": 2.0,
+      "p95_l1": 2.0,
+      "pairs": 270
+    }
+  },
+  "weights": {
+    "body": {
+      "bones_used": {
+        "arm_lower.L": 1194,
+        "arm_lower.R": 1584,
+        "arm_upper.L": 495,
+        "arm_upper.R": 1605,
+        "foot.L": 805,
+        "foot.R": 856,
+        "hand.L": 1880,
+        "hand.R": 936,
+        "head": 3978,
+        "hips": 4491,
+        "leg_lower.L": 1386,
+        "leg_lower.R": 1406,
+        "leg_upper.L": 1414,
+        "leg_upper.R": 1623,
+        "spine": 8909
+      },
+      "max_influences": 4,
+      "not_normalised_vertices": 0,
+      "unweighted_vertices": 0,
+      "vertices": 23399,
+      "weight_share": {
+        "arm_lower.L": 0.0203,
+        "arm_lower.R": 0.0489,
+        "arm_upper.L": 0.0039,
+        "arm_upper.R": 0.0466,
+        "foot.L": 0.0287,
+        "foot.R": 0.0303,
+        "hand.L": 0.0721,
+        "hand.R": 0.0335,
+        "head": 0.1496,
+        "hips": 0.087,
+        "leg_lower.L": 0.0505,
+        "leg_lower.R": 0.0504,
+        "leg_upper.L": 0.0389,
+        "leg_upper.R": 0.0455,
+        "spine": 0.294
+      }
+    },
+    "weapon": {
+      "bones_used": {
+        "weapon.R": 1094
+      },
+      "max_influences": 1,
+      "not_normalised_vertices": 0,
+      "unweighted_vertices": 0,
+      "vertices": 1094,
+      "weight_share": {
+        "weapon.R": 1.0
+      }
+    }
+  },
+  "reused_from": {
+    "run": "C:/tmp/loki-norse-sheet-1c/h2-mantle-band41",
+    "stage": "rig",
+    "sha256": "14eeccab81e9a141f2351f33e69cc85ad3267f46890d2156d214e75b1364dfa7"
+  }
+}
