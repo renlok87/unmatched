@@ -1,0 +1,121 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JABBERWOCK-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jabberwock-codex-1c-r2/the-jabberwock-front.png",
+      "sha256": "f6ed8cf4c83791a67987aadf08a2ca434d74a7134c51b1cbe461938d87cb11fc"
+    },
+    {
+      "path": "art/imagegen/concept-the-jabberwock-codex-1c-r2/the-jabberwock-side.png",
+      "sha256": "0fe0316c44a826b6c386fe747998a379bd1c959d2e295ea58f9f53a5b3627a64"
+    },
+    {
+      "path": "art/imagegen/concept-the-jabberwock-codex-1c-r2/the-jabberwock-back.png",
+      "sha256": "60a8f2f928f4f10b0da01a0abe08fecd669e67f570f7558eac1de1f31d365e5d"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jabberwock-codex-1c-r2",
+    "files": [
+      "sheet-the-jabberwock.png",
+      "the-jabberwock-front.png",
+      "the-jabberwock-side.png",
+      "the-jabberwock-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jabberwock-codex-1c-r2/checks-report.json",
+    "art/imagegen/concept-the-jabberwock-codex-1c-r2/generation-records.json",
+    "art/imagegen/concept-the-jabberwock-codex-1c-r2/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jabberwock-codex-1c-r2/checks-report.json",
+      "note": "summary.FAIL = 0, summary.PASS = 33, summary.WARN = 1. WARN set.base_bottom учтён в C."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На the-jabberwock-front.png читаются широкий присед, две передние лапы, две опорные стопы и два отдельных крыла. Когти передних лап частично перекрывают бёдра. На the-jabberwock-side.png ясны клиновидная голова, S-образная шея и загнутый хвост. На the-jabberwock-back.png кончик хвоста частично сливается с нижней кромкой правого на изображении крыла, как в задней ортопроекции.",
+      "frames": [
+        "the-jabberwock-front.png",
+        "the-jabberwock-side.png",
+        "the-jabberwock-back.png"
+      ]
+    },
+    "C": {
+      "value": 1,
+      "rationale": "На sheet-the-jabberwock.png три вида сохраняют общую позу, высоту фигуры и основные анатомические ориентиры. Левый профиль соответствует ортопроекции. На the-jabberwock-front.png подставка занимает 73,39% ширины кадра и имеет почти прямые углы. На the-jabberwock-back.png она занимает 91,44% и имеет выраженные фаски. Фронтальная и задняя ортопроекции показывают одну ширину и одинаковые фаски. WARN set.base_bottom фиксирует разброс низа подставки 2,625% высоты кадра.",
+      "frames": [
+        "sheet-the-jabberwock.png",
+        "the-jabberwock-front.png",
+        "the-jabberwock-side.png",
+        "the-jabberwock-back.png",
+        "checks-report.json"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Чешуя головы и шеи, суставы крыльев и рельеф перепонок близки к скульптурному уровню эталона Медузы. На the-jabberwock-front.png переход хвоста под корпусом выглядит гладкой лентой с широкими плоскими гранями. Та же упрощённая форма видна во фронтальной ортопроекции. На the-jabberwock-side.png и the-jabberwock-back.png у открытой части хвоста сохраняется мелкий рельеф чешуи.",
+      "frames": [
+        "the-jabberwock-front.png",
+        "the-jabberwock-side.png",
+        "the-jabberwock-back.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "На sheet-the-jabberwock.png присутствуют все заявленные анатомические якоря и три корректных свотча. Фигура читается как сатиновое серебро с тенью в рельефе и светлыми кромками. Фронт на the-jabberwock-front.png заметно нейтральнее холодных свотчей и двух остальных видов. В средних и светлых тонах его синий канал редко превышает красный даже на 7 единиц, тогда как у заявленных свотчей разница составляет 10–15 единиц.",
+      "frames": [
+        "sheet-the-jabberwock.png",
+        "the-jabberwock-front.png",
+        "the-jabberwock-side.png",
+        "the-jabberwock-back.png"
+      ]
+    }
+  },
+  "score": 6.9,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Итог 6,9 ниже порога 8,0. Самый заметный разрыв между видами приходится на ширину, фаски и линию земли фронтальной подставки.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "the-jabberwock-back.png",
+      "fix": "Adjust the rear-facing tip of the tucked tail by the smallest amount needed to leave a clear gap against the lower edge of the wing on image right while preserving the curl and the stance.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "C",
+      "frame": "the-jabberwock-front.png",
+      "fix": "Match the front pedestal width, bevels, and ground line to the front orthographic reference and the rear concept view while keeping the figurine at its current scale.",
+      "tool": "Gemini 1c CORRECTION"
+    },
+    {
+      "item": "Q",
+      "frame": "the-jabberwock-front.png",
+      "fix": "Round the flat facets on the exposed tail segment beneath the torso and carry a continuous, subtle sculpted relief along that segment while preserving its path.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "P",
+      "frame": "the-jabberwock-front.png",
+      "fix": "Bring the front casting mids, relief shadows, and edge highlights into the same cool satin silver as the side and back, using the three sheet swatches as material references.",
+      "tool": "Gemini 1c CORRECTION"
+    }
+  ],
+  "known_issues": [],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/jabber_redock_1c_a"
+  },
+  "executor_session_id": "codex:creature-continuation-01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Лист возвращён на доработку по результатам художественной приёмки 1c."
+}

@@ -127,10 +127,11 @@
         "scope": "1b-board-preview",
         "art_accepted": false,
         "game_ready": false,
-        "evidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/README.md"
+        "evidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/README.md",
+        "reimport": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/ue-reimport.json"
       },
       "sheet_1c_candidate": {
-        "status": "pending_visual_acceptance",
+        "status": "front_source_mismatch",
         "summary": {
           "PASS": 34,
           "WARN": 0,
@@ -138,7 +139,9 @@
         },
         "verification": "art/imagegen/concept-wolf-codex-r3/verification.json",
         "visual_score": null,
-        "h2_eligible": false
+        "h2_eligible": false,
+        "front_attempts_used": 4,
+        "aligned_front_comparison": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/front-ortho-comparison.json"
       }
     },
     {
@@ -349,22 +352,25 @@
       "source_spec": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/source-specs/tripo-7281b69a-draft.json",
       "orthos": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/jabberwock-orthos/ortho-framing.json",
       "sheet_1c": {
-        "status": "pending"
+        "status": "rework_required",
+        "score": 6.9,
+        "review": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/evidence/acceptance-concept/20261128-sheet-r1/card.json"
       },
       "neutral_board_preview": {
         "scope": "1b-board-preview",
         "art_accepted": false,
         "game_ready": false,
-        "evidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/README.md"
+        "evidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/README.md",
+        "reimport": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/ue-reimport.json"
       },
       "sheet_1c_candidate": {
         "status": "pending_visual_acceptance",
         "summary": {
-          "PASS": 34,
-          "WARN": 0,
+          "PASS": 33,
+          "WARN": 1,
           "FAIL": 0
         },
-        "verification": "art/imagegen/concept-the-jabberwock-codex-1c-r1/verification.json",
+        "verification": "art/imagegen/concept-the-jabberwock-codex-1c-r3/verification.json",
         "visual_score": null,
         "h2_eligible": false
       }
