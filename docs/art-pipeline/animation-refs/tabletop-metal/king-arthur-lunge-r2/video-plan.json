@@ -1,0 +1,161 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "sourcePlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "registryCommit": "1d73fd5007a8d9ab21b3cfe53d17d9b8cc15709a",
+  "geometryRoots": {
+    "main": "Project checkout containing the verified source FBX and runtime pedestal exports",
+    "metalWorktree": "C:/tmp/wt-tabletop-metal-miniatures"
+  },
+  "counts": {
+    "figures": 1,
+    "gamePrimary": 1,
+    "gameVariants": 0,
+    "owners": 1,
+    "clips": 1,
+    "candidateVideos": 2,
+    "newVideosRequired": 1,
+    "pilotVideos": 2,
+    "existingFullRig": 1,
+    "rigRequired": 0
+  },
+  "generation": {
+    "provider": "Google Gemini",
+    "client": "Gemini desktop app",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "pilotSettings": {
+      "modeLabel": "Neon Высокий",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    }
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "one current satin silver miniature and base on a neutral studio background",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "retakePlan": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/video-plan.json",
+    "pilotKeys": [
+      "KingArthur"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ]
+  },
+  "figures": [
+    {
+      "key": "KingArthur",
+      "assetId": "ASSET-KING-ARTHUR-001",
+      "ownerHeroSlug": "king-arthur",
+      "fighterName": "King Arthur",
+      "displayName": "King Arthur",
+      "role": "hero",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal",
+        "base": "/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base",
+        "scale": 1.599982,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-KingArthur.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "KingArthur",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+            "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SM_KingArthur_H2LD_Base.fbx",
+            "sha256": "cc1e7bd0696d7c30b53cc2b4e8dc036c05ba6f7ae13e6a7eadd008dfd95387a9"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png",
+        "sha256": "25367a6eabd5f43d667d29576b4f53ccc6fecf29a28e65ccde5733c82a3c45c1",
+        "status": "ready",
+        "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
+        "appearanceAnchors": "Меч в правой руке, меч и плащ читаются отдельно",
+        "landscapeSha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+        "geminiConstraints": "Preserve the original King Arthur cast, crown, armour, cloak, and one rigid sword in his right hand. Keep his anatomical right hand and the sword handedness from the starting image. Keep both figure and pedestal in frame."
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
+        "notes": null
+      },
+      "clips": [
+        {
+          "id": "KingArthur-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "KingArthur-LungeAttack-R2-A",
+              "letter": "A",
+              "direction": "Show one short downward cut toward his own right, driven by a compact elbow and wrist motion. Keep his right elbow close to his side and keep the whole sword arc over the base. Do not raise it overhead or swing it out wide. Keep at least one foot on its original mark throughout. Smoothly restore the same hand, sword, shoulders, and stance, then stay still until the shot ends",
+              "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack-R2/A/run.json"
+            },
+            {
+              "id": "KingArthur-LungeAttack-B",
+              "letter": "B",
+              "direction": "Сдержанный диагональный срез после малого отвода локтя",
+              "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/LungeAttack-R2/review.json",
+          "winner": null,
+          "sourceScreen": {
+            "path": "docs/art-pipeline/animation-refs/tabletop-metal/king-arthur-lunge-screen.json",
+            "sha256": "c1966bfdc9f9748155d8ee05250096705b4c7cff7325a837aec824c6105056f8"
+          },
+          "replacesVariant": "KingArthur-LungeAttack-A",
+          "reusedVariant": {
+            "id": "KingArthur-LungeAttack-B",
+            "receiptSha256": "af02021283985aab2435f16a14c4a07f8c8f6fc58598756355b49d7264ee99c8",
+            "videoSha256": "0813fe6b7250d1191c5dbe4bc4f312cb13dc5d0a605e6bda6da5c7493f05c94e"
+          }
+        }
+      ]
+    }
+  ]
+}
