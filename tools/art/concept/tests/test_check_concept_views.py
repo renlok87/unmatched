@@ -101,6 +101,22 @@ def test_report_defaults_to_set_dir(tmp_path):
     assert not (set_dir / "sheet-test-hero.png").exists()  # лист только с --sheet
 
 
+def test_native_jpeg_views_are_checked_without_conversion(tmp_path):
+    set_dir = make_set(tmp_path, views=("front",))
+    for view, suffix in (("side", ".jpeg"), ("back", ".jpg")):
+        figure().save(set_dir / f"test-hero-{view}{suffix}", quality=96)
+
+    before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in set_dir.iterdir()}
+    code, report, _ = run(set_dir, "test-hero", "--sheet")
+
+    assert code == 0
+    assert {Path(entry["path"]).name: entry["sha256"] for entry in report["inputs"]} == before
+    assert {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in set_dir.iterdir()} == before
+
+    figure().save(set_dir / "test-hero-side.png")
+    assert run(set_dir)[0] == 2
+
+
 @pytest.mark.parametrize("override,cid", [
     ({"side": {"base_bottom": 0.86}}, "set.base_bottom"),
     ({"back": {"cx": 0.6}}, "set.base_center"),

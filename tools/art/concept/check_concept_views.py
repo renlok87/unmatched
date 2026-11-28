@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Автопроверки и лист-сетка концепт-набора (этап 1 скилла 3d-model-pipeline).
 
-Читает сырые виды `<set>/<key>-<view>.png` (не меняет их), меряет фон, маску фигуры и размещение подставки в % кадра,
+Читает сырые виды `<set>/<key>-<view>` в PNG или JPEG (не меняет их), меряет фон, маску фигуры и размещение подставки в % кадра,
 сравнивает виды между собой и пишет `checks-report.json` (schema `unmatched.concept-checks/1`) и, с `--sheet`,
 лист приёмки `sheet-<key>.png` (направляющие #00C8FF через все виды, линейка в % высоты кадра, свотчи палитры).
 
@@ -74,6 +74,18 @@ class InputError(Exception):
 
 
 # --------------------------------------------------------------------------------------------- измерения одного вида
+def view_input(directory: Path, key: str, view: str) -> Path:
+    """Require exactly one selected native image for a concept view."""
+    basename = f"{key}-{view}"
+    candidates = [directory / f"{basename}{suffix}" for suffix in (".png", ".jpeg", ".jpg")]
+    matches = [path for path in candidates if path.is_file()]
+    if not matches:
+        raise InputError(f"нет файла вида {candidates[0]} (PNG или JPEG)")
+    if len(matches) > 1:
+        raise InputError(f"несколько выбранных файлов вида {basename}: {[p.name for p in matches]}")
+    return matches[0]
+
+
 def _poly_features(h: int, w: int) -> np.ndarray:
     yy, xx = np.mgrid[0:h, 0:w]
     x = xx / max(w - 1, 1) * 2.0 - 1.0
@@ -534,7 +546,7 @@ def sha256(p: Path) -> str:
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--set", required=True, dest="set_dir", help="каталог набора с <key>-<view>.png")
+    ap.add_argument("--set", required=True, dest="set_dir", help="каталог набора с <key>-<view>.png/.jpeg/.jpg")
     ap.add_argument("--key", required=True, help="content-key (kebab), префикс файлов видов")
     ap.add_argument("--views", default="front,side,back", help="виды через запятую (по умолчанию front,side,back)")
     ap.add_argument("--role", default="hero", choices=ROLES, help="роль из карточки (в отчёт и на лист; допуски общие)")
@@ -610,9 +622,7 @@ def _run(args) -> int:
 
     images, inputs, views = {}, [], {}
     for v in names:
-        p = set_dir / f"{args.key}-{v}.png"
-        if not p.is_file():
-            raise InputError(f"нет файла вида {p}")
+        p = view_input(set_dir, args.key, v)
         try:
             im = Image.open(p)
             im.load()

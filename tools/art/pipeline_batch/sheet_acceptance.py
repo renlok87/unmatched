@@ -63,6 +63,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _batch as b  # noqa: E402
 from finish_second import results_of, second_card  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "concept"))
+
 DELEGATION = ("Делегирование пользователя (2026-10-06, дословно): «Не знаю. Делай сам, меня это не касается. Все решения "
               "принимай».")
 SCHEMA = "tools/art/acceptance/asset-acceptance-2.output-concept.schema.json"
@@ -149,6 +151,14 @@ class Sheet:
         self.log = Path(a.log) if a.log else self.work / "acceptance-log-1c.jsonl"
         # C9: фактический id запускающего (§11, F40); без флага — прежняя строка (обратная совместимость)
         self.executor_session_id = getattr(a, "executor_session_id", None) or f"launcher:stage-1c-sheet-{self.d8}"
+
+    def view(self, package: Path, key: str, name: str) -> Path:
+        from check_concept_views import InputError, view_input
+
+        try:
+            return view_input(package, key, name)
+        except InputError as error:
+            raise RuntimeError(str(error)) from error
 
     def rel(self, p) -> str:
         return b.rel(p, self.repo)
@@ -285,7 +295,7 @@ class Sheet:
         side = b.scalar(cardtext, "SIDE_VIEW")
         if side not in ("left", "right") or selected["side"].get("side_view") != side:
             raise RuntimeError("side: выбранная запись 1c должна совпадать с SIDE_VIEW заявки")
-        selected_side = {(p / f"{key}-side.png").resolve(), (self.repo / selected["side"]["saved_path"]).resolve()}
+        selected_side = {self.view(p, key, "side").resolve(), (self.repo / selected["side"]["saved_path"]).resolve()}
         for view, ortho_view in (("front", "front"), ("side", side), ("back", "back")):
             generation = selected[view]
             records = generation["references"]
@@ -323,7 +333,7 @@ class Sheet:
             g = sel[0]
             if not prompts.get(g["prompt_key"]):
                 raise RuntimeError(f"{view}: нет точного промпта {g['prompt_key']}")
-            if not (b.sha256(self.repo / g["saved_path"]) == g["sha256"] == b.sha256(p / f"{key}-{view}.png")):
+            if not (b.sha256(self.repo / g["saved_path"]) == g["sha256"] == b.sha256(self.view(p, key, view))):
                 raise RuntimeError(f"{view}: копия выбранного вида не совпадает")
             self.checked_refs(g)
             selected[view] = g
@@ -432,7 +442,7 @@ class Sheet:
         if not qref_match or ".." in Path(qref_match[2]).parts:
             raise RuntimeError("в QUALITY_REFERENCE заявки нужен путь PNG от корня репозитория")
         qref = qref_match[2]
-        views = [p / f"{key}-{v}.png" for v in ("front", "side", "back")]
+        views = [self.view(p, key, v) for v in ("front", "side", "back")]
         images = views + [p / f"sheet-{key}.png", design] + orthos + [self.repo / qref]
         missing = [str(f) for f in images if not f.is_file()]
         if missing:
@@ -474,7 +484,7 @@ class Sheet:
 {DELEGATION}
 {quotes}Траты на приёмке: нет. {who} Файлы не правишь, ничего не генерируешь, не запускаешь validate_card.py, Blender, git, Unreal, Tripo, SYNTX, Gemini, браузер или других агентов.
 Твоя единственная выдача — JSON-карточка (структурный вывод). Её сохраняет запускающий. Текстовые файлы открывай инструментом {text_tool} (UTF-8). Если кириллица всё равно пришла кракозябрами — это сбой окружения: не оценивай по догадкам, верни карточку, где verdict_reason начинается со слов «СБОЙ ОКРУЖЕНИЯ: кириллица не читается» (concept-sheet.md §11, RA-03). Не читай посторонние карточки, чаты или пакеты.
-Ты — приёмщик этапа 1 скилла 3d-model-pipeline (концепт-лист). Объект: 1c виды {key}-front/side/back.png и лист sheet-{key}.png пакета {self.rel(p)}.
+Ты — приёмщик этапа 1 скилла 3d-model-pipeline (концепт-лист). Объект: 1c виды {key} в списке файлов и лист sheet-{key}.png пакета {self.rel(p)}.
 {how_images}
 {json.dumps([self.rel(f) for f in images], ensure_ascii=False, indent=2)}
 Эталон качества: {qref}. Для 1c — утверждённый дизайн {self.rel(design)} и ортопроекции 1b {self.rel(orthodir)}. SIDE_VIEW заявки задаёт сторону принимаемого side.
