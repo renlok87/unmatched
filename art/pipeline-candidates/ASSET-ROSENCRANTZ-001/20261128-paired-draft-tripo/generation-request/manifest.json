@@ -1,0 +1,190 @@
+{
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-ROSENCRANTZ-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-28T11:46:02+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/26cb72e72a4038a8.json",
+      "request_key": "26cb72e72a4038a850958aecf0f43d64b633376348b14dafa4186d16c9c598fe",
+      "sha256": "9527961d2476940069f0b34224c9f659978f2e6c18300d72e2832d39f7db5814",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-0f95072b-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/tripo-run.json",
+          "sha256": "32bb591bab67c605e2962f110637c53c0f2f7a3366ac9ac808a9e71cf1ec05d8"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "1adaf110c8eea5a33e4de8fc3497495dbe2ea747f2a9cb87658c964c4c4c05dd"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45915936,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export, unmodified",
+          "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/source/rosencrantz-draft-tripo-0f95072b.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "3f90bcba91044b2556d7f13904a36d6ac9c9df089b63ab3b979ccbcde7fadd9e",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1913176
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1913176
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+          "present": true,
+          "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30.0
+      },
+      "registered_at": "2026-11-28T11:48:26+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-ROSENCRANTZ-001",
+        "date": "2026-11-28-paired",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1913176
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45915936,
+            "expected_sha256": "3f90bcba91044b2556d7f13904a36d6ac9c9df089b63ab3b979ccbcde7fadd9e",
+            "in_git": false,
+            "origin": "Studio GLB export, unmodified",
+            "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/source/rosencrantz-draft-tripo-0f95072b.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": null,
+          "input_manifest": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/generation-request/generation-requests/26cb72e72a4038a8.json",
+          "mode": "single-image",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": false,
+            "output": "Геометрия и текстура (по умолчанию формы)",
+            "parts_mode": null,
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "форма HD модель по умолчанию, по частям выкл., 8K выкл., Приватный",
+            "texture_8k": false,
+            "topology": null,
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "черновик: один дизайн-front (tripo3d-stages.md §5.2)",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+              "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "черновик не идёт в этап 3, GLB не коммитится (tripo3d-stages.md §5.2 п.10); восстанавливается по task_url",
+        "iteration": "этап 1b 3d-model-pipeline: черновик для ортопроекций",
+        "model_version": {
+          "backend": null,
+          "note": "подпись UI формы",
+          "ui_label": "H3.1 - Макс.кач."
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 18865.0,
+              "balance_before": 18895.0,
+              "observed_debit": 30.0,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD модель, одно изображение, H3.1 Макс.кач.",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-0f95072b-draft",
+        "task_id": "0f95072b-c925-4c76-a34d-44aeaa9a0725",
+        "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/0f95072b-c925-4c76-a34d-44aeaa9a0725"
+      },
+      "spec_sha256": "7830bc9802d7a660f167876c690105dfc56f44e56e7eef9b77f49e8b52aa5a7f"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-front.png",
+      "sha256": "7790beda6393014d161293fdbb660d9dd46a0480cdb9115ed3ab3a4af2216960"
+    },
+    {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
+      "sha256": "af95a6449c333e539d94453aec41684124b5760447661bda4de342762fb1f438"
+    },
+    {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-back.png",
+      "sha256": "61491c1809acfb4f04f9d12fc64f00efa5890e69f7ba36fac3bdaf0ee26345b7"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-rosencrantz-pair-codex",
+    "files": [
+      "rosencrantz-pair-front.png",
+      "rosencrantz-pair-side.png",
+      "rosencrantz-pair-back.png"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
+    "art/imagegen/concept-rosencrantz-pair-codex/generation-records.json",
+    "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/inputs.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
+      "note": "33 PASS, 1 WARN, 0 FAIL. Предупреждение относится к отсечению тёмного перехода рукава в маске вида сзади."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Две отдельные фигуры и четыре опоры видны в анфасе и со спины. Кинжал и депеша читаются, их контуры местами накладываются на одежду. На правом боку виден ближний Розенкранц и нижний край кафтана второго персонажа.",
+      "frames": [
+        "rosencrantz-pair-front.png",
+        "rosencrantz-pair-side.png",
+        "rosencrantz-pair-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Рост, опорные точки, позы и анатомические стороны реквизита совпадают. Есть мелкие отличия в отделке и положении броши на берете. Разброс высоты 0,153%, низа цоколя 0,069 п.п., центра 0,046 п.п. Правый профиль совпадает с черновиком: IoU 0,9538 прямо, 0,8275 зеркально.",
+      "frames": [
+        "rosencrantz-pair-front.png",
+        "rosencrantz-pair-side.png",
+        "rosencrantz-pair-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Лица, перо, грани реквизита и швы близки к Medusa. Мелкая фактура на чулках, сапогах и полотнах повторяется, разделение материалов слабее.",
+      "frames": [
+        "rosencrantz-pair-front.png",
+        "rosencrantz-pair-side.png",
+        "rosencrantz-pair-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро, графит и тёмный камень выдержаны. Кинжал в правой руке Розенкранца, депеша в левой руке Гильденстерна. Видимые анфас и профильные якоря сохранены.",
+      "frames": [
+        "rosencrantz-pair-front.png",
+        "rosencrantz-pair-side.png",
+        "rosencrantz-pair-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "rosencrantz-pair-back.png",
+      "note": "Компонент 0,632% в маске находится на левом предплечье и кисти Розенкранца. В исходном PNG рука визуально соединена с рукавом."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/paired_sheet_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Вето отсутствует."
+}

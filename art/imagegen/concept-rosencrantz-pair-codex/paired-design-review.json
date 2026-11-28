@@ -14,7 +14,7 @@
     "FAIL": 0
   },
   "stage": "1a",
-  "status": "ожидает приёмки",
+  "status": "1a пройден",
   "acceptorPrompt": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/acceptor-prompt.md",
   "observations": [
     "Анфас G2 сохраняет двух разных персонажей, четыре видимые подошвы и одну общую подставку.",
@@ -22,5 +22,50 @@
     "На G2 кинжал и депеша читаются, их проекции местами накладываются на одежду. Просветы, четыре опоры и предельный радиус требуют ортопроекций черновика."
   ],
   "frontalSpanComparison": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-span-comparison.json",
-  "cumulativeFrontAttempts": 3
+  "cumulativeFrontAttempts": 3,
+  "acceptance": {
+    "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-front-r1/final.json",
+    "sha256": "2dde819f2cfbea63863a29eb6b9f4a3570db702bc5076d51295e7ee52a4fb6af"
+  },
+  "score": 8.1,
+  "draft": {
+    "taskId": "0f95072b-c925-4c76-a34d-44aeaa9a0725",
+    "status": "GLB получен",
+    "report": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/tripo-run.json",
+      "sha256": "c853869715c18b044147e5e8df93563325f2c50dd275c9906588a1891e2a31d6"
+    },
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "0526751b79d3be9d089871d5df7beaab99b0ab552c68496ffd5e44a80c17498e"
+    },
+    "geometry": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/geometry.json",
+      "sha256": "af3095069fda5c6ca7e41df72bec9ec8982ccb255ffd1c0aa5008fa7425c93f1"
+    },
+    "sideView": "right",
+    "tripoSlot": "RIGHT",
+    "sideReason": "The left view hides the dagger grip behind Guildenstern. The right view preserves the nearer hand, hilt and blade."
+  },
+  "sheet1c": {
+    "status": "принят для Tripo",
+    "score": 8.1,
+    "acceptance": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-sheet-r1/final.json",
+      "sha256": "4110fcea5e80b14e9ba986ec8935d53f415c448f5e66d99a047ac7b91779426d"
+    },
+    "report": {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
+      "sha256": "88169d655f86e9569b94fe9bfebc1ec359b4e192c396a9cfb75702fb3a93562d"
+    },
+    "inputs": {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/inputs.json",
+      "sha256": "8e359a82212dcf7d736112292e2b167c55d95267e3af92e0ae198207fdb5580d"
+    },
+    "h2Request": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json",
+      "sha256": "d0b02531ccd8bb5c4d8caacce008a9ea8ef1f30446fc2b02dd4dc47664c15315"
+    },
+    "h2Submitted": false
+  }
 }

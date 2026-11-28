@@ -1,0 +1,132 @@
+{
+  "schema": "unmatched.paired-tabletop-1c-inputs/1",
+  "assetId": "ASSET-ROSENCRANTZ-001",
+  "stage": "1c",
+  "generator": "Codex ImageGen",
+  "status": "accepted",
+  "generationCount": 3,
+  "geometry": {
+    "tripoDraftJobId": "0f95072b-c925-4c76-a34d-44aeaa9a0725",
+    "sha256": "3f90bcba91044b2556d7f13904a36d6ac9c9df089b63ab3b979ccbcde7fadd9e",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "0526751b79d3be9d089871d5df7beaab99b0ab552c68496ffd5e44a80c17498e"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-0f95072b-draft.json",
+      "sha256": "3ed2d2aab698912d04753fcb0022e592b2d96686b1b67d9c7e64b67f7d5c5849"
+    }
+  },
+  "designReview": {
+    "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-front-r1/final.json",
+    "sha256": "2dde819f2cfbea63863a29eb6b9f4a3570db702bc5076d51295e7ee52a4fb6af"
+  },
+  "assetCard": {
+    "path": "art/imagegen/concept-rosencrantz-pair-codex/asset-card.yaml",
+    "sha256": "cfdb3270d8fc9d4db5c228635f2db4c4726c956f27bf4905bb01638caa7898a0"
+  },
+  "checks": {
+    "report": {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
+      "sha256": "88169d655f86e9569b94fe9bfebc1ec359b4e192c396a9cfb75702fb3a93562d"
+    },
+    "warning": "Rear-view foreground segmentation splits off the inner arm near the cuff. The 0.6315% fragment lies inside the existing figure silhouette.",
+    "warning_component_bbox_xyxy": [
+      533,
+      504,
+      605,
+      774
+    ]
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/front.txt",
+        "sha256": "cd459804020ecb557085431842188bc3caf16bd4ba8eb2a4706488f46fb7949e"
+      },
+      "inputs": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho_front.png",
+          "sha256": "53dec1a3e00c0a1808a2780044941a3cdb38c3c5c57fdecf798c4714360da04e",
+          "role": "edit target"
+        },
+        {
+          "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+          "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916",
+          "role": "accepted front design"
+        }
+      ],
+      "selectedOutput": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-front.png",
+        "sha256": "7790beda6393014d161293fdbb660d9dd46a0480cdb9115ed3ab3a4af2216960"
+      }
+    },
+    {
+      "view": "side",
+      "tripoSlot": "RIGHT",
+      "prompt": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/side.txt",
+        "sha256": "9cb68634aa1225f9a15a21be433aadcffc1289dfd7967322ae0d5f1365ea435d"
+      },
+      "inputs": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho_right.png",
+          "sha256": "3277ceb52da7d37a10bf4266e3b73a259c09c0f3d482a279f7d66a9317bf5187",
+          "role": "edit target"
+        },
+        {
+          "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+          "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916",
+          "role": "accepted front design"
+        }
+      ],
+      "selectedOutput": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
+        "sha256": "af95a6449c333e539d94453aec41684124b5760447661bda4de342762fb1f438"
+      }
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/back.txt",
+        "sha256": "ae8838253c731aa5ab2a6fed64008bb2dbdd2760fd719100854c12d3b6452b09"
+      },
+      "inputs": [
+        {
+          "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho_back.png",
+          "sha256": "879e5ecd5c2a7e1a3d7ae7254728be4b944ceb54f96936943185b24fc5a77e50",
+          "role": "edit target"
+        },
+        {
+          "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+          "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916",
+          "role": "accepted front design"
+        },
+        {
+          "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
+          "sha256": "af95a6449c333e539d94453aec41684124b5760447661bda4de342762fb1f438",
+          "role": "accepted candidate for right-side material continuity"
+        }
+      ],
+      "selectedOutput": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-back.png",
+        "sha256": "61491c1809acfb4f04f9d12fc64f00efa5890e69f7ba36fac3bdaf0ee26345b7"
+      }
+    }
+  ],
+  "acceptance": {
+    "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-sheet-r1/final.json",
+    "sha256": "4110fcea5e80b14e9ba986ec8935d53f415c448f5e66d99a047ac7b91779426d"
+  },
+  "palette": {
+    "path": "art/imagegen/concept-rosencrantz-pair-codex/palette.json",
+    "sha256": "1455cba9d3cf48b06ce416ab86c970d162eee27d89c06a4a183124fc53a0dc49"
+  },
+  "h2Request": {
+    "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json",
+    "sha256": "d0b02531ccd8bb5c4d8caacce008a9ea8ef1f30446fc2b02dd4dc47664c15315"
+  }
+}

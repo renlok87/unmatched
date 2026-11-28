@@ -1,0 +1,85 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+      "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2",
+    "files": [
+      "rosencrantz-pair-front.png"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
+    "art/imagegen/concept-rosencrantz-pair-codex/generation-records.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. SHA-256 совпадает с проверенным PNG."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Видны две головы, два силуэта, непрерывный просвет и четыре подошвы на одной подставке. Клинок накладывается на бриджи и бедро Розенкранца, а край депеши накладывается на кафтан. Глубинный зазор по анфасу неизвестен.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Один анфас. По §11 concept-sheet.md оценка C фиксирована для 1a.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Лица, резной кант, застёжки, перо и печать близки к эталону. Сатиновая светотень слабее разделяет ткань, лицо и фурнитуру, особенно на гладких чулках и рукавах.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро и все видимые признаки брифа сохранены. Кинжал находится в собственной правой руке Розенкранца, депеша в собственной левой руке Гильденстерна.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "rosencrantz-pair-front.png",
+      "fix": "Keep the dagger blade clear of the breeches and thigh and the dispatch clear of the coat while retaining each prop's hand contact, and verify both gaps in the side and back orthos.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "rosencrantz-pair-front.png",
+      "note": "На черновом меше проверить зазоры у предметов, контакт четырёх подошв и габарит в глубину общей подставки."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/paired_front_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Вето отсутствует."
+}

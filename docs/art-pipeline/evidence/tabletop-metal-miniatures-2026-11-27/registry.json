@@ -6364,13 +6364,16 @@
       "asset_id": "ASSET-ROSENCRANTZ-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "ожидает приёмки",
+      "status": "принят для Tripo",
       "source_gate": "source_identified",
-      "brief": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/asset-card.yaml",
+      "brief": "art/imagegen/concept-rosencrantz-pair-codex/asset-card.yaml",
       "concepts": [
         "art/imagegen/concept-rosencrantz-codex/design/rosencrantz-front.png",
         "art/imagegen/concept-rosencrantz-pair-codex/design/rosencrantz-pair-front.png",
-        "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png"
+        "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+        "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-front.png",
+        "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
+        "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-back.png"
       ],
       "source_meshes": [],
       "reports": [
@@ -6389,24 +6392,40 @@
         "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
         "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/acceptor-prompt.md",
         "art/imagegen/concept-rosencrantz-pair-codex/checks/front-span-comparison.json",
-        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/rosencrantz-pair-request.json"
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/rosencrantz-pair-request.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-front-r1/final.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/tripo-run.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/orthos/ortho-framing.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/reports/geometry.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-0f95072b-draft.json",
+        "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/inputs.json",
+        "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-sheet-r1/final.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json"
       ],
-      "historical_tripo_jobs": [],
+      "historical_tripo_jobs": [
+        {
+          "job_id": "50d834b1-457e-4dc9-b569-0e9f88324d00",
+          "source_spec": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-50d834b1-draft.json"
+        }
+      ],
       "tripo_job_id": null,
       "Marmoreal": null,
       "Sarpedon": null,
-      "note": "One grouped gameplay unit. The former concept and draft depict Rosencrantz alone. The paired concept has its own review record.",
+      "note": "One grouped gameplay unit. Paired geometry uses the accepted G2 front and its own Tripo draft.",
       "figure_id": "Hamlet/sidekick/rosencrantz",
-      "current_stage": "Paired 1a G2 has 13 PASS and zero frontal overhang beyond the shared pedestal. Visual acceptance is pending. A separate Z-Code calibration passed two of four controls and falsely approved both rejected fronts. The archived 1b draft depicts Rosencrantz alone. The single-image H3.1 draft request passed offline input and duplicate checks.",
-      "front_approval_score": 9.4,
-      "front_approval_scope": "Historical solo Rosencrantz front",
+      "current_stage": "Paired G2 passed 1a at 8.1. Tripo H3.1 1b GLB received and registered for 30 credits. Four orthographic renders and six sampled geometry checks confirm two separate courtiers and four boots on one plinth. The 1c sheet passed at 8.1 with RIGHT selected. The H2 FRONT/RIGHT/BACK input hashes passed the dry run. H2 and both board checks are pending.",
+      "front_approval_score": 8.1,
+      "front_approval_scope": "Paired Rosencrantz & Guildenstern G2",
       "visual_card_id": "AN-96",
-      "source_only_tripo_job_id": "50d834b1-457e-4dc9-b569-0e9f88324d00",
+      "source_only_tripo_job_id": "0f95072b-c925-4c76-a34d-44aeaa9a0725",
       "source_only_tripo_job_stage": "1b",
-      "tripo_draft_path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261127-draft-tripo/source/rosencrantz-draft-tripo-50d834b1.glb",
-      "tripo_draft_sha256": "c775e2f64ed382848182fba377b39bf0ab777018cbe3bbd9d1b33775cca5cdf3",
+      "tripo_draft_path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-draft-tripo/source/rosencrantz-draft-tripo-0f95072b.glb",
+      "tripo_draft_sha256": "3f90bcba91044b2556d7f13904a36d6ac9c9df089b63ab3b979ccbcde7fadd9e",
       "tripo_draft_cost_studio_credits": 30,
-      "paired_concept_review": "art/imagegen/concept-rosencrantz-pair-codex/paired-design-review.json"
+      "paired_concept_review": "art/imagegen/concept-rosencrantz-pair-codex/paired-design-review.json",
+      "sheet_review_score": 8.1,
+      "concept_side_view": "right"
     },
     {
       "hero": "Shakespeare",
@@ -10426,7 +10445,7 @@
       "hero": "Hamlet",
       "db_label": "Rosencrantz & Guildenstern",
       "db_instances": 1,
-      "issue": "paired_concept_awaiting_visual_review"
+      "issue": "paired_concept_accepted_h2_pending"
     }
   ],
   "art_hub_snapshot_location": "original checkout, generated and git-ignored"

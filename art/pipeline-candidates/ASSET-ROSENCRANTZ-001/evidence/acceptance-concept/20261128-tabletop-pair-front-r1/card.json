@@ -1,0 +1,85 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+      "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2",
+    "files": [
+      "rosencrantz-pair-front.png"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
+    "art/imagegen/concept-rosencrantz-pair-codex/generation-records.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. SHA-256 совпадает с проверенным PNG."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Две фигуры разделяет непрерывный просвет. Оба лица и четыре сапога читаются. Гарда и острие видны на фоне бедра, свёрнутая депеша с печатью частично перекрывает кафтан.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Один анфас. По §11 concept-sheet.md оценка C фиксирована для 1a.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Лица, перо, тесьма и печать близки к эталону Medusa. Ткань, лицо и обувь различаются по характеру зерна и блика слабее, чем материалы эталона.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро выдержано. Перо, высокий гофрированный воротник, пышные рукава и собственная правая рука с кинжалом отличают Розенкранца. Низкий берет, раздвоенная борода, длинный кафтан с перевязью и запечатанная депеша в собственной левой руке отличают Гильденстерна.",
+      "frames": [
+        "rosencrantz-pair-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "rosencrantz-pair-front.png",
+      "fix": "Keep the dagger blade and folded dispatch clear of the adjacent garments within the base footprint.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "rosencrantz-pair-front.png",
+      "note": "На черновом меше проверить зазоры у предметов, контакт четырёх подошв и габарит в глубину общей подставки."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/paired_front_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Вето отсутствует."
+}
