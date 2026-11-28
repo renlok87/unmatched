@@ -1,0 +1,276 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "generation": {
+    "provider": "Google Gemini",
+    "browser": "Google Chrome",
+    "entryPoint": "existing_tab",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "pilotSettings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "notes": "Separate candidate queue for one paired Hamlet sidekick. Use the Gemini desktop app. Existing creature-pilot order has priority."
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "Two courtiers cast as one tabletop miniature on one round pedestal, locked studio view",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects",
+      "exactly two distinct courtiers, one fixed pedestal",
+      "feather and dagger stay with Rosencrantz, low hat and dispatch stay with Guildenstern"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "pilotKeys": [
+      "Rosencrantz"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement",
+      "courtiers cross or merge, either prop changes hands, a supporting foot slides, the dispatch clips through the coat, or the footprint exceeds 80% of the cell diameter"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ],
+    "reviewPacketScript": "tools/art/prepare_tabletop_motion_review.py",
+    "reviewPacketSchema": "unmatched.tabletop-motion-review-packet/1",
+    "packetLabels": [
+      "X",
+      "Y",
+      "retake"
+    ]
+  },
+  "geometryRoots": {
+    "main": "Project checkout containing the reviewed FBX archives",
+    "metalWorktree": "."
+  },
+  "status": "planned",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "registryCommit": "fa975436238c5768d654bb8833ac39ca019291b4",
+  "candidateRegistry": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+  "counts": {
+    "figures": 1,
+    "gamePrimary": 0,
+    "gameVariants": 0,
+    "owners": 1,
+    "clips": 4,
+    "candidateVideos": 8,
+    "pilotVideos": 8,
+    "existingFullRig": 0,
+    "rigRequired": 0,
+    "technicalGroupedRigs": 1
+  },
+  "timingSource": "Four standard 24 fps tabletop action timings, checked against the Hamlet row. Gemini studio examples use a ten-second shot.",
+  "figures": [
+    {
+      "key": "Rosencrantz",
+      "assetId": "ASSET-ROSENCRANTZ-001",
+      "ownerHeroSlug": "hamlet",
+      "fighterName": "Rosencrantz & Guildenstern",
+      "displayName": "Rosencrantz & Guildenstern",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Rosencrantz/GroupedRigProbe/SK_Rosencrantz_GroupedRigProbe",
+        "base": "/Game/PipelineCandidates/Rosencrantz/TabletopMetal/Meshes/SM_Rosencrantz_TabletopMetal_Base",
+        "scale": 2.0,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/marmoreal/K2.png",
+        "lookCheckK2Stage": "board_verified_neutral_h2_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Rosencrantz",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/export/SK_Rosencrantz_GroupedRigProbe.fbx",
+            "sha256": "d2cd521ecd13be8ce0c3aeb89ccf74760ea0f8e46235c15c95674680ed859475"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-neutral-board-preview/export/SM_Rosencrantz_TabletopMetal_Base.fbx",
+            "sha256": "a389d1047e31f14d40a4d75b5b506f455e57fa2e210d274d0a9c4ee0d3348fb1"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/input/side.png",
+        "sha256": "66e622c6827059c779888548c0feebf084d5731f07c6d2f273f519c65fe0fcc0",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "The uploaded miniature is one group of exactly TWO distinct silver courtiers on ONE fixed round base. Rosencrantz wears the feathered hat and holds his dagger in his own right hand. Guildenstern wears the low cap and holds the sealed dispatch in his own left hand. Maintain their starting places, the air gap between their bodies and the four existing boots",
+        "geminiConstraints": "Keep the dagger and dispatch rigid in their original hands. Keep the dispatch edge visibly clear of the coat during moving beats and the dagger clear of both courtiers. Keep the feet planted without sliding except for a grounded knee bend during the defeat action. Keep the two silhouettes and the whole platform visible; no extra people, duplicated items, handoff or step off the platform.",
+        "geminiLandscapeSha256": "165b743aa85d370e01fdaeb1e04edb9a495965aee29ddad3c1f249d36788c09c",
+        "landscapeCamera": {
+          "unscaledDirection": [
+            1.0,
+            0.0,
+            0.17
+          ],
+          "locked": true,
+          "reason": "Front view preserves both original prop silhouettes and both separate courtiers."
+        }
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_dual_forearm_diagnostic_only",
+        "rigAction": "author_on_verified_grouped_candidate_after_blind_review",
+        "notes": "Общий root и 37 костей. Кинжал закреплён на правой кисти Розенкранца, депеша на левой кисти Гильденстерна. На игровом масштабе радиус позы до 33,6 UU. В выбранных опорных кадрах сверить все восемь точек, интервалы между фигурами и зазор депеши. Два технических сгиба не заменяют проверку игрового клипа.",
+        "rigDonor": {
+          "scope": "technical_grouped_probe",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/export/SK_Rosencrantz_GroupedRigProbe.fbx",
+            "sha256": "d2cd521ecd13be8ce0c3aeb89ccf74760ea0f8e46235c15c95674680ed859475"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-neutral-board-preview/export/SM_Rosencrantz_TabletopMetal_Base.fbx",
+            "sha256": "a389d1047e31f14d40a4d75b5b506f455e57fa2e210d274d0a9c4ee0d3348fb1"
+          },
+          "scale": 2.0,
+          "report": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/reports/unreal-readback.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "Rosencrantz-H2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Rosencrantz-H2-Idle-A",
+              "letter": "A",
+              "direction": "Rosencrantz makes one shallow breath and a small outward glance. Guildenstern notices after a short delay, dips his chin once and draws the dispatch a little closer to his own chest. The dagger stays low; the two chests never touch",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/A/run.json"
+            },
+            {
+              "id": "Rosencrantz-H2-Idle-B",
+              "letter": "B",
+              "direction": "Guildenstern briefly checks the sealed dispatch with his eyes, then looks outward. Rosencrantz follows with a restrained shoulder adjustment and a slight head turn. Hold the original hands and supported feet through one complete shared idle cycle",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "Rosencrantz-H2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "Rosencrantz-H2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Rosencrantz delivers one short forward dagger thrust at waist height from his original planted stance, then draws it back along the same path. Guildenstern makes one small backward shoulder check and keeps the dispatch at his outside hip, clear of his coat",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/A/run.json"
+            },
+            {
+              "id": "Rosencrantz-H2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Guildenstern initiates a small outward tilt of the dispatch as a cue. Rosencrantz follows with one compact low diagonal dagger cut away from his partner, with no foot travel. Both recoil only enough to recover their balance on the same platform",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "Rosencrantz-H2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Rosencrantz-H2-HitReact-A",
+              "letter": "A",
+              "direction": "One off-screen hit makes Rosencrantz turn his right shoulder away and keep the dagger at his side. Guildenstern reacts one beat later with a small backward chest recoil and keeps the dispatch away from the coat. Recover together",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/A/run.json"
+            },
+            {
+              "id": "Rosencrantz-H2-HitReact-B",
+              "letter": "B",
+              "direction": "One off-screen hit makes Guildenstern briefly dip one shoulder and hold his dispatch close without touching the coat. Rosencrantz reacts with a restrained backward head and shoulder recoil and keeps the dagger pointed down. Both unwind to their starting positions",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "Rosencrantz-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Rosencrantz-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Rosencrantz lowers one knee into a compact supported crouch while keeping his dagger down and away. A beat later Guildenstern sinks into a planted deep stoop with his dispatch just outside his left knee. Hold two separate stable silhouettes on the common platform",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/A/run.json"
+            },
+            {
+              "id": "Rosencrantz-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Both courtiers lose strength together. Rosencrantz settles back into a shallow crouch, dagger down and clear of his boots. Guildenstern lowers slightly deeper and tilts his head toward the original dispatch without dropping it. Keep both hips on their own sides of the plinth and finish still",
+              "video": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-ROSENCRANTZ-001/tabletop-metal/Rosencrantz/pair-h2/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    }
+  ]
+}
