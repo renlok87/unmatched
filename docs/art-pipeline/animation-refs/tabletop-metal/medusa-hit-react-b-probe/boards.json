@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Isolated Unmatched board playback for Medusa HitReact B",
+  "gameInstallation": "staged only in historical private copy and restored after both captures",
+  "launcherClientRuns": 2,
+  "packagedWin64Verification": "pending",
+  "productionApproval": "pending",
+  "candidate": {
+    "status": "pass",
+    "clip": "/Game/PipelineCandidates/Medusa/H2Anim/AM_Medusa_HitReact.AM_Medusa_HitReact",
+    "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton",
+    "body": "/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.SK_Medusa_TabletopMetal",
+    "fps": 24,
+    "samples": 11,
+    "intervals": 10,
+    "durationSeconds": 0.4166666567325592,
+    "poseReadbackSamples": 81,
+    "fixedSourcePackages": 10,
+    "existingHitReactPackageSHA256": "b3256058f6e503eb47b02fc121c02ad9ad7c5b2e9f9c9c990153b4a769f3ba21",
+    "forceRootLock": true,
+    "enableRootMotion": false,
+    "hasGameplayContact": false,
+    "deltaFields": [
+      "translationUU",
+      "rotationDegrees",
+      "scaleDistance"
+    ],
+    "maxWorldAnchorDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxLocalRestHoldDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxLocalBowGripDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peakAnglesAndFrames": {
+      "spine": [
+        9.399734225093555,
+        3.0
+      ],
+      "head": [
+        8.36367186442823,
+        4.0
+      ]
+    },
+    "phase": "readback",
+    "gameplayMetadata": {
+      "properties": {
+        "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton",
+        "force_root_lock": true,
+        "enable_root_motion": false,
+        "rate_scale": 1.0,
+        "bone_compression_settings": "/ACLPlugin/ACLAnimBoneCompressionSettings.ACLAnimBoneCompressionSettings",
+        "curve_compression_settings": "/ACLPlugin/ACLAnimCurveCompressionSettings.ACLAnimCurveCompressionSettings"
+      },
+      "notifyNames": [],
+      "notifyTracks": [
+        "1"
+      ]
+    },
+    "originalGamePackageSHA256": "b3256058f6e503eb47b02fc121c02ad9ad7c5b2e9f9c9c990153b4a769f3ba21",
+    "candidateFbxSHA256": "345b2eddf8abeb7e29a47644ea0754f009f9d82e6a963b0462a8f01e26c9363e",
+    "canonicalTestObjectPath": "/Game/PipelineCandidates/Medusa/H2Anim/AM_Medusa_HitReact.AM_Medusa_HitReact",
+    "candidateCanonicalSlotPackageSHA256": "e662aa8b181e911ce0ea115226b46cb2e91c155436ae11b3c087c8823e34edf5"
+  },
+  "swapReceipt": {
+    "status": "pass",
+    "privateProject": "C:\\tmp\\tabletop-beowulf-two-boards-20261128\\Unmatched",
+    "restoredPrivateOriginalSHA256": "b3256058f6e503eb47b02fc121c02ad9ad7c5b2e9f9c9c990153b4a769f3ba21",
+    "mainOriginalSHA256": "b3256058f6e503eb47b02fc121c02ad9ad7c5b2e9f9c9c990153b4a769f3ba21",
+    "candidateCanonicalSlotPackageSHA256": "e662aa8b181e911ce0ea115226b46cb2e91c155436ae11b3c087c8823e34edf5",
+    "engineModuleSHA256": "578fb2d7a4a76fb59068a4de5338c4919aa9683b03fbd1014de99d5feb3b0030",
+    "arenaPackageSHA256": "8a2a7467e28db3729c923743dd2536e03c2f37b2124e21fe2aad22bbfc6512d7",
+    "protectedFiles": {
+      "Config/Heroes/S08HeroesV2.json": "37b69006e227c85d6ea15bc8803992b0c21aa297fb8309c903bafcd744c4156f",
+      "Content/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.uasset": "5e43307b71fe38e5a24e435d48e5c0dbf72cd116736df8cb7cb858b539a6fd80",
+      "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.uasset": "6868422645d274b0944908a8602b5b943bbf8b2af4c33373c28c99653aa67fff",
+      "Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base.uasset": "1829b5500023a19e68345f866544f75f6c443c90f4f5344f3c04f54d23516fe8"
+    },
+    "runs": [
+      {
+        "board": "marmoreal",
+        "exit": 0,
+        "runtimeSeconds": 63,
+        "candidateSHA256": "e662aa8b181e911ce0ea115226b46cb2e91c155436ae11b3c087c8823e34edf5"
+      },
+      {
+        "board": "sarpedon",
+        "exit": 0,
+        "runtimeSeconds": 68,
+        "candidateSHA256": "e662aa8b181e911ce0ea115226b46cb2e91c155436ae11b3c087c8823e34edf5"
+      }
+    ],
+    "restoration": "checked explicit rollback backup after the null-backup argument was rejected"
+  },
+  "boards": {
+    "marmoreal": {
+      "status": "pass",
+      "mode": "isolated uncooked -Bench",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchMarmoreal-TabletopMetalPilot.json",
+      "fixtureSHA256": "7d7f9169376cd37e963c038794516e82f74c5ea886d563a52db20ce66147c19f",
+      "exit": "exit=0 seconds=63",
+      "traceSHA256": "ad7e7e4672bcd460ef5ae01b8c99ad0bd14c6342b02d93be5de49ffef26ff5a9",
+      "commandSHA256": "f846a983ecc88b7dd0c4e0a6168859dbefa75e96aea3fcfd6fbab409c9e822b3",
+      "scene": "BENCH scene fixture=S08BenchMarmoreal-TabletopMetalPilot.json board=7x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "resolvedFigure": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+      "runtimePoses": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=0 t=0.000 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=3 t=0.125 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=4 t=0.167 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=6 t=0.250 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=10 t=0.417 len=0.417 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "3": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "4": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "6": [
+          872,
+          398,
+          175,
+          244
+        ],
+        "10": [
+          872,
+          398,
+          175,
+          244
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-HitReact-f00-1920x1080.png": "7be6798097f8a964182964fbaaf19aa5d1fab7b971ef10e27a7fa6a4b27d503e",
+        "bench-K2x1.6-HitReact-f00-1920x1080.png": "941c336b29593a4ef786b218b53f0dd6ad8583df5e63e74c21257b5886b2ca81",
+        "bench-K1-HitReact-f03-1920x1080.png": "a26b053d5587f9b125a4903e0945b839c6420c8f5c5a04fccb89d6cfc834925c",
+        "bench-K2x1.6-HitReact-f03-1920x1080.png": "54153d864a08e1ba2fa3e2eaa23cf7b296fb1a48cde40f50233903f7b7e1a8a0",
+        "bench-K1-HitReact-f04-1920x1080.png": "b191bcf21b0f0d8ebe58b230ab7bcca3a62568aaca9dfd2c13c1336b4cbb5ec8",
+        "bench-K2x1.6-HitReact-f04-1920x1080.png": "3e804845afe3bd130329688825e2da58db2669333b52bdf628dafb2bd5fe0480",
+        "bench-K1-HitReact-f06-1920x1080.png": "791f71b24388ffa50a7f5386a2c9eece77db40ad054408d09864542ef4ef4990",
+        "bench-K2x1.6-HitReact-f06-1920x1080.png": "d777cacfef70a7955c051f51ea485dfde6e0e26085ad2210d7a9f5c3a088939a",
+        "bench-K1-HitReact-f10-1920x1080.png": "cb424497373e08efadb2bb7019247b99947984f0b736ae8ffbb068bd0b69567b",
+        "bench-K2x1.6-HitReact-f10-1920x1080.png": "7b2130540f2b5307ce0e517dfefd4ec2ac739f65972af309cbfe3f2b9246c609"
+      },
+      "K2SharedCropLTRB": [
+        835,
+        369,
+        1084,
+        671
+      ],
+      "K2CropMeanLumaDifferenceFromFrame0": {
+        "0": 0.0,
+        "3": 3.1398574430171013,
+        "4": 2.7850474746668796,
+        "6": 2.0088300220750552,
+        "10": 0.6035931806696987
+      },
+      "reviewImage": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/marmoreal-hit-react-b.jpg",
+        "sha256": "f374ec3596294a990918ae951c93e9d2b2c0e263949c7eb8863580d465a6eda0"
+      }
+    },
+    "sarpedon": {
+      "status": "pass",
+      "mode": "isolated uncooked -Bench",
+      "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/pilot/fixtures/S08BenchSarpedon-TabletopMetalPilot.json",
+      "fixtureSHA256": "19151d490fdde2d59ba91b6eb09ee0809d386e38a52ffb16f3cc95fcd87ee9d6",
+      "exit": "exit=0 seconds=68",
+      "traceSHA256": "b4f7647f0738844bd5672d733bf07bd7180dd17af44e983cec746d3c67fafde5",
+      "commandSHA256": "1eed7b3e7ebc5d13b996304228000a993568fe6121311f4711b1aedeab8dfce5",
+      "scene": "BENCH scene fixture=S08BenchSarpedon-TabletopMetalPilot.json board=9x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "resolvedFigure": "ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+      "runtimePoses": [
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=0 t=0.000 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=3 t=0.125 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=4 t=0.167 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=6 t=0.250 len=0.417 rootDeltaUU=0.00",
+        "ARTPREVIEW clippose fighter=f-0-hero clip=HitReact frame=10 t=0.417 len=0.417 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K2FigureRectXYWH": {
+        "0": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "3": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "4": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "6": [
+          869,
+          395,
+          182,
+          249
+        ],
+        "10": [
+          869,
+          395,
+          182,
+          249
+        ]
+      },
+      "nativePngSHA256": {
+        "bench-K1-HitReact-f00-1920x1080.png": "4c69095f2ee3ed36cc9cb800c4a2bbf57410f0191353c120b82e0acfd6834efd",
+        "bench-K2x1.6-HitReact-f00-1920x1080.png": "9f9fb0cd365ffff1ce2e877d010ec600c7f8709799803163a1208c1f41c75935",
+        "bench-K1-HitReact-f03-1920x1080.png": "053edbe01a275de89e18f0521f5235782253ecc643dcfbdf894567fdff8faf28",
+        "bench-K2x1.6-HitReact-f03-1920x1080.png": "4d1412defc94a5fdcffd7d2277f52740b8f426a883b8a73453d889a6e35cb210",
+        "bench-K1-HitReact-f04-1920x1080.png": "d5011345811f984b8cc290d0eb96a943b17b1cab979cfe7511a1b7a593d61ec0",
+        "bench-K2x1.6-HitReact-f04-1920x1080.png": "e20e3ff897bf8d5030bdeba2114ee1fd6b25081083537b67f87f535e3a5929a1",
+        "bench-K1-HitReact-f06-1920x1080.png": "e313b3a07ab034f85340c3a74093607bce2daf84a3b9bb673da6e94b4c7d4500",
+        "bench-K2x1.6-HitReact-f06-1920x1080.png": "21f7e199d55e91e60c93819b7318102eafc74efbd62cefb9ff25a605d80efd1a",
+        "bench-K1-HitReact-f10-1920x1080.png": "29bd74d3da9679153b7cc6826989edcdfc589e0c1c360bf8d91570af11ce5d8e",
+        "bench-K2x1.6-HitReact-f10-1920x1080.png": "e1c11b4476226392b19ac2ce93b2046eaa70ed40be5bdea80c8f83f92273e7c6"
+      },
+      "K2SharedCropLTRB": [
+        832,
+        366,
+        1088,
+        673
+      ],
+      "K2CropMeanLumaDifferenceFromFrame0": {
+        "0": 0.0,
+        "3": 2.9906860749185666,
+        "4": 2.770536441368078,
+        "6": 2.044648310260586,
+        "10": 0.583825325732899
+      },
+      "reviewImage": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/sarpedon-hit-react-b.jpg",
+        "sha256": "9a643ac34d70c46b3c36dd429ff1b0a8747fa8a0a44b48d41b810588c451f5d4"
+      }
+    }
+  }
+}
