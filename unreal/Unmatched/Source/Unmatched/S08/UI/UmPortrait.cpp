@@ -40,8 +40,8 @@ const FUmCardMediaEntry* Find(FName Key) {
 }
 
 FString FallbackText(FName Key, const FString& Name, int32 SidekickNumber) {
-  // ВР-CP09 / ВР-07: a harpy is its number, never the "H" of Monogram("Harpies")
-  if (Key.ToString().EndsWith(TEXT("/harpies")) && SidekickNumber >= 1 && SidekickNumber <= 3) {
+  // Numbered sidekicks stay distinguishable when their shared portrait is unavailable.
+  if (SidekickNumber > 0 && IsSidekickKey(Key)) {
     return FString::FromInt(SidekickNumber);
   }
   return S09TurnHud::Monogram(Name);

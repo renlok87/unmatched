@@ -186,7 +186,7 @@ export class CardEffectExecutorService {
     attackerCard: Card | null,
     defenderCard: Card | null,
     combat: CombatContext,
-    outcome: { attackerWon: boolean; attackerDamage: number; defenderDamage: number },
+    outcome: { attackerWon: boolean; attackerDamage: number; defenderDamage: number; matchedCombatValues?: boolean },
     cancelled: { attacker: boolean; defender: boolean } = { attacker: false, defender: false },
   ): Promise<AfterCombatResult> {
     return this.runCombatQueue(state, this.createCombatQueue(
@@ -209,7 +209,7 @@ export class CardEffectExecutorService {
     defenderCard: Card | null,
     combat: CombatContext,
     cancelled = { attacker: false, defender: false },
-    outcome?: { attackerWon: boolean; attackerDamage: number; defenderDamage: number },
+    outcome?: { attackerWon: boolean; attackerDamage: number; defenderDamage: number; matchedCombatValues?: boolean },
   ): CombatEffectContinuation {
     // Defender first at every timing. Retain card order within each side, except
     // the established numeric modifier precedence during combat.
@@ -221,6 +221,7 @@ export class CardEffectExecutorService {
       // RULE-01: CANCEL_EFFECTS этой стороны не действует на неотменяемую карту соперника
       const opposingCard = isAttacker ? defenderCard : attackerCard;
       const opposingFighterId = isAttacker ? combat.targetFighterId : combat.attackerFighterId;
+      const effects = (card.effects ?? []).filter(e => e.timing === stage);
       const context: EffectContext = {
         ...this.combatSideContext(card, combat, role),
         ...(opposingCard ? {
@@ -231,11 +232,12 @@ export class CardEffectExecutorService {
           ? { opposingCardUncancellable: true } : {}),
         ...(outcome ? {
           wonCombat: isAttacker ? outcome.attackerWon : !outcome.attackerWon,
+          ...(outcome.matchedCombatValues && effects.some(effect => effect.when?.kind === 'MATCHED_COMBAT_VALUES') &&
+            { matchedCombatValues: true }),
           damageDealt: isAttacker ? outcome.defenderDamage : outcome.attackerDamage,
           damageTaken: isAttacker ? outcome.attackerDamage : outcome.defenderDamage,
         } : {}),
       };
-      const effects = (card.effects ?? []).filter(e => e.timing === stage);
       if (stage === 'DURING_COMBAT') {
         const order = (e: CardEffect): number => e.type === EffectType.SET_VALUE ? 0
           : [EffectType.MODIFY_VALUE, EffectType.MODIFY_ATTACK, EffectType.MODIFY_DEFENSE].includes(e.type) ? 1
@@ -517,12 +519,15 @@ export class CardEffectExecutorService {
 
     switch (effect.type) {
       // --- модификаторы значений (применяет вызывающая стадия) ---
-      case EffectType.SET_VALUE:
-        return { state, result: ok({ valueApplied: value }), setValue: value };
+      case EffectType.SET_VALUE: {
+        const replacement = effect.opposingCardValue === 'printed' ? context.opposingPrintedValue ?? 0 : value;
+        return { state, result: ok({ valueApplied: replacement }), setValue: replacement };
+      }
 
       case EffectType.BONUS_ATTACK: {
         const combat = state.metadata.combatInfo;
         if (!combat || !context.combat || !effect.bonusAttackName) return noTargets();
+        const attackValue = effect.opposingCardValue === 'printed' ? context.opposingPrintedValue ?? value : value;
         return {
           state: {
             ...state,
@@ -530,11 +535,11 @@ export class CardEffectExecutorService {
               ...state.metadata,
               combatInfo: {
                 ...combat,
-                followUpAttack: { name: effect.bonusAttackName, value, boost: context.card.boostValue },
+                followUpAttack: { name: effect.bonusAttackName, value: attackValue, boost: context.card.boostValue },
               },
             },
           },
-          result: ok({ valueApplied: value, message: effect.bonusAttackName }),
+          result: ok({ valueApplied: attackValue, message: effect.bonusAttackName }),
         };
       }
 
@@ -751,13 +756,15 @@ export class CardEffectExecutorService {
         const playerId = effect.target === EffectTarget.OPPONENT_PLAYER
           ? this.opponentPlayerId(state, context) : context.playerId;
         if (!playerId) return { state, result: ok({ valueApplied: 0 }) };
+        const count = effect.count ? await this.computeCount(state, effect, context) : value || 1;
+        if (count <= 0) return { state, result: ok({ valueApplied: 0 }) };
         // «You may draw N cards» (RULE-02): выбор «не добирать / добрать»
         if (effect.optional) {
           const pending = optionalDrawPending({
             id: `${effect.id}-p${state.metadata.pendingEffects?.length ?? 0}`,
             playerId: context.playerId,
-            count: value || 1,
-            text: effect.text ?? `You may draw ${value || 1} card(s)`,
+            count,
+            text: effect.text ?? `You may draw ${count} card(s)`,
             card: context.card,
             effectContext: context.combat ? context : undefined,
           });
@@ -770,8 +777,8 @@ export class CardEffectExecutorService {
           };
           return { state: next, result: ok({ message: `Ожидает выбора: ${pending.text}` }) };
         }
-        const next = await this.deckManagement.drawCards(state, playerId, value || 1);
-        return { state: next, result: ok({ targetIds: [playerId], valueApplied: value || 1 }) };
+        const next = await this.deckManagement.drawCards(state, playerId, count);
+        return { state: next, result: ok({ targetIds: [playerId], valueApplied: count }) };
       }
 
       case EffectType.DISCARD: {
@@ -806,6 +813,10 @@ export class CardEffectExecutorService {
         const count = value || 1;
         const hand = state.handZones[opponentId]?.cards ?? [];
         if (hand.length === 0) {
+          if (effect.drawOnDecline) {
+            const next = await this.deckManagement.drawCards(state, context.playerId, effect.drawOnDecline);
+            return { state: next, result: ok({ targetIds: [context.playerId], valueApplied: effect.drawOnDecline }) };
+          }
           // Пустая рука — легальный no-op (сбрасывать нечего)
           return {
             state,
@@ -817,6 +828,8 @@ export class CardEffectExecutorService {
           type: 'DISCARD_CARDS',
           playerId: opponentId,
           value: count,
+          ...(effect.optional && { optional: true }),
+          ...(effect.drawOnDecline && { declineDraw: { playerId: context.playerId, count: effect.drawOnDecline } }),
           text: effect.text,
         };
         const next: GameState = {
@@ -1171,7 +1184,7 @@ export class CardEffectExecutorService {
           fighterIds: candidates.map((f) => f.id),
           zoneFighterName: effect.zoneFighterName,
           restoreFullHealth: true,
-          optional: true,
+          optional: effect.optional ?? true,
           text,
         };
         const next: GameState = {
@@ -1406,8 +1419,10 @@ export class CardEffectExecutorService {
     when: EffectCondition,
     context: EffectContext,
   ): Promise<boolean> {
-    const conditionFighter = () => state.fighters.find(fighter => when.fighterName
-      ? fighter.ownerId === context.playerId && this.nameMatches(fighter.name, when.fighterName)
+    const name = when.fighterName;
+    const namedFighter = name?.trim().toLowerCase() === 'your fighter' ? undefined : name;
+    const conditionFighter = () => state.fighters.find(fighter => namedFighter
+      ? fighter.ownerId === context.playerId && this.nameMatches(fighter.name, namedFighter)
       : fighter.id === context.fighterId);
     switch (when.kind) {
       case 'BASKET_SYMBOL': {
@@ -1435,6 +1450,16 @@ export class CardEffectExecutorService {
       case 'PREDICTED_ATTACK_VALUE':
         return state.metadata.combatInfo?.predictedAttackValue !== undefined &&
           state.metadata.combatInfo.predictedAttackValue === context.opposingPrintedValue;
+      case 'THIRD_ACTION':
+        return context.playerId === state.currentTurnPlayerId && state.metadata.actionsTakenThisTurn === 3;
+      case 'LEFT_START_ZONE': {
+        const fighter = conditionFighter();
+        const start = fighter ? state.metadata.turnStartPositions?.[fighter.id] : undefined;
+        if (!fighter || !start || (start.x === fighter.position.x && start.y === fighter.position.y)) return false;
+        return !this.adjacencyService.isInSameZone(state, start, fighter.position);
+      }
+      case 'MATCHED_COMBAT_VALUES':
+        return context.matchedCombatValues === true && context.opposingPrintedValue !== undefined;
       case 'WON_COMBAT_THIS_TURN':
         return context.playerId === state.currentTurnPlayerId && (state.metadata.wonCombatThisTurn === true || context.wonCombat === true);
       case 'COMBAT_DAMAGE_THIS_TURN_AT_LEAST':

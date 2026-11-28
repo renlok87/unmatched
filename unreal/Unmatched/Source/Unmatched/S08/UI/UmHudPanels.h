@@ -55,6 +55,7 @@ UNMATCHED_API FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& Playe
 struct UNMATCHED_API FUmPanelsTick {
   /** The live match HUD is up (the result screen's board view included - the fallen heart stays on it). */
   bool bShow = false;
+  FString GameId;
   const FS09PlayerPanel* Own = nullptr;
   const FS09PlayerPanel* Opp = nullptr;
   const TArray<FS08BoardFighter>* Fighters = nullptr;
@@ -89,6 +90,7 @@ class UNMATCHED_API FUmPanels {
   TWeakObjectPtr<UUmHudOppHand> OppHand;
   UmHudPanel::FSideMemory OwnMemory;
   UmHudPanel::FSideMemory OppMemory;
+  FString GameId;
   bool bClassS = false;
   float PxPerSu = 1.0f;
   float OppHandWidthSu = 300.0f;

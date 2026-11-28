@@ -325,31 +325,28 @@ void FS09EventFeed::Reset() {
 // ---------------------------------------------------------------------------------------------------- DE-022
 
 FString FS09ActionTracker::OnApplied(int32 Seq, const FString& TurnPlayerId, int32 TurnCount, int32 ActionsRemaining,
-                                     const FString& ViewerId, double NowMs, FName SpentAs) {
+                                     const FString& ViewerId, double NowMs, FName SpentAs, int32 ActionsSpent) {
   const bool bWasOpponentTurn = bOpponentTurn;
   const FString Key = FString::Printf(TEXT("%s#%d"), *TurnPlayerId, TurnCount);
-  if (Key != TurnKey) {
-    // a new turn (or the first snapshot seen): every slot free, then the marks this snapshot already carries (a
-    // reconnect mid-turn sees 2 - actionsRemaining spent)
+  const bool bNewTurn = Key != TurnKey;
+  if (bNewTurn) {
     TurnKey = Key;
     TurnSlots = FSlots();
     SpentTypes.Reset();
     LastRemaining = -1;
-    if (ActionsRemaining >= 0) {
-      TurnSlots.Spent = FMath::Clamp(PerTurn - ActionsRemaining, 0, PerTurn);
-      TurnSlots.Slots = FMath::Max(PerTurn, TurnSlots.Spent + ActionsRemaining);
-      // a reconnect mid-turn: the earlier actions' types are not in the snapshot - the one it shows stands for them
-      SpentTypes.Init(SpentAs, TurnSlots.Spent);
-    }
-  } else if (ActionsRemaining >= 0 && LastRemaining >= 0 && ActionsRemaining != LastRemaining) {
-    if (ActionsRemaining < LastRemaining) {
-      TurnSlots.Spent += LastRemaining - ActionsRemaining;  // an action chosen (beginManeuver / attack / scheme)
-      while (SpentTypes.Num() < TurnSlots.Spent) SpentTypes.Add(SpentAs);
-    }
-    // a gained action (GAIN_ACTION, a hero ability) adds a slot; spent ones stay marked
-    TurnSlots.Slots = FMath::Max(PerTurn, TurnSlots.Spent + ActionsRemaining);
   }
-  if (ActionsRemaining >= 0) LastRemaining = ActionsRemaining;
+  if (ActionsRemaining >= 0) {
+    if (ActionsSpent >= 0) {
+      TurnSlots.Spent = ActionsSpent;
+    } else if (bNewTurn) {
+      TurnSlots.Spent = FMath::Clamp(PerTurn - ActionsRemaining, 0, PerTurn);
+    } else if (LastRemaining >= 0 && ActionsRemaining < LastRemaining) {
+      TurnSlots.Spent += LastRemaining - ActionsRemaining;
+    }
+    while (SpentTypes.Num() < TurnSlots.Spent) SpentTypes.Add(SpentAs);
+    TurnSlots.Slots = FMath::Max(PerTurn, TurnSlots.Spent + ActionsRemaining);
+    LastRemaining = ActionsRemaining;
+  }
   bOwnTurn = !ViewerId.IsEmpty() && TurnPlayerId == ViewerId;
   bOpponentTurn = !ViewerId.IsEmpty() && !TurnPlayerId.IsEmpty() && TurnPlayerId != ViewerId;
   if (bOpponentTurn && !bWasOpponentTurn) OpponentSinceMs = NowMs;

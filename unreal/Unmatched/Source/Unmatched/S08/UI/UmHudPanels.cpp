@@ -11,7 +11,7 @@
 namespace UmHudPanel {
 int32 SidekickNumber(const FString& Label) {
   // Z-1 (ВР-07): one number rule for the HUD badge, the base digit, the tag and the audio key - a label that ends in a
-  // number after a name carries it, and the number is S08HeroesV2::HarpyNumber's (the last digit, 1..3); a label
+  // number after a name carries it, and the number is S08HeroesV2::HarpyNumber's; a label
   // without one (Merlin) or of digits alone has no badge (0)
   const FString Trimmed = Label.TrimStartAndEnd();
   int32 Digits = 0;
@@ -173,6 +173,11 @@ void FUmPanels::Tick(const FUmPanelsTick& T) {
     if (UUmHudOppHand* H = OppHand.Get()) H->SetVisibility(Vis);
   }
   if (!bShown) return;
+  if (!T.GameId.IsEmpty() && T.GameId != GameId) {
+    OwnMemory = {};
+    OppMemory = {};
+    GameId = T.GameId;
+  }
   auto Fallen = [&T](const FString& Id) { return T.IsCrossed ? T.IsCrossed(Id) : false; };
   if (UUmHudPlayerPanel* L = Loc.Get()) {
     if (T.Own) {

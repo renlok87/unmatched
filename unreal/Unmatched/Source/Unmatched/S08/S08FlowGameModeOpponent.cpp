@@ -34,14 +34,13 @@ constexpr double GYoursCalloutMinMs = 1000.0;
 const FLinearColor GTrackerSlot(1.0f, 0.86f, 0.55f, 1.0f);
 constexpr float GTrackerSpentAlpha = 0.4f;
 
-int32 ActionsRemainingOf(const FS08Snapshot& Snapshot) {
+int32 TurnCounterOf(const FS08Snapshot& Snapshot, const TCHAR* Field) {
   const TSharedPtr<FJsonObject> Meta =
       Snapshot.Metadata.IsValid() && Snapshot.Metadata->Type == EJson::Object ? Snapshot.Metadata->AsObject() : nullptr;
   if (!Meta.IsValid()) return -1;
   int32 Actions = -1;
   bool bPresent = false;
-  return FS08Contracts::ReadIntLike(Meta.ToSharedRef(), TEXT("actionsRemaining"), Actions, bPresent) && bPresent ? Actions
-                                                                                                                : -1;
+  return FS08Contracts::ReadIntLike(Meta.ToSharedRef(), Field, Actions, bPresent) && bPresent ? Actions : -1;
 }
 }  // namespace
 
@@ -70,8 +69,9 @@ void AS08FlowGameMode::FeedOpponentView(const FS08Snapshot& Snapshot) {
   }
   // DE-022 (01 F-12): the tracker marks by actionsRemaining of the snapshot
   const FString TrackLine = ActionTracker.OnApplied(Snapshot.SequenceNumber, Snapshot.CurrentTurnPlayerId,
-                                                    Snapshot.TurnCount, ActionsRemainingOf(Snapshot), ViewerId, Now,
-                                                    S09OpponentView::SpentActionType(Snapshot));  // run I, AB-7
+                                                    Snapshot.TurnCount, TurnCounterOf(Snapshot, TEXT("actionsRemaining")),
+                                                    ViewerId, Now, S09OpponentView::SpentActionType(Snapshot),
+                                                    TurnCounterOf(Snapshot, TEXT("actionsTakenThisTurn")));
   if (!TrackLine.IsEmpty()) FS08Trace::Write(TrackLine);
   // MS-S-11: the indicator follows pendingManeuver.playerId; the opponent's draft itself never reaches this client
   const bool bPlanning = S09OpponentView::OpponentPlanning(Snapshot, ViewerId);

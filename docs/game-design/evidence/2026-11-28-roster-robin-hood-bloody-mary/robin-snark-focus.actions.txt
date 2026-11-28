@@ -1,0 +1,15 @@
+ROOM roster-two-robin-snark-focus Q2DRWK
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Robin Hood', True], ['Medusa', True]]}
+INITIAL [('f-0-hero', 'Robin Hood', 13), ('f-0-sk0', 'Outlaws', 1), ('f-0-sk1', 'Outlaws', 1), ('f-0-sk2', 'Outlaws', 1), ('f-0-sk3', 'Outlaws', 1)]
+{"code":"Q2DRWK","sequence":2,"fixture":{"positions":{"Robin Hood":{"x":3,"y":3},"Outlaws 1":{"x":1,"y":3},"Outlaws 2":{"x":6,"y":3},"Outlaws 3":{"x":2,"y":5},"Outlaws 4":{"x":1,"y":5},"Medusa":{"x":4,"y":3},"Harpies 1":{"x":6,"y":2},"Harpies 2":{"x":4,"y":5},"Harpies 3":{"x":5,"y":2}},"hands":{"Robin Hood":{"hand":["Snark","Snark","Ambush","Piercing Shot","Feint"]},"Medusa":{"hand":["Hiss and Slither","Snipe","Regroup","Second Shot","Feint"]}},"defeated":null}}
+Q2DRWK seq=2 seat=0 Robin Hood: Snark vs Medusa
+Q2DRWK seq=3 seat=1 no defense
+Q2DRWK seq=4 seat=0 Robin Hood moves M22 to M17
+COMBAT {"n": 1, "seq": 4, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [{"i": 0, "kind": "DRAW_CARD", "side": "ATTACKER", "text": "If your fighter is adjacent to the opposing fighter, draw 1 card.", "value": 1, "source": {"kind": "CARD", "name": "Snark", "cardId": "cmq7d7b9q00yrwi74y9blnwag::1", "catalogId": "cmq7d7b9q00yrwi74y9blnwag"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["cmq7d4b3z000ewi205ca0fphl"], "effectId": "cmq7d7b9q00yrwi74y9blnwag-after-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b9q00yrwi74y9blnwag::1", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK Q2DRWK 5 snark-adjacent [('Robin Hood', 13, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Medusa', 13, []), ('Harpies', 1, []), ('Harpies', 1, []), ('Harpies', 1, [])]
+Q2DRWK seq=5 seat=0 Robin Hood: Snark vs Medusa
+Q2DRWK seq=6 seat=1 no defense
+Q2DRWK seq=7 seat=0 decline Trick Shot
+COMBAT {"n": 2, "seq": 7, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [], "attackerCardId": "cmq7d7b9q00yrwi74y9blnwag::0", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK Q2DRWK 8 snark-ranged [('Robin Hood', 13, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Outlaws', 1, []), ('Medusa', 10, []), ('Harpies', 1, []), ('Harpies', 1, []), ('Harpies', 1, [])]
+FOCUS_PASS robin-snark Q2DRWK

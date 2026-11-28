@@ -659,12 +659,19 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.PickHave = Ui.PendingCardIds.Num();
       M.bConfirm = true;
       M.ConfirmWhy = Busy(M.PickHave == M.PickNeed ? FS09Reason() : Count(M.PickNeed, M.PickHave));
+    } else if (T == TEXT("PLACE") && H.bRestoreFullHealth && In.ReviveLabels.Num() > 1 && Ui.PendingFighterId.IsEmpty()) {
+      // Defeated fighters have no clickable figure on the board, and can share the same last cell.
+      M.View = EUmPendingView::Modal;
+      M.Body = EUmPendingBody::Options;
+      M.Text = Printed;
+      M.Options = In.ReviveLabels;
     } else if (T == TEXT("MOVE") || T == TEXT("PLACE")) {
       M.View = EUmPendingView::Compact;
       M.Compact = EUmPendingCompact::Board;
       M.Icon = FName(T == TEXT("MOVE") ? TEXT("state-pending-move") : TEXT("state-pending-place"));
       M.Text = In.MovePrompt.IsSet() ? UmHudStatus::LineText(In.MovePrompt, FS09TurnStatusInput()).ToString() : Printed;
       M.bStay = T == TEXT("MOVE") && In.bCanStay;
+      M.bBack = H.bRestoreFullHealth && In.ReviveLabels.Num() > 1 && !In.BusyWhy.IsSet();
       // 2026-10-15 playtest («Управляя штормом»): a destination was set, but only Enter sent it - the panel had no
       // «Подтвердить» (MOVE / PLACE now confirm like the target and space choices)
       M.bConfirm = true;

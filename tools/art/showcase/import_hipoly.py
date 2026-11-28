@@ -14,9 +14,13 @@ SOURCES = {
     "Achilles": "art/pipeline-candidates/ASSET-ACHILLES-001/20261013-h2-tripo/source/achilles-h2-tripo-b467cd91-tex8k-pbr-clean.glb",
     "Beowulf": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-tripo/source/beowulf-h2-tripo-ada45143-tex8k-pbr-clean.glb",
     "LittleRed": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/source/little-red-h2-tripo-d6fc3621-parts14-clean.glb",
+    "RobinHood": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/source/robin-hood-h2-tripo-9b24d073-parts16-clean.glb",
+    "BloodyMary": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/bloody-mary-h2-tripo-0f4d6979-parts16-clean.glb",
 }
 MATERIAL_OVERRIDES = {
     "LittleRed": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P1",
+    "RobinHood": "/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P1",
+    "BloodyMary": "/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P1",
 }
 
 

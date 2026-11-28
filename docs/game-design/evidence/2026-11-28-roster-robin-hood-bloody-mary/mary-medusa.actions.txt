@@ -1,0 +1,143 @@
+ROOM roster-two-mary-medusa CR3AG8
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Bloody Mary', True], ['Medusa', True]]}
+INITIAL [('f-0-hero', 'Bloody Mary', 16)]
+CR3AG8 seq=1 turn=1 seat=0 Bloody Mary: scheme Closer Than She Appears
+CHOICE 2 seat=0 kind=MOVE id=cmq7d7aoi007owi74qwz7d7qa-fullText-0-p0 optional=True options=[]
+CR3AG8 seq=2 turn=1 seat=0 MOVE
+CR3AG8 seq=3 turn=1 seat=0 begin maneuver
+CR3AG8 seq=4 turn=1 seat=0 Bloody Mary moves to M17
+CR3AG8 seq=5 turn=1 seat=0 begin maneuver
+CR3AG8 seq=6 turn=1 seat=0 Bloody Mary moves to M22
+CR3AG8 seq=7 turn=2 seat=1 Harpies: Dash vs Bloody Mary
+DEFENSE WINDOW 8 Dash 3 Bloody Mary
+CR3AG8 seq=8 turn=2 seat=0 Bloody Mary defends with Mirror Image
+CHOICE 10 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+CR3AG8 seq=10 turn=2 seat=1 MOVE
+COMBAT 11 3 3 0 False [('SET_VALUE', 3, 'APPLIED', 'Mirror Image'), ('MOVE', None, 'CHOICE', 'Dash')] [('Bloody Mary', 16), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CR3AG8 seq=11 turn=2 seat=1 Harpies: Snipe vs Bloody Mary
+CR3AG8 seq=11 turn=2 seat=1 Harpies: Snipe vs Bloody Mary
+DEFENSE WINDOW 12 Snipe 3 Bloody Mary
+CR3AG8 seq=12 turn=2 seat=0 Bloody Mary defends with Infinity Mirror
+CHOICE 14 seat=0 kind=MOVE id=cmq7d7aoe007iwi74drf7m061-after-0-p0 optional=False options=[]
+CR3AG8 seq=14 turn=2 seat=0 MOVE
+COMBAT 15 3 4 0 False [('MOVE', None, 'CHOICE', 'Infinity Mirror'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Bloody Mary', 16), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CR3AG8 seq=15 turn=3 seat=0 begin maneuver
+CR3AG8 seq=16 turn=3 seat=0 Bloody Mary moves to M30
+CR3AG8 seq=17 turn=3 seat=0 Bloody Mary: Bloody Requiem vs Medusa
+DEFENSE WINDOW 18 Bloody Requiem 3 Medusa
+CR3AG8 seq=18 turn=3 seat=1 Medusa defends with Hiss and Slither
+CHOICE 20 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7b4500riwi74bl62p4i9-after-0-19 optional=None options=[]
+CR3AG8 seq=20 turn=3 seat=0 DISCARD_CARDS
+COMBAT 21 3 4 0 False [('OPPONENT_DISCARD', 1, 'CHOICE', 'Hiss and Slither'), ('BONUS_ATTACK', 4, 'APPLIED', 'Bloody Requiem')] [('Bloody Mary', 16), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DEFENSE WINDOW 21 Bloody Reprise 4 Medusa
+CR3AG8 seq=21 turn=3 seat=1 Medusa defends with Dash
+CR3AG8 seq=23 turn=3 seat=1 MOVE
+COMBAT 24 4 3 1 False [('MOVE', None, 'CHOICE', 'Dash')] [('Bloody Mary', 16), ('Medusa', 15), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 24 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+CR3AG8 seq=24 turn=4 seat=1 TARGET_FIGHTER
+CR3AG8 seq=25 turn=4 seat=1 Medusa: Second Shot vs Bloody Mary
+DEFENSE WINDOW 26 Second Shot 3 Bloody Mary
+CR3AG8 seq=26 turn=4 seat=0 Bloody Mary defends with Evade
+CHOICE 28 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-27 optional=True options=[]
+CR3AG8 seq=28 turn=4 seat=1 BOOST_CHOICE
+COMBAT 29 6 3 3 False [('BOOST', None, 'CHOICE', 'Second Shot'), ('DRAW_CARD', 1, 'APPLIED', 'Evade')] [('Bloody Mary', 12), ('Medusa', 15), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CR3AG8 seq=29 turn=4 seat=1 begin maneuver
+CR3AG8 seq=30 turn=4 seat=1 draw without moving
+CR3AG8 seq=31 turn=5 seat=0 begin maneuver
+CR3AG8 seq=32 turn=5 seat=0 Bloody Mary moves to M29
+CR3AG8 seq=33 turn=5 seat=0 Bloody Mary: Bloody Requiem vs Harpies
+DEFENSE WINDOW 34 Bloody Requiem 3 Harpies
+CR3AG8 seq=34 turn=5 seat=1 no defense
+COMBAT 35 3 0 3 False [('BONUS_ATTACK', 0, 'APPLIED', 'Bloody Requiem')] [('Bloody Mary', 12), ('Medusa', 15), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=35 turn=6 seat=1 TARGET_FIGHTER
+CR3AG8 seq=36 turn=6 seat=1 Medusa: Gaze of Stone vs Bloody Mary
+DEFENSE WINDOW 37 Gaze of Stone 2 Bloody Mary
+CR3AG8 seq=37 turn=6 seat=0 Bloody Mary defends with Evade
+COMBAT 39 2 3 0 False [('DRAW_CARD', 1, 'APPLIED', 'Evade')] [('Bloody Mary', 11), ('Medusa', 15), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=39 turn=6 seat=1 begin maneuver
+CR3AG8 seq=40 turn=6 seat=1 draw without moving
+CR3AG8 seq=41 turn=7 seat=0 begin maneuver
+CR3AG8 seq=42 turn=7 seat=0 Bloody Mary moves to M31
+CR3AG8 seq=43 turn=7 seat=0 Bloody Mary: Broken Glass vs Harpies
+DEFENSE WINDOW 44 Broken Glass 3 Harpies
+CR3AG8 seq=44 turn=7 seat=1 no defense
+CHOICE 45 seat=0 kind=CHOOSE_ONE id=cmq7d7aoh007mwi74ffn37u9o-during-0-p0 optional=True options=[{'index': 0, 'label': 'Увеличить значение на 1'}, {'index': 1, 'label': 'Уменьшить значение на 1'}]
+OPTIONS_PICK 45 0 Увеличить значение на 1
+CR3AG8 seq=45 turn=7 seat=0 CHOOSE_ONE
+COMBAT 46 4 0 4 False [('CHOOSE_ONE', None, 'CHOICE', 'Broken Glass'), ('MODIFY_VALUE', 1, 'APPLIED', 'Broken Glass')] [('Bloody Mary', 11), ('Medusa', 15), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=46 turn=8 seat=1 TARGET_FIGHTER
+CR3AG8 seq=47 turn=8 seat=1 Medusa: Second Shot vs Bloody Mary
+DEFENSE WINDOW 48 Second Shot 3 Bloody Mary
+CR3AG8 seq=48 turn=8 seat=0 Bloody Mary defends with Broken Glass
+OPTIONS_PICK 50 0 Увеличить значение на 1
+CR3AG8 seq=50 turn=8 seat=0 CHOOSE_ONE
+COMBAT 51 3 4 0 False [('CHOOSE_ONE', None, 'CHOICE', 'Broken Glass'), ('MODIFY_VALUE', 1, 'APPLIED', 'Broken Glass'), ('BOOST', None, 'APPLIED', 'Second Shot')] [('Bloody Mary', 10), ('Medusa', 15), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=51 turn=8 seat=1 begin maneuver
+CR3AG8 seq=52 turn=8 seat=1 draw without moving
+CR3AG8 seq=53 turn=9 seat=0 begin maneuver
+CR3AG8 seq=54 turn=9 seat=0 Bloody Mary moves to M23
+CR3AG8 seq=55 turn=9 seat=0 Bloody Mary: Out Of The Mirror vs Medusa
+DEFENSE WINDOW 56 Out Of The Mirror 1 Medusa
+CR3AG8 seq=56 turn=9 seat=1 no defense
+COMBAT 57 3 0 3 False [('BOOST', 2, 'APPLIED', 'Out Of The Mirror')] [('Bloody Mary', 10), ('Medusa', 12), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=57 turn=9 seat=0 Bloody Mary: Jump Scare vs Medusa
+DEFENSE WINDOW 58 Jump Scare 3 Medusa
+CR3AG8 seq=58 turn=9 seat=1 no defense
+COMBAT 59 3 0 3 False [] [('Bloody Mary', 10), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=59 turn=10 seat=1 begin maneuver
+CR3AG8 seq=60 turn=10 seat=1 draw without moving
+CR3AG8 seq=61 turn=10 seat=1 begin maneuver
+CR3AG8 seq=62 turn=10 seat=1 draw without moving
+CR3AG8 seq=63 turn=11 seat=0 Bloody Mary: Trick of the Light vs Medusa
+DEFENSE WINDOW 64 Trick of the Light 2 Medusa
+CR3AG8 seq=64 turn=11 seat=1 no defense
+CHOICE 65 seat=0 kind=PLACE id=cmq7d7aoo007ywi74pj91t1lg-after-0-p0 optional=True options=[]
+CR3AG8 seq=65 turn=11 seat=0 PLACE
+COMBAT 66 2 0 2 False [('PLACE', None, 'CHOICE', 'Trick of the Light')] [('Bloody Mary', 10), ('Medusa', 7), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=66 turn=11 seat=0 Bloody Mary: Ghostly Touch vs Medusa
+CR3AG8 seq=66 turn=11 seat=0 Bloody Mary: Ghostly Touch vs Medusa
+DEFENSE WINDOW 67 Ghostly Touch 1 Medusa
+CR3AG8 seq=67 turn=11 seat=1 no defense
+COMBAT 68 1 0 1 False [('BOOST', None, 'APPLIED', 'Ghostly Touch')] [('Bloody Mary', 10), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=68 turn=12 seat=1 TARGET_FIGHTER
+CR3AG8 seq=69 turn=12 seat=1 Medusa: Dash vs Bloody Mary
+DEFENSE WINDOW 70 Dash 3 Bloody Mary
+CR3AG8 seq=70 turn=12 seat=0 no defense
+CR3AG8 seq=71 turn=12 seat=1 MOVE
+COMBAT 72 3 0 3 False [('MOVE', None, 'CHOICE', 'Dash')] [('Bloody Mary', 6), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=72 turn=12 seat=1 begin maneuver
+CR3AG8 seq=73 turn=12 seat=1 Medusa moves to M26
+CR3AG8 seq=74 turn=13 seat=0 begin maneuver
+CR3AG8 seq=75 turn=13 seat=0 draw without moving
+CR3AG8 seq=76 turn=13 seat=0 Bloody Mary: scheme Stolen Memories
+CHOICE 77 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7aob007cwi74h8n6s26w-fullText-0-s76-p0 optional=None options=[]
+REVEALED ['Hiss and Slither', 'Second Shot']
+CR3AG8 seq=77 turn=13 seat=0 REVEALED_CARD_CHOICE
+CHOICE 78 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7aob007cwi74h8n6s26w-fullText-0-s76-p0-reply optional=True options=[]
+REVEALED ['Hiss and Slither']
+CR3AG8 seq=78 turn=13 seat=1 REVEALED_CARD_CHOICE
+CR3AG8 seq=79 turn=14 seat=1 TARGET_FIGHTER
+CR3AG8 seq=80 turn=14 seat=1 Medusa: Second Shot vs Bloody Mary
+DEFENSE WINDOW 81 Second Shot 3 Bloody Mary
+CR3AG8 seq=81 turn=14 seat=0 no defense
+COMBAT 82 3 0 3 False [('BOOST', None, 'APPLIED', 'Second Shot')] [('Bloody Mary', 2), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=82 turn=14 seat=1 begin maneuver
+CR3AG8 seq=83 turn=14 seat=1 Harpies moves to M23
+CR3AG8 seq=84 turn=15 seat=0 begin maneuver
+CR3AG8 seq=85 turn=15 seat=0 draw without moving
+CR3AG8 seq=86 turn=15 seat=0 begin maneuver
+CR3AG8 seq=87 turn=15 seat=0 draw without moving
+CR3AG8 seq=88 turn=16 seat=1 TARGET_FIGHTER
+CR3AG8 seq=89 turn=16 seat=1 Medusa: Snipe vs Bloody Mary
+DEFENSE WINDOW 90 Snipe 3 Bloody Mary
+CR3AG8 seq=90 turn=16 seat=0 Bloody Mary defends with Mirror Image
+COMBAT 92 3 3 0 False [('SET_VALUE', 3, 'APPLIED', 'Mirror Image'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Bloody Mary', 1), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CR3AG8 seq=92 turn=16 seat=1 Medusa: scheme A Momentary Glance
+CHOICE 93 seat=1 kind=TARGET_FIGHTER id=cmq7d7b4200rcwi74qgawzf62-fullText-0-p0 optional=None options=[]
+CR3AG8 seq=93 turn=16 seat=1 TARGET_FIGHTER
+FINAL code=CR3AG8 status=FINISHED game=cmwzv4ne000izl44mcfamh8kb turn=16 seq=94 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Bloody Mary 0
+FINAL FIGHTER Medusa 6
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 1

@@ -416,6 +416,7 @@ export class GameActionExecutorService {
         lastActionAt: new Date(),
         lastActionBy: userId,
         actionsRemaining: ACTIONS_PER_TURN, // новый ход — 2 действия
+        actionsTakenThisTurn: undefined,
         pendingManeuver: undefined,
         pendingHandDiscard: undefined,
         turnStartPositions,
@@ -951,6 +952,18 @@ export class GameActionExecutorService {
         ),
       },
     };
+    if (pending.declineDraw) {
+      newState = await this.deckManagement.drawCards(newState, pending.declineDraw.playerId, pending.declineDraw.count);
+    }
+    if (pending.cardChoice === 'DISCARD_SELECTED_OR_DAMAGE') {
+      const card = pending.revealedCards?.[0];
+      const stillInHand = card && currentState.handZones[userId]?.cards.some(candidate => candidate.id === card.id);
+      if (stillInHand && pending.cardOwnerId === userId) {
+        const fighters = newState.fighters.map(fighter => fighter.ownerId === userId &&
+          [FighterType.HERO, FighterType.HUGE].includes(fighter.type) ? damageFighter(fighter, card.boostValue ?? 0) : fighter);
+        newState = await this.abilityRegistry.triggerNewDefeats(newState, { ...newState, fighters });
+      }
+    }
     newState = await this.drainAfterChoice(newState, context);
 
     return {
@@ -1735,11 +1748,24 @@ export class GameActionExecutorService {
         },
         discardPiles: { ...state.discardPiles, [ownerId]: discard.filter(candidate => candidate.id !== card.id) },
       };
-    } else if (choice === 'DISCARD_FROM_OPPONENT_HAND') {
-      if (!ownerHand.cards.some(card => card.id === cardIds[0]) || ownerId === userId) {
+    } else if (choice === 'DISCARD_FROM_OPPONENT_HAND' || choice === 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE' ||
+      choice === 'DISCARD_SELECTED_OR_DAMAGE') {
+      const card = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
+      if (!card || (ownerId === userId) !== (choice === 'DISCARD_SELECTED_OR_DAMAGE')) {
         return { success: false, error: 'Карта отсутствует в руке соперника', code: 'STATE_CHANGED' };
       }
-      next = await this.deckManagement.discardCard(state, ownerId, cardIds[0]);
+      if (choice === 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE') {
+        const reply: PendingEffect = {
+          id: `${pending.id}-reply`, type: 'REVEALED_CARD_CHOICE', cardChoice: 'DISCARD_SELECTED_OR_DAMAGE',
+          playerId: ownerId, cardOwnerId: ownerId, value: 1, revealedCards: [card], optional: true,
+          text: `Сбросьте выбранную карту или ваш герой получит ${card.boostValue ?? 0} урона`,
+        };
+        next = { ...state, metadata: {
+          ...state.metadata, pendingEffects: [pending, reply, ...(state.metadata.pendingEffects ?? []).slice(1)],
+        } };
+      } else {
+        next = await this.deckManagement.discardCard(state, ownerId, card.id);
+      }
     } else if (choice === 'DISCARD_OWN_AND_DAMAGE_HERO') {
       const card = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
       if (!card || ownerId !== userId) {
@@ -1959,14 +1985,21 @@ export class GameActionExecutorService {
     state = applyTerminalState(state);
     if (state.phase === GamePhase.GAME_OVER) return state;
     const remaining = getActionsRemaining(state) - 1;
+    const metadata = { ...state.metadata, actionsTakenThisTurn: this.nextActionCount(state) };
     if (remaining <= 0) {
       return this.advanceTurn(
-        { ...state, metadata: { ...state.metadata, actionsRemaining: 0 } },
+        { ...state, metadata: { ...metadata, actionsRemaining: 0 } },
         userId,
         /* incrementSeq */ false,
       );
     }
-    return { ...state, metadata: { ...state.metadata, actionsRemaining: remaining } };
+    return { ...state, metadata: { ...metadata, actionsRemaining: remaining } };
+  }
+
+  private nextActionCount(state: GameState): number | undefined {
+    const maryTurn = state.fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId &&
+      (fighter.heroSlug ?? fighter.heroId) === 'bloody-mary' && fighter.type === FighterType.HERO);
+    return maryTurn ? (state.metadata.actionsTakenThisTurn ?? 0) + 1 : undefined;
   }
 
   /**
@@ -2040,7 +2073,8 @@ export class GameActionExecutorService {
     }
     try {
       let next = await this.deckManagement.drawCards({ ...state, metadata: { ...state.metadata,
-        actionsRemaining: getActionsRemaining(state) - 1, maneuveredThisTurn: true } }, userId, 1);
+        actionsRemaining: getActionsRemaining(state) - 1, actionsTakenThisTurn: this.nextActionCount(state),
+        maneuveredThisTurn: true } }, userId, 1);
       next = { ...next, sequenceNumber: state.sequenceNumber + 1,
         metadata: { ...next.metadata, lastActionAt: new Date(), lastActionBy: userId,
           pendingManeuver: next.phase === GamePhase.GAME_OVER ? undefined :
@@ -2462,6 +2496,7 @@ export class GameActionExecutorService {
             // Атака тратит действие в момент объявления (НЕ consumeAction — ход
             // не завершаем, бой не разрешён). Остаток смотрит executeResolveCombat.
             actionsRemaining: Math.max(0, getActionsRemaining(currentState) - 1),
+            actionsTakenThisTurn: this.nextActionCount(currentState),
           },
         };
 
@@ -3034,7 +3069,8 @@ export class GameActionExecutorService {
           : savedAfter?.paused
             ? await this.cardEffectExecutor.resumeCombatEffects(workState)
             : await this.cardEffectExecutor.executeAfterCombatEffects(workState, attackerCard, defenderCard,
-                combatCtx, { attackerWon, attackerDamage, defenderDamage }, cancelled);
+                combatCtx, { attackerWon, attackerDamage, defenderDamage,
+                  ...(finalAttack === finalDefense && { matchedCombatValues: true }) }, cancelled);
         if (savedAfter?.paused) {
           after = { ...after, appliedEffects: [...savedAfter.appliedEffects, ...after.appliedEffects],
             manualEffects: [...savedAfter.manualEffects, ...after.manualEffects] };

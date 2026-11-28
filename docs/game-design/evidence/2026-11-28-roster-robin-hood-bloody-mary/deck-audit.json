@@ -1,0 +1,445 @@
+[
+  {
+    "name": "Robin Hood",
+    "health": 13,
+    "movement": 2,
+    "attackType": "range",
+    "ability": "After you attack, you may move your attacking fighter up to 2 spaces.",
+    "declaredHasSidekick": true,
+    "sourceSidekicks": [
+      "Outlaws",
+      "Outlaws",
+      "Outlaws",
+      "Outlaws"
+    ],
+    "sidekicks": [
+      {
+        "name": "Outlaws",
+        "health": 1,
+        "attackType": "melee"
+      },
+      {
+        "name": "Outlaws",
+        "health": 1,
+        "attackType": "melee"
+      },
+      {
+        "name": "Outlaws",
+        "health": 1,
+        "attackType": "melee"
+      },
+      {
+        "name": "Outlaws",
+        "health": 1,
+        "attackType": "melee"
+      }
+    ],
+    "copies": 30,
+    "definitions": 11,
+    "cards": [
+      {
+        "name": "A Hunter's Eye",
+        "copies": 3,
+        "banner": "Robin Hood",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": []
+      },
+      {
+        "name": "Ambush",
+        "copies": 2,
+        "banner": "Any",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BOOST",
+            "timing": "DURING_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Defenders of Sherwood",
+        "copies": 2,
+        "banner": "Any",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          },
+          {
+            "type": "RETURN_DEFEATED",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Disarming Shot",
+        "copies": 2,
+        "banner": "Robin Hood",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Feint",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "Highway Robbery",
+        "copies": 4,
+        "banner": "Outlaw",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          },
+          {
+            "type": "SET_OPPONENT_CARD_VALUE",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "Piercing Shot",
+        "copies": 2,
+        "banner": "Robin Hood",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Regroup",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "LOST_COMBAT"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "WON_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Snark",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "ADJACENT_TO_OPPONENT"
+          }
+        ]
+      },
+      {
+        "name": "Steal From the Rich",
+        "copies": 3,
+        "banner": "Robin Hood",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          },
+          {
+            "type": "OPPONENT_DISCARD",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Wily Fighting",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "ENEMIES_ADJACENT_TO_SELF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Bloody Mary",
+    "health": 16,
+    "movement": 3,
+    "attackType": "melee",
+    "ability": "At the start of your turn, if you have exactly 3 cards in hand, gain 1 action.",
+    "declaredHasSidekick": false,
+    "sourceSidekicks": [
+      "Patroclus"
+    ],
+    "sidekicks": [],
+    "copies": 30,
+    "definitions": 13,
+    "cards": [
+      {
+        "name": "Bloody Requiem",
+        "copies": 3,
+        "banner": "Bloody Mary",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BONUS_ATTACK",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Broken Glass",
+        "copies": 3,
+        "banner": "Bloody Mary",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "DURING_COMBAT"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "MATCHED_COMBAT_VALUES"
+          },
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPOSING_FIGHTER",
+            "when": "MATCHED_COMBAT_VALUES"
+          }
+        ]
+      },
+      {
+        "name": "Closer Than She Appears",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "SELF"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          },
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Evade",
+        "copies": 3,
+        "banner": "Bloody Mary",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Feint",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "Ghostly Touch",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BOOST",
+            "timing": "DURING_COMBAT"
+          },
+          {
+            "type": "HEAL",
+            "timing": "AFTER_COMBAT",
+            "target": "SELF",
+            "when": "THIRD_ACTION"
+          }
+        ]
+      },
+      {
+        "name": "Infinity Mirror",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "COMBAT_FIGHTER"
+          }
+        ]
+      },
+      {
+        "name": "Jump Scare",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_VALUE",
+            "timing": "DURING_COMBAT",
+            "when": "LEFT_START_ZONE"
+          }
+        ]
+      },
+      {
+        "name": "Mirror Image",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_VALUE",
+            "timing": "DURING_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Out Of The Mirror",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BOOST",
+            "timing": "DURING_COMBAT"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "THIRD_ACTION"
+          }
+        ]
+      },
+      {
+        "name": "Speak Three Times",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_VALUE",
+            "timing": "DURING_COMBAT",
+            "when": "THIRD_ACTION"
+          }
+        ]
+      },
+      {
+        "name": "Stolen Memories",
+        "copies": 2,
+        "banner": "Bloody Mary",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "REVEALED_CARD_CHOICE",
+            "timing": "AFTER_COMBAT",
+            "cardChoice": "CHOOSE_OPPONENT_DISCARD_OR_DAMAGE"
+          }
+        ]
+      },
+      {
+        "name": "Trick of the Light",
+        "copies": 3,
+        "banner": "Bloody Mary",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "PLACE",
+            "timing": "AFTER_COMBAT",
+            "target": "NAMED_FIGHTER"
+          }
+        ]
+      }
+    ]
+  }
+]

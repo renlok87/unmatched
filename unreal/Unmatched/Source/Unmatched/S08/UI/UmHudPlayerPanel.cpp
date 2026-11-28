@@ -527,7 +527,7 @@ UWidget* UUmHudPlayerPanel::MakeMiniPortrait(const FUmSidekickView& S) {
   Spec.Key = S.Key;
   Spec.Name = S.Name;
   Spec.Number = S.Number;
-  Spec.ShowSu = bTable && !Model.bClassS ? UmHudPanel::SidekickTableSu : UmHudPanel::SidekickSu;  // slice 13
+  Spec.ShowSu = bTable && !Model.bClassS && Model.Sidekicks.Num() <= 3 ? UmHudPanel::SidekickTableSu : UmHudPanel::SidekickSu;
   Spec.PxPerSu = Model.PxPerSu;
   Spec.State = S.bFallen ? EUmPortraitState::Fallen : EUmPortraitState::Avatar;
   Spec.bLegacy = Portrait ? Portrait->IsPortraitLegacy() : !S08ArtLook::PortraitAvatars();
@@ -563,6 +563,7 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
   if (!Model.bClassS) {
     // ---- L: the row (CX-09): numbered (the harpies, ВР-72) 64 su apart; a named one (Merlin) with its name ----
     const int32 N = Model.Sidekicks.Num();
+    const bool bCompactGroup = N > 3;
     for (int32 I = 0; I < N; ++I) {
       const FUmSidekickView& S = Model.Sidekicks[I];
       UOverlay* Item = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass());
@@ -571,7 +572,7 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
       if (S.Number > 0 || (bTable && !Model.bClassS)) {
         // slice 13 (blind review s12: the harpy tokens ~30 px, «1/1» on the bottom rim): the table card draws them
         // 40 su with the HP beside the token
-        const bool bSide = bTable && !Model.bClassS;
+        const bool bSide = bTable && !bCompactGroup;
         const float Su = bSide ? UmHudPanel::SidekickTableSu : UmHudPanel::SidekickSu;
         UPanelWidget* Column = bSide ? static_cast<UPanelWidget*>(WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass()))
                                      : static_cast<UPanelWidget*>(WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass()));
@@ -598,6 +599,7 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
         }
         Column->AddChild(StackBox);
         UTextBlock* Hp = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
+        if (bCompactGroup) Hp->SetJustification(ETextJustify::Center);
         Hp->SetFont(Theme.Font(TEXT("type.tag")));
         Hp->SetColorAndOpacity(FSlateColor(Theme.Color(TEXT("text.primary"))));
         // slice 16 (blind review s15: «7/7 without a name» - a regression of slice 15): a named sidekick reads
@@ -620,13 +622,14 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
             if (UOverlaySlot* H = Item->AddChildToOverlay(Heart)) {
               H->SetHorizontalAlignment(HAlign_Left);
               H->SetVerticalAlignment(VAlign_Top);
-              H->SetPadding(FMargin(Su + 2.0f, 4.0f, 0.0f, 0.0f));
+            H->SetPadding(FMargin(bCompactGroup ? 24.0f : Su + 2.0f, 4.0f, 0.0f, 0.0f));
             }
           }
         }
         // the items 64 su apart; the last one only as wide as its content (the row's edge, PANEL-OPP right 212)
         USizeBox* Cell = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
-        Cell->SetWidthOverride(I + 1 < N ? UmHudPanel::SidekickStepSu : Su + (bSide ? (bNamed ? 120.0f : 30.0f) : 3.0f));
+        const float LastWidth = Su + (bSide ? (bNamed ? 120.0f : 30.0f) : 3.0f);
+        Cell->SetWidthOverride(bCompactGroup ? 50.0f : (I + 1 < N ? UmHudPanel::SidekickStepSu : LastWidth));
         Cell->SetContent(Item);
         if (UHorizontalBoxSlot* C = SidekickRow->AddChildToHorizontalBox(Cell)) C->SetVerticalAlignment(VAlign_Top);
       } else {

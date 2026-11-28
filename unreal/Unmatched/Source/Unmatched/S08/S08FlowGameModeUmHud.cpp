@@ -1394,6 +1394,7 @@ void AS08FlowGameMode::TickUmPanels() {
   // with the live match HUD; the result screen keeps them only in its board view (TickTurnHud's rule)
   const int64 Now = static_cast<int64>(NowMs());
   T.bShow = Hud.bValid && (!IsResultScreenShown() || ResultView.BoardBarAlpha(Now) > 0.0f);
+  if (Flow.IsValid()) T.GameId = Flow->GetRoom().GameId;
   T.Own = Hud.ViewerPanel();
   T.Opp = Hud.OpponentPanel();
   T.Fighters = &HudFighters();
@@ -2249,6 +2250,18 @@ void AS08FlowGameMode::BuildUmPending() {
       C.OnOption = [Answer](const FS09HudPressOutcome& O, int32 Index) {
         Answer(O, [Index](AS08FlowGameMode& S) {
           FString Reason;
+          if (S.CommandUi.IsPendingMovePlace() && S.CommandUi.PendingChoice.bRestoreFullHealth) {
+            TArray<FString> Legal;
+            S.CommandUi.PendingLegalFighters(S.Fighters, Legal);
+            if (Legal.Num() > 1 && Legal.IsValidIndex(Index) && S.CommandUi.PendingFighterId.IsEmpty() &&
+                S.CommandUi.SelectPendingFighter(Legal[Index], S.EffectiveSnapshot(), S.Fighters, Reason)) {
+              S.CommandUi.PendingCells = S.CommandUi.ComputePendingCells(S.EffectiveSnapshot(), S.BoardModel, S.Fighters);
+              if (S.BoardActor) S.BoardActor->SetSelectedFighter(Legal[Index], S.CommandUi.PendingCells);
+              FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING revive fighter=%s"), *Legal[Index]));
+              S.RefreshHud();
+            }
+            return;
+          }
           const bool bOk = S.CommandUi.SelectPendingOption(Index, Reason);
           FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING option=%d ok=%d"), Index, bOk ? 1 : 0));
           if (!bOk) {
@@ -2333,8 +2346,14 @@ bool AS08FlowGameMode::UmPendingEscape() {
   }
   const UUmHudPending* P = UmHud->Pending.Get();
   if (P->GetModel().bBack) {
-    // CHOOSE_ONE: the picked option goes (the command did not leave: no busy state, ВР-VS4-07)
-    CommandUi.PendingOptionIndex = -1;
+    if (CommandUi.IsPendingMovePlace() && CommandUi.PendingChoice.bRestoreFullHealth) {
+      CommandUi.PendingFighterId.Reset();
+      CommandUi.bPendingCellSet = false;
+      CommandUi.PendingCells.Reset();
+      if (BoardActor) BoardActor->SetSelectedFighter(FString(), CommandUi.PendingCells);
+    } else {
+      CommandUi.PendingOptionIndex = -1;
+    }
     FS08Trace::Write(FString::Printf(TEXT("HUD-PENDING back id=%s"), *CommandUi.PendingChoice.Id));
     RefreshHud();
     return true;
@@ -2429,6 +2448,14 @@ void AS08FlowGameMode::RefreshUmPending() {
     if (Move.bValid) {
       In.MovePrompt = Move.Prompt;
       In.bCanStay = Move.bCanStay;
+    }
+    if (CommandUi.IsPendingMovePlace() && CommandUi.PendingChoice.bRestoreFullHealth) {
+      TArray<FString> Legal;
+      CommandUi.PendingLegalFighters(Fighters, Legal);
+      for (const FString& Id : Legal) {
+        const FS08BoardFighter* Fighter = FindFighter(Id);
+        In.ReviveLabels.Add(Fighter ? UmWorldLayer::DisplayName(*Fighter).ToString() : Id);
+      }
     }
     TArray<FString> Pool;
     int32 Need = 0;
