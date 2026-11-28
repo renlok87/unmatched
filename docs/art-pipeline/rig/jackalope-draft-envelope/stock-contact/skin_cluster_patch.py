@@ -134,10 +134,10 @@ def set_array(node, new_values):
     node.raw=node.raw[:1]+struct.pack("<III",len(new_values),1,len(encoded))+encoded
 
 
-def rewrite(src, out, changed, names, original, replacement):
+def rewrite(src, out, changed, names, original, replacement, *, geo_name=b"JackalopeBody"):
     start,root,end=load(src)
     assert serialize(start,root,end)==src.read_bytes(), "unmodified structural roundtrip must be bit-identical"
-    clusters=skin_clusters(root,b"JackalopeBody")
+    clusters=skin_clusters(root,geo_name)
     for n,name in enumerate(names):
         cluster=clusters[name]
         idx,ids=get_array(cluster,b"Indexes","<i4")
