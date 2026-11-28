@@ -99,7 +99,21 @@
                 "FAIL": 2
               }
             }
-          }
+          },
+          "rig_pilot": {
+            "rig_family": "UM_QUADRUPED_18_v1",
+            "bone_count": 18,
+            "status": "kinematics_pass",
+            "report": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/rig-probe.json",
+            "files": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/manifest-sha256.json",
+            "local_fbx": {
+              "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/SK_Wolf_1bRigProbe.fbx",
+              "sha256": "c8374460517837adf2ff677b4dd014509e383b1b5430835f46ae8857fa80235e"
+            },
+            "production_eligible": false,
+            "limitation": "Four paw contacts and tail clearance validated in the draft; front ImageGen generation limit reached and full pose footprint pending."
+          },
+          "production_gate": "front_generation_limit_reached_and_rig_contract_v3_pending"
         }
       }
     },
