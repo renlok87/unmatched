@@ -1,0 +1,81 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r2",
+  "date": "2026-11-28",
+  "previous_card": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+      "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4",
+    "files": [
+      "kakodaemon-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Маска, два рога, руки и просветы у локтей читаются в миниатюре. Широкий S-образный завиток непрерывно входит в ребро подставки. Крайний палец кисти слева частично перекрывает завиток и теряет просвет на 96×128.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается; фиксированное значение concept-sheet.md §11.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Лицо, сегменты рогов и кисти объёмны, сатиновый блик удерживает форму. Плечи и длинный завиток проще по нюансам рельефа, чем у Медузы.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Холодное сатиновое серебро, серые углубления и светлые кромки согласуются со всеми тремя свотчами. Все якоря заявки есть.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "fix": "Move the inward fingertips slightly toward image left until a narrow dark gap separates them from the upper curl at 96 × 128.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_front_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Пограничный pass по делегированию. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}

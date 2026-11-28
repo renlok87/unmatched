@@ -1,0 +1,93 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r2",
+  "date": "2026-11-28",
+  "previous_card": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+      "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4",
+    "files": [
+      "kakodaemon-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Два рога, лицо, оба локтевых просвета и широкий завиток читаются на 96×128. Указательный палец кисти слева перекрывает край корпуса. Завиток широко примыкает к прямому ребру подставки.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается; фиксированное значение concept-sheet.md §11.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Рёбра рогов и плоскости лица и плеч вылеплены уверенно. Пальцы и нижний завиток имеют более мягкие переходы, чем Медуза.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Холодное сатиновое серебро, рельефные тени и кромочные блики согласуются со свотчами. Цельная опора, маска, руки и рога сохранены.",
+      "frames": [
+        "kakodaemon-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-front.png",
+      "fix": "Turn the inward wrist outward enough to clear the index fingertip from the torso at 96 by 128, retaining both elbow gaps.",
+      "tool": "Codex ImageGen 1a"
+    },
+    {
+      "item": "Q",
+      "frame": "kakodaemon-front.png",
+      "fix": "Sharpen selected finger knuckles and inner curl relief under diffuse light while preserving broad satin silver highlights.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "P",
+      "frame": "kakodaemon-front.png",
+      "note": "Низ подставки на 84,1% высоты кадра при номинальных 93%. Автоматическая проверка кадрирования даёт PASS."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_front_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Пограничный pass по делегированию. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}

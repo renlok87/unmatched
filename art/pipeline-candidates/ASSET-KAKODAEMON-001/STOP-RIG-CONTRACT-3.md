@@ -2,7 +2,7 @@
 
 ## Анатомия и якоря
 
-У Pandora два одинаковых помощника Kakodaemon. Меш общий. У духа две руки, рогатая маска и массивная опорная дуга без ног. Нижний конец дуги соединён с подставкой. [Выбранный фронт](../../imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png) · [Реестр серии](../../../docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json).
+У Pandora два одинаковых помощника Kakodaemon. Меш общий. У духа две руки, рогатая маска и массивная опорная дуга без ног. Нижний конец дуги соединён с подставкой. [Принятый фронт G4](../../imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png) · [Приёмка 1a](evidence/acceptance-concept/20261128-tabletop-front-r2/final.json) · [Реестр серии](../../../docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json).
 
 ## Совместимость с текущим ригом
 

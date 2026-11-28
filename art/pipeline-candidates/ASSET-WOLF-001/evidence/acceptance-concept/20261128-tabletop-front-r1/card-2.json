@@ -1,0 +1,81 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WOLF-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "previous_card": null,
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+      "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wolf-codex/checks/design-front-g3",
+    "files": [
+      "wolf-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wolf-codex/checks/design-front-g3/checks-report.json",
+    "art/imagegen/concept-wolf-codex/generation-records.json",
+    "art/imagegen/concept-wolf-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wolf-codex/checks/design-front-g3/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Уши, морда, широкая грива и просвет между передними лапами читаются при 96×128. На полном кадре видны четыре опоры в одной горизонтали. В миниатюре пальцы передней и задней лап сливаются попарно.",
+      "frames": [
+        "wolf-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается; фиксированное значение concept-sheet.md §11.",
+      "frames": [
+        "wolf-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Металл, морда, уши, когти и крупный рельеф гривы хорошо вылеплены. Переход от прядей к мелкой фактуре груди равномернее детализации Медузы.",
+      "frames": [
+        "wolf-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Тёпло-нейтральное сатиновое серебро согласуется с #B7B6B3. Видны поднятые уши, морда, грива, четыре лапы и непрерывный низкий хвост в габарите подставки.",
+      "frames": [
+        "wolf-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "wolf-front.png",
+      "fix": "Increase the visible gap between each forepaw and hind paw at toe level while retaining all four soles on the same horizontal pedestal edge.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_front_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (серия металлических фигур 2026-11-27)",
+  "status_note": "Пограничный pass по делегированию. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}
