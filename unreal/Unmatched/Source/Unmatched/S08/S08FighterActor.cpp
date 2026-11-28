@@ -268,14 +268,14 @@ void AS08FighterActor::ApplyFighter(const FS08BoardFighter& InFighter,
                                     bool bArtPreview, bool bTopologyBoard) {
   // Wave 5c-B / DE-019: a v2 figure that was alive plays its death on the spot - DeathSettle, the still and the
   // dissolve (01 F-09) - before the usual hide; the defeated fighter's cell (X = -1) is not used.
-  const bool bWasAlive = bHasApplied && Fighter.IsAlive();
+  const bool bWasOnBoard = bHasApplied && Fighter.IsAlive();
   bHasApplied = true;
   Fighter = InFighter;
   // MS-T-16: a move keeps playing while the snapshot keeps the fighter on its destination; a new cell or a death jumps
   // it to its final pose first (CUE-007 on_new_event = jump_to_final).
   if (bMoving && !(Fighter.IsAlive() && CellCenter.Equals(LogicalCenter, 1.0))) FinishMove();
   LogicalCenter = CellCenter;
-  if (bHeroV2Visual && !Fighter.IsAlive() && (bWasAlive || bDeathHold)) {
+  if (bHeroV2Visual && Fighter.Health <= 0 && (bWasOnBoard || bDeathHold)) {
     if (!bDeathHold && !bDeathDone) BeginHeroDeath();
     if (bDeathHold) return;
   }

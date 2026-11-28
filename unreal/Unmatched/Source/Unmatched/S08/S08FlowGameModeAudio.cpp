@@ -338,6 +338,11 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
       }
       FS08Trace::Write(FString::Printf(TEXT("VO subtitle line=%s until=%lld"), *D.LineId,
                                        static_cast<long long>(SubtitleUntilMs)));
+    } else if (SubtitleUntilMs > 0) {
+      SubtitleBox->SetVisibility(EVisibility::Collapsed);
+      UmHudHideSubtitle();
+      SubtitleUntilMs = 0;
+      FS08Trace::Write(FString::Printf(TEXT("VO subtitle clear line=%s"), *D.LineId));
     }
   }
 }

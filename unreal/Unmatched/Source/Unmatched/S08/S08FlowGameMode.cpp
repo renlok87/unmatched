@@ -1619,7 +1619,8 @@ void AS08FlowGameMode::NoteBoardDeaths(const TArray<FS08BoardFighter>& BoardView
   // figure actor plays its own death; here the schedule is traced and the hero's gone time feeds the result gate.
   TArray<FString> Lines;
   for (const FS08BoardFighter& F : BoardView) {
-    const bool bAlive = F.IsAlive();
+    // Vanish takes a living fighter off the board without changing its health.
+    const bool bAlive = F.Health > 0;
     const bool* Was = BoardAliveById.Find(F.Id);
     if (Was && !*Was && bAlive) AudioOnRevive(F.Id);  // AU-S5: a harpy returns
     if (Was && *Was && !bAlive && !DeathStage.IsStaged(F.Id)) {

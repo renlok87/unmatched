@@ -216,7 +216,7 @@
 | DRACULA-ALLY-DOWN-01 | Rest now, sister. | Отдохни, сестра. | [private grief] |
 | DRACULA-ALLY-DOWN-02 | I shall remember this. | Я это запомню. | [restrained grief] |
 | DRACULA-ENEMY-DOWN-01 | One heartbeat fewer. | Одним сердцебиением меньше. | [quiet satisfaction] |
-| DRACULA-ENEMY-DOWN-02 | Your watch is ended. | Твой дозор окончен. | [formal dismissal] |
+| DRACULA-ENEMY-DOWN-02 | Your watch has ended. | Твой дозор окончен. | [formal dismissal] |
 | DRACULA-CARD-BEASTFORM-01 | Let it out! | Выпущу зверя! | [rough, explosive] |
 | DRACULA-CARD-BEASTFORM-02 | The beast is awake. | Зверь пробудился. | [barely contained] |
 | DRACULA-CARD-BIDDING-01 | Consider it my invitation. | Считай это приглашением. | [deliberate emphasis] |
@@ -271,7 +271,7 @@
 | INVISIBLEMAN-CARD-INTO-THIN-AIR-01 | Follow the sound. | Иди на звук. | [mischievous] |
 | INVISIBLEMAN-CARD-EMERGE-FROM-MIST-01 | You missed a spot! | Пропустил одно место! | [sudden, sharp] |
 | INVISIBLEMAN-CARD-EMERGE-FROM-MIST-02 | Right behind the fog. | Прямо за туманом. | [quick delight] |
-| INVISIBLEMAN-SCHEME-01 | A minor adjustment. | Небольшая поправка. | [thoughtful] |
+| INVISIBLEMAN-SCHEME-01 | The minor adjustment. | Небольшая поправка. | [matter-of-fact] |
 | INVISIBLEMAN-SCHEME-02 | Let me check something. | Дай кое-что проверить. | [absorbed] |
 | INVISIBLEMAN-SCHEME-03 | Conditions look favorable. | Условия благоприятные. | [clinical approval] |
 | INVISIBLEMAN-IDLE-01 | I can hear the clock. | Я слышу, как тикают часы. | [restless] |

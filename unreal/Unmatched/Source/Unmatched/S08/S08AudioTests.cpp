@@ -40,7 +40,27 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   }
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
-  TestEqual("101 VO lines (04-vo-script)", S08AudioBank::VoLines().Num(), 101);
+  const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
+  TestEqual("181 imported VO lines", VoiceLines.Num(), 181);
+  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN")}) {
+    const bool bInvisibleMan = FCString::Strcmp(Fighter, TEXT("INVISIBLEMAN")) == 0;
+    int32 FighterLines = 0;
+    int32 Efforts = 0;
+    TSet<FString> Paths;
+    for (const FS08VoLine& Line : VoiceLines) {
+      if (Line.Fighter != Fighter) continue;
+      ++FighterLines;
+      if (Line.En.IsEmpty()) ++Efforts;
+      TestEqual(Line.Id + TEXT(" bilingual subtitle presence"), Line.Ru.IsEmpty(), Line.En.IsEmpty());
+      const FString BankKey = FString::Printf(TEXT("VO-%s-%s"), Fighter, *Line.Event);
+      const TArray<FString>* Assets = S08AudioBank::Find(BankKey);
+      TestTrue(Line.Id + TEXT(" is in its event bank"), Assets && Assets->Contains(Line.Path));
+      Paths.Add(Line.Path);
+    }
+    TestEqual(FString(Fighter) + TEXT(" recorded line count"), FighterLines, bInvisibleMan ? 42 : 38);
+    TestEqual(FString(Fighter) + TEXT(" one sound wave per line"), Paths.Num(), FighterLines);
+    TestEqual(FString(Fighter) + TEXT(" recorded efforts without subtitles"), Efforts, bInvisibleMan ? 4 : 0);
+  }
   const FS08VoLine* L = S08AudioBank::FindVoLine(TEXT("ARTHUR-ATTACK-02"));
   TestTrue("a line with EN and RU", L && L->En == TEXT("For Camelot!") && !L->Ru.IsEmpty());
   const FS08VoLine* Effort = S08AudioBank::FindVoLine(TEXT("MEDUSA-HURT-01"));
