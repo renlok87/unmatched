@@ -1,0 +1,142 @@
+{
+  "asset_id": "ASSET-THE-JABBERWOCK-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-THE-JABBERWOCK-001_draft-glb",
+    "primary_role": "draft-glb",
+    "primary_source": "tripo-7281b69a-draft",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-28T14:39:11+00:00",
+  "exports": [],
+  "generation_requests": [],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "generation-request",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-7281b69a-draft": {
+      "evidence": [],
+      "files": [
+        {
+          "bytes": 47838528,
+          "hash_check": "matches_evidence",
+          "origin": "Tripo Studio geometry-only GLB download",
+          "path": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/source/the-jabberwock-draft-tripo-7281b69a.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "b56b835d42309e5753c4655b5376d77e92c8d82faf60450c1d2b2f39141bd324",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1993244
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1993244
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+          "present": true,
+          "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30
+      },
+      "registered_at": "2026-11-28T14:39:12+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-THE-JABBERWOCK-001",
+        "date": "2026-11-28",
+        "files": [
+          {
+            "expected_bytes": 47838528,
+            "expected_sha256": "b56b835d42309e5753c4655b5376d77e92c8d82faf60450c1d2b2f39141bd324",
+            "in_git": false,
+            "origin": "Tripo Studio geometry-only GLB download",
+            "path": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/source/the-jabberwock-draft-tripo-7281b69a.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "input_manifest": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/jabberwock-request.json",
+          "mode": "single-image",
+          "views": {
+            "front": {
+              "bytes": 1940914,
+              "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+              "pixels": [
+                1086,
+                1448
+              ],
+              "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692"
+            }
+          }
+        },
+        "iteration": "Stage 1b single-front draft",
+        "model_version": {
+          "backend": null,
+          "ui_label": "H3.1 – Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19015,
+              "balance_before": 19045,
+              "observed_debit": 30,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model / Single image",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-7281b69a-draft",
+        "task_id": "7281b69a-de04-46c8-ae13-fb73d739f679",
+        "task_url": "https://studio.tripo3d.ai/workspace/generate/7281b69a-de04-46c8-ae13-fb73d739f679"
+      },
+      "spec_sha256": "87f8b45139fa70238d94b46a60db6ba10b7bb7341c2f7065fdd428a61f067202"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}
