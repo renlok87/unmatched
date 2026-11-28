@@ -1,0 +1,88 @@
+{
+  "asset_id": "ASSET-WOLF-001",
+  "stage": "1b draft",
+  "task_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/eb78f70c-3089-4472-9ac1-80c9a55b5161",
+  "date": "2026-11-28",
+  "visual_card_id": "AN-180",
+  "front_input": {
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+    "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+  },
+  "generation_request": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/generation-request/generation-requests/d1f112602f4161d9.json",
+  "studio_settings_before": {
+    "tab": "Модель → HD модель",
+    "input": "одно изображение",
+    "general": "Геометрия и текстура",
+    "generate_parts": false,
+    "texture_8k": false,
+    "privacy": "Приватный",
+    "model": "H3.1 - Макс.кач."
+  },
+  "studio_settings_after": {
+    "after_pilot_batch": true,
+    "model": "H3.5 Preview",
+    "generate_parts": true,
+    "texture_8k": false,
+    "privacy": "Private"
+  },
+  "price_on_button": 30,
+  "balance_before": 19350.0,
+  "balance_after": 19320.0,
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/source/wolf-draft-tripo-eb78f70c.glb",
+    "sha256": "505a5dce0cc4ffc0a24a62f4486f7ed7c10b6ae768843e788875563d3948e293",
+    "bytes": 46033564,
+    "container": "OK",
+    "format": "glb",
+    "gltf_version": 2,
+    "generator": "Tripo",
+    "mesh_count": 1,
+    "triangles": 1918040,
+    "materials": 1,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "primitive_modes": [
+      4
+    ],
+    "meshes": [
+      {
+        "name": "meshes[0]",
+        "triangles": 1918040
+      }
+    ]
+  },
+  "register_source": {
+    "exit": 0,
+    "out": "register-source: registered tripo-eb78f70c-draft (1 files, historical spend {'studio-credits': 30.0}; this command spent 0)"
+  },
+  "findings": [
+    "Front and rear orthographic views show four paw masses on the pedestal edge. The left view shows muzzle toward image left and preserves the extent of the standing quadruped pose.",
+    "The existing muzzle and tail extend beyond the pedestal in both profiles. The commercial draft does not establish the game footprint. Bring the tail inward in the 1c geometry target and measure the complete assembled figure before either board."
+  ],
+  "orthos": {
+    "exit": 0,
+    "dir": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos",
+    "out": "op-creature-fronts\\art\\pipeline-candidates\\ASSET-WOLF-001\\20261128-draft-tripo\\source\\wolf-draft-tripo-eb78f70c.glb --render-dir C:\\tmp\\wt-tabletop-creature-fronts\\art\\pipeline-candidates\\ASSET-WOLF-001\\20261128-draft-tripo\\orthos\\draft-orthos-assmkfqj --views front,left,back,right --res 1152x1536\nOK: 4 видов → art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos (ortho-framing.json)",
+    "views": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_front.png",
+        "sha256": "d672bf8ffb1c281bb0c1d1d27d892485652d5eacc9d391f0913df9d8ea120bd2"
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "7488910c225baf4986095bcb367267f685e07f5a99ca3132f907d48c11bf4650"
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_back.png",
+        "sha256": "1d043089839229b9e41f7ba2bf8b1e79f7d3db19a8083862270656c5ca35b77f"
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_right.png",
+        "sha256": "cf6c4a55f24f07d90b188f81938c779a57631c1e91ca149e35aa191239bad300"
+      }
+    },
+    "preferred_side": "left"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "stage": "1b draft",
+  "task_id": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/5be35b6b-24e8-4e0f-94cb-afb70c645245",
+  "date": "2026-11-28",
+  "visual_card_id": "AN-182",
+  "front_input": {
+    "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+    "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+  },
+  "generation_request": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/generation-request/generation-requests/6fbdf0dc239c5a46.json",
+  "studio_settings_before": {
+    "tab": "Модель → HD модель",
+    "input": "одно изображение",
+    "general": "Геометрия и текстура",
+    "generate_parts": false,
+    "texture_8k": false,
+    "privacy": "Приватный",
+    "model": "H3.1 - Макс.кач."
+  },
+  "price_on_button": 30,
+  "balance_before": 19290.0,
+  "balance_after": 19260.0,
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb",
+    "sha256": "c3f8ba0568679a7f226d0eea102bbca504a3f1aaf6db1e8666b9b811b1d01cbb",
+    "bytes": 45344976,
+    "container": "OK",
+    "format": "glb",
+    "gltf_version": 2,
+    "generator": "Tripo",
+    "mesh_count": 1,
+    "triangles": 1889326,
+    "materials": 1,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "primitive_modes": [
+      4
+    ],
+    "meshes": [
+      {
+        "name": "meshes[0]",
+        "triangles": 1889326
+      }
+    ]
+  },
+  "findings": [
+    "Front and rear show one broad continuous S-curve joining the top of the pedestal. The two curled horns, separate arms, negative elbow spaces and empty hands survived the draft.",
+    "The true left profile shows the face pointing image left and both hands. The nearer hand overlaps the curl in profile. Side views keep both arm silhouettes within the projected plinth edges, while the front shows the far elbow and open hand beyond opposite pedestal edges. Verify complete radial footprint and hand clearance on the actual mesh."
+  ],
+  "studio_settings_after": {
+    "after_pilot_batch": true,
+    "model": "H3.5 Preview",
+    "generate_parts": true,
+    "texture_8k": false,
+    "privacy": "Private"
+  },
+  "register_source": {
+    "exit": 0,
+    "out": "register-source: registered tripo-5be35b6b-draft (1 files, historical spend {'studio-credits': 30.0}; this command spent 0)"
+  },
+  "orthos": {
+    "exit": 0,
+    "dir": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos",
+    "out": "ipeline-candidates\\ASSET-KAKODAEMON-001\\20261128-draft-tripo\\source\\kakodaemon-draft-tripo-5be35b6b.glb --render-dir C:\\tmp\\wt-tabletop-creature-fronts\\art\\pipeline-candidates\\ASSET-KAKODAEMON-001\\20261128-draft-tripo\\orthos\\draft-orthos-wkgu4_dl --views front,left,back,right --res 1152x1536\nOK: 4 видов → art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos (ortho-framing.json)",
+    "views": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_front.png",
+        "sha256": "cd3032120041d976d6edb8b20a0b6029e556a3550930c2aa38310023298a0560"
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "1e7af110e2e9f495cf8b9b12e4674fa4d683b72de02436a4f22379d30527970a"
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_back.png",
+        "sha256": "793a4f7cc03688dbba25bfa7f11748b25253440984feb4bff46cf29e3e9b384e"
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_right.png",
+        "sha256": "24828ee4dbb8203469e5fdce63df158e6465bfd7ece9067549f8869b42589a8c"
+      }
+    },
+    "preferred_side": "left"
+  }
+}

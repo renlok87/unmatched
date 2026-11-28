@@ -1,0 +1,159 @@
+{
+  "schema": "unmatched.the-jackalope-1c-inputs/1",
+  "assetId": "ASSET-THE-JACKALOPE-001",
+  "stage": "1c",
+  "generator": "Codex ImageGen",
+  "status": "prepared",
+  "generationCount": 0,
+  "perViewLimits": {
+    "thisRun": 2,
+    "allRuns": 4
+  },
+  "geometry": {
+    "tripoDraftJobId": "6e646a20-f009-4a08-b867-aefba49650e5",
+    "sha256": "43762c8907fdf455f9535bfefde49bcdabf728e62ea7f5c012b04bba192aa15e",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "d5507b0c6d5c146734b18154685bb7f7c58d73b6197039cf6284f55b56842181"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/source-specs/tripo-6e646a20-draft.json",
+      "sha256": "62cf2fccfc26be7b4b2eace22100e6118b765b14f9c7b39d23916a1b3ffa8a35"
+    },
+    "leftProfileObservation": {
+      "camera": "+X looking -X; nose faces image left",
+      "sourceSize": [
+        1152,
+        1536
+      ],
+      "inclusiveXAtLuminanceAbove110": {
+        "pedestalCropY1326To1438": [
+          132,
+          1019
+        ],
+        "muzzleLeftmost": 90,
+        "tailRightmost": 1074
+      },
+      "muzzleOverhangPixels": 42,
+      "tailOverhangPixels": 55,
+      "nearHaunch": "Meets the pedestal top in the left projection, behind the planted rear paw. The actual depth and support contact remain unproven."
+    },
+    "frontObservation": "A low central body silhouette partly fills the opening between the inner forepaws. Preserve the original four sole positions while separating paw masses from the body by clear small gaps."
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
+    "sha256": "a84f54207b9a3cf6c21cca61aaa0d62e2f339e6b453aefe6dd8024bffbb66e7b"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #ABB1B6, shaded relief #757D84, edge highlights #D2D7DC",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/front.txt",
+        "sha256": "90471d1c05e0fbd80a945d09ed0031b34020ccd018be1bb7c7e138880531882e"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_front.png",
+          "sha256": "485690d6085f5159bd8eca55bff1a353f6a37e11f0a84a04420f8142945249fe"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-front.png",
+      "result": null
+    },
+    {
+      "view": "left",
+      "tripoSlot": "LEFT",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left.txt",
+        "sha256": "930d957701cfabf7d03f3897a92da2a8695922a78df85660d4bd56c18aded35b"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+          "sha256": "81b4fcf1963fdf9e603deb9faa6e8eab70cf74d145d13446251acac446afcc1c"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-side.png",
+      "result": null
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/back.txt",
+        "sha256": "12e46d4582fd411f9b9fc6122b69b384aae5cfbcca8c271b48e80dc2ed4c225b"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_back.png",
+          "sha256": "4cf6e8eadd6098cf4af08f1f315f94c0090db34ff4546a4ed809b3edaf7e07f1"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        },
+        {
+          "role": "selected_left_profile_surface_and_tail_consistency",
+          "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+          "sha256": null,
+          "status": "awaiting_selected_left_view"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-back.png",
+      "result": null
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "the-jackalope",
+    "role": "creature",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/palette.json",
+      "sha256": "5fd7965be09dbdd16f67c52bc6d1d6e756b55e2d0d9d4c365db5090cdb360e67"
+    },
+    "qualityReference": {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    "minimumTopPct": 4,
+    "generateSheet": true
+  },
+  "sourceControls": {
+    "allViewsUseSameDraft": true,
+    "rightSlotEmpty": true,
+    "backRequiresFrozenSelectedLeftView": true,
+    "retainFourOriginalPawContactsAndOneCommonPose": true,
+    "clearlySeparateEarAndAntlerSilhouettesWhereVisible": true,
+    "confirmMuzzleAndTailExtentAndActualContactsOnProductionMesh": true
+  },
+  "productionEligible": false
+}

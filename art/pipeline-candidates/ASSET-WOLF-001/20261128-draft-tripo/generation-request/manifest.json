@@ -30,7 +30,152 @@
   },
   "run_id": "generation-request",
   "schema": "unmatched.tripo-pipeline.run/1",
-  "sources": {},
+  "sources": {
+    "tripo-eb78f70c-draft": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/reports/tripo-run.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "path": "docs/game-design/visual/credits-ledger.json",
+          "sha256": "4497d6b18805934d6921c84e5c39fc91e94ced9fa9fc742f701a2fce53a4bd47"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 46033564,
+          "hash_check": "matches_evidence",
+          "origin": "Studio GLB export, unmodified",
+          "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/source/wolf-draft-tripo-eb78f70c.glb",
+          "produced_by": "generate",
+          "role": "draft-glb",
+          "sha256": "505a5dce0cc4ffc0a24a62f4486f7ed7c10b6ae768843e788875563d3948e293",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 1,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 1918040
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1918040
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+          "present": true,
+          "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb",
+          "view": "front"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 30.0
+      },
+      "registered_at": "2026-11-28T01:33:07+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-WOLF-001",
+        "date": "2026-11-28",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/reports/tripo-run.json",
+          "docs/game-design/visual/credits-ledger.json"
+        ],
+        "expectations": {
+          "draft-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 1,
+            "glb_skins": 0,
+            "glb_triangles": 1918040
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 46033564,
+            "expected_sha256": "505a5dce0cc4ffc0a24a62f4486f7ed7c10b6ae768843e788875563d3948e293",
+            "in_git": false,
+            "origin": "Studio GLB export, unmodified",
+            "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/source/wolf-draft-tripo-eb78f70c.glb",
+            "produced_by": "generate",
+            "role": "draft-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-wolf-codex/checks/design-front-g3/prompt.txt",
+          "input_manifest": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/generation-request/generation-requests/d1f112602f4161d9.json",
+          "mode": "single-image",
+          "settings": {
+            "ai_completion": null,
+            "generate_parts": false,
+            "output": "Геометрия и текстура (по умолчанию формы)",
+            "parts_mode": null,
+            "pbr": false,
+            "polygon_count": null,
+            "privacy": true,
+            "remove_lighting": null,
+            "seed": null,
+            "settings_note": "форма HD модель по умолчанию, по частям выкл., 8K выкл., Приватный",
+            "texture_8k": false,
+            "topology": null,
+            "ultra_mesh_quality": null
+          },
+          "slot_note": "черновик: один дизайн-front (tripo3d-stages.md §5.2)",
+          "views": {
+            "back": null,
+            "front": {
+              "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+              "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+            },
+            "left": null,
+            "right": null
+          }
+        },
+        "git_policy": "черновик не идёт в этап 3, GLB не коммитится (tripo3d-stages.md §5.2 п.10); восстанавливается по task_url",
+        "iteration": "этап 1b 3d-model-pipeline: черновик для ортопроекций",
+        "model_version": {
+          "backend": null,
+          "note": "подпись UI формы",
+          "ui_label": "H3.1 - Макс.кач."
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19320.0,
+              "balance_before": 19350.0,
+              "observed_debit": 30.0,
+              "quoted": 30,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD модель, одно изображение, H3.1 Макс.кач.",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-eb78f70c-draft",
+        "task_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+        "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/eb78f70c-3089-4472-9ac1-80c9a55b5161"
+      },
+      "spec_sha256": "addf44df583bca4d413822256aded583a0a0e7d96648241b5aa509fe5e7717ce"
+    }
+  },
   "stages": {},
   "status_legend": {
     "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
