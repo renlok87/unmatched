@@ -26,6 +26,8 @@
 
 Визуальные оценки даны двумя независимыми сессиями Codex по одному комплекту файлов. Для The Jackalope и Kakodaemon проверены слоты Front, Left и Back и совпадения с 128 записями источников Tripo. Обе заявки подготовлены без отправки. [The Jackalope](../../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/generation-requests/dd80b77a67a5ba3e.json) · [Kakodaemon](../../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/generation-requests/ac32bd53572a292a.json).
 
+В черновике Wolf хвост локально подогнут к задним лапам. На левой ортопроекции вынос на 184 пикселя сменился просветом в 5 пикселей до кромки. Координаты групп всех четырёх лап и подставки сохранены. В области правки проверено отсутствие новых пересечений. Новые ракурсы для приёмки r2 в работе. [Ортопроекция](../../../../art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho_left.png) · [Замеры](../../../../art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/reports/repair-readback.json).
+
 ## Пилот A01
 
 Achilles и Medusa идут по маршруту адаптации исходной геометрии в Unreal. Merlin идёт по маршруту ImageGen → Tripo Studio. Для фронта Merlin использованы проектный дизайн и эталон мастерства, а также отдельный промпт для сатинового серебра и упрощённого рельефа.

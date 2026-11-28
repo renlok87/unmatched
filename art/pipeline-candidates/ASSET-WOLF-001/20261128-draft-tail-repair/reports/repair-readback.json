@@ -1,0 +1,137 @@
+{
+  "asset_id": "ASSET-WOLF-001",
+  "date": "2026-11-28",
+  "stage": "1b draft",
+  "source_kind": "blender_derived",
+  "production_eligible": false,
+  "tripo_credits_spent": 0,
+  "front_input": {
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+    "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+  },
+  "upstream": {
+    "task_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+    "glb": {
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/source/wolf-draft-tripo-eb78f70c.glb",
+      "sha256": "505a5dce0cc4ffc0a24a62f4486f7ed7c10b6ae768843e788875563d3948e293"
+    },
+    "report": {
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/reports/tripo-run.json",
+      "sha256": "fbf8adbc3d3dca74cda1997276d7cfd9eac7f1cffd8d618cde1949f5a945d270"
+    }
+  },
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/source/wolf-draft-tail-repair.glb",
+    "sha256": "0235db7b856b2c3b0a13f92f782c1d89849689a502467fcd1632106bc7d178d8",
+    "bytes": 46033580,
+    "vertices": 959000,
+    "triangles": 1918040,
+    "mesh_count": 1
+  },
+  "orthos": {
+    "exit": 0,
+    "dir": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho-framing.json",
+      "sha256": "91883de4e8bc54fb7f95328a534f7f74e3c3cc74ea939da9c9ff6d52787c332f"
+    },
+    "preferred_side": "left",
+    "views": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho_front.png",
+        "sha256": "f8b3836a7c5d693c936962913feba998dee260f94a900929cfee56da7f23d495"
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho_left.png",
+        "sha256": "2ac215617467324cba590cd7909041faa8f815c2684a77b5316ea89450be7be0"
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho_back.png",
+        "sha256": "c4e777220a7031da1a3ef02adf8f999a0d4e727e77dd371d024ebd33cf732433"
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho_right.png",
+        "sha256": "3bb473408ceef50394c930db322150dc8d3e0997b36fcc48e0dad50fea2fd1aa"
+      }
+    }
+  },
+  "edit": {
+    "axis": "Blender -Y",
+    "changed_positions": 116845,
+    "max_displacement_m": 0.19156470894813538,
+    "unchanged_axes": [
+      "X",
+      "Z"
+    ],
+    "indices_exact": true,
+    "fixed_base_vertex_count": 84351,
+    "fixed_paw_groups": [
+      {
+        "vertices": 17195,
+        "median_xy_m": [
+          -0.17482095956802368,
+          0.118265300989151
+        ]
+      },
+      {
+        "vertices": 16996,
+        "median_xy_m": [
+          -0.0975007563829422,
+          -0.20308318734169006
+        ]
+      },
+      {
+        "vertices": 16811,
+        "median_xy_m": [
+          0.10034257918596268,
+          -0.20397073030471802
+        ]
+      },
+      {
+        "vertices": 17323,
+        "median_xy_m": [
+          0.17782621085643768,
+          0.1186857745051384
+        ]
+      }
+    ],
+    "isolated_distal_tail_vertices": 87371,
+    "unchanged_other_vertices_between_z_0p10_and_0p45": 220255
+  },
+  "geometry": {
+    "base_front_y_m": -0.3366864323616028,
+    "base_rear_y_m": 0.32531917095184326,
+    "body_rear_before_y_m": 0.5,
+    "body_rear_after_y_m": 0.32028600573539734,
+    "rear_clearance_after_m": 0.005033165216445923,
+    "forward_muzzle_overhang_m": 0.16331356763839722,
+    "distal_tail_to_leg_nearest_vertex_before_m": 0.0894019875622132,
+    "distal_tail_to_leg_nearest_vertex_after_m": 0.05737226132900174,
+    "changed_region_bvh": {
+      "delta_only": true,
+      "affected_triangles": 234467,
+      "compared_triangles": 275045,
+      "start_intersections": 0,
+      "end_intersections": 0,
+      "new_intersections": 0,
+      "removed_intersections": 0
+    }
+  },
+  "left_pixels": {
+    "mask": "mean RGB > 60 on source RGB, rear contour sampled y=601..1319, pedestal y>=1405",
+    "before": {
+      "base_front_x": 228,
+      "base_rear_x": 922,
+      "rear_body_x": 1106,
+      "rear_margin_px": -184,
+      "nose_x": 57
+    },
+    "after": {
+      "base_front_x": 221,
+      "base_rear_x": 930,
+      "rear_body_x": 925,
+      "rear_margin_px": 5,
+      "nose_x": 45
+    }
+  }
+}

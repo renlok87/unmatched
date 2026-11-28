@@ -380,7 +380,7 @@ def set_up_versioned_front(repo: Path):
     S.write(package / "checks/side-g2/checks-report.json", {})
     side.update(dict(id="side-g2", attempt=2, parent_generation_id=parent["id"], saved_path=b.rel(edited, repo),
                      sha256=b.sha256(edited), references=[ref(repo / parent["saved_path"]), design]))
-    records[2]["references"].append(ref(package / f"{K}-side.png"))
+    records[2]["references"].append(ref(edited))
     S.write(package / "generation-records.json", records)
 
     evidence = asset / "evidence/acceptance-concept/20261013-tabletop-front-r2"
@@ -407,8 +407,9 @@ def set_up_versioned_front(repo: Path):
     return approved, final
 
 
-@pytest.mark.parametrize("versioned", [False, True])
-def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path, capsys, versioned):
+@pytest.mark.parametrize("case", ["legacy", "versioned", "versioned_separate_package"])
+def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path, capsys, case):
+    versioned = case != "legacy"
     repo = make_repo(tmp_path)
     work = tmp_path / "work"
     validation_dir = repo / "tools/art/acceptance"
@@ -446,6 +447,14 @@ def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path
         assert S.main(["prepare", K, "1", *common, *first]) == 2
         assert "не совпадает путь или SHA-256 ortho_left.png" in capsys.readouterr().err
         draft.write_bytes(original_draft)
+    if case == "versioned_separate_package":
+        row = S.default_row(K)
+        original_package = repo / row["package"]
+        row["package"] += "-r2"
+        shutil.copytree(original_package, repo / row["package"])
+        owned = work / "sheet-acceptance-owned.json"
+        S.write(owned, [row])
+        common += ["--owned", str(owned)]
     assert S.main(["prepare", K, "1", *common, *first]) == 0
     prepared = json.loads(capsys.readouterr().out)
     e = repo / prepared["evidence"]
@@ -458,6 +467,9 @@ def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path
         assert "/design/" not in "\n".join(inputs["images"])
         assert b.rel(approval, repo) in inputs["review_hashes"]
         assert inputs["review_hashes"][b.rel(draft, repo)] == b.sha256(draft)
+        if case == "versioned_separate_package":
+            assert inputs["constants"]["frames"]["dir"] == row["package"]
+            assert inputs["images"][4] == b.rel(approved, repo)
 
     def response(tag="", score=8.1):
         const = S.data(e / f"launcher-inputs{tag}.json")["constants"]

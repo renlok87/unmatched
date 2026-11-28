@@ -181,9 +181,11 @@ class Sheet:
 
         design = repo_file(approved.get("path"), "design_front.path")
         digest = approved.get("sha256")
-        if not design.is_relative_to(p.resolve()) or design.suffix != ".png" or not design.is_file() \
-                or approved["path"] != self.rel(design):
-            raise RuntimeError("design_front.path: нужен точный путь существующего PNG пакета")
+        canonical_package = self.repo / default_row(key)["package"]
+        allowed_roots = (p.resolve(), canonical_package.resolve())
+        if not any(design.is_relative_to(root) for root in allowed_roots) or design.suffix != ".png" \
+                or not design.is_file() or approved["path"] != self.rel(design):
+            raise RuntimeError("design_front.path: нужен точный путь PNG текущего или канонического пакета ассета")
         if b.sha256(design) != digest:
             raise RuntimeError("design_front.sha256: версия утверждённого анфаса изменилась")
 
