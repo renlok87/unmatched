@@ -8171,9 +8171,31 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
     Texts.TeamSlot = PlateLook == ES08TeamSlot::P1 ? 0 : 1;
     UmWorldLayer::FillPlateTexts(Texts, *Fighter, bOwn, bPlateTarget);  // VS-4 HB-46: name, role, side, «ЦЕЛЬ»
     const FString* Resource = Fighter->Effects.FindByPredicate([](const FString& Effect) {
-      return Effect.StartsWith(TEXT("RAGE ")) || Effect.StartsWith(TEXT("BASKET "));
+      return Effect.StartsWith(TEXT("RAGE ")) || Effect.StartsWith(TEXT("BASKET ")) ||
+             Effect.StartsWith(TEXT("glamour-")) || Effect.StartsWith(TEXT("verse-")) || Effect.StartsWith(TEXT("brew-"));
     });
-    const FString& Status = Resource ? *Resource : Stance;
+    const bool bRussianUi = UmCardMedia::PreferredLang() != TEXT("en");
+    FString Status = Resource ? *Resource : Stance;
+    if (Status.RemoveFromStart(TEXT("verse-"))) {
+      Status = FString::Printf(TEXT("%s %s/10"), bRussianUi ? TEXT("Строка") : TEXT("Line"), *Status);
+    } else if (Status.RemoveFromStart(TEXT("brew-"))) {
+      if (bRussianUi) {
+        Status.ReplaceInline(TEXT("bat"), TEXT("мышь"));
+        Status.ReplaceInline(TEXT("lizard"), TEXT("ящерица"));
+        Status.ReplaceInline(TEXT("snake"), TEXT("змея"));
+      }
+      Status = (bRussianUi ? TEXT("Котёл ") : TEXT("Brew ")) + (Status.IsEmpty() ? FString(TEXT("—")) : Status.Replace(TEXT(","), TEXT(", ")));
+    } else if (Status.RemoveFromStart(TEXT("glamour-"))) {
+      static const TMap<FString, FString> GlamourNamesRu = {
+          {TEXT("greed"), TEXT("жадность")}, {TEXT("invisibility"), TEXT("невидимость")},
+          {TEXT("jealousy"), TEXT("ревность")}, {TEXT("love"), TEXT("любовь")},
+          {TEXT("rhyme"), TEXT("рифма")}, {TEXT("sleep"), TEXT("сон")},
+      };
+      if (bRussianUi) {
+        if (const FString* Name = GlamourNamesRu.Find(Status)) Status = *Name;
+      }
+      Status = (bRussianUi ? TEXT("Гламур · ") : TEXT("Glamour · ")) + Status;
+    }
     if (!Status.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Status);
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);
     FS08Trace::Write(FString::Printf(

@@ -17,6 +17,11 @@ import { MovementService } from '../engine/movement.service';
 import { fogPending, fogChoiceCells } from '../engine/invisible-man';
 import { HYDE, JEKYLL, openJekyllTurnChoice } from '../engine/jekyll-hyde';
 import { openGenieTurnChoice } from '../engine/genie';
+import { openHamletTurnChoice } from '../engine/hamlet';
+import { applyTerminalState } from '../engine/terminal-state';
+import { addToCauldron, offerSistersSpell } from '../engine/sisters';
+import { addToShakespeareLine, shakespeareLine, setShakespeareLine } from '../engine/shakespeare';
+import { discardGlamour, startTitaniaTurn } from '../engine/titania';
 import { openWukongTurnChoice } from '../engine/wukong';
 import { canonicalPath, computeReach } from '../movement/canonical-path';
 import { ValueModifierService } from '../engine/value-modifier.service';
@@ -39,7 +44,7 @@ abilities.registerExtended(new GenericHeroAbilityHandler(
   ABILITY_CONFIGS.find(config => config.heroId === 'achilles')!,
   { deck: decks, zone: adjacency },
 ));
-for (const heroId of ['robin-hood', 'bloody-mary']) {
+for (const heroId of ['robin-hood', 'bloody-mary', 'tomoe-gozen']) {
   abilities.registerExtended(new GenericHeroAbilityHandler(
     ABILITY_CONFIGS.find(config => config.heroId === heroId)!,
     { deck: decks, zone: adjacency },
@@ -136,6 +141,190 @@ const ctx = (state: GameState, userId: string) => ({
   currentState: state,
   userId,
   now: new Date('2026-11-28T00:00:00.000Z'),
+});
+
+describe('Slings and Arrows public resources', () => {
+  it('ends the Sisters’ game only when the last sister is defeated', () => {
+    const state = game('the-wayward-sisters', 'hamlet', []);
+    const third = { ...state.fighters[0], id: 'third', position: { x: -1, y: -1 } };
+    const knockedOut = applyTerminalState({ ...state, fighters: [{ ...state.fighters[0], health: 0 }, state.fighters[1], third] });
+    expect(knockedOut.players[0].isAlive).toBe(true);
+    expect(knockedOut.phase).toBe(GamePhase.ACTION_MANEUVER);
+    const finished = applyTerminalState({ ...knockedOut, fighters: knockedOut.fighters.map(fighter =>
+      fighter.id === third.id ? { ...fighter, health: 0 } : fighter) });
+    expect(finished.metadata.winnerId).toBe('b');
+  });
+
+  it('persists the cauldron, rejects a foreign choice and casts each ingredient set once', async () => {
+    const a = card('bat', 'Ward', {});
+    const b = card('snake', 'Toil And Trouble', {});
+    const c = card('lizard', 'The Stars Align', {});
+    const ready = [a, b, c].reduce((state, item) => addToCauldron(state, 'a', item), game('the-wayward-sisters', 'hamlet', []));
+    const saved = deserializeGameState(serializeGameState(offerSistersSpell(ready, 'a')));
+    const choice = saved.metadata.pendingEffects![0];
+    const answer = { gameId: 'roster', effectId: choice.id, optionIndex: 3, expectedSequenceNumber: saved.sequenceNumber };
+    expect((await executor.executeResolvePendingEffect(answer, ctx(saved, 'b'))).success).toBe(false);
+    const cast = (await executor.executeResolvePendingEffect(answer, ctx(saved, 'a'))).gameState!;
+    expect(cast.metadata.cauldrons?.a).toEqual([]);
+    expect(cast.discardPiles.a.map(item => item.id)).toEqual(['bat', 'snake', 'lizard']);
+    expect(cast.metadata.actionsRemaining).toBe(2);
+    expect((await executor.executeResolvePendingEffect(answer, ctx(cast, 'a'))).success).toBe(false);
+  });
+
+  it.each([
+    ['RECOVER', 'RECOVER_CAULDRON'],
+    ['REFILL', 'MOVE_DISCARD_TO_CAULDRON'],
+  ] as const)('publishes a one-card cauldron choice for %s after reconnecting', async (operation, cardChoice) => {
+    const cards = [card('bat', 'Ward', {}), card('snake', 'Toil And Trouble', {}), card('lizard', 'The Stars Align', {})];
+    const base = game('the-wayward-sisters', 'titania', []);
+    const ready = operation === 'RECOVER'
+      ? cards.reduce((state, item) => addToCauldron(state, 'a', item), base)
+      : { ...base, discardPiles: { ...base.discardPiles, a: cards } };
+    const opened = await effects.executeChosenEffects(ready, [{
+      id: 'cauldron-pick', type: EffectType.SISTERS_CAULDRON, timing: EffectTiming.AFTER_COMBAT, cauldronOperation: operation,
+    }], 'a');
+    const restored = deserializeGameState(serializeGameState(opened.state));
+    const pending = restored.metadata.pendingEffects![0];
+    expect(pending).toMatchObject({ type: 'REVEALED_CARD_CHOICE', cardChoice, value: 1 });
+    const submit = { gameId: 'roster', effectId: pending.id, cardIds: ['bat'] };
+    expect((await executor.executeResolvePendingEffect({ ...submit, cardIds: ['bat', 'snake'] },
+      ctx(restored, 'a'))).success).toBe(false);
+    const accepted = await executor.executeResolvePendingEffect(submit, ctx(restored, 'a'));
+    expect(accepted.success).toBe(true);
+    expect(accepted.gameState?.metadata.cauldrons?.a?.map(item => item.id)).toEqual(
+      operation === 'RECOVER' ? ['snake', 'lizard'] : ['bat']);
+  });
+
+  it('schedules a line completion at ten and discards an overlong line without the effect', () => {
+    const first = card('horse', 'My Kingdom For a Horse', {});
+    const four = card('ides', 'The Ides Of March', {});
+    const six = card('once', 'Once More Unto The Breach', {});
+    const state = setShakespeareLine(game('shakespeare', 'titania', []), 'a', [first]);
+    const exact = addToShakespeareLine({ ...state, discardPiles: { a: [four] } }, { playerId: 'a', card: four });
+    const saved = deserializeGameState(serializeGameState(exact));
+    expect(shakespeareLine(saved, 'a').map(item => item.id)).toEqual(['horse', 'ides']);
+    expect(saved.metadata.lineCompletions?.map(item => item.card.id)).toEqual(['ides']);
+    const overflow = addToShakespeareLine({ ...state, discardPiles: { a: [six] } }, { playerId: 'a', card: six });
+    expect(shakespeareLine(overflow, 'a')).toHaveLength(0);
+    expect(overflow.discardPiles.a.map(item => item.id)).toEqual(['horse', 'once']);
+    expect(overflow.metadata.lineCompletions).toBeUndefined();
+  });
+
+  it('keeps glamour order private and preserves the discard until a following turn', () => {
+    const state = game('titania', 'shakespeare', []);
+    const start = startTitaniaTurn({ ...state, metadata: { ...state.metadata,
+      glamours: { a: { deck: ['sleep', 'love'], discard: [] } } } });
+    expect(damageFighter(start.fighters[0], 2).health).toBe(12);
+    expect(damageFighter(start.fighters[0], 2, true).health).toBe(10);
+    const discarded = discardGlamour(start, 'a');
+    const saved = deserializeGameState(serializeGameState(discarded));
+    expect(saved.metadata.glamours?.a).toEqual({ deck: ['love'], discard: ['sleep'] });
+    expect(stateService.filterPrivateData(saved, 'b').metadata.glamours).toBeUndefined();
+    expect(startTitaniaTurn(saved).metadata.glamours?.a.active).toBe('love');
+  });
+});
+
+describe("Sun's Origin and Hamlet", () => {
+  function withGuard(state: GameState): GameState {
+    const guard: Fighter = {
+      ...state.fighters[0], id: 'guard', type: FighterType.MINION, name: 'Honor Guard',
+      health: 6, maxHealth: 6, position: { x: 2, y: 0 },
+    };
+    return { ...state, fighters: [...state.fighters, guard],
+      players: state.players.map(player => player.userId === 'a' ? { ...player, fighterIds: ['a-hero', guard.id] } : player),
+      boardState: { ...state.boardState, width: 3,
+        cells: [[...state.boardState.cells[0], { x: 2, y: 0, type: 'normal' }]] as GameState['boardState']['cells'] } };
+  }
+
+  it('damages a flanked opponent once when both controlled fighters are adjacent', async () => {
+    const scheme = card('flank', 'Demon King', { cardType: CardType.SCHEME }, {
+      fullText: 'Deal 2 damage to each opposing flanked fighter.',
+    });
+    const lone = game('oda-nobunaga', 'tomoe-gozen', [scheme]);
+    const single = await effects.executeOnPlayEffects(lone, scheme, 'a');
+    expect(single.state.fighters[1].health).toBe(12);
+    const flanked = await effects.executeOnPlayEffects(withGuard(lone), scheme, 'a');
+    expect(flanked.state.fighters.map(fighter => fighter.health)).toEqual([12, 10, 6]);
+  });
+
+  it('caps only combat damage against the protecting fighter', async () => {
+    const blow = card('blow', 'Blow', { attackValue: 7 });
+    const guard = card('valor', 'Deeds of Valor', { cardType: CardType.DEFENSE, defenseValue: 2 }, {
+      during: 'Tomoe Gozen cannot take more than 2 combat damage this combat.',
+    });
+    const base = game('oda-nobunaga', 'tomoe-gozen', [blow], [guard]);
+    const ready = { ...base, fighters: [base.fighters[0], { ...base.fighters[1], name: 'Tomoe Gozen' }] };
+    const state = await resolve(await defend(await attack(ready, blow.id), guard.id));
+    expect(state.fighters[1].health).toBe(10);
+    expect(state.metadata.lastCombat?.defenderDamage).toBe(2);
+  });
+
+  it('lets a pending move traverse an enemy sidekick only when the effect allows it', () => {
+    const base = withGuard(game('oda-nobunaga', 'tomoe-gozen', []));
+    const sidekick = { ...base.fighters[1], type: FighterType.MINION };
+    const state = { ...base, fighters: [base.fighters[0], sidekick] };
+    expect(computeReach(state, 'a-hero', 2).dist.has('2:0')).toBe(false);
+    expect(computeReach(state, 'a-hero', 2, { passThroughEnemySidekicks: true }).dist.has('2:0')).toBe(true);
+    expect(computeReach({ ...state, fighters: base.fighters.slice(0, 2) }, 'a-hero', 2, {
+      passThroughEnemySidekicks: true,
+    }).dist.has('2:0')).toBe(false);
+  });
+
+  it('continues the reveal against the new defender after Spring the Trap is restored', async () => {
+    const flash = card('flash', 'Flash of Steel', {}, {
+      immediately: "If the opposing fighter is a hero, cancel all effects on your opponent's card.",
+    });
+    const spring = card('spring', 'Spring the Trap', { cardType: CardType.DEFENSE, defenseValue: 2 }, {
+      immediately: 'Your fighter may swap spaces with an adjacent friendly fighter. If they do, the other fighter is now the defender.',
+      after: 'Deal 1 damage to the opposing fighter.',
+    });
+    const base = game('tomoe-gozen', 'oda-nobunaga', [flash], [spring]);
+    const ready: GameState = { ...base, fighters: [base.fighters[0], { ...base.fighters[1], type: FighterType.MINION },
+      { ...base.fighters[1], id: 'oda', position: { x: 2, y: 0 } }],
+      boardState: { ...base.boardState, width: 3, cells: [[...base.boardState.cells[0], { x: 2, y: 0, type: 'normal' }]] },
+    };
+    const paused = await resolve(await defend(await attack(ready, flash.id), spring.id));
+    const resumed = deserializeGameState(serializeGameState(paused));
+    const choice = resumed.metadata.pendingEffects![0];
+    const answer = { gameId: 'roster', effectId: choice.id, fighterId: 'oda', expectedSequenceNumber: resumed.sequenceNumber };
+    expect((await executor.executeResolvePendingEffect({ ...answer, fighterId: 'a-hero' }, ctx(resumed, 'b'))).success).toBe(false);
+    const result = (await executor.executeResolvePendingEffect(answer, ctx(resumed, 'b'))).gameState!;
+    expect(result.metadata.lastCombat?.defenderCardCancelled).toBe(true);
+    expect(result.fighters.find(fighter => fighter.id === 'oda')).toMatchObject({ position: { x: 1, y: 0 }, health: 11 });
+    expect(result.fighters[0].health).toBe(12);
+    expect((await executor.executeResolvePendingEffect(answer, ctx(result, 'b'))).success).toBe(false);
+  });
+
+  it('applies Tomoe’s damage at each zone exit along a maneuver, including a return to the same zone', async () => {
+    const state = game('oda-nobunaga', 'tomoe-gozen', []);
+    const route = [1, 2, 3, 4].map(x => ({ x, y: 0 }));
+    const boardState = { ...state.boardState, width: 6,
+      cells: [[0, 1, 2, 3, 4, 5].map(x => ({ x, y: 0, type: 'normal' as const, zones: [x % 2 ? 'B' : 'A'] }))] };
+    const ready: GameState = { ...state, boardState,
+      fighters: [{ ...state.fighters[0], movement: 4 }, { ...state.fighters[1], position: { x: 5, y: 0 } }],
+      metadata: { ...state.metadata, pendingManeuver: { id: 'route', playerId: 'a' } },
+    };
+    const moved = await executor.executeManeuver({ gameId: 'roster', maneuverId: 'route',
+      moves: [{ fighterId: 'a-hero', path: route }] }, ctx(ready, 'a'));
+    expect(moved.success).toBe(true);
+    expect(moved.gameState?.fighters[0]).toMatchObject({ health: 10, position: { x: 4, y: 0 } });
+  });
+
+  it('restores Hamlet’s mandatory choice and deals the cost to a single friendly fighter', async () => {
+    const started = openHamletTurnChoice(withGuard(game('hamlet', 'titania', [])));
+    const saved = deserializeGameState(serializeGameState(started));
+    const question = saved.metadata.pendingEffects![0];
+    const answer = { gameId: 'roster', effectId: question.id, optionIndex: 1, expectedSequenceNumber: saved.sequenceNumber };
+    expect((await executor.executeResolvePendingEffect(answer, ctx(saved, 'b'))).success).toBe(false);
+    const answered = (await executor.executeResolvePendingEffect(answer, ctx(saved, 'a'))).gameState!;
+    expect(answered.fighters[0].effects).toContainEqual(expect.objectContaining({ type: 'turnAttackBonus', value: 2 }));
+    const damage = answered.metadata.pendingEffects![0];
+    const target = { gameId: 'roster', effectId: damage.id, fighterId: 'guard', expectedSequenceNumber: answered.sequenceNumber };
+    expect((await executor.executeResolvePendingEffect({ ...target, fighterId: 'b-hero' }, ctx(answered, 'a'))).success).toBe(false);
+    const applied = (await executor.executeResolvePendingEffect(target, ctx(answered, 'a'))).gameState!;
+    expect(applied.fighters.map(fighter => fighter.health)).toEqual([12, 12, 4]);
+    expect((await executor.executeResolvePendingEffect(target, ctx(applied, 'a'))).success).toBe(false);
+  });
 });
 
 describe('Wukong and Genie opening choices', () => {

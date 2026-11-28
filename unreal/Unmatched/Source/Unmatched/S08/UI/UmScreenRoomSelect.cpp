@@ -640,7 +640,8 @@ void UUmScreenRoom::SelLayout() {
     const int32 N = GetTileCount();
     const float G = SelGap * K;
     const int32 DefaultPerRow = FMath::Max(1, FMath::FloorToInt((CW + G) / (SelTileW * K + G)));
-    const int32 PerRow = N > 0 && N <= 7 ? N : FMath::Max(DefaultPerRow, FMath::DivideAndRoundUp(N, 2));
+    const int32 MaxRows = N > 22 ? 3 : 2;
+    const int32 PerRow = N > 0 && N <= 7 ? N : FMath::Max(DefaultPerRow, FMath::DivideAndRoundUp(N, MaxRows));
     const int32 Rows = FMath::DivideAndRoundUp(FMath::Max(1, N), PerRow);
     const float RowY = CardY + CardH + (Rows > 1 ? 12.0f : 40.0f) * K;
     const float FooterY = UmRoom::Layout(CanvasSu, bClassS).Bottom.Y;

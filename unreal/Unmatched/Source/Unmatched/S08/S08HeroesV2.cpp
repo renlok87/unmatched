@@ -216,11 +216,28 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
     Error = TEXT("budgetUU must sit within budgetMinUU and budgetMaxUU");
     return false;
   }
+  const struct {
+    const TCHAR* Field;
+    int32 FHeroSpec::* Member;
+  } ClipLengths[] = {
+      {TEXT("lungeFrames"), &FHeroSpec::LungeFrames},
+      {TEXT("hitFrames"), &FHeroSpec::HitFrames},
+      {TEXT("deathFrames"), &FHeroSpec::DeathFrames},
+  };
+  for (const auto& Item : ClipLengths) {
+    if (!Json.HasField(Item.Field)) continue;
+    double Value = 0.0;
+    if (!Json.HasTypedField<EJson::Number>(Item.Field) || !Json.TryGetNumberField(Item.Field, Value) ||
+        !FMath::IsFinite(Value) || Value < 1.0 || Value > MAX_int32 || Value != static_cast<int32>(Value)) {
+      Error = FString(Item.Field) + TEXT(" must be a positive whole frame count");
+      return false;
+    }
+    Spec.*Item.Member = static_cast<int32>(Value);
+  }
   double Contact = 0.0;
-  const float LungeFrames = ExpectedClipSeconds(Spec, EClip::LungeAttack) * ClipFps;
   if (!Json.HasTypedField<EJson::Number>(TEXT("lungeContactFrame")) ||
       !Json.TryGetNumberField(TEXT("lungeContactFrame"), Contact) || !FMath::IsFinite(Contact) ||
-      Contact < 1.0 || Contact >= LungeFrames || Contact != static_cast<int32>(Contact)) {
+      Contact < 1.0 || Contact >= Spec.LungeFrames || Contact != static_cast<int32>(Contact)) {
     Error = TEXT("lungeContactFrame must be a whole frame inside LungeAttack");
     return false;
   }
@@ -356,9 +373,9 @@ FString ClipPath(const FHeroSpec& Spec, EClip Clip) {
 float ExpectedClipSeconds(const FHeroSpec& Spec, EClip Clip) {
   switch (Clip) {
     case EClip::Idle: return Spec.IdleSeconds;
-    case EClip::LungeAttack: return 14.0f / 24.0f;
-    case EClip::HitReact: return 10.0f / 24.0f;
-    case EClip::DeathSettle: return 21.0f / 24.0f;
+    case EClip::LungeAttack: return Spec.LungeFrames / ClipFps;
+    case EClip::HitReact: return Spec.HitFrames / ClipFps;
+    case EClip::DeathSettle: return Spec.DeathFrames / ClipFps;
     default: return 0.0f;
   }
 }

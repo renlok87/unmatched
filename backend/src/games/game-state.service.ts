@@ -1,3 +1,5 @@
+import { cauldronIngredients } from '../game-engine/engine/sisters';
+import { shakespeareLine, shakespeareSyllableCount } from '../game-engine/engine/shakespeare';
 import { ConflictException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service';
@@ -87,6 +89,13 @@ export interface SerializedGameState {
     ci?: SerializedCombatInfo; // combatInfo — текущий бой
     cc?: GameStateMetadata['combatEffectContinuation'];
     cp?: GameStateMetadata['combatResolutionProgress'];
+    gl?: GameStateMetadata['glamours'];
+    am?: GameStateMetadata['afterLoveManeuver'];
+    sc?: GameStateMetadata['cauldrons'];
+    so?: string;
+    sl?: GameStateMetadata['shakespeareLines'];
+    sq?: GameStateMetadata['lineCompletions'];
+    sp?: GameStateMetadata['completedLinePlayerId'];
     pc?: number; // passCount
     wi?: string; // winnerId
     tsp?: Record<string, { x: number; y: number }>; // turnStartPositions (MOVED_THIS_TURN)
@@ -306,6 +315,13 @@ export function serializeGameState(state: GameState): SerializedGameState {
       wi: state.metadata.winnerId,
       tsp: state.metadata.turnStartPositions as Record<string, { x: number; y: number }> | undefined,
       pe: state.metadata.pendingEffects,
+      gl: state.metadata.glamours,
+      am: state.metadata.afterLoveManeuver,
+      sc: state.metadata.cauldrons,
+      so: state.metadata.cauldronSpellOwner,
+      sl: state.metadata.shakespeareLines,
+      sq: state.metadata.lineCompletions,
+      sp: state.metadata.completedLinePlayerId,
       pm: state.metadata.pendingManeuver,
       ps: state.metadata.pendingSchemeCardId,
       phd: state.metadata.pendingHandDiscard,
@@ -462,6 +478,13 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       winnerId: data.m.wi,
       turnStartPositions: data.m.tsp,
       pendingEffects: data.m.pe,
+      glamours: data.m.gl,
+      afterLoveManeuver: data.m.am,
+      cauldrons: data.m.sc,
+      cauldronSpellOwner: data.m.so,
+      shakespeareLines: data.m.sl,
+      lineCompletions: data.m.sq,
+      completedLinePlayerId: data.m.sp,
       pendingManeuver: data.m.pm,
       pendingSchemeCardId: data.m.ps,
       pendingHandDiscard: data.m.phd,
@@ -1049,6 +1072,11 @@ export class GameStateService {
     // Execution queues are server-only; player choices remain in pendingEffects.
     const publicMetadata = { ...state.metadata };
     delete publicMetadata.combatEffectContinuation;
+    delete publicMetadata.cauldronSpellOwner;
+    delete publicMetadata.lineCompletions;
+    delete publicMetadata.completedLinePlayerId;
+    delete publicMetadata.afterLoveManeuver;
+    delete publicMetadata.glamours; // Hidden deck order; active glamour is a public fighter effect.
     delete publicMetadata.combatResolutionProgress;
     // DET-1: состояние RNG предсказывает каждую будущую перетасовку и случайный
     // сброс — его не видит никто, даже владелец колоды.
@@ -1070,6 +1098,7 @@ export class GameStateService {
         return {
           ...choice,
           options: undefined,
+          ...(choice.sistersDeckTop && !choice.sistersDeckTop.combatBoost && { sistersDeckTop: undefined, text: undefined }),
           revealedCards: undefined,
           selectableCardIds: undefined,
           revealedCount: choice.cardChoice === 'DISCARD_OWN_AND_DAMAGE_HERO'
@@ -1176,11 +1205,17 @@ export class GameStateService {
       const movement = maneuver?.playerId === playerId && fighter.ownerId === playerId
         ? getManeuverMovement(state, fighter) : getFighterMovement(fighter);
       const basket = isLittleRed(fighter) ? basketSymbol(state, fighter.ownerId) : undefined;
-      return attackRange === undefined && movement === getFighterMovement(fighter) && !basket ? fighter : {
+      const slug = fighter.heroSlug ?? fighter.heroId;
+      const resource = basket ? `basket-${basket}`
+        : slug === 'shakespeare' && fighter.type === FighterType.HERO
+          ? `verse-${shakespeareSyllableCount(shakespeareLine(state, fighter.ownerId))}`
+          : slug === 'the-wayward-sisters'
+            ? `brew-${[...cauldronIngredients(state, fighter.ownerId)].sort().join(',')}` : undefined;
+      return attackRange === undefined && movement === getFighterMovement(fighter) && !resource ? fighter : {
         ...fighter,
         ...(attackRange !== undefined && { attackRange }),
         ...(movement !== getFighterMovement(fighter) && { movement }),
-        ...(basket && { effects: [...fighter.effects, { type: `basket-${basket}`, duration: 'permanent' as const }] }),
+        ...(resource && { effects: [...fighter.effects, { type: resource, duration: 'permanent' as const }] }),
       };
     });
 

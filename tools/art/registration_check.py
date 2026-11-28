@@ -197,8 +197,14 @@ def parse_specs(data) -> list[dict]:
             row[key] = value
         if not row["min_uu"] <= row["budget_uu"] <= row["max_uu"]:
             raise InputError(f"{prefix}: budgetUU должен быть в диапазоне budgetMinUU..budgetMaxUU")
+        clip_frames = {}
+        for field, default in (("lungeFrames", 14), ("hitFrames", 10), ("deathFrames", 21)):
+            duration = fighter.get(field, default)
+            if type(duration) not in (int, float) or not 1 <= duration <= 2_147_483_647 or duration != int(duration):
+                raise InputError(f"{prefix}: {field} должен быть положительным целым числом кадров")
+            clip_frames[field] = int(duration)
         frame = fighter.get("lungeContactFrame")
-        if type(frame) not in (int, float) or not 1 <= frame < 14 or frame != int(frame):
+        if type(frame) not in (int, float) or not 1 <= frame < clip_frames["lungeFrames"] or frame != int(frame):
             raise InputError(f"{prefix}: lungeContactFrame должен быть целым кадром внутри LungeAttack")
         row["contact_frame"] = int(frame)
         for key, seen in unique_fields.items():
@@ -469,7 +475,7 @@ def check_names(repo: Repo, ident) -> dict:
     for slug, e in heroes.items():
         for role in ("hero", "sidekick"):
             r = e.get(role) or {}
-            if isinstance(r, dict) and str(r.get("en", "")).lower() == fighter and fighter:
+            if isinstance(r, dict) and fighter in (str(r.get("en", "")).lower(), str(r.get("enSingle", "")).lower()):
                 hits.append((slug, role, r))
     if hits:
         slug, role, r = hits[0]
@@ -486,7 +492,7 @@ def check_names(repo: Repo, ident) -> dict:
     m = re.match(r"^(.+?)-sidekick-", entry.get("contentKey") or "")
     if m and ((heroes.get(m.group(1)) or {}).get("sidekick") or {}).get("numbered"):
         return _res("PASS", [f"нумерованный помощник {m.group(1)!r} (hud.plate)"])
-    return _res("FAIL", [f"нет записи с hero.en/sidekick.en = {ident['fighter']!r} (Р7-8): табличка — серверное имя"])
+    return _res("FAIL", [f"нет записи с hero.en/sidekick.en/sidekick.enSingle = {ident['fighter']!r} (Р7-8): табличка — серверное имя"])
 
 
 def check_de010(repo: Repo, ident, spec_row, consts) -> dict:

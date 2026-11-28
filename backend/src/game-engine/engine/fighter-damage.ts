@@ -1,6 +1,7 @@
 import { FighterType, type Fighter } from '../models/fighter.model';
 import type { GameState } from '../models/game-state.model';
 import { yennengaDamagePending, type ArcherDamage } from './yennenga';
+import { hasGlamour } from './titania';
 
 export function isBeowulf(fighter: Fighter): boolean {
   return fighter.type === FighterType.HERO && (fighter.heroSlug ?? fighter.heroId) === 'beowulf';
@@ -43,16 +44,20 @@ export function changeRage(state: GameState, playerId: string, delta: number): G
 }
 
 /** Apply one damage packet. The caller normalizes defeated players at its action boundary. */
-export function damageFighter(fighter: Fighter, amount: number): Fighter {
-  if (amount <= 0 || fighter.health <= 0 || fighter.isDefeated) return fighter;
-  const damaged = { ...fighter, health: Math.max(0, fighter.health - amount) };
+export function damageFighter(fighter: Fighter, amount: number, combat = false): Fighter {
+  if (amount <= 0 || fighter.health <= 0 || fighter.isDefeated || (!combat && hasGlamour(fighter, 'sleep'))) return fighter;
+  const hamlet = fighter.type === FighterType.HERO && (fighter.heroSlug ?? fighter.heroId) === 'hamlet';
+  const tracked = hamlet && !fighter.effects.some(effect => effect.type === 'hamletDamagedThisTurn');
+  const damaged = { ...fighter, health: Math.max(0, fighter.health - amount), ...(tracked && {
+    effects: [...fighter.effects, { type: 'hamletDamagedThisTurn', duration: 'turn' as const }],
+  }) };
   return isBeowulf(damaged) ? adjustBeowulfRage(damaged, 1) : damaged;
 }
 
-export function applyDamagePacket(state: GameState, fighterId: string, amount: number, archers: ArcherDamage = {}): GameState {
+export function applyDamagePacket(state: GameState, fighterId: string, amount: number, archers: ArcherDamage = {}, combat = false): GameState {
   const redirected = Object.values(archers).reduce((sum, damage) => sum + damage, 0);
   return { ...state, fighters: state.fighters.map(fighter => damageFighter(fighter,
-    fighter.id === fighterId ? amount - redirected : (archers[fighter.id] ?? 0))) };
+    fighter.id === fighterId ? amount - redirected : (archers[fighter.id] ?? 0), combat)) };
 }
 
 export function damageOrOfferArchers(state: GameState, fighterId: string, amount: number): GameState {

@@ -3262,9 +3262,10 @@ bool FS09MoveSelPendingMovePlaceTest::RunTest(const FString&) {
     R = MsClick(Input, FIntPoint(5, 5), FString(), Ui, Snap, Board, Fighters);
     TestTrue(TEXT("the figure on the space is picked (MS-R-71 step 2)"), R.bSelectionChanged && Ui.PendingFighterId == TEXT("s"));
     Ui.OnSnapshot(Snap, Board, Fighters);
-    TestTrue(TEXT("MS-DATA pending.move.immobilized (allowed as the server)"),
+    TestTrue(TEXT("MS-DATA pending.move.immobilized records the stationary selection"),
              MsTracedLine(Ui, {TEXT("MS-DATA pending.move.immobilized"), TEXT("fighter=s")}));
-    TestTrue(TEXT("the immobilized fighter still has its spaces (server allows, MS-E-63)"), Ui.PendingCells.Num() > 1);
+    TestEqual(TEXT("the immobilized fighter may only stay on its current space"), Ui.PendingCells.Num(), 1);
+    TestTrue(TEXT("the immobilized fighter may confirm staying"), Ui.PendingCells.Contains(FS08BoardModel::CellKey(5, 5)));
     const FS09InputResult Back = Input.PendingStepBack(Ui, Fighters);
     TestTrue(TEXT("Esc drops the fighter when another may be picked"), Back.bHandled && Ui.PendingFighterId.IsEmpty());
   }

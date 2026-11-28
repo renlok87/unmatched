@@ -15,6 +15,7 @@ import { damageFighter } from '../engine/fighter-damage';
 import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { Card, DeckState, HandZone } from '../models/card.model';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
+import { addToCauldron, playerUsesCauldron } from '../engine/sisters';
 
 /**
  * Результат операции с колодой
@@ -116,6 +117,7 @@ export class DeckManagementService {
     userId: string,
     cardInstanceId: string,
     causedBy?: string,
+    committedCombatCard = false,
   ): Promise<GameState> {
     this.logger.debug(`Discarding card ${cardInstanceId} for user ${userId}`);
 
@@ -140,7 +142,7 @@ export class DeckManagementService {
       { ...card, isVisible: false },
     ];
 
-    const discarded: GameState = {
+    let discarded: GameState = {
       ...state,
       handZones: {
         ...state.handZones,
@@ -154,6 +156,9 @@ export class DeckManagementService {
         [userId]: newDiscard,
       },
     };
+    if (!committedCombatCard && playerUsesCauldron(state, userId)) {
+      discarded = addToCauldron({ ...discarded, discardPiles: state.discardPiles }, userId, card);
+    }
     return causedBy && causedBy !== userId && /^And the Beautiful Bess!$/i.test(card.nameEn ?? card.name)
       ? this.drawCards(discarded, userId, 1) : discarded;
   }

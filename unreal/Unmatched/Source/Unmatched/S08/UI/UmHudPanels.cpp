@@ -41,7 +41,9 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
       break;
     }
   }
-  const FString HeroKey = Hero ? Hero->Id + TEXT("|") + Hero->Name : FString();
+  const FString SistersSlug(TEXT("the-wayward-sisters"));
+  const bool bSisters = Hero ? Hero->HeroSlug == SistersSlug : Memory.HeroKey == SistersSlug;
+  const FString HeroKey = bSisters ? SistersSlug : Hero ? Hero->Id + TEXT("|") + Hero->Name : FString();
   if (Hero && HeroKey != Memory.HeroKey) {
     // a new hero = a new game (or the first frame): the sidekicks seen start again. 2026-10-15 playtest: the id alone
     // repeats between games («f-0-hero» Medusa, then King Arthur) - the second room kept two dead Harpies beside
@@ -52,15 +54,16 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
   }
   if (Hero) Memory.HeroMaxHp = FMath::Max(Memory.HeroMaxHp, Hero->MaxHealth);
   const FString FighterName = Hero ? (Hero->Label.IsEmpty() ? Hero->Name : Hero->Label) : FString();
-  M.HeroName = !HeroName.IsEmpty() ? HeroName : !FighterName.IsEmpty() ? FighterName : Memory.HeroName;
+  M.HeroName = bSisters ? TEXT("The Wayward Sisters") :
+               !HeroName.IsEmpty() ? HeroName : !FighterName.IsEmpty() ? FighterName : Memory.HeroName;
   Memory.HeroName = M.HeroName;
   M.bHasHp = Hero != nullptr || !Memory.HeroId.IsEmpty();
-  M.Hp = Hero ? Hero->Health : 0;
-  M.MaxHp = Hero ? Hero->MaxHealth : Memory.HeroMaxHp;
+  M.Hp = !bSisters && Hero ? Hero->Health : 0;
+  M.MaxHp = bSisters ? 0 : Hero ? Hero->MaxHealth : Memory.HeroMaxHp;
   // the sidekicks: every fighter of the player that is not the hero; a fallen one keeps its plate (04 §2.2)
   TSet<FString> Seen;
   for (const FS08BoardFighter& F : Fighters) {
-    if (F.OwnerId != PlayerId || F.bIsHero) continue;
+    if (F.OwnerId != PlayerId || (F.bIsHero && !bSisters)) continue;
     Seen.Add(F.Id);
     FUmSidekickView* S = Memory.Sidekicks.Find(F.Id);
     if (!S) {
@@ -75,7 +78,7 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
     S->Id = F.Id;
     S->Name = F.Label.IsEmpty() ? F.Name : F.Label;
     S->Number = SidekickNumber(S->Name);
-    S->Key = SidekickKey(F.HeroSlug, S->Name);
+    S->Key = bSisters ? FName(*SistersSlug) : SidekickKey(F.HeroSlug, S->Name);
     S->Hp = F.Health;
     S->MaxHp = FMath::Max(S->MaxHp, F.MaxHealth);
     // 2026-10-15 playtest («Крылатое буйство» returned Harpy 2): a revived sidekick kept the grey «fallen» plate - the
@@ -91,11 +94,18 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
       S.Hp = 0;
     }
     M.Sidekicks.Add(S);
+    if (bSisters) {
+      M.Hp += S.Hp;
+      M.MaxHp += S.MaxHp;
+    }
   }
   // the harpies 1..3 in their order (ВР-72), a named sidekick first
   M.Sidekicks.StableSort([](const FUmSidekickView& A, const FUmSidekickView& B) { return A.Number < B.Number; });
   // the state of 04 §7.1
-  if (!Memory.HeroId.IsEmpty() && IsFallen(Memory.HeroId)) {
+  const bool bFallen = bSisters
+      ? M.Sidekicks.Num() > 0 && !M.Sidekicks.ContainsByPredicate([](const FUmSidekickView& F) { return !F.bFallen; })
+      : !Memory.HeroId.IsEmpty() && IsFallen(Memory.HeroId);
+  if (bFallen) {
     M.State = EUmPanelState::Fallen;
   } else if (bSideTurn && !bGameOver) {
     M.State = Side == EUmPanelSide::Own ? EUmPanelState::Own : (bBotActing ? EUmPanelState::Ai : EUmPanelState::Opp);

@@ -2131,13 +2131,11 @@ TSet<uint64> FS09CommandUi::PendingMoveCells(const FS08BoardModel& Board,
                                              const TArray<FS08BoardFighter>& Fighters,
                                              const FS08BoardFighter& Mover,
                                              int32 Allowance,
-                                             bool bPassThroughEnemies) const {
+                                             const FS08ReachOptions& Options) const {
   // 04 §3.3 (MS-T-04): the canonical reach of the model - living enemies of
   // the moved fighter's owner (IsAliveBlocker) block unless the effect passes
   // through them; allies and defeated fighters never block.
   TSet<uint64> Out;
-  FS08ReachOptions Options;
-  Options.bPassThroughEnemies = bPassThroughEnemies;
   const FS08ReachMap Reach = FS08BoardModel::ComputeReachMap(Board, Fighters, Mover.Id, Allowance, Options);
   if (!Reach.bValid) return Out;
   // The mover's own cell stays legal (zero-step resolve of an "up to N" move);
@@ -2307,6 +2305,7 @@ FS09Reason FS09CommandUi::PendingCellReason(int32 X, int32 Y, const FS08BoardMod
   if (Occupant) return Make(Occupant->OwnerId != Mover->OwnerId ? TEXT("why.cell.enemy") : TEXT("why.cell.ally"));
   FS08ReachOptions Options;
   Options.bPassThroughEnemies = PendingChoice.bCanPassThroughEnemies;
+  Options.bPassThroughEnemySidekicks = PendingChoice.bCanPassThroughEnemySidekicks;
   const FS08ReachMap Unlimited = FS08BoardModel::ComputeReachMap(Board, Fighters, Mover->Id, MAX_int32, Options);
   const int32 Need = Unlimited.DistanceTo(FIntPoint(X, Y));
   const int32 Have = PendingChoice.bHasValue ? PendingChoice.Value : 1;
@@ -2344,8 +2343,7 @@ void FS09CommandUi::TracePendingMovePlace(const FS08BoardModel& Board, const TAr
                                    *PendingChoice.Type, Prompt.LegalFighters));
   }
   if (Prompt.bImmobilized) {
-    // MS-E-63: allowed as the server allows it (R1-D02); the rule is open until MS-T-19.
-    DraftTraceLine(FString::Printf(TEXT("MS-DATA pending.move.immobilized fighter=%s id=%s (allowed; rule open, MS-T-19)"),
+    DraftTraceLine(FString::Printf(TEXT("MS-DATA pending.move.immobilized fighter=%s id=%s (stationary only)"),
                                    *Prompt.FighterId, *PendingChoice.Id));
   }
 }
@@ -2364,7 +2362,7 @@ TSet<uint64> FS09CommandUi::PendingCellsFor(const FString& FighterId, const FS08
       if (Type == TEXT("MOVE")) {
         return PendingMoveCells(Board, Fighters, Fighter,
                                 PendingChoice.bHasValue ? PendingChoice.Value : 1,
-                                PendingChoice.bCanPassThroughEnemies);
+                                {PendingChoice.bCanPassThroughEnemies, PendingChoice.bCanPassThroughEnemySidekicks});
       }
       // PLACE: any passable free cell (revive may target a defeated fighter,
       // whose own cell counts as free); optional zone restriction.

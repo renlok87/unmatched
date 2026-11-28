@@ -11,6 +11,8 @@
  * создавался вообще, и все игровые мутации падали на loadState.
  */
 
+import { specialRosterEffects } from '../../game-engine/effects/special-roster-effects';
+import { startTitaniaTurn } from '../../game-engine/engine/titania';
 import { BadRequestException, Injectable, Logger, Optional } from '@nestjs/common';
 import { HeroAbilityRegistry } from '../../game-engine/abilities/hero-ability-registry';
 import { PrismaService } from '../../database/prisma.service';
@@ -44,6 +46,7 @@ import { fogPending, isInvisibleMan } from '../../game-engine/engine/invisible-m
 import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hyde';
 import { openWukongTurnChoice, WUKONG_SLUG } from '../../game-engine/engine/wukong';
 import { openGenieTurnChoice } from '../../game-engine/engine/genie';
+import { openHamletTurnChoice } from '../../game-engine/engine/hamlet';
 import type { Board } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
@@ -154,10 +157,15 @@ export class GameInitializationService {
       );
       occupied.add(`${basePos.x}:${basePos.y}`);
       const heroFighterId = `f-${seat}-hero`;
-      const sidekicks = this.parseSidekicks(hero.sidekicks, hero.properties);
       // Слаг для HeroAbilityRegistry: handlers ключуются 'daredevil'/'ms-marvel',
       // heroId — cuid. Пишем и герою, и сайдкикам (handler ищет бойцов героя)
       const heroSlug = slugifyHeroName(hero.name);
+      const threeSisters = heroSlug === 'the-wayward-sisters';
+      const sidekicks = threeSisters ? [] : this.parseSidekicks(hero.sidekicks, hero.properties);
+      const otherSisters = threeSisters ? [2, 3].map(number => ({
+        name: `Wayward Sister ${number}`, health: hero.health, movement: hero.movement,
+        attackType: normalizeAttackType((hero.properties as { attackType?: unknown } | null)?.attackType),
+      })) : [];
       // Топология: сайдкики не занимают стартовые пространства героев
       // следующих мест (их герои ещё не выставлены)
       const reservedStarts = topology
@@ -169,7 +177,7 @@ export class GameInitializationService {
           )
         : null;
 
-      const sidekickFighters: Fighter[] = sidekicks.map((sk, i) => {
+      const companions: Fighter[] = [...sidekicks, ...otherSisters].map((sk, i) => {
         const startsInReserve = heroSlug === WUKONG_SLUG;
         // GD-016: легальная серверная расстановка — сайдкик на отдельной
         // свободной клетке, разделяющей хотя бы одну зону с героем
@@ -182,11 +190,11 @@ export class GameInitializationService {
           : this.findSidekickCell(boardState, occupied, basePos);
         if (!startsInReserve) occupied.add(posKey(position));
         return {
-          id: `f-${seat}-sk${i}`,
+          id: threeSisters ? `f-${seat}-sister${i + 2}` : `f-${seat}-sk${i}`,
           ownerId: player.userId,
           heroId: hero.id,
           name: sk.name || `${hero.name} Sidekick ${i + 1}`,
-          type: FighterType.MINION,
+          type: threeSisters ? FighterType.HERO : FighterType.MINION,
           health: startsInReserve ? 0 : sk.health ?? 1,
           maxHealth: sk.health ?? 1,
           ...(startsInReserve && { isDefeated: true }),
@@ -205,14 +213,14 @@ export class GameInitializationService {
         id: heroFighterId,
         ownerId: player.userId,
         heroId: hero.id,
-        name: heroSlug === 'jekyll-hyde' ? JEKYLL : hero.name,
+        name: heroSlug === 'jekyll-hyde' ? JEKYLL : threeSisters ? 'Wayward Sister 1' : hero.name,
         type: (hero.fighterType as FighterType) || FighterType.HERO,
         health: hero.health,
         maxHealth: hero.health,
         position: basePos,
         effects: heroSlug === 'beowulf' ? [{ type: 'rage', value: 1, duration: 'permanent', source: 'beowulf' }] : [],
-        hasSidekick: sidekickFighters.length > 0,
-        sidekickIds: sidekickFighters.map((f) => f.id),
+        hasSidekick: sidekicks.length > 0,
+        sidekickIds: companions.filter(fighter => fighter.type === FighterType.MINION).map(fighter => fighter.id),
         // Мусор в БД (0/null/NaN/строка) → дефолт 2
         movement: Number.isInteger(hero.movement) && hero.movement >= 1 ? hero.movement : 2,
         // attackType героя лежит в Hero.properties (backfill-attack-type.ts);
@@ -221,7 +229,7 @@ export class GameInitializationService {
         heroSlug,
       };
 
-      fighters.push(heroFighter, ...sidekickFighters);
+      fighters.push(heroFighter, ...companions);
 
       // --- Колода: реальные карты героя, развёрнутые по count ---
       const deckCards: Card[] = hero.cards.flatMap((card) => {
@@ -243,7 +251,7 @@ export class GameInitializationService {
           // (Card.text = textEn: A Momentary Glance, Winged Frenzy, …) —
           // парсим fullText на инжесте, чтобы матч не играл их как молчаливый
           // no-op без бэкфилла БД.
-          effects: this.resolveCardEffects(card),
+          effects: specialRosterEffects(heroSlug, card, this.resolveCardEffects(card, heroSlug)),
           // Текст эффекта — едет в state (рука/колода/сброс) для playScheme
           text: card.text ?? undefined,
           textRu: card.textRu ?? undefined,
@@ -273,7 +281,7 @@ export class GameInitializationService {
         heroId: hero.id,
         health: hero.health,
         maxHealth: hero.health,
-        fighterIds: [heroFighter.id, ...sidekickFighters.map((f) => f.id)],
+        fighterIds: [heroFighter.id, ...companions.map(fighter => fighter.id)],
         isAlive: true,
       });
     }
@@ -314,6 +322,7 @@ export class GameInitializationService {
     if (fogSetup.length) state = { ...state, metadata: { ...state.metadata, pendingEffects: fogSetup } };
     state = openWukongTurnChoice(openJekyllTurnChoice(state));
     state = openGenieTurnChoice(state);
+    state = startTitaniaTurn(openHamletTurnChoice(state));
     if (fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId && fighter.heroSlug === 'dracula') && this.abilityRegistry) {
       state = await this.abilityRegistry.triggerOnTurnStartExtended('dracula', state, state.currentTurnPlayerId);
     }
@@ -352,8 +361,20 @@ export class GameInitializationService {
     effectAfter?: string | null;
     effectBoost?: string | null;
     effectOngoing?: string | null;
-  }): CardEffect[] {
+  }, heroSlug?: string): CardEffect[] {
     const effects = normalizeCardEffects(card.effects, card.id);
+    if (heroSlug === 'shakespeare' && !effects.some(effect => effect.source === 'manual')) {
+      let completion: string | undefined;
+      const split = (value?: string | null): string | undefined => {
+        const [ordinary, last] = value?.split(/\bcompletion\s*:\s*/i) ?? [];
+        if (last) completion = last;
+        return ordinary?.trim();
+      };
+      const effects = parseCardEffectTexts({ immediately: split(card.effectImmediately),
+        during: split(card.effectDuring), after: split(card.effectAfter), fullText: split(card.text) }, card.id).effects;
+      return [...effects, ...parseCardEffectTexts({ fullText: completion }, `${card.id}-line`).effects
+        .map(effect => ({ ...effect, timing: EffectTiming.LINE_COMPLETION }))];
+    }
     const printedText = card.text?.trim() || undefined;
     const fullText = card.cardType === 'SCHEME' ? printedText : undefined;
     // ATTACK-карты несут боевой текст в effectDuring («You may BOOST this

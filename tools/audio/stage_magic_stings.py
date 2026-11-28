@@ -32,7 +32,13 @@ def sidekick_cue(notes, harmonics):
     return stereo, seconds, lufs(stereo, SR)
 
 
-def main(out):
+SIDEKICK_SCORES = {
+    "SUNWUKONG": (("A4", "G4", "D4"), [1, .4, .17, .09]),
+    "HARRYHOUDINI": (("F#4", "C4", "B3"), [1, .19, .12, .24]),
+}
+
+
+def main(out, scores=SCORES, sidekick_scores=SIDEKICK_SCORES):
     out.mkdir(parents=True, exist_ok=True)
     manifest, report = [], {}
 
@@ -43,12 +49,12 @@ def main(out):
         manifest.append({"src": source.resolve().as_posix(), "dest": "/Game/Audio/Stings", "name": name})
         report[bank] = {"seconds": seconds, **loudness}
 
-    for key, score in SCORES.items():
+    for key, score in scores.items():
         for event, settings in SETTINGS.items():
             sample, loudness = render(score, event)
             save(f"STG-{event}-{key}", sample, settings[0], loudness)
-    save("STG-SIDEKICK-DOWN-SUNWUKONG", *sidekick_cue(("A4", "G4", "D4"), [1, .4, .17, .09]))
-    save("STG-SIDEKICK-DOWN-HARRYHOUDINI", *sidekick_cue(("F#4", "C4", "B3"), [1, .19, .12, .24]))
+    for key, (notes, harmonics) in sidekick_scores.items():
+        save(f"STG-SIDEKICK-DOWN-{key}", *sidekick_cue(notes, harmonics))
 
     (out / "import-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (out / "sting-measurements.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

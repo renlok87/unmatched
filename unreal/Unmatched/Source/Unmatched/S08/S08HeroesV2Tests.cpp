@@ -244,6 +244,20 @@ bool FS08HeroesV2RegistryTest::RunTest(const FString&) {
   }
   CheckRejected(TEXT("idleOnly must be a boolean"), Document(Rigid.Replace(TEXT("true,\"fighterName\""), TEXT("1,\"fighterName\""))),
                 TEXT("idleOnly"));
+  const FString Extended = TEXT("{\"lungeFrames\":16,\"hitFrames\":11,\"deathFrames\":23,") +
+                          Row.Replace(TEXT("Frame\":7"), TEXT("Frame\":15")).Mid(1);
+  TArray<FHeroSpec> ExtendedSpecs;
+  if (TestTrue("authored clip lengths parse", TryParseRegistry(Document(Extended), ExtendedSpecs, Error)) &&
+      TestEqual("one figure with authored clip lengths", ExtendedSpecs.Num(), 1)) {
+    TestEqual("extended attack length", ExpectedClipSeconds(ExtendedSpecs[0], EClip::LungeAttack), 16.0f / 24.0f);
+    TestEqual("extended hit length", ExpectedClipSeconds(ExtendedSpecs[0], EClip::HitReact), 11.0f / 24.0f);
+    TestEqual("extended death length", ExpectedClipSeconds(ExtendedSpecs[0], EClip::DeathSettle), 23.0f / 24.0f);
+    TestEqual("contact inside the extended clip", ExtendedSpecs[0].LungeContactFrame, 15);
+  }
+  CheckRejected(TEXT("fractional clip duration"), Document(Extended.Replace(TEXT("Frames\":16"), TEXT("Frames\":16.5"))),
+                TEXT("lungeFrames"));
+  CheckRejected(TEXT("contact after the end"), Document(Extended.Replace(TEXT("Frame\":15"), TEXT("Frame\":16"))),
+                TEXT("lungeContactFrame"));
   CheckRejected(TEXT("invalid contact frame"), Document(Row.Replace(TEXT("Frame\":7"), TEXT("Frame\":7.5"))),
                 TEXT("lungeContactFrame"));
   CheckRejected(TEXT("unsafe asset key"), Document(Row.Replace(TEXT("\"RegistryTest\""), TEXT("\"../registry\""))), TEXT("key"));

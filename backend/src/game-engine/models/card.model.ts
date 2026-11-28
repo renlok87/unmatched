@@ -78,6 +78,10 @@ export interface CardEffect {
   readonly cardChoice?: CardChoice;
   readonly cardTitlePrefix?: string;
   readonly recoverPlayedOrBasketTop?: boolean;
+  readonly immobilizeAfterPlace?: boolean;
+  readonly cauldronOperation?: 'RECOVER' | 'REFILL' | 'DECK_TOP' | 'REMEDY' | 'REVEAL_TOP_FOR_BOOST';
+  readonly glamourOperation?: 'RECOVER' | 'DRAW' | 'CANCEL' | 'SET_VALUE' | 'PLACE';
+  readonly excludeZonesOfFighterName?: string;
   readonly drawOnDecline?: number;
   /** Откуда берётся BOOST-карта (для type BOOST) */
   readonly boostSource?: BoostSource;
@@ -86,6 +90,7 @@ export interface CardEffect {
   /** MOVE: путь может проходить через клетки врагов (Winged Frenzy);
    *  конечная клетка всё равно обязана быть свободной */
   readonly canPassThroughEnemies?: boolean;
+  readonly canPassThroughEnemySidekicks?: boolean;
   /** RETURN_DEFEATED / pending: зона бойца с этим именем ограничивает выбор клетки */
   readonly zoneFighterName?: string;
   readonly placeAdjacentTo?: string;
@@ -119,6 +124,7 @@ export interface CardEffect {
   readonly opposingCardValue?: 'boost' | 'printed' | 'zero' | 'ignore';
   /** Swap the defending fighter with its named ally, keeping the committed defense. */
   readonly replaceDefenderOnSwap?: boolean;
+  readonly recoverSourceAfterDiscard?: boolean;
   readonly chooseTarget?: boolean;
   readonly rageCost?: number;
   /** Исходное предложение текста — для лога/manualEffects */
@@ -142,6 +148,7 @@ export type EffectConditionKind =
   | 'LOST_COMBAT'
   | 'PREDICTED_ATTACK_VALUE'
   | 'WON_COMBAT_THIS_TURN'
+  | 'HAMLET_DAMAGED'
   | 'COMBAT_DAMAGE_THIS_TURN_AT_LEAST'
   | 'IS_ATTACKING'
   | 'IS_DEFENDING'
@@ -162,6 +169,8 @@ export type EffectConditionKind =
   | 'ON_FOG'
   | 'STARTED_ON_FOG'
   | 'OPPONENT_IS_HERO'
+  | 'OPPONENT_IS_FLANKED'
+  | 'OPPONENT_PLAYED_VERSATILE'
   | 'OPPONENT_PLAYED_DEFENSE'
   | 'SHARES_ZONE_WITH_ALLY'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
@@ -204,6 +213,11 @@ export type CountSource =
   | 'RAGE'
   | 'DAMAGE_DEALT'
   | 'OPPONENT_ZONES'
+  | 'CAULDRON_INGREDIENTS'
+  | 'FRIENDLY_ZONES'
+  | 'HORROR_IN_LINE'
+  | 'ALLIES_ADJACENT_TO_OPPONENT'
+  | 'GLAMOUR_DISCARD'
   | 'DAMAGE_TAKEN';
 
 export interface CountSpec {
@@ -242,6 +256,10 @@ export type CardChoice =
   | 'RECOVER_WUKONG_FORM'
   | 'BOTTOM_FROM_OPPONENT_HAND'
   | 'RECOVER_COMBAT_BOOST'
+  | 'BOTTOM_AND_DRAW'
+  | 'RECOVER_CAULDRON'
+  | 'MOVE_DISCARD_TO_CAULDRON'
+  | 'DISCARD_FROM_CAULDRON'
   | 'INSPECT_OPPONENT_HAND'
   | 'DISCARD_FROM_OPPONENT_HAND'
   | 'SHUFFLE_NON_SCHEME_FROM_DISCARD'
@@ -301,6 +319,7 @@ export enum EffectType {
   GAIN_ACTION = 'GAIN_ACTION',
   // «Prevent all damage»
   PREVENT_DAMAGE = 'PREVENT_DAMAGE',
+  LIMIT_COMBAT_DAMAGE = 'LIMIT_COMBAT_DAMAGE',
   END_TURN = 'END_TURN',
   // «Choose one: …» — игрок выбирает chooseCount опций из options (интерактивно)
   CHOOSE_ONE = 'CHOOSE_ONE',
@@ -328,6 +347,14 @@ export enum EffectType {
   DEFEAT_FIGHTER = 'DEFEAT_FIGHTER',
   BONUS_ATTACK = 'BONUS_ATTACK',
   ALLOW_BASKET_DEFENSE = 'ALLOW_BASKET_DEFENSE',
+  HAMLET_CYCLE = 'HAMLET_CYCLE',
+  HAMLET_RANDOM_DISCARD = 'HAMLET_RANDOM_DISCARD',
+  HAMLET_RECOVER_TOP = 'HAMLET_RECOVER_TOP',
+  SISTERS_CAST = 'SISTERS_CAST',
+  SISTERS_CAULDRON = 'SISTERS_CAULDRON',
+  SHAKESPEARE_LINE_CARD = 'SHAKESPEARE_LINE_CARD',
+  TITANIA_GLAMOUR = 'TITANIA_GLAMOUR',
+  RETURN_OPPOSING_COMBAT_CARD = 'RETURN_OPPOSING_COMBAT_CARD',
   // маркер нераспознанного текста: не исполняется, едет в manualEffects + warn
   UNSUPPORTED = 'UNSUPPORTED',
 }
@@ -346,6 +373,7 @@ export enum EffectTiming {
   TURN_END = 'TURN_END',
   // effectImmediately — при вскрытии карт в COMBAT_RESOLVE (до during)
   ON_REVEAL = 'ON_REVEAL',
+  LINE_COMPLETION = 'LINE_COMPLETION',
 }
 
 /**
@@ -356,6 +384,8 @@ export enum EffectTarget {
   DEFENDER = 'DEFENDER',
   SELF = 'SELF',
   ALL_ENEMIES = 'ALL_ENEMIES',
+  FLANKED_ENEMIES = 'FLANKED_ENEMIES',
+  OTHERS_IN_FIGHTER_ZONE = 'OTHERS_IN_FIGHTER_ZONE',
   ALL_ALLIES = 'ALL_ALLIES',
   // противник в текущем бою
   OPPOSING_FIGHTER = 'OPPOSING_FIGHTER',
@@ -367,6 +397,7 @@ export enum EffectTarget {
   ENEMIES_ON_FOG = 'ENEMIES_ON_FOG',
   ANY_FIGHTER = 'ANY_FIGHTER',
   ANY_ADJACENT_FIGHTER = 'ANY_ADJACENT_FIGHTER',
+  ADJACENT_ALLY = 'ADJACENT_ALLY',
   // «Move Daredevil…» / «Dr. Watson recovers…» — по fighterName
   NAMED_FIGHTER = 'NAMED_FIGHTER',
   // игрок-оппонент (для OPPONENT_DISCARD)

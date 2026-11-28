@@ -333,6 +333,23 @@ bool FUmHudPlayerPanelSidekicksTest::RunTest(const FString&) {
   TArray<FS08BoardFighter> NewGame = {Fighter(TEXT("g-1-h"), TEXT("p1"), TEXT("Medusa"), true, 16, 16, TEXT("medusa"))};
   M = UmHudPanel::Gather(EUmPanelSide::Own, TEXT("p1"), TEXT("Medusa"), NewGame, false, false, false, IsFallen, Medusa);
   TestEqual(TEXT("new game: no sidekick kept"), M.Sidekicks.Num(), 0);
+
+  TArray<FS08BoardFighter> Sisters = {
+      Fighter(TEXT("f-1-hero"), TEXT("p1"), TEXT("Wayward Sister 1"), true, 6, 6, TEXT("the-wayward-sisters")),
+      Fighter(TEXT("f-1-sister2"), TEXT("p1"), TEXT("Wayward Sister 2"), true, 6, 6, TEXT("the-wayward-sisters")),
+      Fighter(TEXT("f-1-sister3"), TEXT("p1"), TEXT("Wayward Sister 3"), true, 4, 6, TEXT("the-wayward-sisters")),
+  };
+  M = UmHudPanel::Gather(EUmPanelSide::Own, TEXT("p1"), FString(), Sisters, true, false, false, IsFallen, Medusa);
+  TestEqual(TEXT("the coven uses the team portrait and title"), M.HeroName, FString(TEXT("The Wayward Sisters")));
+  if (TestEqual(TEXT("all three Sisters have health in the panel"), M.Sidekicks.Num(), 3)) {
+    TestEqual(TEXT("the third health plate has number 3"), M.Sidekicks[2].Number, 3);
+  }
+  TestEqual(TEXT("the coven health is summed"), M.Hp, 16);
+  Sisters[0].Health = 0;
+  Crossed.Add(TEXT("f-1-hero"));
+  M = UmHudPanel::Gather(EUmPanelSide::Own, TEXT("p1"), FString(), Sisters, true, false, false, IsFallen, Medusa);
+  TestTrue(TEXT("the coven is playable after its first fallen Sister"), M.State == EUmPanelState::Own &&
+      M.Sidekicks.Num() == 3 && M.Sidekicks[0].bFallen && !M.Sidekicks[1].bFallen && M.Hp == 10 && M.MaxHp == 18);
   return true;
 }
 

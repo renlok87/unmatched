@@ -217,11 +217,18 @@ def test_audio_key_must_match_asset_card(repo):
 @pytest.mark.parametrize("key,value", [
     ("key", "kingarthur"), ("audioKey", "arthur"), ("fighterName", "king arthur"),
     ("lungeContactFrame", 7.5), ("budgetUU", None), ("isHero", 1),
+    ("lungeFrames", 8), ("hitFrames", 11.5), ("deathFrames", 0),
 ])
 def test_invalid_registry_is_rejected_as_a_whole(key, value):
     rows = [SPECS["fighters"][0], {**SPECS["fighters"][1], key: value}]
     with pytest.raises(R.InputError, match=r"fighters\[1\]"):
         R.parse_specs({"schemaVersion": 1, "fighters": rows})
+
+
+def test_lunge_contact_can_use_the_authored_duration():
+    row = {**SPECS["fighters"][1], "lungeFrames": 16, "hitFrames": 11, "deathFrames": 23, "lungeContactFrame": 15}
+    specs = R.parse_specs({"schemaVersion": 1, "fighters": [row]})
+    assert specs[0]["contact_frame"] == 15
 
 
 def test_missing_cue_key_and_cook_dir(repo):

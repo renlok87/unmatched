@@ -154,6 +154,7 @@ export interface EffectContext {
    *  способность его героя) — CANCEL_EFFECTS этой стороны не действует */
   readonly opposingCardUncancellable?: boolean;
   readonly opposingPrintedValue?: number;
+  readonly opposingCardType?: Card['cardType'];
   readonly opposingBoostValue?: number;
 }
 
@@ -169,6 +170,7 @@ export interface CombatEffectContinuation {
   readonly defenseValueLocked?: boolean;
   readonly preventDamageToAttacker: boolean;
   readonly preventDamageToDefender: boolean;
+  readonly defenderDamageLimit?: number;
   readonly reflectDamageFromDefender?: boolean;
   readonly ignoreDefense?: boolean;
 }
@@ -378,6 +380,13 @@ export interface LastEffect {
  * Метаданные состояния
  */
 export interface GameStateMetadata {
+  readonly afterLoveManeuver?: GameStateMetadata['pendingManeuver'];
+  readonly shakespeareLines?: Readonly<Record<string, readonly Card[]>>;
+  readonly lineCompletions?: readonly EffectContext[];
+  readonly completedLinePlayerId?: string;
+  readonly cauldrons?: Readonly<Record<string, readonly Card[]>>;
+  readonly cauldronSpellOwner?: string;
+  readonly glamours?: Readonly<Record<string, import('../engine/titania').GlamourState>>;
   readonly fixedTurnCardValue?: { readonly playerId: string; readonly value: number };
   readonly lastHandShield?: { readonly playerId: string; readonly cardName: string; readonly sequenceNumber: number };
   /** Maneuver has drawn and spent its action; movement/boost still await the owner. */
@@ -453,6 +462,12 @@ export interface GameStateMetadata {
  * Other legacy pending effects retain their existing turn-expiry behavior.
  */
 export interface PendingEffect {
+  readonly cauldronRemedy?: boolean;
+  readonly sistersDeckTop?: { readonly cardId: string; readonly ownerId: string; readonly combatBoost?: boolean };
+  readonly hamletCycle?: 'BOTTOM_COUNT' | 'DRAW_COUNT';
+  readonly glamourChoices?: readonly import('../engine/titania').Glamour[];
+  readonly immobilizeAfterPlace?: boolean;
+  readonly sistersSpell?: { readonly free: boolean; readonly left: number; readonly indexes: readonly number[] };
   readonly id: string;
   readonly jekyllFighterId?: string;
   readonly wukongSummon?: { readonly heroId: string; readonly cloneId: string; readonly replacesHero?: boolean };
@@ -506,14 +521,24 @@ export interface PendingEffect {
   readonly targetsOpponent?: boolean;
   /** TARGET_FIGHTER: допустимые цели (живые бойцы, revalidated на резолве) */
   readonly targetFighterIds?: readonly string[];
+  readonly heal?: number;
   /** TARGET_FIGHTER: урон выбранной цели */
   readonly damage?: number;
   /** TARGET_FIGHTER: добор владельца выбора ПОСЛЕ урона (Dracula: «If you do,
    *  draw a card»); отказ от выбора — без добора */
   readonly drawAfterDamage?: number;
   readonly recoverCardOnDefeatId?: string;
+  readonly swap?: {
+    readonly fighterId: string;
+    readonly allyOnly: boolean;
+    readonly redirectDefense: boolean;
+    readonly fromGlamour?: boolean;
+  };
+  readonly recoverCardAfterDiscardId?: string;
+  readonly hamletQuestion?: boolean;
   /** MOVE: путь может проходить через врагов (Winged Frenzy) */
   readonly canPassThroughEnemies?: boolean;
+  readonly canPassThroughEnemySidekicks?: boolean;
   /** PLACE: клетка обязана делить зону с этим бойцом (return Harpy в зону Medusa) */
   readonly zoneFighterName?: string;
   /** PLACE: revive — боец может быть defeated, возвращается с maxHealth */

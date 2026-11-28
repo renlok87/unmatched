@@ -173,6 +173,7 @@ struct UNMATCHED_API FS08PendingEffect {
   int32 Damage = 0;
   bool bHasDamage = false;
   bool bCanPassThroughEnemies = false; // MOVE: enemies do not block the path
+  bool bCanPassThroughEnemySidekicks = false;
   FString ZoneFighterName;        // PLACE/CHOOSE_SPACE stage 1: cell must share this fighter's zone
   bool bRestoreFullHealth = false; // PLACE revive (defeated fighter allowed)
   bool bAnyOwner = false;         // MOVE (Skirmish): any fighter of the effect list

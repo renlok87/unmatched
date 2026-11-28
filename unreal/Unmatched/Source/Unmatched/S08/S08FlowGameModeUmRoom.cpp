@@ -104,6 +104,8 @@ const TCHAR* const UmRmRoster[] = {
     TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"), TEXT("Robin Hood"), TEXT("Bloody Mary"),
     TEXT("Dracula"), TEXT("Invisible Man"), TEXT("Jekyll & Hyde"), TEXT("Yennenga"),
     TEXT("Sun Wukong"), TEXT("Harry Houdini"), TEXT("The Genie"),
+    TEXT("Oda Nobunaga"), TEXT("Tomoe Gozen"),
+    TEXT("Hamlet"), TEXT("Shakespeare"), TEXT("The Wayward Sisters"), TEXT("Titania"),
 };
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {

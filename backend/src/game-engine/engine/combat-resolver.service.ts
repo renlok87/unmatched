@@ -186,14 +186,14 @@ export class CombatResolverService {
   ): GameState {
     const updatedFighters = state.fighters.map(fighter => {
       if (fighter.id === attackerId) {
-        const damaged = damageFighter(fighter, attackerDamage);
+        const damaged = damageFighter(fighter, attackerDamage, true);
         return {
           ...damaged,
           isDefeated: damaged.health <= 0,
         };
       }
       if (fighter.id === defenderId) {
-        const damaged = damageFighter(fighter, defenderDamage);
+        const damaged = damageFighter(fighter, defenderDamage, true);
         return {
           ...damaged,
           isDefeated: damaged.health <= 0,

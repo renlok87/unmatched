@@ -501,9 +501,9 @@ FS08ReachMap FS08BoardModel::ComputeReachMap(const FS08BoardModel& Board,
   FS08ReachMap Reach;
   Reach.MoverId = MoverId;
   Reach.MaxSteps = MaxSteps;
-  Reach.bPassThroughEnemies = Options.bPassThroughEnemies;
   const FS08BoardFighter* Mover = FindFighter(Fighters, MoverId);
   if (!Mover || Mover->X < 0 || Mover->Y < 0) return Reach;
+  Reach.bPassThroughEnemies = Options.bPassThroughEnemies || Mover->Effects.Contains(TEXT("glamour-invisibility"));
   Reach.bValid = true;
   Reach.OwnerId = Mover->OwnerId;
   Reach.Start = FIntPoint(Mover->X, Mover->Y);
@@ -513,9 +513,10 @@ FS08ReachMap FS08BoardModel::ComputeReachMap(const FS08BoardModel& Board,
   // Living enemies of the MOVED fighter's owner (an effect may move the
   // opponent's fighter: enemies are relative to it, not to the chooser).
   TSet<uint64> EnemyCells;
-  if (!Options.bPassThroughEnemies) {
+  if (!Reach.bPassThroughEnemies) {
     for (const FS08BoardFighter& Other : Fighters) {
       if (SameId(Other.Id, MoverId) || !Other.IsAliveBlocker() || Other.X < 0) continue;
+      if (Options.bPassThroughEnemySidekicks && Other.bIsSidekick) continue;
       if (!SameId(Other.OwnerId, Mover->OwnerId)) EnemyCells.Add(CellKey(Other.X, Other.Y));
     }
   }
@@ -757,6 +758,7 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
     Entry.OwnerId = Fighter->GetStringField(TEXT("ownerId"));
     Entry.Name = Fighter->GetStringField(TEXT("name"));
     Entry.bIsHero = Fighter->GetStringField(TEXT("type")) == TEXT("HERO");
+    Entry.bIsSidekick = Fighter->GetStringField(TEXT("type")) == TEXT("MINION");
     bool Present = false;
     FS08Contracts::ReadIntLike(Fighter, TEXT("health"), Entry.Health, Present);
     FS08Contracts::ReadIntLike(Fighter, TEXT("maxHealth"), Entry.MaxHealth, Present);

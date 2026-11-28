@@ -124,6 +124,9 @@ struct FHeroSpec {
   FString OwnerHeroSlug;     // optional roster owner, used when a snapshot supplies heroSlug
   bool bIdleOnly = false;    // tabletop rigid casts keep the neutral Idle and use normal cue fallbacks
   FString RigOwnerKey;       // optional registered cast whose canonical skeleton is shared
+  int32 LungeFrames = 14;    // duration in 24 fps intervals, not including the first key
+  int32 HitFrames = 10;
+  int32 DeathFrames = 21;
 };
 
 /** The stored fighter registry. References are stable for the life of the process. */

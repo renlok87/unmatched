@@ -65,6 +65,11 @@ import { applyDamagePacket, beowulfRage, changeRage, damageFighter, damageOrOffe
 import { HYDE, isJekyllHyde, JEKYLL, openJekyllTurnChoice, setJekyllForm } from '../engine/jekyll-hyde';
 import { openWukongTurnChoice, reviveClone, WUKONG_SLUG } from '../engine/wukong';
 import { openGenieTurnChoice } from '../engine/genie';
+import { answerHamletQuestion, hamletManeuverDraw, openHamletTurnChoice } from '../engine/hamlet';
+import { optionalDrawPending } from '../effects/optional-draw';
+import { hasGlamour, recoverGlamour, startTitaniaTurn } from '../engine/titania';
+import { addToCauldron, finishCauldronSpell, moveCombatCardToCauldron, offerSistersSpell, playerUsesCauldron, queueSistersSpellTarget, sistersSpellEffects } from '../engine/sisters';
+import { addToShakespeareLine, flushShakespeareLine, shakespeareCompletionEffects } from '../engine/shakespeare';
 import { validArcherDamage, yennengaDamagePending } from '../engine/yennenga';
 import { isBasketDefenseCard, isLittleRed } from '../engine/little-red-basket';
 import { stateShuffle } from '../engine/rng';
@@ -297,9 +302,10 @@ export class GameActionExecutorService {
     context: ActionContext,
   ): Promise<GameState> {
     const { userId, gameId, currentState, now } = context;
-    if (resolvedChoice.phase === GamePhase.GAME_OVER) return resolvedChoice;
+    if (resolvedChoice.phase === GamePhase.GAME_OVER) return finishCauldronSpell(resolvedChoice);
     let resolved = pruneHeadPendingsWithoutTargets(resolvedChoice, this.adjacencyService);
     if ((resolved.metadata.pendingEffects?.length ?? 0) > 0) return resolved;
+    resolved = finishCauldronSpell(resolved);
     if (resolved.metadata.pendingSchemeCardId) {
       resolved = this.finishPlayedCardDiscard(
         resolved, resolved.currentTurnPlayerId, resolved.metadata.pendingSchemeCardId,
@@ -312,12 +318,33 @@ export class GameActionExecutorService {
       });
       return resumed.success ? resumed.gameState! : resolved;
     }
+    resolved = await this.resolveCompletedLines(resolved);
+    if ((resolved.metadata.pendingEffects?.length ?? 0) > 0 || resolved.phase === GamePhase.GAME_OVER) return resolved;
+    if (resolved.metadata.afterLoveManeuver) {
+      const pendingManeuver = resolved.metadata.afterLoveManeuver;
+      return { ...resolved, metadata: { ...resolved.metadata, pendingManeuver, afterLoveManeuver: undefined } };
+    }
     if (resolved.metadata.pendingTurnEnd) {
       return this.advanceTurn(resolved, userId,
         /* incrementSeq */ false,
         resolved.metadata.pendingTurnEnd.endEffectsApplied ?? true);
     }
     return resolved;
+  }
+
+  private async resolveCompletedLines(state: GameState): Promise<GameState> {
+    while (!(state.metadata.pendingEffects?.length)) {
+      if (state.metadata.completedLinePlayerId) {
+        state = flushShakespeareLine(state, state.metadata.completedLinePlayerId);
+        state = { ...state, metadata: { ...state.metadata, completedLinePlayerId: undefined } };
+      }
+      const [line, ...remaining] = state.metadata.lineCompletions ?? [];
+      if (!line) return state;
+      const effects = shakespeareCompletionEffects(state, line);
+      state = { ...state, metadata: { ...state.metadata, lineCompletions: remaining, completedLinePlayerId: line.playerId } };
+      state = (await this.cardEffectExecutor.executeChosenEffects(state, effects, line.playerId, line.card, line)).state;
+    }
+    return state;
   }
 
   /** Finalize the discard of an in-play card previously recorded in the pile. */
@@ -457,6 +484,7 @@ export class GameActionExecutorService {
     started = await this.triggerHeroTurnStart(started, nextPlayerId);
     started = openWukongTurnChoice(openJekyllTurnChoice(started));
     started = openGenieTurnChoice(started);
+    started = startTitaniaTurn(openHamletTurnChoice(started));
     if (invisible && isOffBoard(invisible)) {
       const pending = fogPending(started, `fog-return:${invisible.id}:${started.turnCount}`, nextPlayerId,
         { mode: 'return', fighterId: invisible.id });
@@ -523,6 +551,11 @@ export class GameActionExecutorService {
       return state;
     }
     const slug = heroFighter.heroSlug ?? heroFighter.heroId;
+    if (hasGlamour(heroFighter, 'greed')) {
+      const draw = optionalDrawPending({ id: `glamour-greed:${state.sequenceNumber}`, playerId, count: 1,
+        text: 'Гламур жадности: можно взять карту' });
+      return { ...state, metadata: { ...state.metadata, pendingEffects: [...(state.metadata.pendingEffects ?? []), draw] } };
+    }
     return this.pruneOpenedChoice(state,
       await this.abilityRegistry.triggerOnTurnEndExtended(slug, state, playerId));
   }
@@ -542,6 +575,9 @@ export class GameActionExecutorService {
       return state;
     }
     const slug = heroFighter.heroSlug ?? heroFighter.heroId;
+    if (hasGlamour(heroFighter, 'rhyme')) {
+      return { ...state, metadata: { ...state.metadata, actionsRemaining: getActionsRemaining(state) + 1 } };
+    }
     return this.pruneOpenedChoice(state,
       await this.abilityRegistry.triggerOnAfterScheme(slug, state, playerId));
   }
@@ -609,6 +645,7 @@ export class GameActionExecutorService {
   private async applyMoveReactions(
     stateBefore: GameState,
     stateAfter: GameState,
+    paths: readonly Pick<LastMovementMove, 'fighterId' | 'path'>[] = [],
   ): Promise<GameState> {
     // Снимок позиций ДО движения по id бойца
     const beforePos = new Map(
@@ -628,14 +665,23 @@ export class GameActionExecutorService {
       })
       .map((f) => f.id);
 
-    for (const id of movedIds) {
+    for (const id of new Set([...movedIds, ...paths.filter(path => path.path.length).map(path => path.fighterId)])) {
       next = applyTerminalState(next);
       if (next.phase === GamePhase.GAME_OVER) break;
-      const moved = next.fighters.find((f) => f.id === id);
-      if (!moved) continue; // мог исчезнуть из-за реакции предыдущего бойца
-      const from = beforePos.get(id)!;
-      const to = { x: moved.position.x, y: moved.position.y };
-      next = await this.abilityRegistry.triggerOnFighterMoved(next, moved, from, to);
+      let from = beforePos.get(id);
+      const final = next.fighters.find(fighter => fighter.id === id);
+      if (!final || !from) continue;
+      const steps = paths.find(path => path.fighterId === id)?.path ?? [final.position];
+      for (const to of steps) {
+        const moved = next.fighters.find(fighter => fighter.id === id);
+        if (!moved || !isLivingFighter(moved) || next.phase === GamePhase.GAME_OVER) break;
+        next = await this.abilityRegistry.triggerOnFighterMoved(next, moved, from, to);
+        if (!isLivingFighter(next.fighters.find(fighter => fighter.id === id) ?? moved)) {
+          next = { ...next, fighters: next.fighters.map(fighter => fighter.id === id ? { ...fighter, position: to } : fighter) };
+          break;
+        }
+        from = to;
+      }
     }
 
     // Реактивный пинг мог нанести смертельный урон — пере-проверяем game-over.
@@ -824,6 +870,7 @@ export class GameActionExecutorService {
           const allowance = pending.value ?? 1;
           const reach = computeReach(currentState, fighter.id, allowance, {
             passThroughEnemies: Boolean(pending.canPassThroughEnemies),
+            passThroughEnemySidekicks: pending.canPassThroughEnemySidekicks,
           });
           if (reachDistance(reach, target) === undefined) {
             return {
@@ -889,7 +936,8 @@ export class GameActionExecutorService {
               // Revive (return a defeated Harpy): identity сохраняется,
               // здоровье восстанавливается до maxHealth.
               ? { ...f, position: target, health: f.maxHealth, isDefeated: false }
-              : { ...f, position: target }
+              : { ...f, position: target, ...(pending.immobilizeAfterPlace && { effects: [...f.effects,
+                { type: 'immobilized', duration: 'turn' as const }] }) }
             : replacesHero && f.id === summon?.cloneId ? reviveClone(f, from) : f,
         ),
         metadata: {
@@ -933,7 +981,7 @@ export class GameActionExecutorService {
       // РЕАКТИВНЫЕ on-move хуки (РЕАНИМАЦИЯ): MOVE/PLACE-эффект сдвинул бойца —
       // диффим позиции (currentState ДО vs newState ПОСЛЕ) и даём ДРУГИМ героям
       // отреагировать. seq НЕ бампим: «прицеплено» к +1 резолва эффекта выше.
-      newState = await this.applyMoveReactions(currentState, newState);
+      newState = await this.applyMoveReactions(currentState, newState, [{ fighterId: fighter.id, path: trailPath }]);
       newState = await this.drainAfterChoice(newState, context);
       if (!summon || replacesHero) {
         // MS-T-14: the trail carries the final seq of this resolution (the drain
@@ -1245,7 +1293,7 @@ export class GameActionExecutorService {
     if (pending.numberChoice) {
       return this.resolveCardValueChoice(pending, optionIndex, context);
     }
-    if (pending.jekyllFighterId || pending.yennengaDamage) {
+    if (pending.jekyllFighterId || pending.yennengaDamage || pending.hamletQuestion || pending.sistersSpell || pending.hamletCycle || pending.glamourChoices || pending.sistersDeckTop || pending.cauldronRemedy) {
       return this.resolveRosterChoice(pending, optionIndex, context);
     }
 
@@ -1331,7 +1379,66 @@ export class GameActionExecutorService {
       metadata: { ...state.metadata, lastActionAt: actionNow(context), lastActionBy: userId,
         pendingEffects: (state.metadata.pendingEffects ?? []).slice(1) },
     };
-    if (pending.jekyllFighterId) {
+    if (pending.cauldronRemedy) {
+      if (index) {
+        const cauldron = state.metadata.cauldrons?.[userId] ?? [];
+        if (cauldron.length < index) return { success: false, error: 'В котле недостаточно карт', code: 'STATE_CHANGED' };
+        changed = { ...changed, metadata: { ...changed.metadata, pendingEffects: [{
+          id: `${pending.id}-cards`, type: 'REVEALED_CARD_CHOICE', playerId: userId, cardOwnerId: userId,
+          cardChoice: 'DISCARD_FROM_CAULDRON', value: index, revealedCards: cauldron, text: 'Выберите карты для сброса из котла',
+        }, ...(changed.metadata.pendingEffects ?? [])] } };
+      }
+    } else if (pending.sistersDeckTop) {
+      const { ownerId, cardId, combatBoost } = pending.sistersDeckTop;
+      const deck = changed.decks[ownerId];
+      const card = deck?.drawPile[0];
+      if (!card || card.id !== cardId) return { success: false, error: 'Верхняя карта изменилась', code: 'STATE_CHANGED' };
+      if (!index) {
+        changed = await this.deckManagement.drawCards(changed, ownerId, 1);
+      } else {
+        changed = addToCauldron({ ...changed, decks: { ...changed.decks,
+          [ownerId]: { ...deck, drawPile: deck.drawPile.slice(1), topCard: deck.drawPile[1] },
+        } }, ownerId, card);
+        const chain = changed.metadata.combatEffectContinuation;
+        if (combatBoost && chain?.stage === 'DURING_COMBAT') {
+          const field = changed.metadata.combatInfo?.defenderId === ownerId ? 'finalDefense' : 'finalAttack';
+          const locked = field === 'finalDefense' ? chain.defenseValueLocked : chain.attackValueLocked;
+          if (!locked) changed = { ...changed, metadata: { ...changed.metadata,
+            combatEffectContinuation: { ...chain, [field]: chain[field] + (card.boostValue ?? 0) },
+          } };
+        }
+      }
+    } else if (pending.glamourChoices) {
+      const glamour = pending.glamourChoices[index];
+      if (!glamour || !state.metadata.glamours?.[userId]?.discard.includes(glamour)) {
+        return { success: false, error: 'Гламур больше недоступен', code: 'STATE_CHANGED' };
+      }
+      changed = recoverGlamour(changed, userId, glamour);
+    } else if (pending.hamletCycle) {
+      if (pending.hamletCycle === 'BOTTOM_COUNT' && index > 0) {
+        const hand = changed.handZones[userId]?.cards ?? [];
+        if (hand.length < index) return { success: false, error: 'В руке недостаточно карт', code: 'STATE_CHANGED' };
+        changed = { ...changed, metadata: { ...changed.metadata, pendingEffects: [{
+          id: `${pending.id}-cards`, type: 'REVEALED_CARD_CHOICE', playerId: userId, cardOwnerId: userId,
+          cardChoice: 'BOTTOM_AND_DRAW', revealedCards: hand, value: index, text: 'Положите выбранные карты под колоду',
+        }, ...(changed.metadata.pendingEffects ?? [])] } };
+      } else {
+        if (pending.hamletCycle === 'DRAW_COUNT') changed = await this.deckManagement.drawCards(changed, userId, index);
+        changed = { ...changed, metadata: { ...changed.metadata, actionsRemaining: getActionsRemaining(changed) + 1 } };
+      }
+    } else if (pending.sistersSpell) {
+      const spell = pending.sistersSpell.indexes[index];
+      if (!pending.sistersSpell.free) changed = { ...changed, metadata: { ...changed.metadata, cauldronSpellOwner: userId } };
+      changed = (await this.cardEffectExecutor.executeChosenEffects(changed, sistersSpellEffects(spell), userId)).state;
+      if (changed.phase !== GamePhase.GAME_OVER) {
+        changed = queueSistersSpellTarget(changed, userId, spell);
+        if (pending.sistersSpell.left === 2) changed = offerSistersSpell(changed, userId, 1, spell);
+      }
+    } else if (pending.hamletQuestion) {
+      const answer = answerHamletQuestion(changed, userId, index === 1);
+      if (!answer) return { success: false, error: 'Выбор Гамлета больше недоступен', code: 'STATE_CHANGED' };
+      changed = answer;
+    } else if (pending.jekyllFighterId) {
       const form = pending.options?.[index]?.label;
       if ((form !== JEKYLL && form !== HYDE) || state.currentTurnPlayerId !== userId) {
         return { success: false, error: 'Form choice is no longer available', code: 'STATE_CHANGED' };
@@ -1438,12 +1545,45 @@ export class GameActionExecutorService {
     if (!target || !isLivingFighter(target)) {
       return { success: false, error: 'Цель не найдена или повержена' };
     }
+    if (pending.swap) {
+      const swap = pending.swap;
+      const source = currentState.fighters.find(f => f.id === swap.fighterId && f.ownerId === userId);
+      const combat = currentState.metadata.combatInfo;
+      if (!source || !isLivingFighter(source) || source.id === target.id ||
+          (swap.allyOnly && target.ownerId !== userId) ||
+          (swap.redirectDefense && combat?.targetFighterId !== source.id) ||
+          [source, target].some(f => f.effects.some(effect => effect.type === 'immobilized')) ||
+          (swap.fromGlamour ? !hasGlamour(source, 'jealousy') || !hasGlamour(target, 'jealousy')
+            : !await this.adjacencyService.isAdjacent(currentState, source.position, target.position))) {
+        return { success: false, error: 'Боец недоступен для обмена', code: 'STATE_CHANGED' };
+      }
+      const swapped: GameState = {
+        ...currentState,
+        sequenceNumber: currentState.sequenceNumber + 1,
+        fighters: currentState.fighters.map(fighter => fighter.id === source.id
+          ? { ...fighter, position: target.position }
+          : fighter.id === target.id ? { ...fighter, position: source.position } : fighter),
+        metadata: {
+          ...currentState.metadata,
+          lastActionAt: new Date(),
+          lastActionBy: userId,
+          pendingEffects: (currentState.metadata.pendingEffects ?? []).filter(effect => effect.id !== pending.id),
+          ...(swap.redirectDefense && combat && { combatInfo: { ...combat, targetFighterId: target.id } }),
+        },
+      };
+      const reacted = await this.applyMoveReactions(currentState, swapped);
+      return { success: true, gameState: await this.drainAfterChoice(reacted, context) };
+    }
     const damage = pending.damage ?? 0;
+    const healed = (pending.heal ?? 0) > 0;
     const owner = pending.playerId;
     const pile = currentState.discardPiles[owner] ?? [];
     const hand = currentState.handZones[owner];
     let newState = damageOrOfferArchers({
       ...currentState,
+      fighters: healed ? currentState.fighters.map(fighter => fighter.id === target.id
+        ? { ...fighter, health: Math.min(fighter.maxHealth, fighter.health + pending.heal!) }
+        : fighter) : currentState.fighters,
       sequenceNumber: currentState.sequenceNumber + 1,
       metadata: {
         ...currentState.metadata,
@@ -1522,6 +1662,12 @@ export class GameActionExecutorService {
     const limit = pending.value ?? 1;
     const count = pending.discardForValue ? cardIds?.length ?? 0 : limit;
     const hand = currentState.handZones[userId]?.cards ?? [];
+    const recovered = pending.recoverCardAfterDiscardId
+      ? (currentState.discardPiles[userId] ?? []).find(card => card.id === pending.recoverCardAfterDiscardId)
+      : undefined;
+    if (pending.recoverCardAfterDiscardId && !recovered) {
+      return { success: false, error: 'Карта для возврата больше недоступна', code: 'STATE_CHANGED' };
+    }
     if (
       !Array.isArray(cardIds) ||
       (pending.discardForValue && (count < 1 || count > limit)) ||
@@ -1539,6 +1685,14 @@ export class GameActionExecutorService {
     let next = currentState;
     for (const id of cardIds) {
       next = await this.deckManagement.discardCard(next, userId, id, pending.discardCausedBy);
+    }
+    if (recovered) {
+      const ownerHand = next.handZones[userId];
+      next = {
+        ...next,
+        discardPiles: { ...next.discardPiles, [userId]: (next.discardPiles[userId] ?? []).filter(card => card.id !== recovered.id) },
+        handZones: { ...next.handZones, [userId]: { ...ownerHand, cards: [...ownerHand.cards, { ...recovered, isVisible: true }] } },
+      };
     }
     const gain = pending.gainActionsOnDiscard;
     if (gain) {
@@ -1927,15 +2081,52 @@ export class GameActionExecutorService {
       next = { ...state, metadata: { ...state.metadata,
         lastHandShield: { playerId: userId, cardName: shield.nameEn ?? shield.name, sequenceNumber: state.sequenceNumber + 1 },
       } };
-    } else if (choice === 'STACK_FROM_HAND') {
+    } else if (choice === 'STACK_FROM_HAND' || choice === 'BOTTOM_AND_DRAW') {
       const cards = cardIds.map(id => ownerHand.cards.find(card => card.id === id));
       const deck = state.decks[ownerId];
       if (ownerId !== userId || !deck || cards.some(card => !card)) {
         return { success: false, error: 'Карты для возврата в колоду недоступны', code: 'STATE_CHANGED' };
       }
-      const drawPile = [...cards.map(card => ({ ...card!, isVisible: false })), ...deck.drawPile];
+      const bottom = choice === 'BOTTOM_AND_DRAW';
+      const transferred = cards.map(card => ({ ...card!, isVisible: false }));
+      const drawPile = bottom ? [...deck.drawPile, ...transferred] : [...transferred, ...deck.drawPile];
       next = { ...state, decks: { ...state.decks, [ownerId]: { ...deck, drawPile, topCard: drawPile[0] } },
         handZones: { ...state.handZones, [ownerId]: { ...ownerHand, cards: ownerHand.cards.filter(card => !cardIds.includes(card.id)) } } };
+      if (bottom) next = { ...next, metadata: { ...next.metadata, pendingEffects: [pending, {
+        id: `${pending.id}-draw`, type: 'CHOOSE_ONE', playerId: userId, hamletCycle: 'DRAW_COUNT',
+        options: Array.from({ length: expected + 1 }, (_, index) => ({ index, label: String(index) })),
+        text: 'Сколько карт добрать?',
+      }, ...(next.metadata.pendingEffects ?? []).slice(1)] } };
+    } else if (choice === 'DISCARD_FROM_CAULDRON') {
+      const cauldron = state.metadata.cauldrons?.[ownerId] ?? [];
+      const discarded = cauldron.filter(card => cardIds.includes(card.id));
+      if (ownerId !== userId || !playerUsesCauldron(state, userId) || discarded.length !== expected) {
+        return { success: false, error: 'Карты больше недоступны', code: 'STATE_CHANGED' };
+      }
+      const allies = state.fighters.filter(fighter => fighter.ownerId === userId && isLivingFighter(fighter));
+      const heal: PendingEffect[] = allies.length ? discarded.map((_, index) => ({
+        id: `${pending.id}-heal-${index}`, type: 'TARGET_FIGHTER', playerId: userId, heal: 1,
+        targetFighterIds: allies.map(fighter => fighter.id), text: 'Восстановите 1 здоровье своему бойцу',
+      })) : [];
+      next = { ...state,
+        discardPiles: { ...state.discardPiles, [ownerId]: [...(state.discardPiles[ownerId] ?? []), ...discarded] },
+        metadata: { ...state.metadata, cauldrons: { ...state.metadata.cauldrons, [ownerId]: cauldron.filter(card => !cardIds.includes(card.id)) },
+          pendingEffects: [pending, ...heal, ...(state.metadata.pendingEffects ?? []).slice(1)],
+        },
+      };
+    } else if (choice === 'RECOVER_CAULDRON' || choice === 'MOVE_DISCARD_TO_CAULDRON') {
+      const cauldron = state.metadata.cauldrons?.[ownerId] ?? [];
+      const discard = state.discardPiles[ownerId] ?? [];
+      const recover = choice === 'RECOVER_CAULDRON';
+      const card = (recover ? cauldron : discard).find(item => item.id === cardIds[0]);
+      if (!card || ownerId !== userId || !playerUsesCauldron(state, userId)) {
+        return { success: false, error: 'Карта больше недоступна', code: 'STATE_CHANGED' };
+      }
+      next = recover ? {
+        ...state,
+        handZones: { ...state.handZones, [ownerId]: { ...ownerHand, cards: [...ownerHand.cards, { ...card, isVisible: false }] } },
+        metadata: { ...state.metadata, cauldrons: { ...state.metadata.cauldrons, [ownerId]: cauldron.filter(item => item.id !== card.id) } },
+      } : addToCauldron({ ...state, discardPiles: { ...state.discardPiles, [ownerId]: discard.filter(item => item.id !== card.id) } }, ownerId, card);
     } else if (choice === 'REPLACE_ATTACK' || choice === 'REPLACE_OWN_ATTACK') {
       const card = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
       const info = state.metadata.combatInfo;
@@ -2326,11 +2517,21 @@ export class GameActionExecutorService {
     try {
       let next = await this.deckManagement.drawCards({ ...state, metadata: { ...state.metadata,
         actionsRemaining: getActionsRemaining(state) - 1, actionsTakenThisTurn: this.nextActionCount(state),
-        maneuveredThisTurn: true } }, userId, 1);
+        maneuveredThisTurn: true } }, userId, 1 + hamletManeuverDraw(state, userId));
+      const pendingManeuver = next.phase === GamePhase.GAME_OVER ? undefined
+        : { id: `maneuver:${state.turnCount}:${state.sequenceNumber}`, playerId: userId };
+      const love = pendingManeuver && next.fighters.some(fighter => fighter.ownerId === userId && hasGlamour(fighter, 'love'));
+      const enemyIds = love ? next.fighters.filter(fighter => fighter.ownerId !== userId && isLivingFighter(fighter) &&
+        !fighter.effects.some(effect => effect.type === 'immobilized') &&
+        [...computeReach(next, fighter.id, 1).dist].some(([cell, distance]) => distance === 1 &&
+          !next.fighters.some(other => isLivingFighter(other) && `${other.position.x}:${other.position.y}` === cell)))
+        .map(fighter => fighter.id) : [];
       next = { ...next, sequenceNumber: state.sequenceNumber + 1,
         metadata: { ...next.metadata, lastActionAt: new Date(), lastActionBy: userId,
-          pendingManeuver: next.phase === GamePhase.GAME_OVER ? undefined :
-            { id: `maneuver:${state.turnCount}:${state.sequenceNumber}`, playerId: userId } } };
+          ...(enemyIds.length ? { afterLoveManeuver: pendingManeuver, pendingEffects: [{
+            id: `glamour-love:${state.sequenceNumber}`, type: 'MOVE' as const, playerId: userId, optional: true,
+            fighterIds: enemyIds, targetsOpponent: true, value: 1, text: 'Гламур любви: передвиньте бойца противника',
+          }] } : { pendingManeuver }) } };
       return { success: true, gameState: next };
     } catch (e) { return { success: false, error: e instanceof Error ? e.message : 'Maneuver draw failed' }; }
   }
@@ -2481,7 +2682,7 @@ export class GameActionExecutorService {
         // мутации vs newState ПОСЛЕ) и даём ДРУГИМ героям отреагировать на
         // сдвинувшихся бойцов. seq отдельно НЕ бампим — «прицеплено» к +1
         // манёвра выше. No-op, если никто не реагирует.
-        newState = await this.applyMoveReactions(currentState, newState);
+        newState = await this.applyMoveReactions(currentState, newState, trailMoves);
         const hyde = newState.fighters.find(f => f.ownerId === userId && isJekyllHyde(f) && f.name === HYDE);
         if (hyde) {
           newState = await this.abilityRegistry.triggerNewDefeats(newState, applyDamagePacket(newState, hyde.id, 1));
@@ -2732,7 +2933,7 @@ export class GameActionExecutorService {
 
         let nextState = currentState;
         if (playedCard) {
-          nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id);
+          nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, true);
         }
         if (abilityBoostCard) {
           nextState = await this.deckManagement.discardCard(nextState, userId, abilityBoostCard.id);
@@ -2757,6 +2958,14 @@ export class GameActionExecutorService {
           timeoutAt: new Date(actionNow(context).getTime() + DEFENSE_TIMEOUT_SECONDS * 1000),
         };
 
+        const jealousCompanion = hasGlamour(target, 'jealousy') ? nextState.fighters.find(fighter =>
+          fighter.ownerId === target.ownerId && fighter.id !== target.id && isLivingFighter(fighter) && hasGlamour(fighter, 'jealousy') &&
+          ![target, fighter].some(participant => participant.effects.some(effect => effect.type === 'immobilized'))) : undefined;
+        const jealousy: PendingEffect | undefined = jealousCompanion ? {
+          id: `glamour-jealousy:${currentState.sequenceNumber}`, type: 'TARGET_FIGHTER', playerId: target.ownerId,
+          optional: true, targetFighterIds: [jealousCompanion.id], text: 'Гламур ревности: поменяйте защитника',
+          swap: { fighterId: target.id, allyOnly: true, redirectDefense: true, fromGlamour: true },
+        } : undefined;
         const newState: GameState = {
           ...nextState,
           phase: GamePhase.COMBAT,
@@ -2766,6 +2975,7 @@ export class GameActionExecutorService {
             lastActionAt: new Date(),
             lastActionBy: userId,
             combatInfo: combatState,
+            ...(jealousy && { pendingEffects: [jealousy] }),
             // Атака тратит действие в момент объявления (НЕ consumeAction — ход
             // не завершаем, бой не разрешён). Остаток смотрит executeResolveCombat.
             actionsRemaining: Math.max(0, getActionsRemaining(currentState) - 1),
@@ -2886,7 +3096,7 @@ export class GameActionExecutorService {
 
       let nextState = currentState;
       if (playedCard) {
-        nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id);
+        nextState = await this.deckManagement.discardCard(nextState, userId, playedCard.id, undefined, true);
       }
 
       // Обновляем состояние боя
@@ -3306,12 +3516,13 @@ export class GameActionExecutorService {
         const fixed = calc.state.metadata.fixedTurnCardValue;
         const fixedAttack = !!attackerCard && fixed?.playerId === attacker.ownerId ? fixed.value : undefined;
         const fixedDefense = !!defenderCard && fixed?.playerId === defenderFighter.ownerId ? fixed.value : undefined;
+        const valueEffects = [...reveal.appliedEffects, ...calc.appliedEffects];
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
-          (ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, reveal.appliedEffects)
+          (ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects)
             ? 0
             : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack));
         const finalDefense = progress.damage?.finalDefense ?? fixedDefense ??
-          (reveal.ignoreDefense || ignoresOpposingCombatValue(attackerCard, attacker.ownerId, reveal.appliedEffects)
+          (reveal.ignoreDefense || ignoresOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects)
             ? 0
             : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense +
               (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
@@ -3319,7 +3530,7 @@ export class GameActionExecutorService {
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>
           calc.state.fighters.some(f => f.id === id && f.health > 0 && !f.isDefeated));
         const damage = calc.state.phase === GamePhase.GAME_OVER || !participantsAlive || calc.preventDamageToDefender
-          ? 0 : Math.max(0, finalAttack - finalDefense);
+          ? 0 : Math.min(Math.max(0, finalAttack - finalDefense), calc.defenderDamageLimit ?? Infinity);
         const attackerDamage = progress.damage?.attackerDamage ??
           (calc.reflectDamageFromDefender && !calc.preventDamageToAttacker ? damage : 0);
         const defenderDamage = progress.damage?.defenderDamage ?? (calc.reflectDamageFromDefender ? 0 : damage);
@@ -3333,7 +3544,7 @@ export class GameActionExecutorService {
             const pending = yennengaDamagePending(calc.state, { fighterId: targetId, amount: packet, combat: true });
             if (pending) return pause({ ...calc.state, metadata: { ...calc.state.metadata, pendingEffects: [pending] } });
           }
-          workState = applyDamagePacket(calc.state, targetId, packet, progress.archerDamage);
+          workState = applyDamagePacket(calc.state, targetId, packet, progress.archerDamage, true);
           const damaged = workState.fighters.find(fighter => fighter.id === targetId);
           const recovery = defenderDamage > 0 && damaged?.health === 0 && defenderCard?.effects?.find(effect =>
             effect.type === EffectType.HOUDINI_DEFEAT_RECOVERY && (effect.uncancellable || !cancelled.defender));
@@ -3433,11 +3644,27 @@ export class GameActionExecutorService {
         }
         // Cards stay available to the combat engine while effects resolve.
         // Cleanup puts them above any cards discarded during those effects.
-        if (!combatInfo.bonusAttackName) {
+        if (!combatInfo.bonusAttackName && !cancelled.attacker) {
           resolvedState = this.finishPlayedCardDiscard(resolvedState, attacker.ownerId, combatInfo.attackerCardId);
         }
         if (combatInfo.defenderCardId) {
           resolvedState = this.finishPlayedCardDiscard(resolvedState, defenderFighter.ownerId, combatInfo.defenderCardId);
+          resolvedState = moveCombatCardToCauldron(resolvedState, defenderFighter.ownerId, combatInfo.defenderCardId);
+        }
+        if (!combatInfo.bonusAttackName) {
+          resolvedState = moveCombatCardToCauldron(resolvedState, attacker.ownerId, combatInfo.attackerCardId);
+        }
+        if (defenderCard) {
+          resolvedState = addToShakespeareLine(resolvedState, { playerId: defenderFighter.ownerId, card: defenderCard,
+            fighterId: defenderFighter.id, opposingFighterId: attacker.id, combat: combatCtx });
+        }
+        if (attackerCard && !combatInfo.bonusAttackName) {
+          resolvedState = addToShakespeareLine(resolvedState, { playerId: attacker.ownerId, card: attackerCard,
+            fighterId: attacker.id, opposingFighterId: defenderFighter.id, combat: combatCtx });
+        }
+        resolvedState = await this.resolveCompletedLines(resolvedState);
+        if (resolvedState.phase !== GamePhase.GAME_OVER && playerUsesCauldron(resolvedState, attacker.ownerId)) {
+          resolvedState = offerSistersSpell(resolvedState, attacker.ownerId);
         }
 
         // Конец игры (правило «остался один живой игрок») — единый helper.

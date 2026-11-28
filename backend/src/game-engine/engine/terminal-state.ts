@@ -7,10 +7,10 @@ export function applyTerminalState(state: GameState): GameState {
     f.health <= 0 && !f.isDefeated ? { ...f, health: 0, isDefeated: true } : f,
   );
   const players = state.players.map(p => {
-    const hero = fighters.find(f => f.ownerId === p.userId &&
+    const heroes = fighters.filter(f => f.ownerId === p.userId &&
       ['HERO', 'HUGE'].includes(String(f.type).toUpperCase()));
     // Initial lobby states may not have fighters yet.
-    const isAlive = hero ? hero.health > 0 && !hero.isDefeated : p.isAlive;
+    const isAlive = heroes.length > 0 ? heroes.some(hero => hero.health > 0 && !hero.isDefeated) : p.isAlive;
     return isAlive === p.isAlive ? p : { ...p, isAlive };
   });
   const alive = players.filter(p => p.isAlive);
