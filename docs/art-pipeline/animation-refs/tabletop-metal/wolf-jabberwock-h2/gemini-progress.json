@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T15:58:56+05:00",
+  "updatedAt": "2026-11-28T16:03:12+05:00",
   "pilotOrder": [
     "TheJabberwock",
     "Wolf"
@@ -10,11 +10,16 @@
     "TheJabberwock",
     "Wolf"
   ],
-  "verifiedVariants": 8,
+  "verifiedVariants": 10,
   "verifiedPairs": 4,
   "lastCompletePair": "Wolf-H2-Idle",
-  "nextVariant": "TheJabberwock-H2-LungeAttack-R2-A",
-  "blockers": [],
+  "nextVariant": "TheJabberwock-H2-LungeAttack-R2-B",
+  "blockers": [
+    {
+      "id": "TheJabberwock-H2-LungeAttack-R2-B",
+      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "TheJabberwock-H2-Idle-A",
@@ -60,26 +65,29 @@
     },
     {
       "id": "TheJabberwock-H2-LungeAttack-R2-A",
-      "status": "submitted",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/A/run.json",
-      "client": "Gemini desktop app"
+      "client": "Gemini desktop app",
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/A/ref.mp4"
     },
     {
       "id": "TheJabberwock-H2-LungeAttack-R2-B",
-      "status": "submitted",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/B/run.json",
       "client": "Google Chrome"
     },
     {
       "id": "TheJabberwock-H2-Idle-R3-A",
-      "status": "submitted",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/A/run.json",
-      "client": "Google Chrome"
+      "client": "Google Chrome",
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/A/ref.mp4"
     },
     {
       "id": "TheJabberwock-H2-Idle-R3-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/B/run.json"
+      "status": "submitted",
+      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/B/run.json",
+      "client": "Google Chrome"
     },
     {
       "id": "TheJabberwock-H2-HitReact-A",
