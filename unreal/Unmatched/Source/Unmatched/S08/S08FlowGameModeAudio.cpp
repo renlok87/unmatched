@@ -49,6 +49,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
                                         : TEXT("King Arthur");
   if (Key == TEXT("MERLIN")) return bRu ? TEXT("Мерлин") : TEXT("Merlin");
   if (Key == TEXT("MEDUSA")) return bRu ? TEXT("Медуза") : TEXT("Medusa");
+  if (Key == TEXT("DRACULA")) return bRu ? TEXT("Дракула") : TEXT("Dracula");
+  if (Key == TEXT("INVISIBLEMAN")) return bRu ? TEXT("Человек-невидимка") : TEXT("Invisible Man");
   return Key;
 }
 
@@ -58,8 +60,9 @@ struct FSignatureCard {
   const TCHAR* Speaker;
   const TCHAR* Event;
   const TCHAR* Fx;
+  bool bRequireSpeaker = false;
 };
-const FSignatureCard* FindSignature(const FString& CardName) {
+const FSignatureCard* FindSignature(const FString& CardName, const FString& FighterKey) {
   static const FSignatureCard Cards[] = {
       {TEXT("Excalibur"), TEXT("ARTHUR"), TEXT("CARD-EXCALIBUR"), TEXT("CMB-HIT-HEAVY")},
       {TEXT("The Holy Grail"), TEXT("ARTHUR"), TEXT("CARD-GRAIL"), TEXT("CMB-HEAL-GRAIL")},
@@ -72,11 +75,21 @@ const FSignatureCard* FindSignature(const FString& CardName) {
       {TEXT("A Momentary Glance"), TEXT("MEDUSA"), TEXT("CARD-GLANCE"), TEXT("FX-GAZE-BEAM")},
       {TEXT("Winged Frenzy"), TEXT("MEDUSA"), TEXT("CARD-FRENZY"), TEXT("FX-FRENZY")},
       {TEXT("Hiss and Slither"), TEXT("MEDUSA"), TEXT("CARD-HISS"), TEXT("FX-HISS")},
+      {TEXT("Beastform"), TEXT("DRACULA"), TEXT("CARD-BEASTFORM"), TEXT(""), true},
+      {TEXT("Do My Bidding"), TEXT("DRACULA"), TEXT("CARD-BIDDING"), TEXT(""), true},
+      {TEXT("Prey Upon"), TEXT("DRACULA"), TEXT("CARD-PREY-UPON"), TEXT(""), true},
+      {TEXT("Mistform"), TEXT("DRACULA"), TEXT("CARD-MISTFORM"), TEXT(""), true},
+      {TEXT("Vanish"), TEXT("INVISIBLEMAN"), TEXT("CARD-VANISH"), TEXT(""), true},
+      {TEXT("Step Lightly"), TEXT("INVISIBLEMAN"), TEXT("CARD-STEP-LIGHTLY"), TEXT(""), true},
+      {TEXT("Into Thin Air"), TEXT("INVISIBLEMAN"), TEXT("CARD-INTO-THIN-AIR"), TEXT(""), true},
+      {TEXT("Emerge From Mist"), TEXT("INVISIBLEMAN"), TEXT("CARD-EMERGE-FROM-MIST"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
   for (const FSignatureCard& C : Cards) {
-    if (CardName.Equals(C.Name, ESearchCase::IgnoreCase)) return &C;
+    if (!CardName.Equals(C.Name, ESearchCase::IgnoreCase) || (C.bRequireSpeaker && FighterKey != C.Speaker)) continue;
+    if (!*C.Fx && !S08AudioBank::Find(FString::Printf(TEXT("VO-%s-%s"), C.Speaker, C.Event))) continue;
+    return &C;
   }
   return nullptr;
 }
@@ -342,7 +355,9 @@ FString AS08FlowGameMode::AudioKeyOf(const FString& FighterId, int32* OutHarpyIn
 
 FString AS08FlowGameMode::HeroKeyOfOwner(const FString& OwnerId) const {
   for (const FS08BoardFighter& F : Fighters) {
-    if (F.OwnerId == OwnerId && F.bIsHero) return S08AudioBank::CharacterKey(F.Name.IsEmpty() ? F.Label : F.Name);
+    if (F.OwnerId != OwnerId || !F.bIsHero) continue;
+    if (F.HeroSlug == TEXT("jekyll-hyde")) return S08AudioBank::CharacterKey(TEXT("Jekyll & Hyde"));
+    return S08AudioBank::CharacterKey(F.Name.IsEmpty() ? F.Label : F.Name);
   }
   return FString();
 }
@@ -361,7 +376,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
     AudioOwnHeroKey = HeroKeyOfOwner(Viewer);
     FString OppKey;
     for (const FS08BoardFighter& F : Fighters) {
-      if (F.bIsHero && F.OwnerId != Viewer) OppKey = S08AudioBank::CharacterKey(F.Name.IsEmpty() ? F.Label : F.Name);
+      if (F.bIsHero && F.OwnerId != Viewer) OppKey = HeroKeyOfOwner(F.OwnerId);
     }
     if (!AudioOwnHeroKey.IsEmpty()) {
       bAudioMatchStarted = true;
@@ -509,12 +524,12 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       }
       // signature cards speak from the reveal on (public)
       if (R.bAttackKnown) {
-        if (const FSignatureCard* S = FindSignature(R.Attack.Name); S && *S->Speaker) {
+        if (const FSignatureCard* S = FindSignature(R.Attack.Name, AudioKeyOf(In.AttackerId)); S && *S->Speaker) {
           OfferVoLine(S->Event, S->Speaker);
         }
       }
       if (R.bDefenseKnown && !R.bNoDefense) {
-        if (const FSignatureCard* S = FindSignature(R.Defense.Name)) {
+        if (const FSignatureCard* S = FindSignature(R.Defense.Name, AudioKeyOf(In.TargetId))) {
           if (*S->Speaker) OfferVoLine(S->Event, S->Speaker);
           if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0) PlayBankSfx(TEXT("FX-HISS"), TEXT("SFX"), TEXT("card"));
         }
@@ -659,9 +674,9 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
   // a scheme (CUE-006): the seal and page for everyone; the signature effect and line (Prophecy: the owner only)
   PlayCueBank(TEXT("CUE-006"), Card.OwnerId, Seq, TEXT("CRD-SCHEME"));
   const FString HeroKey = HeroKeyOfOwner(Card.OwnerId);
-  if (const FSignatureCard* S = FindSignature(Card.Card.Name)) {
+  if (const FSignatureCard* S = FindSignature(Card.Card.Name, HeroKey)) {
     const bool bPrivate = FCString::Strcmp(S->Name, TEXT("Prophecy")) == 0;
-    if (!bPrivate || !Card.bOpponent) DelaySound(450, S->Fx, TEXT("SFX"), TEXT("scheme"));
+    if (*S->Fx && (!bPrivate || !Card.bOpponent)) DelaySound(450, S->Fx, TEXT("SFX"), TEXT("scheme"));
     if (*S->Speaker) OfferVoLine(S->Event, S->Speaker);
     if (FCString::Strcmp(S->Name, TEXT("Winged Frenzy")) == 0) DelaySoundVo(TEXT("FRENZY"), TEXT("HARPY"), 900);
   } else {
@@ -700,6 +715,9 @@ void AS08FlowGameMode::NoteAudioInput() { AudioLastInputMs = NowMs(); }
 
 void AS08FlowGameMode::AudioOnStage(ES08Stage OldStage, ES08Stage NewStage) {
   TArray<FString> Lines;
+  if (OldStage == ES08Stage::Room && NewStage != ES08Stage::Room) {
+    DelayedSounds.RemoveAll([](const FS08DelayedSound& D) { return D.SoundClass == TEXT("VO") && D.BankId == TEXT("SELECT"); });
+  }
   if (OldStage == ES08Stage::Started && NewStage != ES08Stage::Started) {
     StopAudioRecording(TEXT("leave"));
     StopMatchVoice(TEXT("leave"));
@@ -984,6 +1002,13 @@ void AS08FlowGameMode::SetAudioPaused(bool bPaused) {
 }
 
 void AS08FlowGameMode::PlayHeroSelectSting(const FString& HeroName) {
-  const FString Bank = FString::Printf(TEXT("STG-SELECT-%s"), *S08AudioBank::CharacterKey(HeroName));
+  const FString Key = S08AudioBank::CharacterKey(HeroName);
+  const FString Bank = FString::Printf(TEXT("STG-SELECT-%s"), *Key);
   if (S08AudioBank::Find(Bank)) PlayBankSfx(Bank, TEXT("Music"), TEXT("select"));
+  DelayedSounds.RemoveAll([](const FS08DelayedSound& D) { return D.SoundClass == TEXT("VO") && D.BankId == TEXT("SELECT"); });
+  if ((Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN")) &&
+      S08AudioBank::Find(FString::Printf(TEXT("VO-%s-SELECT"), *Key))) {
+    // Their select stings are 1.9 s. Leave room for the voice to play on its own.
+    DelaySoundVo(TEXT("SELECT"), Key, 2000);
+  }
 }
