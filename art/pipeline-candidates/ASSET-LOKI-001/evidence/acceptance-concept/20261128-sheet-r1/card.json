@@ -1,0 +1,120 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LOKI-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+      "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+    },
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+      "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+    },
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png",
+      "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-loki-norse-cast-1c-codex",
+    "files": [
+      "sheet-loki.png",
+      "loki-front.png",
+      "loki-side.png",
+      "loki-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+    "art/imagegen/concept-loki-norse-cast-1c-codex/generation-records.json",
+    "art/imagegen/concept-loki-norse-cast-1c-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+      "note": "checks-report.json#summary: 33 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На loki-front.png и loki-back.png опущенный кинжал читается в просвете рядом с фигурой, а обе подошвы опираются на низкую подставку. На loki-front.png левая ладонь перекрывает ремень и примыкает к корпусу. На loki-side.png ладонь ясно выступает вперёд, но кисть с кинжалом накладывается на складки мантии. Стойка естественная, с согнутыми локтями.",
+      "frames": [
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На sheet-loki.png совпадают масштаб, уровни подставки и поза. Кинжал слева в кадре loki-front.png и справа в кадре loki-back.png остаётся в правой руке персонажа. На loki-side.png рука с оружием ближе к камере, профиль совпадает с правой ортопроекцией черновика, а наклон клинка вперёд объясняет его почти вертикальную проекцию в фас и со спины. Локальные расхождения заметны в посадке кольца обруча и рисунке складок, а поля сверху в профиле и сзади немного меньше 4 %.",
+      "frames": [
+        "sheet-loki.png",
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На loki-front.png хорошо читаются объём узловой броши, рельеф тесьмы и пряди волос. На loki-side.png различимы грань клинка и насечка рукояти. На loki-back.png поверхность широкой мантии имеет более ровный мелкий рельеф и меньше отчётливых скульптурных деталей, чем отделка и края драпировки у эталона Medusa. Сатиновый металл передан светом и обработкой поверхности по всей фигуре.",
+      "frames": [
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Образец #B7B6B3 на sheet-loki.png соответствует средним тонам сатинового серебра фигуры на угольном фоне. На loki-front.png видны разомкнутое кольцо, раздвоенная у подбородка косичка с перевязью, узловая брошь, асимметричная мантия, опущенный правый кинжал и пустая левая ладонь у ремня. На loki-side.png ладонь видна сбоку, на loki-back.png за мантией она закономерно закрыта. Обе ноги стоят на низком круглом цоколе.",
+      "frames": [
+        "sheet-loki.png",
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "loki-front.png",
+      "note": "Левая ладонь перекрывает пояс. При сборке 3D проверить, чтобы её пальцы отделялись от ремня и мантии."
+    },
+    {
+      "item": "S",
+      "frame": "loki-side.png",
+      "note": "Кисть с кинжалом накладывается на складки мантии. При сборке 3D проверить просвет по глубине и читаемость кончика клинка и тонкой косички."
+    },
+    {
+      "item": "C",
+      "frame": "loki-side.png",
+      "note": "Кольцо на обруче читается ближе ко лбу, чем в утверждённом фасе. Дополнительная проверка показала верхнее поле 3,867 % при ориентире 4 %."
+    },
+    {
+      "item": "C",
+      "frame": "loki-back.png",
+      "note": "Окончания складок на задней панели мантии слегка меняются между видами. Дополнительная проверка показала верхнее поле 3,936 % при ориентире 4 %."
+    },
+    {
+      "item": "Q",
+      "frame": "loki-back.png",
+      "note": "У большой задней панели мантии меньше выраженных деталей рельефа, чем у драпировки эталона."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/loki_sheet_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Результат 8,1 требует второй независимой карточки."
+}

@@ -6985,11 +6985,14 @@
       "asset_id": "ASSET-LOKI-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "принят для Tripo",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-LOKI-001/asset-card.yaml",
       "concepts": [
-        "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png"
+        "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png"
       ],
       "source_meshes": [],
       "reports": [
@@ -7002,7 +7005,13 @@
         "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
         "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/orthos/ortho-framing.json",
         "art/pipeline-candidates/ASSET-LOKI-001/source-specs/tripo-3896d02b-draft.json",
-        "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/inputs.json"
+        "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/inputs.json",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/verification.json",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/checks/extended/checks-report.json",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/sheet-loki.png",
+        "art/imagegen/concept-loki-norse-cast-1c-codex/manifest-sha256.json",
+        "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-sheet-r1/final.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": null,
@@ -7020,7 +7029,7 @@
           "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r2/card.json"
         ]
       },
-      "current_stage": "New Norse myth front passed 1a at 8.1/10. The H3.1 draft and four inspected orthographic views are saved. Stage 1c inputs are frozen for front, right and back. The right view exposes the dagger grip. Gemini views and sheet review are pending.",
+      "current_stage": "The original Norse 1a design passed at 8.1/10. Three Codex ImageGen views from H3.1 draft 3896d02b passed automation with zero failures. Two independent visual cards confirmed the 1c sheet at 8.1/10. Production slots are FRONT, RIGHT, BACK. The paid production job is pending.",
       "front_approval_score": 8.1,
       "visual_card_id": "AN-79",
       "source_only_tripo_job_id": "3896d02b-f34e-4c81-a305-b55b2343fe14",
@@ -7028,7 +7037,13 @@
       "tripo_draft_path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/source/loki-draft-tripo-3896d02b.glb",
       "tripo_draft_sha256": "91c0a19eb120c7caf340a80b14202645821db9622f5516d99a02d10734e5e2b5",
       "tripo_draft_cost_studio_credits": 30,
-      "tripo_draft_side_view": "right"
+      "tripo_draft_side_view": "right",
+      "sheet_checks": {
+        "PASS": 33,
+        "WARN": 0,
+        "FAIL": 0
+      },
+      "sheet_approval_score": 8.1
     },
     {
       "hero": "Pandora",
