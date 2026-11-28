@@ -1,0 +1,120 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-LOKI-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+      "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+    },
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+      "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+    },
+    {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png",
+      "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-loki-norse-cast-1c-codex",
+    "files": [
+      "sheet-loki.png",
+      "loki-front.png",
+      "loki-side.png",
+      "loki-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+    "art/imagegen/concept-loki-norse-cast-1c-codex/generation-records.json",
+    "art/imagegen/concept-loki-norse-cast-1c-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+      "note": "checks-report.json#summary.FAIL = 0, 33 проверки PASS."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Во всех трёх видах читаются стройная стойка, асимметрия накидки и опущенный клинок. Спереди открытая ладонь близка к поясу. В правом профиле кисть и часть рукояти проецируются на ткань, клинок выходит в свободный фон. Сзади рука с клинком отделена от силуэта.",
+      "frames": [
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Фронт сохраняет утверждённый дизайн. Правый профиль и спина совпадают с нужными ортопроекциями по позе, стороне оружия и основному контуру. Высота и линия подставки совпадают. Мелкая окантовка, локоны и складки местами расходятся. Верхнее поле в профиле 3,867%, со спины 3,936% при ориентире 4%, силуэты целиком в кадре.",
+      "frames": [
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png",
+        "sheet-loki.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Уровень коллекционной скульптуры близок к эталону Medusa по лицу, обработке прядей, рельефу фибулы и орнамента на вороте, рукояти и манжетах. На нижней части туники и широких полях накидки сзади рельеф менее глубок и разнообразен. Сатиновые блики отчётливо передают форму отливки.",
+      "frames": [
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Одноцветное сатиновое серебро согласовано со свотчем #B7B6B3 и угольным фоном. В подходящих ракурсах видны разомкнутое кольцо обруча, заплетённая бородка с раздвоенным концом, узловая фибула, асимметричная накидка, клинок в анатомически правой руке и пустая открытая левая ладонь у пояса. Оба сапога стоят на низкой круглой подставке.",
+      "frames": [
+        "sheet-loki.png",
+        "loki-front.png",
+        "loki-side.png",
+        "loki-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "loki-side.png",
+      "note": "Кисть и часть рукояти накладываются на силуэт накидки; линия свободного клинка читается."
+    },
+    {
+      "item": "S",
+      "frame": "loki-front.png",
+      "note": "Ладонь примыкает к силуэту пояса, форму пальцев яснее показывает правый профиль."
+    },
+    {
+      "item": "C",
+      "frame": "loki-side.png",
+      "note": "Верхнее поле 3,867% при дополнительном ориентире 4%; небольшие отличия рельефа и складок от чернового орто."
+    },
+    {
+      "item": "C",
+      "frame": "loki-back.png",
+      "note": "Верхнее поле 3,936% при дополнительном ориентире 4%; кадр сохраняет весь силуэт."
+    },
+    {
+      "item": "Q",
+      "frame": "loki-back.png",
+      "note": "Широкие участки накидки уступают эталону по глубине и разнообразию рельефа."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/loki_sheet_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

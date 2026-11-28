@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-28",
+  "card_id": "ASSET-LOKI-001",
+  "stage": "1c",
+  "status": "awaiting independent visual review",
+  "source_gate": "source_identified",
+  "art_hub": "registered",
+  "draft": "art/pipeline-candidates/ASSET-LOKI-001/20261128-draft-tripo/reports/tripo-run.json",
+  "draft_job": "3896d02b-f34e-4c81-a305-b55b2343fe14",
+  "brief": {
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/asset-card.yaml",
+    "sha256": "59454da6e518e3e83bffc2ae04968f1ee67f3c726eabb2f2bc45059b2e7ce9d1",
+    "bytes": 2027
+  },
+  "approved_design": {
+    "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+    "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9",
+    "bytes": 1532151
+  },
+  "input_manifest": {
+    "path": "art/imagegen/concept-loki-norse-cast-codex/prompts/draft-1c/inputs.json",
+    "sha256": "241ad3514c60ad64c240d3755f9216048f607653fe26941b9cb0843fcc3aaf5a",
+    "bytes": 7852
+  },
+  "selected_side": "right",
+  "tripo_slots": {
+    "FRONT": "loki-front.png",
+    "RIGHT": "loki-side.png",
+    "BACK": "loki-back.png",
+    "LEFT": null
+  },
+  "gate": {
+    "report": {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+      "sha256": "642aa4520ebd20f43a574d615cd22082b9f2694966bf6d367e73cbc1817f5527",
+      "bytes": 15265
+    },
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    }
+  },
+  "additional_framing_and_side_check": {
+    "report": {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks/extended/checks-report.json",
+      "sha256": "1ba2993b8ac1a067d46c6694a94d017a039874fada5f77df2162a48857b26cc8",
+      "bytes": 16853
+    },
+    "summary": {
+      "PASS": 35,
+      "WARN": 2,
+      "FAIL": 0
+    }
+  },
+  "sheet": {
+    "path": "art/imagegen/concept-loki-norse-cast-1c-codex/sheet-loki.png",
+    "sha256": "d07b854aec2d0fdc04b9095428f781e01217378d791f555cabe2a4fb0852d6c9",
+    "bytes": 1747470
+  },
+  "selected_watermark_visible": false,
+  "notes": "Each selected view is byte-for-byte equal to its retained Codex ImageGen candidate. The extended check includes the draft right ortho and a 4% top margin; the two resulting framing warnings do not affect the zero-fail gate."
+}

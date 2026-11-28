@@ -2,9 +2,9 @@
   "schema": "unmatched.loki-norse-1c-inputs/1",
   "assetId": "ASSET-LOKI-001",
   "stage": "1c",
-  "generator": "Google Gemini desktop",
-  "status": "prepared",
-  "generationCount": 0,
+  "generator": "Codex ImageGen",
+  "status": "generated_pending_visual_acceptance",
+  "generationCount": 3,
   "perViewLimits": {
     "thisRun": 2,
     "allRuns": 4
@@ -52,12 +52,25 @@
         },
         {
           "role": "design_and_material",
-          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/design/loki-front.png",
           "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
         }
       ],
       "expectedOutputName": "loki-front.png",
-      "result": null
+      "result": {
+        "selected": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+          "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+        },
+        "candidate": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/concepts/loki-front-g1.png",
+          "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+        },
+        "checks": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks/front-g1/checks-report.json",
+          "sha256": "e67b83ccdb9edf83ac91e9258cd1d7aee5de7cd5a5561b88b8c4699fbbadff9c"
+        }
+      }
     },
     {
       "view": "right",
@@ -74,12 +87,25 @@
         },
         {
           "role": "design_and_material",
-          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/design/loki-front.png",
           "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
         }
       ],
       "expectedOutputName": "loki-side.png",
-      "result": null
+      "result": {
+        "selected": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+          "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+        },
+        "candidate": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/concepts/loki-side-g1.png",
+          "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+        },
+        "checks": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks/side-g1/checks-report.json",
+          "sha256": "60bcd088f532a29d1d2b6092ca52a0c47d8d6e4a735b10e20cb602fab0163223"
+        }
+      }
     },
     {
       "view": "back",
@@ -96,18 +122,31 @@
         },
         {
           "role": "design_and_material",
-          "path": "art/imagegen/concept-loki-norse-cast-codex/design/loki-front.png",
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/design/loki-front.png",
           "sha256": "9931537d289a2707b67cd75eb01f62d3ac9d9fa0191148e0180e13d5e62993e9"
         },
         {
           "role": "selected_right_profile_surface_consistency",
-          "path": "art/imagegen/concept-loki-norse-cast-codex/loki-side.png",
-          "sha256": null,
-          "status": "pending selection and checksum from the right view"
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+          "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc",
+          "status": "selected"
         }
       ],
       "expectedOutputName": "loki-back.png",
-      "result": null
+      "result": {
+        "selected": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png",
+          "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+        },
+        "candidate": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/concepts/loki-back-g1.png",
+          "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+        },
+        "checks": {
+          "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks/back-g1/checks-report.json",
+          "sha256": "e115ce87b4eb9ea4718d77c02f5cdfc803c5a2669ac37687514ef33427b199a8"
+        }
+      }
     }
   ],
   "checks": {
@@ -126,12 +165,38 @@
       "sha256": "45d63701e6b02957e453d58c189c809d6ccb0a3d8ae60a0dfddd748134962843"
     },
     "minimumTopPct": 4,
-    "generateSheet": true
+    "generateSheet": true,
+    "report": {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks-report.json",
+      "sha256": "642aa4520ebd20f43a574d615cd22082b9f2694966bf6d367e73cbc1817f5527",
+      "bytes": 15265
+    },
+    "summary": {
+      "PASS": 33,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "extendedReport": {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/checks/extended/checks-report.json",
+      "sha256": "1ba2993b8ac1a067d46c6694a94d017a039874fada5f77df2162a48857b26cc8",
+      "bytes": 16853
+    },
+    "extendedSummary": {
+      "PASS": 35,
+      "WARN": 2,
+      "FAIL": 0
+    },
+    "sheet": {
+      "path": "art/imagegen/concept-loki-norse-cast-1c-codex/sheet-loki.png",
+      "sha256": "d07b854aec2d0fdc04b9095428f781e01217378d791f555cabe2a4fb0852d6c9",
+      "bytes": 1747470
+    }
   },
   "sourceControls": {
     "allViewsUseSameDraft": true,
     "leftSlotEmpty": true,
     "backRequiresFrozenSelectedRightView": true
   },
-  "productionEligible": false
+  "productionEligible": false,
+  "reviewPackage": "art/imagegen/concept-loki-norse-cast-1c-codex"
 }
