@@ -2,7 +2,7 @@
   "asset_id": "ASSET-LOKI-001",
   "content_key": "loki",
   "stage": "H2",
-  "status": "generating_geometry",
+  "status": "texturing_8k",
   "acceptance": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
   "input_request": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/generation-request/generation-requests/30dd9d71cc38588c.json",
   "studio_settings_before": {
@@ -41,5 +41,125 @@
   },
   "studio_balance_after_generation": 19385,
   "generation_observed_spend_credits": 60,
-  "studio_task_url": "https://studio.tripo3d.ai/workspace/segmentation/a2bc0b7d-7e97-43d9-98de-9322166ab390"
+  "studio_task_url": "https://studio.tripo3d.ai/workspace/segmentation/a2bc0b7d-7e97-43d9-98de-9322166ab390",
+  "geometry_export": {
+    "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-parts16.glb",
+    "sha256": "ba09b0e5045eeb934c50c7e67c321a9eadc4435fbe26accc1d0ecf0d462670fa",
+    "bytes": 44828228,
+    "structure": {
+      "format": "glb",
+      "gltf_version": 2,
+      "generator": "Tripo",
+      "mesh_count": 16,
+      "triangles": 1861575,
+      "materials": 1,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "primitive_modes": [
+        4
+      ],
+      "meshes": [
+        {
+          "name": "meshes[0]",
+          "triangles": 578370
+        },
+        {
+          "name": "meshes[10]",
+          "triangles": 25941
+        },
+        {
+          "name": "meshes[11]",
+          "triangles": 34207
+        },
+        {
+          "name": "meshes[12]",
+          "triangles": 96148
+        },
+        {
+          "name": "meshes[13]",
+          "triangles": 14732
+        },
+        {
+          "name": "meshes[14]",
+          "triangles": 8342
+        },
+        {
+          "name": "meshes[15]",
+          "triangles": 4650
+        },
+        {
+          "name": "meshes[1]",
+          "triangles": 228081
+        },
+        {
+          "name": "meshes[2]",
+          "triangles": 296001
+        },
+        {
+          "name": "meshes[3]",
+          "triangles": 140183
+        },
+        {
+          "name": "meshes[4]",
+          "triangles": 103308
+        },
+        {
+          "name": "meshes[5]",
+          "triangles": 101546
+        },
+        {
+          "name": "meshes[6]",
+          "triangles": 92665
+        },
+        {
+          "name": "meshes[7]",
+          "triangles": 52706
+        },
+        {
+          "name": "meshes[8]",
+          "triangles": 45866
+        },
+        {
+          "name": "meshes[9]",
+          "triangles": 38829
+        }
+      ]
+    }
+  },
+  "geometry_preview": [
+    {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/preview-geometry/ortho_front.png",
+      "sha256": "976caf450e2e771ab1d459854be7e985a796b570550caacfd3d6eb7842e791bb",
+      "bytes": 174813
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/preview-geometry/ortho_right.png",
+      "sha256": "7793678e0beb616a17783407f31acea20535ae4ad58452ac8e5918363748b199",
+      "bytes": 135104
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/preview-geometry/ortho_back.png",
+      "sha256": "59c3d810274e1114330e0ac553dff1c64d1d63272e116dcf7d2e3fb4219d7b0a",
+      "bytes": 134384
+    },
+    {
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/preview-geometry/ortho-framing.json",
+      "sha256": "16b34dd667c25d3becb61b7cbf87f76f1733209e77f668840f7a3b98d650e8bb",
+      "bytes": 3128
+    }
+  ],
+  "geometry_visual_findings": [
+    "The right profile exposes the grip and the blade. The Front and Back agree on the raised open left hand and on the dagger handedness.",
+    "Both feet contact the round plinth. Major cloth folds, brooch, circlet silhouette and forked beard transfer to the H2 mesh. Material and pose have yet to be tested in Unreal."
+  ],
+  "texture_8k": {
+    "remove_lighting": true,
+    "quote_credits": 30,
+    "observed_spend_credits": 30,
+    "balance_before": 19385,
+    "balance_after": 19355,
+    "status": "queued",
+    "task_suffix": "#texture-8k"
+  }
 }
