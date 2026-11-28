@@ -335,6 +335,8 @@ export interface LastCombat {
   readonly attackerBoostCardIds?: readonly string[];
   readonly finalAttack: number;
   readonly finalDefense: number;
+  readonly auraAttackBonus?: number;
+  readonly auraDefenseBonus?: number;
   readonly defenderDamage: number;
   readonly attackerWon: boolean;
   readonly attackerCardCancelled: boolean;
@@ -362,9 +364,9 @@ export interface LastEffect {
   readonly seq: number;
   /** The owner of the effect (who chose the spaces) */
   readonly playerId: string;
-  /** The pending effect's root id (`<effect id>-p<n>`, without the `#<step>`) */
+  /** The pending effect's root id, or the reacting fighter's id for a zone exit. */
   readonly sourceRef: string;
-  readonly kind: 'ZONE_AREA_DAMAGE';
+  readonly kind: 'ZONE_AREA_DAMAGE' | 'ZONE_LEAVE_DAMAGE';
   /** The chosen spaces: the stage-1 anchor first, then the stage-2 space */
   readonly cells: readonly { readonly x: number; readonly y: number }[];
   /** Enemy fighters in those spaces that took the damage */

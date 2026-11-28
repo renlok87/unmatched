@@ -757,8 +757,9 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
     Entry.Id = Fighter->GetStringField(TEXT("id"));
     Entry.OwnerId = Fighter->GetStringField(TEXT("ownerId"));
     Entry.Name = Fighter->GetStringField(TEXT("name"));
-    Entry.bIsHero = Fighter->GetStringField(TEXT("type")) == TEXT("HERO");
-    Entry.bIsSidekick = Fighter->GetStringField(TEXT("type")) == TEXT("MINION");
+    const FString Type = Fighter->GetStringField(TEXT("type"));
+    Entry.bIsHero = Type == TEXT("HERO");
+    Entry.bIsSidekick = Type == TEXT("MINION");
     bool Present = false;
     FS08Contracts::ReadIntLike(Fighter, TEXT("health"), Entry.Health, Present);
     FS08Contracts::ReadIntLike(Fighter, TEXT("maxHealth"), Entry.MaxHealth, Present);

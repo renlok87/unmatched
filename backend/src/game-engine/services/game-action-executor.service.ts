@@ -645,7 +645,7 @@ export class GameActionExecutorService {
   private async applyMoveReactions(
     stateBefore: GameState,
     stateAfter: GameState,
-    paths: readonly Pick<LastMovementMove, 'fighterId' | 'path'>[] = [],
+    trails: LastMovementMove[] = [],
   ): Promise<GameState> {
     // Снимок позиций ДО движения по id бойца
     const beforePos = new Map(
@@ -665,21 +665,25 @@ export class GameActionExecutorService {
       })
       .map((f) => f.id);
 
-    for (const id of new Set([...movedIds, ...paths.filter(path => path.path.length).map(path => path.fighterId)])) {
+    for (const id of new Set([...trails.map(trail => trail.fighterId), ...movedIds])) {
       next = applyTerminalState(next);
       if (next.phase === GamePhase.GAME_OVER) break;
       let from = beforePos.get(id);
-      const final = next.fighters.find(fighter => fighter.id === id);
-      if (!final || !from) continue;
-      const steps = paths.find(path => path.fighterId === id)?.path ?? [final.position];
-      for (const to of steps) {
-        const moved = next.fighters.find(fighter => fighter.id === id);
-        if (!moved || !isLivingFighter(moved) || next.phase === GamePhase.GAME_OVER) break;
+      const destination = next.fighters.find(f => f.id === id)?.position;
+      if (!from || !destination) continue;
+      const trailIndex = trails.findIndex(trail => trail.fighterId === id);
+      const route = trails[trailIndex]?.path ?? [destination];
+      for (const [index, to] of route.entries()) {
+        const moved = next.fighters.find(f => f.id === id);
+        if (!moved || !isLivingFighter(moved)) break;
         next = await this.abilityRegistry.triggerOnFighterMoved(next, moved, from, to);
-        if (!isLivingFighter(next.fighters.find(fighter => fighter.id === id) ?? moved)) {
-          next = { ...next, fighters: next.fighters.map(fighter => fighter.id === id ? { ...fighter, position: to } : fighter) };
+        const after = next.fighters.find(f => f.id === id);
+        if (after && !isLivingFighter(after)) {
+          next = { ...next, fighters: next.fighters.map(f => f.id === id ? { ...f, position: to } : f) };
+          if (trailIndex >= 0) trails[trailIndex] = { ...trails[trailIndex], path: route.slice(0, index + 1) };
           break;
         }
+        if (next.phase === GamePhase.GAME_OVER) break;
         from = to;
       }
     }
@@ -981,7 +985,10 @@ export class GameActionExecutorService {
       // РЕАКТИВНЫЕ on-move хуки (РЕАНИМАЦИЯ): MOVE/PLACE-эффект сдвинул бойца —
       // диффим позиции (currentState ДО vs newState ПОСЛЕ) и даём ДРУГИМ героям
       // отреагировать. seq НЕ бампим: «прицеплено» к +1 резолва эффекта выше.
-      newState = await this.applyMoveReactions(currentState, newState, [{ fighterId: fighter.id, path: trailPath }]);
+      const trails: LastMovementMove[] = trailPath.length && (!summon || replacesHero)
+        ? [{ order: 0, fighterId: fighter.id, kind: pending.type === 'PLACE' ? 'PLACE' : 'MOVE', from, path: trailPath }]
+        : [];
+      newState = await this.applyMoveReactions(currentState, newState, trails);
       newState = await this.drainAfterChoice(newState, context);
       if (!summon || replacesHero) {
         // MS-T-14: the trail carries the final seq of this resolution (the drain
@@ -991,15 +998,7 @@ export class GameActionExecutorService {
           source: 'EFFECT',
           sourceRef: pending.id,
           boost: null,
-          moves: trailPath.length > 0
-            ? [{
-                order: 0,
-                fighterId: fighter.id,
-                kind: pending.type === 'PLACE' ? 'PLACE' : 'MOVE',
-                from,
-                path: trailPath,
-              }]
-            : [],
+          moves: trails,
         });
       }
 
@@ -1565,7 +1564,7 @@ export class GameActionExecutorService {
           : fighter.id === target.id ? { ...fighter, position: source.position } : fighter),
         metadata: {
           ...currentState.metadata,
-          lastActionAt: new Date(),
+          lastActionAt: actionNow(context),
           lastActionBy: userId,
           pendingEffects: (currentState.metadata.pendingEffects ?? []).filter(effect => effect.id !== pending.id),
           ...(swap.redirectDefense && combat && { combatInfo: { ...combat, targetFighterId: target.id } }),
@@ -3499,17 +3498,6 @@ export class GameActionExecutorService {
           ),
         );
 
-        // АУРНЫЕ модификаторы (Oda-style): аура исходит от ДРУГОГО героя
-        // (гранителя), а не от героя бойца боя — поэтому консультируем ВСЕ
-        // зарегистрированные handler'ы для каждого бойца-бенефициара.
-        // Аддитивно: математику heroMods/stateful не трогаем.
-        const auraAttack = this.sumAddModifiers(
-          this.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker'),
-        );
-        const auraDefense = this.sumAddModifiers(
-          this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender'),
-        );
-
         const turnAttack = calc.state.fighters.find(f => f.id === attacker.id)?.effects.reduce(
           (sum, effect) => effect.type === 'turnAttackBonus' ? sum + (effect.value ?? 0) : sum, 0,
         ) ?? 0;
@@ -3517,14 +3505,20 @@ export class GameActionExecutorService {
         const fixedAttack = !!attackerCard && fixed?.playerId === attacker.ownerId ? fixed.value : undefined;
         const fixedDefense = !!defenderCard && fixed?.playerId === defenderFighter.ownerId ? fixed.value : undefined;
         const valueEffects = [...reveal.appliedEffects, ...calc.appliedEffects];
+        const ignoreAttack = ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects);
+        const ignoreDefense = reveal.ignoreDefense ||
+          ignoresOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects);
+        // The aura modifies a played card, never an undefended hit or a scripted attack.
+        const applyAttackAura = !progress.damage && !combatInfo.bonusAttackName && fixedAttack === undefined && !ignoreAttack;
+        const applyDefenseAura = !progress.damage && !!combatInfo.defenderCardId && fixedDefense === undefined && !ignoreDefense;
+        const auraAttackBonus = progress.damage?.auraAttackBonus ?? (applyAttackAura
+          ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker')) : 0);
+        const auraDefenseBonus = progress.damage?.auraDefenseBonus ?? (applyDefenseAura
+          ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender')) : 0);
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
-          (ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects)
-            ? 0
-            : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack));
+          (ignoreAttack ? 0 : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack));
         const finalDefense = progress.damage?.finalDefense ?? fixedDefense ??
-          (reveal.ignoreDefense || ignoresOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects)
-            ? 0
-            : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense +
+          (ignoreDefense ? 0 : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus +
               (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
 
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>
@@ -3535,6 +3529,8 @@ export class GameActionExecutorService {
           (calc.reflectDamageFromDefender && !calc.preventDamageToAttacker ? damage : 0);
         const defenderDamage = progress.damage?.defenderDamage ?? (calc.reflectDamageFromDefender ? 0 : damage);
         const attackerWon = defenderDamage > 0;
+        const resolvedDamage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon,
+          auraAttackBonus, auraDefenseBonus };
 
         let workState = calc.state;
         const targetId = attackerDamage > 0 ? attacker.id : defenderFighter.id;
@@ -3559,13 +3555,13 @@ export class GameActionExecutorService {
               const pending: PendingEffect = { id: `${recovery.id}-s${currentState.sequenceNumber}`,
                 type: 'PLACE', playerId: damaged.ownerId, fighterIds: [damaged.id], allowedCells,
                 text: 'Разместите спасённого бойца на свободной клетке' };
-              progress.damage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon };
+              progress.damage = resolvedDamage;
               return pause({ ...workState, metadata: { ...workState.metadata, pendingEffects: [pending] } });
             }
           }
           workState = await this.abilityRegistry.triggerNewDefeats(calc.state, workState);
         }
-        progress.damage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon };
+        progress.damage = resolvedDamage;
 
         // 4. AFTER_COMBAT: defender first, unless the duel has ended.
         const savedAfter = progress.after;
@@ -3644,7 +3640,7 @@ export class GameActionExecutorService {
         }
         // Cards stay available to the combat engine while effects resolve.
         // Cleanup puts them above any cards discarded during those effects.
-        if (!combatInfo.bonusAttackName && !cancelled.attacker) {
+        if (!combatInfo.bonusAttackName) {
           resolvedState = this.finishPlayedCardDiscard(resolvedState, attacker.ownerId, combatInfo.attackerCardId);
         }
         if (combatInfo.defenderCardId) {
@@ -3772,6 +3768,8 @@ export class GameActionExecutorService {
               attackerBoostCardIds,
               finalAttack,
               finalDefense,
+              ...(auraAttackBonus ? { auraAttackBonus } : {}),
+              ...(auraDefenseBonus ? { auraDefenseBonus } : {}),
               defenderDamage,
               attackerWon,
               attackerCardCancelled: cancelled.attacker,

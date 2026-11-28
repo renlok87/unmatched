@@ -335,3 +335,97 @@ Generate one dry, spoken-word video game voice-over reel in English, about 105 t
 ```text
 Make a dry voice-over pickup reel. Match the actor from the previous full reel in this chat. Use the exact same timbre, pitch range, and accent. Record only the listed items, once each and in order. Leave a full second of silence between them. The only spoken dialogue is inside quotation marks. The last four items are acted breaths and cries without words. Perform the described sounds, without reading the instructions, vocalizing a label, writing lyrics, or adding any dialogue. Do not sing or add instruments, rhythm, ambience, echo, or sound effects.
 ```
+
+## 10. Oda Nobunaga — 42 записи
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| ODANOBUNAGA-SELECT-01 | The field is mine to read. | Я вижу всё поле. | [composed] |
+| ODANOBUNAGA-SELECT-02 | Raise my banner. | Поднимите моё знамя. | [commanding] |
+| ODANOBUNAGA-MATCH-START-01 | Guard, take your places. | Стража, по местам. | [measured] |
+| ODANOBUNAGA-MATCH-START-02 | Let them see the front rank. | Пусть увидят передний ряд. | [dry] |
+| ODANOBUNAGA-MATCH-START-03 | The first move is already made. | Первый ход уже сделан. | [quiet certainty] |
+| ODANOBUNAGA-MATCHUP-TOMOEGOZEN-01 | You choose your ground well, Tomoe. | Ты хорошо выбираешь позицию, Томоэ. | [respectful] |
+| ODANOBUNAGA-MATCHUP-TOMOEGOZEN-02 | My guard will make you earn that shot. | Моя стража не даст тебе выстрелить с лёгкостью. | [cold] |
+| ODANOBUNAGA-TURN-START-01 | Now we set the pace. | Теперь темп задаём мы. | [steady] |
+| ODANOBUNAGA-TURN-START-02 | Watch the flanks. | Следите за флангами. | [low] |
+| ODANOBUNAGA-TURN-START-03 | Advance on my word. | Вперёд по моей команде. | [restrained] |
+| ODANOBUNAGA-ATTACK-01 | Strike through. | Бей насквозь. | [sharp] |
+| ODANOBUNAGA-ATTACK-02 | Your line breaks here. | Здесь твой строй падёт. | [decisive] |
+| ODANOBUNAGA-ATTACK-03 | Open the way. | Освободи дорогу. | [forceful] |
+| ODANOBUNAGA-ATTACK-04 | I will cut my own path. | Я сам прорублю себе путь. | [firm] |
+| ODANOBUNAGA-DEFEND-01 | Brace the line. | Крепче держите строй. | [urgent] |
+| ODANOBUNAGA-DEFEND-02 | I saw that coming. | Я это предвидел. | [dry] |
+| ODANOBUNAGA-HURT-01 | — | — | [short, closed-mouth grunt] |
+| ODANOBUNAGA-HURT-02 | — | — | [sharp involuntary gasp] |
+| ODANOBUNAGA-HURT-03 | — | — | [tight breath knocked out of the chest] |
+| ODANOBUNAGA-HURT-BIG-01 | You found a gap. | Ты нашёл брешь. | [strained] |
+| ODANOBUNAGA-HURT-BIG-02 | That cost me. | Вот это удар. | [pained] |
+| ODANOBUNAGA-LOW-HP-01 | Keep the banner standing. | Не дайте знамени упасть. | [breathless] |
+| ODANOBUNAGA-LOW-HP-02 | I need one opening. | Мне нужна одна брешь. | [grim] |
+| ODANOBUNAGA-ALLY-DOWN-01 | Close ranks. I saw him fall. | Сомкнуть ряды. Я видел, как он пал. | [contained grief] |
+| ODANOBUNAGA-ALLY-DOWN-02 | Rest, guard. We hold the line. | Покойся, воин. Мы удержим строй. | [low, solemn] |
+| ODANOBUNAGA-ENEMY-DOWN-01 | Their line is thinner now. | Их строй поредел. | [matter of fact] |
+| ODANOBUNAGA-ENEMY-DOWN-02 | The fight is still on. | Бой ещё идёт. | [measured] |
+| ODANOBUNAGA-ABILITY-01 | Within my banner. | Под моим знаменем. | [commanding] |
+| ODANOBUNAGA-ABILITY-02 | Side by side. On my signal. | Плечом к плечу. По моему знаку. | [precise] |
+| ODANOBUNAGA-CARD-DEMON-KING-01 | Look closely at who stands before you. | Приглядись к тому, кто стоит перед тобой. | [deliberate] |
+| ODANOBUNAGA-CARD-DEMON-KING-02 | I have heard worse names. | Меня называли и похуже. | [dry confidence] |
+| ODANOBUNAGA-CARD-SPRING-THE-TRAP-01 | Now close the gap. | Теперь сомкните строй. | [sharp] |
+| ODANOBUNAGA-CARD-SPRING-THE-TRAP-02 | You stepped where I needed you. | Ты встал именно там, где мне было нужно. | [quiet satisfaction] |
+| ODANOBUNAGA-CARD-REINFORCE-01 | Second rank, forward. | Второй ряд, вперёд. | [firm] |
+| ODANOBUNAGA-CARD-PATIENCE-AND-STRATEGY-01 | Wait. Let them commit first. | Ждите. Пусть первыми пойдут в наступление. | [hushed] |
+| ODANOBUNAGA-IDLE-01 | Even a still line has a rhythm. | Даже у неподвижного строя есть ритм. | [reflective] |
+| ODANOBUNAGA-IDLE-02 | Watch where they put their feet. | Смотрите, куда они ставят ноги. | [quiet] |
+| ODANOBUNAGA-VICTORY-01 | Lower your blades. Our work is done. | Опустите клинки. Мы сделали своё дело. | [relieved] |
+| ODANOBUNAGA-VICTORY-02 | Remember the ranks that held. | Запомните тех, кто удержал строй. | [proud but restrained] |
+| ODANOBUNAGA-DEFEAT-01 | The field is yours. Take it. | Поле твоё. Забирай. | [spent] |
+| ODANOBUNAGA-DEFEAT-02 | I read the board wrong. | Я ошибся в расчётах. | [quiet admission] |
+| ODANOBUNAGA-DEATH-01 | — | — | [a weakening breath and a low involuntary exhale] |
+
+## 11. Tomoe Gozen — 42 записи
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| TOMOEGOZEN-SELECT-01 | Give me a clear view of the field. | Покажите мне всё поле. | [clear and calm] |
+| TOMOEGOZEN-SELECT-02 | I know where to stand. | Я знаю, где встать. | [assured] |
+| TOMOEGOZEN-MATCH-START-01 | I can see the path from here. | Отсюда я вижу весь путь. | [watchful] |
+| TOMOEGOZEN-MATCH-START-02 | Show me how you move. | Покажи, как ты двигаешься. | [curious] |
+| TOMOEGOZEN-MATCH-START-03 | Let us find out who holds this ground. | Посмотрим, кто удержит эту землю. | [resolute] |
+| TOMOEGOZEN-MATCHUP-ODANOBUNAGA-01 | Oda, I see the line your guard keeps. | Ода, я вижу, какой строй держит твоя стража. | [analytical] |
+| TOMOEGOZEN-MATCHUP-ODANOBUNAGA-02 | Your banner makes an easy landmark. | Твоё знамя видно издалека. | [dry, focused] |
+| TOMOEGOZEN-TURN-START-01 | I saw your step. | Я заметила твой шаг. | [low] |
+| TOMOEGOZEN-TURN-START-02 | I have the angle. | Позиция удобная. | [alert] |
+| TOMOEGOZEN-TURN-START-03 | One breath. Then move. | Один вдох. Потом шаг. | [measured] |
+| TOMOEGOZEN-ATTACK-01 | Straight through. | Точно в цель. | [firm] |
+| TOMOEGOZEN-ATTACK-02 | You left me room. | Ты оставил мне место. | [sharp] |
+| TOMOEGOZEN-ATTACK-03 | I have you in sight. | Ты у меня на виду. | [focused] |
+| TOMOEGOZEN-ATTACK-04 | Hold that thought. | Погоди с ответом. | [clipped] |
+| TOMOEGOZEN-DEFEND-01 | I can meet that. | Я встречу этот удар. | [steady] |
+| TOMOEGOZEN-DEFEND-02 | I hold my ground. | Я отсюда не уйду. | [resolute] |
+| TOMOEGOZEN-HURT-01 | — | — | [short breathy grunt of impact] |
+| TOMOEGOZEN-HURT-02 | — | — | [sharp close gasp] |
+| TOMOEGOZEN-HURT-03 | — | — | [tight low throaty breath] |
+| TOMOEGOZEN-HURT-BIG-01 | A clean strike. | Чистый удар. | [strained respect] |
+| TOMOEGOZEN-HURT-BIG-02 | That was close. | Едва не достал. | [winded] |
+| TOMOEGOZEN-LOW-HP-01 | Keep your eyes up. | Выше голову. | [quiet self-command] |
+| TOMOEGOZEN-LOW-HP-02 | I can still take aim. | Я ещё могу прицелиться. | [breathless resolve] |
+| TOMOEGOZEN-SCHEME-01 | Let the distance work for me. | Пусть расстояние сыграет на меня. | [methodical] |
+| TOMOEGOZEN-SCHEME-02 | Wait for the weight to shift. | Дождусь, когда ты перенесёшь вес. | [observant] |
+| TOMOEGOZEN-ENEMY-DOWN-01 | One less in my way. | Одной преградой меньше. | [quiet] |
+| TOMOEGOZEN-ENEMY-DOWN-02 | I have a clear line now. | Теперь путь открыт. | [alert] |
+| TOMOEGOZEN-ABILITY-01 | I saw you turn away. | Зря был сделан этот шаг. | [precise] |
+| TOMOEGOZEN-ABILITY-02 | That step was yours to lose. | Зря ты сделала этот шаг. | [clipped] |
+| TOMOEGOZEN-CARD-PIERCING-SHOT-01 | There. Through the opening. | Вот она, брешь. Бью в неё. | [concentrated] |
+| TOMOEGOZEN-CARD-PIERCING-SHOT-02 | My shot will carry. | Мой выстрел долетит. | [assured] |
+| TOMOEGOZEN-CARD-WORTHY-OPPONENT-01 | Now I know what you can do. | Теперь я знаю, на что ты способен. | [respectful] |
+| TOMOEGOZEN-CARD-WORTHY-OPPONENT-02 | Good. Make me earn it. | Хорошо. Мне придётся постараться. | [quietly pleased] |
+| TOMOEGOZEN-CARD-FLASH-OF-STEEL-01 | The edge turns with me. | Клинок идёт за мной. | [focused] |
+| TOMOEGOZEN-CARD-REFUSE-TO-RETREAT-01 | This is where I stand. | Я останусь здесь. | [firm] |
+| TOMOEGOZEN-IDLE-01 | The field is quieter than it looks. | На поле тише, чем кажется. | [soft] |
+| TOMOEGOZEN-IDLE-02 | I can wait a little longer. | Я ещё немного подожду. | [patient] |
+| TOMOEGOZEN-VICTORY-01 | I held the ground I chose. | Я удержала место, которое выбрала. | [steady relief] |
+| TOMOEGOZEN-VICTORY-02 | That was a fight worth having. | Этот бой стоило принять. | [warm, restrained] |
+| TOMOEGOZEN-DEFEAT-01 | You held the better ground. | Ты занял лучшую позицию. | [respectful] |
+| TOMOEGOZEN-DEFEAT-02 | My last step was too slow. | Последний шаг был слишком медленным. | [spent] |
+| TOMOEGOZEN-DEATH-01 | — | — | [a short strained breath falling away into silence] |

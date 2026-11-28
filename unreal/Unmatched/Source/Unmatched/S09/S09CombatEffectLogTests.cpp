@@ -128,6 +128,14 @@ bool FS09CombatEffectLogParseTest::RunTest(const FString&) {
   // 2026-10-21 playtest F9: the server's score of the combat (the centre shows it, not the printed sum)
   TestEqual("finalAttack", Owner.FinalAttack, 5);
   TestEqual("finalDefense", Opponent.FinalDefense, 3);
+  TestEqual("old records default the attack aura to zero", Owner.AuraAttackBonus, 0);
+  TestEqual("old records default the defense aura to zero", Opponent.AuraDefenseBonus, 0);
+  FS09LastCombat Strategist;
+  TestTrue("aura bonuses decode", FS09LastCombat::Read(SnapshotWithMeta(TEXT(
+      "{\"lastCombat\":{\"n\":4,\"seq\":45,\"attackerFighterId\":\"guard-a\",\"targetFighterId\":\"guard-b\","
+      "\"auraAttackBonus\":1,\"auraDefenseBonus\":1}}")), Strategist));
+  TestEqual("attack aura", Strategist.AuraAttackBonus, 1);
+  TestEqual("defense aura", Strategist.AuraDefenseBonus, 1);
   TestTrue("attacker won", Owner.bAttackerWon);
   TestEqual("parent of the chosen option", Owner.Entries[2].Parent, 1);
   TestTrue("value", Owner.Entries[2].bHasValue && Owner.Entries[2].Value == 1);

@@ -51,6 +51,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("MEDUSA")) return bRu ? TEXT("Медуза") : TEXT("Medusa");
   if (Key == TEXT("DRACULA")) return bRu ? TEXT("Дракула") : TEXT("Dracula");
   if (Key == TEXT("INVISIBLEMAN")) return bRu ? TEXT("Человек-невидимка") : TEXT("Invisible Man");
+  if (Key == TEXT("ODANOBUNAGA")) return bRu ? TEXT("Ода Нобунага") : TEXT("Oda Nobunaga");
+  if (Key == TEXT("TOMOEGOZEN")) return bRu ? TEXT("Томоэ Годзэн") : TEXT("Tomoe Gozen");
   return Key;
 }
 
@@ -83,6 +85,14 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Step Lightly"), TEXT("INVISIBLEMAN"), TEXT("CARD-STEP-LIGHTLY"), TEXT(""), true},
       {TEXT("Into Thin Air"), TEXT("INVISIBLEMAN"), TEXT("CARD-INTO-THIN-AIR"), TEXT(""), true},
       {TEXT("Emerge From Mist"), TEXT("INVISIBLEMAN"), TEXT("CARD-EMERGE-FROM-MIST"), TEXT(""), true},
+      {TEXT("Demon King of the Sixth Heaven"), TEXT("ODANOBUNAGA"), TEXT("CARD-DEMON-KING"), TEXT(""), true},
+      {TEXT("Spring the Trap"), TEXT("ODANOBUNAGA"), TEXT("CARD-SPRING-THE-TRAP"), TEXT(""), true},
+      {TEXT("Reinforce"), TEXT("ODANOBUNAGA"), TEXT("CARD-REINFORCE"), TEXT(""), true},
+      {TEXT("Patience and Strategy"), TEXT("ODANOBUNAGA"), TEXT("CARD-PATIENCE-AND-STRATEGY"), TEXT(""), true},
+      {TEXT("Piercing Shot"), TEXT("TOMOEGOZEN"), TEXT("CARD-PIERCING-SHOT"), TEXT(""), true},
+      {TEXT("A Worthy Opponent"), TEXT("TOMOEGOZEN"), TEXT("CARD-WORTHY-OPPONENT"), TEXT(""), true},
+      {TEXT("Flash of Steel"), TEXT("TOMOEGOZEN"), TEXT("CARD-FLASH-OF-STEEL"), TEXT(""), true},
+      {TEXT("Refuse to Retreat"), TEXT("TOMOEGOZEN"), TEXT("CARD-REFUSE-TO-RETREAT"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -539,6 +549,15 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
           if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0) PlayBankSfx(TEXT("FX-HISS"), TEXT("SFX"), TEXT("card"));
         }
       }
+      const auto PresentAura = [this](int32 Bonus, const FString& FighterId) {
+        if (Bonus <= 0) return;
+        const FS08BoardFighter* Fighter = FindFighter(FighterId);
+        if (!Fighter) return;
+        if (BoardActor && Fighter->IsAlive()) BoardActor->PlayConfirmPulse(Fighter->X, Fighter->Y, false);
+        OfferVoLine(TEXT("ABILITY"), HeroKeyOfOwner(Fighter->OwnerId));
+      };
+      PresentAura(In.AuraAttackBonus, In.AttackerId);
+      PresentAura(In.AuraDefenseBonus, In.TargetId);
       break;
     }
     case ES09CombatEvent::Lunge: {
