@@ -26,6 +26,7 @@ CONTROLS = {
 }
 FIXTURE = Path("docs/art-pipeline/animation-library/fixtures/rig-contract-v2/AM_RigV2_LungeAttack_weaponL.fbx")
 LEGACY_DIR = Path("blender/ASSET-MEDUSA-001/export")
+ARCHER = PILOTS / "ASSET-YENNENGA-ARCHER-001"
 PILOT_RECEIPTS = {
     "TheJackalope": PILOTS / "ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/rig-probe.json",
     "Kakodaemon": PILOTS / "ASSET-KAKODAEMON-001/20261128-draft-rig-probe/rig-probe.json",
@@ -123,7 +124,7 @@ def case(name, category, character, skeleton, date, profile, file, *flags, exit_
             "requiredWarnings": list(required_warnings)}
 
 
-def cases(repo, normalized):
+def cases(repo, normalized, baseline_contract):
     mesh = "--kind=skeletal-mesh"
     for character, skeleton in (("TheJackalope", QUADRUPED), ("Kakodaemon", ANCHORED)):
         yield case(character, "new_pilot", character, skeleton, "2026-11-28", "UM_FBX_v1 draft normalization",
@@ -131,6 +132,15 @@ def cases(repo, normalized):
     for character, (asset, run, filename, profile) in CONTROLS.items():
         yield case(character, "existing_mesh", character, HUMANOID, "2026-09-29", profile,
                    repo / PILOTS / asset / run / "export" / filename, mesh)
+    baseline_characters = read(baseline_contract)["skeletons"][HUMANOID]["characters"]
+    if "YennengaArcher" in baseline_characters:
+        yield case("YennengaArcher", "existing_mesh", "YennengaArcher", HUMANOID, "2026-11-28",
+                   "Accepted shoulder repair H2", repo / ARCHER / "20261128-h2-shoulder-repair/export/SK_YennengaArcher_H2.fbx", mesh)
+        yield case("YennengaArcher-NeutralHold-as-Idle", "expected_negative_control", "YennengaArcher", HUMANOID,
+                   "2026-11-28", "Neutral tabletop hold presented as an authored Idle",
+                   repo / ARCHER / "20261128-tabletop-idle/export/AM_YennengaArcher_Idle.fbx",
+                   "--expect-duration=1.0", "--clip-role=idle", "--loop=true", exit_code=1,
+                   expected_failures=("bones_move",), required_warnings=("visible_pose_change",))
     yield case("TheGenie", "existing_mesh", "TheGenie", ANCHORED, "2026-11-28", "UM_ANCHORED_SPIRIT_10_v1 cast rig probe",
                repo / PILOTS / "ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx", mesh)
     yield case("Medusa-v2-Lunge", "current_v2_clip_fixture", "Medusa", HUMANOID, "2026-09-29", "W4-D v2 fixture",
@@ -205,6 +215,8 @@ def main():
                 if not matches_pin(path, recorded["sha256"], text_checkout=key == "receipt"):
                     raise RuntimeError(f"Pinned pilot {character} {key} missing or different: {path}")
     else:
+        if "YennengaArcher" not in read(baseline_contract)["skeletons"][HUMANOID]["characters"]:
+            raise RuntimeError("Current contract is missing the YennengaArcher regression control")
         contract = overlay(repo, out)
     pilot_sources = {}
     for character, relative in PILOT_RECEIPTS.items():
@@ -227,7 +239,7 @@ def main():
     print(f"Normalized pilot exports exit {export_code}", flush=True)
     generated = {case["name"]: case["input"]["sha256"] for case in pins["cases"]
                  if case["input"].get("generatedInScratch")} if parsed.pinned else {}
-    for entry in cases(repo, normalized):
+    for entry in cases(repo, normalized, baseline_contract):
         if entry["category"] == "new_pilot" and export_code != 0:
             result = {"status": "export_failed", "expectationMet": False}
         else:

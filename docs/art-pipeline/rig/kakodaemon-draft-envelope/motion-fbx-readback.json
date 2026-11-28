@@ -1,0 +1,3151 @@
+{
+  "schema": "unmatched.kakodaemon-draft-motion-export/1",
+  "blender": "5.2.2 LTS",
+  "source_file": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+  "source_sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45",
+  "export_file": "SK_Kakodaemon_1bAnchoredGesture30fps.fbx",
+  "export_bytes": 44386108,
+  "export_sha256": "f80135f27f08a3025af3e616fafdd1a8a0fbc80a1923ccfe2d856d218c8add2f",
+  "source_dependencies": {
+    "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/reproduce/build_and_readback.py": "c082b6da561030f89c617d6829c60f8c420abce35ab40aea21920480dea3e50b",
+    "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/rig-probe.json": "25e6652a024b68efea841bdf02e506ba9480c2ef190ca43231fdc52760cde82f",
+    "docs/art-pipeline/rig/kakodaemon-draft-envelope/report-corrected.json": "5ce85d836473f8ced35c405375c5690fd203fce8d9fddda1278e805a5a65266c",
+    "docs/art-pipeline/rig/kakodaemon-draft-envelope/pose-corrections.json": "2becee728565ad4d354ce41cf73715cbd763f467714b80d6feb39edbf40436a4",
+    "docs/art-pipeline/rig/tabletop-creature-export-probe-2026-11-28/export_probe.py": "876ed766563fbd7f885f14d2170529552e5839c7a91570d5893920db9a9ffb17",
+    "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/animated-draft/export-motion.py": "fa694c5117c2037dd04d88a46c80129e350b0787637f5fcf3f31aa588d6e33d4",
+    "blender/_tools/presets/UM_FBX_v1.json": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9",
+    "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json": "29fa08fcabb7f54978b013ab65151ff0c7481f58d205407ca9fac7488ef6029b"
+  },
+  "scale_uu_per_source_m": 94.03027133510149,
+  "radius_limit_uu": 33.6,
+  "fps": 30,
+  "duration_s": 2.8,
+  "pose_keys": [
+    [
+      1,
+      "rest"
+    ],
+    [
+      11,
+      "open-right"
+    ],
+    [
+      21,
+      "rest"
+    ],
+    [
+      31,
+      "open-left"
+    ],
+    [
+      41,
+      "rest"
+    ],
+    [
+      53,
+      "lean"
+    ],
+    [
+      65,
+      "low-hold"
+    ],
+    [
+      71,
+      "low-hold"
+    ],
+    [
+      85,
+      "return-rest"
+    ]
+  ],
+  "production_eligible": false,
+  "scope": "Draft offline film at the approved poses; no production gameplay clip or Unreal evidence.",
+  "measurements_pass": true,
+  "checks": {
+    "neutral_export_preserves_bind_positions": true,
+    "bind_triangle_indices_exact": true,
+    "full_mesh_fits_fixed_radius": true,
+    "anchored_lower_smoke_and_pedestal": true,
+    "fixed_actor_root": true,
+    "whole_mesh_rest_first_and_last": true,
+    "archived_gesture_endpoints_and_passive_arms": true,
+    "archived_radius_at_pose_endpoints": true,
+    "mobile_mesh_clears_pedestal_plane": true
+  },
+  "action_frame_range": [
+    1.0,
+    85.0
+  ],
+  "sample_count": 169,
+  "sample_step_frames": 0.5,
+  "geometry_vertices": 944665,
+  "geometry_triangles": 1889326,
+  "pinned_vertices": 245650,
+  "bind_shape_max_error_uu": 2.7842431401900875e-05,
+  "neutral_first_max_diff_uu": 4.217976288413453e-05,
+  "return_to_rest_max_diff_uu": 0.0,
+  "worst_sample": {
+    "frame": 1.0,
+    "radius_uu": 33.59899571635933,
+    "radial_vertex": 932860,
+    "lower_smoke_and_pedestal_drift_uu": 0.0,
+    "root_drift_uu": 0.0,
+    "mobile_lowest_z_uu": 26.799851655960083,
+    "surface_wrist_motion_uu": {
+      "R": 0.0,
+      "L": 0.0
+    },
+    "bone_wrist_motion_uu": {
+      "L": 0.0,
+      "R": 0.0
+    },
+    "torso_displacement_uu": 0.0
+  },
+  "max_pinned_drift_uu": 0.0,
+  "max_root_drift_uu": 0.0,
+  "maximum_reference_endpoint_radius_error_uu": 8.826694092078924e-06,
+  "gestures": {
+    "R": {
+      "active_endpoint_surface_uu": 7.329010820952443,
+      "active_endpoint_joint_uu": 7.771869659423828,
+      "passive_surface_max_uu": 0.0,
+      "passive_joint_max_uu": 0.0
+    },
+    "L": {
+      "active_endpoint_surface_uu": 1.9524810144538063,
+      "active_endpoint_joint_uu": 2.3527486324310303,
+      "passive_surface_max_uu": 0.0,
+      "passive_joint_max_uu": 0.0
+    }
+  },
+  "boundary_samples": {
+    "1": {
+      "frame": 1.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    "11": {
+      "frame": 11.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.329010820952443,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.771869659423828
+      },
+      "torso_displacement_uu": 0.0
+    },
+    "21": {
+      "frame": 21.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    "31": {
+      "frame": 31.0,
+      "radius_uu": 32.87308294979546,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.9524810144538063
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.3527486324310303,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    "41": {
+      "frame": 41.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    "53": {
+      "frame": 53.0,
+      "radius_uu": 33.39859613516056,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.9237961407823634,
+        "L": 2.917900813335235
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.1001946926116943,
+        "R": 2.942397356033325
+      },
+      "torso_displacement_uu": 3.373565196990967
+    },
+    "65": {
+      "frame": 65.0,
+      "radius_uu": 33.24784555756189,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666327544143,
+        "L": 3.962336102340995
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147862911224365,
+        "R": 7.915316581726074
+      },
+      "torso_displacement_uu": 11.24436092376709
+    },
+    "71": {
+      "frame": 71.0,
+      "radius_uu": 33.247842837638665,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666987732916,
+        "L": 3.9623354108733495
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147862434387207,
+        "R": 7.915316581726074
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    "85": {
+      "frame": 85.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    }
+  },
+  "samples": [
+    {
+      "frame": 1.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 1.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.09929826983741429,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.1058705747127533
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 2.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.19870004317299983,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.21184206008911133
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 2.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.469034401774021,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.49995142221450806
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 3.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.7401379867379291,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.7887626886367798
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 3.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.1410557653177806,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 1.2156450748443604
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 4.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.5435892432002682,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 1.6439865827560425
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 4.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.034512465509065,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 2.1660163402557373
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 5.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.5277087259059585,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 2.69008469581604
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 5.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.0669346813152414,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 3.2626147270202637
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 6.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.6086952420577196,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 3.837367534637451
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 6.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.152902454568151,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 4.414249897003174
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 7.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.699466256053762,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 4.993166446685791
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 7.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.203714058986726,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 5.526843070983887
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 8.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.709812768773437,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.062088966369629
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 8.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.127964148072204,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.504016876220703
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 9.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.547291473493762,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.946919918060303
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 9.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.832475638714744,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.247987270355225
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 10.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.1181794634033375,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.549471378326416
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 10.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.223558853440612,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.660643577575684
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 11.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.329010820952443,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.771869659423828
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 11.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.223558853440612,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.660643577575684
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 12.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.118178714605445,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.549470901489258
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 12.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.832476379926286,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 7.247985363006592
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 13.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.547289619851207,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.946917533874512
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 13.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.127965592798054,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.5040178298950195
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 14.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.7098169494281255,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 6.0620927810668945
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 14.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.203709629623191,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 5.5268425941467285
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 15.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.699461783582394,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 4.993158340454102
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 15.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.152897667117796,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 4.41424560546875
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 16.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.608692073278372,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 3.837367534637451
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 16.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.0669346813152414,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 3.2626147270202637
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 17.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.5277087259059585,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 2.69008469581604
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 17.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.0345137690400077,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 2.1660194396972656
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 18.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.5435988552772606,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 1.6439948081970215
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 18.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.1410583258174907,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 1.2156482934951782
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 19.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.7401398681722275,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.788768470287323
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 19.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.469034401774021,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.4999527335166931
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 20.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.19870331644822226,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.21184206008911133
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 20.5,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.09929826983741429,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.1058705747127533
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 21.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 21.5,
+      "radius_uu": 33.58784023233778,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.027872608360661542
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.033639416098594666,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 22.0,
+      "radius_uu": 33.576701527710675,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.05572573714509425
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.06725770980119705,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 22.5,
+      "radius_uu": 33.54656008145206,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.1312098993635905
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.15837940573692322,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 23.0,
+      "radius_uu": 33.5165746463569,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.2065505971483295
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.24933242797851562,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 23.5,
+      "radius_uu": 33.47261439927714,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.31733090597089797
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.38307151198387146,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 24.0,
+      "radius_uu": 33.42897608783568,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.42781508566518983
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.516456663608551,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 24.5,
+      "radius_uu": 33.376417262774986,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.5616092148544457
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.6779701709747314,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 25.0,
+      "radius_uu": 33.32611671756815,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.6950198106733849
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.8390012979507446,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 25.5,
+      "radius_uu": 33.27206904872874,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.8398011065138214
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.0137075185775757,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 26.0,
+      "radius_uu": 33.21860411507853,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.9841961952899184
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.1878854036331177,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 26.5,
+      "radius_uu": 33.165709184231886,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.1282410566458099
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.3615567684173584,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 27.0,
+      "radius_uu": 33.11342845561587,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.2719710798512187
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.5347455739974976,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 27.5,
+      "radius_uu": 33.065908925977936,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.4038080335962535
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.6934934854507446,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 28.0,
+      "radius_uu": 33.01890458230332,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.5354390557986
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.851876974105835,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 28.5,
+      "radius_uu": 32.98058766778863,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.6436951363411008
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.9820427894592285,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 29.0,
+      "radius_uu": 32.94263037213564,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.7518504851899814
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.1119847297668457,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 29.5,
+      "radius_uu": 32.91707873785526,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.8251906571383356
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.200040578842163,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 30.0,
+      "radius_uu": 32.89168468868957,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.8984931121918929
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.2880001068115234,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 30.5,
+      "radius_uu": 32.882375590570106,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.9254912617451374
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.3203821182250977,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 31.0,
+      "radius_uu": 32.87308294979546,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.9524810144538063
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.3527486324310303,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 31.5,
+      "radius_uu": 32.88237866252292,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.925490328356344
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.3203823566436768,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 32.0,
+      "radius_uu": 32.8916922692295,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.8984967585442052
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.2880022525787354,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 32.5,
+      "radius_uu": 32.91707873785526,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.8251913501073243
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.200040817260742,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 33.0,
+      "radius_uu": 32.94263037213564,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.7518498302519332
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.1119840145111084,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 33.5,
+      "radius_uu": 32.98059688313922,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.643692807813187
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.9820398092269897,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 34.0,
+      "radius_uu": 33.01890975583423,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.5354311578510342
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.8518702983856201,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 34.5,
+      "radius_uu": 33.06591277527222,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.4038051108003275
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.6934912204742432,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 35.0,
+      "radius_uu": 33.11342865348692,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.2719718048346205
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.5347455739974976,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 35.5,
+      "radius_uu": 33.16571265803336,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 1.1282410324150554
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.3615561723709106,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 36.0,
+      "radius_uu": 33.21859818002306,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.984196890140307
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.1878862380981445,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 36.5,
+      "radius_uu": 33.27206883975254,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.8398018468126831
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.0137075185775757,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 37.0,
+      "radius_uu": 33.32611914841708,
+      "radial_vertex": 932502,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.6950176427138368
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.8389989137649536,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 37.5,
+      "radius_uu": 33.37642011953499,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.5616077568547387
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.6779716610908508,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 38.0,
+      "radius_uu": 33.42897587218641,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.42781726936379233
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.5164588689804077,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 38.5,
+      "radius_uu": 33.4726172485138,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.3173309203152755
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.38307005167007446,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 39.0,
+      "radius_uu": 33.51657224318003,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.2065505971483295
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.24932871758937836,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 39.5,
+      "radius_uu": 33.54656883471741,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.131206962868539
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.15837781131267548,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 40.0,
+      "radius_uu": 33.576701527710675,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.05572573714509425
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.06725770980119705,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 40.5,
+      "radius_uu": 33.58784023233778,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.027872608360661542
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.033639416098594666,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 41.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    },
+    {
+      "frame": 41.5,
+      "radius_uu": 33.598795271055984,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.028954344589528714,
+        "L": 0.028900503880214926
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.030689116567373276,
+        "R": 0.02914835885167122
+      },
+      "torso_displacement_uu": 0.033262766897678375
+    },
+    {
+      "frame": 42.0,
+      "radius_uu": 33.59855417197456,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.05789982219761866,
+        "L": 0.05780276001653006
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.06138511374592781,
+        "R": 0.05828668922185898
+      },
+      "torso_displacement_uu": 0.06652352958917618
+    },
+    {
+      "frame": 42.5,
+      "radius_uu": 33.59771231254018,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.13791818897953786,
+        "L": 0.13770462038854953
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.14623644948005676,
+        "R": 0.1388394683599472
+      },
+      "torso_displacement_uu": 0.158477321267128
+    },
+    {
+      "frame": 43.0,
+      "radius_uu": 33.596589383639,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.21791311553583836,
+        "L": 0.21756859674435441
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.23105882108211517,
+        "R": 0.2193647027015686
+      },
+      "torso_displacement_uu": 0.25042152404785156
+    },
+    {
+      "frame": 43.5,
+      "radius_uu": 33.59431731994864,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.33870430350561753,
+        "L": 0.3381543511425471
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.35912421345710754,
+        "R": 0.3409595787525177
+      },
+      "torso_displacement_uu": 0.3892991244792938
+    },
+    {
+      "frame": 44.0,
+      "radius_uu": 33.591388647521335,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.45944012939895484,
+        "L": 0.45868083600830767
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.4871385097503662,
+        "R": 0.4624904692173004
+      },
+      "torso_displacement_uu": 0.5281569957733154
+    },
+    {
+      "frame": 44.5,
+      "radius_uu": 33.586795076441405,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.610682446030896,
+        "L": 0.6096804878154023
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.6475176811218262,
+        "R": 0.6147269606590271
+      },
+      "torso_displacement_uu": 0.7021873593330383
+    },
+    {
+      "frame": 45.0,
+      "radius_uu": 33.58116250315931,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.7618215777718971,
+        "L": 0.7605780170178932
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.8078031539916992,
+        "R": 0.7668581604957581
+      },
+      "torso_displacement_uu": 0.8761810064315796
+    },
+    {
+      "frame": 45.5,
+      "radius_uu": 33.57352711101711,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.9332276033546009,
+        "L": 0.9316691319788872
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.989539623260498,
+        "R": 0.939376175403595
+      },
+      "torso_displacement_uu": 1.0735933780670166
+    },
+    {
+      "frame": 46.0,
+      "radius_uu": 33.56502121658997,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.1045041068594446,
+        "L": 1.1026190318437297
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.171149730682373,
+        "R": 1.1117616891860962
+      },
+      "torso_displacement_uu": 1.270952582359314
+    },
+    {
+      "frame": 46.5,
+      "radius_uu": 33.554720154041505,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.2858071129367465,
+        "L": 1.2835877180221957
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.3634003400802612,
+        "R": 1.2942276000976562
+      },
+      "torso_displacement_uu": 1.479979157447815
+    },
+    {
+      "frame": 47.0,
+      "radius_uu": 33.542918760005634,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.4669621647538111,
+        "L": 1.464386218588933
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.55548894405365,
+        "R": 1.4765396118164062
+      },
+      "torso_displacement_uu": 1.6889402866363525
+    },
+    {
+      "frame": 47.5,
+      "radius_uu": 33.53010678580607,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.647960043415292,
+        "L": 1.6450253341283625
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.7474147081375122,
+        "R": 1.6586843729019165
+      },
+      "torso_displacement_uu": 1.8978371620178223
+    },
+    {
+      "frame": 48.0,
+      "radius_uu": 33.51599842442793,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.8287991553293363,
+        "L": 1.825494331574478
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.9391781091690063,
+        "R": 1.840661644935608
+      },
+      "torso_displacement_uu": 2.1066653728485107
+    },
+    {
+      "frame": 48.5,
+      "radius_uu": 33.50131776176499,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.999356026179341,
+        "L": 1.9956668081006896
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.1200108528137207,
+        "R": 2.012284517288208
+      },
+      "torso_displacement_uu": 2.303718328475952
+    },
+    {
+      "frame": 49.0,
+      "radius_uu": 33.485322965388406,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.1697603987113143,
+        "L": 2.16567734189377
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.3006784915924072,
+        "R": 2.18375563621521
+      },
+      "torso_displacement_uu": 2.5007030963897705
+    },
+    {
+      "frame": 49.5,
+      "radius_uu": 33.47014013640075,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.319791179532719,
+        "L": 2.315375896609474
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.4597716331481934,
+        "R": 2.334711790084839
+      },
+      "torso_displacement_uu": 2.674224853515625
+    },
+    {
+      "frame": 50.0,
+      "radius_uu": 33.45394440594679,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.4697050397708056,
+        "L": 2.464936828526921
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.618729591369629,
+        "R": 2.485544443130493
+      },
+      "torso_displacement_uu": 2.8476951122283936
+    },
+    {
+      "frame": 50.5,
+      "radius_uu": 33.44029378663263,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.589219935493349,
+        "L": 2.5841642394474325
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.7454521656036377,
+        "R": 2.6057920455932617
+      },
+      "torso_displacement_uu": 2.9860305786132812
+    },
+    {
+      "frame": 51.0,
+      "radius_uu": 33.42599532292458,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.7086601470292937,
+        "L": 2.703307974656172
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.8720929622650146,
+        "R": 2.7259604930877686
+      },
+      "torso_displacement_uu": 3.1243340969085693
+    },
+    {
+      "frame": 51.5,
+      "radius_uu": 33.416174081373555,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.7876829051789818,
+        "L": 2.7821379098577865
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.955878257751465,
+        "R": 2.805464267730713
+      },
+      "torso_displacement_uu": 3.2158639430999756
+    },
+    {
+      "frame": 52.0,
+      "radius_uu": 33.40607143764075,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.86667027310615,
+        "L": 2.8609229079190333
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.039626121520996,
+        "R": 2.8849294185638428
+      },
+      "torso_displacement_uu": 3.3073742389678955
+    },
+    {
+      "frame": 52.5,
+      "radius_uu": 33.40235135002727,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.895233114190839,
+        "L": 2.8894085981028024
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.069911241531372,
+        "R": 2.913662910461426
+      },
+      "torso_displacement_uu": 3.340468168258667
+    },
+    {
+      "frame": 53.0,
+      "radius_uu": 33.39859613516056,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.9237961407823634,
+        "L": 2.917900813335235
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.1001946926116943,
+        "R": 2.942397356033325
+      },
+      "torso_displacement_uu": 3.373565196990967
+    },
+    {
+      "frame": 53.5,
+      "radius_uu": 33.39723636902121,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.9044425027776506,
+        "L": 2.872662125846559
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.054476261138916,
+        "R": 2.922971248626709
+      },
+      "torso_displacement_uu": 3.341850996017456
+    },
+    {
+      "frame": 54.0,
+      "radius_uu": 33.395808548809384,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.8870166128365695,
+        "L": 2.8278607144710253
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.0092382431030273,
+        "R": 2.9057157039642334
+      },
+      "torso_displacement_uu": 3.3139965534210205
+    },
+    {
+      "frame": 54.5,
+      "radius_uu": 33.391486593520604,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.8490639296643123,
+        "L": 2.706518191545679
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.8869242668151855,
+        "R": 2.869579315185547
+      },
+      "torso_displacement_uu": 3.2578344345092773
+    },
+    {
+      "frame": 55.0,
+      "radius_uu": 33.38658586950368,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.8265538384487714,
+        "L": 2.589245054985218
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.76902174949646,
+        "R": 2.8508622646331787
+      },
+      "torso_displacement_uu": 3.2333667278289795
+    },
+    {
+      "frame": 55.5,
+      "radius_uu": 33.37804000732651,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.8224292056041227,
+        "L": 2.4211569168789633
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.6006364822387695,
+        "R": 2.856154441833496
+      },
+      "torso_displacement_uu": 3.257695198059082
+    },
+    {
+      "frame": 56.0,
+      "radius_uu": 33.36816444083927,
+      "radial_vertex": 932868,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.8541688310592623,
+        "L": 2.2661119533001917
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.4460713863372803,
+        "R": 2.9013843536376953
+      },
+      "torso_displacement_uu": 3.3537979125976562
+    },
+    {
+      "frame": 56.5,
+      "radius_uu": 33.35408951024391,
+      "radial_vertex": 932870,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.9424168101108847,
+        "L": 2.0946127984402865
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.2761025428771973,
+        "R": 3.0113017559051514
+      },
+      "torso_displacement_uu": 3.5660040378570557
+    },
+    {
+      "frame": 57.0,
+      "radius_uu": 33.338352088615615,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.079812283453397,
+        "L": 1.9547848919216504
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.138441801071167,
+        "R": 3.1742494106292725
+      },
+      "torso_displacement_uu": 3.8638367652893066
+    },
+    {
+      "frame": 57.5,
+      "radius_uu": 33.31867009564501,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.28693314439559,
+        "L": 1.8435610542988097
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.029587507247925,
+        "R": 3.413252592086792
+      },
+      "torso_displacement_uu": 4.282262325286865
+    },
+    {
+      "frame": 58.0,
+      "radius_uu": 33.29633993250451,
+      "radial_vertex": 932863,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.538822159646958,
+        "L": 1.7916860926288742
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.97889244556427,
+        "R": 3.69858455657959
+      },
+      "torso_displacement_uu": 4.7639055252075195
+    },
+    {
+      "frame": 58.5,
+      "radius_uu": 33.27081870795563,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.8441799228591056,
+        "L": 1.807039003474214
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.9933868646621704,
+        "R": 4.0399556159973145
+      },
+      "torso_displacement_uu": 5.3233962059021
+    },
+    {
+      "frame": 59.0,
+      "radius_uu": 33.24251342582486,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.180136370917699,
+        "L": 1.8928312926580209
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.076371908187866,
+        "R": 4.411914825439453
+      },
+      "torso_displacement_uu": 5.918816089630127
+    },
+    {
+      "frame": 59.5,
+      "radius_uu": 33.21136482024534,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.539423099787375,
+        "L": 2.040148612144398
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.220057964324951,
+        "R": 4.806894779205322
+      },
+      "torso_displacement_uu": 6.53972053527832
+    },
+    {
+      "frame": 60.0,
+      "radius_uu": 33.18895035840769,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.916462165578672,
+        "L": 2.236776609148574
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.413464069366455,
+        "R": 5.219215393066406
+      },
+      "torso_displacement_uu": 7.178902626037598
+    },
+    {
+      "frame": 60.5,
+      "radius_uu": 33.20584315857893,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.2848452736226195,
+        "L": 2.4569355843695453
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.631685733795166,
+        "R": 5.620524883270264
+      },
+      "torso_displacement_uu": 7.794439792633057
+    },
+    {
+      "frame": 61.0,
+      "radius_uu": 33.219908398975626,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.662582113027817,
+        "L": 2.702242134563218
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.8763954639434814,
+        "R": 6.030848026275635
+      },
+      "torso_displacement_uu": 8.418673515319824
+    },
+    {
+      "frame": 61.5,
+      "radius_uu": 33.2299105940015,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.001493363232198,
+        "L": 2.9341763097981963
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.1089138984680176,
+        "R": 6.39821195602417
+      },
+      "torso_displacement_uu": 8.974122047424316
+    },
+    {
+      "frame": 62.0,
+      "radius_uu": 33.23771493606431,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.344893387900097,
+        "L": 3.177446417774833
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.3537228107452393,
+        "R": 6.769860744476318
+      },
+      "torso_displacement_uu": 9.53335952758789
+    },
+    {
+      "frame": 62.5,
+      "radius_uu": 33.24235875862531,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.621439394298696,
+        "L": 3.3779716790974508
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.5560786724090576,
+        "R": 7.068811416625977
+      },
+      "torso_displacement_uu": 9.981575012207031
+    },
+    {
+      "frame": 63.0,
+      "radius_uu": 33.245575091178985,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.899895437999426,
+        "L": 3.5831537247381617
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.763556480407715,
+        "R": 7.369571208953857
+      },
+      "torso_displacement_uu": 10.43120288848877
+    },
+    {
+      "frame": 63.5,
+      "radius_uu": 33.246943728487,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.085096193668325,
+        "L": 3.7211317263716888
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.903282403945923,
+        "R": 7.569485664367676
+      },
+      "torso_displacement_uu": 10.729466438293457
+    },
+    {
+      "frame": 64.0,
+      "radius_uu": 33.24768910742254,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.270918635595396,
+        "L": 3.8606216397327335
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.044673442840576,
+        "R": 7.769975185394287
+      },
+      "torso_displacement_uu": 11.028120994567871
+    },
+    {
+      "frame": 64.5,
+      "radius_uu": 33.24780312057022,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.338256751761447,
+        "L": 3.911393920411183
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.096174716949463,
+        "R": 7.842617511749268
+      },
+      "torso_displacement_uu": 11.136221885681152
+    },
+    {
+      "frame": 65.0,
+      "radius_uu": 33.24784555756189,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666327544143,
+        "L": 3.962336102340995
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147862911224365,
+        "R": 7.915316581726074
+      },
+      "torso_displacement_uu": 11.24436092376709
+    },
+    {
+      "frame": 65.5,
+      "radius_uu": 33.24783923780437,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405671655640787,
+        "L": 3.9623367938153846
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147863864898682,
+        "R": 7.915323257446289
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    {
+      "frame": 66.0,
+      "radius_uu": 33.24783309402905,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405671655635991,
+        "L": 3.9623367938288343
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.14786434173584,
+        "R": 7.915324687957764
+      },
+      "torso_displacement_uu": 11.244366645812988
+    },
+    {
+      "frame": 66.5,
+      "radius_uu": 33.247839765751,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.4056736439738104,
+        "L": 3.9623340279369965
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147862911224365,
+        "R": 7.915322303771973
+      },
+      "torso_displacement_uu": 11.244361877441406
+    },
+    {
+      "frame": 67.0,
+      "radius_uu": 33.247839765751,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666987733066,
+        "L": 3.962333682195915
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147860050201416,
+        "R": 7.915323257446289
+      },
+      "torso_displacement_uu": 11.244359970092773
+    },
+    {
+      "frame": 67.5,
+      "radius_uu": 33.24783090205251,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405680307971624,
+        "L": 3.962335410886799
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147861003875732,
+        "R": 7.915327548980713
+      },
+      "torso_displacement_uu": 11.244361877441406
+    },
+    {
+      "frame": 68.0,
+      "radius_uu": 33.24783485385169,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.4056769837291005,
+        "L": 3.9623326450029617
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147860050201416,
+        "R": 7.915329933166504
+      },
+      "torso_displacement_uu": 11.244366645812988
+    },
+    {
+      "frame": 68.5,
+      "radius_uu": 33.247833973940175,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.4056696517814045,
+        "L": 3.962339850127288
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147866249084473,
+        "R": 7.915322303771973
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    {
+      "frame": 69.0,
+      "radius_uu": 33.24783344599345,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666327543393,
+        "L": 3.9623456723376047
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147870063781738,
+        "R": 7.915316581726074
+      },
+      "torso_displacement_uu": 11.24436092376709
+    },
+    {
+      "frame": 69.5,
+      "radius_uu": 33.247833973940175,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.4056696517814045,
+        "L": 3.962339850127288
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147866249084473,
+        "R": 7.915322303771973
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    {
+      "frame": 70.0,
+      "radius_uu": 33.24783485385169,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.4056769837291005,
+        "L": 3.9623326450029617
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147860050201416,
+        "R": 7.915329933166504
+      },
+      "torso_displacement_uu": 11.244366645812988
+    },
+    {
+      "frame": 70.5,
+      "radius_uu": 33.2478401177155,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405678319632745,
+        "L": 3.9623343736724785
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147861480712891,
+        "R": 7.915324687957764
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    {
+      "frame": 71.0,
+      "radius_uu": 33.247842837638665,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.405666987732916,
+        "L": 3.9623354108733495
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.147862434387207,
+        "R": 7.915316581726074
+      },
+      "torso_displacement_uu": 11.244363784790039
+    },
+    {
+      "frame": 71.5,
+      "radius_uu": 33.25023835862175,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.35445051776583,
+        "L": 3.933488241873104
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.117819309234619,
+        "R": 7.86040735244751
+      },
+      "torso_displacement_uu": 11.163999557495117
+    },
+    {
+      "frame": 72.0,
+      "radius_uu": 33.25263026932713,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.303178523947454,
+        "L": 3.904641031680036
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.087767601013184,
+        "R": 7.805447101593018
+      },
+      "torso_displacement_uu": 11.083603858947754
+    },
+    {
+      "frame": 72.5,
+      "radius_uu": 33.25930789403617,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.159389337351881,
+        "L": 3.8238859384846813
+      },
+      "bone_wrist_motion_uu": {
+        "L": 4.003636360168457,
+        "R": 7.651319980621338
+      },
+      "torso_displacement_uu": 10.858370780944824
+    },
+    {
+      "frame": 73.0,
+      "radius_uu": 33.265965383855395,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 7.015249616416708,
+        "L": 3.7431122564417993
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.919469118118286,
+        "R": 7.496838092803955
+      },
+      "torso_displacement_uu": 10.632917404174805
+    },
+    {
+      "frame": 73.5,
+      "radius_uu": 33.276144351074336,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.793243256961697,
+        "L": 3.6190604322782502
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.790163516998291,
+        "R": 7.258934497833252
+      },
+      "torso_displacement_uu": 10.286259651184082
+    },
+    {
+      "frame": 74.0,
+      "radius_uu": 33.286262698007754,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.570434300162575,
+        "L": 3.494991497790692
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.660802125930786,
+        "R": 7.020226955413818
+      },
+      "torso_displacement_uu": 9.939105033874512
+    },
+    {
+      "frame": 74.5,
+      "radius_uu": 33.29912580370388,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 6.284322725747918,
+        "L": 3.33627370547847
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.4952499866485596,
+        "R": 6.713762283325195
+      },
+      "torso_displacement_uu": 9.49437427520752
+    },
+    {
+      "frame": 75.0,
+      "radius_uu": 33.311881358839834,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.996922722829112,
+        "L": 3.1775404990488885
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.329613447189331,
+        "R": 6.4059929847717285
+      },
+      "torso_displacement_uu": 9.048855781555176
+    },
+    {
+      "frame": 75.5,
+      "radius_uu": 33.326630156961116,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.660930251317494,
+        "L": 2.992806271203958
+      },
+      "bone_wrist_motion_uu": {
+        "L": 3.13675594329834,
+        "R": 6.0462846755981445
+      },
+      "torso_displacement_uu": 8.52949047088623
+    },
+    {
+      "frame": 76.0,
+      "radius_uu": 33.34124282074254,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 5.323244750312011,
+        "L": 2.808039622713867
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.9437754154205322,
+        "R": 5.684871196746826
+      },
+      "torso_displacement_uu": 8.009117126464844
+    },
+    {
+      "frame": 76.5,
+      "radius_uu": 33.35708192979337,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.951993836355035,
+        "L": 2.6059291260245674
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.732572078704834,
+        "R": 5.2876362800598145
+      },
+      "torso_displacement_uu": 7.438817501068115
+    },
+    {
+      "frame": 77.0,
+      "radius_uu": 33.37274817984411,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.578771292049879,
+        "L": 2.403788757292564
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.5212275981903076,
+        "R": 4.888419151306152
+      },
+      "torso_displacement_uu": 6.867379665374756
+    },
+    {
+      "frame": 77.5,
+      "radius_uu": 33.38893902095274,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 4.187451829598773,
+        "L": 2.1929507146884504
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.300676107406616,
+        "R": 4.4699883460998535
+      },
+      "torso_displacement_uu": 6.270271301269531
+    },
+    {
+      "frame": 78.0,
+      "radius_uu": 33.40495591265354,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.794057572106871,
+        "L": 1.9820872038322404
+      },
+      "bone_wrist_motion_uu": {
+        "L": 2.0799827575683594,
+        "R": 4.049448490142822
+      },
+      "torso_displacement_uu": 5.671995162963867
+    },
+    {
+      "frame": 78.5,
+      "radius_uu": 33.42078583852608,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.398596991561631,
+        "L": 1.7712221391535936
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.8591704368591309,
+        "R": 3.6268391609191895
+      },
+      "torso_displacement_uu": 5.072601318359375
+    },
+    {
+      "frame": 79.0,
+      "radius_uu": 33.43645052121642,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 3.001095808109947,
+        "L": 1.5603290775593384
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.63821542263031,
+        "R": 3.202174663543701
+      },
+      "torso_displacement_uu": 4.472111701965332
+    },
+    {
+      "frame": 79.5,
+      "radius_uu": 33.45132996271056,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.6180427777677044,
+        "L": 1.3580889493339081
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.4262173175811768,
+        "R": 2.793064594268799
+      },
+      "torso_displacement_uu": 3.895305871963501
+    },
+    {
+      "frame": 80.0,
+      "radius_uu": 33.46605751884913,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 2.2331387713773494,
+        "L": 1.155830239167605
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.2141021490097046,
+        "R": 2.382096767425537
+      },
+      "torso_displacement_uu": 3.3175601959228516
+    },
+    {
+      "frame": 80.5,
+      "radius_uu": 33.47937203309642,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.879658137278387,
+        "L": 0.9709082288471659
+      },
+      "bone_wrist_motion_uu": {
+        "L": 1.0200772285461426,
+        "R": 2.0047900676727295
+      },
+      "torso_displacement_uu": 2.7885639667510986
+    },
+    {
+      "frame": 81.0,
+      "radius_uu": 33.49256927183959,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.524686522272834,
+        "L": 0.7859827485115496
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.8259609341621399,
+        "R": 1.625980019569397
+      },
+      "torso_displacement_uu": 2.2588372230529785
+    },
+    {
+      "frame": 81.5,
+      "radius_uu": 33.503809124345395,
+      "radial_vertex": 940519,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 1.2184850136380834,
+        "L": 0.6270445883911482
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.6590588688850403,
+        "R": 1.2992961406707764
+      },
+      "torso_displacement_uu": 1.803041934967041
+    },
+    {
+      "frame": 82.0,
+      "radius_uu": 33.5152947637617,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.9112242572965982,
+        "L": 0.46811426778344406
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.49210530519485474,
+        "R": 0.9715539216995239
+      },
+      "torso_displacement_uu": 1.34674870967865
+    },
+    {
+      "frame": 82.5,
+      "radius_uu": 33.53748264911772,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.6702234887219157,
+        "L": 0.34386699460546233
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.36153945326805115,
+        "R": 0.7145406603813171
+      },
+      "torso_displacement_uu": 0.989666759967804
+    },
+    {
+      "frame": 83.0,
+      "radius_uu": 33.559688210189,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.4285965287944648,
+        "L": 0.21961349829637405
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.23092962801456451,
+        "R": 0.4568963646888733
+      },
+      "torso_displacement_uu": 0.6322973966598511
+    },
+    {
+      "frame": 83.5,
+      "radius_uu": 33.57416206452718,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.2709092615852994,
+        "L": 0.1386955568631404
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.14585764706134796,
+        "R": 0.2887856364250183
+      },
+      "torso_displacement_uu": 0.3994435667991638
+    },
+    {
+      "frame": 84.0,
+      "radius_uu": 33.58864600863555,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.11296849715502838,
+        "L": 0.057783304220334245
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.06077291816473007,
+        "R": 0.12040897458791733
+      },
+      "torso_displacement_uu": 0.1664733588695526
+    },
+    {
+      "frame": 84.5,
+      "radius_uu": 33.593815216191715,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.056496621715382014,
+        "L": 0.028896427157226783
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.03038933500647545,
+        "R": 0.060215678066015244
+      },
+      "torso_displacement_uu": 0.08324354141950607
+    },
+    {
+      "frame": 85.0,
+      "radius_uu": 33.59899571635933,
+      "radial_vertex": 932860,
+      "lower_smoke_and_pedestal_drift_uu": 0.0,
+      "root_drift_uu": 0.0,
+      "mobile_lowest_z_uu": 26.799851655960083,
+      "surface_wrist_motion_uu": {
+        "R": 0.0,
+        "L": 0.0
+      },
+      "bone_wrist_motion_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "torso_displacement_uu": 0.0
+    }
+  ]
+}
