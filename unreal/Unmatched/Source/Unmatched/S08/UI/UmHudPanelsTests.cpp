@@ -297,6 +297,45 @@ bool FUmHudPlayerPanelSidekicksTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPlayerPanelMatchMemoryTest, "Unmatched.S08.Hud.PlayerPanel.MatchMemory",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudPlayerPanelMatchMemoryTest::RunTest(const FString&) {
+  using namespace UmPanelsTest;
+  FWorld W(TEXT("UmHudPanelMatchMemory"));
+  if (!TestNotNull(TEXT("test world"), W.World)) return false;
+  UUmGameHud* Game = CreateWidget<UUmGameHud>(W.World, UUmGameHud::StaticClass());
+  if (!TestNotNull(TEXT("game HUD"), Game)) return false;
+  FUmPanels Panels;
+  Panels.Build(*Game, {}, FS08TurnHudLook::FromCommandLine(TEXT("")), FLinearColor::Green, FLinearColor::Blue,
+               nullptr, {}, {});
+  if (!TestTrue(TEXT("both panels built"), Panels.PanelsOnUmg())) return false;
+  FS09PlayerPanel Own, Opp;
+  Own.PlayerId = TEXT("p0");
+  Opp.PlayerId = TEXT("p1");
+  TArray<FS08BoardFighter> Fighters = {
+      Fighter(TEXT("f-0-hero"), TEXT("p0"), TEXT("Bloody Mary"), true, 16, 16, TEXT("bloody-mary")),
+      Fighter(TEXT("f-1-hero"), TEXT("p1"), TEXT("King Arthur"), true, 18, 18, TEXT("king-arthur")),
+      Fighter(TEXT("f-0-sk0"), TEXT("p0"), TEXT("Patroclus"), false, 6, 6, TEXT("bloody-mary")),
+      Fighter(TEXT("f-1-sk0"), TEXT("p1"), TEXT("Merlin"), false, 7, 7, TEXT("king-arthur")),
+  };
+  FUmPanelsTick Tick;
+  Tick.bShow = true;
+  Tick.GameId = TEXT("old-game");
+  Tick.Own = &Own;
+  Tick.Opp = &Opp;
+  Tick.Fighters = &Fighters;
+  Panels.Tick(Tick);
+  Fighters.SetNum(2);
+  Panels.Tick(Tick);
+  TestEqual(TEXT("same match keeps a fallen ally"), Panels.GetLoc()->GetSidekickItems(), 1);
+  TestEqual(TEXT("same match keeps a fallen opponent"), Panels.GetOpp()->GetSidekickItems(), 1);
+  Tick.GameId = TEXT("new-game");
+  Panels.Tick(Tick);
+  TestEqual(TEXT("new match clears past allies with the same hero ID"), Panels.GetLoc()->GetSidekickItems(), 0);
+  TestEqual(TEXT("new match clears past opponents with the same hero ID"), Panels.GetOpp()->GetSidekickItems(), 0);
+  return true;
+}
+
 // -------------------------------------------------------------------------------------------------------- Monogram
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPlayerPanelMonogramTest, "Unmatched.S08.Hud.PlayerPanel.Monogram",

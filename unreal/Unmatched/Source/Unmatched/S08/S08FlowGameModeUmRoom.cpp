@@ -101,7 +101,7 @@ double UmRmNowMs() { return FPlatformTime::Seconds() * 1000.0; }
 /** Display order of playable heroes in the room. */
 const TCHAR* const UmRmRoster[] = {
     TEXT("King Arthur"), TEXT("Medusa"), TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"), TEXT("Muhammad Ali"),
-    TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"),
+    TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"), TEXT("Robin Hood"), TEXT("Bloody Mary"),
 };
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {
@@ -338,7 +338,7 @@ void AS08FlowGameMode::OpenUmRoomDeck() {
   }
   const FS08HeroEntry* H = UmRmHero(Flow->GetHeroes(), Me->HeroId);
   const FString Name = H ? H->Name : FString();
-  const FUmInspectModel M = UmInspect::FromList(List, UmPortrait::SlugOf(Name), Name, EUmInspectSource::Room);
+  const FUmInspectModel M = UmInspect::FromList(List, UmPortrait::SlugOf(Name), UmWorldLayer::DisplayNameOf(Name), EUmInspectSource::Room);
   S->Open(M);
   PlayScreenSound(FName(TEXT("UI-PANEL-OPEN")));
   FS08Trace::Write(UmInspect::OpenLine(M));

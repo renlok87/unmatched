@@ -1022,10 +1022,11 @@ FBox AS08FighterActor::GetV2FigureBox() const {
 // ---- AN-31 (ВР-07, ВР-72): the harpy number on the base ---------------------------------------------------------
 
 void AS08FighterActor::UpdateBaseDigit() {
-  const bool bHarpy = bHeroV2Visual && HeroV2Spec && HeroV2Spec->Key.Equals(TEXT("Harpy"), ESearchCase::CaseSensitive);
+  const bool bNumbered = bHeroV2Visual && HeroV2Spec &&
+      (HeroV2Spec->Key.Equals(TEXT("Harpy"), ESearchCase::CaseSensitive) || Fighter.Name == TEXT("Outlaws"));
   // D3: hidden for the whole Place transfer (the fade-out, the jump, the fade-in), not only while the MIC fades.
   const bool bPlacing = bMoving && MovePlan.Kind == ES08MoveKind::Place;
-  const bool bShow = bHarpy && !FParse::Param(FCommandLine::Get(), S08HeroesV2::BaseDigitLegacyFlagName) &&
+  const bool bShow = bNumbered && !FParse::Param(FCommandLine::Get(), S08HeroesV2::BaseDigitLegacyFlagName) &&
                      Fighter.IsAlive() && !bDeathHold && !bDissolving && !bMoveFading && !bPlacing;
   bBaseDigitDrawable = false;
   const UStaticMesh* PedestalMesh = ArtBase ? ArtBase->GetStaticMesh() : nullptr;

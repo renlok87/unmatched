@@ -242,6 +242,7 @@ struct UNMATCHED_API FUmPendingInput {
   FString OwnHeroSlug;
   // ---- board / snapshot bits of the game mode ----
   FS09Reason MovePrompt;       // ms.pending.move / .place (DescribePendingMovePlace)
+  TArray<FString> ReviveLabels;
   bool bCanStay = false;       // «Оставить на месте» (MOVE)
   FString RememberedChoice;    // the toast's {choice}: a fighter, a space, an option
   int32 PickNeed = 0;          // PendingCardPickPlan

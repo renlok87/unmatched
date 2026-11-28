@@ -141,6 +141,8 @@ export interface EffectContext {
   readonly combat?: CombatContext;
   /** Исход боя (известен только в AFTER_COMBAT): победила ли ЭТА сторона */
   readonly wonCombat?: boolean;
+  /** Final values at the combat damage step. */
+  readonly matchedCombatValues?: boolean;
   /** Урон, нанесённый/полученный этой стороной (для count DAMAGE_*) */
   readonly damageDealt?: number;
   readonly damageTaken?: number;
@@ -395,6 +397,8 @@ export interface GameStateMetadata {
   readonly winnerId?: string; // Победитель (заполняется при GAME_OVER)
   /** Оставшиеся действия текущего игрока в этом ходу (легаси-сейвы без поля → дефолт в getActionsRemaining) */
   readonly actionsRemaining?: number;
+  /** Actual actions spent by the active Bloody Mary, including gained actions. */
+  readonly actionsTakenThisTurn?: number;
   /** Позиции бойцов на начало хода (пишет advanceTurn) — для условия
    *  MOVED_THIS_TURN («started this turn in a different space») */
   readonly turnStartPositions?: Readonly<Record<string, { x: number; y: number }>>;
@@ -441,6 +445,7 @@ export interface GameStateMetadata {
  */
 export interface PendingEffect {
   readonly id: string;
+  readonly declineDraw?: { readonly playerId: string; readonly count: number };
   /** Combat choices retain exact participants and effect context across resume. */
   readonly fighterIds?: readonly string[];
   readonly effectContext?: EffectContext;

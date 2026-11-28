@@ -79,6 +79,7 @@ export interface SerializedGameState {
     lb: string; // lastActionBy
     v: number; // version
     ar?: number; // actionsRemaining — оставшиеся действия в ходу (легаси-сейвы без поля → дефолт в getActionsRemaining)
+    act?: number; // actionsTakenThisTurn
     // Раньше ТЕРЯЛИСЬ при save/load — бой выживал только в Redis-кеше (TTL!):
     ci?: SerializedCombatInfo; // combatInfo — текущий бой
     cc?: GameStateMetadata['combatEffectContinuation'];
@@ -263,6 +264,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       lb: state.metadata.lastActionBy,
       v: state.metadata.version,
       ar: state.metadata.actionsRemaining,
+      act: state.metadata.actionsTakenThisTurn,
       ci: state.metadata.combatInfo
         ? {
             aid: state.metadata.combatInfo.attackerId,
@@ -413,6 +415,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       version: data.m.v,
       // БЕЗ дефолта: undefined прозрачно проходит, дефолтит getActionsRemaining
       actionsRemaining: data.m.ar,
+      actionsTakenThisTurn: data.m.act,
       combatInfo: data.m.ci
         ? {
             attackerId: data.m.ci.aid,

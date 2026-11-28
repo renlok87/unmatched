@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -19,13 +20,14 @@ import ue_import_card_media as M  # noqa: E402
 REG = json.loads(M.REGISTRY.read_text(encoding="utf-8"))
 ENTRIES = REG["entries"]
 MVP_CARDS = json.loads((M.REPO / "art/imagegen/mvp-v1/reused-cardart.json").read_text(encoding="utf-8"))["cards"]
+MVP_ITEMS = M.plan_from_convert_report()
 ROSTER_ITEMS = M.plan_from_convert_report(M.ROSTER_CONVERT_REPORT)
 
 
 def test_schema_and_counts():
     assert REG["schema"] == M.REGISTRY_SCHEMA == "unmatched.s08-card-media/1"
-    assert REG["counts"] == {"card": 160, "back": 6, "portrait": 11}
-    assert len(ENTRIES) == 177
+    assert REG["counts"] == Counter(item["kind"] for item in MVP_ITEMS + ROSTER_ITEMS)
+    assert len(ENTRIES) == sum(REG["counts"].values())
     ids = [(e["key"], e.get("lang", "")) for e in ENTRIES]
     assert len(set(ids)) == len(ids)
     for e in ENTRIES:
@@ -58,8 +60,7 @@ def test_every_mvp_key_in_both_languages():
 
 def test_backs_and_portraits():
     backs = {e["key"]: e for e in ENTRIES if e["kind"] == "back"}
-    assert set(backs) == {"back:" + hero for hero in (
-        "king-arthur", "medusa", "bruce-lee", "sherlock-holmes", "sinbad", "muhammad-ali")}
+    assert set(backs) == {item["key"] for item in MVP_ITEMS + ROSTER_ITEMS if item["kind"] == "back"}
     assert all(backs[k]["src"] == [768, 1051] and backs[k]["pad"] == [1024, 2048]
                for k in ("back:king-arthur", "back:medusa"))
     assert backs["back:medusa"]["object"] == "/Game/S08/UI/CardBacks/T_CardBack_medusa.T_CardBack_medusa"
@@ -124,7 +125,8 @@ def test_registry_matches_the_cp01_report():
 
 def test_roster_card_language_coverage_and_local_portraits():
     cards = {(e["key"], e["lang"]) for e in ENTRIES if e["kind"] == "card"}
-    for hero, count in {"bruce-lee": 17, "sherlock-holmes": 13, "sinbad": 16}.items():
+    fully_localized = {"bruce-lee": 17, "sherlock-holmes": 13, "sinbad": 16, "robin-hood": 11, "bloody-mary": 13}
+    for hero, count in fully_localized.items():
         language = lambda lang: {key for key, scan in cards if key.startswith(hero + ":") and scan == lang}
         assert language("en") == language("ru")
         assert len(language("en")) == count
@@ -134,6 +136,8 @@ def test_roster_card_language_coverage_and_local_portraits():
     for key in ("portrait:sherlock-holmes:dr-watson", "portrait:sinbad:the-porter"):
         entry = next(e for e in ENTRIES if e["key"] == key)
         assert entry["src"][0] == entry["src"][1]
+    outlaw = next(e for e in ENTRIES if e["key"] == "portrait:robin-hood:outlaws")
+    assert outlaw["disc"] == [0.49, 0.22, 0.38]
 
 
 def test_modes_select():

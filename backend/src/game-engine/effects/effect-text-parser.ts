@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 15;
+export const PARSER_VERSION = 16;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -242,6 +242,65 @@ function spendRage(cost: number, label: string, drafts: Draft[]): OptionDraft {
 }
 
 function matchCompound(text: string): Draft[] | null {
+  const third: EffectCondition = { kind: 'THIRD_ACTION' };
+  if (/^BLOODY REPRISE: 0 ATK\s*\|\s*If your opponent played a card against BLOODY REQUIEM, this attack's value is that card's printed value\.?$/i.test(text)) {
+    return [{ type: EffectType.BONUS_ATTACK, value: 0, opposingCardValue: 'printed', bonusAttackName: 'Bloody Reprise' }];
+  }
+  if (/^You may increase or decrease the value of this card by 1\.?$/i.test(text)) {
+    return [{ type: EffectType.CHOOSE_ONE, optional: true, optionDrafts: [
+      { label: 'Увеличить значение на 1', drafts: [{ type: EffectType.MODIFY_VALUE, value: 1 }] },
+      { label: 'Уменьшить значение на 1', drafts: [{ type: EffectType.MODIFY_VALUE, value: -1 }] },
+    ] }];
+  }
+  if (/^If the value of this card matches your opponent's card, draw 1 card and the opposing fighter takes 2 damage\.?$/i.test(text)) {
+    const when: EffectCondition = { kind: 'MATCHED_COMBAT_VALUES' };
+    return [
+      { type: EffectType.DRAW_CARD, value: 1, when },
+      { type: EffectType.DAMAGE, target: EffectTarget.OPPOSING_FIGHTER, value: 2, when },
+    ];
+  }
+  if (/^If this is your third action(?: this turn)?, recover 3 health\.?$/i.test(text)) {
+    return [{ type: EffectType.HEAL, value: 3, target: EffectTarget.SELF, when: third }];
+  }
+  if (/^If this is your third action(?: this turn)?, draw 1 card\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, value: 1, when: third }];
+  }
+  if (/^If this is your third action this turn, this card's value is 7 instead\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_VALUE, value: 7, when: third }];
+  }
+  if (/^If Bloody Mary shares no zones with the space she started in this turn, this card's value is 6 instead\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_VALUE, value: 6, when: { kind: 'LEFT_START_ZONE', fighterName: 'Bloody Mary' } }];
+  }
+  if (/^The value of this card is equal to the printed value of your opponent's card\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_VALUE, opposingCardValue: 'printed' }];
+  }
+  if (/^You may place Bloody Mary in any empty space adjacent to the opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Bloody Mary',
+      placeAdjacentToOpponent: true, optional: true }];
+  }
+  if (/^Look at an opponent's hand and choose a card\. Your opponent may discard it\. If they don't, their hero takes damage equal to its BOOST value\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE' }];
+  }
+  if (/^Draw 1 card, then choose an opponent\. They may choose to discard 1 card\. If they do not, draw 1 more card\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, value: 1 }, { type: EffectType.OPPONENT_DISCARD, value: 1,
+      optional: true, drawOnDecline: 1 }];
+  }
+  const returnOutlaw = /^(Draw 1 card\. )?Return a defeated Outlaw(?: \(if any\))? to any space in Robin Hood's zone\.?$/i.exec(text);
+  if (returnOutlaw) {
+    return [
+      ...(returnOutlaw[1] ? [{ type: EffectType.DRAW_CARD, value: 1 }] : []),
+      { type: EffectType.RETURN_DEFEATED, fighterName: 'Outlaws', zoneFighterName: 'Robin Hood', optional: false },
+    ];
+  }
+  if (/^Draw a number of cards equal to the amount of damage dealt to the opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, count: { source: 'DAMAGE_DEALT' } }];
+  }
+  if (/^Cancel all effects on your opponent's card and ignore its defense value\.?$/i.test(text)) {
+    return [{ type: EffectType.CANCEL_EFFECTS }, { type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'ignore' }];
+  }
+  if (/^Your opponent discards 1 random card\. Add its BOOST value to this card's attack value\.?$/i.test(text)) {
+    return [{ type: EffectType.BOOST, boostSource: 'OPPONENT_RANDOM_HAND' }];
+  }
   const pelt: EffectCondition = { kind: 'BASKET_SYMBOL', basketSymbol: 'PELT', allowWildBasket: true };
   const wolfsbane: EffectCondition = { ...pelt, basketSymbol: 'WOLFSBANE' };
   const knife: EffectCondition = { ...pelt, basketSymbol: 'KNIFE' };

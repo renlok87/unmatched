@@ -39,6 +39,10 @@ JOBS = {
                 "beowulf-h2-tripo-ada45143-tex8k-pbr.glb", {13}),
     "LittleRed": ("art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/source/"
                   "little-red-h2-tripo-d6fc3621-parts14.glb", {3}),
+    "RobinHood": ("art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261127-h2-tripo/source/"
+                   "robin-hood-h2-tripo-9b24d073-parts16.glb", {5}),
+    "BloodyMary": ("art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/"
+                    "bloody-mary-h2-tripo-0f4d6979-parts16.glb", {4}),
 }
 
 

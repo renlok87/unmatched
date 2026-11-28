@@ -78,6 +78,7 @@ export interface CardEffect {
   readonly cardChoice?: CardChoice;
   readonly cardTitlePrefix?: string;
   readonly recoverPlayedOrBasketTop?: boolean;
+  readonly drawOnDecline?: number;
   /** Откуда берётся BOOST-карта (для type BOOST) */
   readonly boostSource?: BoostSource;
   /** BLIND BOOST — карта вскрывается с верха колоды (Daredevil) */
@@ -142,6 +143,9 @@ export type EffectConditionKind =
   | 'HEALTH_AT_MOST'
   // «started this turn in a different space» (Momentous Shift и др.)
   | 'MOVED_THIS_TURN'
+  | 'THIRD_ACTION'
+  | 'LEFT_START_ZONE'
+  | 'MATCHED_COMBAT_VALUES'
   | 'OPPONENT_IS_HERO'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
   | 'SHARES_ZONE_WITH_OPPONENT'
@@ -209,6 +213,8 @@ export type CardChoice =
   | 'DISCARD_FROM_OPPONENT_HAND'
   | 'SHUFFLE_NON_SCHEME_FROM_DISCARD'
   | 'SHUFFLE_FROM_OPPONENT_HAND'
+  | 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE'
+  | 'DISCARD_SELECTED_OR_DAMAGE'
   | 'DISCARD_OWN_AND_DAMAGE_HERO';
 
 export enum EffectType {

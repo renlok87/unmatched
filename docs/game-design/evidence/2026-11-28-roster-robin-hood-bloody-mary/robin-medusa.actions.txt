@@ -1,0 +1,149 @@
+ROOM roster-two-robin-medusa BKWR59
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Robin Hood', True], ['Medusa', True]]}
+INITIAL [('f-0-hero', 'Robin Hood', 13), ('f-0-sk0', 'Outlaws', 1), ('f-0-sk1', 'Outlaws', 1), ('f-0-sk2', 'Outlaws', 1), ('f-0-sk3', 'Outlaws', 1)]
+BKWR59 seq=1 turn=1 seat=0 Robin Hood: scheme Steal From the Rich
+CHOICE 2 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7ba000z5wi746q4acszr-fullText-1-1 optional=True options=[]
+BKWR59 seq=2 turn=1 seat=1 DISCARD_CARDS
+BKWR59 seq=3 turn=1 seat=0 begin maneuver
+BKWR59 seq=4 turn=1 seat=0 Robin Hood moves to M27
+CHOICE 5 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+BKWR59 seq=5 turn=2 seat=1 TARGET_FIGHTER
+BKWR59 seq=6 turn=2 seat=1 Medusa: Snipe vs Robin Hood
+DEFENSE WINDOW 7 Snipe 3 Robin Hood
+BKWR59 seq=7 turn=2 seat=0 Robin Hood defends with Wily Fighting
+COMBAT 9 3 3 0 False [('DAMAGE', None, 'NO_TARGETS', 'Wily Fighting'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Robin Hood', 12), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+BKWR59 seq=9 turn=2 seat=1 Medusa: Snipe vs Robin Hood
+DEFENSE WINDOW 10 Snipe 3 Robin Hood
+BKWR59 seq=10 turn=2 seat=0 Robin Hood defends with Regroup
+COMBAT 12 3 1 2 False [('DRAW_CARD', 1, 'APPLIED', 'Regroup'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Robin Hood', 10), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+BKWR59 seq=12 turn=3 seat=0 Robin Hood: Ambush vs Medusa
+DEFENSE WINDOW 13 Ambush 2 Medusa
+BKWR59 seq=13 turn=3 seat=1 Medusa defends with Dash
+CHOICE 15 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+BKWR59 seq=15 turn=3 seat=1 MOVE
+COMBAT 16 4 3 1 False [('BOOST', 2, 'APPLIED', 'Ambush'), ('MOVE', None, 'CHOICE', 'Dash')] [('Robin Hood', 10), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 15), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 16 seat=0 kind=MOVE id=ability-robin-hood-move-15-p0 optional=True options=[]
+BKWR59 seq=16 turn=3 seat=0 MOVE
+BKWR59 seq=17 turn=3 seat=0 Robin Hood: Regroup vs Medusa
+DEFENSE WINDOW 18 Regroup 1 Medusa
+BKWR59 seq=18 turn=3 seat=1 Medusa defends with Regroup
+COMBAT 20 1 1 0 False [('DRAW_CARD', 2, 'APPLIED', 'Regroup'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Robin Hood', 10), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 15), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 20 seat=0 kind=MOVE id=ability-robin-hood-move-19-p0 optional=True options=[]
+BKWR59 seq=20 turn=3 seat=0 MOVE
+BKWR59 seq=21 turn=4 seat=1 TARGET_FIGHTER
+BKWR59 seq=22 turn=4 seat=1 Medusa: scheme Winged Frenzy
+CHOICE 23 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p0 optional=None options=[]
+BKWR59 seq=23 turn=4 seat=1 MOVE
+CHOICE 24 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p1 optional=None options=[]
+BKWR59 seq=24 turn=4 seat=1 MOVE
+CHOICE 25 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p2 optional=None options=[]
+BKWR59 seq=25 turn=4 seat=1 MOVE
+CHOICE 26 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p3 optional=None options=[]
+BKWR59 seq=26 turn=4 seat=1 MOVE
+BKWR59 seq=27 turn=4 seat=1 begin maneuver
+BKWR59 seq=28 turn=4 seat=1 draw without moving
+BKWR59 seq=29 turn=5 seat=0 Robin Hood: scheme Steal From the Rich
+CHOICE 30 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7ba000z5wi746q4acszr-fullText-1-29 optional=True options=[]
+BKWR59 seq=30 turn=5 seat=1 DISCARD_CARDS
+BKWR59 seq=31 turn=5 seat=0 Robin Hood: Feint vs Medusa
+DEFENSE WINDOW 32 Feint 2 Medusa
+BKWR59 seq=32 turn=5 seat=1 no defense
+COMBAT 33 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Robin Hood', 9), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 13), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 33 seat=0 kind=MOVE id=ability-robin-hood-move-32-p0 optional=True options=[]
+BKWR59 seq=33 turn=5 seat=0 MOVE
+BKWR59 seq=34 turn=6 seat=1 TARGET_FIGHTER
+BKWR59 seq=35 turn=6 seat=1 begin maneuver
+BKWR59 seq=36 turn=6 seat=1 Harpies moves to M29
+BKWR59 seq=37 turn=6 seat=1 Harpies: Dash vs Robin Hood
+DEFENSE WINDOW 38 Dash 3 Robin Hood
+BKWR59 seq=38 turn=6 seat=0 no defense
+BKWR59 seq=39 turn=6 seat=1 MOVE
+COMBAT 40 3 0 3 False [('MOVE', None, 'CHOICE', 'Dash')] [('Robin Hood', 5), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 13), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+BKWR59 seq=40 turn=7 seat=0 begin maneuver
+BKWR59 seq=41 turn=7 seat=0 Outlaws moves to M21
+BKWR59 seq=42 turn=7 seat=0 Outlaws: Highway Robbery vs Medusa
+DEFENSE WINDOW 43 Highway Robbery 2 Medusa
+BKWR59 seq=43 turn=7 seat=1 no defense
+COMBAT 44 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Highway Robbery'), ('SET_OPPONENT_CARD_VALUE', None, 'NO_TARGETS', 'Highway Robbery')] [('Robin Hood', 5), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 11), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 44 seat=0 kind=MOVE id=ability-robin-hood-move-43-p0 optional=True options=[]
+BKWR59 seq=44 turn=7 seat=0 MOVE
+BKWR59 seq=45 turn=8 seat=1 TARGET_FIGHTER
+BKWR59 seq=46 turn=8 seat=1 begin maneuver
+BKWR59 seq=47 turn=8 seat=1 draw without moving
+BKWR59 seq=48 turn=8 seat=1 begin maneuver
+BKWR59 seq=49 turn=8 seat=1 Medusa moves to M21
+BKWR59 seq=50 turn=9 seat=0 Outlaws: Highway Robbery vs Medusa
+DEFENSE WINDOW 51 Highway Robbery 2 Medusa
+BKWR59 seq=51 turn=9 seat=1 Medusa defends with Hiss and Slither
+COMBAT 53 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Highway Robbery'), ('SET_OPPONENT_CARD_VALUE', 0, 'APPLIED', 'Highway Robbery')] [('Robin Hood', 4), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 9), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 53 seat=0 kind=MOVE id=ability-robin-hood-move-52-p0 optional=True options=[]
+BKWR59 seq=53 turn=9 seat=0 MOVE
+BKWR59 seq=54 turn=9 seat=0 Robin Hood: A Hunter's Eye vs Harpies
+DEFENSE WINDOW 55 A Hunter's Eye 5 Harpies
+BKWR59 seq=55 turn=9 seat=1 no defense
+COMBAT 56 5 0 5 False [] [('Robin Hood', 4), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 9), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+CHOICE 56 seat=0 kind=MOVE id=ability-robin-hood-move-55-p0 optional=True options=[]
+BKWR59 seq=56 turn=9 seat=0 MOVE
+BKWR59 seq=57 turn=10 seat=1 TARGET_FIGHTER
+BKWR59 seq=58 turn=10 seat=1 Medusa: Second Shot vs Outlaws
+DEFENSE WINDOW 59 Second Shot 3 Outlaws
+BKWR59 seq=59 turn=10 seat=0 no defense
+CHOICE 60 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-59 optional=True options=[]
+BKWR59 seq=60 turn=10 seat=1 BOOST_CHOICE
+COMBAT 61 6 0 6 False [('BOOST', None, 'CHOICE', 'Second Shot')] [('Robin Hood', 4), ('Outlaws', 0), ('Outlaws', 0), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 9), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+BKWR59 seq=61 turn=10 seat=1 begin maneuver
+BKWR59 seq=62 turn=10 seat=1 draw without moving
+BKWR59 seq=63 turn=11 seat=0 begin maneuver
+BKWR59 seq=64 turn=11 seat=0 Outlaws moves to M17
+BKWR59 seq=65 turn=11 seat=0 Outlaws: Highway Robbery vs Harpies
+DEFENSE WINDOW 66 Highway Robbery 2 Harpies
+BKWR59 seq=66 turn=11 seat=1 no defense
+COMBAT 67 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Highway Robbery'), ('SET_OPPONENT_CARD_VALUE', None, 'NO_TARGETS', 'Highway Robbery')] [('Robin Hood', 4), ('Outlaws', 0), ('Outlaws', 0), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CHOICE 67 seat=0 kind=MOVE id=ability-robin-hood-move-66-p0 optional=True options=[]
+BKWR59 seq=67 turn=11 seat=0 MOVE
+BKWR59 seq=68 turn=12 seat=1 begin maneuver
+BKWR59 seq=69 turn=12 seat=1 draw without moving
+BKWR59 seq=70 turn=12 seat=1 begin maneuver
+BKWR59 seq=71 turn=12 seat=1 draw without moving
+BKWR59 seq=72 turn=13 seat=0 begin maneuver
+BKWR59 seq=73 turn=13 seat=0 draw without moving
+BKWR59 seq=74 turn=13 seat=0 Robin Hood: scheme Steal From the Rich
+CHOICE 75 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7ba000z5wi746q4acszr-fullText-1-74 optional=True options=[]
+BKWR59 seq=75 turn=13 seat=1 DISCARD_CARDS
+BKWR59 seq=76 turn=14 seat=1 begin maneuver
+BKWR59 seq=77 turn=14 seat=1 Medusa moves to M20
+BKWR59 seq=78 turn=14 seat=1 Medusa: Second Shot vs Robin Hood
+DEFENSE WINDOW 79 Second Shot 3 Robin Hood
+BKWR59 seq=79 turn=14 seat=0 Robin Hood defends with Defenders of Sherwood
+CHOICE 81 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-80 optional=True options=[]
+BKWR59 seq=81 turn=14 seat=1 BOOST_CHOICE
+CHOICE 82 seat=0 kind=PLACE id=cmq7d7ba200z7wi74podtgyx2-after-1-p0 optional=False options=[]
+BKWR59 seq=82 turn=14 seat=0 PLACE
+BKWR59 seq=82 turn=14 seat=0 PLACE
+BKWR59 seq=82 turn=14 seat=0 PLACE
+COMBAT 83 5 3 2 False [('BOOST', None, 'CHOICE', 'Second Shot'), ('DRAW_CARD', 1, 'APPLIED', 'Defenders of Sherwood'), ('RETURN_DEFEATED', None, 'CHOICE', 'Defenders of Sherwood')] [('Robin Hood', 2), ('Outlaws', 1), ('Outlaws', 0), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+BKWR59 seq=83 turn=15 seat=0 Robin Hood: Snark vs Medusa
+DEFENSE WINDOW 84 Snark 3 Medusa
+BKWR59 seq=84 turn=15 seat=1 no defense
+COMBAT 85 3 0 3 False [] [('Robin Hood', 2), ('Outlaws', 1), ('Outlaws', 0), ('Outlaws', 1), ('Outlaws', 1), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CHOICE 85 seat=0 kind=MOVE id=ability-robin-hood-move-84-p0 optional=True options=[]
+BKWR59 seq=85 turn=15 seat=0 MOVE
+BKWR59 seq=86 turn=15 seat=0 begin maneuver
+BKWR59 seq=87 turn=15 seat=0 Outlaws moves to M21
+CHOICE 88 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+BKWR59 seq=88 turn=16 seat=1 TARGET_FIGHTER
+BKWR59 seq=89 turn=16 seat=1 begin maneuver
+BKWR59 seq=90 turn=16 seat=1 Medusa moves to M27
+BKWR59 seq=91 turn=16 seat=1 Medusa: Gaze of Stone vs Robin Hood
+DEFENSE WINDOW 92 Gaze of Stone 2 Robin Hood
+BKWR59 seq=92 turn=16 seat=0 no defense
+FINAL code=BKWR59 status=FINISHED game=cmwzuvx0900ayl44m5iys8v5o turn=16 seq=93 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Robin Hood 0
+FINAL FIGHTER Outlaws 0
+FINAL FIGHTER Outlaws 0
+FINAL FIGHTER Outlaws 1
+FINAL FIGHTER Outlaws 1
+FINAL FIGHTER Medusa 6
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 1

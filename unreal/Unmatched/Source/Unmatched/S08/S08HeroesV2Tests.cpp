@@ -1071,6 +1071,8 @@ bool FS08HeroesV2HarpyNumberTest::RunTest(const FString&) {
   TestEqual("the FIRST digit does not matter - the LAST one wins",
             HarpyNumber(LabeledFighter(TEXT("Harpies"), TEXT("3rd harpy of 2"))), 2);
   TestEqual("a non-harpy also resolves (the caller decides)", HarpyNumber(LabeledFighter(TEXT("Medusa"), TEXT("Medusa"))), 1);
+  TestEqual("the fourth Outlaw keeps its own base number", HarpyNumber(LabeledFighter(TEXT("Outlaws"), TEXT("Outlaws 4"))), 4);
+  TestEqual("the fourth Outlaw keeps its own portrait number", UmHudPanel::SidekickNumber(TEXT("Outlaws 4")), 4);
   // The base digit and the HUD portrait badge (VS-2 CP-12, UmHudPanel::SidekickNumber) give the same number to the
   // three harpies (ВР-07: one number in the tag, the badge, the base and the audio key). Without a digit they differ
   // by design (the badge shows none: 0; the base falls back to 1) - a label always carries it in a game.
