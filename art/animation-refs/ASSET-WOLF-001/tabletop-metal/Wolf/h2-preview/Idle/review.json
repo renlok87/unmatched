@@ -1,0 +1,74 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-Idle",
+  "packetId": "f14f4eacba3807aad0fa49c29c32d12a122ff96f71bcf2858b7df9187234fbe1",
+  "packet": {
+    "packetId": "f14f4eacba3807aad0fa49c29c32d12a122ff96f71bcf2858b7df9187234fbe1",
+    "clipId": "Wolf-H2-Idle",
+    "variantMapSha256": "6f4ede99bfcc23ea9ea4b237daa550634837dcc18a0b847c8236bdb3b5596252",
+    "payloadSha256": {
+      "X.mp4": "26acabefb5c77971aa3a6a31f279c7591ac1ffcba1a3bdf890df5c9c9df87ac8",
+      "Y.mp4": "3fe1567ea88208a8d6641c6e327d869ce76cd843f63b064082d19a97a52d3876",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "e9210c5046a84d08d1a02a4bbdaa90dab9d3da0a0436c9bb0045deda6be22240",
+      "Y-frames.jpg": "1150bd5ff3c51367d6ec04a8c69edb0d4de9dd84f8073ff4f96a417e14203ee2",
+      "brief.md": "8fbe2afdc2d2a31e70ef2b4bd6e21781db4a60256bb37c0a87c15c75922bdc58"
+    }
+  },
+  "checks": [
+    {
+      "packetId": "f14f4eacba3807aad0fa49c29c32d12a122ff96f71bcf2858b7df9187234fbe1",
+      "choice": "retake",
+      "accentSeconds": 3,
+      "evidence": [
+        "Both retain the recognizable wolf and lowered tail with a visually steady pedestal and camera. The left rim patch moves about 0–2 px while the visible forepaw contours move tens of pixels across the deck.",
+        "X 0.00–1.00 s: visible forepaw edges begin creeping against the pedestal before the clear head gesture. X 1.25–2.50 s: small head turn and muzzle lift, easing into a readable raised pose around 3.00 s and releasing around 4.00–4.75 s. At X 3.00 s the two visible forepaw patches are approximately 27 and 17 native pixels to screen right of their starting positions.",
+        "X 5.00–9.958 s: the head remains more right-facing and the forepaw drift persists. The final posture differs from 0.00 s and the opening stance gets no final hold.",
+        "Y 0.75–2.25 s: a larger head turn and sniff-like lift builds to a roughly 2.50–3.00 s peak. Both visible fronts slide right against the same rim. One is about 25 native pixels off its opening location at 2.75 s. The far hind pad is partly occluded, which prevents an independent contact check.",
+        "Y 4.00–9.958 s: it returns closer to the opening than X and is still realigning at 9.667, 9.833 and 9.958 s. The last frame is the closest match to opening and there is no settled final hold."
+      ],
+      "rigNotes": [
+        "Take only X's head-and-neck timing from approximately 1.25–4.75 s, with the raised muzzle around 3.00 s and a shorter crest. Rebuild the gesture on the fixed wolf skeleton and keep its jaw, silhouette and lowered tail consistent with the reference.",
+        "Lock the root and all four paw IK targets to the pedestal in world space through the final hold. Keep hips centered and drive the accent mainly with neck and head. Return to the same keyed posture before an explicit hold of about one second. Verify all four contacts in a separate side or rear three-quarter view when the far pad is occluded in the presentation view."
+      ],
+      "profile": "Codex independent visual review 1"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "f14f4eacba3807aad0fa49c29c32d12a122ff96f71bcf2858b7df9187234fbe1",
+      "choice": "retake",
+      "evidence": [
+        "X даёт подъём морды с 1,25 с и акцент около 3,00 с. Передние лапы сместились на 26 и 16 px на 3,00 с, подставка на 0–2 px. Голова остаётся отвёрнутой на 9,96 с.",
+        "Y на 2,00 с переносит ближнюю переднюю опору примерно на 42 px. Исходная стойка восстанавливается к последним кадрам без выдержки. Дальняя задняя лапа частично перекрыта."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "f14f4eacba3807aad0fa49c29c32d12a122ff96f71bcf2858b7df9187234fbe1",
+      "choice": "retake",
+      "evidence": [
+        "Подтверждены сдвиги видимых передних опор обоих роликов. Изменение на подставке на порядок меньше.",
+        "У X расходятся начало и конец. У Y на 9,50, 9,75, 9,875 и 9,958 с ещё меняется стойка. Отрыва скрытой дальней опоры по клипам доказать нельзя.",
+        "У X отрезок 1,25–4,75 с пригоден для пробы тайминга шеи. Полный возврат головы и выдержку нужно поставить отдельно."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "retake": "Wolf-H2-Idle-R2",
+  "movementExcerpt": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/A/ref.mp4",
+    "sha256": "38189b0ae3a7836338ebbe78bcf3b24a09f2e6eae770bfe041ce9102994e715d",
+    "onset": 1.25,
+    "accent": 3.0,
+    "release": 4.0,
+    "end": 4.75,
+    "scope": "upper-neck and muzzle timing only for an isolated technical pilot"
+  }
+}

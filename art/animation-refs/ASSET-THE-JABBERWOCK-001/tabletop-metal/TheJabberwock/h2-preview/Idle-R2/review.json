@@ -1,0 +1,64 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-Idle-R2",
+  "packetId": "18889627b7818d639a6804345db1b32d70179b7d92fb92db6624169e90960ae8",
+  "packet": {
+    "packetId": "18889627b7818d639a6804345db1b32d70179b7d92fb92db6624169e90960ae8",
+    "clipId": "TheJabberwock-H2-Idle-R2",
+    "variantMapSha256": "3728f4421c90eaa534406d1224c254fd3e010b7f1f09b8c9e1fe39ee0c3c6054",
+    "payloadSha256": {
+      "X.mp4": "33794ed298def9421fd6e6b501387dd07b4c419ab52aaf70c53e4c82a676328d",
+      "Y.mp4": "a41923baf6ec49172af49c9f7083c901d0ff4bf7a2451033cc12fbd2f12aa336",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "6056bf8c4b884c5069dfc14e42bed27581a49f2f15d41e54a06500639c64ee86",
+      "Y-frames.jpg": "ffa2b9f974857b43500f0344f33403baa94c5c4c176c33526cc01ba710c27027",
+      "brief.md": "9e6eb75b1abbb494dd55e4fe4b0b3577b6babaef21c551dcdd5ea8c23f01c688"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "18889627b7818d639a6804345db1b32d70179b7d92fb92db6624169e90960ae8",
+      "choice": "retake",
+      "evidence": [
+        "X даёт два акцента около 1,75 и 7,75 с. Во время обоих смещаются складки крыльев, хвост и ближняя опора. Средняя пауза 2,50–6,25 с отличается от начальной стойки.",
+        "Y оставляет подставку, лапы, хвост и крылья близко к исходной форме. С 2,75 до 9,958 с удерживает другое направление головы и раскрытие челюсти."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "18889627b7818d639a6804345db1b32d70179b7d92fb92db6624169e90960ae8",
+      "choice": "retake",
+      "evidence": [
+        "X повторяет резкий подъём с открытием челюсти около 7,25–8,00 с.",
+        "Y поднимает и отворачивает верх шеи с 1,50 до 2,00 с. На финале меняются проекции морды, рогов и челюсти."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "18889627b7818d639a6804345db1b32d70179b7d92fb92db6624169e90960ae8",
+      "choice": "retake",
+      "evidence": [
+        "У X сопоставление изображения ближних пальцев выявило сдвиг порядка 20 px на 1,75 с и 24 px на 7,75 с при неизменном положении подставки. Изменение силуэта ограничивает точность. Отрыва опоры не доказано.",
+        "У Y положение видимых опор и основания совпало на проверенных отсчётах. Поздняя стойка головы расходится с началом. Отрезок 0,75–2,25 с годится для тайминга поворота в отдельном техническом клипе."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "retake": "TheJabberwock-H2-Idle-R3",
+  "movementExcerpt": {
+    "variant": "B",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/B/ref.mp4",
+    "sha256": "1fa951128e2f6be558f10728bb6cfc27f192a30e573c3aec0cfc64f9e0fd1e67",
+    "onset": 0.75,
+    "accent": 1.75,
+    "end": 2.25,
+    "scope": "movement and timing only for an isolated technical pilot"
+  }
+}

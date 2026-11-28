@@ -12,9 +12,9 @@
     "gamePrimary": 0,
     "gameVariants": 0,
     "owners": 2,
-    "clips": 10,
-    "candidateVideos": 20,
-    "pilotVideos": 20,
+    "clips": 12,
+    "candidateVideos": 24,
+    "pilotVideos": 24,
     "existingFullRig": 0,
     "rigRequired": 2
   },
@@ -201,7 +201,7 @@
         {
           "id": "TheJabberwock-H2-Idle-R2",
           "type": "Idle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 60,
@@ -227,7 +227,8 @@
           ],
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/review.json",
           "winner": null,
-          "supersedes": "TheJabberwock-H2-Idle"
+          "supersedes": "TheJabberwock-H2-Idle",
+          "retakeId": "TheJabberwock-H2-Idle-R3"
         },
         {
           "id": "TheJabberwock-H2-LungeAttack-R2",
@@ -259,6 +260,37 @@
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/review.json",
           "winner": null,
           "supersedes": "TheJabberwock-H2-LungeAttack"
+        },
+        {
+          "id": "TheJabberwock-H2-Idle-R3",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-Idle-R3-A",
+              "letter": "A",
+              "direction": "Use the uploaded still for the starting and ending pose. Make just one small side tilt of the upper neck between 0.75 and 2.25 seconds. Peak at 1.75 seconds, then reverse the exact head rotation until the same head direction, horn outline, and jaw opening as the uploaded still are restored. Keep all other joints visually frozen, with both hind feet secured on the same marks. From 2.50 to 10.0 seconds show the unchanged original still with no additional action",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-Idle-R3-B",
+              "letter": "B",
+              "direction": "One short seamless idle pulse only. Head and shoulders hold the source pose until 0.75 seconds. Use a tiny head pitch at 1.75 seconds while the neck, jaw, wings, tail, foreclaws and both rear feet maintain their source facing or fixed contact as appropriate. Ease the pitch back to zero by 2.50 seconds so the same muzzle, horns, and mouth match the starting image. The entire last seven seconds are a motionless freeze of the initial pose",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/review.json",
+          "winner": null,
+          "supersedes": "TheJabberwock-H2-Idle-R2"
         },
         {
           "id": "TheJabberwock-H2-HitReact",
@@ -383,7 +415,7 @@
         {
           "id": "Wolf-H2-Idle",
           "type": "Idle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 60,
@@ -408,7 +440,39 @@
             }
           ],
           "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "Wolf-H2-Idle-R2"
+        },
+        {
+          "id": "Wolf-H2-Idle-R2",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-Idle-R2-A",
+              "letter": "A",
+              "direction": "Animate only the upper neck and muzzle of the silver wolf. Treat the plinth, four paws, all legs, torso and lowered tail as one single rigid still image for the full shot. Give a tiny muzzle lift and down from 1.25 to 4.7 seconds with a crest near 3.0, then restore the exact original outline and gaze. Do not move or re-render any paw silhouette. Hold the literal uploaded still from 5.0 seconds to the end with no more motion",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-Idle-R2-B",
+              "letter": "B",
+              "direction": "Make one very small head-only tilt at 2.5 seconds and ease it exactly back by 4.0 seconds. Freeze the entire source image in place except the very small head rotation. All four feet and all legs must retain identical original positions and shapes, with no shift of shoulder, chest, hips, body or tail. End on the same head direction, ear silhouette and pedestal as the starting image, then hold that exact original picture to the last frame",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/review.json",
+          "winner": null,
+          "supersedes": "Wolf-H2-Idle"
         },
         {
           "id": "Wolf-H2-LungeAttack",
