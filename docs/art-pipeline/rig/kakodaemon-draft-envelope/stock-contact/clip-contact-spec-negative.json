@@ -1,0 +1,40 @@
+{
+  "hero": "Kakodaemon",
+  "target": {
+    "base_fbx": "C:/tmp/tabletop-kakodaemon-stock-contact/SM_Kakodaemon_DraftPedestalSurface.fbx",
+    "sk_fbx": "C:/tmp/tabletop-kakodaemon-motion-export/SK_Kakodaemon_1bAnchoredGesture30fps.fbx"
+  },
+  "meshes": {
+    "body": "Kakodaemon_RawTripoDraft"
+  },
+  "fps": 30,
+  "clips": {
+    "DraftAnchoredGesture": {
+      "frames": 84,
+      "role": "oneshot",
+      "contact": {
+        "supports": {
+          "root": {
+            "pin_frames": [
+              [
+                0,
+                84
+              ]
+            ],
+            "minimum_weight": 1.0,
+            "floor_band_of_height": 0.2850052886871466
+          },
+          "hand.R": {
+            "pin_frames": [
+              [
+                10,
+                10
+              ]
+            ],
+            "minimum_weight": 0.95
+          }
+        }
+      }
+    }
+  }
+}
