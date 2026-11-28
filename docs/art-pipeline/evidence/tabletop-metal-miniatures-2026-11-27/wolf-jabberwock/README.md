@@ -17,3 +17,11 @@
 
 - **Marmoreal** · [общий план](marmoreal/K1.png) · [Бармаглот](marmoreal/K2-TheJabberwock-f-0-sk0.png) · [Волк 1](marmoreal/K2-Wolf-f-1-sk0.png) · [Волк 2](marmoreal/K2-Wolf-f-1-sk1.png) · [протокол](marmoreal/capture.json).
 - **Sarpedon** · [общий план](sarpedon/K1.png) · [Бармаглот](sarpedon/K2-TheJabberwock-f-0-sk0.png) · [Волк 1](sarpedon/K2-Wolf-f-1-sk0.png) · [Волк 2](sarpedon/K2-Wolf-f-1-sk1.png) · [протокол](sarpedon/capture.json).
+
+## Листы 1c
+
+В листе Волка используются анфас G1, левый профиль G3 с исправленной посадкой хвоста и спина G2. Подобранный комплект прошёл 34 автоматические проверки без ошибок и предупреждений. Исходные PNG сохранены побайтно. Листы из предыдущих циклов остались в своих каталогах. [Лист Волка](../../../../art/imagegen/concept-wolf-codex-r3/sheet-wolf.png) · [Отчёт](../../../../art/imagegen/concept-wolf-codex-r3/verification.json).
+
+Три проекции Бармаглота сгенерированы в Gemini по орто черновика и утверждённому анфасу. Полноразмерные оригиналы JPEG выгружены через Chrome и сохранены побайтно. Комплект прошёл 34 автоматические проверки без ошибок и предупреждений. Профиль и спина показывают, где хвост и низ крыла подходят к подставке. Эти зазоры остаются предметом визуальной проверки и проверки деформации. [Лист Бармаглота](../../../../art/imagegen/concept-the-jabberwock-codex-1c-r1/sheet-the-jabberwock.png) · [Отчёт](../../../../art/imagegen/concept-the-jabberwock-codex-1c-r1/verification.json).
+
+Оба листа ожидают визуальной приёмки. Сатиновое серебро и командные ободки уже проверены на черновых моделях в Unreal.
