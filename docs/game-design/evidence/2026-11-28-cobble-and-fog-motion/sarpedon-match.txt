@@ -1,0 +1,75 @@
+ROOM sarpedon-invisible-dracula T56WAG
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Invisible Man', True], ['Dracula', False]]}
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Invisible Man', True], ['Dracula', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15), ('f-1-hero', 'Dracula', 13), ('f-1-sk0', 'The Sisters 1', 1), ('f-1-sk1', 'The Sisters 2', 1), ('f-1-sk2', 'The Sisters 3', 1)]
+FOG_CHOICE setup S29
+FOG_CHOICE setup S19
+FOG_CHOICE setup S23
+FOG_CHOICE source S29
+FOG_CHOICE destination S01
+FOG_CHOICE return S02
+FOG_CHOICE source S19
+FOG_CHOICE destination S08
+FOG_CHOICE source S23
+FOG_CHOICE destination S18
+FOG_CHOICE source S01
+FOG_CHOICE destination S02
+FOG_CHOICE source S18
+FOG_CHOICE destination S08
+FOG_CHOICE source S02
+FOG_CHOICE destination S02
+FOG_CHOICE return S01
+FOG_CHOICE source S02
+FOG_CHOICE destination S02
+FINAL code=T56WAG status=FINISHED game=cmx0csxsa00dtl44muxk344hu turn=13 seq=88 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Invisible Man 2
+FINAL FIGHTER Dracula 0
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 1
+FINAL FIGHTER The Sisters 3 1
+
+[host]
+2026.11.28-11.55.22 MUSIC theme=MUS-MENU t=153427 l1=ok l2=ok
+2026.11.28-11.55.36 SFX bank=STG-SELECT-INVISIBLEMAN tag=select class=Music t=167455 sound=SW_STG_SELECT_INVISIBLEMAN gain=0.60
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P2 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Dracula/Rig/SK_Dracula_Skeleton.SK_Dracula_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Sisters 1 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Sisters 3 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.37 MUSIC theme=MUS-MAP-SARPEDON t=227238 l1=ok l2=ok
+2026.11.28-11.57.26 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.57.34 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P2 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Dracula/Rig/SK_Dracula_Skeleton.SK_Dracula_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.57.47 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.58.17 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=26 asset=AM_InvisibleMan_LungeAttack rate=1.00
+2026.11.28-11.58.17 CUE combat seq=26 stage=contact t=327306 offset=292 window=900 src=notify
+2026.11.28-11.58.33 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=31 asset=AM_Dracula_HitReact rate=1.00
+2026.11.28-11.58.34 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=32 asset=AM_InvisibleMan_HitReact rate=1.00
+2026.11.28-11.58.54 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=39 asset=AM_Dracula_LungeAttack rate=1.00
+2026.11.28-12.00.08 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-12.01.17 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_Dracula_DeathSettle rate=1.00
+2026.11.28-12.01.19 MUSIC state=result theme=MUS-MAP-SARPEDON t=509326 sting=STG-WIN-INVISIBLEMAN
+2026.11.28-12.01.19 CUE sound id=CUE-016 point=result subject=- seq=88 t=509326 event_t=509326 dt=0 class=Music sound=SW_STG_WIN_INVISIBLEMAN gain=0.60 result=played bank=STG-WIN-INVISIBLEMAN
+2026.11.28-12.01.25 MUSIC theme=MUS-MENU t=515358 l1=ok l2=ok
+
+[guest]
+2026.11.28-11.55.22 MUSIC theme=MUS-MENU t=4004 l1=ok l2=ok
+2026.11.28-11.56.00 SFX bank=STG-SELECT-DRACULA tag=select class=Music t=42342 sound=SW_STG_SELECT_DRACULA gain=0.60
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P2 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Dracula/Rig/SK_Dracula_Skeleton.SK_Dracula_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Sisters 1 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.37 ARTPREVIEW heroesV2 fighter=f-1-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Sisters 3 hero=0 look=P2 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SisterWife/Rig/SK_SisterWife_Skeleton.SK_SisterWife_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.56.38 MUSIC theme=MUS-MAP-SARPEDON t=78763 l1=ok l2=ok
+2026.11.28-11.57.26 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.57.34 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P2 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Dracula/Rig/SK_Dracula_Skeleton.SK_Dracula_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.57.47 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.58.18 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=26 asset=AM_InvisibleMan_LungeAttack rate=1.00
+2026.11.28-11.58.18 CUE combat seq=26 stage=contact t=179261 offset=292 window=900 src=notify
+2026.11.28-11.58.33 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=31 asset=AM_Dracula_HitReact rate=1.00
+2026.11.28-11.58.34 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=32 asset=AM_InvisibleMan_HitReact rate=1.00
+2026.11.28-11.58.52 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=39 asset=AM_Dracula_LungeAttack rate=1.00
+2026.11.28-12.00.08 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/Rig/SK_InvisibleMan_Skeleton.SK_InvisibleMan_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-12.01.17 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_Dracula_DeathSettle rate=1.00
+2026.11.28-12.01.19 MUSIC state=result theme=MUS-MAP-SARPEDON t=360442 sting=STG-LOSE-DRACULA
+2026.11.28-12.01.19 CUE sound id=CUE-016 point=result subject=- seq=88 t=360442 event_t=360442 dt=0 class=Music sound=SW_STG_LOSE_DRACULA gain=0.60 result=played bank=STG-LOSE-DRACULA
+2026.11.28-12.01.25 MUSIC theme=MUS-MENU t=366474 l1=ok l2=ok

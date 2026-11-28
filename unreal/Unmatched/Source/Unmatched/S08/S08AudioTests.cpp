@@ -127,6 +127,14 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
   TestTrue("menu theme after the result", Mix.bThemeChanged && Mix.Theme == TEXT("MUS-MENU"));
   FS08MusicDirector N;
   TestEqual("lose sting", N.Result(ES08MatchOutcome::Lose, TEXT("MEDUSA"), 0, Lines), FString(TEXT("STG-LOSE-MEDUSA")));
+  TestEqual("Dracula victory motif", N.Result(ES08MatchOutcome::Win, TEXT("DRACULA"), 0, Lines),
+            FString(TEXT("STG-WIN-DRACULA")));
+  TestEqual("Dracula defeat motif", N.Result(ES08MatchOutcome::Lose, TEXT("DRACULA"), 0, Lines),
+            FString(TEXT("STG-LOSE-DRACULA")));
+  TestEqual("Invisible Man victory motif", N.Result(ES08MatchOutcome::Win, TEXT("INVISIBLEMAN"), 0, Lines),
+            FString(TEXT("STG-WIN-INVISIBLEMAN")));
+  TestEqual("Invisible Man defeat motif", N.Result(ES08MatchOutcome::Lose, TEXT("INVISIBLEMAN"), 0, Lines),
+            FString(TEXT("STG-LOSE-INVISIBLEMAN")));
   TestEqual("fallback sting", N.Result(ES08MatchOutcome::Win, TEXT("ROBIN"), 0, Lines), FString(TEXT("STG-WIN")));
   TestEqual("aborted", N.Result(ES08MatchOutcome::Aborted, TEXT("ARTHUR"), 0, Lines), FString(TEXT("STG-ABORTED")));
   return true;

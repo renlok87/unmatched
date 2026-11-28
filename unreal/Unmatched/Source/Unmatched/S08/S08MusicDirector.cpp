@@ -1,5 +1,6 @@
 // AU-S4: the music of a match - see S08MusicDirector.h.
 #include "S08MusicDirector.h"
+#include "S08AudioBank.h"
 
 float FS08MusicDirector::FRamp::At(int64 TMs) const {
   if (LenMs <= 0 || TMs >= StartMs + LenMs) return To;
@@ -98,8 +99,9 @@ FString FS08MusicDirector::Result(ES08MatchOutcome Outcome, const FString& OwnHe
     StingId = TEXT("STG-ABORTED");
   } else {
     const TCHAR* Kind = Outcome == ES08MatchOutcome::Win ? TEXT("WIN") : TEXT("LOSE");
-    const bool bMotif = OwnHeroKey == TEXT("ARTHUR") || OwnHeroKey == TEXT("MEDUSA");
-    StingId = bMotif ? FString::Printf(TEXT("STG-%s-%s"), Kind, *OwnHeroKey) : FString::Printf(TEXT("STG-%s"), Kind);
+    const FString GenericSting = FString::Printf(TEXT("STG-%s"), Kind);
+    const FString HeroSting = GenericSting + TEXT("-") + OwnHeroKey;
+    StingId = S08AudioBank::Find(HeroSting) ? HeroSting : GenericSting;
   }
   State = ES08MusicState::Result;
   bInCombat = false;

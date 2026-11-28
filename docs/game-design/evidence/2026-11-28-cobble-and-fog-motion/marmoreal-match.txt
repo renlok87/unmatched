@@ -1,0 +1,82 @@
+ROOM marmoreal-dracula-invisible BFWNF8
+ROOM marmoreal-dracula-invisible BFWNF8
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Dracula', True], ['Invisible Man', True]]}
+INITIAL [('f-0-hero', 'Dracula', 13), ('f-0-sk0', 'The Sisters 1', 1), ('f-0-sk1', 'The Sisters 2', 1), ('f-0-sk2', 'The Sisters 3', 1)]
+FOG_CHOICE setup M27
+FOG_CHOICE setup M25
+FOG_CHOICE setup M28
+FOG_CHOICE source M27
+FOG_CHOICE destination M13
+FOG_CHOICE source M25
+FOG_CHOICE destination M01
+BFWNF8 seq=49 turn=9 seat=0 Dracula: scheme Baptism of Blood
+FOG_CHOICE source M28
+FOG_CHOICE destination M20
+FOG_CHOICE source M13
+FOG_CHOICE destination M07
+FOG_CHOICE source M01
+FOG_CHOICE destination M02
+FOG_CHOICE source M20
+FOG_CHOICE destination M01
+FOG_CHOICE source M07
+FOG_CHOICE destination M03
+FOG_CHOICE source M02
+FOG_CHOICE destination M07
+FINAL code=BFWNF8 status=FINISHED game=cmx0cfp7n004nl44mpg5v5g3o turn=17 seq=104 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Dracula 10
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 0
+FINAL FIGHTER The Sisters 3 0
+FINAL FIGHTER Invisible Man 0
+
+[host]
+2026.11.28-11.45.09 MUSIC theme=MUS-MENU t=18785 l1=ok l2=ok
+2026.11.28-11.45.18 SFX bank=STG-SELECT-DRACULA tag=select class=Music t=27510 sound=SW_STG_SELECT_DRACULA gain=0.60
+2026.11.28-11.46.01 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.46.01 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.01 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.01 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.01 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.46.01 MUSIC theme=MUS-MAP-MARMOREAL t=70410 l1=ok l2=ok
+2026.11.28-11.46.23 ARTPREVIEW anim fighter=f-0-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.47.04 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=18 asset=AM_Dracula_HitReact rate=1.00
+2026.11.28-11.47.22 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=24 asset=AM_InvisibleMan_LungeAttack rate=1.00
+2026.11.28-11.47.22 CUE combat seq=24 stage=contact t=151306 offset=292 window=900 src=notify
+2026.11.28-11.47.27 ARTPREVIEW anim fighter=f-0-sk2 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.47.34 ARTPREVIEW anim fighter=f-0-sk1 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=29 asset=AM_SisterWife_LungeAttack rate=1.00
+2026.11.28-11.47.35 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=29 asset=AM_InvisibleMan_HitReact rate=1.00
+2026.11.28-11.48.23 ARTPREVIEW anim fighter=f-0-sk1 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=47 asset=AM_SisterWife_HitReact rate=1.00
+2026.11.28-11.48.24 ARTPREVIEW anim fighter=f-0-sk1 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.48.33 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.49.44 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=75 asset=AM_Dracula_LungeAttack rate=1.00
+2026.11.28-11.51.02 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.51.15 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_InvisibleMan_DeathSettle rate=1.00
+2026.11.28-11.51.18 MUSIC state=result theme=MUS-MAP-MARMOREAL t=387298 sting=STG-WIN-DRACULA
+2026.11.28-11.51.18 CUE sound id=CUE-016 point=result subject=- seq=104 t=387298 event_t=387298 dt=0 class=Music sound=SW_STG_WIN_DRACULA gain=0.60 result=played bank=STG-WIN-DRACULA
+2026.11.28-11.51.24 MUSIC theme=MUS-MENU t=393330 l1=ok l2=ok
+
+[guest]
+2026.11.28-11.45.10 MUSIC theme=MUS-MENU t=4090 l1=ok l2=ok
+2026.11.28-11.45.50 SFX bank=STG-SELECT-INVISIBLEMAN tag=select class=Music t=44703 sound=SW_STG_SELECT_INVISIBLEMAN gain=0.60
+2026.11.28-11.46.03 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-11.46.03 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.03 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.03 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.46.03 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.46.03 MUSIC theme=MUS-MAP-MARMOREAL t=57540 l1=ok l2=ok
+2026.11.28-11.46.23 ARTPREVIEW anim fighter=f-0-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.47.04 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=18 asset=AM_Dracula_HitReact rate=1.00
+2026.11.28-11.47.22 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=24 asset=AM_InvisibleMan_LungeAttack rate=1.00
+2026.11.28-11.47.22 CUE combat seq=24 stage=contact t=136048 offset=292 window=900 src=notify
+2026.11.28-11.47.27 ARTPREVIEW anim fighter=f-0-sk2 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.47.34 ARTPREVIEW anim fighter=f-0-sk1 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=29 asset=AM_SisterWife_LungeAttack rate=1.00
+2026.11.28-11.47.35 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=29 asset=AM_InvisibleMan_HitReact rate=1.00
+2026.11.28-11.48.23 ARTPREVIEW anim fighter=f-0-sk1 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=47 asset=AM_SisterWife_HitReact rate=1.00
+2026.11.28-11.48.24 ARTPREVIEW anim fighter=f-0-sk1 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SisterWife_DeathSettle rate=1.00
+2026.11.28-11.48.33 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=4/4 boundsTop=72.03 figureTop=72.00 budget=72.0
+2026.11.28-11.49.44 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=75 asset=AM_Dracula_LungeAttack rate=1.00
+2026.11.28-11.51.02 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-11.51.15 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_InvisibleMan_DeathSettle rate=1.00
+2026.11.28-11.51.18 MUSIC state=result theme=MUS-MAP-MARMOREAL t=371828 sting=STG-LOSE-INVISIBLEMAN
+2026.11.28-11.51.18 CUE sound id=CUE-016 point=result subject=- seq=104 t=371828 event_t=371828 dt=0 class=Music sound=SW_STG_LOSE_INVISIBLEMAN gain=0.60 result=played bank=STG-LOSE-INVISIBLEMAN
+2026.11.28-11.51.24 MUSIC theme=MUS-MENU t=377860 l1=ok l2=ok

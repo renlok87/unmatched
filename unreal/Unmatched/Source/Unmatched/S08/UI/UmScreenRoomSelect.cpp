@@ -9,6 +9,7 @@
 
 #include "UmBoardChip.h"
 #include "UmText.h"
+#include "UmTextFit.h"
 #include "Blueprint/WidgetTree.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Components/Border.h"
@@ -589,7 +590,11 @@ void UUmScreenRoom::SelLayout() {
     const float Ix = NX[S] + 16.0f;
     const float Iw = VW - 32.0f;
     const float ChipW = 120.0f;
-    Place(PlateName[S], FVector2D(Ix, PY + 10.0f * K), FVector2D(Iw - ChipW - 8.0f, 40.0f));
+    const float NameWidth = Iw - ChipW - 8.0f;
+    const FName NameType = UmTextFit::PickToken(PlateName[S]->GetText(), NameWidth - 4.0f,
+        {FName(TEXT("type.title")), FName(TEXT("type.button")), FName(TEXT("type.body")), FName(TEXT("type.caption"))});
+    PlateName[S]->SetFont(UUmHudTheme::Get().Font(NameType));
+    Place(PlateName[S], FVector2D(Ix, PY + 10.0f * K), FVector2D(NameWidth, 40.0f));
     Place(PlateChip[S], FVector2D(NX[S] + VW - 16.0f - ChipW, PY + 16.0f * K), FVector2D(ChipW, 28.0f));
     Place(PlateNick[S], FVector2D(Ix, PY + 54.0f * K), FVector2D(Iw, 24.0f));
     const bool bDisc = PlateSideDisc[S] && PlateSideDisc[S]->GetVisibility() != ESlateVisibility::Collapsed;
