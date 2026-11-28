@@ -1,0 +1,167 @@
+{
+  "schema": "unmatched.tabletop-numbered-dracula-win64-probe/1",
+  "scope": "Win64 executable rebuilt from a snapshot of two concurrent working-tree edits; original cooked content reused byte-for-byte in an isolated bundle.",
+  "build": {
+    "testSourceBase": "09b07bc0d1849caa729d1a25d24cb259fc38c3e3",
+    "inputPackageStamp": {
+      "schema": "unmatched.staged-build-stamp/1",
+      "commit": "ad2c41cd549070f0339ac5a5122e02629a7b5578",
+      "sourceHash": "f9d192203c9ce9444fe1c5a3382ebed0d4c330a1821df6ceffc12f0d0e74f951",
+      "sourceFiles": 517,
+      "builtAt": "2026-11-28T09:40:50.2783098+05:00",
+      "skipBuild": true
+    },
+    "patchSha256": "0b979e8393fefa889ffea33b57ace9feefe56b6b2bb03f35e37588c5eb230ec6",
+    "originalExecutableSha256": "a5f8a3e92b80d91e79f83f55a960ba99604a90176b4c7a338164db35c54d008a",
+    "testExecutableSha256": "ac7c70d05669331465988aaec8f15ac842ebddf6997608cf7a8d7de3c4f1939b",
+    "matchingCookedArchives": {
+      "global.ucas": {
+        "bytes": 3787968,
+        "sha256": "370044d7efb470310ba689b4c306c661093809a57179a6b287906cc9b0694a44"
+      },
+      "global.utoc": {
+        "bytes": 890,
+        "sha256": "aefd3eb120f30d0e8c19badc00ddd112c50dc37c4c05026f3445bf87d3a96aae"
+      },
+      "Unmatched-Windows.pak": {
+        "bytes": 25367027,
+        "sha256": "bdbda0e1d451458ceff5a84d26f6060b750869b4ab9c421b20bd8c40882c563b"
+      },
+      "Unmatched-Windows.ucas": {
+        "bytes": 1996670784,
+        "sha256": "f1848314c5ff30e04e58ef052d35d29d94c32f237ce18777ec72392fa5433799"
+      },
+      "Unmatched-Windows.utoc": {
+        "bytes": 1507108,
+        "sha256": "0eea393adc76ace3dae622d22f7c14c7e8b31dcab0b2ff55ce193c5403a14e6f"
+      }
+    }
+  },
+  "buildTrace": [
+    "[1/4] Compile [x64] S08HeroesV2.cpp",
+    "[2/4] Compile [x64] S08FighterActor.cpp",
+    "[3/4] Link [x64] Unmatched.exe",
+    "Result: Succeeded"
+  ],
+  "clientStarts": 2,
+  "repeatedStarts": 0,
+  "boards": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopDraculaNumberedSisters.json",
+      "fixtureSha256": "d083136813f0ef301eb5ca2d1ccc723a780a3b28358c2c4c4c99ea2162a82eae",
+      "elapsedSeconds": 33.5,
+      "oldSummary": "2026.11.28-04.50.13 ARTPREVIEW heroesV2 summary fighters=5 mapped=2 v2=2",
+      "newSummary": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 summary fighters=5 mapped=5 v2=5",
+      "scene": "2026.11.28-04.58.27 BENCH scene fixture=S08BenchMarmoreal-TabletopDraculaNumberedSisters.json board=7x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-0-sk1 art=1 profile=marmoreal-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "helperAssignments": {
+        "The Sisters 1": {
+          "fighter": "f-0-sk0",
+          "ownerSlug": "dracula",
+          "number": 1,
+          "visualTrace": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.27 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+            "2026.11.28-04.58.27 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        },
+        "The Sisters 2": {
+          "fighter": "f-0-sk1",
+          "ownerSlug": "dracula",
+          "number": 2,
+          "visualTrace": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.27 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+            "2026.11.28-04.58.27 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        },
+        "The Sisters 3": {
+          "fighter": "f-0-sk2",
+          "ownerSlug": "dracula",
+          "number": 3,
+          "visualTrace": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.27 ARTPREVIEW basedigit fighter=f-0-sk2 n=3 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        }
+      },
+      "controls": {
+        "Dracula": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "InvisibleMan": "2026.11.28-04.58.27 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0"
+      },
+      "render": [
+        "2026.11.28-04.58.42 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+        "2026.11.28-04.58.49 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1"
+      ],
+      "shots": {
+        "K1": {
+          "file": "marmoreal-K1.jpg",
+          "sha256": "2212107d54a4d25af03c7111c0386f694d475eea1c8e20f33c2f968f735c09a6",
+          "nativeSha256": "3d8f56f64cb4b80aafdb459baba547485b0faa5327e31b012a48e5b24f028784"
+        },
+        "K2": {
+          "file": "marmoreal-K2.jpg",
+          "sha256": "6ab13ffe956d3ab7e04178772c81a323d081305daf84ce8d372d9c6bb0ce1cbf",
+          "nativeSha256": "e77da94bf86abeaf7c2a81b81bc4d4b7b1e9e546057c894e4ead92f39a6157ea"
+        }
+      }
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopDraculaNumberedSisters.json",
+      "fixtureSha256": "1a419bfee780f40aba64db6b1cbf65d0dc19379916dc91f606f0d623348a5190",
+      "elapsedSeconds": 27.6,
+      "oldSummary": "2026.11.28-04.50.40 ARTPREVIEW heroesV2 summary fighters=5 mapped=2 v2=2",
+      "newSummary": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 summary fighters=5 mapped=5 v2=5",
+      "scene": "2026.11.28-04.58.57 BENCH scene fixture=S08BenchSarpedon-TabletopDraculaNumberedSisters.json board=9x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-0-sk1 art=1 profile=sarpedon-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "helperAssignments": {
+        "The Sisters 1": {
+          "fighter": "f-0-sk0",
+          "ownerSlug": "dracula",
+          "number": 1,
+          "visualTrace": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.57 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        },
+        "The Sisters 2": {
+          "fighter": "f-0-sk1",
+          "ownerSlug": "dracula",
+          "number": 2,
+          "visualTrace": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.57 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+            "2026.11.28-04.58.57 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        },
+        "The Sisters 3": {
+          "fighter": "f-0-sk2",
+          "ownerSlug": "dracula",
+          "number": 3,
+          "visualTrace": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+          "digitTrace": [
+            "2026.11.28-04.58.57 ARTPREVIEW basedigit fighter=f-0-sk2 n=3 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+          ]
+        }
+      },
+      "controls": {
+        "Dracula": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "InvisibleMan": "2026.11.28-04.58.57 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0"
+      },
+      "render": [
+        "2026.11.28-04.59.12 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+        "2026.11.28-04.59.20 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1"
+      ],
+      "shots": {
+        "K1": {
+          "file": "sarpedon-K1.jpg",
+          "sha256": "a9bc7e7b5e871d5212753793928e60c98c966c350324800e039fd904f3521b6c",
+          "nativeSha256": "2b85c01c97ec5b9db7575e2b22197ef1ece1711454333ae2779ba014b375c976"
+        },
+        "K2": {
+          "file": "sarpedon-K2.jpg",
+          "sha256": "8edaa369946e61d78e84a375cfde1f56fa3ebb9af1865c6aec17d46a722f6d41",
+          "nativeSha256": "4ef68e5ff990139001f42d957b5ca41ec7ab38f0e80fd6eec26c4f35e776d150"
+        }
+      }
+    }
+  }
+}
