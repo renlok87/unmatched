@@ -100,17 +100,15 @@ def import_one(key, rel):
         raise RuntimeError("Showcase material missing: " + material_path)
     for a in meshes:
         sm = unreal.load_asset(a)
-        if material:
-            slots = sm.get_editor_property("static_materials")
-            for slot in slots:
-                slot.set_editor_property("material_interface", material)
-            sm.set_editor_property("static_materials", slots)
         try:
             nanite = sm.get_editor_property("nanite_settings")
             nanite.set_editor_property("enabled", True)
             sm.set_editor_property("nanite_settings", nanite)
         except Exception as e:
             log("nanite set failed %s" % e)
+        if material:
+            for index in range(len(sm.get_editor_property("static_materials"))):
+                sm.set_material(index, material)
         b = sm.get_bounding_box()
         log("%s mesh=%s tris=%s bounds=%s..%s" % (key, a, sm.get_num_triangles(0), b.min, b.max))
         unreal.EditorAssetLibrary.save_asset(a)
