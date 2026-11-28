@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Two authenticated local online matches from the existing isolated Win64 Development package",
+  "candidate": "The Genie Idle A",
+  "boardMatches": 2,
+  "gameClients": 4,
+  "liveCaptures": 44,
+  "idleLoopSeconds": 2.5,
+  "productionInstallation": "pending",
+  "sound": "The private test clients were muted.",
+  "interpretation": "Both seats loaded the same clip in looping mode. The host made one legal maneuver. The destination stayed fixed while the Genie changed poses over more than two idle periods. The lamp and ring screen regions varied less than the animated upper body.",
+  "package": {
+    "benchReport": "docs/art-pipeline/animation-refs/tabletop-metal/genie-idle-a-boards/win64/run.json",
+    "benchReportSHA256": "42ab6bbd9ed591b3c1d1669367cc097c4ef1ec6a9739ef9047fb7dbec91e8c40",
+    "gameExeSHA256": "05e1b7a57ab81cebc1a27c908ce09c0f5085847fdcecde998727e72a7801c23c",
+    "clipSourceSHA256": "3099d35c9609abe3ea0755daec029f9965f5f8cc500a51893e6c7a1c751cdb86",
+    "clipIoStoreHash": "0xe282fc5a6a2047fed6d1dee0a31a071370d6ce54",
+    "containerSHA256": {
+      "global.ucas": "ae86912e5cc38e17852a9fbe02a2a9a034887cf32449f04dec5cb95d150810d7",
+      "global.utoc": "c40775141e8620170af4add279805c4099e588ca80424fb7dbead80973810a3f",
+      "Unmatched-Windows.pak": "94ae02bb2d0ced2ab83860c5eb19a9650140ee03886acfaada808bbafe1d69ba",
+      "Unmatched-Windows.ucas": "dc7c1893b28ed779290bd796ba83220edf1ff94c57c3fa0cdc573c51cbe8ce7c",
+      "Unmatched-Windows.utoc": "a4a640b556ebf6cd5a7a507ccd8c84211acd29f66b8dbbbbb41974e950bc2b06"
+    }
+  },
+  "boards": {
+    "Marmoreal": {
+      "board": "Marmoreal",
+      "boardId": "c121b47f8d6eb28daccb76d05",
+      "serverAtSpawn": {
+        "position": {
+          "x": 0,
+          "y": 2
+        },
+        "hp": 16,
+        "version": 1,
+        "phase": "ACTION_MANEUVER"
+      },
+      "serverAfterManeuver": {
+        "position": {
+          "x": 0,
+          "y": 1
+        },
+        "hp": 16,
+        "version": 3,
+        "phase": "ACTION_MANEUVER"
+      },
+      "serverAfterPlaybackSample": {
+        "position": {
+          "x": 0,
+          "y": 1
+        },
+        "hp": 16,
+        "version": 3,
+        "phase": "ACTION_MANEUVER"
+      },
+      "cleanup": {
+        "seat-2": 1,
+        "seat-1": 1,
+        "ownRoomStatus": "ABORTED"
+      },
+      "readback": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\runtime.json",
+      "readbackSHA256": "a72dced2167338915d8d6c458da61053c1854c591e797a9c68c67885b83494f2",
+      "seats": [
+        {
+          "seat": "seat-1",
+          "idle": "2026.11.28-14.15.29 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_TheGenie_Idle rate=1.00",
+          "metalMesh": "2026.11.28-14.15.29 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/RigImportProbe/TheGenie/TheGenie_body_Skeleton.TheGenie_body_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "move": "2026.11.28-14.15.44 MS-CUE move seq=3 fighter=f-0-hero order=0 of=1 kind=move steps=1 source=trail start=0 ms=280 snapped=0 path=M13>M07 speed=normal reduced=0",
+          "render": "2026.11.28-14.15.46 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "landed": "2026.11.28-14.15.46 SHOT fighter f-0-hero pos=(0,1) world=(-341,-132,0) screen=(531,403) projected=1 alive=1",
+          "preMoveFrames": {
+            "durationMs": 2903,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-1-00.png",
+                "sha256": "55f950ee8c810084be240330a91437ade64c9c3ee9e7848c1fbf558d326f56d2"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-1-01.png",
+                "sha256": "3044725409483b3842b02d06bea8fbb2a4de988266f30351bed2109975055657"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-1-02.png",
+                "sha256": "34b9a3ed8f08b40ca63e17e5acbdeb0e3c66f6df8d7d60027ab8e2c046c28848"
+              }
+            ]
+          },
+          "postMoveFrames": {
+            "durationMs": 8665,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-00.png",
+                "sha256": "4cf6a99c9eda078877de80dfc80727205a4de0e91350fb952ff35273a75e1690"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-01.png",
+                "sha256": "89f17069a0666b638179ee95d1f7eb7d3ab2be39b88dde2c53f6c907953438d1"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-02.png",
+                "sha256": "0e7304f7f593f34fd3d7c72dca4d824953f3ccfd5b273d420e4fdb83ad33bddc"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-03.png",
+                "sha256": "2ff3f37e4fba79249f7cf9e5e61a8fa699873ef494049984c8bd3fe745934a30"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-04.png",
+                "sha256": "0ff7aa5ceb14f68c23a034783718cd26cca3fa1c92544794fa8a27252f87078f"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-05.png",
+                "sha256": "a76311b93668d00cae0f1dfc720359d4dc3dcad97afac534cae9473d3114c457"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-06.png",
+                "sha256": "e0d0b69f95bea84ef9176b8f25929906cf8f692ab3231b7295f108da0426c58f"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-1\\idle-2-07.png",
+                "sha256": "9ed2bca2ad4323fb065d1487a3ecc348463382cd1e8a6e8a2e1f5044054f4645"
+              }
+            ]
+          },
+          "postMoveSpanSeconds": 8.214,
+          "fixedScreenRegions": {
+            "upper": [
+              501,
+              329,
+              550,
+              375
+            ],
+            "lamp": [
+              511,
+              384,
+              533,
+              398
+            ],
+            "rim": [
+              546,
+              390,
+              560,
+              408
+            ]
+          },
+          "pixelChange": {
+            "framePairZeroBased": [
+              6,
+              7
+            ],
+            "bodyMaxMeanAbsoluteRGBDelta": 12.6442,
+            "bodyPixelsAtLeast10RGBDelta": 970,
+            "lampMeanAbsoluteRGBDeltaForSameFrames": 1.0931,
+            "ringMeanAbsoluteRGBDeltaForSameFrames": 1.5767
+          }
+        },
+        {
+          "seat": "seat-2",
+          "idle": "2026.11.28-14.15.29 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_TheGenie_Idle rate=1.00",
+          "metalMesh": "2026.11.28-14.15.29 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/RigImportProbe/TheGenie/TheGenie_body_Skeleton.TheGenie_body_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "move": "2026.11.28-14.15.44 MS-CUE move seq=3 fighter=f-0-hero order=0 of=1 kind=move steps=1 source=trail start=0 ms=280 snapped=0 path=M13>M07 speed=normal reduced=0",
+          "render": "2026.11.28-14.15.46 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "landed": "2026.11.28-14.15.46 SHOT fighter f-0-hero pos=(0,1) world=(-341,-132,0) screen=(531,403) projected=1 alive=1",
+          "preMoveFrames": {
+            "durationMs": 2968,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-1-00.png",
+                "sha256": "7c061e17807efbd60924abd6e8b9a43e4af660fef1b8beba8cde74a51a2b7c71"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-1-01.png",
+                "sha256": "2aea2e6c2d82f7671497076c65636d23c7e301a5386d673a7ef1c4531764e0f4"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-1-02.png",
+                "sha256": "51d98a582f8db70858c44056fe5556ba811cc944f278a44a9a3a2b63b3873be4"
+              }
+            ]
+          },
+          "postMoveFrames": {
+            "durationMs": 8786,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-00.png",
+                "sha256": "20aaf68dc3f4766d77d3e42096ad3152f2237fc918dbe7c255e7bc4a0f016ea0"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-01.png",
+                "sha256": "015ed2f62eea291cf530837bef2049a536781f9892a6a24578a65a3ac429c39f"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-02.png",
+                "sha256": "cf51aea7148bd4a9bb41f39e97f788c837944a02b2817e8d5480bf172fe43f39"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-03.png",
+                "sha256": "bae13dcd929d329091a49bff14ccc7c9a852824417e5496d32753a33c15774fe"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-04.png",
+                "sha256": "412ad6f89b695e744dcc31f23d84366bb862b6e5e364114ac27dcd346ef39a80"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-05.png",
+                "sha256": "b53a0f38890c56546ff80bb5db4e64e9fd41824de4ba78f4d93f59e48b3b8c06"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-06.png",
+                "sha256": "8569d50ba0252155c355b6c76ede6c856577159d8c2c5bc3b28a06d5a8c4cce7"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-marmoreal\\seat-2\\idle-2-07.png",
+                "sha256": "293396154291a0d7f75b1185a73cdf2cad9a759bc6cc8cb2aab351a0b2fa8a45"
+              }
+            ]
+          },
+          "postMoveSpanSeconds": 8.255,
+          "fixedScreenRegions": {
+            "upper": [
+              501,
+              329,
+              550,
+              375
+            ],
+            "lamp": [
+              511,
+              384,
+              533,
+              398
+            ],
+            "rim": [
+              546,
+              390,
+              560,
+              408
+            ]
+          },
+          "pixelChange": {
+            "framePairZeroBased": [
+              3,
+              4
+            ],
+            "bodyMaxMeanAbsoluteRGBDelta": 13.0603,
+            "bodyPixelsAtLeast10RGBDelta": 979,
+            "lampMeanAbsoluteRGBDeltaForSameFrames": 1.3128,
+            "ringMeanAbsoluteRGBDeltaForSameFrames": 1.6243
+          }
+        }
+      ],
+      "reviewImage": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/genie-idle-a-boards/win64/marmoreal-genie-idle-live.jpg",
+        "sha256": "45e3bd52814403cb8c2cfe7ce40b63307424ac363f8a153fcb43df2accd053d0"
+      }
+    },
+    "Sarpedon": {
+      "board": "Sarpedon",
+      "boardId": "c7fa64a26c29a0835f2383e63",
+      "serverAtSpawn": {
+        "position": {
+          "x": 2,
+          "y": 2
+        },
+        "hp": 16,
+        "version": 1,
+        "phase": "ACTION_MANEUVER"
+      },
+      "serverAfterManeuver": {
+        "position": {
+          "x": 2,
+          "y": 1
+        },
+        "hp": 16,
+        "version": 3,
+        "phase": "ACTION_MANEUVER"
+      },
+      "serverAfterPlaybackSample": {
+        "position": {
+          "x": 2,
+          "y": 1
+        },
+        "hp": 16,
+        "version": 3,
+        "phase": "ACTION_MANEUVER"
+      },
+      "cleanup": {
+        "seat-2": 1,
+        "seat-1": 1,
+        "ownRoomStatus": "ABORTED"
+      },
+      "readback": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\runtime.json",
+      "readbackSHA256": "9ebb7f592a7826b4c751e998f625ecfd1526296db78e3ebc2fe13afb533fdccf",
+      "seats": [
+        {
+          "seat": "seat-1",
+          "idle": "2026.11.28-14.16.25 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_TheGenie_Idle rate=1.00",
+          "metalMesh": "2026.11.28-14.16.25 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/RigImportProbe/TheGenie/TheGenie_body_Skeleton.TheGenie_body_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "move": "2026.11.28-14.16.40 MS-CUE move seq=3 fighter=f-0-hero order=0 of=1 kind=move steps=1 source=trail start=0 ms=280 snapped=0 path=S20>S10 speed=normal reduced=0",
+          "render": "2026.11.28-14.16.42 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "landed": "2026.11.28-14.16.42 SHOT fighter f-0-hero pos=(2,1) world=(-220,-108,0) screen=(682,428) projected=1 alive=1",
+          "preMoveFrames": {
+            "durationMs": 3066,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-1-00.png",
+                "sha256": "6c6b2c8c5cd65d6be784e05000d74af1cdba4e7191915799053bbb3e2549ea37"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-1-01.png",
+                "sha256": "cf848dc3c1cddef91a1cddbdb40cb5dc946f009e55be7c486b880377ed49c9a7"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-1-02.png",
+                "sha256": "9a9135edcf9ae644ba679c38c8836d93ec5dabc7b72c69e861687ba1cedce414"
+              }
+            ]
+          },
+          "postMoveFrames": {
+            "durationMs": 8012,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-00.png",
+                "sha256": "8d9a0594b81e3fb56d8afc4ab176a576fe55964411d7683df23b0939760c4f54"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-01.png",
+                "sha256": "59a1ef3de87bffa6b89b9e0d5d5327a60ab5e495d734c49ce071288539f5c570"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-02.png",
+                "sha256": "f5b71902ba8f269c1518eeb5d8ced590f918ee1642b03aa35caceef9b61630f4"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-03.png",
+                "sha256": "44318d9ed9215d3e9b60212bcd89a5820aabece25896dd0dec78e343b8dbee8f"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-04.png",
+                "sha256": "b40ca4d083bb4b4d6d7499825a25e04987462d13a047989efe146b0cbed4e148"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-05.png",
+                "sha256": "3b8c8eb6880f33986a0c6638fa11cfe8c899d28de5cb978170044da99d044aad"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-06.png",
+                "sha256": "6705602b6e7e00cb918147608f60dbd03bf1498515df3633bbea0a6fac1fad9f"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-1\\idle-2-07.png",
+                "sha256": "357cb77dc2e944d337dbf575c495aa7f89125bd9e88ac00353c461607a4ef9ae"
+              }
+            ]
+          },
+          "postMoveSpanSeconds": 7.602,
+          "fixedScreenRegions": {
+            "upper": [
+              655,
+              352,
+              705,
+              400
+            ],
+            "lamp": [
+              663,
+              410,
+              690,
+              426
+            ],
+            "rim": [
+              709,
+              409,
+              720,
+              433
+            ]
+          },
+          "pixelChange": {
+            "framePairZeroBased": [
+              5,
+              6
+            ],
+            "bodyMaxMeanAbsoluteRGBDelta": 13.5808,
+            "bodyPixelsAtLeast10RGBDelta": 939,
+            "lampMeanAbsoluteRGBDeltaForSameFrames": 1.338,
+            "ringMeanAbsoluteRGBDeltaForSameFrames": 0.9116
+          }
+        },
+        {
+          "seat": "seat-2",
+          "idle": "2026.11.28-14.16.26 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_TheGenie_Idle rate=1.00",
+          "metalMesh": "2026.11.28-14.16.25 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/RigImportProbe/TheGenie/TheGenie_body_Skeleton.TheGenie_body_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "move": "2026.11.28-14.16.40 MS-CUE move seq=3 fighter=f-0-hero order=0 of=1 kind=move steps=1 source=trail start=0 ms=280 snapped=0 path=S20>S10 speed=normal reduced=0",
+          "render": "2026.11.28-14.16.42 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+          "landed": "2026.11.28-14.16.42 SHOT fighter f-0-hero pos=(2,1) world=(-220,-108,0) screen=(682,428) projected=1 alive=1",
+          "preMoveFrames": {
+            "durationMs": 3087,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-1-00.png",
+                "sha256": "f6d81d5966b0e9a4bdb5a80a34a7d78c841d4eb20a884bb0d5924c4144896250"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-1-01.png",
+                "sha256": "328dce8532bf8f0f2e6846af0952ae50fc2053692b9180726c436ca293b418c2"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-1-02.png",
+                "sha256": "9491298164c904f14e93aa9eb005b16ec377722e2e5851ced4e179e9af648e91"
+              }
+            ]
+          },
+          "postMoveFrames": {
+            "durationMs": 8053,
+            "images": [
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-00.png",
+                "sha256": "a7fd8609c258a166caf6e612a9291b5abfc79f433c75f8d61742930e98ffa6ea"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-01.png",
+                "sha256": "dc3cc7e81aea50ccbc5df68ebd7ff0d97a24e51bb077b9986cf4d2c2348fdcde"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-02.png",
+                "sha256": "343a348283dfd2c49f47beee49517761b7b01e69f94f81a80295f06b3171a2a0"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-03.png",
+                "sha256": "04b311926982ad6e70e57ec70d9e19180b2418602a864dbe14fc4b3809bd1d5c"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-04.png",
+                "sha256": "f3202f0305557934e8c678fbb8a2fa45d3ecef9b5ca162c6bb85e6237f625f3b"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-05.png",
+                "sha256": "0aa354cf3e2aea089ceddcb46ce31d7e682c56d55f66aad5d6e7ebd9bcbfe7d8"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-06.png",
+                "sha256": "c3a3e22c317900f1973c7b6811041afd3c4af622dc1ca30e33694677719d3669"
+              },
+              {
+                "png": "D:\\CodexScratch\\unmatched\\genie-idle-a-boards-20261128\\win64\\live-idle-sarpedon\\seat-2\\idle-2-07.png",
+                "sha256": "ea1b5ba3cfaa5ce742fc681bc900bfb0317efbe7c73f398640156d5a84fd1684"
+              }
+            ]
+          },
+          "postMoveSpanSeconds": 7.6,
+          "fixedScreenRegions": {
+            "upper": [
+              655,
+              352,
+              705,
+              400
+            ],
+            "lamp": [
+              663,
+              410,
+              690,
+              426
+            ],
+            "rim": [
+              709,
+              409,
+              720,
+              433
+            ]
+          },
+          "pixelChange": {
+            "framePairZeroBased": [
+              3,
+              4
+            ],
+            "bodyMaxMeanAbsoluteRGBDelta": 13.4364,
+            "bodyPixelsAtLeast10RGBDelta": 947,
+            "lampMeanAbsoluteRGBDeltaForSameFrames": 1.8086,
+            "ringMeanAbsoluteRGBDeltaForSameFrames": 0.9747
+          }
+        }
+      ],
+      "reviewImage": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/genie-idle-a-boards/win64/sarpedon-genie-idle-live.jpg",
+        "sha256": "08eadcf3d284e80a670b5423ddb701de688fe89bbd519705d1a1502179516d6d"
+      }
+    }
+  }
+}
