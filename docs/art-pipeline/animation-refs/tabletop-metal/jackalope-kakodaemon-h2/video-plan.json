@@ -1,0 +1,447 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "geometryRoots": {
+    "main": "Project checkout containing the reviewed FBX archives",
+    "metalWorktree": "."
+  },
+  "generation": {
+    "provider": "Google Gemini",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "pilotSettings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "notes": "Record the actual mode when submitting in the Gemini desktop app. Keep the run pending download until the original MP4 is available.",
+    "client": "Gemini desktop app"
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "one repaired satin silver mini and its painted team pedestal on a neutral studio background",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "pilotKeys": [
+      "Kakodaemon",
+      "TheJackalope"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement",
+      "smoke-to-deck detachment, hand/body/deck collision, buried antler or paw drift, footprint above 80% of the board-cell diameter"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ],
+    "reviewPacketScript": "tools/art/prepare_tabletop_motion_review.py",
+    "reviewPacketSchema": "unmatched.tabletop-motion-review-packet/1",
+    "packetLabels": [
+      "X",
+      "Y",
+      "retake"
+    ]
+  },
+  "candidateRegistry": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+  "registryCommit": "253423614657ebee977d4c2a16580fcd19667e0e",
+  "counts": {
+    "figures": 2,
+    "gamePrimary": 0,
+    "gameVariants": 0,
+    "owners": 2,
+    "clips": 8,
+    "candidateVideos": 16,
+    "pilotVideos": 16,
+    "existingFullRig": 0,
+    "rigRequired": 0
+  },
+  "figures": [
+    {
+      "key": "Kakodaemon",
+      "assetId": "ASSET-KAKODAEMON-001",
+      "ownerHeroSlug": "pandora",
+      "fighterName": "Kakodaemon",
+      "displayName": "Kakodaemon",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Kakodaemon/TabletopMetal/Meshes/SK_Kakodaemon_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Kakodaemon/TabletopMetal/Meshes/SM_Kakodaemon_TabletopMetal_Base",
+        "scale": 1.6,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/marmoreal/K2-Kakodaemon-f-1-sk0.png",
+        "lookCheckK2Stage": "board_verified_repaired_h2_neutral_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Kakodaemon",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-seam-repair/export/SK_Kakodaemon_TabletopMetal.fbx",
+            "sha256": "c099d133cf26084488e9a00ce9c5d351b4251562d1c7d4a9ce6a7b71de8e7afe"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/SM_Kakodaemon_TabletopMetal_Base.fbx",
+            "sha256": "df2729809e26547fbde1339b54b77955aa2bc7076ff85b5840e75664665d1e51"
+          }
+        }
+      },
+      "input": {
+        "image": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/inputs/Kakodaemon/metal-still.png",
+        "sideCheck": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/inputs/Kakodaemon/side.png",
+        "sha256": "4066132c20e7d397184c07017b87cd30a28273ca6cbbd528467ab3d4f17a6f16",
+        "status": "ready",
+        "historicalManifest": null,
+        "teamLook": "P2",
+        "appearanceAnchors": "Keep the same solid lower smoke column, compact torso, head with two curved horns, two independently sculpted arms and blue segmented round pedestal.",
+        "geminiConstraints": "Keep the underside of the smoke column attached to the same area of the plinth and hold the root still. Preserve the blue segmented band. The cast smoke keeps its shape. Keep both hands clear of the smoke column, body and pedestal.",
+        "landscapeSha256": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800"
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Риг из 10 костей. Закрепить root и низ smoke. Сохранить 243 опорные вершины, не пересекать корпус и опору руками. Игровой масштаб ×1,60. Проверить каждую скиненную позу в радиусе 33,60 UU. Диагностические пробы не входят в игровой набор.",
+        "rigDonor": {
+          "scope": "board_verified_repaired_h2_neutral_preview",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-seam-repair/export/SK_Kakodaemon_TabletopMetal.fbx",
+            "sha256": "c099d133cf26084488e9a00ce9c5d351b4251562d1c7d4a9ce6a7b71de8e7afe"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/SM_Kakodaemon_TabletopMetal_Base.fbx",
+            "sha256": "df2729809e26547fbde1339b54b77955aa2bc7076ff85b5840e75664665d1e51"
+          },
+          "scale": 1.6,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/ue-import-readback.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "Kakodaemon-H2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Kakodaemon-H2-Idle-A",
+              "letter": "A",
+              "direction": "Show one restrained breath in the upper trunk. Both shoulders rise a little as a heavy silver casting, the head follows and both arms ease back to their initial position",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/A/run.json"
+            },
+            {
+              "id": "Kakodaemon-H2-Idle-B",
+              "letter": "B",
+              "direction": "Show one small alert head turn, followed by a brief lift through one shoulder and a slight bend of its elbow. The opposite arm stays close to its initial position",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "Kakodaemon-H2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "Kakodaemon-H2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Draw back the nearer elbow, then give one compact forward-and-downward claw strike led by that arm. Keep the far arm near the body and recover smoothly from the single impact",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/A/run.json"
+            },
+            {
+              "id": "Kakodaemon-H2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Give one short horizontal backhand swipe across the open space in front of the torso, then retract along the clear path. Keep the idle hand back and preserve clearance between the hands",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "Kakodaemon-H2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Kakodaemon-H2-HitReact-A",
+              "letter": "A",
+              "direction": "Make a quick backward flinch through the head and upper trunk. The elbows draw inward a little as the shoulders recoil, followed by a controlled recovery",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/A/run.json"
+            },
+            {
+              "id": "Kakodaemon-H2-HitReact-B",
+              "letter": "B",
+              "direction": "Let the near shoulder absorb one sideways impact, followed by a small lagged head turn away from the hit. The arms keep their shape and settle back without striking",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "Kakodaemon-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Kakodaemon-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Lower the head and fold the shoulders forward into one compact stable bow. Both hands sink to a low position beside the trunk with visible gaps around them",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/A/run.json"
+            },
+            {
+              "id": "Kakodaemon-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Let one shoulder sag slightly before the head dips and the other arm follows. Finish in a restrained asymmetric slump above the fixed smoke column with both hands clear of it",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    },
+    {
+      "key": "TheJackalope",
+      "assetId": "ASSET-THE-JACKALOPE-001",
+      "ownerHeroSlug": "bigfoot",
+      "fighterName": "The Jackalope",
+      "displayName": "The Jackalope",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SK_TheJackalope_TabletopMetal",
+        "base": "/Game/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SM_TheJackalope_TabletopMetal_Base",
+        "scale": 1.6,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/marmoreal/K2-TheJackalope-f-0-sk0.png",
+        "lookCheckK2Stage": "board_verified_repaired_h2_neutral_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "TheJackalope",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
+            "sha256": "6fbd7de74e340d8c95201e7d50ab267b6af3a9cc7320fd115c685fb421c7b443"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx",
+            "sha256": "fe2c651360c4bf7256c8f3300caebb03438754a61c32ebbfcfe9e5bbd16ad85b"
+          }
+        }
+      },
+      "input": {
+        "image": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/inputs/TheJackalope/metal-still.png",
+        "sideCheck": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/inputs/TheJackalope/side.png",
+        "sha256": "5f1dd96b05011ee0908192dc79db417ed0e3f487ad1c5ffd9e2c3e111fa19672",
+        "status": "ready",
+        "historicalManifest": null,
+        "teamLook": "P1",
+        "appearanceAnchors": "Keep the same two antlers, long ears, compact hare body, four distinct paws, tail and gold-banded round pedestal.",
+        "geminiConstraints": "Keep the root and both hind paws fixed in their original locations. Preserve the gold band and the distance between the antlers and ears. Keep the silhouette, tail and all four toes inside the original footprint. A forepaw that lifts returns to its exact original contact.",
+        "landscapeSha256": "fbc3b1c2ec2a16299cd099a886ec647d784b02a22ff1ec3f8242ffec035a4bd9"
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Риг из 18 костей. Сохранить четыре отдельные опоры. При подъёме одной передней лапы зафиксировать остальные три. Проверить зазоры рогов, ушей, груди, лап и хвоста. Игровой масштаб ×1,60. Проверить каждую скиненную позу в радиусе 33,60 UU. Диагностические пробы не входят в игровой набор.",
+        "rigDonor": {
+          "scope": "board_verified_repaired_h2_neutral_preview",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
+            "sha256": "6fbd7de74e340d8c95201e7d50ab267b6af3a9cc7320fd115c685fb421c7b443"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx",
+            "sha256": "fe2c651360c4bf7256c8f3300caebb03438754a61c32ebbfcfe9e5bbd16ad85b"
+          },
+          "scale": 1.6,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/ue-import-readback.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "TheJackalope-H2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJackalope-H2-Idle-A",
+              "letter": "A",
+              "direction": "Show one subtle breath in the chest and a small lift of the muzzle, with the antlers and ears carried by the head as a rigid silhouette. Keep all four paws planted",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/A/run.json"
+            },
+            {
+              "id": "TheJackalope-H2-Idle-B",
+              "letter": "B",
+              "direction": "Give one brief alert head cant and a very small shoulder weight shift, then relax back through the same path. Keep all four paws planted and the tail close to its rest shape",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJackalope-H2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "TheJackalope-H2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Coil the shoulders a little, then make one short forward muzzle feint with all four paws planted. Check the motion before the antlers approach the edge of the plinth, then pull the head back",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/A/run.json"
+            },
+            {
+              "id": "TheJackalope-H2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Make one quick, short swipe with the nearer front paw while the other three paws hold their contacts. Recover the paw to its original spot, with the antlers and chest clear of the pedestal",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJackalope-H2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJackalope-H2-HitReact-A",
+              "letter": "A",
+              "direction": "Make one sharp backward recoil in the chest and muzzle, with bent legs absorbing the recoil. Keep all four paws fixed and recover through the original silhouette",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/A/run.json"
+            },
+            {
+              "id": "TheJackalope-H2-HitReact-B",
+              "letter": "B",
+              "direction": "Dip the near shoulder once and turn the head a little away from the impact. The opposite shoulder and body follow with a slight delay. Keep four planted paws and maintain visible clearance under the antlers",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJackalope-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJackalope-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Lower the chest into a small crouch before letting the head dip. Keep all four paw contacts and the antlers, muzzle and tail clear of the pedestal in the final pose",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/A/run.json"
+            },
+            {
+              "id": "TheJackalope-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Sink the hindquarters slightly first, then lower the shoulders and muzzle. Finish in a compact stable crouch with four planted paws. The belly remains above the deck",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    }
+  ],
+  "timingSource": "Длины S08HeroesV2::ExpectedClipSeconds. Idle пока оставлен на штатной длине нейтрального клипа 1 с. Ролик Gemini 10 с задаёт характер движения."
+}

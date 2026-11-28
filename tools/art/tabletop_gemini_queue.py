@@ -30,7 +30,15 @@ plan = json.loads(opts.plan.read_text(encoding="utf-8"))
 progress_name = "gemini-progress.json" if opts.plan.name == "video-plan.json" else f"{opts.plan.stem}-gemini-progress.json"
 catalog = {fig["key"]: fig for fig in plan["figures"]}
 pilot = plan["comparison"]["pilotKeys"]
-settings = plan["generation"]["pilotSettings"]
+generation = plan["generation"]
+settings = generation["pilotSettings"]
+client = generation.get("client")
+queue_origin = {
+    "provider": generation.get("provider", "Google Gemini"),
+    "browser": generation.get("browser", None if client else "Google Chrome"),
+}
+if client:
+    queue_origin["client"] = client
 figures = [catalog[key] for key in pilot] + [fig for fig in plan["figures"] if fig["key"] not in pilot]
 items = [(fig, clip, variant) for fig in figures for clip in fig["clips"] for variant in clip["variants"]]
 now = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -118,7 +126,7 @@ def prepare_variant(fig, clip, variant, image, image_hash):
 
     data = {
         "id": variant["id"], "clip": clip["id"], "variant": variant["letter"], "status": "prepared",
-        "provider": "Google Gemini", "browser": "Google Chrome", "preparedAt": now,
+        **queue_origin, "preparedAt": now,
         "input": {"path": image.as_posix(), "sha256": image_hash, "profileCheck": fig["input"]["sideCheck"]},
         "settings": settings,
         "prompt": make_prompt(fig, clip, variant),
@@ -148,7 +156,7 @@ def refresh():
     blocked = [(v["id"], read(Path(v["meta"])).get("blocker"))
                for f,c,v in items if status_by_id.get(v["id"]) == "blocked"]
     progress = {
-        "provider": "Google Gemini", "browser": "Google Chrome",
+        **queue_origin,
         "updatedAt": now, "pilotOrder": pilot, "preparedInputs": prepared_inputs,
         "verifiedVariants": sum(s["status"] == "verified" for s in states),
         "verifiedPairs": len(complete), "lastCompletePair": max(complete, key=lambda x: x[1])[0] if complete else None,
