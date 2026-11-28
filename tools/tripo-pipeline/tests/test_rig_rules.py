@@ -208,6 +208,22 @@ class VerdictTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rr.facing_yaw_deg([(0, 0, 1)], [(0, 0, 0)])
 
+    def test_facing_joint_selection(self):
+        arm_pair = ("arm_upper.L", "arm_upper.R")
+        self.assertEqual(rr.facing_joint_names({}, set(arm_pair)), ([arm_pair[0]], [arm_pair[1]], []))
+        quadruped = {"facing_joint_pairs": [
+            ["fore_upper.L", "fore_upper.R"],
+            ["hind_upper.L", "hind_upper.R"],
+        ]}
+        expected_left = ["fore_upper.L", "hind_upper.L"]
+        expected_right = ["fore_upper.R", "hind_upper.R"]
+        bones = set(expected_left + expected_right + list(arm_pair))
+        self.assertEqual(rr.facing_joint_names(quadruped, bones), (expected_left, expected_right, []))
+        self.assertEqual(rr.facing_joint_names(quadruped, bones - {"hind_upper.R"}),
+                         (expected_left, expected_right, ["hind_upper.R"]))
+        with self.assertRaises(ValueError):
+            rr.facing_joint_names({"facing_joint_pairs": []}, bones)
+
     def test_yaw_delta_wraps(self):
         self.assertAlmostEqual(rr.yaw_delta_deg(179.0, -179.0), -2.0)
         self.assertAlmostEqual(rr.yaw_delta_deg(-179.0, 179.0), 2.0)

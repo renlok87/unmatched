@@ -1,0 +1,343 @@
+{
+  "schema": "unmatched.tabletop-creature-export-probe/1",
+  "productionEligible": false,
+  "blender": "5.2.2 LTS",
+  "profile": "UM_FBX_v1",
+  "cellRadiusUU": 42.0,
+  "footprintRadiusUU": 33.6,
+  "cases": [
+    {
+      "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+      "character": "Wolf",
+      "source": {
+        "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/SK_Wolf_1bRigProbe.fbx",
+        "sha256": "c8374460517837adf2ff677b4dd014509e383b1b5430835f46ae8857fa80235e"
+      },
+      "output": {
+        "file": "local/SK_Wolf_DraftExportProbe.fbx",
+        "sha256": "6bf0d756623095b1a0be4f4bb4556c4fa70366c8ad3892e4f6ff1656ca9d89a1"
+      },
+      "sourceRadius": 48.86628292949191,
+      "rootLoweredUU": 3.028535412762096,
+      "sourceCoordinateToCentimetres": 0.6875702014920854,
+      "readback": {
+        "meshes": [
+          [
+            11577,
+            23126
+          ],
+          [
+            202579,
+            405154
+          ]
+        ],
+        "unweighted": 0,
+        "maximumInfluences": 4,
+        "weightError": 4.470348358154297e-08,
+        "radiusUU": 33.59900113615523,
+        "heightUU": 67.26853785269851,
+        "extentErrorUU": 4.83989640542859e-06,
+        "rootErrorUU": 0.0
+      }
+    },
+    {
+      "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+      "character": "TheJackalope",
+      "source": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-rig-probe/SK_TheJackalope_1bRigProbe.fbx",
+        "sha256": "4d895e6f63cfd099890ca1f47f722a43997a345c9cc0dd6b209d5b55d99863fb"
+      },
+      "output": {
+        "file": "local/SK_TheJackalope_DraftExportProbe.fbx",
+        "sha256": "534340b9b6a01bbe97acf863460a8a844d9f2bbe52d40fe59e6499f8567561bb"
+      },
+      "sourceRadius": 37.324002361911056,
+      "rootLoweredUU": 8.41755575610563,
+      "sourceCoordinateToCentimetres": 0.900198206885969,
+      "readback": {
+        "meshes": [
+          [
+            30296,
+            60592
+          ],
+          [
+            188802,
+            377592
+          ]
+        ],
+        "unweighted": 0,
+        "maximumInfluences": 4,
+        "weightError": 4.563480615615845e-08,
+        "radiusUU": 33.59899744330835,
+        "heightUU": 94.35960300746186,
+        "extentErrorUU": 1.7786237975769836e-06,
+        "rootErrorUU": 1.4265713017677495e-10
+      }
+    },
+    {
+      "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+      "character": "Kakodaemon",
+      "source": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+        "sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45"
+      },
+      "output": {
+        "file": "local/SK_Kakodaemon_DraftExportProbe.fbx",
+        "sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab"
+      },
+      "sourceRadius": 0.3573211001408384,
+      "rootLoweredUU": -8.984029188220345e-06,
+      "sourceCoordinateToCentimetres": 94.03027133510149,
+      "readback": {
+        "meshes": [
+          [
+            944665,
+            1889326
+          ]
+        ],
+        "unweighted": 0,
+        "maximumInfluences": 4,
+        "weightError": 0.0,
+        "radiusUU": 33.59903633932077,
+        "heightUU": 94.03025619143146,
+        "extentErrorUU": 0.00044378043542660873,
+        "rootErrorUU": 8.881784084814881e-16
+      }
+    }
+  ],
+  "validator": {
+    "tool": "tools/tripo-pipeline/anim/validate_clip.py",
+    "kind": "skeletal-mesh",
+    "candidateContract": "candidate-contract.json",
+    "results": {
+      "Wolf": {
+        "sourceSha256": "6bf0d756623095b1a0be4f4bb4556c4fa70366c8ad3892e4f6ff1656ca9d89a1",
+        "contractRevision": "tabletop-creature-export-probe-2026-11-28",
+        "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Quadruped"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": -0.0
+          }
+        ]
+      },
+      "TheJackalope": {
+        "sourceSha256": "534340b9b6a01bbe97acf863460a8a844d9f2bbe52d40fe59e6499f8567561bb",
+        "contractRevision": "tabletop-creature-export-probe-2026-11-28",
+        "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Quadruped"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": -0.0
+          }
+        ]
+      },
+      "Kakodaemon": {
+        "sourceSha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab",
+        "contractRevision": "tabletop-creature-export-probe-2026-11-28",
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 9.683,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 9.683
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ]
+      },
+      "Wolf-unrotated-source": {
+        "sourceSha256": "c8374460517837adf2ff677b4dd014509e383b1b5430835f46ae8857fa80235e",
+        "contractRevision": "tabletop-creature-export-probe-2026-11-28",
+        "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "fail",
+            "value": "Wolf18",
+            "expected": "SKEL_UM_Quadruped"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "fail",
+            "facing_yaw_deg": -90.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -90.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "warn",
+            "root_x_axis_yaw_deg": 0.0,
+            "expected": 90,
+            "delta_deg": -90.0
+          }
+        ]
+      },
+      "Wolf-as-anchored-spirit": {
+        "sourceSha256": "41db0a4f483b9e81080342f2d44f5c980ef9f28d068ebd78c4a6c3fd0be5217c",
+        "contractRevision": "tabletop-creature-export-probe-2026-11-28",
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "fail",
+            "value": "SKEL_UM_Quadruped",
+            "expected": "Armature"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "fail",
+            "missing": [
+              "arm_lower.L",
+              "arm_lower.R",
+              "arm_upper.L",
+              "arm_upper.R",
+              "hand.L",
+              "hand.R",
+              "smoke",
+              "spine"
+            ],
+            "extra": [
+              "chest",
+              "fore_lower.L",
+              "fore_lower.R",
+              "fore_paw.L",
+              "fore_paw.R",
+              "fore_upper.L",
+              "fore_upper.R",
+              "hind_lower.L",
+              "hind_lower.R",
+              "hind_paw.L",
+              "hind_paw.R",
+              "hind_upper.L",
+              "hind_upper.R",
+              "neck",
+              "pelvis",
+              "tail"
+            ],
+            "parent_mismatch": [
+              "head"
+            ]
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "fail",
+            "note": "\u043d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0441\u0443\u0441\u0442\u0430\u0432\u043e\u0432 \u0434\u043b\u044f \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f",
+            "missing_bones": [
+              "arm_upper.L",
+              "arm_upper.R"
+            ]
+          }
+        ]
+      },
+      "Merlin-default-contract": {
+        "sourceSha256": "2976f79001d8eccd6e13226266e24bb63d03556f678e3ed71788e2ad1df96e12",
+        "contractRevision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "checks": [
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -7.441,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -7.441
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

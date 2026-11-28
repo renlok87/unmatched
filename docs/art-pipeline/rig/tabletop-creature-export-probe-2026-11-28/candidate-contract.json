@@ -1,0 +1,178 @@
+{
+  "schema": "unmatched.rig-contract/2",
+  "revision": "tabletop-creature-export-probe-2026-11-28",
+  "status": "technical proposal, draft references only",
+  "production_eligible": false,
+  "skeletons": {
+    "UM_TABLETOP_QUADRUPED_18_DRAFT_v1": {
+      "strict_bones": true,
+      "armature_object": {
+        "name": "SKEL_UM_Quadruped"
+      },
+      "bones": [
+        {
+          "name": "root",
+          "parent": null
+        },
+        {
+          "name": "pelvis",
+          "parent": "root"
+        },
+        {
+          "name": "chest",
+          "parent": "pelvis"
+        },
+        {
+          "name": "neck",
+          "parent": "chest"
+        },
+        {
+          "name": "head",
+          "parent": "neck"
+        },
+        {
+          "name": "tail",
+          "parent": "pelvis"
+        },
+        {
+          "name": "fore_upper.L",
+          "parent": "chest"
+        },
+        {
+          "name": "fore_lower.L",
+          "parent": "fore_upper.L"
+        },
+        {
+          "name": "fore_paw.L",
+          "parent": "fore_lower.L"
+        },
+        {
+          "name": "hind_upper.L",
+          "parent": "pelvis"
+        },
+        {
+          "name": "hind_lower.L",
+          "parent": "hind_upper.L"
+        },
+        {
+          "name": "hind_paw.L",
+          "parent": "hind_lower.L"
+        },
+        {
+          "name": "fore_upper.R",
+          "parent": "chest"
+        },
+        {
+          "name": "fore_lower.R",
+          "parent": "fore_upper.R"
+        },
+        {
+          "name": "fore_paw.R",
+          "parent": "fore_lower.R"
+        },
+        {
+          "name": "hind_upper.R",
+          "parent": "pelvis"
+        },
+        {
+          "name": "hind_lower.R",
+          "parent": "hind_upper.R"
+        },
+        {
+          "name": "hind_paw.R",
+          "parent": "hind_lower.R"
+        }
+      ],
+      "characters": {
+        "Wolf": {
+          "asset_id": "ASSET-WOLF-001",
+          "weapon_bone": null
+        },
+        "TheJackalope": {
+          "asset_id": "ASSET-THE-JACKALOPE-001",
+          "weapon_bone": null
+        }
+      },
+      "ref_pose": {
+        "expected_facing_yaw_deg": 0,
+        "facing_tolerance_deg": 10,
+        "root_bone_x_axis_yaw_deg": 90,
+        "facing_joint_pairs": [
+          [
+            "fore_upper.L",
+            "fore_upper.R"
+          ],
+          [
+            "hind_upper.L",
+            "hind_upper.R"
+          ]
+        ]
+      }
+    },
+    "UM_ANCHORED_SPIRIT_10_v1": {
+      "strict_bones": true,
+      "armature_object": {
+        "name": "Armature"
+      },
+      "bones": [
+        {
+          "name": "root",
+          "parent": null
+        },
+        {
+          "name": "smoke",
+          "parent": "root"
+        },
+        {
+          "name": "spine",
+          "parent": "smoke"
+        },
+        {
+          "name": "head",
+          "parent": "spine"
+        },
+        {
+          "name": "arm_upper.R",
+          "parent": "spine"
+        },
+        {
+          "name": "arm_lower.R",
+          "parent": "arm_upper.R"
+        },
+        {
+          "name": "hand.R",
+          "parent": "arm_lower.R"
+        },
+        {
+          "name": "arm_upper.L",
+          "parent": "spine"
+        },
+        {
+          "name": "arm_lower.L",
+          "parent": "arm_upper.L"
+        },
+        {
+          "name": "hand.L",
+          "parent": "arm_lower.L"
+        }
+      ],
+      "characters": {
+        "Kakodaemon": {
+          "asset_id": "ASSET-KAKODAEMON-001",
+          "weapon_bone": null
+        }
+      },
+      "ref_pose": {
+        "expected_facing_yaw_deg": 0,
+        "facing_tolerance_deg": 10,
+        "root_bone_x_axis_yaw_deg": 90,
+        "facing_joint_pairs": [
+          [
+            "arm_upper.L",
+            "arm_upper.R"
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -63,10 +63,6 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 import rig_rules  # noqa: E402  (чистый Python, рядом со скриптом)
 
-LEFT_JOINTS = ("arm_upper.L", "leg_upper.L")
-RIGHT_JOINTS = ("arm_upper.R", "leg_upper.R")
-
-
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if not argv:
@@ -189,15 +185,18 @@ def main():
     # --- ref-поза: направление лица и ось root -----------------------------------
     ref_pose = skel.get("ref_pose")
     mw0 = arm.matrix_world
-    left = [tuple(mw0 @ arm.data.bones[n].head_local) for n in LEFT_JOINTS if n in arm.data.bones]
-    right = [tuple(mw0 @ arm.data.bones[n].head_local) for n in RIGHT_JOINTS if n in arm.data.bones]
+    left, right, missing_pairs = rig_rules.facing_joint_names(ref_pose or {}, names)
     if ref_pose is None:
         check(report, "ref_pose_facing", "info", note="в скелете нет ref_pose (контракт v1)")
+    elif missing_pairs:
+        check(report, "ref_pose_facing", "info" if external else "fail",
+              note="не хватает суставов для измерения направления", missing_bones=missing_pairs)
     elif not left or not right:
         check(report, "ref_pose_facing", "info" if external else "fail",
               note="нет пар суставов .L/.R для направления", left=len(left), right=len(right))
     else:
-        yaw = rig_rules.facing_yaw_deg(left, right)
+        vectors = {name: tuple(mw0 @ arm.data.bones[name].head_local) for name in (*left, *right)}
+        yaw = rig_rules.facing_yaw_deg([vectors[name] for name in left], [vectors[name] for name in right])
         verdict(report, "ref_pose_facing", rig_rules.facing_verdict(yaw, ref_pose, external))
         if "root" in arm.data.bones:
             x_axis = tuple((mw0.to_3x3() @ arm.data.bones["root"].matrix_local.to_3x3()).col[0])
