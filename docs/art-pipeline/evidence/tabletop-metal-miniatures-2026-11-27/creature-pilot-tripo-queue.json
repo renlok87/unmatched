@@ -62,7 +62,7 @@
           "report": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/reports/repair-readback.json",
           "orthos": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho-framing.json",
           "next_cycle": "r2",
-          "sheet_status": "automated_rework_required",
+          "sheet_status": "front_generation_limit_reached",
           "sheet": "art/imagegen/concept-wolf-codex-r2/sheet-wolf.png",
           "checks_report": "art/imagegen/concept-wolf-codex-r2/checks-report.json",
           "checks": {
@@ -83,8 +83,22 @@
               1086,
               1448
             ],
-            "front_attempts_used": 3,
-            "front_attempts_remaining_across_runs": 1
+            "front_attempts_used": 4,
+            "front_attempts_remaining_across_runs": 0,
+            "alternate_front_g4": {
+              "native": [
+                1086,
+                1448
+              ],
+              "check_report": "art/imagegen/concept-wolf-codex-r2/checks/combination-front-g4/checks-report.json",
+              "height_spread_pct": 9.282,
+              "base_bottom_spread_pct": 4.075,
+              "checks": {
+                "PASS": 35,
+                "WARN": 0,
+                "FAIL": 2
+              }
+            }
           }
         }
       }

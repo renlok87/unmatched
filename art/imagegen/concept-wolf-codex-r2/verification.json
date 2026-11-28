@@ -2,7 +2,7 @@
   "assetId": "ASSET-WOLF-001",
   "stage": "1c",
   "cycle": "r2",
-  "status": "automated_checks_require_rework",
+  "status": "front_generation_limit_reached_with_failed_gate",
   "side_view": "left",
   "design_front": {
     "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
@@ -33,7 +33,7 @@
     },
     "productionEligible": false,
     "cumulative_attempts": {
-      "front": 3,
+      "front": 4,
       "side": 3,
       "back": 2
     },
@@ -47,8 +47,22 @@
         1086,
         1448
       ],
-      "front_attempts_used": 3,
-      "front_attempts_remaining_across_runs": 1
+      "front_attempts_used": 4,
+      "front_attempts_remaining_across_runs": 0,
+      "alternate_front_g4": {
+        "native": [
+          1086,
+          1448
+        ],
+        "check_report": "art/imagegen/concept-wolf-codex-r2/checks/combination-front-g4/checks-report.json",
+        "height_spread_pct": 9.282,
+        "base_bottom_spread_pct": 4.075,
+        "checks": {
+          "PASS": 35,
+          "WARN": 0,
+          "FAIL": 2
+        }
+      }
     }
   },
   "limit_reached": [
