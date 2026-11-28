@@ -4,21 +4,23 @@
   "requiredSubfigures": 2,
   "requiredPedestals": 1,
   "front": {
-    "path": "art/imagegen/concept-rosencrantz-pair-codex/design/rosencrantz-pair-front.png",
-    "sha256": "204219d7471c689319e733e649d79ab6a50c5686ddbda9a4cecc5d0aa0257cf4"
+    "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/rosencrantz-pair-front.png",
+    "sha256": "502b5e8c46b75da8720ba980c367f4a88bad5245aa73a8f6c9779c503b737916"
   },
   "checks": {
-    "path": "art/imagegen/concept-rosencrantz-pair-codex/design/checks-report.json",
-    "PASS": 12,
-    "WARN": 1,
+    "path": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/checks-report.json",
+    "PASS": 13,
+    "WARN": 0,
     "FAIL": 0
   },
   "stage": "1a",
   "status": "ожидает приёмки",
-  "acceptorPrompt": "art/imagegen/concept-rosencrantz-pair-codex/design/acceptor-prompt.md",
+  "acceptorPrompt": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-g2/acceptor-prompt.md",
   "observations": [
-    "Оба придворных в одном кадре на общей подставке. У Rosencrantz перо и кинжал справа, у Guildenstern печать и сложенная депеша слева.",
-    "Верх пера на 3,315% кадра при ориентире 4%. Перо видимо целиком.",
-    "При оценке геометрии проверьте зазор между внутренними рукавами и кистями и контакт всех четырёх ног с общей подставкой."
-  ]
+    "Анфас G2 сохраняет двух разных персонажей, четыре видимые подошвы и одну общую подставку.",
+    "Силуэт G2 по горизонтали укладывается в проекцию подставки. У G3 вынос вправо составляет 31 px.",
+    "На G2 кинжал и депеша читаются, их проекции местами накладываются на одежду. Просветы, четыре опоры и предельный радиус требуют ортопроекций черновика."
+  ],
+  "frontalSpanComparison": "art/imagegen/concept-rosencrantz-pair-codex/checks/front-span-comparison.json",
+  "cumulativeFrontAttempts": 3
 }

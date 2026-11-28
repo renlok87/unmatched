@@ -184,6 +184,12 @@
         "geometry_report": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/reports/geometry.json",
         "rig_report": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/rig-probe.json",
         "manifest": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/manifest-sha256.json",
+        "motion_readback": "docs/art-pipeline/rig/jackalope-draft-envelope/motion-readback.json",
+        "clearance_readback": "docs/art-pipeline/rig/jackalope-draft-envelope/clearance-readback.json",
+        "verified_motion_fbx": {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/SK_TheJackalope_1bInCellProbe.fbx",
+          "sha256": "9400cc7f53db1da18e0848fefc45973b904ca1d26c1d6273e9f2088979ed020f"
+        },
         "credits_spent": 0,
         "production_eligible": false
       }
@@ -241,7 +247,9 @@
             "sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45"
           },
           "production_eligible": false,
-          "limitation": "Static pose gating passed. Production rig contract and final animated clip board footprint remain pending."
+          "limitation": "The corrected draft poses pass the sampled footprint and non-adjacent surface checks. Production rig contract and final animated clip board footprint remain pending.",
+          "motion_readback": "docs/art-pipeline/rig/kakodaemon-draft-envelope/report-corrected.json",
+          "clearance_readback": "docs/art-pipeline/rig/kakodaemon-draft-envelope/surface-clearance.json"
         },
         "production_gate": "rig_contract_v3_pending"
       }
