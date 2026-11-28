@@ -886,6 +886,41 @@ bool FS09ResultScreenSummaryTest::RunTest(const FString&) {
     TestEqual("no endedAt yet: duration unknown", S.DurationSec, -1);
     TestEqual("stats without duration", S.StatsLine(), FString::Printf(TEXT("Turn %d"), Kill.TurnCount));
   }
+  {
+    FS08Snapshot SistersWin = Kill;
+    const TArray<TSharedPtr<FJsonValue>>* Fighters = nullptr;
+    if (!SistersWin.Fighters->TryGetArray(Fighters) || !Fighters) {
+      AddError(TEXT("result fixture fighters missing"));
+      return false;
+    }
+    TArray<TSharedPtr<FJsonValue>> Cast;
+    for (const TSharedPtr<FJsonValue>& Value : *Fighters) {
+      if (Value->AsObject()->GetStringField(TEXT("ownerId")) != First) Cast.Add(Value);
+    }
+    const int32 Health[] = {0, 4, 2};
+    for (int32 Index = 0; Index < UE_ARRAY_COUNT(Health); ++Index) {
+      const TSharedRef<FJsonObject> Sister = MakeShared<FJsonObject>();
+      Sister->SetStringField(TEXT("ownerId"), First);
+      Sister->SetStringField(TEXT("id"), FString::Printf(TEXT("sister-%d"), Index + 1));
+      Sister->SetStringField(TEXT("heroSlug"), TEXT("the-wayward-sisters"));
+      Sister->SetStringField(TEXT("name"), FString::Printf(TEXT("Wayward Sister %d"), Index + 1));
+      Sister->SetStringField(TEXT("type"), TEXT("HERO"));
+      Sister->SetNumberField(TEXT("health"), Health[Index]);
+      Sister->SetNumberField(TEXT("maxHealth"), 6);
+      Sister->SetBoolField(TEXT("isDefeated"), Health[Index] == 0);
+      Cast.Add(MakeShared<FJsonValueObject>(Sister));
+    }
+    SistersWin.Fighters = MakeShared<FJsonValueArray>(Cast);
+    for (const FString& Seat : {First, Second}) {
+      FS09HudModel Hud;
+      Hud.Build(SistersWin, Seat, TSet<FString>(), SistersWin.SequenceNumber, SistersWin.SequenceNumber);
+      const FS09ResultSummary S = FS09ResultSummary::Build(Hud, SistersWin, Started, Ended);
+      TestEqual(TEXT("the headline names the entire team"), S.Headline, FString(TEXT("THE WAYWARD SISTERS WIN")));
+      TestEqual(TEXT("the result card uses the team portrait name"), S.Left.HeroName, FString(TEXT("The Wayward Sisters")));
+      TestTrue(TEXT("the winner has 6 of 18 HP across its three fighters"), S.Left.bWinner && S.Left.bAlive &&
+               S.Left.bHpKnown && S.Left.Hp == 6 && S.Left.MaxHp == 18);
+    }
+  }
   // ---- a winner while the loser hero still has HP: the server's verdict, not an invented "HP reached 0" ----
   {
     const FS08Snapshot Verdict = WithTerminalState(Base, Second);

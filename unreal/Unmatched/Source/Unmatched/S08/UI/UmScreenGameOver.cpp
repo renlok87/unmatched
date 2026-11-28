@@ -57,8 +57,10 @@ FText OutcomeText(EUmGameOverOutcome O) {
 
 FText HeadlineText(const FUmGameOverModel& M) {
   if (M.WinnerHero.IsEmpty() || M.Outcome == EUmGameOverOutcome::Draw || M.Outcome == EUmGameOverOutcome::Unknown) return FText::GetEmpty();
+  const FText Winner = FText::FromString(M.WinnerHero);
+  if (M.Left.HeroKey == FName(TEXT("the-wayward-sisters"))) return Winner.ToUpper();
   FFormatNamedArguments A;
-  A.Add(TEXT("hero"), FText::FromString(M.WinnerHero));
+  A.Add(TEXT("hero"), Winner);
   return UmText::Format(EUmTable::Screens, TEXT("screens.result.wins"), A).ToUpper();
 }
 

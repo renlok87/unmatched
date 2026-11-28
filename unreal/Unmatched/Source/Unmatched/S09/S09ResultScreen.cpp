@@ -30,15 +30,36 @@ FS09ResultSide SideOf(const FS09PlayerPanel& Panel, const FS08Snapshot& Snapshot
   Side.bAlive = Panel.bIsAlive;
   if (const TArray<TSharedPtr<FJsonValue>>* Fighters = ArrayOf(Snapshot.Fighters)) {
     TSharedPtr<FJsonObject> Chosen;
+    bool bChosenHero = false;
+    bool bSisters = false;
+    int32 SistersHp = 0;
+    int32 SistersMaxHp = 0;
+    bool bSistersHpKnown = true;
     for (const TSharedPtr<FJsonValue>& Value : *Fighters) {
       const TSharedPtr<FJsonObject> Fighter = Value.IsValid() ? Value->AsObject() : nullptr;
       if (!Fighter.IsValid() || Fighter->GetStringField(TEXT("ownerId")) != Panel.PlayerId) continue;
       const FString Type = Fighter->GetStringField(TEXT("type"));
-      if (Type == TEXT("HERO") || Type == TEXT("HUGE")) {
+      const bool bHero = Type == TEXT("HERO") || Type == TEXT("HUGE");
+      if (!Chosen.IsValid() || (bHero && !bChosenHero)) {
         Chosen = Fighter;
-        break;
+        bChosenHero = bHero;
       }
-      if (!Chosen.IsValid()) Chosen = Fighter;
+      FString HeroSlug;
+      if (bHero && Fighter->TryGetStringField(TEXT("heroSlug"), HeroSlug) && HeroSlug == TEXT("the-wayward-sisters")) {
+        bSisters = true;
+        const int32 Health = IntField(Fighter, TEXT("health"));
+        const int32 MaxHealth = IntField(Fighter, TEXT("maxHealth"));
+        bSistersHpKnown &= Health >= 0 && MaxHealth > 0;
+        SistersHp += FMath::Max(0, Health);
+        SistersMaxHp += FMath::Max(0, MaxHealth);
+      }
+    }
+    if (bSisters) {
+      Side.HeroName = TEXT("The Wayward Sisters");
+      Side.bHpKnown = bSistersHpKnown;
+      Side.Hp = bSistersHpKnown ? SistersHp : -1;
+      Side.MaxHp = bSistersHpKnown ? SistersMaxHp : -1;
+      return Side;
     }
     if (Chosen.IsValid()) {
       Side.HeroName = Chosen->GetStringField(TEXT("name"));
@@ -83,9 +104,9 @@ FS09ResultSummary FS09ResultSummary::Build(const FS09HudModel& Hud, const FS08Sn
     Loser.bSilhouette = Loser.IsKnown();
     // the headline names the winning HERO (the GD-036 model reads it from the fighters projection), never the
     // fighter that struck the last blow (01 F-06, SD-45 p. 1)
-    const FString WinnerHero = !Hud.WinnerHeroName.IsEmpty() ? Hud.WinnerHeroName : Winner.HeroName;
+    const FString WinnerHero = !Winner.HeroName.IsEmpty() ? Winner.HeroName : Hud.WinnerHeroName;
     Out.Headline = WinnerHero.IsEmpty() ? (Winner.bViewer ? FString(TEXT("YOU WIN")) : FString(TEXT("OPPONENT WINS")))
-                                        : WinnerHero.ToUpper() + TEXT(" WINS");
+                                        : WinnerHero.ToUpper() + (WinnerHero == TEXT("The Wayward Sisters") ? TEXT(" WIN") : TEXT(" WINS"));
     if (Loser.IsKnown() && ((Loser.bHpKnown && Loser.Hp <= 0) || !Loser.bAlive)) {
       Out.Reason = ES09ResultReason::HeroHpZero;
       Out.ReasonText = Loser.HeroName.IsEmpty() ? FString(TEXT("The defeated hero's HP reached 0"))
