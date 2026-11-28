@@ -1,0 +1,141 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-a2bc0b7d-h2",
+  "asset_id": "ASSET-LOKI-001",
+  "service": "tripo-studio",
+  "task_id": "a2bc0b7d-7e97-43d9-98de-9322166ab390",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/a2bc0b7d-7e97-43d9-98de-9322166ab390",
+  "date": "2026-11-28",
+  "iteration": "Stage 2 H2 from the accepted original Norse tabletop 1c views",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI label"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+        "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+        "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+      },
+      "back": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png",
+        "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/generation-request/generation-requests/30dd9d71cc38588c.json",
+    "concept_prompts": "art/imagegen/concept-loki-norse-cast-1c-codex/prompts/concept-prompts.json",
+    "slot_note": "FRONT=front, RIGHT=side, BACK=back. LEFT remains empty. Right profile follows the inspected draft.",
+    "settings": {
+      "model": "H3.1 – Refined & Reliable",
+      "mode": "HD Model / Multi-view",
+      "slots": [
+        "FRONT",
+        "RIGHT",
+        "BACK"
+      ],
+      "left_slot": null,
+      "privacy": "Private",
+      "generate_in_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh_quality": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "8k_texture": false
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model multi-view H3.1 / Balanced parts / Ultra triangle 2M",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 19445,
+        "balance_after": 19385
+      }
+    },
+    {
+      "op": "texture",
+      "mode": "8K with Remove Lighting",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19385,
+        "balance_after": 19355
+      }
+    },
+    {
+      "op": "pbr",
+      "mode": "Studio PBR on the same private task",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 5,
+        "observed_debit": 5,
+        "balance_before": 19355,
+        "balance_after": 19350
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-parts16.glb",
+      "expected_sha256": "ba09b0e5045eeb934c50c7e67c321a9eadc4435fbe26accc1d0ecf0d462670fa",
+      "expected_bytes": 44828228,
+      "produced_by": "generate",
+      "origin": "Raw Studio GLB export, geometrical parts without texture",
+      "in_git": false
+    },
+    {
+      "role": "h2-tex8k-pbr-glb",
+      "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-tex8k-pbr.glb",
+      "expected_sha256": "263fa0058f4e8d971c84a7cdcf66a893b2b174c341db0ae3273e87e84614ab65",
+      "expected_bytes": 65583172,
+      "produced_by": "pbr",
+      "origin": "Raw Studio GLB export after 8K unlit texturing and PBR",
+      "in_git": false
+    }
+  ],
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1861575,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    },
+    "h2-tex8k-pbr-glb": {
+      "glb_mesh_count": 16,
+      "glb_triangles": 1861575,
+      "glb_materials": 16,
+      "glb_images": 48,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "git_policy": "Raw Studio exports are excluded from Git and reproducible from the Studio task. Verify the pinned file hashes.",
+  "evidence": [
+    "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+    "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/generation-request/generation-requests/30dd9d71cc38588c.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

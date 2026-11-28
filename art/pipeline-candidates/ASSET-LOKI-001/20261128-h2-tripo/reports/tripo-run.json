@@ -2,7 +2,7 @@
   "asset_id": "ASSET-LOKI-001",
   "content_key": "loki",
   "stage": "H2",
-  "status": "texturing_8k",
+  "status": "h2_glbs_verified",
   "acceptance": "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
   "input_request": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/generation-request/generation-requests/30dd9d71cc38588c.json",
   "studio_settings_before": {
@@ -159,7 +159,367 @@
     "observed_spend_credits": 30,
     "balance_before": 19385,
     "balance_after": 19355,
-    "status": "queued",
+    "status": "complete",
     "task_suffix": "#texture-8k"
-  }
+  },
+  "pbr": {
+    "quote_credits": 5,
+    "observed_spend_credits": 5,
+    "balance_before": 19355,
+    "balance_after": 19350,
+    "status": "complete",
+    "task_suffix": "#pbr"
+  },
+  "schema": "unmatched.tripo-pipeline.studio-run-evidence/1",
+  "service": "tripo-studio",
+  "task": "AN-79",
+  "date": "2026-11-28",
+  "tasks": [
+    {
+      "task_id": "a2bc0b7d-7e97-43d9-98de-9322166ab390",
+      "task_url": "https://studio.tripo3d.ai/workspace/segmentation/a2bc0b7d-7e97-43d9-98de-9322166ab390"
+    }
+  ],
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-front.png",
+        "sha256": "77a1b8d304412e255acb23acf3623283d75ec9590e7240761cb4d03460fa02f5"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-side.png",
+        "sha256": "2ee7407d1d58fd0f374290e523667eeedf29cdb395b5386afef798ee10d2acdc"
+      },
+      "back": {
+        "path": "art/imagegen/concept-loki-norse-cast-1c-codex/loki-back.png",
+        "sha256": "ab16927e7724eb7aca620b05aecd1a37b9f4756dc839624c2b0bf857a1cc5607"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/generation-request/generation-requests/30dd9d71cc38588c.json",
+    "concept_prompts": "art/imagegen/concept-loki-norse-cast-1c-codex/prompts/concept-prompts.json",
+    "slot_note": "FRONT=front, RIGHT=side, BACK=back. LEFT remains empty. Right profile follows the inspected draft.",
+    "settings": {
+      "model": "H3.1 – Refined & Reliable",
+      "mode": "HD Model / Multi-view",
+      "slots": [
+        "FRONT",
+        "RIGHT",
+        "BACK"
+      ],
+      "left_slot": null,
+      "privacy": "Private",
+      "generate_in_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh_quality": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "8k_texture": false
+    }
+  },
+  "source_spec": "art/pipeline-candidates/ASSET-LOKI-001/source-specs/tripo-a2bc0b7d-h2.json",
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model multi-view H3.1 / Balanced parts / Ultra triangle 2M",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 19445,
+        "balance_after": 19385
+      }
+    },
+    {
+      "op": "texture",
+      "mode": "8K with Remove Lighting",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19385,
+        "balance_after": 19355
+      }
+    },
+    {
+      "op": "pbr",
+      "mode": "Studio PBR on the same private task",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 5,
+        "observed_debit": 5,
+        "balance_before": 19355,
+        "balance_after": 19350
+      }
+    }
+  ],
+  "exports": [
+    {
+      "file": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-parts16.glb",
+      "role": "h2-parts-glb",
+      "stage": "generate",
+      "sha256": "ba09b0e5045eeb934c50c7e67c321a9eadc4435fbe26accc1d0ecf0d462670fa",
+      "bytes": 44828228,
+      "container": "OK",
+      "format": "glb",
+      "gltf_version": 2,
+      "generator": "Tripo",
+      "mesh_count": 16,
+      "triangles": 1861575,
+      "materials": 1,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "primitive_modes": [
+        4
+      ],
+      "meshes": [
+        {
+          "name": "meshes[0]",
+          "triangles": 578370
+        },
+        {
+          "name": "meshes[10]",
+          "triangles": 25941
+        },
+        {
+          "name": "meshes[11]",
+          "triangles": 34207
+        },
+        {
+          "name": "meshes[12]",
+          "triangles": 96148
+        },
+        {
+          "name": "meshes[13]",
+          "triangles": 14732
+        },
+        {
+          "name": "meshes[14]",
+          "triangles": 8342
+        },
+        {
+          "name": "meshes[15]",
+          "triangles": 4650
+        },
+        {
+          "name": "meshes[1]",
+          "triangles": 228081
+        },
+        {
+          "name": "meshes[2]",
+          "triangles": 296001
+        },
+        {
+          "name": "meshes[3]",
+          "triangles": 140183
+        },
+        {
+          "name": "meshes[4]",
+          "triangles": 103308
+        },
+        {
+          "name": "meshes[5]",
+          "triangles": 101546
+        },
+        {
+          "name": "meshes[6]",
+          "triangles": 92665
+        },
+        {
+          "name": "meshes[7]",
+          "triangles": 52706
+        },
+        {
+          "name": "meshes[8]",
+          "triangles": 45866
+        },
+        {
+          "name": "meshes[9]",
+          "triangles": 38829
+        }
+      ]
+    },
+    {
+      "file": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-tripo/source/loki-h2-tripo-a2bc0b7d-tex8k-pbr.glb",
+      "role": "h2-tex8k-pbr-glb",
+      "stage": "pbr",
+      "sha256": "263fa0058f4e8d971c84a7cdcf66a893b2b174c341db0ae3273e87e84614ab65",
+      "bytes": 65583172,
+      "container": "OK",
+      "format": "glb",
+      "gltf_version": 2,
+      "generator": "Tripo",
+      "mesh_count": 16,
+      "triangles": 1861575,
+      "materials": 16,
+      "images": 48,
+      "skins": 0,
+      "animations": 0,
+      "primitive_modes": [
+        4
+      ],
+      "meshes": [
+        {
+          "name": "meshes[0]",
+          "triangles": 578370
+        },
+        {
+          "name": "meshes[10]",
+          "triangles": 25941
+        },
+        {
+          "name": "meshes[11]",
+          "triangles": 34207
+        },
+        {
+          "name": "meshes[12]",
+          "triangles": 96148
+        },
+        {
+          "name": "meshes[13]",
+          "triangles": 14732
+        },
+        {
+          "name": "meshes[14]",
+          "triangles": 8342
+        },
+        {
+          "name": "meshes[15]",
+          "triangles": 4650
+        },
+        {
+          "name": "meshes[1]",
+          "triangles": 228081
+        },
+        {
+          "name": "meshes[2]",
+          "triangles": 296001
+        },
+        {
+          "name": "meshes[3]",
+          "triangles": 140183
+        },
+        {
+          "name": "meshes[4]",
+          "triangles": 103308
+        },
+        {
+          "name": "meshes[5]",
+          "triangles": 101546
+        },
+        {
+          "name": "meshes[6]",
+          "triangles": 92665
+        },
+        {
+          "name": "meshes[7]",
+          "triangles": 52706
+        },
+        {
+          "name": "meshes[8]",
+          "triangles": 45866
+        },
+        {
+          "name": "meshes[9]",
+          "triangles": 38829
+        }
+      ]
+    }
+  ],
+  "geometry_match": {
+    "method": "Equal per-part triangle counts and unique POSITION values rounded to 7 decimals",
+    "passed": true,
+    "parts": {
+      "tripo_part_0": {
+        "triangles": 578370,
+        "unique_vertices": 290499,
+        "rounded_position_sha256": "a46935c692ec083d1028604a1df466fa689108bdb4d9db94249eeee3c69ed414"
+      },
+      "tripo_part_1": {
+        "triangles": 228081,
+        "unique_vertices": 114619,
+        "rounded_position_sha256": "f7818ba03a2fd95d53687bbc631c0115d8aa1bc8978c21b69b13d8fe6e05a75e"
+      },
+      "tripo_part_2": {
+        "triangles": 296001,
+        "unique_vertices": 148154,
+        "rounded_position_sha256": "f2127a849afdf7fd0418223e9529f6444eb2334371fb849613a9f6cb6c0e84a2"
+      },
+      "tripo_part_3": {
+        "triangles": 140183,
+        "unique_vertices": 70478,
+        "rounded_position_sha256": "ff3f985b7d02554d1287b259cf29bcb397e3a3a8a3478d6bf7a7de273f736577"
+      },
+      "tripo_part_4": {
+        "triangles": 103308,
+        "unique_vertices": 51975,
+        "rounded_position_sha256": "bd08ce43e358ed9a01e1aed404669116037a0087838dda0730d850415cba23be"
+      },
+      "tripo_part_5": {
+        "triangles": 101546,
+        "unique_vertices": 51072,
+        "rounded_position_sha256": "0d22a3fef93d64943ea08441c2bdd8af34bb74e92b2716bd3cfed63f168ed1d5"
+      },
+      "tripo_part_6": {
+        "triangles": 92665,
+        "unique_vertices": 46619,
+        "rounded_position_sha256": "5f12381b48fe783ef80fc4a4823c1aea42a0b4269ad2edee40e6779aa279439f"
+      },
+      "tripo_part_7": {
+        "triangles": 52706,
+        "unique_vertices": 26585,
+        "rounded_position_sha256": "ddf4dc4d010ee2f93eefa3336fc1e0eb227ee68592568959b54ef550380bc909"
+      },
+      "tripo_part_8": {
+        "triangles": 45866,
+        "unique_vertices": 23179,
+        "rounded_position_sha256": "cbdb5f11a2d91cecfeb3ae4e1d5d931adc8a02a88b5e6abbad65b079452a63d8"
+      },
+      "tripo_part_9": {
+        "triangles": 38829,
+        "unique_vertices": 19622,
+        "rounded_position_sha256": "0342d6c0db957a132d1c3646b41a35e0710f462e3810e5d46f21131a21d1154d"
+      },
+      "tripo_part_10": {
+        "triangles": 25941,
+        "unique_vertices": 13155,
+        "rounded_position_sha256": "85d89bbe32813905289ea9c3a6ff78823a135697d14005f8967dd15125069a85"
+      },
+      "tripo_part_11": {
+        "triangles": 34207,
+        "unique_vertices": 17604,
+        "rounded_position_sha256": "12b145acd9e43b8551b0fa3ace8e6410828c13a9fc670e8dba67cb6d42656c2b"
+      },
+      "tripo_part_12": {
+        "triangles": 96148,
+        "unique_vertices": 48665,
+        "rounded_position_sha256": "fcf4ea0f280377bf53ce7a831f3d105cd0737ff4acaec360061f10c7b7cabf5c"
+      },
+      "tripo_part_13": {
+        "triangles": 14732,
+        "unique_vertices": 7499,
+        "rounded_position_sha256": "69d90244edad6e164156e4dda651001892627afae096a21a7e449a9658dcd74a"
+      },
+      "tripo_part_14": {
+        "triangles": 8342,
+        "unique_vertices": 4313,
+        "rounded_position_sha256": "d39377b6fa80d234d7834359dbce04471976a408fb122211071077f62722a0a1"
+      },
+      "tripo_part_15": {
+        "triangles": 4650,
+        "unique_vertices": 2412,
+        "rounded_position_sha256": "149db57645f79e2349478eed23ee2450f7a1e75bc6f21ef42f17eb40bfa44a9e"
+      }
+    }
+  },
+  "observed_total_cost_credits": 95
 }
