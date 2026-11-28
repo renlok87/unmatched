@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "pose constraint on a historical sample; no game clip or Gemini vote",
+  "compatibleDirection": "Merlin-CastR2-LungeAttack-A",
+  "sourceBody": {
+    "file": "art/pipeline-candidates/ASSET-MERLIN-001/20261128-cast-skin-probe/sleeve-weights/SK_Merlin_TabletopMetalSleeveWeights.fbx",
+    "sha256": "a07cc2a2629df0f98e1aa594038658534924159e341af38b21497733f4a3857d"
+  },
+  "sourceBase": {
+    "file": "art/pipeline-candidates/ASSET-MERLIN-001/20261127-cast-preview/export/SM_Merlin_TabletopMetal_Base.fbx",
+    "sha256": "fca8a8bf9e1513251d07bfb27b6b636bf638716024281cd1e57ae1371e5f3cf0"
+  },
+  "stressMotion": {
+    "file": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2anim/export/AM_Merlin_LungeAttack.fbx",
+    "sha256": "dbc86fc3862468433781acd646ac18f92215d30ae9b8efa29a7cb3d9cc3098ea"
+  },
+  "samples": 113,
+  "samplesPerSecond": 192,
+  "control": {
+    "bones": [
+      "arm_upper.R",
+      "arm_lower.R",
+      "hand.R",
+      "weapon.R"
+    ],
+    "pole": "rest",
+    "wristTarget": "rest world position and orientation",
+    "weaponTarget": "rest world orientation",
+    "scale": "keep per bone"
+  },
+  "displayScale": 1.6004979610443115,
+  "scalePolicy": "board radii use display scale; penetration, contact and pose errors use raw mesh UU",
+  "boardRadiusLimitUU": 33.6,
+  "maxBeforeRadiusUU": 35.85510697319023,
+  "maxWithContactRadiusUU": 32.003954545041324,
+  "maxBeforePenetrationUU": 0.678128719329834,
+  "maxWithContactPenetrationUU": 5.817413330078125e-05,
+  "maxWristTargetErrorUU": 8.059035112255788e-06,
+  "maxStaffTipDriftUU": 2.4481769287376665e-05,
+  "staffTipGapRangeUU": [
+    0.0005173683166503906,
+    0.0005507469177246094
+  ],
+  "maxRigidStaffDriftUU": 2.4726661649765447e-05,
+  "maxFootDifferenceFromStressMotionUU": 0.0,
+  "peakBefore": {
+    "timeSeconds": 0.375,
+    "original": {
+      "bodyRadiusOnBoardUU": 35.85510697319023,
+      "combinedRadiusOnBoardUU": 35.85510697319023,
+      "staffTipDriftUU": 9.947061538696289,
+      "allRigidStaffDriftUU": 14.127339363098145,
+      "lowestStaffZUU": 6.6544189453125,
+      "staffTipSurfaceGapUU": 1.6544194221496582,
+      "maxBasePenetrationUU": 0.0,
+      "leftFootChangeUU": 0.0,
+      "rightFootChangeUU": 0.0
+    },
+    "planted": {
+      "bodyRadiusOnBoardUU": 31.941957106437258,
+      "combinedRadiusOnBoardUU": 31.941957106437258,
+      "staffTipDriftUU": 1.635210901440587e-05,
+      "allRigidStaffDriftUU": 1.6421485270257108e-05,
+      "lowestStaffZUU": 5.000541687011719,
+      "staffTipSurfaceGapUU": 0.0005421638488769531,
+      "maxBasePenetrationUU": 0.0,
+      "leftFootChangeUU": 0.0,
+      "rightFootChangeUU": 0.0
+    },
+    "wristTargetErrorUU": 2.421438694000244e-06
+  },
+  "peakWithContact": {
+    "timeSeconds": 0.390625,
+    "original": {
+      "bodyRadiusOnBoardUU": 34.607386007564855,
+      "combinedRadiusOnBoardUU": 34.607386007564855,
+      "staffTipDriftUU": 9.517101287841797,
+      "allRigidStaffDriftUU": 13.036738395690918,
+      "lowestStaffZUU": 6.121792793273926,
+      "staffTipSurfaceGapUU": 1.121793270111084,
+      "maxBasePenetrationUU": 0.0,
+      "leftFootChangeUU": 0.0,
+      "rightFootChangeUU": 0.0
+    },
+    "planted": {
+      "bodyRadiusOnBoardUU": 32.003954545041324,
+      "combinedRadiusOnBoardUU": 32.003954545041324,
+      "staffTipDriftUU": 1.4533758985635359e-05,
+      "allRigidStaffDriftUU": 1.771371353243012e-05,
+      "lowestStaffZUU": 5.00052547454834,
+      "staffTipSurfaceGapUU": 0.0005259513854980469,
+      "maxBasePenetrationUU": 0.0,
+      "leftFootChangeUU": 0.0,
+      "rightFootChangeUU": 0.0
+    },
+    "wristTargetErrorUU": 3.7450286118095927e-06
+  },
+  "masks": {
+    "staff": 3463,
+    "leftFoot": 1093,
+    "rightFoot": 1117,
+    "tip": 55
+  },
+  "originalEdges": {
+    "maxSevereEdgesInPose": 0,
+    "uniqueSevereEdges": 0,
+    "severeEdgeSamples": 0,
+    "affectedFrameSamples": []
+  },
+  "plantedEdges": {
+    "maxSevereEdgesInPose": 0,
+    "uniqueSevereEdges": 0,
+    "severeEdgeSamples": 0,
+    "affectedFrameSamples": []
+  },
+  "firstLastPoseMaxDeltaUU": 4.498472662817221e-06,
+  "neutralPoseMaxDeltaUU": 0.0006297435611486435
+}
