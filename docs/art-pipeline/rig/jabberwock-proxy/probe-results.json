@@ -1,0 +1,102 @@
+{
+  "asset_id": "ASSET-THE-JABBERWOCK-001",
+  "production_eligible": false,
+  "basis": "weighted proxy, one Blender FBX round-trip, 120 integer frames",
+  "hierarchy": {
+    "root": null,
+    "pelvis": "root",
+    "chest": "pelvis",
+    "neck_lower": "chest",
+    "neck_upper": "neck_lower",
+    "head": "neck_upper",
+    "tail_base": "pelvis",
+    "tail_tip": "tail_base",
+    "fore_upper.L": "chest",
+    "fore_lower.L": "fore_upper.L",
+    "fore_paw.L": "fore_lower.L",
+    "hind_upper.L": "pelvis",
+    "hind_lower.L": "hind_upper.L",
+    "hind_paw.L": "hind_lower.L",
+    "wing_upper.L": "chest",
+    "wing_tip.L": "wing_upper.L",
+    "fore_upper.R": "chest",
+    "fore_lower.R": "fore_upper.R",
+    "fore_paw.R": "fore_lower.R",
+    "hind_upper.R": "pelvis",
+    "hind_lower.R": "hind_upper.R",
+    "hind_paw.R": "hind_lower.R",
+    "wing_upper.R": "chest",
+    "wing_tip.R": "wing_upper.R"
+  },
+  "radius_limit_uu": 33.6,
+  "weight": {
+    "vertices": 192,
+    "max_sum_error": 0.0,
+    "unweighted_vertices": 0,
+    "blended_vertices": 8
+  },
+  "fbx_readback": {
+    "Idle": {
+      "max_radius_uu": 30.689415524244293,
+      "max_hind_drift_uu": {
+        "L": 9.761011076475527e-06,
+        "R": 9.761011076475527e-06
+      },
+      "max_root_drift_uu": 0.0,
+      "end_delta_uu": 0.0
+    },
+    "LungeAttack": {
+      "max_radius_uu": 30.689414281243316,
+      "max_hind_drift_uu": {
+        "L": 8.019765292755874e-06,
+        "R": 8.514815774099171e-06
+      },
+      "max_root_drift_uu": 0.0,
+      "end_delta_uu": 0.0,
+      "L_hand_reach_uu": 4.230840788145237,
+      "L_wing_drift_during_reach_uu": 0.0,
+      "R_hand_reach_uu": 4.230840788145237,
+      "R_wing_drift_during_reach_uu": 0.0
+    },
+    "HitReact": {
+      "max_radius_uu": 30.95784649951762,
+      "max_hind_drift_uu": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "max_root_drift_uu": 0.0,
+      "end_delta_uu": 0.0,
+      "L_wing_peak_uu": 4.601504508464262,
+      "R_wing_peak_uu": 1.5176742896366073
+    },
+    "DeathSettle": {
+      "max_radius_uu": 30.689415524244293,
+      "max_hind_drift_uu": {
+        "L": 1.0650722395949422e-05,
+        "R": 1.0650722395949422e-05
+      },
+      "max_root_drift_uu": 0.0,
+      "end_delta_uu": 4.0000047683688535,
+      "hold_drift_uu": 0.0,
+      "head_lowered_uu": 3.9999961853027344
+    }
+  },
+  "min_proxy_aabb_gap_uu": {
+    "wing.L/fore_paw.L": 19.99999237060547,
+    "wing.L/head": 19.51920996083749,
+    "wing.L/tail_tip": 14.067202627815496,
+    "wing.R/fore_paw.R": 20.058370106485512,
+    "wing.R/head": 19.51920947225514,
+    "wing.R/tail_tip": 16.492145418457376
+  },
+  "checks": {
+    "normalized_weights": true,
+    "hind_contacts_and_root": true,
+    "radius": true,
+    "fore_wing_independence": true,
+    "wing_asymmetry": true,
+    "proxy_clearance": true,
+    "loops_and_low_hold": true,
+    "fbx_motion_readback": true
+  }
+}

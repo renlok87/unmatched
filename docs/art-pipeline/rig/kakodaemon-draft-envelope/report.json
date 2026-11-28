@@ -1,0 +1,1811 @@
+{
+  "asset": "ASSET-KAKODAEMON-001",
+  "blender": "5.2.2 LTS",
+  "source_fbx": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+  "source_fbx_sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45",
+  "mesh_vertices": 944665,
+  "mesh_triangles": 1889326,
+  "pinned_vertices": 245650,
+  "pinned_region_top_m": 0.285,
+  "pedestal_top_estimate_m": 0.07,
+  "radius_center_xy_m": [
+    -0.00721,
+    0.0
+  ],
+  "samples_including_shared_endpoints": 85,
+  "method": "Slerp at 1/16 intervals between checked bone-local endpoint rotations on the imported original draft FBX; measure evaluated full-mesh vertices around the root center. Reversing a segment traverses the same samples.",
+  "neutral_scale_uu_per_m": 94.03027133510149,
+  "radius_limit_uu": 33.6,
+  "worst_segment": "rest to lean",
+  "worst_radius": {
+    "sample": 16,
+    "fraction": 1.0,
+    "radius_m": 0.38517930536731804,
+    "at_neutral_scale_uu": 36.21851459635483,
+    "radial_vertex": 932860,
+    "radial_vertex_position_m": [
+      0.3623288869857788,
+      0.10864671319723129,
+      0.473360538482666
+    ],
+    "pinned_drift_m": 0.0,
+    "min_mobile_height_m": 0.2850131094455719,
+    "min_mesh_height_m": 9.554401003697421e-08,
+    "wrist_surface_motion_m": {
+      "R": 0.031094277277588844,
+      "L": 0.03331001102924347
+    }
+  },
+  "sampled_limit_scale_uu_per_m_with_epsilon": 87.22950462761501,
+  "sampled_limit_fraction_of_neutral_scale": 0.9276747093151506,
+  "max_pinned_drift_m": 0.0,
+  "min_mobile_height_m": 0.2850131094455719,
+  "return_to_rest_max_drift_m": 0.0,
+  "max_endpoint_radius_difference_from_published_m": 0.0,
+  "checks": {
+    "pins_fixed_within_probe_limits": true,
+    "mobile_region_clear_of_pedestal_top_plane": true,
+    "return_to_neutral_within_probe_limits": true,
+    "neutral_scale_fits_all_sampled_poses": false
+  },
+  "limitations": [
+    "Draft proof only. Linear-time quaternion interpolation ignores future animation curves, combined gestures and actor movement.",
+    "Fixed lower region and clearance from the pedestal-top plane measured. No face/face self-intersection tests or Unreal contacts.",
+    "Sampled envelope leaves 0.001 UU numerical margin; final production clips need their own denser envelope and clearance check."
+  ],
+  "endpoint_radii_m": {
+    "rest": 0.3573210752970871,
+    "open-right": 0.37737936857038956,
+    "open-left": 0.34960115832631905,
+    "lean": 0.38517930536731804,
+    "low-hold": 0.35358663866674206,
+    "return-rest": 0.3573210752970871
+  },
+  "segments": {
+    "rest to open-right": {
+      "worst_radius": {
+        "sample": 16,
+        "fraction": 1.0,
+        "radius_m": 0.37737936857038956,
+        "at_neutral_scale_uu": 35.485084422943004,
+        "radial_vertex": 200997,
+        "radial_vertex_position_m": [
+          -0.27678874135017395,
+          -0.2640880346298218,
+          0.5188714265823364
+        ],
+        "pinned_drift_m": 0.0,
+        "min_mobile_height_m": 0.2850131094455719,
+        "min_mesh_height_m": 9.554401003697421e-08,
+        "wrist_surface_motion_m": {
+          "R": 0.06964743882417679,
+          "L": 0.0
+        }
+      },
+      "max_pinned_drift_m": 0.0,
+      "min_mobile_height_m": 0.2850131094455719,
+      "min_mesh_height_m": 9.554401003697421e-08,
+      "samples": [
+        {
+          "sample": 0,
+          "fraction": 0.0,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 1,
+          "fraction": 0.0625,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.004259373527020216,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 2,
+          "fraction": 0.125,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.008533382788300514,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 3,
+          "fraction": 0.1875,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.012821581214666367,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 4,
+          "fraction": 0.25,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.01712348498404026,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 5,
+          "fraction": 0.3125,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.02143869549036026,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 6,
+          "fraction": 0.375,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.025766737759113312,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 7,
+          "fraction": 0.4375,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.030107054859399796,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 8,
+          "fraction": 0.5,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.034459248185157776,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 9,
+          "fraction": 0.5625,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.038822878152132034,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 10,
+          "fraction": 0.625,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.04319743067026138,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 11,
+          "fraction": 0.6875,
+          "radius_m": 0.3601050965746931,
+          "at_neutral_scale_uu": 33.86077994007132,
+          "radial_vertex": 146926,
+          "radial_vertex_position_m": [
+            -0.28090181946754456,
+            -0.23402664065361023,
+            0.5314686894416809
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.04758234694600105,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 12,
+          "fraction": 0.75,
+          "radius_m": 0.36338572924866425,
+          "at_neutral_scale_uu": 34.169258720555625,
+          "radial_vertex": 146926,
+          "radial_vertex_position_m": [
+            -0.2865082919597626,
+            -0.2324686050415039,
+            0.5317590832710266
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.05197734758257866,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 13,
+          "fraction": 0.8125,
+          "radius_m": 0.3666439136763127,
+          "at_neutral_scale_uu": 34.47562668634721,
+          "radial_vertex": 146926,
+          "radial_vertex_position_m": [
+            -0.29210036993026733,
+            -0.23079262673854828,
+            0.5320507884025574
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.05638180300593376,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 14,
+          "fraction": 0.875,
+          "radius_m": 0.37003659769349606,
+          "at_neutral_scale_uu": 34.79464168503723,
+          "radial_vertex": 200997,
+          "radial_vertex_position_m": [
+            -0.26398149132728577,
+            -0.26644977927207947,
+            0.5180016756057739
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06079532951116562,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 15,
+          "fraction": 0.9375,
+          "radius_m": 0.37371947260325084,
+          "at_neutral_scale_uu": 35.1409434120947,
+          "radial_vertex": 200997,
+          "radial_vertex_position_m": [
+            -0.2703869342803955,
+            -0.2653377950191498,
+            0.5184357166290283
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06521734595298767,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 16,
+          "fraction": 1.0,
+          "radius_m": 0.37737936857038956,
+          "at_neutral_scale_uu": 35.485084422943004,
+          "radial_vertex": 200997,
+          "radial_vertex_position_m": [
+            -0.27678874135017395,
+            -0.2640880346298218,
+            0.5188714265823364
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06964743882417679,
+            "L": 0.0
+          }
+        }
+      ]
+    },
+    "rest to open-left": {
+      "worst_radius": {
+        "sample": 0,
+        "fraction": 0.0,
+        "radius_m": 0.3573210752970871,
+        "at_neutral_scale_uu": 33.59899766393533,
+        "radial_vertex": 932860,
+        "radial_vertex_position_m": [
+          0.3331930637359619,
+          0.1086466982960701,
+          0.48905840516090393
+        ],
+        "pinned_drift_m": 0.0,
+        "min_mobile_height_m": 0.2850131094455719,
+        "min_mesh_height_m": 9.554401003697421e-08,
+        "wrist_surface_motion_m": {
+          "R": 0.0,
+          "L": 0.0
+        }
+      },
+      "max_pinned_drift_m": 0.0,
+      "min_mobile_height_m": 0.2850131094455719,
+      "min_mesh_height_m": 9.554401003697421e-08,
+      "samples": [
+        {
+          "sample": 0,
+          "fraction": 0.0,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 1,
+          "fraction": 0.0625,
+          "radius_m": 0.3567929838596325,
+          "at_neutral_scale_uu": 33.54934108278173,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.33316928148269653,
+            0.10697279125452042,
+            0.48858267068862915
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.0013214839855208993
+          }
+        },
+        {
+          "sample": 2,
+          "fraction": 0.125,
+          "radius_m": 0.35626887206664504,
+          "at_neutral_scale_uu": 33.500058708677194,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.33313944935798645,
+            0.105307936668396,
+            0.488118052482605
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.002638824749737978
+          }
+        },
+        {
+          "sample": 3,
+          "fraction": 0.1875,
+          "radius_m": 0.35574870067496517,
+          "at_neutral_scale_uu": 33.45114685157678,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331037163734436,
+            0.10365188121795654,
+            0.48766499757766724
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.003952152095735073
+          }
+        },
+        {
+          "sample": 4,
+          "fraction": 0.25,
+          "radius_m": 0.3552328788935239,
+          "at_neutral_scale_uu": 33.4026439895073,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.33306267857551575,
+            0.10200442373752594,
+            0.48722347617149353
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.005261697340756655
+          }
+        },
+        {
+          "sample": 5,
+          "fraction": 0.3125,
+          "radius_m": 0.35472830324130206,
+          "at_neutral_scale_uu": 33.35519860401979,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.3324751853942871,
+            0.10220637917518616,
+            0.4877956807613373
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.006567762233316898
+          }
+        },
+        {
+          "sample": 6,
+          "fraction": 0.375,
+          "radius_m": 0.3542397019298249,
+          "at_neutral_scale_uu": 33.30925529012691,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.33245253562927246,
+            0.10057399421930313,
+            0.4873945116996765
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.007870489731431007
+          }
+        },
+        {
+          "sample": 7,
+          "fraction": 0.4375,
+          "radius_m": 0.3537554749448933,
+          "at_neutral_scale_uu": 33.26372329534601,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.33242517709732056,
+            0.0989488884806633,
+            0.48700496554374695
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.009170095436275005
+          }
+        },
+        {
+          "sample": 8,
+          "fraction": 0.5,
+          "radius_m": 0.3532755610834096,
+          "at_neutral_scale_uu": 33.21859686473322,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.33239322900772095,
+            0.0973307192325592,
+            0.4866269528865814
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.01046683918684721
+          }
+        },
+        {
+          "sample": 9,
+          "fraction": 0.5625,
+          "radius_m": 0.3528001079278761,
+          "at_neutral_scale_uu": 33.17388987551128,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.3323569893836975,
+            0.09571925550699234,
+            0.48626065254211426
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.011760937049984932
+          }
+        },
+        {
+          "sample": 10,
+          "fraction": 0.625,
+          "radius_m": 0.35232923366073626,
+          "at_neutral_scale_uu": 33.129613440407404,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.33231672644615173,
+            0.09411424398422241,
+            0.48590603470802307
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.013052615337073803
+          }
+        },
+        {
+          "sample": 11,
+          "fraction": 0.6875,
+          "radius_m": 0.3518628221046731,
+          "at_neutral_scale_uu": 33.08575663523696,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.332272469997406,
+            0.09251539409160614,
+            0.4855630695819855
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.014342083595693111
+          }
+        },
+        {
+          "sample": 12,
+          "fraction": 0.75,
+          "radius_m": 0.35140106147838907,
+          "at_neutral_scale_uu": 33.042337158255606,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.3322245478630066,
+            0.09092245995998383,
+            0.48523208498954773
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.015629539266228676
+          }
+        },
+        {
+          "sample": 13,
+          "fraction": 0.8125,
+          "radius_m": 0.35094405753909746,
+          "at_neutral_scale_uu": 32.99936495384281,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.332173228263855,
+            0.08933507651090622,
+            0.4849129021167755
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.016915280371904373
+          }
+        },
+        {
+          "sample": 14,
+          "fraction": 0.875,
+          "radius_m": 0.35049166082585365,
+          "at_neutral_scale_uu": 32.95682596814538,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.3321184813976288,
+            0.08775298297405243,
+            0.4846055209636688
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.018199525773525238
+          }
+        },
+        {
+          "sample": 15,
+          "fraction": 0.9375,
+          "radius_m": 0.35004398229749245,
+          "at_neutral_scale_uu": 32.91473063465268,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.3320605456829071,
+            0.08617590367794037,
+            0.48431017994880676
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.01948246732354164
+          }
+        },
+        {
+          "sample": 16,
+          "fraction": 1.0,
+          "radius_m": 0.34960115832631905,
+          "at_neutral_scale_uu": 32.87309177648955,
+          "radial_vertex": 932502,
+          "radial_vertex_position_m": [
+            0.33199968934059143,
+            0.08460352569818497,
+            0.484026700258255
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.020764414221048355
+          }
+        }
+      ]
+    },
+    "rest to lean": {
+      "worst_radius": {
+        "sample": 16,
+        "fraction": 1.0,
+        "radius_m": 0.38517930536731804,
+        "at_neutral_scale_uu": 36.21851459635483,
+        "radial_vertex": 932860,
+        "radial_vertex_position_m": [
+          0.3623288869857788,
+          0.10864671319723129,
+          0.473360538482666
+        ],
+        "pinned_drift_m": 0.0,
+        "min_mobile_height_m": 0.2850131094455719,
+        "min_mesh_height_m": 9.554401003697421e-08,
+        "wrist_surface_motion_m": {
+          "R": 0.031094277277588844,
+          "L": 0.03331001102924347
+        }
+      },
+      "max_pinned_drift_m": 0.0,
+      "min_mobile_height_m": 0.2850131094455719,
+      "min_mesh_height_m": 9.554401003697421e-08,
+      "samples": [
+        {
+          "sample": 0,
+          "fraction": 0.0,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.0
+          }
+        },
+        {
+          "sample": 1,
+          "fraction": 0.0625,
+          "radius_m": 0.3590904092853856,
+          "at_neutral_scale_uu": 33.76536861893746,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3350498676300049,
+            0.1086466982960701,
+            0.4881848394870758
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0019555340986698866,
+            "L": 0.002068830654025078
+          }
+        },
+        {
+          "sample": 2,
+          "fraction": 0.125,
+          "radius_m": 0.36085649466952924,
+          "at_neutral_scale_uu": 33.93143410680944,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.33690235018730164,
+            0.10864667594432831,
+            0.48729684948921204
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.003909536171704531,
+            "L": 0.004139445722103119
+          }
+        },
+        {
+          "sample": 3,
+          "fraction": 0.1875,
+          "radius_m": 0.3626192759114119,
+          "at_neutral_scale_uu": 34.09718890528809,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3387504518032074,
+            0.1086466982960701,
+            0.4863942861557007
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.005862123798578978,
+            "L": 0.006211994215846062
+          }
+        },
+        {
+          "sample": 4,
+          "fraction": 0.25,
+          "radius_m": 0.36437865519690327,
+          "at_neutral_scale_uu": 34.2626238168842,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3405941128730774,
+            0.1086466908454895,
+            0.48547735810279846
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.007813060656189919,
+            "L": 0.00828635785728693
+          }
+        },
+        {
+          "sample": 5,
+          "fraction": 0.3125,
+          "radius_m": 0.3661344569927461,
+          "at_neutral_scale_uu": 34.42772233615796,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3424331545829773,
+            0.1086466982960701,
+            0.4845459759235382
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.009762528352439404,
+            "L": 0.01036249753087759
+          }
+        },
+        {
+          "sample": 6,
+          "fraction": 0.375,
+          "radius_m": 0.3678865668249669,
+          "at_neutral_scale_uu": 34.59247369909058,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.34426748752593994,
+            0.1086466833949089,
+            0.4836002588272095
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.01171033550053835,
+            "L": 0.012440393678843975
+          }
+        },
+        {
+          "sample": 7,
+          "fraction": 0.4375,
+          "radius_m": 0.3696349539357422,
+          "at_neutral_scale_uu": 34.756875013515575,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.34609708189964294,
+            0.1086466982960701,
+            0.4826401174068451
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.013656465336680412,
+            "L": 0.01452015619724989
+          }
+        },
+        {
+          "sample": 8,
+          "fraction": 0.5,
+          "radius_m": 0.37137944093962694,
+          "at_neutral_scale_uu": 34.92090959983142,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.34792178869247437,
+            0.1086466833949089,
+            0.4816657602787018
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.015601045452058315,
+            "L": 0.016601497307419777
+          }
+        },
+        {
+          "sample": 9,
+          "fraction": 0.5625,
+          "radius_m": 0.3731197694220237,
+          "at_neutral_scale_uu": 35.08455315924339,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3497413396835327,
+            0.1086466908454895,
+            0.48067721724510193
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.01754385232925415,
+            "L": 0.018684513866901398
+          }
+        },
+        {
+          "sample": 10,
+          "fraction": 0.625,
+          "radius_m": 0.3748560868841901,
+          "at_neutral_scale_uu": 35.24781956133477,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3515559136867523,
+            0.1086466982960701,
+            0.4796742796897888
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.01948503404855728,
+            "L": 0.02076929248869419
+          }
+        },
+        {
+          "sample": 11,
+          "fraction": 0.6875,
+          "radius_m": 0.37658803014196385,
+          "at_neutral_scale_uu": 35.410674655800236,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3533651530742645,
+            0.1086466908454895,
+            0.4786572754383087
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.021424397826194763,
+            "L": 0.022855570539832115
+          }
+        },
+        {
+          "sample": 12,
+          "fraction": 0.75,
+          "radius_m": 0.37831550993258156,
+          "at_neutral_scale_uu": 35.573110049237926,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3551689684391022,
+            0.10864671319723129,
+            0.4776260554790497
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.02336200512945652,
+            "L": 0.024943428114056587
+          }
+        },
+        {
+          "sample": 13,
+          "fraction": 0.8125,
+          "radius_m": 0.38003855209589255,
+          "at_neutral_scale_uu": 35.73512817137588,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.35696741938591003,
+            0.10864671319723129,
+            0.47658076882362366
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.025297917425632477,
+            "L": 0.02703281119465828
+          }
+        },
+        {
+          "sample": 14,
+          "fraction": 0.875,
+          "radius_m": 0.38175694727570275,
+          "at_neutral_scale_uu": 35.896709336394366,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3587602972984314,
+            0.10864671319723129,
+            0.47552138566970825
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.027231840416789055,
+            "L": 0.02912374958395958
+          }
+        },
+        {
+          "sample": 15,
+          "fraction": 0.9375,
+          "radius_m": 0.3834705654506768,
+          "at_neutral_scale_uu": 36.05784131835193,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3605474829673767,
+            0.10864671319723129,
+            0.47444796562194824
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.029164034873247147,
+            "L": 0.031216194853186607
+          }
+        },
+        {
+          "sample": 16,
+          "fraction": 1.0,
+          "radius_m": 0.38517930536731804,
+          "at_neutral_scale_uu": 36.21851459635483,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3623288869857788,
+            0.10864671319723129,
+            0.473360538482666
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.031094277277588844,
+            "L": 0.03331001102924347
+          }
+        }
+      ]
+    },
+    "lean to low-hold": {
+      "worst_radius": {
+        "sample": 0,
+        "fraction": 0.0,
+        "radius_m": 0.38517930536731804,
+        "at_neutral_scale_uu": 36.21851459635483,
+        "radial_vertex": 932860,
+        "radial_vertex_position_m": [
+          0.3623288869857788,
+          0.10864671319723129,
+          0.473360538482666
+        ],
+        "pinned_drift_m": 0.0,
+        "min_mobile_height_m": 0.2850131094455719,
+        "min_mesh_height_m": 9.554401003697421e-08,
+        "wrist_surface_motion_m": {
+          "R": 0.031094277277588844,
+          "L": 0.03331001102924347
+        }
+      },
+      "max_pinned_drift_m": 0.0,
+      "min_mobile_height_m": 0.2850131094455719,
+      "min_mesh_height_m": 9.554401003697421e-08,
+      "samples": [
+        {
+          "sample": 0,
+          "fraction": 0.0,
+          "radius_m": 0.38517930536731804,
+          "at_neutral_scale_uu": 36.21851459635483,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3623288869857788,
+            0.10864671319723129,
+            0.473360538482666
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.031094277277588844,
+            "L": 0.03331001102924347
+          }
+        },
+        {
+          "sample": 1,
+          "fraction": 0.0625,
+          "radius_m": 0.3830423948207776,
+          "at_neutral_scale_uu": 36.017580317844796,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.36063703894615173,
+            0.10681775212287903,
+            0.47592321038246155
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.030141565948724747,
+            "L": 0.030901499092578888
+          }
+        },
+        {
+          "sample": 2,
+          "fraction": 0.125,
+          "radius_m": 0.3808975267681019,
+          "at_neutral_scale_uu": 35.815897792873706,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.35892733931541443,
+            0.10500654578208923,
+            0.47846096754074097
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.03006255440413952,
+            "L": 0.028794215992093086
+          }
+        },
+        {
+          "sample": 3,
+          "fraction": 0.1875,
+          "radius_m": 0.3787447578346038,
+          "at_neutral_scale_uu": 35.6134723459351,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3571999967098236,
+            0.1032131090760231,
+            0.4809745252132416
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.03085736185312271,
+            "L": 0.02704741433262825
+          }
+        },
+        {
+          "sample": 4,
+          "fraction": 0.25,
+          "radius_m": 0.3767352802313404,
+          "at_neutral_scale_uu": 35.42452062165843,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.35800158977508545,
+            0.09246602654457092,
+            0.4375258982181549
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.03245515748858452,
+            "L": 0.025722509250044823
+          }
+        },
+        {
+          "sample": 5,
+          "fraction": 0.3125,
+          "radius_m": 0.3748607886682918,
+          "at_neutral_scale_uu": 35.24826167136962,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.35628437995910645,
+            0.09161029756069183,
+            0.4398292899131775
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.034739039838314056,
+            "L": 0.024875277653336525
+          }
+        },
+        {
+          "sample": 6,
+          "fraction": 0.375,
+          "radius_m": 0.37297725962071315,
+          "at_neutral_scale_uu": 35.07115292395825,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3545520007610321,
+            0.09077604860067368,
+            0.442128986120224
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.03757793828845024,
+            "L": 0.024543261155486107
+          }
+        },
+        {
+          "sample": 7,
+          "fraction": 0.4375,
+          "radius_m": 0.3710844622572233,
+          "at_neutral_scale_uu": 34.89317267428694,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.35280436277389526,
+            0.08996297419071198,
+            0.44442588090896606
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.04085050895810127,
+            "L": 0.024735603481531143
+          }
+        },
+        {
+          "sample": 8,
+          "fraction": 0.5,
+          "radius_m": 0.36918219404778335,
+          "at_neutral_scale_uu": 34.71430187840116,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3510414659976959,
+            0.08917050808668137,
+            0.4467206299304962
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.044455382972955704,
+            "L": 0.025429699569940567
+          }
+        },
+        {
+          "sample": 9,
+          "fraction": 0.5625,
+          "radius_m": 0.36727025919239437,
+          "at_neutral_scale_uu": 34.53452212517389,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3492632508277893,
+            0.08839832991361618,
+            0.44901448488235474
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.04831307381391525,
+            "L": 0.02657606452703476
+          }
+        },
+        {
+          "sample": 10,
+          "fraction": 0.625,
+          "radius_m": 0.36534830761666104,
+          "at_neutral_scale_uu": 34.35380049701477,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3474695384502411,
+            0.08764594048261642,
+            0.45130813121795654
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.05236264690756798,
+            "L": 0.02811002917587757
+          }
+        },
+        {
+          "sample": 11,
+          "fraction": 0.6875,
+          "radius_m": 0.36341594897647966,
+          "at_neutral_scale_uu": 34.17210028976178,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.34566012024879456,
+            0.08691277354955673,
+            0.4536025822162628
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.056558120995759964,
+            "L": 0.029963674023747444
+          }
+        },
+        {
+          "sample": 12,
+          "fraction": 0.75,
+          "radius_m": 0.3614729111103235,
+          "at_neutral_scale_uu": 33.98939591199274,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.34383487701416016,
+            0.08619837462902069,
+            0.45589855313301086
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06086493656039238,
+            "L": 0.03207389637827873
+          }
+        },
+        {
+          "sample": 13,
+          "fraction": 0.8125,
+          "radius_m": 0.3595189267335681,
+          "at_neutral_scale_uu": 33.805662230861884,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3419937193393707,
+            0.08550217002630234,
+            0.4581970274448395
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06525621563196182,
+            "L": 0.03438660129904747
+          }
+        },
+        {
+          "sample": 14,
+          "fraction": 0.875,
+          "radius_m": 0.3575533259041344,
+          "at_neutral_scale_uu": 33.62083625153373,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3401361405849457,
+            0.08482357859611511,
+            0.46049872040748596
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06971237808465958,
+            "L": 0.036857299506664276
+          }
+        },
+        {
+          "sample": 15,
+          "fraction": 0.9375,
+          "radius_m": 0.35557605958110117,
+          "at_neutral_scale_uu": 33.43491336267716,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33826225996017456,
+            0.08416205644607544,
+            0.46280452609062195
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.07421714067459106,
+            "L": 0.03945067152380943
+          }
+        },
+        {
+          "sample": 16,
+          "fraction": 1.0,
+          "radius_m": 0.35358663866674206,
+          "at_neutral_scale_uu": 33.247847574300245,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363717794418335,
+            0.08351689577102661,
+            0.465114951133728
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0787586197257042,
+            "L": 0.04213901236653328
+          }
+        }
+      ]
+    },
+    "low-hold to return-rest": {
+      "worst_radius": {
+        "sample": 16,
+        "fraction": 1.0,
+        "radius_m": 0.3573210752970871,
+        "at_neutral_scale_uu": 33.59899766393533,
+        "radial_vertex": 932860,
+        "radial_vertex_position_m": [
+          0.3331930637359619,
+          0.1086466982960701,
+          0.48905840516090393
+        ],
+        "pinned_drift_m": 0.0,
+        "min_mobile_height_m": 0.2850131094455719,
+        "min_mesh_height_m": 9.554401003697421e-08,
+        "wrist_surface_motion_m": {
+          "R": 0.0,
+          "L": 0.0
+        }
+      },
+      "max_pinned_drift_m": 0.0,
+      "min_mobile_height_m": 0.2850131094455719,
+      "min_mesh_height_m": 9.554401003697421e-08,
+      "samples": [
+        {
+          "sample": 0,
+          "fraction": 0.0,
+          "radius_m": 0.35358663866674206,
+          "at_neutral_scale_uu": 33.247847574300245,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363717794418335,
+            0.08351689577102661,
+            0.465114951133728
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0787586197257042,
+            "L": 0.04213901236653328
+          }
+        },
+        {
+          "sample": 1,
+          "fraction": 0.0625,
+          "radius_m": 0.3538040445826402,
+          "at_neutral_scale_uu": 33.268290311562005,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637186884880066,
+            0.08443222939968109,
+            0.463728129863739
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.07407175749540329,
+            "L": 0.03950854763388634
+          }
+        },
+        {
+          "sample": 2,
+          "fraction": 0.125,
+          "radius_m": 0.35401899173351065,
+          "at_neutral_scale_uu": 33.288501850481055,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637183904647827,
+            0.08532857894897461,
+            0.4623490273952484
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06935132294893265,
+            "L": 0.03687734156847
+          }
+        },
+        {
+          "sample": 3,
+          "fraction": 0.1875,
+          "radius_m": 0.35423155391552225,
+          "at_neutral_scale_uu": 33.308489130131186,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637183904647827,
+            0.08620622754096985,
+            0.4609782099723816
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.06459785997867584,
+            "L": 0.034245602786540985
+          }
+        },
+        {
+          "sample": 4,
+          "fraction": 0.25,
+          "radius_m": 0.3544416269639262,
+          "at_neutral_scale_uu": 33.32824235587281,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363717794418335,
+            0.08706565201282501,
+            0.4596153199672699
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.059811659157276154,
+            "L": 0.03161318972706795
+          }
+        },
+        {
+          "sample": 5,
+          "fraction": 0.3125,
+          "radius_m": 0.35464929064204453,
+          "at_neutral_scale_uu": 33.347769027872715,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363717794418335,
+            0.08790722489356995,
+            0.4582614600658417
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.05499321594834328,
+            "L": 0.028980445116758347
+          }
+        },
+        {
+          "sample": 6,
+          "fraction": 0.375,
+          "radius_m": 0.354854506957574,
+          "at_neutral_scale_uu": 33.36706557370434,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363718092441559,
+            0.08873140066862106,
+            0.456916481256485
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.05014314502477646,
+            "L": 0.02634715661406517
+          }
+        },
+        {
+          "sample": 7,
+          "fraction": 0.4375,
+          "radius_m": 0.3550572046657719,
+          "at_neutral_scale_uu": 33.38612529420519,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363718092441559,
+            0.0895385891199112,
+            0.45558032393455505
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.045261628925800323,
+            "L": 0.023713454604148865
+          }
+        },
+        {
+          "sample": 8,
+          "fraction": 0.5,
+          "radius_m": 0.35525741477340805,
+          "at_neutral_scale_uu": 33.40495110495025,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363718092441559,
+            0.09032923728227615,
+            0.45425376296043396
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.04034940525889397,
+            "L": 0.02107945829629898
+          }
+        },
+        {
+          "sample": 9,
+          "fraction": 0.5625,
+          "radius_m": 0.3554551092412482,
+          "at_neutral_scale_uu": 33.42354036940271,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363717794418335,
+            0.09110376238822937,
+            0.452936589717865
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.03540698066353798,
+            "L": 0.018445037305355072
+          }
+        },
+        {
+          "sample": 10,
+          "fraction": 0.625,
+          "radius_m": 0.35565041948237147,
+          "at_neutral_scale_uu": 33.44190544437006,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637183904647827,
+            0.09186261892318726,
+            0.45162928104400635
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.030434638261795044,
+            "L": 0.01581038348376751
+          }
+        },
+        {
+          "sample": 11,
+          "fraction": 0.6875,
+          "radius_m": 0.35584317929302584,
+          "at_neutral_scale_uu": 33.46003070166839,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363718092441559,
+            0.09260620176792145,
+            0.4503319561481476
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.025432877242565155,
+            "L": 0.013175580650568008
+          }
+        },
+        {
+          "sample": 12,
+          "fraction": 0.75,
+          "radius_m": 0.3560335868685978,
+          "at_neutral_scale_uu": 33.47793477766368,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637186884880066,
+            0.09333495795726776,
+            0.44904473423957825
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.02040214091539383,
+            "L": 0.010540585033595562
+          }
+        },
+        {
+          "sample": 13,
+          "fraction": 0.8125,
+          "radius_m": 0.35622150840892985,
+          "at_neutral_scale_uu": 33.49560509109081,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.33637183904647827,
+            0.0940493643283844,
+            0.44776812195777893
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.015342943370342255,
+            "L": 0.007905518636107445
+          }
+        },
+        {
+          "sample": 14,
+          "fraction": 0.875,
+          "radius_m": 0.35640706658764115,
+          "at_neutral_scale_uu": 33.51305317698348,
+          "radial_vertex": 940519,
+          "radial_vertex_position_m": [
+            0.3363718092441559,
+            0.09474986791610718,
+            0.4465019404888153
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.01025605108588934,
+            "L": 0.0052703372202813625
+          }
+        },
+        {
+          "sample": 15,
+          "fraction": 0.9375,
+          "radius_m": 0.3568495262710579,
+          "at_neutral_scale_uu": 33.554657781070006,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.10708566009998322,
+            0.4905405640602112
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0051415106281638145,
+            "L": 0.0026351609267294407
+          }
+        },
+        {
+          "sample": 16,
+          "fraction": 1.0,
+          "radius_m": 0.3573210752970871,
+          "at_neutral_scale_uu": 33.59899766393533,
+          "radial_vertex": 932860,
+          "radial_vertex_position_m": [
+            0.3331930637359619,
+            0.1086466982960701,
+            0.48905840516090393
+          ],
+          "pinned_drift_m": 0.0,
+          "min_mobile_height_m": 0.2850131094455719,
+          "min_mesh_height_m": 9.554401003697421e-08,
+          "wrist_surface_motion_m": {
+            "R": 0.0,
+            "L": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

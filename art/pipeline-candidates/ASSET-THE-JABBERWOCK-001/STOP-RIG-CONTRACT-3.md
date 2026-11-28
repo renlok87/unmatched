@@ -22,7 +22,7 @@ UM_HUMANOID_17_v2 не описывает горизонтальную поса�
 | Позы деформации и контакты лап | [st_rig.py](../../../tools/tripo-pipeline/blender/h2_bake/st_rig.py), [st_seams.py](../../../tools/tripo-pipeline/blender/h2_bake/st_seams.py), [clip_contact_check.py](../../../tools/tripo-pipeline/anim/clip_contact_check.py) |
 | Клипы и проверки импорта | [validate_clip.py](../../../tools/tripo-pipeline/anim/validate_clip.py), [clip_manifest.py](../../../tools/tripo-pipeline/anim/clip_manifest.py) |
 
-Оценка для общего семейства двух фигурок — около 6–8 точек изменения и три набора проверок. Для регресса повторить проверки Medusa, Arthur, Merlin и Harpy. Уточнить число звеньев после первых проб черновой геометрии.
+Офлайн-проба подтвердила 24 кости, независимость жестов и крыльев, сохранение контактов задних лап и радиус до 30,96 UU после повторного импорта FBX. Следующая проверка на скульпте должна охватить профиль, перепонки, пальцы и проходы между ними. Для регресса повторить проверки Medusa, Arthur, Merlin и Harpy. [Проба и замеры](../../../docs/art-pipeline/rig/jabberwock-proxy/README.md).
 
 ## Решение о стадии 0
 
