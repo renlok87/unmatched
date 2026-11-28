@@ -10,17 +10,30 @@
   },
   "change": "Require the canonical skeleton for idle-only Loki. Keep the single-root checks for the remaining idle-only figures.",
   "after": {
-    "status": "blocked_by_live_coding",
-    "buildExitCode": 6,
-    "buildError": "Unable to build while Live Coding is active",
-    "buildTarget": "UnmatchedEditor Win64 Development, isolated worktree"
-  },
-  "latestAttempt": {
-    "merged_base": "9a5a54755",
-    "target": "UnmatchedEditor Win64 Development",
-    "buildExitCode": 6,
-    "liveCodingProject": "GenieMotionPreview",
-    "testExecuted": false
+    "status": "pass",
+    "commit": "1db6a67e38bde26226de1f35047d120b205efbc5",
+    "buildTarget": "UnmatchedEditor Win64 Development, Unmatched project module, isolated worktree",
+    "buildResult": "Succeeded",
+    "buildActions": 216,
+    "buildDurationActionsSeconds": 538.65,
+    "buildWrapper": "The wrapper reached its 570-second timeout. The same UnrealBuildTool process continued and wrote Result: Succeeded.",
+    "editorDllSha256": "a305fd4b9605ec66053d12b89a311aea9fc63fa1eb8684dd8719eb64a8bcf92d",
+    "automation": {
+      "filter": "Unmatched.S08.HeroesV2.Assets",
+      "exitCode": 0,
+      "found": [
+        1
+      ],
+      "passed": 1,
+      "failed": [],
+      "results": [
+        {
+          "result": "Success",
+          "name": "Assets look-dev C meshes, MIs, canonical skeletons and H2Anim clips load and match",
+          "path": "Unmatched.S08.HeroesV2.Assets look-dev C meshes, MIs, canonical skeletons and H2Anim clips load and match"
+        }
+      ]
+    }
   },
   "standaloneGameBuild": {
     "commit": "9a5a54755",
@@ -44,5 +57,12 @@
       "sarpedon": "exit=0 seconds=48"
     },
     "receipt": "packaged-current-roster/readback.json"
+  },
+  "earlierBlockedAttempt": {
+    "merged_base": "9a5a54755",
+    "target": "UnmatchedEditor Win64 Development",
+    "buildExitCode": 6,
+    "liveCodingProject": "GenieMotionPreview",
+    "testExecuted": false
   }
 }
