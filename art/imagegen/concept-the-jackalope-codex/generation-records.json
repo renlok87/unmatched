@@ -83,7 +83,7 @@
     "width": 1752,
     "height": 2336,
     "date": "2026-11-27",
-    "selected": true,
+    "selected": false,
     "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g2/checks-report.json",
     "prompt": {
       "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g2.txt",
@@ -106,11 +106,54 @@
       "visibleWatermark": false
     },
     "visualCheck": "Фигура и подставка полностью в кадре. Верхняя площадка показана ребром, четыре лапы имеют общую линию опоры, уши и рога читаются.",
-    "status": "selected_for_review",
+    "status": "superseded_after_review",
     "checkSummary": {
       "PASS": 13,
       "WARN": 0,
       "FAIL": 0
     }
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1a-design-front-g3",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1a",
+    "view": "design-front",
+    "attempt": 3,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
+        "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb",
+        "attachment": "referenced_image_paths[0]"
+      }
+    ],
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/prompt.txt",
+      "sha256": "45bb92b25b4c334d6b07e18c3de11408bd75690394d1074f3d5346187fd6a236"
+    },
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+    "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1510338,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "nativeFile": "exec-ef8f61a9-117d-4c8b-8af6-a41aea435b33.png",
+      "savedAtUtc": "2026-11-28T01:23:55+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "На 96×128 между ушами и роговыми вилками сохраняется тёмный просвет. Видны четыре лапы, передний просвет и прямая кромка подставки. Основные ветви рогов немного выше ушей.",
+    "status": "front_accepted"
   }
 ]

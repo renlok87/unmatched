@@ -1,0 +1,398 @@
+{
+  "scope": "Geometric offline hypothesis fixture. No production mesh, Unreal, or pipeline acceptance.",
+  "blender": "5.2.2 LTS",
+  "units": "Probe units for distances. Base reference plane z=0; radius 33.60.",
+  "contact_tolerance_uu": 0.35,
+  "candidate_topology": {
+    "root": null,
+    "pelvis": "root",
+    "chest": "pelvis",
+    "neck": "chest",
+    "head": "neck",
+    "tail": "pelvis",
+    "fore_upper.L": "chest",
+    "fore_lower.L": "fore_upper.L",
+    "fore_paw.L": "fore_lower.L",
+    "fore_upper.R": "chest",
+    "fore_lower.R": "fore_upper.R",
+    "fore_paw.R": "fore_lower.R",
+    "hind_upper.L": "pelvis",
+    "hind_lower.L": "hind_upper.L",
+    "hind_paw.L": "hind_lower.L",
+    "hind_upper.R": "pelvis",
+    "hind_lower.R": "hind_upper.R",
+    "hind_paw.R": "hind_lower.R"
+  },
+  "rig_rules_sha256": "9092b8f97dbfc9d27de0da03dc2f529b441867ca1591478a76c40a3288eebcec",
+  "negative_topology_controls": {
+    "wrong_parent": {
+      "rejected": true,
+      "missing": [],
+      "extra": [],
+      "parent_mismatch": [
+        "fore_paw.L"
+      ]
+    },
+    "missing_paw": {
+      "rejected": true,
+      "missing": [
+        "hind_paw.R"
+      ],
+      "extra": [],
+      "parent_mismatch": []
+    },
+    "unexpected_leaf": {
+      "rejected": true,
+      "missing": [],
+      "extra": [
+        "unsupported_leaf"
+      ],
+      "parent_mismatch": []
+    }
+  },
+  "source": {
+    "checks": {
+      "strict_18_bone_topology": true,
+      "normalized_vertex_weights": true,
+      "four_distinct_sole_patches": true,
+      "all_designated_plants_stable": true,
+      "no_sole_penetration": true,
+      "independent_fore_lift": true,
+      "nontrivial_torso_motion": true,
+      "root_stays_fixed": true,
+      "starts_and_returns_to_rest": true
+    },
+    "bone_count": 18,
+    "topology": {
+      "missing": [],
+      "extra": [],
+      "parent_mismatch": []
+    },
+    "stance": {
+      "centers_uu": {
+        "fore.L": [
+          9.0,
+          -18.0,
+          2.819276232912671e-06
+        ],
+        "fore.R": [
+          -9.0,
+          -18.0,
+          2.96237431030022e-06
+        ],
+        "hind.L": [
+          9.000000953674316,
+          16.999998092651367,
+          -2.0236007003404666e-06
+        ],
+        "hind.R": [
+          -9.000000953674316,
+          16.999998092651367,
+          -2.1189214294281555e-06
+        ]
+      },
+      "support_area_uu2": 629.9999990463239,
+      "min_centroid_separation_uu": 18.0,
+      "max_sole_vertex_radius_uu": 24.023528963240523,
+      "fore_hind_ordered": true,
+      "left_right_ordered": true
+    },
+    "weights": {
+      "vertices": 144,
+      "max_sum_error": 2.9802322387695312e-08,
+      "unweighted_vertices": 0,
+      "blended_vertices": 8
+    },
+    "animation": {
+      "diagonal_balance": {
+        "frames_inclusive": [
+          1,
+          30
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": true,
+            "max_xy_drift_uu": 7.688768146799611e-06,
+            "max_abs_z_from_base_uu": 9.946105819835793e-06,
+            "max_sole_vertex_displacement_uu": 9.164624134129445e-06,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 6.737654075550381e-06,
+            "peak_lift_frame": 3,
+            "min_z_uu": -1.9640897335193586e-06
+          },
+          "fore.R": {
+            "planted": true,
+            "max_xy_drift_uu": 1.1483759478370949e-05,
+            "max_abs_z_from_base_uu": 1.101710404327605e-05,
+            "max_sole_vertex_displacement_uu": 1.2001431543465682e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 8.048489689826965e-06,
+            "peak_lift_frame": 3,
+            "min_z_uu": -3.746470156329451e-07
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 9.725607897935456e-06,
+            "max_abs_z_from_base_uu": 1.1305070074740797e-05,
+            "max_sole_vertex_displacement_uu": 1.0703378324488542e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 7.16000840839115e-06,
+            "peak_lift_frame": 10,
+            "min_z_uu": -1.1305070074740797e-05
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 9.5367431640625e-06,
+            "max_abs_z_from_base_uu": 8.859159606799949e-06,
+            "max_sole_vertex_displacement_uu": 9.539823863640049e-06,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 4.440546717887628e-06,
+            "peak_lift_frame": 15,
+            "min_z_uu": -8.859159606799949e-06
+          }
+        },
+        "max_chest_translation_uu": 2.3658065418846306,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      },
+      "fore_gesture": {
+        "frames_inclusive": [
+          31,
+          60
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": false,
+            "max_xy_drift_uu": 3.4539801285320637,
+            "max_abs_z_from_base_uu": 3.0,
+            "max_sole_vertex_displacement_uu": 4.574927518614394,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.999997180723767,
+            "peak_lift_frame": 41,
+            "min_z_uu": -1.522922048025066e-06
+          },
+          "fore.R": {
+            "planted": false,
+            "max_xy_drift_uu": 2.731300587480243,
+            "max_abs_z_from_base_uu": 2.5000059604644775,
+            "max_sole_vertex_displacement_uu": 3.7027053434262256,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.50000228283443,
+            "peak_lift_frame": 50,
+            "min_z_uu": -1.8566607877801289e-06
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 5.7220458984375e-06,
+            "max_abs_z_from_base_uu": 5.635642082779668e-06,
+            "max_sole_vertex_displacement_uu": 5.95768192021648e-06,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 4.298985231798724e-06,
+            "peak_lift_frame": 43,
+            "min_z_uu": -5.635642082779668e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 5.7220458984375e-06,
+            "max_abs_z_from_base_uu": 5.730962584493682e-06,
+            "max_sole_vertex_displacement_uu": 5.957682047605206e-06,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 4.298985004425049e-06,
+            "peak_lift_frame": 43,
+            "min_z_uu": -5.730962584493682e-06
+          }
+        },
+        "max_chest_translation_uu": 2.229513575099998,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      }
+    }
+  },
+  "fbx_reimport": {
+    "checks": {
+      "strict_18_bone_topology": true,
+      "normalized_vertex_weights": true,
+      "four_distinct_sole_patches": true,
+      "all_designated_plants_stable": true,
+      "no_sole_penetration": true,
+      "independent_fore_lift": true,
+      "nontrivial_torso_motion": true,
+      "root_stays_fixed": true,
+      "starts_and_returns_to_rest": true
+    },
+    "bone_count": 18,
+    "topology": {
+      "missing": [],
+      "extra": [],
+      "parent_mismatch": []
+    },
+    "stance": {
+      "centers_uu": {
+        "fore.L": [
+          8.999999046325684,
+          -17.999998092651367,
+          3.874326921504689e-06
+        ],
+        "fore.R": [
+          -9.0,
+          -17.999998092651367,
+          3.874327830999391e-06
+        ],
+        "hind.L": [
+          9.0,
+          17.000003814697266,
+          -5.863133992534131e-06
+        ],
+        "hind.R": [
+          -9.0,
+          17.000003814697266,
+          -5.863134447281482e-06
+        ]
+      },
+      "support_area_uu2": 630.000017642974,
+      "min_centroid_separation_uu": 18.0,
+      "max_sole_vertex_radius_uu": 24.023526898969838,
+      "fore_hind_ordered": true,
+      "left_right_ordered": true
+    },
+    "weights": {
+      "vertices": 144,
+      "max_sum_error": 2.9802322387695312e-08,
+      "unweighted_vertices": 0,
+      "blended_vertices": 8
+    },
+    "animation": {
+      "diagonal_balance": {
+        "frames_inclusive": [
+          1,
+          30
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": true,
+            "max_xy_drift_uu": 1.9660499694908432e-05,
+            "max_abs_z_from_base_uu": 1.5031506336526945e-05,
+            "max_sole_vertex_displacement_uu": 2.3437539198260425e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.0214744634140516e-05,
+            "peak_lift_frame": 8,
+            "min_z_uu": -8.739460099604912e-06
+          },
+          "fore.R": {
+            "planted": true,
+            "max_xy_drift_uu": 1.9168616525880604e-05,
+            "max_abs_z_from_base_uu": 1.651539969316218e-05,
+            "max_sole_vertex_displacement_uu": 2.3821511180407558e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.0780986031022621e-05,
+            "peak_lift_frame": 8,
+            "min_z_uu": -1.3168940313335042e-05
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 1.1444091796875e-05,
+            "max_abs_z_from_base_uu": 1.0568850484560244e-05,
+            "max_sole_vertex_displacement_uu": 1.7087837160856948e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.4863908290863037e-05,
+            "peak_lift_frame": 14,
+            "min_z_uu": -7.1756539909983985e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 1.3385456893556785e-05,
+            "max_abs_z_from_base_uu": 8.804629942460451e-06,
+            "max_sole_vertex_displacement_uu": 1.373587433559204e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.1339784578012768e-05,
+            "peak_lift_frame": 14,
+            "min_z_uu": -8.804629942460451e-06
+          }
+        },
+        "max_chest_translation_uu": 2.3658054837272555,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      },
+      "fore_gesture": {
+        "frames_inclusive": [
+          31,
+          60
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": false,
+            "max_xy_drift_uu": 3.453974019619411,
+            "max_abs_z_from_base_uu": 2.9999990463256836,
+            "max_sole_vertex_displacement_uu": 4.57492370124939,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.999994456743025,
+            "peak_lift_frame": 41,
+            "min_z_uu": -6.236319677555002e-06
+          },
+          "fore.R": {
+            "planted": false,
+            "max_xy_drift_uu": 2.731287231889886,
+            "max_abs_z_from_base_uu": 2.4999988079071045,
+            "max_sole_vertex_displacement_uu": 3.7026911936146667,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.499994218323536,
+            "peak_lift_frame": 50,
+            "min_z_uu": -6.237760317162611e-06
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 7.62939453125e-06,
+            "max_abs_z_from_base_uu": 6.91692821419565e-06,
+            "max_sole_vertex_displacement_uu": 1.2016627634559879e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.1123718195449328e-05,
+            "peak_lift_frame": 43,
+            "min_z_uu": -6.91692821419565e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 7.62939453125e-06,
+            "max_abs_z_from_base_uu": 6.9142311076575425e-06,
+            "max_sole_vertex_displacement_uu": 1.2094640758085349e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.1123717285954626e-05,
+            "peak_lift_frame": 43,
+            "min_z_uu": -6.9142311076575425e-06
+          }
+        },
+        "max_chest_translation_uu": 2.2295144305997305,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      }
+    }
+  },
+  "fbx_roundtrip_centroid_error_uu": {
+    "fore.L": 2.046058451296021e-05,
+    "fore.R": 2.0981651836640092e-05,
+    "hind.L": 1.3174122953026408e-05,
+    "hind.R": 1.1929211901634681e-05
+  },
+  "fbx_roundtrip_centroids_preserved": true,
+  "fbx_sha256": "3c04bfe5876d1da97298669ec3a54a7fcc71833e31831f87b89c3df6e59cbf2f",
+  "pass": true
+}

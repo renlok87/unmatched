@@ -1,14 +1,14 @@
 {
   "figureId": "Bigfoot/sidekick/the-jackalope",
   "stage": "1a",
-  "status": "ожидает приёмки",
+  "status": "анфас 1a принят, контракт рига ожидает согласования",
   "selected": {
-    "id": "design-front-g2",
-    "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
-    "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb"
+    "id": "design-front-g3",
+    "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+    "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
   },
   "checks": {
-    "path": "art/imagegen/concept-the-jackalope-codex/design/checks-report.json",
+    "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
     "summary": {
       "PASS": 13,
       "WARN": 0,
@@ -16,11 +16,17 @@
     }
   },
   "visibleWatermark": false,
-  "visualObservation": "Фигура и подставка полностью в кадре. Верхняя площадка показана ребром, четыре лапы имеют общую линию опоры, уши и рога читаются.",
+  "visualObservation": "На 96×128 между ушами и роговыми вилками сохраняется тёмный просвет. Видны четыре лапы, передний просвет и прямая кромка подставки. Основные ветви рогов немного выше ушей.",
   "acceptance": {
-    "visualScore": null,
-    "verdict": null,
-    "reason": "Штатная приёмка пока недоступна. Сохранён кандидат для визуальной оценки."
+    "visualScore": 8.1,
+    "verdict": "pass",
+    "reason": "Две независимые оценки Codex (8,1 и 8,8). Использован один профиль по указанию продолжать без Opus.",
+    "final": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
   },
-  "tripoJobId": null
+  "tripoJobId": null,
+  "previousSelected": {
+    "id": "design-front-g2",
+    "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
+    "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb"
+  }
 }
