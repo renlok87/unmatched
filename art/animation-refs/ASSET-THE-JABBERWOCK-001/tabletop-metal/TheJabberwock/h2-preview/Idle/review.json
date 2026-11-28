@@ -1,0 +1,72 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-Idle",
+  "packetId": "a1849583ad617e4083fa00b50e19b4781269457fd1154322dadd844d97b007a7",
+  "packet": {
+    "packetId": "a1849583ad617e4083fa00b50e19b4781269457fd1154322dadd844d97b007a7",
+    "clipId": "TheJabberwock-H2-Idle",
+    "variantMapSha256": "294e7a5f3c86ad17c8f32eb8f5c8a5020343d28fe311a1f947abe984ad1130d8",
+    "payloadSha256": {
+      "X.mp4": "4007fd3ea1d3287ee67277fd9440d7efb62134b17dab42e5df3ea6663849db8e",
+      "Y.mp4": "f929d6d7615f7108d781aaa4ba5d15019df078e6b0e4b2e016a7ea0ac64dc596",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "ecc16bc854c0cb2b8fb48162f6bf55b31dc2f752af2f751a6a7877edbb49981f",
+      "Y-frames.jpg": "75e91692bda9fff2b7c7c559b82e7144812551cd8cdd41eddd076ef83832d77f",
+      "brief.md": "91982462b67c4028d88df4918fb16293a765ad5cab4b7395e4abaf538fd5167b"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "a1849583ad617e4083fa00b50e19b4781269457fd1154322dadd844d97b007a7",
+      "choice": "Y",
+      "accentSeconds": 1.71,
+      "evidence": [
+        "X от 1,50 до 3,00 с поднимает морду и переднюю лапу. Выше всего морда на 3,54 с, пасть открыта примерно с 3,00 по 4,00 с. Возврат занимает примерно до 5,75–6,25 с.",
+        "Y разворачивает голову к камере и раскрывает ближнее крыло. На кадре 41, 1,71 с, видны его контур, приподнятый хвост и обе опоры. Подставка неподвижна. К 2,50 с крыло сложено."
+      ],
+      "rigNotes": [
+        "Фиксировать корень и обе задние опоры. Контролировать вылет крыла сверху и сбоку."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "a1849583ad617e4083fa00b50e19b4781269457fd1154322dadd844d97b007a7",
+      "choice": "Y",
+      "accentSeconds": 1.75,
+      "evidence": [
+        "Y начинает движение около 0,92 с, даёт читаемый акцент с 1,67 по 1,83 с и возвращается к стойке около 2,42–2,58 с.",
+        "X удерживает высоко поднятую голову с 3,00 по 4,25 с. На финале морда правее, ближняя передняя лапа ниже."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "a1849583ad617e4083fa00b50e19b4781269457fd1154322dadd844d97b007a7",
+      "choice": "retake",
+      "evidence": [
+        "У Y на кадрах 40–44 раскрывается ближнее крыло. На 1,75 с его край выступает примерно на 84 px за левый видимый край подставки в 1280×720. Это противоречит требованию держать крылья сложенными.",
+        "Сравнение X на 0,000 и 9,958 с выявило сдвиги морды, передней лапы и видимых когтей ближней задней опоры относительно подставки. Сдвиги видны уже с 5,500 с."
+      ],
+      "rigNotes": [
+        "Использовать только тайминг Y. Поворот головы, минимальное движение плеча при сложенном крыле, обе задние опоры закреплены."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "reason": "A не возвращается в исходную стойку. B раскрывает крыло за границей базы. Переносить только ритм акцента B в новую пару.",
+  "retake": "TheJabberwock-H2-Idle-R2",
+  "retakeTimingSeconds": {
+    "onset": 0.92,
+    "accent": 1.75,
+    "return": [
+      2.42,
+      2.58
+    ]
+  }
+}

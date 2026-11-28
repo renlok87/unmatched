@@ -12,9 +12,9 @@
     "gamePrimary": 0,
     "gameVariants": 0,
     "owners": 2,
-    "clips": 8,
-    "candidateVideos": 16,
-    "pilotVideos": 16,
+    "clips": 9,
+    "candidateVideos": 18,
+    "pilotVideos": 18,
     "existingFullRig": 0,
     "rigRequired": 2
   },
@@ -139,7 +139,7 @@
         {
           "id": "TheJabberwock-H2-Idle",
           "type": "Idle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 60,
@@ -164,7 +164,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "TheJabberwock-H2-Idle-R2"
         },
         {
           "id": "TheJabberwock-H2-LungeAttack",
@@ -195,6 +196,37 @@
           ],
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/review.json",
           "winner": null
+        },
+        {
+          "id": "TheJabberwock-H2-Idle-R2",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-Idle-R2-A",
+              "letter": "A",
+              "direction": "Hold the exact same mouth shape and all claw contacts. Make only one very small inhale through the chest and a slight neck lift starting near 0.9 seconds, with the breath at about 1.75 seconds. Treat both folded wings, their tips, and the tail as rigid parts fixed to the pelvis and back. No wing articulation, jaw opening, roaring, steps, or upper-claw gesture. Match the same head and foreclaw silhouettes and exact hindclaw pixels by about 2.5 seconds",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-Idle-R2-B",
+              "letter": "B",
+              "direction": "Between 0.9 and 2.5 seconds, make a single small alert head tilt, accent around 1.75 seconds, using only the neck and head. Keep the jaw closed. Treat both folded wings and the tail as rigidly attached to the body. Do not animate any wing joint or move any wingtip. Keep both hind paws and foreclaws frozen in the same position for the entire shot. Use the identical initial projected silhouette by about 2.5 seconds",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/review.json",
+          "winner": null,
+          "supersedes": "TheJabberwock-H2-Idle"
         },
         {
           "id": "TheJabberwock-H2-HitReact",
