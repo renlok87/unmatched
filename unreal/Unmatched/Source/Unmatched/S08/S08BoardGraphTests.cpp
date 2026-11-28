@@ -647,6 +647,35 @@ bool FS08BoardGraphReachTest::RunTest(const FString&) {
   return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BoardGraphFogPathTest, "Unmatched.S08.BoardGraph.FogPath",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FS08BoardGraphFogPathTest::RunTest(const FString&) {
+  FS08BoardModel Board;
+  if (!TestTrue(TEXT("board"), BgSyntheticBoard(Board))) return false;
+  const FIntPoint From(0, 0), To(4, 1);
+  Board.FogCells = {From, To};
+  TArray<FS08BoardFighter> Fighters = {BgFighter(TEXT("m"), TEXT("A"), From.X, From.Y)};
+  Fighters[0].Name = TEXT("Invisible Man");
+
+  TestFalse(TEXT("fog does not create combat adjacency"), Board.IsAdjacent(From, To));
+  const FS08ReachMap Reach = FS08BoardModel::ComputeReachMap(Board, Fighters, TEXT("m"), 1);
+  TestEqual(TEXT("reach uses the fog link"), Reach.DistanceTo(To), 1);
+  TArray<FIntPoint> Path;
+  TestTrue(TEXT("ordinary maneuver draft finds the fog link"),
+      FS08BoardModel::BuildCanonicalPath(Board, Fighters, Reach, To, Path) && Path == TArray<FIntPoint>{To});
+  TestTrue(TEXT("quick move can send the reachable fog link"),
+      FS08BoardModel::BuildManeuverPath(Board, Fighters, TEXT("m"), 1, To.X, To.Y, Path) && Path == TArray<FIntPoint>{To});
+
+  Fighters[0].Name = TEXT("Dracula");
+  TestFalse(TEXT("another hero cannot use the fog link"),
+      FS08BoardModel::BuildManeuverPath(Board, Fighters, TEXT("m"), 1, To.X, To.Y, Path));
+  Fighters[0].Name = TEXT("Invisible Man");
+  Fighters.Add(BgFighter(TEXT("enemy"), TEXT("B"), To.X, To.Y));
+  TestFalse(TEXT("an occupied enemy fog cell is blocked"),
+      FS08BoardModel::BuildManeuverPath(Board, Fighters, TEXT("m"), 1, To.X, To.Y, Path));
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08BoardGraphWorldTest,
     "Unmatched.S08.BoardGraph.WorldToCell circle hit, miss between circles, layout frame",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)

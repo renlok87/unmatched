@@ -2359,9 +2359,7 @@ void AS08FlowGameMode::FinishPendingManeuver(int32 CellX, int32 CellY) {
   TArray<FS08ManeuverMove> Moves;
   FS08ManeuverMove Move;
   Move.FighterId = Mover->Id;
-  // Backend path convention (validateManeuver): every entry is one orthogonal
-  // step after the previous one, starting from the fighter's current cell -
-  // the starting cell itself is NOT part of the path.
+  // Each entry is one legal movement step from the previous cell. The path omits the starting cell.
   if (!FS08BoardModel::BuildManeuverPath(BoardModel, Fighters, Mover->Id, FS08BoardModel::FighterMovement(*Mover),
                                          CellX, CellY, Move.Path) ||
       Move.Path.IsEmpty()) {
