@@ -1,0 +1,18 @@
+{
+  "schema": "unmatched.tabletop-metal-editor-automation/1",
+  "before": {
+    "filter": "Unmatched.S08.HeroesV2.Assets",
+    "status": "fail",
+    "errors": [
+      "[2026.11.28-01.14.25:056][299]LogAutomationController: Error: Expected 'Loki rigid skeleton has one root' to be true. [C:\\tmp\\wt-tabletop-metal-miniatures\\unreal\\Unmatched\\Source\\Unmatched\\S08\\S08HeroesV2Tests.cpp(380)]",
+      "[2026.11.28-01.14.25:056][299]LogAutomationController: Error: Expected 'Loki rigid skeleton is packaged with the tabletop meshes' to be true. [C:\\tmp\\wt-tabletop-metal-miniatures\\unreal\\Unmatched\\Source\\Unmatched\\S08\\S08HeroesV2Tests.cpp(382)]"
+    ]
+  },
+  "change": "Validate an idle-only figure against its canonical skeleton when it uses that skeleton. Keep the single-root checks for rigid casts.",
+  "after": {
+    "status": "awaiting editor rebuild",
+    "buildExitCode": 6,
+    "buildError": "Unable to build while Live Coding is active",
+    "buildTarget": "UnmatchedEditor Win64 Development, isolated worktree"
+  }
+}
