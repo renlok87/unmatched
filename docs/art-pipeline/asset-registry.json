@@ -6569,7 +6569,7 @@
     },
     {
       "id": "ASSET-MUHAMMAD-ALI-001",
-      "name": "Muhammad Ali, игровая фигура H2LD",
+      "name": "Muhammad Ali, игровая фигура H2LD и витрина HPLD",
       "category": "hero",
       "contentKey": null,
       "manifest06Row": null,
@@ -6580,12 +6580,15 @@
       "stage": "ue-editor-frames",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
-      "source3d": [{"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx", "root": "repo", "kind": "file", "expect": "exists", "role": "Исходник H2LD, использование для локальной интеграции подтверждено пользователем", "sha256": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c"}],
+      "source3d": [
+        {"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx", "root": "repo", "kind": "file", "expect": "exists", "role": "Исходник H2LD, использование для локальной интеграции подтверждено пользователем", "sha256": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c"},
+        {"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-tripo/source/muhammad-ali-h2-tripo-a26d04a3-tex8k-pbr.glb", "root": "repo", "kind": "file", "expect": "exists", "role": "Исходник витрины HPLD, использование для локальной интеграции подтверждено пользователем", "sha256": "dff2e9ad72f421a7f40955fcfdb02ea9f6d6c85b244958f44760552b63fab36b"}
+      ],
       "layers": [],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
       "nextStep": null,
       "blocker": null,
-      "doneCriteria": "Импорт меша, MI, канонического скелета и четырёх клипов; игровой матч от выбора до финала.",
+      "doneCriteria": "Импорт игрового меша, MI, канонического скелета и четырёх клипов; витрина HPLD в лобби и на VS; игровой матч от выбора до финала.",
       "acceptanceEvidence": [],
       "evidence": [
         {"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "Права, риг и этапы подключения"},
@@ -6593,6 +6596,7 @@
         {"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/stage7a-20261128/verify-v1.json", "root": "repo", "kind": "file", "expect": "exists", "role": "Проверка меша, скелета, текстур, командных материалов и клипов"},
         {"path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/stage7a-20261128/preview-SK_MuhammadAli_H2LD-v1.png", "root": "repo", "kind": "file", "expect": "exists", "role": "Превью меша в UE"},
         {"path": "/Game/PipelineCandidates/MuhammadAli/H2LD/Meshes/SK_MuhammadAli_H2LD", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Игровая фигура"},
+        {"path": "/Game/PipelineCandidates/MuhammadAli/HPLD/SM_MuhammadAli_HP_Showcase", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Витрина выбора героя и экрана VS"},
         {"path": "docs/game-design/evidence/2026-11-28-roster-art-hub/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "Данные колоды и проверка ростера"},
         {"path": "docs/game-design/evidence/2026-11-28-roster-art-hub/ali-bruce.actions.txt", "root": "repo", "kind": "file", "expect": "exists", "role": "Полная дуэль Али против Брюса на Marmoreal, комната NP4SWJ"}
       ],

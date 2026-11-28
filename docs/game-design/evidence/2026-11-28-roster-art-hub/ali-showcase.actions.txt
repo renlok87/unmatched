@@ -1,0 +1,103 @@
+ROOM ali-showcase-live W75BE8
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Muhammad Ali', True], ['Bruce Lee', True]]}
+MATCH_CODE W75BE8
+STANCE_STATE seq=1 ali=float(default) bruce=none
+STANCE seq=1 seat=0 start -> float
+W75BE8 seq=1 turn=1 seat=0 begin maneuver
+W75BE8 seq=2 turn=1 seat=0 Muhammad Ali -> M25
+W75BE8 seq=3 turn=1 seat=0 begin maneuver
+W75BE8 seq=4 turn=1 seat=0 Muhammad Ali -> M26
+W75BE8 seq=5 turn=2 seat=1 begin maneuver
+W75BE8 seq=6 turn=2 seat=1 Bruce Lee -> M23
+W75BE8 seq=7 turn=2 seat=1 Bruce Lee: Jeet Kune Do: Intercepting Fist against Muhammad Ali
+W75BE8 seq=8 turn=2 seat=0 defend with Rope-a-dope
+COMBAT 10 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Jeet Kune Do: Intercepting Fist', None, []), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Intercepting Fist', 1, [])]
+COMBAT_VALUES 10 f-1-hero 3 2 1 True
+W75BE8 seq=10 turn=2 seat=1 Bruce Lee: Jeet Kune Do: Wrist Lock against Muhammad Ali
+W75BE8 seq=11 turn=2 seat=0 defend with Momentous Shift
+COMBAT 13 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Jeet Kune Do: Wrist Lock', 1, ['cmq7d4b260007wi20tutudxoa']), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Wrist Lock', 1, [])]
+COMBAT_VALUES 13 f-1-hero 3 3 0 False
+W75BE8 seq=13 turn=2 seat=1 scheme Nunchaku
+W75BE8 seq=14 turn=2 seat=1 Bruce Lee: Skirmish against Muhammad Ali
+W75BE8 seq=15 turn=2 seat=0 defend with Momentous Shift
+W75BE8 seq=17 turn=2 seat=1 cmq7d7apd008xwi7476faqd4n-after-0-p0
+COMBAT 18 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Skirmish', None, ['f-1-hero', 'f-0-hero'])]
+COMBAT_VALUES 18 f-1-hero 5 3 2 True
+W75BE8 seq=18 turn=2 seat=1 ability-bruce-lee-move-17-p0
+W75BE8 seq=19 turn=3 seat=0 begin maneuver
+W75BE8 seq=20 turn=3 seat=0 Muhammad Ali -> M23
+ALI ATTACK seq=21 stance=float distance=2 card=Stick and move printed=2
+W75BE8 seq=21 turn=3 seat=0 Muhammad Ali: Stick and move against Bruce Lee
+W75BE8 seq=22 turn=3 seat=1 no defense
+STANCE_STATE seq=23 ali=sting bruce=none
+STANCE seq=23 seat=0 float -> sting
+COMBAT 23 cancelled attacker=False defender=False [('SET_OPPONENT_CARD_VALUE', 'NO_TARGETS', 'Stick and move', None, []), ('DAMAGE', 'NO_TARGETS', 'Stick and move', None, [])]
+COMBAT_VALUES 23 f-0-hero 2 0 2 True
+W75BE8 seq=23 turn=4 seat=1 begin maneuver
+W75BE8 seq=24 turn=4 seat=1 Bruce Lee -> M24
+W75BE8 seq=25 turn=4 seat=1 scheme Nunchaku
+W75BE8 seq=26 turn=4 seat=1 Bruce Lee: Momentous Shift against Muhammad Ali
+W75BE8 seq=27 turn=4 seat=0 defend with Close and clinch
+W75BE8 seq=29 turn=4 seat=0 cmq7d7b5g00tjwi74ff3aiiqb-immediately-0-p0
+COMBAT 30 cancelled attacker=False defender=False [('PLACE', 'CHOICE', 'Close and clinch', None, []), ('IMMOBILIZE', 'APPLIED', 'Close and clinch', None, ['f-1-hero', 'f-0-hero']), ('SET_VALUE', 'APPLIED', 'Momentous Shift', 5, [])]
+COMBAT_VALUES 30 f-1-hero 6 3 3 True
+ALI ATTACK seq=30 stance=sting distance=1 card=Jab printed=1
+W75BE8 seq=30 turn=5 seat=0 Muhammad Ali: Jab against Bruce Lee
+ALI ATTACK seq=30 stance=sting distance=1 card=Fancy footwork printed=1
+W75BE8 seq=30 turn=5 seat=0 Muhammad Ali: Fancy footwork against Bruce Lee
+W75BE8 seq=31 turn=5 seat=1 no defense
+W75BE8 seq=32 turn=5 seat=0 cmq7d7b5i00tnwi74bkgvwgfe-immediately-0-p0
+STANCE_STATE seq=33 ali=float bruce=none
+STANCE seq=33 seat=0 sting -> float
+COMBAT 33 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Fancy footwork', None, ['f-0-hero'])]
+COMBAT_VALUES 33 f-0-hero 3 0 3 True
+ALI ATTACK seq=33 stance=float distance=1 card=Jab printed=1
+W75BE8 seq=33 turn=5 seat=0 Muhammad Ali: Jab against Bruce Lee
+W75BE8 seq=34 turn=5 seat=1 defend with Little Dragon
+W75BE8 seq=36 turn=5 seat=0 cmq7d7b5c00tbwi74s3jjgdq3-after-2-p0
+COMBAT 37 cancelled attacker=False defender=False [('DRAW_CARD', 'APPLIED', 'Little Dragon', 2, ['cmq7d4b260007wi20tutudxoa']), ('DRAW_CARD', 'APPLIED', 'Jab', 1, ['cmq7d4b3z000ewi205ca0fphl']), ('GAIN_ACTION', 'APPLIED', 'Jab', 1, []), ('MOVE', 'CHOICE', 'Jab', None, [])]
+COMBAT_VALUES 37 f-0-hero 1 2 0 False
+ALI ATTACK seq=37 stance=float distance=1 card=Fancy footwork printed=1
+W75BE8 seq=37 turn=5 seat=0 Muhammad Ali: Fancy footwork against Bruce Lee
+ALI ATTACK seq=37 stance=float distance=1 card=Fancy footwork printed=1
+W75BE8 seq=37 turn=5 seat=0 Muhammad Ali: Fancy footwork against Bruce Lee
+W75BE8 seq=38 turn=5 seat=1 defend with Be Like Water
+W75BE8 seq=40 turn=5 seat=0 cmq7d7b5i00tnwi74bkgvwgfe-immediately-0-p0
+REVEAL RECOVER_FROM_DISCARD ['Jeet Kune Do: Intercepting Fist', 'Jeet Kune Do: Wrist Lock']
+W75BE8 seq=41 turn=5 seat=1 cmq7d7aou0081wi74cme68ayg-after-0-s40-p0
+COMBAT 42 cancelled attacker=False defender=False [('MOVE', 'CHOICE', 'Fancy footwork', None, ['f-0-hero']), ('REVEALED_CARD_CHOICE', 'CHOICE', 'Be Like Water', None, ['cmq7d4b260007wi20tutudxoa'])]
+COMBAT_VALUES 42 f-0-hero 1 3 0 False
+W75BE8 seq=42 turn=6 seat=1 Bruce Lee: Jeet Kune Do: Intercepting Fist against Muhammad Ali
+W75BE8 seq=43 turn=6 seat=0 no defense
+COMBAT 44 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Jeet Kune Do: Intercepting Fist', None, []), ('GAIN_ACTION', 'APPLIED', 'Jeet Kune Do: Intercepting Fist', 1, [])]
+COMBAT_VALUES 44 f-1-hero 3 0 3 True
+W75BE8 seq=44 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+W75BE8 seq=45 turn=6 seat=0 no defense
+COMBAT 46 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 46 f-1-hero 2 0 2 True
+W75BE8 seq=46 turn=6 seat=1 Bruce Lee: Feint against Muhammad Ali
+W75BE8 seq=47 turn=6 seat=0 no defense
+COMBAT 48 cancelled attacker=False defender=True [('CANCEL_EFFECTS', 'APPLIED', 'Feint', None, [])]
+COMBAT_VALUES 48 f-1-hero 2 0 2 True
+W75BE8 seq=48 turn=6 seat=1 ability-bruce-lee-move-47-p0
+W75BE8 seq=49 turn=7 seat=0 begin maneuver
+W75BE8 seq=50 turn=7 seat=0 draw without moving
+ALI ATTACK seq=51 stance=float distance=1 card=The greatest printed=4
+W75BE8 seq=51 turn=7 seat=0 Muhammad Ali: The greatest against Bruce Lee
+W75BE8 seq=52 turn=7 seat=1 no defense
+STANCE_STATE seq=53 ali=sting bruce=none
+STANCE seq=53 seat=0 float -> sting
+COMBAT 53 cancelled attacker=False defender=False []
+COMBAT_VALUES 53 f-0-hero 4 0 4 True
+W75BE8 seq=53 turn=8 seat=1 begin maneuver
+W75BE8 seq=54 turn=8 seat=1 draw without moving
+W75BE8 seq=55 turn=8 seat=1 begin maneuver
+W75BE8 seq=56 turn=8 seat=1 draw without moving
+W75BE8 seq=57 turn=8 seat=1 ability-bruce-lee-move-57-p0
+W75BE8 seq=58 turn=9 seat=0 begin maneuver
+W75BE8 seq=59 turn=9 seat=0 draw without moving
+ALI ATTACK seq=60 stance=sting distance=1 card=Close and clinch printed=3
+W75BE8 seq=60 turn=9 seat=0 Muhammad Ali: Close and clinch against Bruce Lee
+W75BE8 seq=61 turn=9 seat=1 no defense
+W75BE8 seq=62 turn=9 seat=0 cmq7d7b5g00tjwi74ff3aiiqb-immediately-0-p0
+FINAL FINISHED cmwznh4vo00fgl44ma3gnw18y turn=9 winner=cmq7d4b3z000ewi205ca0fphl
