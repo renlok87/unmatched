@@ -1,0 +1,33 @@
+Инкрементальная сборка после остановки обоих тестовых клиентов.
+Проект GenieMotionPreview держал общий mutex Live Coding. Перед повтором подтверждено, что открытый редактор другого проекта не загрузил модулей Unmatched.
+
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnmatchedEditor Win64 Development -Project=C:\Users\ren\WebstormProjects\unmached\unmached\unreal\Unmatched\Unmatched.uproject -WaitMutex -MaxParallelActions=4
+Unable to build while Live Coding is active. Exit the editor and game, or press Ctrl+Alt+F11 if iterating on code in the editor or game
+Result: Failed (OtherCompilationError)
+EXIT=6
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnmatchedEditor Win64 Development -Project=C:\Users\ren\WebstormProjects\unmached\unmached\unreal\Unmatched\Unmatched.uproject -WaitMutex -MaxParallelActions=4 -NoHotReloadFromIDE
+Result: Succeeded
+EXIT=0
+
+node tools/s08/run-ue-tests.cjs "Unmatched.S08.Hud.Card+Unmatched.S08.CardMedia+Unmatched.S09.HudPress.Card" C:/tmp/roster-next-final-ue-tests.log
+[run 1/1] EXIT=0
+[run 1/1] [2026.11.28-01.51.20:513][300]LogAutomationCommandLine: Display: Found 16 automation tests based on 'Unmatched.S08.Hud.Card+Unmatched.S08.CardMedia+Unmatched.S09.HudPress.Card'
+[run 1/1] [2026.11.28-01.51.20:762][303]LogAutomationController: Display: Test Completed. Result={Success} Name={Assets imported textures match the CP-02 import contract (out of git)} Path={Unmatched.S08.CardMedia.Assets imported textures match the CP-02 import contract (out of git)}
+[run 1/1] [2026.11.28-01.51.20:812][306]LogAutomationController: Display: Test Completed. Result={Success} Name={Flags S08PortraitLegacy and S08CardArtLegacy parsed and traced in ARTLOOK} Path={Unmatched.S08.CardMedia.Flags S08PortraitLegacy and S08CardArtLegacy parsed and traced in ARTLOOK}
+[run 1/1] [2026.11.28-01.51.20:862][309]LogAutomationController: Display: Test Completed. Result={Success} Name={Registry shipped cards, backs and portraits, uv = src / pad} Path={Unmatched.S08.CardMedia.Registry shipped cards, backs and portraits, uv = src / pad}
+[run 1/1] [2026.11.28-01.51.20:905][310]LogAutomationController: Display: Test Completed. Result={Success} Name={6; 1440p 150 percent capped} Path={Unmatched.S08.Hud.Card.Cap 1080p 100 percent hand and combat at most 1.0, inspector at most 1.6; 1440p 150 percent capped}
+[run 1/1] [2026.11.28-01.51.20:950][313]LogAutomationController: Display: Test Completed. Result={Success} Name={5 over 150 ms, selected and focus, lowered without preview, cap, reduced} Path={Unmatched.S08.Hud.Card.Hover hover 1.5 over 150 ms, selected and focus, lowered without preview, cap, reduced}
+[run 1/1] [2026.11.28-01.51.21:001][316]LogAutomationController: Display: Test Completed. Result={Success} Name={7 over 150 ms with why, new dot 0 72 120 180 ms, reduced motion} Path={Unmatched.S08.Hud.Card.States unplayable 0.6 and 0.7 over 150 ms with why, new dot 0 72 120 180 ms, reduced motion}
+[run 1/1] [2026.11.28-01.51.21:050][319]LogAutomationController: Display: Test Completed. Result={Success} Name={Boost own boost face down with chip plus N after the flip, opponent chip without a number} Path={Unmatched.S08.Hud.Card.Boost own boost face down with chip plus N after the flip, opponent chip without a number}
+[run 1/1] [2026.11.28-01.51.21:097][322]LogAutomationController: Display: Test Completed. Result={Success} Name={Discard candidate warning edge, marked 16 su down in 150 ms with card-drop} Path={Unmatched.S08.Hud.Card.Discard candidate warning edge, marked 16 su down in 150 ms with card-drop}
+[run 1/1] [2026.11.28-01.51.21:146][325]LogAutomationController: Display: Test Completed. Result={Success} Name={Fit window 142x200 at 150x208, contain of RU / EN scans and the back, the drawn size} Path={Unmatched.S08.Hud.Card.Fit window 142x200 at 150x208, contain of RU / EN scans and the back, the drawn size}
+[run 1/1] [2026.11.28-01.51.21:197][328]LogAutomationController: Display: Test Completed. Result={Success} Name={Flip reveal 80 plus 80 ms, face only from the edge frame, defense delay 120, reduced cross-fade} Path={Unmatched.S08.Hud.Card.Flip reveal 80 plus 80 ms, face only from the edge frame, defense delay 120, reduced cross-fade}
+[run 1/1] [2026.11.28-01.51.21:247][331]LogAutomationController: Display: Test Completed. Result={Success} Name={Key 54 MVP scans and 2 backs by heroSlug cardSlug, unknown key falls back with a Warning} Path={Unmatched.S08.Hud.Card.Key 54 MVP scans and 2 backs by heroSlug cardSlug, unknown key falls back with a Warning}
+[run 1/1] [2026.11.28-01.51.21:296][334]LogAutomationController: Display: Test Completed. Result={Success} Name={Material M_UmCardFace parameters, Rec709 desaturation, UVRect cuts the padding, card frame skins} Path={Unmatched.S08.Hud.Card.Material M_UmCardFace parameters, Rec709 desaturation, UVRect cuts the padding, card frame skins}
+[run 1/1] [2026.11.28-01.51.21:347][337]LogAutomationController: Display: Test Completed. Result={Success} Name={PlayedFlash} Path={Unmatched.S08.Hud.Card.PlayedFlash}
+[run 1/1] [2026.11.28-01.51.21:397][339]LogAutomationController: Display: Test Completed. Result={Success} Name={TitleFit the text-only face title steps down a type until it wraps into 3 lines inside the card} Path={Unmatched.S08.Hud.Card.TitleFit the text-only face title steps down a type until it wraps into 3 lines inside the card}
+[run 1/1] [2026.11.28-01.51.21:417][341]LogAutomationController: Display: Test Completed. Result={Success} Name={Tree UUmCardWidget default tree, every BindWidget, only the card takes the pointer, WBP_UmCard} Path={Unmatched.S08.Hud.Card.Tree UUmCardWidget default tree, every BindWidget, only the card takes the pointer, WBP_UmCard}
+[run 1/1] [2026.11.28-01.51.21:450][343]LogAutomationController: Display: Test Completed. Result={Success} Name={Card synthetic clicks on UUmCardWidget n 24, holds 0 and 50 ms, a re-apply in between, 0 lost} Path={Unmatched.S09.HudPress.Card synthetic clicks on UUmCardWidget n 24, holds 0 and 50 ms, a re-apply in between, 0 lost}
+[run 1/1] [2026.11.28-01.51.21:467][344]LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****
+
+Контракт CP-02 проверил 258 импортированных текстур.

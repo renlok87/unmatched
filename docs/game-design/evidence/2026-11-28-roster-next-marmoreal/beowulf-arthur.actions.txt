@@ -1,0 +1,86 @@
+ROOM roster-next-beowulf-arthur MRLDCZ
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Beowulf', True], ['King Arthur', True]]}
+RAGE_STATE 1 1 Beowulf HP 17 Wiglaf HP 9
+MRLDCZ seq=1 turn=1 seat=0 Beowulf: scheme Vigor and Courage
+RAGE_STATE 2 3 Beowulf HP 17 Wiglaf HP 9
+MRLDCZ seq=2 turn=1 seat=0 begin maneuver
+MRLDCZ seq=3 turn=1 seat=0 Beowulf moves to M21
+MRLDCZ seq=4 turn=2 seat=1 Merlin: scheme Command the Storms
+CHOICE 5 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p0 optional=True options=[]
+MRLDCZ seq=5 turn=2 seat=1 MOVE
+CHOICE 6 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p1 optional=True options=[]
+MRLDCZ seq=6 turn=2 seat=1 MOVE
+CHOICE 7 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p2 optional=True options=[]
+MRLDCZ seq=7 turn=2 seat=1 MOVE
+CHOICE 8 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p3 optional=True options=[]
+MRLDCZ seq=8 turn=2 seat=1 MOVE
+MRLDCZ seq=9 turn=2 seat=1 begin maneuver
+MRLDCZ seq=10 turn=2 seat=1 King Arthur moves to M28
+MRLDCZ seq=11 turn=3 seat=0 Beowulf: scheme Vigor and Courage
+MRLDCZ seq=12 turn=3 seat=0 begin maneuver
+MRLDCZ seq=13 turn=3 seat=0 Beowulf moves to M27
+MRLDCZ seq=14 turn=4 seat=1 King Arthur: The Aid of Morgana vs Beowulf
+DEFENSE WINDOW 15 The Aid of Morgana 4 Beowulf
+MRLDCZ seq=15 turn=4 seat=0 no defense
+COMBAT 16 4 0 4 False [('DRAW_CARD', 2, 'APPLIED', 'The Aid of Morgana')] [('Beowulf', 13), ('Wiglaf', 9), ('King Arthur', 18), ('Merlin', 7)]
+MRLDCZ seq=16 turn=4 seat=1 King Arthur: Divine Intervention vs Beowulf
+DEFENSE WINDOW 17 Divine Intervention 3 Beowulf
+MRLDCZ seq=17 turn=4 seat=0 no defense
+CHOICE 18 seat=1 kind=MOVE id=cmq7d7b1e00o5wi74xmy8zb0v-after-0-p0 optional=True options=[]
+MRLDCZ seq=18 turn=4 seat=1 MOVE
+COMBAT 19 3 0 3 False [('MOVE', None, 'CHOICE', 'Divine Intervention')] [('Beowulf', 10), ('Wiglaf', 9), ('King Arthur', 18), ('Merlin', 7)]
+MRLDCZ seq=19 turn=5 seat=0 Beowulf: scheme Golden Drinking Horn
+CHOICE 20 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-p0 optional=True options=[{'index': 0, 'label': 'Выбрать эффектов: 1'}, {'index': 1, 'label': 'Выбрать эффектов: 2'}, {'index': 2, 'label': 'Выбрать эффектов: 3'}]
+MRLDCZ seq=20 turn=5 seat=0 CHOOSE_ONE
+CHOICE 21 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-opt0-0-p1 optional=None options=[{'index': 0, 'label': 'Добрать 2 карты'}, {'index': 1, 'label': 'Переместить Беовульфа до 4 клеток'}, {'index': 2, 'label': 'Восстановить Беовульфу 2 HP'}]
+MRLDCZ seq=21 turn=5 seat=0 CHOOSE_ONE
+RAGE_STATE 22 2 Beowulf HP 10 Wiglaf HP 9
+MRLDCZ seq=22 turn=5 seat=0 Beowulf: scheme Vigor and Courage
+RAGE_STATE 23 3 Beowulf HP 10 Wiglaf HP 9
+MRLDCZ seq=23 turn=6 seat=1 begin maneuver
+MRLDCZ seq=24 turn=6 seat=1 King Arthur moves to M28
+MRLDCZ seq=25 turn=6 seat=1 King Arthur: Skirmish vs Beowulf
+DEFENSE WINDOW 26 Skirmish 4 Beowulf
+MRLDCZ seq=26 turn=6 seat=0 no defense
+CHOICE 27 seat=1 kind=MOVE id=cmq7d7b1l00odwi74c2cay62t-after-0-p0 optional=False options=[]
+MRLDCZ seq=27 turn=6 seat=1 MOVE
+COMBAT 28 4 0 4 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Beowulf', 6), ('Wiglaf', 9), ('King Arthur', 18), ('Merlin', 7)]
+MRLDCZ seq=28 turn=7 seat=0 begin maneuver
+MRLDCZ seq=29 turn=7 seat=0 Beowulf moves to M28
+MRLDCZ seq=30 turn=7 seat=0 Beowulf: The Ancient Heirloom vs King Arthur
+DEFENSE WINDOW 31 The Ancient Heirloom 3 King Arthur
+MRLDCZ seq=31 turn=7 seat=1 no defense
+CHOICE 32 seat=0 kind=CHOOSE_ONE id=cmq7d7alp003rwi747e3mugc2-during-0-p0 optional=True options=[{'index': 0, 'label': 'Ярость −2, значение карты 5'}]
+MRLDCZ seq=32 turn=7 seat=0 CHOOSE_ONE
+RAGE_STATE 33 1 Beowulf HP 6 Wiglaf HP 9
+CHOICE 33 seat=0 kind=BOOST_CHOICE id=cmq7d7alp003rwi747e3mugc2-during-1-boost-32 optional=True options=[]
+MRLDCZ seq=33 turn=7 seat=0 BOOST_CHOICE
+RAGE_STATE 34 0 Beowulf HP 6 Wiglaf HP 9
+COMBAT 34 6 0 6 False [('CHOOSE_ONE', None, 'CHOICE', 'The Ancient Heirloom'), ('MODIFY_RAGE', -2, 'APPLIED', 'The Ancient Heirloom'), ('SET_VALUE', 5, 'APPLIED', 'The Ancient Heirloom'), ('BOOST', None, 'CHOICE', 'The Ancient Heirloom')] [('Beowulf', 6), ('Wiglaf', 9), ('King Arthur', 12), ('Merlin', 7)]
+MRLDCZ seq=34 turn=8 seat=1 King Arthur: Skirmish vs Beowulf
+MRLDCZ seq=34 turn=8 seat=1 King Arthur: Skirmish vs Beowulf
+DEFENSE WINDOW 35 Skirmish 4 Beowulf
+MRLDCZ seq=35 turn=8 seat=0 no defense
+RAGE_STATE 36 1 Beowulf HP 2 Wiglaf HP 9
+MRLDCZ seq=36 turn=8 seat=1 MOVE
+COMBAT 37 4 0 4 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Beowulf', 2), ('Wiglaf', 9), ('King Arthur', 12), ('Merlin', 7)]
+MRLDCZ seq=37 turn=8 seat=1 begin maneuver
+MRLDCZ seq=38 turn=8 seat=1 King Arthur moves to M29
+MRLDCZ seq=39 turn=9 seat=0 Beowulf: Epic Poem vs King Arthur
+DEFENSE WINDOW 40 Epic Poem 2 King Arthur
+MRLDCZ seq=40 turn=9 seat=1 no defense
+RAGE_STATE 41 2 Beowulf HP 2 Wiglaf HP 9
+COMBAT 41 4 0 4 False [('MODIFY_RAGE', 1, 'APPLIED', 'Epic Poem'), ('VALUE_PER_COUNT', 2, 'APPLIED', 'Epic Poem')] [('Beowulf', 2), ('Wiglaf', 9), ('King Arthur', 8), ('Merlin', 7)]
+MRLDCZ seq=41 turn=9 seat=0 Beowulf: Epic Poem vs King Arthur
+DEFENSE WINDOW 42 Epic Poem 2 King Arthur
+MRLDCZ seq=42 turn=9 seat=1 no defense
+RAGE_STATE 43 3 Beowulf HP 2 Wiglaf HP 9
+COMBAT 43 5 0 5 False [('MODIFY_RAGE', 1, 'APPLIED', 'Epic Poem'), ('VALUE_PER_COUNT', 3, 'APPLIED', 'Epic Poem')] [('Beowulf', 2), ('Wiglaf', 9), ('King Arthur', 3), ('Merlin', 7)]
+MRLDCZ seq=43 turn=10 seat=1 King Arthur: Swift Strike vs Beowulf
+DEFENSE WINDOW 44 Swift Strike 3 Beowulf
+MRLDCZ seq=44 turn=10 seat=0 no defense
+FINAL code=MRLDCZ status=FINISHED game=cmwzpp0xb00dzl44nrp2f3i8r turn=10 seq=45 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Beowulf 0
+FINAL FIGHTER Wiglaf 9
+FINAL FIGHTER King Arthur 3
+FINAL FIGHTER Merlin 7

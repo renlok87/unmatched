@@ -1,0 +1,172 @@
+ROOM roster-next-red-medusa DXF2XB
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Little Red', True], ['Medusa', True]]}
+BASKET_STATE 1 WILD
+DXF2XB seq=1 turn=1 seat=0 Little Red: scheme Never Leave the Path
+CHOICE 2 seat=0 kind=CHOOSE_ONE id=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-p0 optional=None options=[{'index': 0, 'label': 'Шкура — переместить Красную Шапочку и получить действие'}, {'index': 1, 'label': 'Нож — нанести 2 урона врагам в зоне'}, {'index': 2, 'label': 'Аконит — взять 3 карты'}]
+OPTIONS_PICK 2 2 Аконит — взять 3 карты
+DXF2XB seq=2 turn=1 seat=0 CHOOSE_ONE
+BASKET_STATE 3 Never Leave the Path 🐺
+DXF2XB seq=3 turn=1 seat=0 Little Red: scheme Into the Woods
+CHOICE 4 seat=0 kind=MOVE id=cmq7d7b2n00plwi740iqsyt9e-fullText-0-p0 optional=True options=[]
+DXF2XB seq=4 turn=1 seat=0 MOVE
+BASKET_STATE 5 Into the Woods 🐺🌹⚔️
+DXF2XB seq=5 turn=1 seat=0 begin maneuver
+DXF2XB seq=6 turn=1 seat=0 Little Red moves to M25
+CHOICE 7 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+DXF2XB seq=7 turn=2 seat=1 TARGET_FIGHTER
+DXF2XB seq=8 turn=2 seat=1 Medusa: Dash vs Little Red
+DEFENSE WINDOW 9 Dash 3 Little Red
+DXF2XB seq=9 turn=2 seat=0 Little Red defends with What Big Eyes You Have
+BASKET_STATE 11 What Big Eyes You Have 🐺
+COMBAT 11 3 3 0 True [('CANCEL_EFFECTS', None, 'APPLIED', 'What Big Eyes You Have 🐺')] [('Little Red', 13), ('Huntsman', 9), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=11 turn=2 seat=1 Medusa: Feint vs Little Red
+DEFENSE WINDOW 12 Feint 2 Little Red
+DXF2XB seq=12 turn=2 seat=0 Little Red defends with What a Terrible Big Mouth You Have
+BASKET_STATE 14 What a Terrible Big Mouth You Have ⚔️
+COMBAT 14 2 2 0 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Little Red', 13), ('Huntsman', 9), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=14 turn=3 seat=0 Huntsman: scheme A Grimm Tale
+BASKET_STATE 15 A Grimm Tale 🌹
+DXF2XB seq=15 turn=3 seat=0 begin maneuver
+DXF2XB seq=16 turn=3 seat=0 Little Red moves to M26
+DXF2XB seq=17 turn=4 seat=1 TARGET_FIGHTER
+DXF2XB seq=18 turn=4 seat=1 Harpies: Regroup vs Little Red
+DEFENSE WINDOW 19 Regroup 1 Little Red
+DXF2XB seq=19 turn=4 seat=0 Little Red defends with What's That In My Basket?
+BASKET_STATE 21 What's That In My Basket? 🌟
+COMBAT 21 1 4 0 False [('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Little Red', 13), ('Huntsman', 9), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=21 turn=4 seat=1 Medusa: Second Shot vs Little Red
+DEFENSE WINDOW 22 Second Shot 3 Little Red
+DXF2XB seq=22 turn=4 seat=0 Little Red defends with Stones in the Belly
+CHOICE 24 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-23 optional=True options=[]
+DXF2XB seq=24 turn=4 seat=1 BOOST_CHOICE
+BASKET_STATE 25 Stones in the Belly 🌹
+COMBAT 25 5 5 0 False [('BOOST', 3, 'APPLIED', 'Stones in the Belly 🌹'), ('BOOST', None, 'CHOICE', 'Second Shot')] [('Little Red', 13), ('Huntsman', 9), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=25 turn=5 seat=0 begin maneuver
+DXF2XB seq=26 turn=5 seat=0 Huntsman moves to M09
+DXF2XB seq=27 turn=5 seat=0 Little Red: scheme Never Leave the Path
+BASKET_STATE 28 Never Leave the Path 🐺
+DXF2XB seq=28 turn=6 seat=1 TARGET_FIGHTER
+DXF2XB seq=29 turn=6 seat=1 begin maneuver
+DXF2XB seq=30 turn=6 seat=1 Medusa moves to M22
+DXF2XB seq=31 turn=6 seat=1 Medusa: Gaze of Stone vs Little Red
+DEFENSE WINDOW 32 Gaze of Stone 2 Little Red
+DXF2XB seq=32 turn=6 seat=0 Little Red defends with Once Upon a Time
+BASKET_STATE 34 Once Upon a Time 🌹
+COMBAT 34 2 2 0 False [] [('Little Red', 12), ('Huntsman', 9), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=34 turn=7 seat=0 Huntsman: Long Have I Sought You vs Medusa
+DEFENSE WINDOW 35 Long Have I Sought You ⚔️ 4 Medusa
+DXF2XB seq=35 turn=7 seat=1 no defense
+BASKET_STATE 36 Long Have I Sought You ⚔️
+COMBAT 36 4 0 4 False [] [('Little Red', 12), ('Huntsman', 9), ('Medusa', 12), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=36 turn=7 seat=0 Huntsman: Long Have I Sought You vs Medusa
+DEFENSE WINDOW 37 Long Have I Sought You ⚔️ 4 Medusa
+DXF2XB seq=37 turn=7 seat=1 no defense
+COMBAT 38 4 0 4 False [] [('Little Red', 12), ('Huntsman', 9), ('Medusa', 8), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=38 turn=8 seat=1 TARGET_FIGHTER
+DXF2XB seq=39 turn=8 seat=1 begin maneuver
+DXF2XB seq=40 turn=8 seat=1 Harpies moves to M17
+DXF2XB seq=41 turn=8 seat=1 Harpies: Regroup vs Little Red
+DEFENSE WINDOW 42 Regroup 1 Little Red
+DXF2XB seq=42 turn=8 seat=0 Little Red defends with The Wolf's Skin
+BASKET_STATE 44 The Wolf's Skin ⚔️
+COMBAT 44 1 2 0 False [('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Little Red', 11), ('Huntsman', 9), ('Medusa', 8), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=44 turn=9 seat=0 Huntsman: Long Have I Sought You vs Medusa
+DEFENSE WINDOW 45 Long Have I Sought You ⚔️ 4 Medusa
+DXF2XB seq=45 turn=9 seat=1 no defense
+BASKET_STATE 46 Long Have I Sought You ⚔️
+COMBAT 46 4 0 4 False [] [('Little Red', 11), ('Huntsman', 9), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=46 turn=9 seat=0 Little Red: What Large Hands You Have vs Harpies
+DEFENSE WINDOW 47 What Large Hands You Have 🐺 2 Harpies
+DXF2XB seq=47 turn=9 seat=1 no defense
+CHOICE 48 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b2r00prwi74c5et0qsk-after-0-s47-p0 optional=True options=[]
+REVEALED ['What Large Hands You Have 🐺']
+DXF2XB seq=48 turn=9 seat=0 REVEALED_CARD_CHOICE
+COMBAT 49 2 0 2 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'What Large Hands You Have 🐺')] [('Little Red', 11), ('Huntsman', 9), ('Medusa', 4), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=49 turn=10 seat=1 TARGET_FIGHTER
+DXF2XB seq=50 turn=10 seat=1 Medusa: Second Shot vs Little Red
+DEFENSE WINDOW 51 Second Shot 3 Little Red
+DXF2XB seq=51 turn=10 seat=0 no defense
+COMBAT 52 3 0 3 False [('BOOST', None, 'APPLIED', 'Second Shot')] [('Little Red', 7), ('Huntsman', 9), ('Medusa', 4), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=52 turn=10 seat=1 begin maneuver
+DXF2XB seq=53 turn=10 seat=1 draw without moving
+DXF2XB seq=54 turn=11 seat=0 begin maneuver
+DXF2XB seq=55 turn=11 seat=0 Little Red moves to M23
+DXF2XB seq=56 turn=11 seat=0 Little Red: scheme Into the Woods
+DXF2XB seq=57 turn=11 seat=0 MOVE
+BASKET_STATE 58 Into the Woods 🐺🌹⚔️
+DXF2XB seq=58 turn=11 seat=0 begin maneuver
+DXF2XB seq=59 turn=11 seat=0 Little Red moves to M23
+DXF2XB seq=60 turn=12 seat=1 TARGET_FIGHTER
+DXF2XB seq=61 turn=12 seat=1 Medusa: Gaze of Stone vs Huntsman
+DEFENSE WINDOW 62 Gaze of Stone 2 Huntsman
+DXF2XB seq=62 turn=12 seat=0 no defense
+COMBAT 63 2 0 2 False [('DAMAGE', 8, 'APPLIED', 'Gaze of Stone')] [('Little Red', 7), ('Huntsman', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+DXF2XB seq=63 turn=12 seat=1 begin maneuver
+DXF2XB seq=64 turn=12 seat=1 draw without moving
+DXF2XB seq=65 turn=13 seat=0 Little Red: What's That In My Basket? vs Harpies
+DEFENSE WINDOW 66 What's That In My Basket? 🌟 4 Harpies
+DXF2XB seq=66 turn=13 seat=1 no defense
+BASKET_STATE 67 What's That In My Basket? 🌟
+COMBAT 67 4 0 4 False [] [('Little Red', 7), ('Huntsman', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 1), ('Harpies', 0)]
+DXF2XB seq=67 turn=13 seat=0 begin maneuver
+DXF2XB seq=68 turn=13 seat=0 Little Red moves to M30
+DXF2XB seq=69 turn=14 seat=1 TARGET_FIGHTER
+DXF2XB seq=70 turn=14 seat=1 Medusa: scheme A Momentary Glance
+CHOICE 71 seat=1 kind=TARGET_FIGHTER id=cmq7d7b4200rcwi74qgawzf62-fullText-0-p0 optional=None options=[]
+DXF2XB seq=71 turn=14 seat=1 TARGET_FIGHTER
+DXF2XB seq=72 turn=14 seat=1 begin maneuver
+DXF2XB seq=73 turn=14 seat=1 Harpies moves to M29
+DXF2XB seq=74 turn=15 seat=0 Little Red: What Large Hands You Have vs Medusa
+DEFENSE WINDOW 75 What Large Hands You Have 🐺 2 Medusa
+DXF2XB seq=75 turn=15 seat=1 Medusa defends with Dash
+CHOICE 77 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+DXF2XB seq=77 turn=15 seat=1 MOVE
+CHOICE 78 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b2r00prwi74c5et0qsk-after-0-s77-p0 optional=True options=[]
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=78 turn=15 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=78 turn=15 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=78 turn=15 seat=0 REVEALED_CARD_CHOICE
+COMBAT 79 2 3 0 False [('MOVE', None, 'CHOICE', 'Dash'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'What Large Hands You Have 🐺')] [('Little Red', 4), ('Huntsman', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 1), ('Harpies', 0)]
+DXF2XB seq=79 turn=15 seat=0 Little Red: What Large Hands You Have vs Harpies
+DXF2XB seq=79 turn=15 seat=0 Little Red: What Large Hands You Have vs Harpies
+DEFENSE WINDOW 80 What Large Hands You Have 🐺 2 Harpies
+DXF2XB seq=80 turn=15 seat=1 no defense
+CHOICE 81 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b2r00prwi74c5et0qsk-after-0-s80-p0 optional=True options=[]
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=81 turn=15 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=81 turn=15 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=81 turn=15 seat=0 REVEALED_CARD_CHOICE
+COMBAT 82 2 0 2 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'What Large Hands You Have 🐺')] [('Little Red', 4), ('Huntsman', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+DXF2XB seq=82 turn=16 seat=1 TARGET_FIGHTER
+DXF2XB seq=83 turn=16 seat=1 begin maneuver
+DXF2XB seq=84 turn=16 seat=1 draw without moving
+DXF2XB seq=85 turn=16 seat=1 begin maneuver
+DXF2XB seq=86 turn=16 seat=1 draw without moving
+DXF2XB seq=87 turn=17 seat=0 begin maneuver
+DXF2XB seq=88 turn=17 seat=0 Little Red moves to M22
+DXF2XB seq=89 turn=17 seat=0 Little Red: What Large Hands You Have vs Medusa
+DEFENSE WINDOW 90 What Large Hands You Have 🐺 2 Medusa
+DXF2XB seq=90 turn=17 seat=1 no defense
+CHOICE 91 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b2r00prwi74c5et0qsk-after-0-s90-p0 optional=True options=[]
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=91 turn=17 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['What Large Hands You Have 🐺', "What's That In My Basket? 🌟"]
+DXF2XB seq=91 turn=17 seat=0 REVEALED_CARD_CHOICE
+COMBAT 92 2 0 2 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'What Large Hands You Have 🐺')] [('Little Red', 3), ('Huntsman', 0), ('Medusa', 2), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+DXF2XB seq=92 turn=18 seat=1 TARGET_FIGHTER
+DXF2XB seq=93 turn=18 seat=1 begin maneuver
+DXF2XB seq=94 turn=18 seat=1 draw without moving
+DXF2XB seq=95 turn=18 seat=1 Medusa: Snipe vs Little Red
+DEFENSE WINDOW 96 Snipe 3 Little Red
+DXF2XB seq=96 turn=18 seat=0 no defense
+FINAL code=DXF2XB status=FINISHED game=cmwzqii3s007sl44mj1wzeujv turn=18 seq=97 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Little Red 0
+FINAL FIGHTER Huntsman 0
+FINAL FIGHTER Medusa 2
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0

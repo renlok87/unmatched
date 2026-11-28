@@ -4,6 +4,8 @@
  * Типы для карт в игре Unmatched
  */
 
+export type BasketSymbol = 'PELT' | 'WOLFSBANE' | 'KNIFE' | 'WILD';
+
 /**
  * Тип карты
  */
@@ -60,6 +62,7 @@ export interface CardEffect {
   /** Структурное условие применения */
   readonly when?: EffectCondition;
   readonly whenStance?: string;
+  readonly bonusAttackName?: string;
   /** Счётчик для VALUE_PER_COUNT / draw-per-damage */
   readonly count?: CountSpec;
   /** «You may …» — игрок может отказаться (MVP: авто-применение выгодных;
@@ -74,6 +77,7 @@ export interface CardEffect {
   readonly returnOtherCardsWithPrefix?: string;
   readonly cardChoice?: CardChoice;
   readonly cardTitlePrefix?: string;
+  readonly recoverPlayedOrBasketTop?: boolean;
   /** Откуда берётся BOOST-карта (для type BOOST) */
   readonly boostSource?: BoostSource;
   /** BLIND BOOST — карта вскрывается с верха колоды (Daredevil) */
@@ -101,6 +105,10 @@ export interface CardEffect {
   readonly drawIfDefeated?: number;
   readonly recoverSourceOnDefeat?: boolean;
   readonly opposingCardValue?: 'boost' | 'printed' | 'zero';
+  /** Swap the defending fighter with its named ally, keeping the committed defense. */
+  readonly replaceDefenderOnSwap?: boolean;
+  readonly chooseTarget?: boolean;
+  readonly rageCost?: number;
   /** Исходное предложение текста — для лога/manualEffects */
   readonly text?: string;
   /** Происхождение: парсер не перезаписывает manual при повторном backfill */
@@ -114,6 +122,10 @@ export interface CardEffect {
  * ничья — за защитником (правило Unmatched).
  */
 export type EffectConditionKind =
+  | 'FIGHTER_ALIVE'
+  | 'BASKET_SYMBOL'
+  | 'RAGE_AT_LEAST'
+  | 'WON_ATTACK_AGAINST_SIDEKICK'
   | 'WON_COMBAT'
   | 'LOST_COMBAT'
   | 'PREDICTED_ATTACK_VALUE'
@@ -140,6 +152,9 @@ export interface EffectCondition {
   readonly value?: number;
   readonly allyNames?: readonly [string, string];
   readonly fighterName?: string;
+  readonly basketSymbol?: BasketSymbol;
+  readonly allowWildBasket?: boolean;
+  readonly negate?: boolean;
 }
 
 /**
@@ -150,6 +165,7 @@ export interface EffectCondition {
 export interface ChooseOption {
   readonly label: string;
   readonly effects: CardEffect[];
+  readonly requiredRage?: number;
 }
 
 /**
@@ -162,6 +178,7 @@ export type CountSource =
   | 'CARDS_IN_HAND'
   // «for each other VOYAGE card in your discard pile» (namePrefix)
   | 'DISCARD_NAME_PREFIX'
+  | 'RAGE'
   | 'DAMAGE_DEALT'
   | 'DAMAGE_TAKEN';
 
@@ -249,6 +266,11 @@ export enum EffectType {
   // RULE-03 (Alice): «Change size.» — герой игрока переходит в другую стойку
   // (BIG ↔ SMALL); у героя без стоек — no-op
   CHANGE_SIZE = 'CHANGE_SIZE',
+  MODIFY_RAGE = 'MODIFY_RAGE',
+  RAGE_FROM_OPPONENT_DISCARD = 'RAGE_FROM_OPPONENT_DISCARD',
+  DEFEAT_FIGHTER = 'DEFEAT_FIGHTER',
+  BONUS_ATTACK = 'BONUS_ATTACK',
+  ALLOW_BASKET_DEFENSE = 'ALLOW_BASKET_DEFENSE',
   // маркер нераспознанного текста: не исполняется, едет в manualEffects + warn
   UNSUPPORTED = 'UNSUPPORTED',
 }
@@ -281,6 +303,7 @@ export enum EffectTarget {
   OPPOSING_FIGHTER = 'OPPOSING_FIGHTER',
   // «each opposing fighter adjacent to your fighter»
   ENEMIES_ADJACENT_TO_SELF = 'ENEMIES_ADJACENT_TO_SELF',
+  FIGHTERS_ADJACENT_TO_SELF = 'FIGHTERS_ADJACENT_TO_SELF',
   // один смежный враг (MVP: первый валидный + warn, до pendingEffects)
   ADJACENT_ENEMY = 'ADJACENT_ENEMY',
   ANY_ADJACENT_FIGHTER = 'ANY_ADJACENT_FIGHTER',

@@ -101,6 +101,7 @@ double UmRmNowMs() { return FPlatformTime::Seconds() * 1000.0; }
 /** Display order of playable heroes in the room. */
 const TCHAR* const UmRmRoster[] = {
     TEXT("King Arthur"), TEXT("Medusa"), TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"), TEXT("Muhammad Ali"),
+    TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"),
 };
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {

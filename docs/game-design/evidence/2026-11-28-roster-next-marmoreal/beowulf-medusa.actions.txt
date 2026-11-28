@@ -1,0 +1,182 @@
+ROOM roster-next-beowulf-medusa U4A6XJ
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Beowulf', True], ['Medusa', True]]}
+RAGE_STATE 1 1 Beowulf HP 17 Wiglaf HP 9
+U4A6XJ seq=1 turn=1 seat=0 begin maneuver
+U4A6XJ seq=2 turn=1 seat=0 Wiglaf moves to M09
+U4A6XJ seq=3 turn=1 seat=0 Beowulf: scheme Vigor and Courage
+RAGE_STATE 4 2 Beowulf HP 17 Wiglaf HP 9
+U4A6XJ seq=4 turn=2 seat=1 Medusa: scheme Winged Frenzy
+CHOICE 5 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p0 optional=None options=[]
+U4A6XJ seq=5 turn=2 seat=1 MOVE
+CHOICE 6 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p1 optional=None options=[]
+U4A6XJ seq=6 turn=2 seat=1 MOVE
+CHOICE 7 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p2 optional=None options=[]
+U4A6XJ seq=7 turn=2 seat=1 MOVE
+CHOICE 8 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p3 optional=None options=[]
+U4A6XJ seq=8 turn=2 seat=1 MOVE
+U4A6XJ seq=9 turn=2 seat=1 Medusa: Dash vs Wiglaf
+DEFENSE WINDOW 10 Dash 3 Wiglaf
+U4A6XJ seq=10 turn=2 seat=0 no defense
+CHOICE 11 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+U4A6XJ seq=11 turn=2 seat=1 MOVE
+COMBAT 12 3 0 3 False [('MOVE', None, 'CHOICE', 'Dash')] [('Beowulf', 17), ('Wiglaf', 6), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+U4A6XJ seq=12 turn=3 seat=0 begin maneuver
+U4A6XJ seq=13 turn=3 seat=0 Wiglaf moves to M17
+U4A6XJ seq=14 turn=3 seat=0 Wiglaf: Feint vs Harpies
+DEFENSE WINDOW 15 Feint 2 Harpies
+U4A6XJ seq=15 turn=3 seat=1 Harpies defends with Regroup
+COMBAT 17 2 1 1 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Beowulf', 17), ('Wiglaf', 6), ('Medusa', 16), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=17 turn=4 seat=1 Medusa: scheme A Momentary Glance
+CHOICE 18 seat=1 kind=TARGET_FIGHTER id=cmq7d7b4200rcwi74qgawzf62-fullText-0-p0 optional=None options=[]
+U4A6XJ seq=18 turn=4 seat=1 TARGET_FIGHTER
+U4A6XJ seq=19 turn=4 seat=1 begin maneuver
+U4A6XJ seq=20 turn=4 seat=1 draw without moving
+U4A6XJ seq=21 turn=5 seat=0 begin maneuver
+U4A6XJ seq=22 turn=5 seat=0 Wiglaf moves to M30
+U4A6XJ seq=23 turn=5 seat=0 Wiglaf: Hot for the Battle vs Harpies
+DEFENSE WINDOW 24 Hot for the Battle 3 Harpies
+U4A6XJ seq=24 turn=5 seat=1 no defense
+CHOICE 25 seat=0 kind=CHOOSE_ONE id=cmq7d7alr003vwi74s5o4wv2r-after-0-p0 optional=True options=[{'index': 0, 'label': 'Поменять Виглафа и Беовульфа местами'}]
+OPTIONS_PICK 25 0 Поменять Виглафа и Беовульфа местами
+U4A6XJ seq=25 turn=5 seat=0 CHOOSE_ONE
+COMBAT 26 3 0 3 False [('CHOOSE_ONE', None, 'CHOICE', 'Hot for the Battle'), ('SWAP_SPACES', None, 'APPLIED', 'Hot for the Battle')] [('Beowulf', 17), ('Wiglaf', 6), ('Medusa', 14), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=26 turn=6 seat=1 begin maneuver
+U4A6XJ seq=27 turn=6 seat=1 Medusa moves to M26
+U4A6XJ seq=28 turn=6 seat=1 Medusa: Feint vs Beowulf
+DEFENSE WINDOW 29 Feint 2 Beowulf
+U4A6XJ seq=29 turn=6 seat=0 Beowulf defends with The Equal of Grendel
+CHOICE 31 seat=0 kind=CHOOSE_ONE id=cmq7d7aly0047wi74kebzdof3-immediately-0-p0 optional=True options=[{'index': 0, 'label': 'Ярость −2, нанести урон по напечатанному значению'}]
+OPTIONS_PICK 31 0 Ярость −2, нанести урон по напечатанному значению
+U4A6XJ seq=31 turn=6 seat=0 CHOOSE_ONE
+RAGE_STATE 32 0 Beowulf HP 17 Wiglaf HP 6
+COMBAT 32 2 3 0 False [('CHOOSE_ONE', None, 'CHOICE', 'The Equal of Grendel'), ('MODIFY_RAGE', -2, 'APPLIED', 'The Equal of Grendel'), ('DAMAGE', 2, 'APPLIED', 'The Equal of Grendel'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Beowulf', 17), ('Wiglaf', 6), ('Medusa', 12), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=32 turn=7 seat=0 begin maneuver
+U4A6XJ seq=33 turn=7 seat=0 Beowulf moves to M23
+U4A6XJ seq=34 turn=7 seat=0 Beowulf: No Contest Expecteth vs Medusa
+DEFENSE WINDOW 35 No Contest Expecteth 3 Medusa
+U4A6XJ seq=35 turn=7 seat=1 no defense
+COMBAT 36 3 0 3 False [] [('Beowulf', 17), ('Wiglaf', 6), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=36 turn=8 seat=1 begin maneuver
+U4A6XJ seq=37 turn=8 seat=1 Medusa moves to M21
+U4A6XJ seq=38 turn=8 seat=1 Medusa: Gaze of Stone vs Wiglaf
+DEFENSE WINDOW 39 Gaze of Stone 2 Wiglaf
+U4A6XJ seq=39 turn=8 seat=0 no defense
+COMBAT 40 2 0 2 False [('DAMAGE', 8, 'APPLIED', 'Gaze of Stone')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=40 turn=9 seat=0 begin maneuver
+U4A6XJ seq=41 turn=9 seat=0 Beowulf moves to M25
+U4A6XJ seq=42 turn=9 seat=0 Beowulf: The Ancient Heirloom vs Medusa
+DEFENSE WINDOW 43 The Ancient Heirloom 3 Medusa
+U4A6XJ seq=43 turn=9 seat=1 Medusa defends with Hiss and Slither
+CHOICE 45 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7b4500riwi74bl62p4i9-after-0-44 optional=None options=[]
+RAGE_STATE 46 0 Beowulf HP 17 Wiglaf HP 0
+COMBAT 46 3 4 0 False [('CHOOSE_ONE', None, 'NO_TARGETS', 'The Ancient Heirloom'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Hiss and Slither')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=46 turn=10 seat=1 begin maneuver
+U4A6XJ seq=47 turn=10 seat=1 Harpies moves to M26
+U4A6XJ seq=48 turn=10 seat=1 Harpies: Regroup vs Beowulf
+DEFENSE WINDOW 49 Regroup 1 Beowulf
+U4A6XJ seq=49 turn=10 seat=0 Beowulf defends with The War-King
+COMBAT 51 1 1 0 False [('CHOOSE_ONE', None, 'NO_TARGETS', 'The War-King'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=51 turn=11 seat=0 Beowulf: Epic Poem vs Medusa
+DEFENSE WINDOW 52 Epic Poem 2 Medusa
+U4A6XJ seq=52 turn=11 seat=1 no defense
+RAGE_STATE 53 1 Beowulf HP 17 Wiglaf HP 0
+COMBAT 53 3 0 3 False [('MODIFY_RAGE', 1, 'APPLIED', 'Epic Poem'), ('VALUE_PER_COUNT', 1, 'APPLIED', 'Epic Poem')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=53 turn=11 seat=0 begin maneuver
+U4A6XJ seq=54 turn=11 seat=0 draw without moving
+U4A6XJ seq=55 turn=12 seat=1 begin maneuver
+U4A6XJ seq=56 turn=12 seat=1 draw without moving
+U4A6XJ seq=57 turn=12 seat=1 Harpies: Snipe vs Beowulf
+DEFENSE WINDOW 58 Snipe 3 Beowulf
+U4A6XJ seq=58 turn=12 seat=0 Beowulf defends with Skirmish
+CHOICE 60 seat=0 kind=MOVE id=cmq7d7als003xwi74vy7wjzu9-after-0-p0 optional=False options=[]
+U4A6XJ seq=60 turn=12 seat=0 MOVE
+COMBAT 61 3 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=61 turn=13 seat=0 begin maneuver
+U4A6XJ seq=62 turn=13 seat=0 draw without moving
+U4A6XJ seq=63 turn=13 seat=0 Beowulf: scheme Vigor and Courage
+RAGE_STATE 64 3 Beowulf HP 17 Wiglaf HP 0
+U4A6XJ seq=64 turn=14 seat=1 Medusa: Feint vs Beowulf
+DEFENSE WINDOW 65 Feint 2 Beowulf
+U4A6XJ seq=65 turn=14 seat=0 no defense
+COMBAT 66 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Beowulf', 15), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+U4A6XJ seq=66 turn=14 seat=1 begin maneuver
+U4A6XJ seq=67 turn=14 seat=1 draw without moving
+U4A6XJ seq=68 turn=15 seat=0 begin maneuver
+U4A6XJ seq=69 turn=15 seat=0 Beowulf moves to M26
+U4A6XJ seq=70 turn=15 seat=0 Beowulf: Fatal Struggle vs Harpies
+DEFENSE WINDOW 71 Fatal Struggle 4 Harpies
+U4A6XJ seq=71 turn=15 seat=1 no defense
+COMBAT 72 4 0 4 False [('DRAW_CARD', 2, 'APPLIED', 'Fatal Struggle')] [('Beowulf', 15), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+U4A6XJ seq=72 turn=16 seat=1 begin maneuver
+U4A6XJ seq=73 turn=16 seat=1 Medusa moves to M25
+U4A6XJ seq=74 turn=16 seat=1 Medusa: Gaze of Stone vs Beowulf
+DEFENSE WINDOW 75 Gaze of Stone 2 Beowulf
+U4A6XJ seq=75 turn=16 seat=0 Beowulf defends with Skirmish
+U4A6XJ seq=77 turn=16 seat=0 MOVE
+COMBAT 78 2 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Beowulf', 15), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+U4A6XJ seq=78 turn=17 seat=0 Beowulf: scheme Vigor and Courage
+U4A6XJ seq=78 turn=17 seat=0 Beowulf: scheme Vigor and Courage
+U4A6XJ seq=79 turn=17 seat=0 begin maneuver
+U4A6XJ seq=80 turn=17 seat=0 draw without moving
+U4A6XJ seq=81 turn=18 seat=1 begin maneuver
+U4A6XJ seq=82 turn=18 seat=1 draw without moving
+U4A6XJ seq=83 turn=18 seat=1 begin maneuver
+U4A6XJ seq=84 turn=18 seat=1 draw without moving
+U4A6XJ seq=85 turn=19 seat=0 begin maneuver
+U4A6XJ seq=86 turn=19 seat=0 draw without moving
+U4A6XJ seq=87 turn=19 seat=0 Beowulf: scheme Golden Drinking Horn
+CHOICE 88 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-p0 optional=True options=[{'index': 0, 'label': 'Выбрать эффектов: 1'}, {'index': 1, 'label': 'Выбрать эффектов: 2'}, {'index': 2, 'label': 'Выбрать эффектов: 3'}]
+OPTIONS_PICK 88 2 Выбрать эффектов: 3
+U4A6XJ seq=88 turn=19 seat=0 CHOOSE_ONE
+CHOICE 89 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-opt2-0-p1 optional=None options=[{'index': 0, 'label': 'Добрать 2 карты'}, {'index': 1, 'label': 'Переместить Беовульфа до 4 клеток'}, {'index': 2, 'label': 'Восстановить Беовульфу 2 HP'}]
+OPTIONS_PICK 89 0 Добрать 2 карты
+U4A6XJ seq=89 turn=19 seat=0 CHOOSE_ONE
+RAGE_STATE 90 2 Beowulf HP 15 Wiglaf HP 0
+CHOICE 90 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-opt2-0-p1#2 optional=None options=[{'index': 0, 'label': 'Переместить Беовульфа до 4 клеток'}, {'index': 1, 'label': 'Восстановить Беовульфу 2 HP'}]
+OPTIONS_PICK 90 0 Переместить Беовульфа до 4 клеток
+U4A6XJ seq=90 turn=19 seat=0 CHOOSE_ONE
+RAGE_STATE 91 1 Beowulf HP 15 Wiglaf HP 0
+CHOICE 91 seat=0 kind=MOVE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-opt2-0-opt1-1-p1 optional=True options=[]
+U4A6XJ seq=91 turn=19 seat=0 MOVE
+CHOICE 92 seat=0 kind=CHOOSE_ONE id=cmq7d7alv0043wi74q5xwn8gk-fullText-0-opt2-0-p1#3 optional=None options=[{'index': 0, 'label': 'Восстановить Беовульфу 2 HP'}]
+OPTIONS_PICK 92 0 Восстановить Беовульфу 2 HP
+U4A6XJ seq=92 turn=19 seat=0 CHOOSE_ONE
+RAGE_STATE 93 0 Beowulf HP 17 Wiglaf HP 0
+U4A6XJ seq=93 turn=20 seat=1 begin maneuver
+U4A6XJ seq=94 turn=20 seat=1 draw without moving
+U4A6XJ seq=95 turn=20 seat=1 begin maneuver
+U4A6XJ seq=96 turn=20 seat=1 Medusa moves to M26
+U4A6XJ seq=97 turn=21 seat=0 Beowulf: The War-King vs Medusa
+DEFENSE WINDOW 98 The War-King 1 Medusa
+U4A6XJ seq=98 turn=21 seat=1 Medusa defends with Hiss and Slither
+CHOICE 100 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7b4500riwi74bl62p4i9-after-0-99 optional=None options=[]
+U4A6XJ seq=100 turn=21 seat=0 DISCARD_CARDS
+U4A6XJ seq=100 turn=21 seat=0 DISCARD_CARDS
+U4A6XJ seq=100 turn=21 seat=0 DISCARD_CARDS
+RAGE_STATE 101 0 Beowulf HP 17 Wiglaf HP 0
+COMBAT 101 1 4 0 False [('CHOOSE_ONE', None, 'NO_TARGETS', 'The War-King'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Hiss and Slither')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+U4A6XJ seq=101 turn=21 seat=0 Beowulf: Feint vs Medusa
+DEFENSE WINDOW 102 Feint 2 Medusa
+U4A6XJ seq=102 turn=21 seat=1 no defense
+COMBAT 103 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Beowulf', 17), ('Wiglaf', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+U4A6XJ seq=103 turn=22 seat=1 Medusa: Second Shot vs Beowulf
+DEFENSE WINDOW 104 Second Shot 3 Beowulf
+U4A6XJ seq=104 turn=22 seat=0 no defense
+CHOICE 105 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-104 optional=True options=[]
+U4A6XJ seq=105 turn=22 seat=1 BOOST_CHOICE
+RAGE_STATE 106 1 Beowulf HP 11 Wiglaf HP 0
+COMBAT 106 6 0 6 False [('BOOST', None, 'CHOICE', 'Second Shot')] [('Beowulf', 11), ('Wiglaf', 0), ('Medusa', 4), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+U4A6XJ seq=106 turn=22 seat=1 begin maneuver
+U4A6XJ seq=107 turn=22 seat=1 draw without moving
+U4A6XJ seq=108 turn=23 seat=0 begin maneuver
+U4A6XJ seq=109 turn=23 seat=0 draw without moving
+U4A6XJ seq=110 turn=23 seat=0 Beowulf: Fatal Struggle vs Medusa
+DEFENSE WINDOW 111 Fatal Struggle 4 Medusa
+U4A6XJ seq=111 turn=23 seat=1 no defense
+FINAL code=U4A6XJ status=FINISHED game=cmwzpuzbg00i0l44n3suf7icl turn=23 seq=112 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Beowulf 11
+FINAL FIGHTER Wiglaf 0
+FINAL FIGHTER Medusa 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0

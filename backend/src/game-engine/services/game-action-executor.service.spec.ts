@@ -8,6 +8,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { GameActionExecutorService, ActionResult, ActionContext } from './game-action-executor.service';
 import { GameRulesValidator, ValidationResult } from '../validators/game-rules.validator';
 import { CombatResolverService, CombatResult } from '../engine/combat-resolver.service';
+import { applyTerminalState } from '../engine/terminal-state';
 import { MovementService, MovementResult } from '../engine/movement.service';
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { AdjacencyService } from '../engine/adjacency.service';
@@ -243,6 +244,7 @@ describe('GameActionExecutorService', () => {
           provide: HeroAbilityRegistry,
           useValue: {
             getAny: jest.fn().mockReturnValue(undefined),
+            triggerNewDefeats: jest.fn(async (_before: GameState, after: GameState) => applyTerminalState(after)),
             // Extended-range gate в executeAttack — по умолчанию нет способности
             // (false), обычные melee/ranged-правила сохраняются
             canAttackAtRange: jest.fn().mockReturnValue(false),

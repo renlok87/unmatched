@@ -70,7 +70,8 @@ async function scheduleCombatDeadline(
   const timeout = deps.combatTimeout;
   if (!timeout) return;
   await bestEffort(deps, `combat deadline (${eventType})`, gameId, state, async () => {
-    if (eventType === 'ATTACK_INITIATED') {
+    if (eventType === 'ATTACK_INITIATED' ||
+        (state.phase === GamePhase.COMBAT && state.metadata.combatInfo?.bonusAttackName)) {
       const ci = state.metadata.combatInfo;
       const delayMs = ci?.timeoutAt
         ? Math.max(0, new Date(ci.timeoutAt).getTime() - Date.now())

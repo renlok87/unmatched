@@ -1,0 +1,180 @@
+trace-2026.11.28-06.22.19.log lines 16975-20267 | room WPB2DE
+2026.11.28-01.42.01 createGame -> room=cmwzqvybf0001l45qvmcdq9ni code=WPB2DE status=LOBBY
+2026.11.28-01.42.01 HUD-SCREEN route=room stage=Room
+2026.11.28-01.42.04 selectHero -> room=cmwzqvybf0001l45qvmcdq9ni code=WPB2DE status=LOBBY
+2026.11.28-01.42.04 ROOM picked hero=cmq7d7b2e00p5wi747xstc0b5 sting=1
+2026.11.28-01.42.21 ROOM ready toggle
+2026.11.28-01.42.21 toggleReady -> room=cmwzqvybf0001l45qvmcdq9ni code=WPB2DE status=LOBBY
+2026.11.28-01.42.25 startGame -> room=cmwzqvybf0001l45qvmcdq9ni code=WPB2DE status=IN_PROGRESS
+2026.11.28-01.42.25 MODE seq=1 mode=0 combat=0 pending=0
+2026.11.28-01.42.25 TOAST hud=hud.toast.reconnected missed=1 seqBefore=0 seq=1 shown=1
+2026.11.28-01.42.25 TOAST place=top step=upward overlap=0 n=1 kinds=info dropped=0 y=210 h=48 sub=0 external=0 attempts=3
+2026.11.28-01.42.29 HUD-SCREEN route=loading stage=Started
+2026.11.28-01.42.32 HUD-SCREEN route=game stage=Started
+2026.11.28-01.42.37 MODE seq=2 mode=0 combat=0 pending=0
+2026.11.28-01.42.43 TOAST text="scheme choice: click or 1-9 picks the EXACT card; Enter plays it; G/Esc cancels"
+2026.11.28-01.42.43 TOAST text="scheme pick set - Enter plays THIS card"
+2026.11.28-01.42.44 TOAST text="scheme sent"
+2026.11.28-01.42.44 MODE seq=3 mode=6 combat=0 pending=1
+2026.11.28-01.42.44 HUD-PENDING view=modal kind=CHOOSE_ONE head=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-p0 body=options queue=0 pick=0/0 sel=-1 seq=3
+2026.11.28-01.42.44 MODE seq=3 mode=6 combat=0 pending=1
+2026.11.28-01.42.48 HUD-PENDING view=modal kind=CHOOSE_ONE head=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-p0 body=options queue=0 pick=0/0 sel=1 seq=3
+2026.11.28-01.42.48 TOAST text="option selected - Enter confirms"
+2026.11.28-01.42.48 TOAST text="choice sent"
+2026.11.28-01.42.48 MODE seq=4 mode=0 combat=0 pending=0
+2026.11.28-01.42.48 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=4
+2026.11.28-01.42.48 MODE seq=4 mode=0 combat=0 pending=0
+2026.11.28-01.42.53 TOAST text="scheme choice: click or 1-9 picks the EXACT card; Enter plays it; G/Esc cancels"
+2026.11.28-01.42.53 TOAST text="scheme pick set - Enter plays THIS card"
+2026.11.28-01.42.54 TOAST text="scheme sent"
+2026.11.28-01.42.54 MODE seq=5 mode=0 combat=0 pending=1
+2026.11.28-01.42.54 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=5
+2026.11.28-01.42.54 MODE seq=5 mode=0 combat=0 pending=1
+2026.11.28-01.43.00 MODE seq=6 mode=0 combat=0 pending=0
+2026.11.28-01.43.00 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=6
+2026.11.28-01.43.04 MODE seq=7 mode=4 combat=1 pending=0
+2026.11.28-01.43.06 TOAST text="defense card set"
+2026.11.28-01.43.07 TOAST text="defense sent"
+2026.11.28-01.43.07 MODE seq=8 mode=5 combat=1 pending=0
+2026.11.28-01.43.07 TOAST text="resolve sent"
+2026.11.28-01.43.08 COMBAT-RESULT seq=9 damage=0 role=defended
+2026.11.28-01.43.08 COMBAT-SCORE seq=9 derived=3:3 final=0:3 lateBoost=0
+2026.11.28-01.43.08 MODE seq=9 mode=0 combat=0 pending=0
+2026.11.28-01.43.15 MODE seq=10 mode=4 combat=1 pending=0
+2026.11.28-01.43.17 TOAST text="defense card rejected: defense card must be a DEFENSE/VERSATILE/UNIVERSAL hand card the attacked fighter may play"
+2026.11.28-01.43.17 TOAST text="defense rejected: pick a defense card or choose 'no defense'"
+2026.11.28-01.43.22 TOAST text="no defense - resolving"
+2026.11.28-01.43.22 COMBAT-RESULT seq=11 damage=2 role=defended
+2026.11.28-01.43.22 MODE seq=11 mode=0 combat=0 pending=0
+2026.11.28-01.43.23 TOAST text="resolve blocked: no combat to resolve in phase ACTION_MANEUVER"
+2026.11.28-01.43.27 TOAST text="attack draft open: click an own fighter with an enemy in range, pick a card (1-9)"
+2026.11.28-01.43.28 HUD plate content fighter=f-0-hero name=Little Red hp=11/14 team=own statuses=HERO  |  MELEE  |  BASKET PELT teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.43.28 INPUT click button=left src=os screen=(962,590) mouse=1 hit=1 actor=S08FighterActor_16 comp=ClickCapsule fighter=f-0-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.43.28 TOAST text="attack draft: attacker = Little Red - targets: f-1-hero@M18(adjacent)"
+2026.11.28-01.43.28 HUD plate content fighter=f-0-hero name=Little Red hp=11/14 team=own statuses=HERO  |  MELEE  |  ATTACKER  |  BASKET PELT teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.43.28 HUD plate content fighter=f-1-hero name=Medusa hp=14/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.43.28 INPUT click button=left src=os screen=(1065,530) mouse=1 hit=1 actor=S08FighterActor_18 comp=ClickCapsule fighter=f-1-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.43.28 TOAST text="attack draft: target = Medusa"
+2026.11.28-01.43.28 HUD plate content fighter=f-1-hero name=Medusa hp=14/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.43.28 TOAST text="attack sent"
+2026.11.28-01.43.29 MODE seq=12 mode=0 combat=1 pending=0
+2026.11.28-01.43.31 COMBAT-RESULT seq=13 damage=4 role=attacked
+2026.11.28-01.43.31 MODE seq=13 mode=0 combat=0 pending=0
+2026.11.28-01.43.34 TOAST place=top step=top overlap=0 n=0 kinds=- dropped=0 y=216 h=29 sub=1 external=0 attempts=2
+2026.11.28-01.43.34 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.43.34 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.43.36 TOAST text="begin maneuver sent (server draws 1 card)"
+2026.11.28-01.43.36 MODE seq=14 mode=1 combat=0 pending=0
+2026.11.28-01.43.37 MODE seq=15 mode=0 combat=0 pending=1
+2026.11.28-01.43.37 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=15
+2026.11.28-01.43.37 MODE seq=15 mode=0 combat=0 pending=1
+2026.11.28-01.43.41 MODE seq=16 mode=0 combat=0 pending=0
+2026.11.28-01.43.41 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=16
+2026.11.28-01.43.45 MODE seq=17 mode=4 combat=1 pending=0
+2026.11.28-01.43.45 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED  |  ATTACKER teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.43.48 TOAST text="defense card set"
+2026.11.28-01.43.49 TOAST text="defense sent"
+2026.11.28-01.43.49 MODE seq=18 mode=5 combat=1 pending=0
+2026.11.28-01.43.49 TOAST text="resolve sent"
+2026.11.28-01.43.50 MODE seq=19 mode=5 combat=1 pending=1
+2026.11.28-01.43.50 HUD-PENDING view=opp kind=BOOST_CHOICE head=cmq7d7b4100rawi746oxx1hsf-during-0-boost-18 body=- queue=0 pick=0/0 sel=-1 seq=19
+2026.11.28-01.43.50 MODE seq=19 mode=5 combat=1 pending=1
+2026.11.28-01.43.55 COMBAT-RESULT seq=20 damage=0 role=defended
+2026.11.28-01.43.55 COMBAT-SCORE seq=20 derived=3:0 final=3:4 lateBoost=0
+2026.11.28-01.43.55 MODE seq=20 mode=0 combat=0 pending=0
+2026.11.28-01.43.55 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=20
+2026.11.28-01.43.55 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.01 MODE seq=21 mode=0 combat=0 pending=0
+2026.11.28-01.44.02 MODE seq=22 mode=0 combat=0 pending=0
+2026.11.28-01.44.04 TOAST text="begin maneuver sent (server draws 1 card)"
+2026.11.28-01.44.04 MODE seq=23 mode=1 combat=0 pending=0
+2026.11.28-01.44.05 MODE seq=24 mode=0 combat=0 pending=0
+2026.11.28-01.44.07 TOAST text="attack draft open: click an own fighter with an enemy in range, pick a card (1-9)"
+2026.11.28-01.44.07 HUD plate content fighter=f-0-sk0 name=Huntsman hp=9/9 team=own statuses=SIDEKICK  |  RANGED teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.44.07 INPUT click button=left src=os screen=(895,779) mouse=1 hit=1 actor=S08FighterActor_17 comp=ClickCapsule fighter=f-0-sk0 cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.44.07 TOAST text="attack draft: attacker = Huntsman - targets: f-1-hero@M18(zone)"
+2026.11.28-01.44.07 HUD plate content fighter=f-0-sk0 name=Huntsman hp=9/9 team=own statuses=SIDEKICK  |  RANGED  |  ATTACKER teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.44.07 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.07 INPUT click button=left src=os screen=(1065,530) mouse=1 hit=1 actor=S08FighterActor_18 comp=ClickCapsule fighter=f-1-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.44.07 TOAST text="attack draft: target = Medusa"
+2026.11.28-01.44.07 HUD plate content fighter=f-1-hero name=Medusa hp=10/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.08 TOAST text="attack sent"
+2026.11.28-01.44.08 MODE seq=25 mode=0 combat=1 pending=0
+2026.11.28-01.44.11 COMBAT-RESULT seq=26 damage=4 role=attacked
+2026.11.28-01.44.11 MODE seq=26 mode=0 combat=0 pending=1
+2026.11.28-01.44.11 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=26
+2026.11.28-01.44.13 TOAST place=top step=fail overlap=1555 n=0 kinds=- dropped=0 y=216 h=29 sub=1 external=0 attempts=3
+2026.11.28-01.44.13 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.14 TOAST place=top step=top overlap=0 n=0 kinds=- dropped=0 y=216 h=29 sub=1 external=0 attempts=2
+2026.11.28-01.44.14 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.16 MODE seq=27 mode=0 combat=0 pending=0
+2026.11.28-01.44.16 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=27
+2026.11.28-01.44.20 MODE seq=28 mode=4 combat=1 pending=0
+2026.11.28-01.44.20 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED  |  ATTACKER teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.22 TOAST text="defense card set"
+2026.11.28-01.44.23 TOAST text="defense sent"
+2026.11.28-01.44.23 MODE seq=29 mode=5 combat=1 pending=0
+2026.11.28-01.44.23 TOAST text="resolve sent"
+2026.11.28-01.44.23 COMBAT-RESULT seq=30 damage=0 role=defended
+2026.11.28-01.44.23 COMBAT-SCORE seq=30 derived=3:0 final=3:4 lateBoost=0
+2026.11.28-01.44.23 MODE seq=30 mode=0 combat=0 pending=0
+2026.11.28-01.44.24 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.24 MODE seq=30 mode=0 combat=0 pending=0
+2026.11.28-01.44.29 MODE seq=31 mode=0 combat=0 pending=0
+2026.11.28-01.44.30 MODE seq=32 mode=0 combat=0 pending=0
+2026.11.28-01.44.32 TOAST text="begin maneuver sent (server draws 1 card)"
+2026.11.28-01.44.33 MODE seq=33 mode=1 combat=0 pending=0
+2026.11.28-01.44.33 MODE seq=34 mode=0 combat=0 pending=0
+2026.11.28-01.44.36 MODE seq=35 mode=1 combat=0 pending=0
+2026.11.28-01.44.36 MODE seq=36 mode=0 combat=0 pending=1
+2026.11.28-01.44.36 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=36
+2026.11.28-01.44.36 MODE seq=36 mode=0 combat=0 pending=1
+2026.11.28-01.44.40 MODE seq=37 mode=0 combat=0 pending=0
+2026.11.28-01.44.40 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=37
+2026.11.28-01.44.42 MODE seq=38 mode=0 combat=0 pending=0
+2026.11.28-01.44.43 MODE seq=39 mode=0 combat=0 pending=0
+2026.11.28-01.44.45 MODE seq=40 mode=0 combat=0 pending=0
+2026.11.28-01.44.46 MODE seq=41 mode=0 combat=0 pending=0
+2026.11.28-01.44.48 TOAST text="scheme choice: click or 1-9 picks the EXACT card; Enter plays it; G/Esc cancels"
+2026.11.28-01.44.48 TOAST text="scheme pick set - Enter plays THIS card"
+2026.11.28-01.44.49 TOAST text="scheme sent"
+2026.11.28-01.44.49 MODE seq=42 mode=0 combat=0 pending=0
+2026.11.28-01.44.51 TOAST text="attack draft open: click an own fighter with an enemy in range, pick a card (1-9)"
+2026.11.28-01.44.52 HUD plate content fighter=f-0-hero name=Little Red hp=12/14 team=own statuses=HERO  |  MELEE  |  BASKET WOLFSBANE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.44.52 INPUT click button=left src=os screen=(962,590) mouse=1 hit=1 actor=S08FighterActor_16 comp=ClickCapsule fighter=f-0-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.44.52 TOAST text="attack draft: attacker = Little Red - targets: f-1-hero@M18(adjacent)"
+2026.11.28-01.44.52 HUD plate content fighter=f-0-hero name=Little Red hp=12/14 team=own statuses=HERO  |  MELEE  |  ATTACKER  |  BASKET WOLFSBANE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.44.52 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.52 INPUT click button=left src=os screen=(1065,530) mouse=1 hit=1 actor=S08FighterActor_18 comp=ClickCapsule fighter=f-1-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.44.52 TOAST text="attack draft: target = Medusa"
+2026.11.28-01.44.52 HUD plate content fighter=f-1-hero name=Medusa hp=6/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.44.53 TOAST text="attack sent"
+2026.11.28-01.44.53 MODE seq=43 mode=0 combat=1 pending=0
+2026.11.28-01.44.56 MODE seq=44 mode=6 combat=1 pending=1
+2026.11.28-01.44.56 HUD-PENDING view=modal kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s43-p0 body=pick queue=0 pick=0/1 sel=-1 seq=44
+2026.11.28-01.44.56 TOAST place=bottom step=bottom overlap=0 n=0 kinds=- dropped=0 y=854 h=29 sub=1 external=0 attempts=1
+2026.11.28-01.44.56 HUD plate content fighter=f-1-hero name=Medusa hp=4/16 team=enemy statuses=HERO  |  RANGED  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.45.02 INPUT click button=left src=os screen=(1037,280) mouse=1 hit=1 actor=S08BoardActor_3 comp=MapPickBox fighter=none cell=(-1,-1) mode=6 dispatch=1
+2026.11.28-01.45.02 TOAST text="pending choice: use the hand (1-9) and the panel keys"
+2026.11.28-01.45.03 TOAST text="choice rejected: pick exactly 1 revealed cards (0 chosen)"
+2026.11.28-01.45.23 HUD-PENDING card toggle ok=1 picked=1
+2026.11.28-01.45.23 HUD-PENDING view=modal kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s43-p0 body=pick queue=0 pick=1/1 sel=-1 seq=44
+2026.11.28-01.45.23 INPUT click button=left src=os screen=(1025,464) mouse=1 hit=1 actor=S08BoardActor_3 comp=MapPickBox fighter=none cell=(-1,-1) mode=6 dispatch=1
+2026.11.28-01.45.23 TOAST text="pending choice: use the hand (1-9) and the panel keys"
+2026.11.28-01.45.24 COMBAT-RESULT seq=45 damage=2 role=attacked
+2026.11.28-01.45.24 HUD-PENDING view=compact kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s43-p0 body=- queue=0 pick=0/0 sel=-1 wait=combat seq=44
+2026.11.28-01.45.24 MODE seq=45 mode=0 combat=0 pending=1
+2026.11.28-01.45.24 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=45
+2026.11.28-01.45.24 MODE seq=45 mode=0 combat=0 pending=1
+2026.11.28-01.45.24 MODE seq=46 mode=0 combat=0 pending=0
+2026.11.28-01.45.24 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=46
+2026.11.28-01.45.24 MODE seq=46 mode=0 combat=0 pending=0
+2026.11.28-01.45.36 PAUSE open why=top context=game tab=sound
+2026.11.28-01.45.37 PAUSE leave asked
+2026.11.28-01.45.38 PAUSE close why=leave
+2026.11.28-01.45.38 PAUSE leave confirmed (leaveGame)
+2026.11.28-01.45.38 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.28-01.45.38 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.28-01.45.38 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.28-01.45.38 ARTPREVIEW board active profile=marmoreal-original 7x6 surface=map-image map=Marmoreal spaces=31 links=42 starts=4 zoneKeys=8 multizone=21 triple=7 obstacles=11 size=891.3x577.3 src=1337x866 uuPerPx=0.6666667 frameUU=24 surfaceParts=0 corners=0 zoneMarks=0 lattice=0 pick=445.7x288.7 mi=MI_Marmoreal_MapBoard wood=1 expectOk=1
+2026.11.28-01.45.38 HUD-SCREEN route=lobby stage=Lobby

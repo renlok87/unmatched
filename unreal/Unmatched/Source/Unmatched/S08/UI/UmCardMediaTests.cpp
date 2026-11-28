@@ -74,9 +74,9 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
              E.Pad.X == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.X))) && E.Pad.Y == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.Y))));
     TestEqual(E.Key + TEXT(": sha256 hex"), E.Sha256.Len(), 64);
   }
-  TestEqual(TEXT("160 card entries"), Cards, 160);
-  TestEqual(TEXT("6 backs"), Backs, 6);
-  TestEqual(TEXT("11 portraits"), Portraits, 11);
+  TestEqual(TEXT("232 card entries"), Cards, 232);
+  TestEqual(TEXT("9 backs"), Backs, 9);
+  TestEqual(TEXT("17 portraits"), Portraits, 17);
   TestNotNull(TEXT("portrait:t-rex (VC C4, ВР-VC-20)"), UmCardMedia::FindPortrait(TEXT("t-rex"), FString()));
 
   UmCardMedia::ResetForTest();

@@ -1,0 +1,95 @@
+ROOM roster-next-achilles-medusa 3RG664
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Achilles', True], ['Medusa', True]]}
+3RG664 seq=1 turn=1 seat=0 begin maneuver
+3RG664 seq=2 turn=1 seat=0 Patroclus moves to M09
+3RG664 seq=3 turn=1 seat=0 begin maneuver
+3RG664 seq=4 turn=1 seat=0 Patroclus moves to M22
+3RG664 seq=5 turn=2 seat=1 Harpies: Dash vs Patroclus
+DEFENSE WINDOW 6 Dash 3 Patroclus
+3RG664 seq=6 turn=2 seat=0 Patroclus defends with Skirmish
+CHOICE 8 seat=0 kind=MOVE id=cmq7d7aja000awi74nnfwwhuc-after-0-p0 optional=False options=[]
+3RG664 seq=8 turn=2 seat=0 MOVE
+CHOICE 9 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+3RG664 seq=9 turn=2 seat=1 MOVE
+COMBAT 10 3 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish'), ('MOVE', None, 'CHOICE', 'Dash')] [('Achilles', 18), ('Patroclus', 6), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+3RG664 seq=10 turn=2 seat=1 begin maneuver
+3RG664 seq=11 turn=2 seat=1 Harpies moves to M20
+3RG664 seq=12 turn=3 seat=0 Achilles: Blessed By Hermes vs Harpies
+DEFENSE WINDOW 13 Blessed By Hermes 3 Harpies
+3RG664 seq=13 turn=3 seat=1 Harpies defends with Feint
+COMBAT 15 3 2 1 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Achilles', 18), ('Patroclus', 6), ('Medusa', 16), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+3RG664 seq=15 turn=3 seat=0 begin maneuver
+3RG664 seq=16 turn=3 seat=0 Patroclus moves to M30
+CHOICE 17 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+3RG664 seq=17 turn=4 seat=1 TARGET_FIGHTER
+3RG664 seq=18 turn=4 seat=1 Medusa: Second Shot vs Patroclus
+DEFENSE WINDOW 19 Second Shot 3 Patroclus
+3RG664 seq=19 turn=4 seat=0 no defense
+CHOICE 20 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-19 optional=True options=[]
+3RG664 seq=20 turn=4 seat=1 BOOST_CHOICE
+COMBAT 21 5 0 5 False [('BOOST', None, 'CHOICE', 'Second Shot')] [('Achilles', 18), ('Patroclus', 0), ('Medusa', 16), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+3RG664 seq=21 turn=4 seat=1 begin maneuver
+3RG664 seq=22 turn=4 seat=1 Harpies moves to M21
+3RG664 seq=23 turn=5 seat=0 begin maneuver
+3RG664 seq=24 turn=5 seat=0 draw without moving
+3RG664 seq=25 turn=5 seat=0 Achilles: scheme Spear Throw
+CHOICE 26 seat=0 kind=TARGET_FIGHTER id=cmq7d7aje000gwi74yemw12ni-fullText-0-s25-p0 optional=None options=[]
+3RG664 seq=26 turn=5 seat=0 TARGET_FIGHTER
+3RG664 seq=27 turn=6 seat=1 begin maneuver
+3RG664 seq=28 turn=6 seat=1 Harpies moves to M25
+3RG664 seq=29 turn=6 seat=1 Medusa: scheme A Momentary Glance
+CHOICE 30 seat=1 kind=TARGET_FIGHTER id=cmq7d7b4200rcwi74qgawzf62-fullText-0-p0 optional=None options=[]
+3RG664 seq=30 turn=6 seat=1 TARGET_FIGHTER
+3RG664 seq=31 turn=7 seat=0 begin maneuver
+3RG664 seq=32 turn=7 seat=0 draw without moving
+3RG664 seq=33 turn=7 seat=0 begin maneuver
+3RG664 seq=34 turn=7 seat=0 Achilles moves to M21
+3RG664 seq=35 turn=8 seat=1 Harpies: Snipe vs Achilles
+DEFENSE WINDOW 36 Snipe 3 Achilles
+3RG664 seq=36 turn=8 seat=0 Achilles defends with Achilles' Heel
+COMBAT 38 3 4 0 False [('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Achilles', 18), ('Patroclus', 0), ('Medusa', 14), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+3RG664 seq=38 turn=8 seat=1 Harpies: Regroup vs Achilles
+DEFENSE WINDOW 39 Regroup 1 Achilles
+3RG664 seq=39 turn=8 seat=0 Achilles defends with Achilles' Heel
+COMBAT 41 1 4 0 False [('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Achilles', 18), ('Patroclus', 0), ('Medusa', 14), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+3RG664 seq=41 turn=9 seat=0 Achilles: Wily Fighting vs Harpies
+DEFENSE WINDOW 42 Wily Fighting 3 Harpies
+3RG664 seq=42 turn=9 seat=1 Harpies defends with Regroup
+COMBAT 44 5 1 4 False [('DRAW_CARD', 1, 'APPLIED', 'Regroup'), ('DAMAGE', None, 'NO_TARGETS', 'Wily Fighting')] [('Achilles', 18), ('Patroclus', 0), ('Medusa', 14), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+3RG664 seq=44 turn=9 seat=0 begin maneuver
+3RG664 seq=45 turn=9 seat=0 Achilles moves to M26
+3RG664 seq=46 turn=10 seat=1 TARGET_FIGHTER
+3RG664 seq=47 turn=10 seat=1 Medusa: scheme A Momentary Glance
+3RG664 seq=48 turn=10 seat=1 TARGET_FIGHTER
+3RG664 seq=49 turn=10 seat=1 begin maneuver
+3RG664 seq=50 turn=10 seat=1 draw without moving
+3RG664 seq=51 turn=11 seat=0 begin maneuver
+3RG664 seq=52 turn=11 seat=0 Achilles moves to M23
+3RG664 seq=53 turn=11 seat=0 Achilles: Test For Weakness vs Medusa
+DEFENSE WINDOW 54 Test For Weakness 1 Medusa
+3RG664 seq=54 turn=11 seat=1 no defense
+COMBAT 56 5 0 5 False [] [('Achilles', 15), ('Patroclus', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+3RG664 seq=56 turn=11 seat=0 hand limit
+3RG664 seq=57 turn=12 seat=1 TARGET_FIGHTER
+3RG664 seq=58 turn=12 seat=1 begin maneuver
+3RG664 seq=59 turn=12 seat=1 draw without moving
+3RG664 seq=60 turn=12 seat=1 Medusa: Second Shot vs Achilles
+DEFENSE WINDOW 61 Second Shot 3 Achilles
+3RG664 seq=61 turn=12 seat=0 Achilles defends with Battle Hardened
+CHOICE 63 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-62 optional=True options=[]
+3RG664 seq=63 turn=12 seat=1 BOOST_CHOICE
+CHOICE 64 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ajh000mwi74p0ayz202-after-0-s63-p0 optional=None options=[]
+REVEALED ['Skirmish', 'Blessed By Hermes', 'Feint', 'Spear Throw', 'Spear Throw', "Achilles' Heel", "Achilles' Heel", 'Wily Fighting', 'Test For Weakness', 'Brothers In Arms', 'The Day of Your Doom']
+3RG664 seq=64 turn=12 seat=0 REVEALED_CARD_CHOICE
+COMBAT 65 6 2 4 False [('BOOST', None, 'CHOICE', 'Second Shot'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Battle Hardened')] [('Achilles', 10), ('Patroclus', 0), ('Medusa', 6), ('Harpies', 0), ('Harpies', 0), ('Harpies', 0)]
+3RG664 seq=65 turn=13 seat=0 Achilles: Skirmish vs Medusa
+3RG664 seq=65 turn=13 seat=0 Achilles: Skirmish vs Medusa
+DEFENSE WINDOW 66 Skirmish 4 Medusa
+3RG664 seq=66 turn=13 seat=1 no defense
+FINAL code=3RG664 status=FINISHED game=cmwzpi9r90084l44nb3hocp4d turn=13 seq=67 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Achilles 10
+FINAL FIGHTER Patroclus 0
+FINAL FIGHTER Medusa 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0

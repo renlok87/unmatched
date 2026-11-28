@@ -9,5 +9,6 @@ export interface CombatResolutionProgress {
     finalAttack: number; finalDefense: number;
     attackerDamage: number; defenderDamage: number; attackerWon: boolean;
   };
-  defeatedBefore: readonly string[];
+  /** Present only on older paused combats whose defeat reactions were deferred. */
+  defeatedBefore?: readonly string[];
 }
