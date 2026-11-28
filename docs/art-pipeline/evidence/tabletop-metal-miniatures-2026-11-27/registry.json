@@ -4988,8 +4988,8 @@
       "asset_id": "ASSET-MUHAMMAD-ALI-001",
       "art_hub": "registered",
       "route": "adapt_source_import",
-      "status": "нужен исходник",
-      "source_gate": "rights_pending",
+      "status": "проверен в Unreal",
+      "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/asset-card.yaml",
       "concepts": [
         "art/imagegen/concept-muhammad-ali-codex/design/muhammad-ali-front.png"
@@ -5004,7 +5004,11 @@
         "art/imagegen/concept-muhammad-ali-codex/checks-report.json",
         "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/acceptance-concept/20261013-front-r1/card.json",
         "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/acceptance-concept/20261013-front-r2/card.json",
-        "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/acceptance-concept/20261021-sheet-r1/card.json"
+        "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/evidence/acceptance-concept/20261021-sheet-r1/card.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/ue-adaptation-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/animated-radius.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/scale-proof.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/capture-summary.json"
       ],
       "historical_tripo_jobs": [
         {
@@ -5017,9 +5021,32 @@
         }
       ],
       "tripo_job_id": null,
-      "Marmoreal": null,
-      "Sarpedon": null,
-      "figure_id": "Muhammad Ali/hero/muhammad-ali"
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/fixtures/S08BenchMarmoreal-TabletopMetalBatch15.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/marmoreal/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "M17",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/marmoreal/K2-MuhammadAli.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/fixtures/S08BenchSarpedon-TabletopMetalBatch15.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/sarpedon/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "S31",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/sarpedon/K2-MuhammadAli.png"
+      },
+      "figure_id": "Muhammad Ali/hero/muhammad-ali",
+      "current_stage": "User-authorized H2LD mesh adapted to satin silver with procedural team pedestal. ArtView and packaged-client readback passed on Marmoreal and Sarpedon with all four gameplay clips. The ArtHub assignment resolves the selected TabletopMetal model and K2 preview.",
+      "packaged_client_report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/packaged/readback.json",
+      "art_hub_assignment_report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/art-hub-readback.json"
     },
     {
       "hero": "Dracula",
