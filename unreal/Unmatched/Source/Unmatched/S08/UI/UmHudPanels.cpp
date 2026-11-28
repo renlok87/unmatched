@@ -69,8 +69,8 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
     }
     // 2026-10-15 playtest («Крылатое буйство» returned Harpy 2): a sidekick seen dead (0 HP) and now alive again keeps no
     // fallen plate although its earlier death cross stays down
-    const bool bWasDead = S->bFallen && S->Hp <= 0;
-    if (bWasDead && F.Health > 0) Memory.Revived.Add(F.Id);
+    const bool bWasInactive = (S->bFallen || S->bInReserve) && S->Hp <= 0;
+    if (bWasInactive && F.Health > 0) Memory.Revived.Add(F.Id);
     if (F.Health <= 0) Memory.Revived.Remove(F.Id);
     S->Id = F.Id;
     S->Name = F.Label.IsEmpty() ? F.Name : F.Label;
@@ -80,13 +80,14 @@ FUmPlayerPanelModel Gather(EUmPanelSide Side, const FString& PlayerId, const FSt
     S->MaxHp = FMath::Max(S->MaxHp, F.MaxHealth);
     // 2026-10-15 playtest («Крылатое буйство» returned Harpy 2): a revived sidekick kept the grey «fallen» plate - the
     // death cross of its earlier fall stays set, its health now says alive
-    S->bFallen = IsFallen(F.Id) && !Memory.Revived.Contains(F.Id);
+    S->bInReserve = F.HeroSlug == TEXT("sun-wukong") && F.Health <= 0 && F.X < 0 && F.Y < 0;
+    S->bFallen = !S->bInReserve && IsFallen(F.Id) && !Memory.Revived.Contains(F.Id);
   }
   for (const FString& Id : Memory.Order) {
     FUmSidekickView& S = Memory.Sidekicks[Id];
     if (!Seen.Contains(Id)) {
       // left the projection: it fell (the death stage is over)
-      S.bFallen = true;
+      S.bFallen = !S.bInReserve;
       S.Hp = 0;
     }
     M.Sidekicks.Add(S);

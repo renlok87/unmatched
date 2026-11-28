@@ -227,6 +227,45 @@ bool FUmHudPlayerPanelTreeTest::RunTest(const FString&) {
 
 // ------------------------------------------------------------------------------------------------------- Sidekicks
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPlayerPanelCloneReserveTest, "Unmatched.S08.Hud.PlayerPanel.CloneReserve",
+                                 EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FUmHudPlayerPanelCloneReserveTest::RunTest(const FString&) {
+  using namespace UmPanelsTest;
+  TArray<FS08BoardFighter> Fighters = {
+      Fighter(TEXT("hero"), TEXT("p0"), TEXT("Sun Wukong"), true, 17, 17, TEXT("sun-wukong")),
+      Fighter(TEXT("a"), TEXT("p0"), TEXT("Clones 1"), false, 0, 1, TEXT("sun-wukong")),
+      Fighter(TEXT("b"), TEXT("p0"), TEXT("Clones 2"), false, 0, 1, TEXT("sun-wukong")),
+  };
+  Fighters[1].X = Fighters[1].Y = -1;
+  Fighters[2].X = Fighters[2].Y = -1;
+  TSet<FString> DeathCrosses = {TEXT("a"), TEXT("b")};
+  UmHudPanel::FSideMemory Memory;
+  const auto Gather = [&]() {
+    return UmHudPanel::Gather(EUmPanelSide::Own, TEXT("p0"), FString(), Fighters, true, false, false,
+                              [&](const FString& Id) { return DeathCrosses.Contains(Id); }, Memory);
+  };
+  FUmPlayerPanelModel Model = Gather();
+  if (!TestEqual(TEXT("Two independent clone slots"), Model.Sidekicks.Num(), 2)) return false;
+  TestTrue(TEXT("Unplayed clones are in reserve and have no death indicators"),
+           Model.Sidekicks[0].bInReserve && !Model.Sidekicks[0].bFallen &&
+           Model.Sidekicks[1].bInReserve && !Model.Sidekicks[1].bFallen);
+
+  Fighters[1].X = 2;
+  Fighters[1].Y = 1;
+  Fighters[1].Health = 1;
+  Model = Gather();
+  TestTrue(TEXT("A summoned clone becomes active independently"), !Model.Sidekicks[0].bInReserve &&
+           !Model.Sidekicks[0].bFallen && Model.Sidekicks[0].Hp == 1 && Model.Sidekicks[1].bInReserve);
+
+  Fighters[1].Health = 0;
+  DeathCrosses.Add(TEXT("a"));
+  Model = Gather();
+  TestTrue(TEXT("A defeated clone keeps its death indicator, while the other stays in reserve"),
+           !Model.Sidekicks[0].bInReserve && Model.Sidekicks[0].bFallen &&
+           Model.Sidekicks[1].bInReserve && !Model.Sidekicks[1].bFallen);
+  return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUmHudPlayerPanelSidekicksTest, "Unmatched.S08.Hud.PlayerPanel.Sidekicks",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FUmHudPlayerPanelSidekicksTest::RunTest(const FString&) {

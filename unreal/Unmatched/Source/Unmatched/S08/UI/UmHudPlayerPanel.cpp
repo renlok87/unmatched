@@ -138,6 +138,8 @@ FText HpText(int32 Hp, int32 MaxHp) {
 }
 
 FText SidekickLine(const FUmSidekickView& S) {
+  if (S.bInReserve)
+    return FText::AsCultureInvariant(S.Name + TEXT(" —"));
   FFormatNamedArguments Args;
   Args.Add(TEXT("name"), FText::FromString(S.Name));  // data, not a string table
   Args.Add(TEXT("hp"), FText::AsNumber(FMath::Max(S.Hp, 0)));
@@ -532,7 +534,9 @@ UWidget* UUmHudPlayerPanel::MakeMiniPortrait(const FUmSidekickView& S) {
   Spec.State = S.bFallen ? EUmPortraitState::Fallen : EUmPortraitState::Avatar;
   Spec.bLegacy = Portrait ? Portrait->IsPortraitLegacy() : !S08ArtLook::PortraitAvatars();
   FUmPortraitShown& Shown = MiniShown.AddDefaulted_GetRef();
-  return UmPortrait::MakeDisc(*WidgetTree, this, Spec, Shown, KeepAlive);
+  UWidget* Disc = UmPortrait::MakeDisc(*WidgetTree, this, Spec, Shown, KeepAlive);
+  if (Disc && S.bInReserve) Disc->SetRenderOpacity(0.6f);
+  return Disc;
 }
 
 void UUmHudPlayerPanel::CollectPortraitLines(TArray<FString>& Out) const {
@@ -606,9 +610,10 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
         // «Мерлин 7/7» beside its token
         const bool bNamed = S.Number <= 0;
         if (bNamed) Hp->SetFont(Theme.Font(TEXT("type.button")));  // slice 17: the sidekick line at the HP size
-        Hp->SetText(bNamed ? FText::Format(FText::FromString(TEXT("{0}  {1}")), FText::FromString(UmWorldLayer::DisplayNameOf(S.Name)),
-                                           UmHudPanel::HpText(S.Hp, S.MaxHp))
-                           : UmHudPanel::HpText(S.Hp, S.MaxHp));
+        const FText Life = S.bInReserve ? FText::AsCultureInvariant(TEXT("—")) : UmHudPanel::HpText(S.Hp, S.MaxHp);
+        Hp->SetText(bNamed ? FText::Format(FText::FromString(TEXT("{0}  {1}")),
+                                           FText::FromString(UmWorldLayer::DisplayNameOf(S.Name)), Life)
+                           : Life);
         UPanelSlot* HpSlot = Column->AddChild(Hp);
         if (UVerticalBoxSlot* H = Cast<UVerticalBoxSlot>(HpSlot)) H->SetPadding(FMargin(0.0f, -2.0f, 0.0f, 0.0f));
         if (UHorizontalBoxSlot* H = Cast<UHorizontalBoxSlot>(HpSlot)) {

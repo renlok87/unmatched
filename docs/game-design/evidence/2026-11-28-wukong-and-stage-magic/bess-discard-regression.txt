@@ -1,0 +1,18 @@
+> jest --runInBand --silent roster-expansion -t draws for Bess
+FAIL src/game-engine/services/roster-expansion.spec.ts (10.994 s)
+  ● Houdini opponent-caused discards › draws for Bess when an opponent discards her card to boost their attack
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 3
+    + Received  + 1
+    -   "replacement",
+    > 333 |     expect(finished.handZones.b.cards.map(entry => entry.id)).toEqual([replacement.id]);
+Tests:       1 failed, 42 skipped, 43 total
+
+After the fix
+PASS src/game-engine/services/roster-expansion.spec.ts (9.979 s)
+PASS src/games/game-state.service.spec.ts
+PASS src/game-engine/effects/card-effect-executor.service.spec.ts
+PASS src/game-engine/effects/effect-text-parser.spec.ts
+PASS src/games/services/game-initialization-sidekicks.spec.ts
+Test Suites: 5 passed, 5 total
+Tests:       245 passed, 245 total

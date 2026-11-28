@@ -101,6 +101,10 @@ export interface CombatState {
   /** Instance id карты, израсходованной как BOOST-эффект карты (Second Shot);
    *  заполняется на резолве BOOST_CHOICE, НЕ при объявлении атаки */
   readonly cardBoostCardId?: string;
+  readonly revealedAttackBoost?: number;
+  readonly revealedDefenseBoost?: number;
+  readonly spentBoostCardIds?: Readonly<Record<string, readonly string[]>>;
+  readonly replacedOwnAttackIds?: readonly string[];
   /** Instance id карты ability-буста Arthur (отдельный слот от cardBoostCardId) */
   readonly abilityBoostCardId?: string;
   readonly defenseValue: number;
@@ -165,6 +169,8 @@ export interface CombatEffectContinuation {
   readonly defenseValueLocked?: boolean;
   readonly preventDamageToAttacker: boolean;
   readonly preventDamageToDefender: boolean;
+  readonly reflectDamageFromDefender?: boolean;
+  readonly ignoreDefense?: boolean;
 }
 
 /**
@@ -372,6 +378,8 @@ export interface LastEffect {
  * Метаданные состояния
  */
 export interface GameStateMetadata {
+  readonly fixedTurnCardValue?: { readonly playerId: string; readonly value: number };
+  readonly lastHandShield?: { readonly playerId: string; readonly cardName: string; readonly sequenceNumber: number };
   /** Maneuver has drawn and spent its action; movement/boost still await the owner. */
   readonly pendingManeuver?: { readonly id: string; readonly playerId: string };
   readonly pendingSchemeCardId?: string;
@@ -447,6 +455,8 @@ export interface GameStateMetadata {
 export interface PendingEffect {
   readonly id: string;
   readonly jekyllFighterId?: string;
+  readonly wukongSummon?: { readonly heroId: string; readonly cloneId: string; readonly replacesHero?: boolean };
+  readonly ignoreDefenseOnDecline?: boolean;
   readonly yennengaDamage?: import('../engine/yennenga').YennengaDamage;
   readonly damageArcherId?: string;
   readonly declineChoice?: PendingEffect;
@@ -455,6 +465,9 @@ export interface PendingEffect {
   readonly declineFogPlayerId?: string;
   readonly damagePerAdjacentAlly?: string;
   readonly discardForValue?: boolean;
+  readonly gainActionsOnDiscard?: number;
+  readonly discardCausedBy?: string;
+  readonly damageChoiceAfterDiscard?: PendingEffect;
   readonly discardValuePerCard?: number;
   readonly damagePassed?: number;
   readonly damageAdjacentAfterPlace?: number;

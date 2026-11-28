@@ -16,6 +16,8 @@ import { basketSymbol } from '../engine/little-red-basket';
 import { MovementService } from '../engine/movement.service';
 import { fogPending, fogChoiceCells } from '../engine/invisible-man';
 import { HYDE, JEKYLL, openJekyllTurnChoice } from '../engine/jekyll-hyde';
+import { openGenieTurnChoice } from '../engine/genie';
+import { openWukongTurnChoice } from '../engine/wukong';
 import { canonicalPath, computeReach } from '../movement/canonical-path';
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { Card, CardType, EffectTiming, EffectType, Fighter, FighterType, GamePhase, GameState } from '../models';
@@ -136,6 +138,147 @@ const ctx = (state: GameState, userId: string) => ({
   now: new Date('2026-11-28T00:00:00.000Z'),
 });
 
+describe('Wukong and Genie opening choices', () => {
+  it('summons one distinct clone onto a linked free cell and pays once after reconnect', async () => {
+    const base = game('sun-wukong', 'medusa', []);
+    const reserve = Array.from({ length: 3 }, (_, index): Fighter => ({
+      ...base.fighters[0], id: `a-clone-${index}`, type: FighterType.MINION, name: 'Clones',
+      health: 0, maxHealth: 1, isDefeated: true, position: { x: -1, y: -1 },
+    }));
+    const cells = [[
+      { ...base.boardState.cells[0][0], links: [{ x: 1, y: 0 }, { x: 2, y: 0 }] },
+      base.boardState.cells[0][1],
+      { x: 2, y: 0, type: 'normal' },
+      { x: 3, y: 0, type: 'normal' },
+    ]] as GameState['boardState']['cells'];
+    const choice = openWukongTurnChoice({
+      ...base, fighters: [...base.fighters, ...reserve], boardState: { ...base.boardState, width: 4, cells },
+    });
+    const restored = deserializeGameState(serializeGameState(choice));
+    const pending = restored.metadata.pendingEffects![0];
+    expect(pending.allowedCells).toEqual([{ x: 2, y: 0 }]);
+    const dto = {
+      gameId: 'roster', effectId: pending.id, fighterId: reserve[0].id, x: 2, y: 0,
+      expectedSequenceNumber: restored.sequenceNumber,
+    };
+    for (const illegal of [{ ...dto, fighterId: reserve[1].id }, { ...dto, x: 1 }, { ...dto, x: 3 }]) {
+      expect((await executor.executeResolvePendingEffect(illegal, ctx(restored, 'a'))).success).toBe(false);
+    }
+    expect((await executor.executeResolvePendingEffect(dto, ctx(restored, 'b'))).success).toBe(false);
+    const resolved = await executor.executeResolvePendingEffect(dto, ctx(restored, 'a'));
+    expect(resolved.success).toBe(true);
+    const next = resolved.gameState!;
+    expect(next.fighters[0].health).toBe(11);
+    expect(next.fighters[2]).toMatchObject({ id: reserve[0].id, health: 1, isDefeated: false, position: { x: 2, y: 0 } });
+    expect(next.fighters.slice(3)).toEqual(reserve.slice(1));
+    expect(next.metadata.lastMovement).toBeUndefined();
+    expect((await executor.executeResolvePendingEffect(dto, ctx(next, 'a'))).success).toBe(false);
+  });
+
+  it('gives Genie exactly one action on a valid sacrifice after restoring the pending choice', async () => {
+    const own = card('own', 'Own', {});
+    const enemy = card('enemy', 'Enemy', {});
+    const opened = openGenieTurnChoice(game('the-genie', 'medusa', [own], [enemy]));
+    const restored = deserializeGameState(serializeGameState(opened));
+    const dto = { gameId: 'roster', effectId: restored.metadata.pendingEffects![0].id, cardIds: [own.id] };
+    expect((await executor.executeResolvePendingEffect({ ...dto, cardIds: [enemy.id] }, ctx(restored, 'a'))).success).toBe(false);
+    expect((await executor.executeResolvePendingEffect(dto, ctx(restored, 'b'))).success).toBe(false);
+    const resolved = await executor.executeResolvePendingEffect(dto, ctx(restored, 'a'));
+    expect(resolved.success).toBe(true);
+    expect(resolved.gameState!.metadata.actionsRemaining).toBe(2);
+    expect(resolved.gameState!.discardPiles.a.map(card => card.id)).toEqual([own.id]);
+    expect((await executor.executeResolvePendingEffect(dto, ctx(resolved.gameState!, 'a'))).success).toBe(false);
+  });
+
+  it('holds the turn for a boosted Houdini placement and accepts a free space outside movement range', async () => {
+    const boost = card('boost', 'Boost', { boostValue: 1 });
+    const draw = card('draw', 'Draw', {});
+    const base = game('harry-houdini', 'the-genie', [boost]);
+    const widened = {
+      ...base,
+      boardState: { ...base.boardState, width: 6, cells: [
+        Array.from({ length: 6 }, (_, x) => ({ x, y: 0, type: 'normal' })),
+      ] as GameState['boardState']['cells'] },
+      decks: { ...base.decks, a: { ...base.decks.a, cards: [draw], drawPile: [draw] } },
+    };
+    const began = await executor.executeBeginManeuver({ gameId: 'roster', expectedSequenceNumber: widened.sequenceNumber }, ctx(widened, 'a'));
+    expect(began.success).toBe(true);
+    const opened = began.gameState!;
+    const moved = await executor.executeManeuver({
+      gameId: 'roster', maneuverId: opened.metadata.pendingManeuver!.id, boostCardId: boost.id,
+    }, ctx(opened, 'a'));
+    expect(moved.success).toBe(true);
+    const resumed = deserializeGameState(serializeGameState(moved.gameState!));
+    expect(resumed.currentTurnPlayerId).toBe('a');
+    expect(resumed.metadata.pendingEffects?.[0].fighterIds).toEqual(['a-hero']);
+    const dto = { gameId: 'roster', effectId: resumed.metadata.pendingEffects![0].id, fighterId: 'a-hero', x: 5, y: 0 };
+    expect((await executor.executeResolvePendingEffect({ ...dto, x: 1 }, ctx(resumed, 'a'))).success).toBe(false);
+    const placed = await executor.executeResolvePendingEffect(dto, ctx(resumed, 'a'));
+    expect(placed.success).toBe(true);
+    expect(placed.gameState!.fighters[0].position).toEqual({ x: 5, y: 0 });
+    expect(placed.gameState!.currentTurnPlayerId).toBe('b');
+    expect((await executor.executeResolvePendingEffect(dto, ctx(placed.gameState!, 'a'))).success).toBe(false);
+  });
+
+  it('reflects Golden Chain Mail damage onto the attacker and preserves the defender', async () => {
+    const guard = card('guard', 'Golden Chain Mail', { cardType: CardType.DEFENSE, defenseValue: 2 }, {
+      during: 'Any combat damage you would take is dealt to the opposing fighter instead.',
+    });
+    const blow = card('blow', 'Blow', { attackValue: 5 });
+    let state = await attack(game('medusa', 'sun-wukong', [blow], [guard]), blow.id);
+    state = await defend(state, guard.id);
+    state = await resolve(state);
+    expect(state.fighters.map(fighter => fighter.health)).toEqual([9, 12]);
+    expect(state.metadata.lastCombat?.defenderDamage).toBe(0);
+  });
+
+  it('returns a lethally hit Houdini at 4 HP even when the attacker tries to cancel the defense effects', async () => {
+    const guard = card('guard', 'All Part of the Show', {
+      cardType: CardType.DEFENSE, defenseValue: 1, text: "This card's effect cannot be canceled.",
+    }, { after: 'If your fighter was defeated, set their health to 4 instead and place them in any space.' });
+    const blow = card('blow', 'Blow', { attackValue: 5 }, { immediately: "Cancel all effects on your opponent's card." });
+    const base = game('medusa', 'harry-houdini', [blow], [guard]);
+    const cells = [[...base.boardState.cells[0], { x: 2, y: 0, type: 'normal' }]] as GameState['boardState']['cells'];
+    let state = await attack({ ...base, fighters: [base.fighters[0], { ...base.fighters[1], health: 2 }],
+      boardState: { ...base.boardState, width: 3, cells } }, blow.id);
+    state = await defend(state, guard.id);
+    state = await resolve(state);
+    expect(state.fighters[1].health).toBe(4);
+    state = deserializeGameState(serializeGameState(state));
+    const pending = state.metadata.pendingEffects![0];
+    expect(pending.allowedCells).toEqual([{ x: 2, y: 0 }]);
+    const done = await executor.executeResolvePendingEffect(
+      { gameId: 'roster', effectId: pending.id, fighterId: 'b-hero', x: 2, y: 0 }, ctx(state, 'b'));
+    expect(done.success).toBe(true);
+    expect(done.gameState!.fighters[1]).toMatchObject({ health: 4, position: { x: 2, y: 0 } });
+    expect(done.gameState!.metadata.combatResolutionProgress).toBeUndefined();
+  });
+
+  it('keeps the opponent hand private while the Magician card is offered and cancels the inspection once', async () => {
+    const shield = card('shield', 'A Magician Never Reveals His Secrets', { cardType: CardType.SCHEME }, {
+      fullText: "Draw 2 cards. Gain 1 action. If an effect would let an opponent look at your hand, you may reveal this card and cancel that effect.",
+    });
+    const privateCard = card('hidden-card', 'Private card', {});
+    const inspect = card('inspect', 'Fiery Eyes That See', { cardType: CardType.SCHEME }, {
+      fullText: "Look at an opponent's hand and choose a card. Put that card on the bottom of their deck. You each draw 1 card.",
+    });
+    const base = game('sun-wukong', 'harry-houdini', [inspect], [shield, privateCard]);
+    const played = await executor.executePlayScheme({ gameId: 'roster', cardId: inspect.id }, ctx(base, 'a'));
+    expect(played.success).toBe(true);
+    const resumed = deserializeGameState(serializeGameState(played.gameState!));
+    const pending = resumed.metadata.pendingEffects![0];
+    expect(pending.cardChoice).toBe('REVEAL_HAND_SHIELD');
+    expect(JSON.stringify(stateService.filterPrivateData(resumed, 'a'))).not.toContain(privateCard.id);
+    const revealed = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: pending.id, cardIds: [shield.id],
+    }, ctx(resumed, 'b'));
+    expect(revealed.success).toBe(true);
+    expect(revealed.gameState!.metadata.pendingEffects).toEqual([]);
+    expect(revealed.gameState!.metadata.lastHandShield?.cardName).toBe(shield.name);
+    expect(revealed.gameState!.handZones.b.cards.map(item => item.id)).toEqual([shield.id, privateCard.id]);
+  });
+});
+
 function patroclus(state: GameState, health: number): Fighter {
   return {
     ...state.fighters[0],
@@ -173,6 +316,24 @@ async function resolve(state: GameState): Promise<GameState> {
   expect(result.success).toBe(true);
   return result.gameState!;
 }
+
+describe('Houdini opponent-caused discards', () => {
+  it('draws for Bess when an opponent discards her card to boost their attack', async () => {
+    const strike = card('ox', 'Ox Form', {}, {
+      during: "Your opponent discards 1 random card. Add its BOOST value to this card's attack value.",
+    });
+    const bess = card('bess', 'And the Beautiful Bess!', { boostValue: 1 });
+    const replacement = card('replacement', 'Replacement', {});
+    const state = game('sun-wukong', 'harry-houdini', [strike], [bess]);
+    const withDeck = { ...state, decks: { ...state.decks, b: {
+      cards: [replacement], drawPile: [replacement],
+    } } };
+    const open = await attack(withDeck, strike.id);
+    const finished = await resolve(open);
+    expect(finished.discardPiles.b.map(entry => entry.id)).toEqual([bess.id]);
+    expect(finished.handZones.b.cards.map(entry => entry.id)).toEqual([replacement.id]);
+  });
+});
 
 describe('Jekyll and Yennenga roster choices', () => {
   it('persists one fighter across forms, rejects stale or foreign answers and charges Hyde for a maneuver', async () => {

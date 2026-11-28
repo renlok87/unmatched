@@ -1,0 +1,230 @@
+ROOM wukong-adversarial ZHYAAX
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Sun Wukong', True], ['Harry Houdini', True]]}
+INITIAL [('f-0-hero', 'Sun Wukong', 17), ('f-0-sk0', 'Clones', 0), ('f-0-sk1', 'Clones', 0), ('f-0-sk2', 'Clones', 0)]
+FIGURES 1 [('f-0-hero', 'Sun Wukong', 17, 2, 2), ('f-0-sk0', 'Clones', 0, -1, -1), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 5, 4), ('f-1-sk0', 'Bess', 5, 6, 3)]
+PLACE 1 wukong-summon:f-0-hero:1 ['f-0-sk0'] S21
+ADVERSARIAL wukong-summon-occupied-space 1 1
+ADVERSARIAL wukong-summon-wrong-player 1 1
+ADVERSARIAL wukong-summon-reconnect-pending 1 1
+ADVERSARIAL wukong-summon-repeat-confirmation 1 2
+ZHYAAX seq=1 turn=1 seat=0 PLACE
+FIGURES 2 [('f-0-hero', 'Sun Wukong', 16, 2, 2), ('f-0-sk0', 'Clones', 1, 3, 2), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 5, 4), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=2 turn=1 seat=0 Sun Wukong: scheme Fiery Eyes That See
+CHOICE 3 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ben0151wi74ylyg1qgf-fullText-0-s2-p0 optional=None options=[]
+REVEALED ['Vanishing Act', 'Sleight of Hand', 'All Part of the Show', 'Smoke and Mirrors', 'Flourish']
+ZHYAAX seq=3 turn=1 seat=0 REVEALED_CARD_CHOICE
+ZHYAAX seq=4 turn=1 seat=0 begin maneuver
+ZHYAAX seq=5 turn=1 seat=0 Clones moves to S35
+FIGURES 6 [('f-0-hero', 'Sun Wukong', 16, 2, 2), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 5, 4), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=6 turn=2 seat=1 open Houdini maneuver for Escape Artist
+ZHYAAX seq=6 turn=2 seat=1 open Houdini maneuver for Escape Artist
+ZHYAAX seq=7 turn=2 seat=1 boosted Houdini maneuver
+ESCAPE 8 S10
+ADVERSARIAL escape-artist-occupied-space 8 8
+ADVERSARIAL escape-artist-wrong-player 8 8
+ADVERSARIAL escape-artist-reconnect-pending 8 8
+ADVERSARIAL escape-artist-repeat-confirmation 8 9
+ZHYAAX seq=8 turn=2 seat=1 PLACE
+FIGURES 9 [('f-0-hero', 'Sun Wukong', 16, 2, 2), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 1), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=9 turn=2 seat=1 Harry Houdini: Vanishing Act vs Sun Wukong
+ADVERSARIAL wrong-attack-card 9 9
+DEFENSE WINDOW 10 Vanishing Act 2 Sun Wukong
+ZHYAAX seq=10 turn=2 seat=0 no defense
+NAMED_REVEAL 10 Harry Houdini Vanishing Act
+FIGURES 11 [('f-0-hero', 'Sun Wukong', 14, 2, 2), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 1), ('f-1-sk0', 'Bess', 5, 6, 3)]
+CHOICE 11 seat=1 kind=MOVE id=cmq7d7azk00lywi74u5pa0lsc-after-0-p0 optional=None options=[]
+ZHYAAX seq=11 turn=2 seat=1 MOVE
+FIGURES 12 [('f-0-hero', 'Sun Wukong', 14, 2, 2), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 0), ('f-1-sk0', 'Bess', 5, 6, 3)]
+COMBAT 12 2 0 2 False [('MOVE', None, 'CHOICE', 'Vanishing Act')] [('Sun Wukong', 14), ('Clones', 1), ('Clones', 0), ('Clones', 0), ('Harry Houdini', 14), ('Bess', 5)]
+PLACE 12 wukong-summon:f-0-hero:12 ['f-0-sk1'] S10
+ZHYAAX seq=12 turn=3 seat=0 PLACE
+FIGURES 13 [('f-0-hero', 'Sun Wukong', 13, 2, 2), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 0), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=13 turn=3 seat=0 begin maneuver
+ZHYAAX seq=14 turn=3 seat=0 Sun Wukong moves to S11
+FIGURES 15 [('f-0-hero', 'Sun Wukong', 13, 3, 1), ('f-0-sk0', 'Clones', 1, 4, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 0), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=15 turn=3 seat=0 begin maneuver
+ZHYAAX seq=16 turn=3 seat=0 Clones moves to S32
+FIGURES 17 [('f-0-hero', 'Sun Wukong', 13, 3, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 2, 0), ('f-1-sk0', 'Bess', 5, 6, 3)]
+ZHYAAX seq=17 turn=3 seat=0 hand limit
+ZHYAAX seq=18 turn=4 seat=1 Bess: And the Beautiful Bess! vs Clones
+DEFENSE WINDOW 19 And the Beautiful Bess! 3 Clones
+ZHYAAX seq=19 turn=4 seat=0 Clones defends with Golden Chain Mail
+NAMED_REVEAL 19 Bess And the Beautiful Bess!
+COMBAT 21 3 4 0 False [('REFLECT_COMBAT_DAMAGE', None, 'APPLIED', 'Golden Chain Mail')] [('Sun Wukong', 13), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Harry Houdini', 14), ('Bess', 5)]
+ZHYAAX seq=21 turn=4 seat=1 Harry Houdini: Smoke and Mirrors vs Sun Wukong
+DEFENSE WINDOW 22 Smoke and Mirrors 3 Sun Wukong
+ZHYAAX seq=22 turn=4 seat=0 no defense
+CHOICE 23 seat=1 kind=CHOOSE_ONE id=cmq7d7azj00lwwi74bjiyhuts-immediately-0-s22-p0 optional=True options=[{'index': 0, 'label': 'Поменять Гудини и Бесс местами'}]
+OPTIONS_PICK 23 0 Поменять Гудини и Бесс местами
+ZHYAAX seq=23 turn=4 seat=1 CHOOSE_ONE
+FIGURES 24 [('f-0-hero', 'Sun Wukong', 10, 3, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Harry Houdini', 14, 6, 3), ('f-1-sk0', 'Bess', 5, 2, 0)]
+COMBAT 24 3 0 3 False [('SWAP_HOUDINI_COMBATANTS', None, 'CHOICE', 'Smoke and Mirrors'), ('SWAP_HOUDINI_COMBATANTS', None, 'APPLIED', 'Smoke and Mirrors')] [('Sun Wukong', 10), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Harry Houdini', 14), ('Bess', 5)]
+PLACE 24 wukong-summon:f-0-hero:24 ['f-0-sk2'] S12
+ZHYAAX seq=24 turn=5 seat=0 PLACE
+FIGURES 25 [('f-0-hero', 'Sun Wukong', 9, 3, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 1), ('f-1-hero', 'Harry Houdini', 14, 6, 3), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=25 turn=5 seat=0 begin maneuver
+ZHYAAX seq=26 turn=5 seat=0 Clones moves to S04
+FIGURES 27 [('f-0-hero', 'Sun Wukong', 9, 3, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 3), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=27 turn=5 seat=0 begin maneuver
+ZHYAAX seq=28 turn=5 seat=0 Sun Wukong moves to S13
+FIGURES 29 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 3), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=29 turn=5 seat=0 hand limit
+ZHYAAX seq=30 turn=6 seat=1 Bess: Flourish vs Clones
+DEFENSE WINDOW 31 Flourish 3 Clones
+ZHYAAX seq=31 turn=6 seat=0 Clones defends with Tortoise Form
+CHOICE 33 seat=1 kind=BOOST_CHOICE id=cmq7d7bel014zwi7422w628i0-during-0-boost-32 optional=True options=[]
+ZHYAAX seq=33 turn=6 seat=1 BOOST_CHOICE
+CHOICE 34 seat=1 kind=BOOST_CHOICE id=cmq7d7aza00liwi74488a41nh-during-0-boost-33 optional=True options=[]
+ZHYAAX seq=34 turn=6 seat=1 BOOST_CHOICE
+FIGURES 35 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, 3, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 3), ('f-1-sk0', 'Bess', 5, 2, 0)]
+COMBAT 35 8 5 3 False [('BOOST', None, 'CHOICE', 'Tortoise Form'), ('BOOST', None, 'CHOICE', 'Flourish')] [('Sun Wukong', 9), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Harry Houdini', 14), ('Bess', 5)]
+ZHYAAX seq=35 turn=6 seat=1 begin maneuver
+ZHYAAX seq=36 turn=6 seat=1 Harry Houdini moves to S16
+FIGURES 37 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 0, 3, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+PLACE 37 wukong-summon:f-0-hero:37 ['f-0-sk2'] S05
+ZHYAAX seq=37 turn=7 seat=0 PLACE
+FIGURES 38 [('f-0-hero', 'Sun Wukong', 8, 5, 1), ('f-0-sk0', 'Clones', 1, 5, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=38 turn=7 seat=0 begin maneuver
+ZHYAAX seq=39 turn=7 seat=0 Clones moves to S22
+FIGURES 40 [('f-0-hero', 'Sun Wukong', 8, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=40 turn=7 seat=0 Sun Wukong: scheme Phoenix Form
+FIGURES 41 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=41 turn=8 seat=1 Bess: Misdirection vs Clones
+DEFENSE WINDOW 42 Misdirection 2 Clones
+ZHYAAX seq=42 turn=8 seat=0 Clones defends with Sly Monkey
+COMBAT 44 2 2 0 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Misdirection')] [('Sun Wukong', 11), ('Clones', 1), ('Clones', 1), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 5)]
+ZHYAAX seq=44 turn=8 seat=1 begin maneuver
+ZHYAAX seq=45 turn=8 seat=1 draw without moving
+ZHYAAX seq=46 turn=9 seat=0 begin maneuver
+ZHYAAX seq=47 turn=9 seat=0 Sun Wukong moves to S04
+FIGURES 48 [('f-0-hero', 'Sun Wukong', 11, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=48 turn=9 seat=0 begin maneuver
+ZHYAAX seq=49 turn=9 seat=0 Sun Wukong moves to S13
+FIGURES 50 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 2, 0)]
+ZHYAAX seq=50 turn=10 seat=1 begin maneuver
+ZHYAAX seq=51 turn=10 seat=1 Bess moves to S12
+FIGURES 52 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 5, 4, 1)]
+ZHYAAX seq=52 turn=10 seat=1 Bess: For My Next Trick vs Clones
+DEFENSE WINDOW 53 For My Next Trick 2 Clones
+ZHYAAX seq=53 turn=10 seat=0 Clones defends with Wily Fighting
+FIGURES 55 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 4, 1)]
+CHOICE 55 seat=1 kind=MOVE id=cmq7d7azg00lswi740z9i9ho3-after-0-p0 optional=True options=[]
+ZHYAAX seq=55 turn=10 seat=1 MOVE
+FIGURES 56 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+COMBAT 56 2 3 0 False [('DAMAGE', 1, 'APPLIED', 'Wily Fighting'), ('MOVE', None, 'CHOICE', 'For My Next Trick'), ('DRAW_CARD', 1, 'APPLIED', 'For My Next Trick'), ('GAIN_ACTION', 1, 'APPLIED', 'For My Next Trick')] [('Sun Wukong', 11), ('Clones', 1), ('Clones', 1), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+ZHYAAX seq=56 turn=10 seat=1 Bess: Flourish vs Clones
+ZHYAAX seq=56 turn=10 seat=1 Bess: Flourish vs Clones
+DEFENSE WINDOW 57 Flourish 3 Clones
+ZHYAAX seq=57 turn=10 seat=0 Clones defends with 72 Transformations
+CHOICE 59 seat=1 kind=BOOST_CHOICE id=cmq7d7aza00liwi74488a41nh-during-0-boost-58 optional=True options=[]
+ZHYAAX seq=59 turn=10 seat=1 BOOST_CHOICE
+FIGURES 60 [('f-0-hero', 'Sun Wukong', 11, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+CHOICE 60 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bep0155wi74bqlyt61a-after-0-s59-p0 optional=None options=[]
+REVEALED ['Tortoise Form', 'Phoenix Form']
+ZHYAAX seq=60 turn=10 seat=0 REVEALED_CARD_CHOICE
+COMBAT 61 6 2 4 False [('BOOST', None, 'CHOICE', 'Flourish'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', '72 Transformations')] [('Sun Wukong', 11), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+PLACE 61 wukong-summon:f-0-hero:61 ['f-0-sk1'] S12
+ZHYAAX seq=61 turn=11 seat=0 PLACE
+FIGURES 62 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=62 turn=11 seat=0 begin maneuver
+ZHYAAX seq=63 turn=11 seat=0 Sun Wukong moves to S04
+FIGURES 64 [('f-0-hero', 'Sun Wukong', 10, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=64 turn=11 seat=0 begin maneuver
+ZHYAAX seq=65 turn=11 seat=0 Sun Wukong moves to S13
+FIGURES 66 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=66 turn=11 seat=0 hand limit
+ZHYAAX seq=67 turn=12 seat=1 begin maneuver
+ZHYAAX seq=68 turn=12 seat=1 Bess moves to S04
+FIGURES 69 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 0)]
+ZHYAAX seq=69 turn=12 seat=1 Bess: And the Beautiful Bess! vs Clones
+DEFENSE WINDOW 70 And the Beautiful Bess! 3 Clones
+ZHYAAX seq=70 turn=12 seat=0 Clones defends with Tortoise Form
+COMBAT 72 3 5 0 False [('BOOST', None, 'APPLIED', 'Tortoise Form')] [('Sun Wukong', 10), ('Clones', 1), ('Clones', 1), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+ZHYAAX seq=72 turn=13 seat=0 begin maneuver
+ZHYAAX seq=73 turn=13 seat=0 Sun Wukong moves to S11
+FIGURES 74 [('f-0-hero', 'Sun Wukong', 10, 3, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 0)]
+ZHYAAX seq=74 turn=13 seat=0 begin maneuver
+ZHYAAX seq=75 turn=13 seat=0 Sun Wukong moves to S13
+FIGURES 76 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 0)]
+ZHYAAX seq=76 turn=13 seat=0 hand limit
+ZHYAAX seq=77 turn=14 seat=1 begin maneuver
+ZHYAAX seq=78 turn=14 seat=1 Bess moves to S11
+FIGURES 79 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=79 turn=14 seat=1 Bess: Flourish vs Clones
+DEFENSE WINDOW 80 Flourish 3 Clones
+ZHYAAX seq=80 turn=14 seat=0 Clones defends with Sly Monkey
+FIGURES 82 [('f-0-hero', 'Sun Wukong', 10, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+COMBAT 82 3 2 1 False [('BOOST', None, 'APPLIED', 'Flourish'), ('WUKONG_CLONE_SWAP', None, 'NO_TARGETS', 'Sly Monkey')] [('Sun Wukong', 10), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+PLACE 82 wukong-summon:f-0-hero:82 ['f-0-sk1'] S12
+ZHYAAX seq=82 turn=15 seat=0 PLACE
+FIGURES 83 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=83 turn=15 seat=0 begin maneuver
+FIGURES 83 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+COMBAT 82 3 2 1 False [('BOOST', None, 'APPLIED', 'Flourish'), ('WUKONG_CLONE_SWAP', None, 'NO_TARGETS', 'Sly Monkey')] [('Sun Wukong', 9), ('Clones', 1), ('Clones', 1), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+ZHYAAX seq=83 turn=15 seat=0 begin maneuver
+ZHYAAX seq=84 turn=15 seat=0 Sun Wukong moves to S04
+FIGURES 85 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=85 turn=15 seat=0 begin maneuver
+ZHYAAX seq=86 turn=15 seat=0 Sun Wukong moves to S13
+FIGURES 87 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 6, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=87 turn=15 seat=0 hand limit
+ZHYAAX seq=88 turn=16 seat=1 begin maneuver
+ZHYAAX seq=89 turn=16 seat=1 boosted Houdini maneuver
+ESCAPE 90 S04
+ZHYAAX seq=90 turn=16 seat=1 PLACE
+FIGURES 91 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 3, 0), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=91 turn=16 seat=1 begin maneuver
+ZHYAAX seq=92 turn=16 seat=1 Harry Houdini moves to S21
+FIGURES 93 [('f-0-hero', 'Sun Wukong', 9, 5, 1), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 3, 2), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=93 turn=17 seat=0 begin maneuver
+ZHYAAX seq=94 turn=17 seat=0 Sun Wukong moves to S04
+FIGURES 95 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 4, 0), ('f-1-hero', 'Harry Houdini', 14, 3, 2), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=95 turn=17 seat=0 begin maneuver
+ZHYAAX seq=96 turn=17 seat=0 Clones moves to S03
+FIGURES 97 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 1, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 3, 2), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=97 turn=17 seat=0 hand limit
+ZHYAAX seq=98 turn=18 seat=1 Harry Houdini: Vanishing Act vs Clones
+DEFENSE WINDOW 99 Vanishing Act 2 Clones
+ZHYAAX seq=99 turn=18 seat=0 no defense
+NAMED_REVEAL 99 Harry Houdini Vanishing Act
+FIGURES 100 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 3, 2), ('f-1-sk0', 'Bess', 4, 3, 1)]
+CHOICE 100 seat=1 kind=MOVE id=cmq7d7azk00lywi74u5pa0lsc-after-0-p0 optional=None options=[]
+ZHYAAX seq=100 turn=18 seat=1 MOVE
+FIGURES 101 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 4, 1), ('f-1-sk0', 'Bess', 4, 3, 1)]
+COMBAT 101 2 0 2 False [('MOVE', None, 'CHOICE', 'Vanishing Act')] [('Sun Wukong', 9), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+ZHYAAX seq=101 turn=18 seat=1 begin maneuver
+ZHYAAX seq=102 turn=18 seat=1 Harry Houdini moves to S05
+FIGURES 103 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 6, 2), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 4, 0), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=103 turn=19 seat=0 begin maneuver
+ZHYAAX seq=104 turn=19 seat=0 Clones moves to S13
+FIGURES 105 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 5, 1), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 4, 0), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=105 turn=19 seat=0 begin maneuver
+ZHYAAX seq=106 turn=19 seat=0 Clones moves to S12
+FIGURES 107 [('f-0-hero', 'Sun Wukong', 9, 3, 0), ('f-0-sk0', 'Clones', 1, 4, 1), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 4, 0), ('f-1-sk0', 'Bess', 4, 3, 1)]
+ZHYAAX seq=107 turn=19 seat=0 hand limit
+ZHYAAX seq=108 turn=20 seat=1 Harry Houdini: An Illusion of My Own Design vs Sun Wukong
+DEFENSE WINDOW 109 An Illusion of My Own Design 4 Sun Wukong
+ZHYAAX seq=109 turn=20 seat=0 no defense
+FIGURES 110 [('f-0-hero', 'Sun Wukong', 5, 3, 0), ('f-0-sk0', 'Clones', 1, 4, 1), ('f-0-sk1', 'Clones', 0, 4, 1), ('f-0-sk2', 'Clones', 1, 2, 0), ('f-1-hero', 'Harry Houdini', 14, 4, 0), ('f-1-sk0', 'Bess', 4, 3, 1)]
+COMBAT 110 4 0 4 False [('BOOST', None, 'NO_TARGETS', 'An Illusion of My Own Design'), ('BOOST', None, 'APPLIED', 'An Illusion of My Own Design')] [('Sun Wukong', 5), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Harry Houdini', 14), ('Bess', 4)]
+ZHYAAX seq=110 turn=20 seat=1 begin maneuver
+ZHYAAX seq=111 turn=20 seat=1 draw without moving
+ZHYAAX seq=112 turn=21 seat=0 begin maneuver
+ZHYAAX seq=113 turn=21 seat=0 draw without moving
+ZHYAAX seq=114 turn=21 seat=0 begin maneuver
+ZHYAAX seq=115 turn=21 seat=0 draw without moving
+ZHYAAX seq=116 turn=21 seat=0 hand limit
+ZHYAAX seq=117 turn=22 seat=1 begin maneuver
+ZHYAAX seq=118 turn=22 seat=1 draw without moving
+ZHYAAX seq=119 turn=22 seat=1 Harry Houdini: The Big Reveal vs Sun Wukong
+DEFENSE WINDOW 120 The Big Reveal 2 Sun Wukong
+ZHYAAX seq=120 turn=22 seat=0 no defense
+CHOICE 121 seat=1 kind=BOOST_CHOICE id=cmq7d7azf00lqwi74z8j5rk9d-during-0-boost-120 optional=True options=[]
+ZHYAAX seq=121 turn=22 seat=1 BOOST_CHOICE
+FINAL code=ZHYAAX status=FINISHED game=cmx0hiv1500oos2013b6x6spo turn=22 seq=122 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Sun Wukong 0
+FINAL FIGHTER Clones 1
+FINAL FIGHTER Clones 0
+FINAL FIGHTER Clones 1
+FINAL FIGHTER Harry Houdini 14
+FINAL FIGHTER Bess 4

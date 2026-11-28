@@ -1,0 +1,162 @@
+ROOM stage-magic-marmoreal W64DKB
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Harry Houdini', True], ['The Genie', True]]}
+INITIAL [('f-0-hero', 'Harry Houdini', 14), ('f-0-sk0', 'Bess', 5)]
+FIGURES 1 [('f-0-hero', 'Harry Houdini', 14, 0, 2), ('f-0-sk0', 'Bess', 5, 0, 1), ('f-1-hero', 'The Genie', 16, 5, 5)]
+W64DKB seq=1 turn=1 seat=0 Bess: scheme Set the Stage
+CHOICE 2 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7azd00lmwi74cvv3ffzq-fullText-2-p0 optional=None options=[]
+REVEALED ['All Part of the Show', 'Grand Escape', 'Set the Stage', 'Flourish', 'Set the Stage', 'Sleight of Hand', 'Flourish', 'All Part of the Show']
+W64DKB seq=2 turn=1 seat=0 REVEALED_CARD_CHOICE
+W64DKB seq=3 turn=1 seat=0 Bess: scheme Set the Stage
+REVEALED ['Grand Escape', 'Flourish', 'Set the Stage', 'Sleight of Hand', 'Flourish', 'All Part of the Show', 'All Part of the Show', 'Misdirection', 'And the Beautiful Bess!']
+W64DKB seq=4 turn=1 seat=0 REVEALED_CARD_CHOICE
+CHOICE 5 seat=1 kind=DISCARD_CARDS id=genie-wish:cmq7d4b5s000lwi2085yo8l01:5 optional=True options=[]
+W64DKB seq=5 turn=2 seat=1 DISCARD_CARDS
+W64DKB seq=6 turn=2 seat=1 begin maneuver
+W64DKB seq=7 turn=2 seat=1 The Genie moves to M22
+FIGURES 8 [('f-0-hero', 'Harry Houdini', 14, 0, 2), ('f-0-sk0', 'Bess', 5, 0, 1), ('f-1-hero', 'The Genie', 16, 3, 3)]
+W64DKB seq=8 turn=2 seat=1 The Genie: Imprisoned Wrath vs Bess
+DEFENSE WINDOW 9 Imprisoned Wrath 3 Bess
+W64DKB seq=9 turn=2 seat=0 Bess defends with And the Beautiful Bess!
+COMBAT 11 3 3 0 False [('DISCARD_FOR_BENEFIT', None, 'NO_TARGETS', 'Imprisoned Wrath')] [('Harry Houdini', 14), ('Bess', 5), ('The Genie', 16)]
+W64DKB seq=11 turn=2 seat=1 The Genie: Your Wish is My Command vs Bess
+DEFENSE WINDOW 12 Your Wish is My Command 3 Bess
+W64DKB seq=12 turn=2 seat=0 Bess defends with All Part of the Show
+FIGURES 14 [('f-0-hero', 'Harry Houdini', 14, 0, 2), ('f-0-sk0', 'Bess', 4, 0, 1), ('f-1-hero', 'The Genie', 16, 3, 3)]
+CHOICE 14 seat=1 kind=DISCARD_CARDS id=cmq7d7bfz016rwi74sj060kt0-after-0-s13-p0 optional=True options=[]
+W64DKB seq=14 turn=2 seat=1 DISCARD_CARDS
+COMBAT 15 3 2 1 False [('HOUDINI_DEFEAT_RECOVERY', None, 'NO_TARGETS', 'All Part of the Show'), ('DISCARD_FOR_BENEFIT', None, 'CHOICE', 'Your Wish is My Command')] [('Harry Houdini', 14), ('Bess', 4), ('The Genie', 16)]
+W64DKB seq=15 turn=2 seat=1 The Genie: This is No Parlor Trick vs Bess
+W64DKB seq=15 turn=2 seat=1 The Genie: This is No Parlor Trick vs Bess
+DEFENSE WINDOW 16 This is No Parlor Trick 1 Bess
+W64DKB seq=16 turn=2 seat=0 Bess defends with All Part of the Show
+COMBAT 18 1 2 0 False [('SET_OPPONENT_CARD_VALUE', 2, 'APPLIED', 'This is No Parlor Trick'), ('HOUDINI_DEFEAT_RECOVERY', None, 'NO_TARGETS', 'All Part of the Show')] [('Harry Houdini', 14), ('Bess', 4), ('The Genie', 16)]
+W64DKB seq=18 turn=3 seat=0 begin maneuver
+W64DKB seq=19 turn=3 seat=0 boosted Houdini maneuver
+ESCAPE 20 M17
+W64DKB seq=20 turn=3 seat=0 PLACE
+FIGURES 21 [('f-0-hero', 'Harry Houdini', 14, 2, 3), ('f-0-sk0', 'Bess', 4, 0, 1), ('f-1-hero', 'The Genie', 16, 3, 3)]
+W64DKB seq=21 turn=3 seat=0 Harry Houdini: Flourish vs The Genie
+DEFENSE WINDOW 22 Flourish 3 The Genie
+W64DKB seq=22 turn=3 seat=1 no defense
+CHOICE 23 seat=0 kind=BOOST_CHOICE id=cmq7d7aza00liwi74488a41nh-during-0-boost-22 optional=True options=[]
+W64DKB seq=23 turn=3 seat=0 BOOST_CHOICE
+CHOICE 24 seat=0 kind=TARGET_FIGHTER id=cmq7d7azi00luwi74x64ojtyh-boost-1-s24-p0 optional=None options=[]
+W64DKB seq=24 turn=3 seat=0 TARGET_FIGHTER
+FIGURES 25 [('f-0-hero', 'Harry Houdini', 12, 2, 3), ('f-0-sk0', 'Bess', 4, 0, 1), ('f-1-hero', 'The Genie', 12, 3, 3)]
+COMBAT 25 4 0 4 False [('BOOST', None, 'CHOICE', 'Flourish')] [('Harry Houdini', 12), ('Bess', 4), ('The Genie', 12)]
+W64DKB seq=25 turn=4 seat=1 begin maneuver
+W64DKB seq=26 turn=4 seat=1 draw without moving
+W64DKB seq=27 turn=4 seat=1 The Genie: Imprisoned Wrath vs Bess
+DEFENSE WINDOW 28 Imprisoned Wrath 3 Bess
+W64DKB seq=28 turn=4 seat=0 Bess defends with Misdirection
+FIGURES 30 [('f-0-hero', 'Harry Houdini', 12, 2, 3), ('f-0-sk0', 'Bess', 3, 0, 1), ('f-1-hero', 'The Genie', 12, 3, 3)]
+COMBAT 30 3 2 1 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Misdirection')] [('Harry Houdini', 12), ('Bess', 3), ('The Genie', 12)]
+W64DKB seq=30 turn=5 seat=0 Harry Houdini: Sleight of Hand vs The Genie
+DEFENSE WINDOW 31 Sleight of Hand 1 The Genie
+W64DKB seq=31 turn=5 seat=1 no defense
+FIGURES 32 [('f-0-hero', 'Harry Houdini', 12, 2, 3), ('f-0-sk0', 'Bess', 3, 0, 1), ('f-1-hero', 'The Genie', 11, 3, 3)]
+COMBAT 32 1 0 1 False [('REVEALED_CARD_CHOICE', None, 'NO_TARGETS', 'Sleight of Hand')] [('Harry Houdini', 12), ('Bess', 3), ('The Genie', 11)]
+W64DKB seq=32 turn=5 seat=0 begin maneuver
+W64DKB seq=33 turn=5 seat=0 draw without moving
+W64DKB seq=34 turn=6 seat=1 begin maneuver
+W64DKB seq=35 turn=6 seat=1 draw without moving
+W64DKB seq=36 turn=6 seat=1 The Genie: Wishing For More Wishes vs Bess
+DEFENSE WINDOW 37 Wishing For More Wishes 3 Bess
+W64DKB seq=37 turn=6 seat=0 no defense
+FIGURES 38 [('f-0-hero', 'Harry Houdini', 12, 2, 3), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 11, 3, 3)]
+COMBAT 38 3 0 3 False [('DRAW_CARD', 1, 'APPLIED', 'Wishing For More Wishes'), ('DRAW_CARD', 3, 'APPLIED', 'Wishing For More Wishes')] [('Harry Houdini', 12), ('Bess', 0), ('The Genie', 11)]
+W64DKB seq=38 turn=7 seat=0 Harry Houdini: An Illusion of My Own Design vs The Genie
+DEFENSE WINDOW 39 An Illusion of My Own Design 4 The Genie
+W64DKB seq=39 turn=7 seat=1 no defense
+NAMED_REVEAL 39 Harry Houdini An Illusion of My Own Design
+CHOICE 40 seat=0 kind=BOOST_CHOICE id=cmq7d7az800lgwi749y4zmm9l-during-1-boost-39 optional=True options=[]
+W64DKB seq=40 turn=7 seat=0 BOOST_CHOICE
+FIGURES 41 [('f-0-hero', 'Harry Houdini', 12, 2, 3), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 3, 3)]
+COMBAT 41 7 0 7 False [('BOOST', None, 'NO_TARGETS', 'An Illusion of My Own Design'), ('BOOST', None, 'CHOICE', 'An Illusion of My Own Design')] [('Harry Houdini', 12), ('Bess', 0), ('The Genie', 4)]
+W64DKB seq=41 turn=7 seat=0 begin maneuver
+W64DKB seq=42 turn=7 seat=0 draw without moving
+CHOICE 43 seat=1 kind=DISCARD_CARDS id=genie-wish:cmq7d4b5s000lwi2085yo8l01:43 optional=True options=[]
+W64DKB seq=43 turn=8 seat=1 DISCARD_CARDS
+W64DKB seq=44 turn=8 seat=1 The Genie: Careful What You Wish For vs Harry Houdini
+DEFENSE WINDOW 45 Careful What You Wish For 4 Harry Houdini
+W64DKB seq=45 turn=8 seat=0 Harry Houdini defends with Grand Escape
+CHOICE 47 seat=0 kind=BOOST_CHOICE id=cmq7d7azb00lkwi74phx2xxph-during-0-boost-46 optional=True options=[]
+W64DKB seq=47 turn=8 seat=0 BOOST_CHOICE
+CHOICE 48 seat=0 kind=PLACE id=cmq7d7azb00lkwi74phx2xxph-after-1-p0 optional=False options=[]
+W64DKB seq=48 turn=8 seat=0 PLACE
+FIGURES 49 [('f-0-hero', 'Harry Houdini', 12, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 3, 3)]
+COMBAT 49 4 5 0 False [('BOOST', None, 'CHOICE', 'Grand Escape'), ('PLACE', None, 'CHOICE', 'Grand Escape'), ('DAMAGE', None, 'NO_TARGETS', 'Careful What You Wish For')] [('Harry Houdini', 12), ('Bess', 0), ('The Genie', 4)]
+W64DKB seq=49 turn=8 seat=1 begin maneuver
+W64DKB seq=50 turn=8 seat=1 The Genie moves to M08
+FIGURES 51 [('f-0-hero', 'Harry Houdini', 12, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 1, 1)]
+W64DKB seq=51 turn=8 seat=1 The Genie: I Am Freed vs Harry Houdini
+DEFENSE WINDOW 52 I Am Freed 3 Harry Houdini
+W64DKB seq=52 turn=8 seat=0 no defense
+FIGURES 53 [('f-0-hero', 'Harry Houdini', 9, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 1, 1)]
+CHOICE 53 seat=1 kind=PLACE id=cmq7d7bfn0169wi74mwedh110-after-0-p0 optional=None options=[]
+W64DKB seq=53 turn=8 seat=1 PLACE
+FIGURES 54 [('f-0-hero', 'Harry Houdini', 8, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 1, 0)]
+COMBAT 54 3 0 3 False [('PLACE', None, 'CHOICE', 'I Am Freed')] [('Harry Houdini', 8), ('Bess', 0), ('The Genie', 4)]
+W64DKB seq=54 turn=9 seat=0 begin maneuver
+W64DKB seq=55 turn=9 seat=0 draw without moving
+W64DKB seq=56 turn=9 seat=0 Harry Houdini: The Big Reveal vs The Genie
+DEFENSE WINDOW 57 The Big Reveal 2 The Genie
+W64DKB seq=57 turn=9 seat=1 The Genie defends with I Grant You Death
+CHOICE 59 seat=1 kind=TARGET_FIGHTER id=cmq7d7bfv016lwi74o2ui49c4-after-0-s58-p0 optional=True options=[]
+W64DKB seq=59 turn=9 seat=1 TARGET_FIGHTER
+FIGURES 60 [('f-0-hero', 'Harry Houdini', 7, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 4, 1, 0)]
+COMBAT 60 2 2 0 False [('BOOST', None, 'APPLIED', 'The Big Reveal'), ('BOOST', None, 'APPLIED', 'The Big Reveal'), ('DAMAGE', 1, 'CHOICE', 'I Grant You Death'), ('REVEALED_CARD_CHOICE', 0, 'APPLIED', 'The Big Reveal')] [('Harry Houdini', 7), ('Bess', 0), ('The Genie', 4)]
+W64DKB seq=60 turn=10 seat=1 begin maneuver
+W64DKB seq=61 turn=10 seat=1 draw without moving
+W64DKB seq=62 turn=10 seat=1 begin maneuver
+W64DKB seq=63 turn=10 seat=1 draw without moving
+W64DKB seq=64 turn=11 seat=0 begin maneuver
+W64DKB seq=65 turn=11 seat=0 draw without moving
+W64DKB seq=66 turn=11 seat=0 Harry Houdini: Flourish vs The Genie
+DEFENSE WINDOW 67 Flourish 3 The Genie
+W64DKB seq=67 turn=11 seat=1 no defense
+FIGURES 68 [('f-0-hero', 'Harry Houdini', 7, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 1, 1, 0)]
+COMBAT 68 3 0 3 False [('BOOST', None, 'APPLIED', 'Flourish')] [('Harry Houdini', 7), ('Bess', 0), ('The Genie', 1)]
+CHOICE 68 seat=1 kind=DISCARD_CARDS id=genie-wish:cmq7d4b5s000lwi2085yo8l01:68 optional=True options=[]
+W64DKB seq=68 turn=12 seat=1 DISCARD_CARDS
+W64DKB seq=69 turn=12 seat=1 begin maneuver
+W64DKB seq=70 turn=12 seat=1 draw without moving
+W64DKB seq=71 turn=12 seat=1 The Genie: This is No Parlor Trick vs Harry Houdini
+DEFENSE WINDOW 72 This is No Parlor Trick 1 Harry Houdini
+W64DKB seq=72 turn=12 seat=0 no defense
+FIGURES 73 [('f-0-hero', 'Harry Houdini', 6, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 1, 1, 0)]
+COMBAT 73 1 0 1 False [('SET_OPPONENT_CARD_VALUE', None, 'NO_TARGETS', 'This is No Parlor Trick')] [('Harry Houdini', 6), ('Bess', 0), ('The Genie', 1)]
+W64DKB seq=73 turn=12 seat=1 begin maneuver
+W64DKB seq=74 turn=12 seat=1 draw without moving
+W64DKB seq=75 turn=13 seat=0 begin maneuver
+W64DKB seq=76 turn=13 seat=0 draw without moving
+W64DKB seq=77 turn=13 seat=0 begin maneuver
+W64DKB seq=78 turn=13 seat=0 draw without moving
+CHOICE 79 seat=1 kind=DISCARD_CARDS id=genie-wish:cmq7d4b5s000lwi2085yo8l01:79 optional=True options=[]
+W64DKB seq=79 turn=14 seat=1 DISCARD_CARDS
+W64DKB seq=80 turn=14 seat=1 begin maneuver
+W64DKB seq=81 turn=14 seat=1 draw without moving
+W64DKB seq=82 turn=14 seat=1 The Genie: Careful What You Wish For vs Harry Houdini
+DEFENSE WINDOW 83 Careful What You Wish For 4 Harry Houdini
+W64DKB seq=83 turn=14 seat=0 no defense
+FIGURES 84 [('f-0-hero', 'Harry Houdini', 2, 0, 0), ('f-0-sk0', 'Bess', 0, 0, 1), ('f-1-hero', 'The Genie', 1, 1, 0)]
+COMBAT 84 4 0 4 False [] [('Harry Houdini', 2), ('Bess', 0), ('The Genie', 1)]
+W64DKB seq=84 turn=14 seat=1 begin maneuver
+W64DKB seq=85 turn=14 seat=1 draw without moving
+W64DKB seq=86 turn=15 seat=0 Harry Houdini: Sleight of Hand vs The Genie
+DEFENSE WINDOW 87 Sleight of Hand 1 The Genie
+W64DKB seq=87 turn=15 seat=1 The Genie defends with Prisoner's Torment
+COMBAT 89 1 1 0 False [('REVEALED_CARD_CHOICE', None, 'NO_TARGETS', 'Sleight of Hand'), ('DRAW_CARD', 0, 'APPLIED', "Prisoner's Torment")] [('Harry Houdini', 2), ('Bess', 0), ('The Genie', 1)]
+W64DKB seq=89 turn=15 seat=0 begin maneuver
+W64DKB seq=90 turn=15 seat=0 draw without moving
+CHOICE 91 seat=1 kind=DISCARD_CARDS id=genie-wish:cmq7d4b5s000lwi2085yo8l01:91 optional=True options=[]
+W64DKB seq=91 turn=16 seat=1 DISCARD_CARDS
+W64DKB seq=92 turn=16 seat=1 begin maneuver
+W64DKB seq=93 turn=16 seat=1 draw without moving
+W64DKB seq=94 turn=16 seat=1 The Genie: I Grant You Death vs Harry Houdini
+DEFENSE WINDOW 95 I Grant You Death 2 Harry Houdini
+W64DKB seq=95 turn=16 seat=0 no defense
+FINAL code=W64DKB status=FINISHED game=cmx0gy7dc004hs201wdcphzwi turn=16 seq=96 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Harry Houdini 0
+FINAL FIGHTER Bess 0
+FINAL FIGHTER The Genie 1

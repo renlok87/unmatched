@@ -145,6 +145,7 @@ export type EffectConditionKind =
   | 'COMBAT_DAMAGE_THIS_TURN_AT_LEAST'
   | 'IS_ATTACKING'
   | 'IS_DEFENDING'
+  | 'IS_OWN_TURN'
   | 'ADJACENT_TO_OPPONENT'
   | 'NOT_ADJACENT_TO_OPPONENT'
   | 'NAMED_ALLIES_ADJACENT'
@@ -161,6 +162,7 @@ export type EffectConditionKind =
   | 'ON_FOG'
   | 'STARTED_ON_FOG'
   | 'OPPONENT_IS_HERO'
+  | 'OPPONENT_PLAYED_DEFENSE'
   | 'SHARES_ZONE_WITH_ALLY'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
   | 'SHARES_ZONE_WITH_OPPONENT'
@@ -194,6 +196,7 @@ export type CountSource =
   // «for each other friendly fighter adjacent to the opposing fighter»
   | 'FRIENDLY_ADJACENT_TO_OPPONENT'
   | 'NAMED_ALLIES_IN_OPPONENT_ZONE'
+  | 'LIVING_CLONES'
   // «equal to the number of cards in your hand» (вместе с SET_VALUE 0)
   | 'CARDS_IN_HAND'
   // «for each other VOYAGE card in your discard pile» (namePrefix)
@@ -225,6 +228,7 @@ export interface FogMove {
 export type BoostSource =
   // игрок сбрасывает карту из руки по выбору (передаётся boostCardId в мутации)
   | 'PLAYER_CHOICE_HAND'
+  | 'OPPONENT_CHOICE_HAND'
   // верх своей колоды (BLIND BOOST — авто)
   | 'SELF_DECK_TOP'
   // случайная карта из руки оппонента («opponent discards 1 random card. Add its BOOST...»)
@@ -235,6 +239,9 @@ export type BoostSource =
  */
 export type CardChoice =
   | 'RECOVER_FROM_DISCARD'
+  | 'RECOVER_WUKONG_FORM'
+  | 'BOTTOM_FROM_OPPONENT_HAND'
+  | 'RECOVER_COMBAT_BOOST'
   | 'INSPECT_OPPONENT_HAND'
   | 'DISCARD_FROM_OPPONENT_HAND'
   | 'SHUFFLE_NON_SCHEME_FROM_DISCARD'
@@ -243,6 +250,8 @@ export type CardChoice =
   | 'DISCARD_SELECTED_OR_DAMAGE'
   | 'STACK_FROM_HAND'
   | 'REPLACE_ATTACK'
+  | 'REPLACE_OWN_ATTACK'
+  | 'REVEAL_HAND_SHIELD'
   | 'DISCARD_OWN_AND_DAMAGE_HERO';
 
 export enum EffectType {
@@ -277,6 +286,15 @@ export enum EffectType {
   SWAP_SPACES = 'SWAP_SPACES',
   TRANSFORM_JEKYLL = 'TRANSFORM_JEKYLL',
   SET_OPPONENT_CARD_VALUE = 'SET_OPPONENT_CARD_VALUE',
+  REFLECT_COMBAT_DAMAGE = 'REFLECT_COMBAT_DAMAGE',
+  OFFER_DISCARD_TO_KEEP_DEFENSE = 'OFFER_DISCARD_TO_KEEP_DEFENSE',
+  WUKONG_CLONE_SWAP = 'WUKONG_CLONE_SWAP',
+  SWAP_HOUDINI_COMBATANTS = 'SWAP_HOUDINI_COMBATANTS',
+  HOUDINI_DEFEAT_RECOVERY = 'HOUDINI_DEFEAT_RECOVERY',
+  HOUDINI_HAND_SHIELD = 'HOUDINI_HAND_SHIELD',
+  DISCARD_FOR_BENEFIT = 'DISCARD_FOR_BENEFIT',
+  FIX_TURN_CARD_VALUE = 'FIX_TURN_CARD_VALUE',
+  OPPONENTS_CHOOSE_DISCARD = 'OPPONENTS_CHOOSE_DISCARD',
   CALL_OPPONENT_CARD_VALUE = 'CALL_OPPONENT_CARD_VALUE',
   // «cannot leave their space this turn»
   IMMOBILIZE = 'IMMOBILIZE',
@@ -322,6 +340,7 @@ export enum EffectTiming {
   DURING_COMBAT = 'DURING_COMBAT',
   AFTER_COMBAT = 'AFTER_COMBAT',
   ON_PLAY = 'ON_PLAY',
+  ON_BOOST = 'ON_BOOST',
   ON_DISCARD = 'ON_DISCARD',
   TURN_START = 'TURN_START',
   TURN_END = 'TURN_END',

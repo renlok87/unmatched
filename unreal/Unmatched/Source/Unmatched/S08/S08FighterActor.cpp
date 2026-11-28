@@ -1025,7 +1025,8 @@ FBox AS08FighterActor::GetV2FigureBox() const {
 void AS08FighterActor::UpdateBaseDigit() {
   const bool bNumbered = bHeroV2Visual && HeroV2Spec &&
       (HeroV2Spec->Key.Equals(TEXT("Harpy"), ESearchCase::CaseSensitive) || Fighter.Name == TEXT("Outlaws") ||
-       HeroV2Spec->Key == TEXT("YennengaArcher") || HeroV2Spec->Key.Equals(TEXT("SisterWife"), ESearchCase::CaseSensitive));
+       HeroV2Spec->Key == TEXT("YennengaArcher") || HeroV2Spec->Key == TEXT("SunWukongClone") ||
+       HeroV2Spec->Key.Equals(TEXT("SisterWife"), ESearchCase::CaseSensitive));
   // D3: hidden for the whole Place transfer (the fade-out, the jump, the fade-in), not only while the MIC fades.
   const bool bPlacing = bMoving && MovePlan.Kind == ES08MoveKind::Place;
   const bool bShow = bNumbered && !FParse::Param(FCommandLine::Get(), S08HeroesV2::BaseDigitLegacyFlagName) &&
