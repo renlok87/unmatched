@@ -303,3 +303,35 @@ Dry wit: “Present, if you insist.”
 Quick bark: “Over here!”
 Precise, satisfied: “Record that as conclusive.”
 ```
+
+### Проба экспорта через Create music
+
+```text
+Create an entirely spoken-word a cappella voice-over sample. Use one dry, close-miked fictional adult voice, an upper-middle tenor with crisp consonants, brisk English diction and the dry wit of a restless chemist. Speak naturally with conversational pitch and no meter. Give three distinct, short game dialogue takes with one full second of silence after each take. Say exactly the lines below in order, once each. Leave the remaining time silent. Use only unaccompanied voice. No singing, rap, melody, instrument, beat, background, reverb, sound effects, introduction, or spoken directions.
+
+“Present, if you insist.”
+“Over here!”
+“Record that as conclusive.”
+```
+
+### Проба экспорта через Videos
+
+```text
+Create a 10-second video as a carrier for a game voice-over audition. Keep the image plain and static. The sound is the main output. Use a single fictional voice, a resonant adult bass-baritone speaking clear English, close-miked with measured diction. Keep the same timbre and accent on all three lines. At the indicated times speak only the quoted words, exactly once and in order. Leave all gaps silent. Record dry voice only, with no music, room tone, sound effects, reverb, breath beds, or sound from the image. Do not speak timestamps or directions.
+
+00:00.6, quiet authority — “The house is awake.”
+00:03.6, sudden firm command — “Hold still.”
+00:06.6, subdued satisfaction — “Draw the curtains.”
+```
+
+### Запрос на полный набор
+
+```text
+Generate one dry, spoken-word video game voice-over reel in English, about 105 to 120 seconds, for a single fictional character. {voice} Keep exactly the same speaker, timbre, and accent for the entire recording. Treat each item below as a separate take. Speak every quoted line once, in order and verbatim. Items marked WORDLESS require the described actor's vocal effort with no words. Pause about one second between takes so they can be edited apart. Leave any extra time silent. Do not speak numbers, quote marks, directions, or item labels. No singing, rapping, music, beat, instruments, room noise, reverb, or added effects. Use natural conversational pitch and the indicated acting direction.
+```
+
+### Короткие дубли и голосовые реакции
+
+```text
+Make a dry voice-over pickup reel. Match the actor from the previous full reel in this chat. Use the exact same timbre, pitch range, and accent. Record only the listed items, once each and in order. Leave a full second of silence between them. The only spoken dialogue is inside quotation marks. The last four items are acted breaths and cries without words. Perform the described sounds, without reading the instructions, vocalizing a label, writing lyrics, or adding any dialogue. Do not sing or add instruments, rhythm, ambience, echo, or sound effects.
+```
