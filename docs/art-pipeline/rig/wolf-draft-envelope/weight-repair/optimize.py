@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser(description='Compare local weight-smoothing can
 parser.add_argument('--scan', type=Path, default=Path(__file__).with_name('scan.npz'))
 parser.add_argument('--out', type=Path, default=Path(__file__).parent)
 parser.add_argument('--soft-cut', type=float, default=0.)
+parser.add_argument('--export-passing-trials', action='store_true')
 args = parser.parse_args()
 root = args.out.resolve()
 root.mkdir(parents=True, exist_ok=True)
@@ -91,6 +92,12 @@ for radius in (.016,.024,.032,.041,.053):
             trial = {'radiusCm':radius*100,'iterations':iterations,'influences':influences,'softCut':args.soft_cut,'changed':int(changed.sum()),**after}
             print(trial, flush=True)
             results.append(trial)
+            if args.export_passing_trials and not after['peak'] and not after['fail']:
+                label = f'r{int(round(radius * 1000)):02}-i{iterations:02}'
+                location = root / label
+                location.mkdir(exist_ok=True)
+                np.savez(location / 'choice.npz', ids=ids[changed], weights=smooth[local_ids[changed]], names=names)
+                (location / 'choice.json').write_text(json.dumps(trial, indent=2) + '\n', encoding='utf-8')
             score=(after['fail'],after['peak'],after['unique'],after['frames'],int(changed.sum()))
             if lowest is None or score < lowest:
                 lowest=score
