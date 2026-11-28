@@ -13,7 +13,7 @@ import { GameState, GamePhase } from '../models/game-state.model';
 import { applyTerminalState } from '../engine/terminal-state';
 import { damageFighter } from '../engine/fighter-damage';
 import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
-import { Card, HandCard, DeckState, HandZone } from '../models/card.model';
+import { Card, DeckState, HandZone } from '../models/card.model';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 
 /**
@@ -50,7 +50,6 @@ export class DeckManagementService {
     userId: string,
     count: number,
   ): Promise<GameState> {
-    const before = state;
     state = applyTerminalState(state);
     if (state.phase === GamePhase.GAME_OVER) return state;
     this.logger.debug(`Drawing ${count} cards for user ${userId}`);
@@ -62,30 +61,9 @@ export class DeckManagementService {
       throw new NotFoundException(`Deck or hand zone not found for user ${userId}`);
     }
 
-    const currentDrawPile = [...deck.drawPile];
-    const currentHand = [...handZone.cards];
-
-    for (let i = 0; i < count; i++) {
-      // Every missing draw is one simultaneous exhaustion damage packet.
-      // Never recycle the discard pile. Stop before another draw after hero defeat.
-      if (currentDrawPile.length === 0) {
-        state = applyTerminalState({
-          ...state,
-          fighters: state.fighters.map(f => f.ownerId === userId ? damageFighter(f, 2) : f),
-        });
-        if (state.phase === GamePhase.GAME_OVER) break;
-        continue;
-      }
-
-      // Вытягиваем карту
-      const card = currentDrawPile.shift()!;
-
-      // Добавляем в руку (видимая для владельца)
-      currentHand.push({
-        ...card,
-        isVisible: true,
-      } as HandCard);
-    }
+    const drawn = deck.drawPile.slice(0, Math.max(0, count));
+    const currentDrawPile = deck.drawPile.slice(drawn.length);
+    const currentHand = [...handZone.cards, ...drawn.map(card => ({ ...card, isVisible: true }))];
 
     // Обновляем состояние колоды
     const deckState: DeckState = {
@@ -100,7 +78,7 @@ export class DeckManagementService {
       cards: currentHand,
     };
 
-    const updated: GameState = {
+    let next: GameState = {
       ...state,
       decks: {
         ...state.decks,
@@ -111,7 +89,19 @@ export class DeckManagementService {
         [userId]: newHandZone,
       },
     };
-    return this.abilityRegistry ? this.abilityRegistry.triggerNewDefeats(before, updated) : updated;
+    for (let i = drawn.length; i < count; i++) {
+      // Each missing draw damages the team simultaneously, then resolves
+      // defeat reactions before the next draw. Already drawn cards are in hand.
+      const damaged = {
+        ...next,
+        fighters: next.fighters.map(fighter => fighter.ownerId === userId ? damageFighter(fighter, 2) : fighter),
+      };
+      next = this.abilityRegistry
+        ? await this.abilityRegistry.triggerNewDefeats(next, damaged)
+        : applyTerminalState(damaged);
+      if (next.phase === GamePhase.GAME_OVER) break;
+    }
+    return next;
   }
 
   /**

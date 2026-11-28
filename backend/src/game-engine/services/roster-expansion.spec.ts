@@ -3,7 +3,10 @@ import {
   deserializeGameState,
   serializeGameState,
 } from '../../games/game-state.service';
+import { canonicalStateHash } from '../../games/replay/replay-format';
 import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
+import { ABILITY_CONFIGS } from '../abilities/ability-config';
+import { GenericHeroAbilityHandler } from '../abilities/generic-hero-ability.handler';
 import { CardEffectExecutorService } from '../effects/card-effect-executor.service';
 import { parseCardEffectTexts, type CardEffectTexts } from '../effects/effect-text-parser';
 import { AdjacencyService } from '../engine/adjacency.service';
@@ -12,7 +15,7 @@ import { beowulfRage, damageFighter } from '../engine/fighter-damage';
 import { basketSymbol } from '../engine/little-red-basket';
 import { MovementService } from '../engine/movement.service';
 import { ValueModifierService } from '../engine/value-modifier.service';
-import { Card, CardType, Fighter, FighterType, GamePhase, GameState } from '../models';
+import { Card, CardType, EffectTiming, EffectType, Fighter, FighterType, GamePhase, GameState } from '../models';
 import { AStarService, PathCacheService } from '../movement';
 import { GameRulesValidator } from '../validators/game-rules.validator';
 import { DeckManagementService } from './deck-management.service';
@@ -27,6 +30,10 @@ const metrics = {
 const adjacency = new AdjacencyService();
 const abilities = new HeroAbilityRegistry();
 const decks = new DeckManagementService(abilities);
+abilities.registerExtended(new GenericHeroAbilityHandler(
+  ABILITY_CONFIGS.find(config => config.heroId === 'achilles')!,
+  { deck: decks, zone: adjacency },
+));
 const values = new ValueModifierService();
 const effects = new CardEffectExecutorService(values, metrics, adjacency, decks, abilities);
 const rules = new GameRulesValidator(adjacency);
@@ -120,6 +127,18 @@ const ctx = (state: GameState, userId: string) => ({
   now: new Date('2026-11-28T00:00:00.000Z'),
 });
 
+function patroclus(state: GameState, health: number): Fighter {
+  return {
+    ...state.fighters[0],
+    id: 'a-patroclus',
+    name: 'Patroclus',
+    heroSlug: 'patroclus',
+    type: FighterType.MINION,
+    health,
+    isDefeated: health === 0,
+  };
+}
+
 async function attack(state: GameState, cardId: string): Promise<GameState> {
   const result = await executor.executeAttack(
     {
@@ -149,6 +168,118 @@ async function resolve(state: GameState): Promise<GameState> {
 describe('expansion roster combat rules', () => {
   const testForWeakness = () =>
     card('attack', 'Test For Weakness', {}, { after: 'RELENTLESS ASSAULT: 3 ATK' });
+
+  it('places the resolved attack above cards discarded during its after-combat effects', async () => {
+    const strike = card('strike', 'Once Upon a Time 🌹', {});
+    const discarded = card('knife', 'The Wolf’s Skin ⚔️', {});
+    const claw = card('claw', 'Clutching Claws', { cardType: CardType.DEFENSE, defenseValue: 3 }, {
+      after: 'Your opponent discards 1 card.',
+    });
+    const paused = await resolve(await defend(await attack(
+      game('little-red', 'medusa', [strike, discarded], [claw]), 'strike',
+    ), 'claw'));
+    const choice = paused.metadata.pendingEffects![0];
+    expect(choice.type).toBe('DISCARD_CARDS');
+    const result = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: choice.id, cardIds: ['knife'],
+    }, ctx(paused, 'a'));
+    expect(result.success).toBe(true);
+    expect(result.gameState!.discardPiles.a.map(({ id }) => id)).toEqual(['knife', 'strike']);
+    expect(basketSymbol(result.gameState!, 'a')).toBe('WOLFSBANE');
+    const wire = serializeGameState(result.gameState!);
+    const legacy = { ...wire, m: { ...wire.m, lcr: { ...wire.m.lcr!, attackerBoostCardIds: undefined } } };
+    expect(canonicalStateHash(wire)).toBe(canonicalStateHash(legacy));
+  });
+
+  it.each(['parsed', 'saved'])('ignores the final attack value including Grief of Achilles (%s card)', async (format) => {
+    const eyes = card('eyes', 'What Big Eyes You Have 🐺', { cardType: CardType.VERSATILE, defenseValue: 1 }, {
+      immediately: "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.",
+    });
+    const defense: Card = format === 'saved' ? {
+      ...eyes,
+      effects: eyes.effects?.map(effect => effect.opposingCardValue === 'ignore'
+        ? { ...effect, opposingCardValue: 'zero' }
+        : effect),
+    } : eyes;
+    const base = game('achilles', 'little-red', [card('strike', 'Wily Fighting', { attackValue: 3 })], [defense]);
+    const start = { ...base, fighters: [...base.fighters, patroclus(base, 0)] };
+    const end = await resolve(await defend(await attack(start, 'strike'), 'eyes'));
+    expect(end.metadata.lastCombat).toMatchObject({ finalAttack: 0, finalDefense: 1, defenderDamage: 0 });
+  });
+
+  it('lets Beowulf spend Rage and BOOST the uncancellable Ancient Heirloom against Big Eyes', async () => {
+    const heirloom = card('heirloom', 'The Ancient Heirloom', {
+      text: "This card's effects cannot be canceled.",
+    }, {
+      during: "You may spend 2 Rage to make this card's value 5 instead. You may spend 1 Rage to BOOST this card. (You may do both.)",
+    });
+    const eyes = card('eyes', 'What Big Eyes You Have 🐺', { cardType: CardType.VERSATILE, defenseValue: 1 }, {
+      immediately: "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.",
+    });
+    const base = game('beowulf', 'little-red', [heirloom, card('boost', 'Boost Card', {})], [eyes]);
+    const start = {
+      ...base,
+      fighters: [{
+        ...base.fighters[0], effects: [{ type: 'rage', duration: 'permanent' as const, value: 3 }],
+      }, base.fighters[1]],
+    };
+    const paused = await resolve(await defend(await attack(start, 'heirloom'), 'eyes'));
+    const valueChoice = paused.metadata.pendingEffects![0];
+    expect(valueChoice.type).toBe('CHOOSE_ONE');
+    const value = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: valueChoice.id, optionIndex: 0,
+    }, ctx(paused, 'a'));
+    expect(value.success).toBe(true);
+    const boostChoice = value.gameState!.metadata.pendingEffects![0];
+    expect(boostChoice.type).toBe('BOOST_CHOICE');
+    const result = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: boostChoice.id, cardIds: ['boost'],
+    }, ctx(value.gameState!, 'a'));
+    expect(result.success).toBe(true);
+    expect(beowulfRage(result.gameState!.fighters[0])).toBe(0);
+    expect(result.gameState!.metadata.lastCombat).toMatchObject({
+      attackerCardCancelled: false, finalAttack: 0, defenderDamage: 0, attackerBoostCardIds: ['boost'],
+    });
+  });
+
+  it.each(['return', 'decline'])('uses the decision clock when a %s choice opens a bonus attack', async (decision) => {
+    const hands = card('hands', 'What Large Hands You Have 🐺', { cardType: CardType.VERSATILE, defenseValue: 2 }, {
+      after: 'You may return this card to your hand. 🌹 Instead, you may return the top card of your discard pile to your hand.',
+    });
+    const paused = await resolve(await defend(await attack(
+      game('achilles', 'little-red', [testForWeakness()], [hands]), 'attack',
+    ), 'hands'));
+    const saved = deserializeGameState(serializeGameState(paused));
+    const pending = saved.metadata.pendingEffects![0];
+    expect(pending.type).toBe('REVEALED_CARD_CHOICE');
+    const choice = { gameId: 'roster', effectId: pending.id };
+    const context = { ...ctx(saved, 'b'), now: new Date('2026-11-28T00:00:10.000Z') };
+    const result = decision === 'return'
+      ? await executor.executeResolvePendingEffect({ ...choice, cardIds: ['hands'] }, context)
+      : await executor.executeDeclinePendingEffect(choice, context);
+    expect(result.success).toBe(true);
+    const combat = result.gameState!.metadata.combatInfo!;
+    expect(combat.bonusAttackName).toBe('Relentless Assault');
+    expect(combat.startedAt).toEqual(context.now);
+    expect(result.gameState!.discardPiles.b.map(({ id }) => id)).toEqual(decision === 'return' ? [] : ['hands']);
+  });
+
+  it('resolves Patroclus’s exhaustion defeat before the next exhausted draw can end the game', async () => {
+    const cards = [card('first', 'First Card', {}), card('second', 'Second Card', {})];
+    const extra = card('third', 'Last Draw', {});
+    const base = game('achilles', 'enemy', cards);
+    const start = {
+      ...base,
+      fighters: [{ ...base.fighters[0], health: 3 }, base.fighters[1], patroclus(base, 2)],
+      decks: { ...base.decks, a: { drawPile: [extra], cards: [extra] } },
+    };
+    const end = await decks.drawCards(start, 'a', 3);
+    expect(end.phase).toBe(GamePhase.GAME_OVER);
+    expect(end.fighters.find(fighter => fighter.id === 'a-patroclus')?.isDefeated).toBe(true);
+    expect(end.handZones.a.cards).toHaveLength(1);
+    expect(end.discardPiles.a).toHaveLength(2);
+    expect([...end.handZones.a.cards, ...end.discardPiles.a].map(({ id }) => id).sort()).toEqual(['first', 'second', 'third']);
+  });
 
   it('opens Relentless Assault with its own defense window and no second action or discard', async () => {
     const guard = card('guard', 'Guard', { cardType: CardType.DEFENSE, defenseValue: 2 });

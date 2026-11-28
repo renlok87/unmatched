@@ -45,6 +45,7 @@ import {
 import {
   CardEffectExecutorService,
   fighterNameMatches,
+  ignoresOpposingCombatValue,
   type EffectResult,
 } from '../effects/card-effect-executor.service';
 import { GameRulesValidator, bannerAllows } from '../validators/game-rules.validator';
@@ -276,7 +277,7 @@ export class GameActionExecutorService {
    * GD-018: общая точка дренирования после resolve/decline последнего выбора.
    * Очередь пуста →
    *  a) бой на паузе (combatResolutionProgress) → ре-вход в executeResolveCombat
-   *     (seq базового резолва уже учтён через baseSeq);
+   *     (seq и часы берём из команды выбора);
    *  b) отложенная передача хода (pendingTurnEnd) → advanceTurn с
    *     incrementSeq=false (+1 уже сделала сама мутация резолва) и
    *     endEffectsApplied из marker'а (не повторять TURN_END-хуки);
@@ -286,19 +287,21 @@ export class GameActionExecutorService {
    */
   private async drainAfterChoice(
     resolvedChoice: GameState,
-    userId: string,
-    gameId: string,
-    baseSeq: number,
+    context: ActionContext,
   ): Promise<GameState> {
+    const { userId, gameId, currentState, now } = context;
     if (resolvedChoice.phase === GamePhase.GAME_OVER) return resolvedChoice;
     let resolved = pruneHeadPendingsWithoutTargets(resolvedChoice, this.adjacencyService);
     if ((resolved.metadata.pendingEffects?.length ?? 0) > 0) return resolved;
     if (resolved.metadata.pendingSchemeCardId) {
+      resolved = this.finishPlayedCardDiscard(
+        resolved, resolved.currentTurnPlayerId, resolved.metadata.pendingSchemeCardId,
+      );
       resolved = { ...resolved, metadata: { ...resolved.metadata, pendingSchemeCardId: undefined } };
     }
     if (resolved.metadata.combatResolutionProgress) {
       const resumed = await this.executeResolveCombat({ gameId }, {
-        userId, gameId, currentState: { ...resolved, sequenceNumber: baseSeq },
+        userId, gameId, now, currentState: { ...resolved, sequenceNumber: currentState.sequenceNumber },
       });
       return resumed.success ? resumed.gameState! : resolved;
     }
@@ -308,6 +311,20 @@ export class GameActionExecutorService {
         resolved.metadata.pendingTurnEnd.endEffectsApplied ?? true);
     }
     return resolved;
+  }
+
+  /** Finalize the discard of an in-play card previously recorded in the pile. */
+  private finishPlayedCardDiscard(state: GameState, userId: string, cardId: string): GameState {
+    const pile = state.discardPiles[userId];
+    const card = pile?.find(candidate => candidate.id === cardId);
+    if (!pile || !card || pile[pile.length - 1] === card) return state;
+    return {
+      ...state,
+      discardPiles: {
+        ...state.discardPiles,
+        [userId]: [...pile.filter(candidate => candidate.id !== cardId), card],
+      },
+    };
   }
 
   private async advanceTurn(
@@ -654,20 +671,20 @@ export class GameActionExecutorService {
 
       // --- CHOOSE_ONE: исполняем эффекты выбранной опции (без бойца/клетки) ---
       if (pending.type === 'CHOOSE_ONE') {
-        return this.resolveChooseOne(pending, dto.optionIndex, userId, currentState);
+        return this.resolveChooseOne(pending, dto.optionIndex, context);
       }
 
       // --- TARGET_FIGHTER (S05): выбор цели для прямого урона («any one
       //     fighter in X's zone», способность Medusa). Клетка не нужна. ---
       if (pending.type === 'TARGET_FIGHTER') {
-        return this.resolveTargetFighter(pending, dto.fighterId, userId, currentState, context.gameId);
+        return this.resolveTargetFighter(pending, dto.fighterId, context);
       }
 
       // --- DISCARD_CARDS (S05, Hiss and Slither / Clutching Claws): печатный
       //     сброс без «random» — карту выбирает СБРАСЫВАЮЩИЙ (владелец выбора).
       //     Ровно value instance id из СВОЕЙ руки; mandatory (decline запрещён). ---
       if (pending.type === 'DISCARD_CARDS') {
-        return this.resolveDiscardCards(pending, dto.cardIds, userId, currentState, context.gameId);
+        return this.resolveDiscardCards(pending, dto.cardIds, context);
       }
 
       // --- BOOST_CHOICE (S05, Second Shot / Noble Sacrifice): optional буст
@@ -675,7 +692,7 @@ export class GameActionExecutorService {
       //     boostValue добавляется в боевую цепочку (DURING_COMBAT) и
       //     combatInfo; отказ — declinePendingEffect. ---
       if (pending.type === 'BOOST_CHOICE') {
-        return this.resolveBoostChoice(pending, dto.cardIds, userId, currentState, context.gameId);
+        return this.resolveBoostChoice(pending, dto.cardIds, context);
       }
 
       // --- CHOOSE_SPACE (S06, Restless Spirits): stage 1 — клетка в зоне
@@ -683,17 +700,17 @@ export class GameActionExecutorService {
       //     — урон damage каждому вражескому бойцу обеих клеток + условный
       //     добор drawIfDefeated при ≥1 повержённом. ---
       if (pending.type === 'CHOOSE_SPACE') {
-        return this.resolveChooseSpace(pending, dto.x, dto.y, userId, currentState, context.gameId);
+        return this.resolveChooseSpace(pending, dto.x, dto.y, context);
       }
 
       // --- DECK_TOP_PICK (S06, Prophecy): PICK — взять ровно value карт из
       //     revealedCards в руку; ORDER — задать порядок возврата остатка
       //     НАВЕРХ колоды. Ревалидация: только карты из revealedCards. ---
       if (pending.type === 'DECK_TOP_PICK') {
-        return this.resolveDeckTopPick(pending, dto.cardIds, userId, currentState, context.gameId);
+        return this.resolveDeckTopPick(pending, dto.cardIds, context);
       }
       if (pending.type === 'REVEALED_CARD_CHOICE') {
-        return this.resolveRevealedCardChoice(pending, dto.cardIds ?? [], userId, currentState, context.gameId);
+        return this.resolveRevealedCardChoice(pending, dto.cardIds ?? [], context);
       }
 
       // MOVE/PLACE требуют бойца и клетку
@@ -844,7 +861,7 @@ export class GameActionExecutorService {
       // диффим позиции (currentState ДО vs newState ПОСЛЕ) и даём ДРУГИМ героям
       // отреагировать. seq НЕ бампим: «прицеплено» к +1 резолва эффекта выше.
       newState = await this.applyMoveReactions(currentState, newState);
-      newState = await this.drainAfterChoice(newState, userId, context.gameId, currentState.sequenceNumber);
+      newState = await this.drainAfterChoice(newState, context);
       // MS-T-14: the trail carries the final seq of this resolution (the drain
       // above does not add its own +1).
       newState = withLastMovement(newState, {
@@ -934,7 +951,7 @@ export class GameActionExecutorService {
         ),
       },
     };
-    newState = await this.drainAfterChoice(newState, userId, context.gameId, currentState.sequenceNumber);
+    newState = await this.drainAfterChoice(newState, context);
 
     return {
       success: true,
@@ -1109,9 +1126,9 @@ export class GameActionExecutorService {
   private async resolveChooseOne(
     pending: PendingEffect,
     optionIndex: number | undefined,
-    userId: string,
-    currentState: GameState,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     const options = pending.options ?? [];
     if (optionIndex === undefined || !Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= options.length) {
       return {
@@ -1120,7 +1137,7 @@ export class GameActionExecutorService {
       };
     }
     if (pending.numberChoice) {
-      return this.resolveCardValueChoice(pending, optionIndex, userId, currentState);
+      return this.resolveCardValueChoice(pending, optionIndex, context);
     }
 
     const chosenEffects = pending.optionEffects?.[optionIndex] ?? [];
@@ -1178,7 +1195,7 @@ export class GameActionExecutorService {
       } };
     }
 
-    newState = await this.drainAfterChoice(newState, userId, currentState.gameId, currentState.sequenceNumber);
+    newState = await this.drainAfterChoice(newState, context);
 
     return {
       success: true,
@@ -1198,9 +1215,9 @@ export class GameActionExecutorService {
   private async resolveCardValueChoice(
     pending: PendingEffect,
     value: number,
-    userId: string,
-    state: GameState,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState: state } = context;
     let combat = state.metadata.combatInfo;
     let queue = (state.metadata.pendingEffects ?? []).slice(1);
     if (pending.numberChoice === 'PREDICT_ATTACK') {
@@ -1233,7 +1250,7 @@ export class GameActionExecutorService {
       metadata: {
         ...state.metadata, combatInfo: combat, pendingEffects: queue, lastActionAt: new Date(), lastActionBy: userId,
       },
-    }, userId, state.gameId, state.sequenceNumber);
+    }, context);
     return {
       success: true,
       gameState: next,
@@ -1254,10 +1271,9 @@ export class GameActionExecutorService {
   private async resolveTargetFighter(
     pending: PendingEffect,
     fighterId: string | undefined,
-    userId: string,
-    currentState: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     if (!fighterId) {
       return { success: false, error: 'Нужен fighterId — цель урона' };
     }
@@ -1305,7 +1321,7 @@ export class GameActionExecutorService {
       newState = applyTerminalState(await this.deckManagement.drawCards(newState, pending.playerId, drawn));
     }
 
-    newState = await this.drainAfterChoice(newState, userId, gameId, currentState.sequenceNumber);
+    newState = await this.drainAfterChoice(newState, context);
 
     return {
       success: true,
@@ -1352,10 +1368,9 @@ export class GameActionExecutorService {
   private async resolveDiscardCards(
     pending: PendingEffect,
     cardIds: string[] | undefined,
-    userId: string,
-    currentState: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     const count = pending.value ?? 1;
     const hand = currentState.handZones[userId]?.cards ?? [];
     if (
@@ -1388,7 +1403,7 @@ export class GameActionExecutorService {
       },
     };
 
-    newState = await this.drainAfterChoice(newState, userId, gameId, currentState.sequenceNumber);
+    newState = await this.drainAfterChoice(newState, context);
 
     return {
       success: true,
@@ -1426,10 +1441,9 @@ export class GameActionExecutorService {
   private async resolveBoostChoice(
     pending: PendingEffect,
     cardIds: string[] | undefined,
-    userId: string,
-    currentState: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     const combatInfo = currentState.metadata.combatInfo;
     const continuation = currentState.metadata.combatEffectContinuation;
     if (!combatInfo) {
@@ -1499,7 +1513,7 @@ export class GameActionExecutorService {
       },
     };
 
-    newState = await this.drainAfterChoice(newState, userId, gameId, currentState.sequenceNumber);
+    newState = await this.drainAfterChoice(newState, context);
 
     return {
       success: true,
@@ -1536,10 +1550,9 @@ export class GameActionExecutorService {
     pending: PendingEffect,
     x: number | undefined,
     y: number | undefined,
-    userId: string,
-    currentState: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     if (x === undefined || y === undefined) {
       return { success: false, error: 'CHOOSE_SPACE требует x, y' };
     }
@@ -1659,7 +1672,7 @@ export class GameActionExecutorService {
         message: `Повержен боец — добор ${pending.drawIfDefeated}`,
       });
     }
-    nextState = await this.drainAfterChoice(nextState, userId, gameId, currentState.sequenceNumber);
+    nextState = await this.drainAfterChoice(nextState, context);
     // 2026-10-21 playtest F5c: the public record of the area (the client's journal line and the pulse on both spaces);
     // only fighter ids and positions - the pending id is already public in pendingEffects
     const defeatedIds = nextState.fighters
@@ -1693,10 +1706,9 @@ export class GameActionExecutorService {
   private async resolveRevealedCardChoice(
     pending: PendingEffect,
     cardIds: readonly string[],
-    userId: string,
-    state: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState: state } = context;
     const choice = pending.cardChoice;
     const ownerId = pending.cardOwnerId;
     const ownerHand = ownerId ? state.handZones[ownerId] : undefined;
@@ -1772,7 +1784,7 @@ export class GameActionExecutorService {
         pendingEffects: (next.metadata.pendingEffects ?? []).slice(1),
       },
     };
-    next = await this.drainAfterChoice(applyTerminalState(next), userId, gameId, state.sequenceNumber);
+    next = await this.drainAfterChoice(applyTerminalState(next), context);
     return {
       success: true,
       gameState: next,
@@ -1802,10 +1814,9 @@ export class GameActionExecutorService {
   private async resolveDeckTopPick(
     pending: PendingEffect,
     cardIds: string[] | undefined,
-    userId: string,
-    currentState: GameState,
-    gameId: string,
+    context: ActionContext,
   ): Promise<ActionResult> {
+    const { userId, currentState } = context;
     const revealed = pending.revealedCards ?? [];
     const pick = (pending.mode ?? 'PICK') === 'PICK';
     const need = pick ? (pending.value ?? 2) : revealed.length;
@@ -1882,7 +1893,7 @@ export class GameActionExecutorService {
           },
         };
       }
-      next = await this.drainAfterChoice(next, userId, gameId, currentState.sequenceNumber);
+      next = await this.drainAfterChoice(next, context);
       return {
         success: true,
         gameState: next,
@@ -1919,7 +1930,7 @@ export class GameActionExecutorService {
         ),
       },
     };
-    const drained = await this.drainAfterChoice(next, userId, gameId, currentState.sequenceNumber);
+    const drained = await this.drainAfterChoice(next, context);
     return {
       success: true,
       gameState: drained,
@@ -2984,9 +2995,13 @@ export class GameActionExecutorService {
           (sum, effect) => effect.type === 'turnAttackBonus' ? sum + (effect.value ?? 0) : sum, 0,
         ) ?? 0;
         const finalAttack = progress.damage?.finalAttack ??
-          Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack);
+          (ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, reveal.appliedEffects)
+            ? 0
+            : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack));
         const finalDefense = progress.damage?.finalDefense ??
-          Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense);
+          (ignoresOpposingCombatValue(attackerCard, attacker.ownerId, reveal.appliedEffects)
+            ? 0
+            : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense));
 
         // Only the attack deals combat damage; prevention determines the winner.
         const attackerDamage = 0;
@@ -3086,6 +3101,14 @@ export class GameActionExecutorService {
         if (resolvedState.phase !== GamePhase.GAME_OVER) {
           resolvedState = applyTerminalState(await this.triggerHeroAfterCombat(resolvedState, afterCombatCtx));
         }
+        // Cards stay available to the combat engine while effects resolve.
+        // Cleanup puts them above any cards discarded during those effects.
+        if (!combatInfo.bonusAttackName) {
+          resolvedState = this.finishPlayedCardDiscard(resolvedState, attacker.ownerId, combatInfo.attackerCardId);
+        }
+        if (combatInfo.defenderCardId) {
+          resolvedState = this.finishPlayedCardDiscard(resolvedState, defenderFighter.ownerId, combatInfo.defenderCardId);
+        }
 
         // Конец игры (правило «остался один живой игрок») — единый helper.
         // checkAndApplyGameOver no-op при живых > 1 (фаза/metadata не тронуты);
@@ -3173,6 +3196,9 @@ export class GameActionExecutorService {
         // R-01 (DE-018 tail, F-01): the public record of this combat — its fired
         // effects in order with their causes — rides on the snapshot that
         // resolved it; filterPrivateData drops owner-only details per viewer.
+        const attackerBoostCardIds = [combatInfo.abilityBoostCardId, combatInfo.cardBoostCardId].filter(
+          (id): id is string => !!id && (currentState.discardPiles[attacker.ownerId] ?? []).some(card => card.id === id),
+        );
         newState = {
           ...newState,
           metadata: {
@@ -3186,6 +3212,7 @@ export class GameActionExecutorService {
               defenderPlayerId: combatInfo.defenderId,
               attackerCardId: combatInfo.attackerCardId,
               ...(combatInfo.defenderCardId ? { defenderCardId: combatInfo.defenderCardId } : {}),
+              attackerBoostCardIds,
               finalAttack,
               finalDefense,
               defenderDamage,

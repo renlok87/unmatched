@@ -65,6 +65,22 @@ export interface EffectResult {
   readonly source?: EffectSource;
 }
 
+/** Ignore the final value, including modifications from outside the card. */
+export function ignoresOpposingCombatValue(
+  card: Card | null,
+  playerId: string,
+  results: readonly EffectResult[],
+): boolean {
+  return card?.effects?.some(effect =>
+    effect.type === EffectType.SET_OPPONENT_CARD_VALUE &&
+    // Older saved copies of What Big Eyes used the zero-value modifier.
+    (effect.opposingCardValue === 'ignore' ||
+      (effect.opposingCardValue === 'zero' && effect.when?.kind === 'BASKET_SYMBOL')) &&
+    results.some(result => result.success && result.effectId === effect.id &&
+      result.source?.playerId === playerId && result.source.cardId === card.id),
+  ) ?? false;
+}
+
 export { fighterNameMatches } from './fighter-name';
 export type { CombatContext, EffectContext } from '../models';
 

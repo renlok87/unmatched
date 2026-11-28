@@ -137,11 +137,10 @@ UNMATCHED_API ES09DefenseSlot S09DefenseSlotState(const FString& Phase, bool bVi
                                                   bool bRevealedNoDefense);
 UNMATCHED_API const TCHAR* S09DefenseSlotName(ES09DefenseSlot Slot);
 
-/** The revealed cards of a finished combat, derived from public data only: the last open-combat snapshot (its
- *  combatInfo and discard piles, where the opponent's committed cards are "hidden-<index>" placeholders) and the
- *  closing snapshot (the same piles face up). The server clears combatInfo with the result, so this is the only
- *  source of the opponent's card for the reveal; nothing hidden is ever read (a placeholder index points at the
- *  card that the closing body already shows publicly). */
+struct FS09LastCombat;
+
+/** Reveals public combat faces by their recorded instance ids. Older snapshots
+ *  can fall back to the positions of the masked cards in the open combat. */
 struct UNMATCHED_API FS09CombatReveal {
   bool bAttackKnown = false;
   FS09CardView Attack;
@@ -158,7 +157,8 @@ struct UNMATCHED_API FS09CombatReveal {
    *  the first is the attack card (executeAttack discards it before the ability boost card), the rest are boosts. */
   static FS09CombatReveal Derive(const FS08CombatInfo& Combat, const FString& AttackerOwnerId,
                                  const TSharedPtr<FJsonValue>& BaselinePiles,
-                                 const TSharedPtr<FJsonValue>& ClosingPiles);
+                                 const TSharedPtr<FJsonValue>& ClosingPiles,
+                                 const FS09LastCombat* Resolved = nullptr);
   /** 2026-10-21 playtest F9: a BOOST_CHOICE answered in the closing step (the baseline still waited on it, so its
    *  combatInfo had no cardBoostCardId) - with no boost known yet, the face cards the attacker's pile gained after the
    *  baseline (past its length, not the attack card) with a printed BOOST are the boost. False when none was added. */

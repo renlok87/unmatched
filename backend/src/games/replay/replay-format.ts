@@ -84,6 +84,13 @@ export function canonicalStateHash(serialized: SerializedGameState): string {
     for (const k of CLOCK_KEYS_COMBAT) delete ci[k];
     m.ci = ci;
   }
+  // Clients use the resolved support card ids for presentation. Existing
+  // journals should not diverge just because this field is now populated.
+  if (m.lcr && typeof m.lcr === 'object') {
+    const combat = { ...(m.lcr as Record<string, unknown>) };
+    delete combat.attackerBoostCardIds;
+    m.lcr = combat;
+  }
   return sha256(stableStringify({ ...serialized, m }));
 }
 

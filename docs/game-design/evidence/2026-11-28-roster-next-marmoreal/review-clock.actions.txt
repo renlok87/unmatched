@@ -1,0 +1,10 @@
+ROOM roster-next-review-clock-focus S2FNPW
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Achilles', True], ['King Arthur', True]]}
+{"code":"S2FNPW","sequence":2,"fixture":{"positions":{"Achilles":{"x":3,"y":3},"Patroclus":{"x":3,"y":5},"King Arthur":{"x":4,"y":3},"Merlin":{"x":4,"y":5}},"hands":{"Achilles":{"hand":["Test For Weakness","Wily Fighting","Spear Throw","Brothers In Arms","Feint"],"top":[]},"King Arthur":{"hand":["Skirmish","Regroup","Feint","Swift Strike","Divine Intervention"],"top":[]}}}}
+S2FNPW seq=2 seat=0 Achilles: Test For Weakness vs King Arthur
+S2FNPW seq=3 seat=1 defense Skirmish
+S2FNPW seq=5 seat=1 Skirmish move King Arthur M18 to M18
+BONUS_CLOCK S2FNPW 6 2026-11-28T02:18:14.772000+00:00 2026-11-28T02:18:44.772000+00:00
+COMBAT {"n": 2, "seq": 7, "attackerWon": true, "finalAttack": 3, "finalDefense": 0, "appliedEffects": [], "attackerCardId": "bonus-attack::6", "defenderDamage": 3, "targetFighterId": "f-1-hero", "attackerPlayerId": "cmq7d4b3z000ewi205ca0fphl", "defenderPlayerId": "cmq7d4b260007wi20tutudxoa", "attackerFighterId": "f-0-hero", "attackerBoostCardIds": [], "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK S2FNPW 7 bonus-timeout [('Achilles', 18, []), ('Patroclus', 6, []), ('King Arthur', 15, []), ('Merlin', 7, [])]
+REVIEW_PASS clock S2FNPW
