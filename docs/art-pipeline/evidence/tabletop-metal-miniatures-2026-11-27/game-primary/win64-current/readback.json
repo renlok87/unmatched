@@ -1,0 +1,713 @@
+{
+  "schema": "unmatched.tabletop-official-win64-readback/1",
+  "stamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "6a7c4cf10e5cf3f8c60dfe42f2288ee28bdc2eb0",
+    "sourceHash": "7ae4efec06a601a61fc91c4c7841398ce504423f9b209d1bf0ed983dc1849595",
+    "sourceFiles": 517,
+    "builtAt": "2026-11-28T10:13:56.7438903+05:00",
+    "skipBuild": true
+  },
+  "starts": 2,
+  "previousReleaseStarts": 2,
+  "packagingAttempts": [
+    {
+      "mode": "BuildCookRun -build",
+      "result": "blocked by active Live Coding editor mutex; exited before cook"
+    },
+    {
+      "mode": "standalone Win64 Development game build then BuildCookRun -skipbuild",
+      "result": "passed both boards; main checkout acquired additional showcases while testing",
+      "stamp": {
+        "schema": "unmatched.staged-build-stamp/1",
+        "commit": "1d65c5ea09a87cc43b068248e261a3d79be4cdf1",
+        "sourceHash": "474268180dbb98a31895fb07811f3877ddfe41c192d9b07343c02f083617f178",
+        "sourceFiles": 517,
+        "builtAt": "2026-11-28T10:10:28.3128429+05:00",
+        "skipBuild": true
+      },
+      "boardVerification": {
+        "Marmoreal": "2026.11.28-05.10.38 ARTPREVIEW heroesV2 summary fighters=6 mapped=6 v2=6",
+        "Sarpedon": "2026.11.28-05.11.38 ARTPREVIEW heroesV2 summary fighters=6 mapped=6 v2=6"
+      }
+    },
+    {
+      "mode": "BuildCookRun -skipbuild from e8cddc311 with the same game executable, updated registry and showcases",
+      "result": "passed"
+    }
+  ],
+  "registrySha256": "1d06642dd18525e807dc6b81bb8bf6cacc2744b593536ddbe2f71a2e86316da1",
+  "figureCount": 53,
+  "resourcesChecked": 448,
+  "perFigureResourcePaths": {
+    "KingArthur": [
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/KingArthur/H2Anim/AM_KingArthur_DeathSettle.uasset"
+    ],
+    "Merlin": [
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Meshes/SK_Merlin_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Meshes/SM_Merlin_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Merlin/H2Anim/AM_Merlin_DeathSettle.uasset"
+    ],
+    "Medusa": [
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Medusa/H2Anim/AM_Medusa_DeathSettle.uasset"
+    ],
+    "Harpy": [
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Meshes/SK_Harpy_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Meshes/SM_Harpy_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/H2Anim/AM_Harpy_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/H2Anim/AM_Harpy_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/H2Anim/AM_Harpy_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Harpy/H2Anim/AM_Harpy_DeathSettle.uasset"
+    ],
+    "Achilles": [
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_DeathSettle.uasset"
+    ],
+    "Beowulf": [
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/Rig/SK_Beowulf_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/H2Anim/AM_Beowulf_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/H2Anim/AM_Beowulf_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/H2Anim/AM_Beowulf_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/beowulf/H2Anim/AM_Beowulf_DeathSettle.uasset"
+    ],
+    "MuhammadAli": [
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SK_MuhammadAli_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SM_MuhammadAli_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_DeathSettle.uasset"
+    ],
+    "DrWatson": [
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_LungeAttack.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_HitReact.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_DeathSettle.uasset"
+    ],
+    "Sinbad": [
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/sinbad/H2Anim/AM_Sinbad_Idle.uasset"
+    ],
+    "ThePorter": [
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_Idle.uasset"
+    ],
+    "SherlockHolmes": [
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.uasset"
+    ],
+    "Patroclus": [
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.uasset"
+    ],
+    "Alice": [
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Alice/H2Anim/AM_Alice_Idle.uasset"
+    ],
+    "Huntsman": [
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_Idle.uasset"
+    ],
+    "TheGenie": [
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TheGenie/H2Anim/AM_TheGenie_Idle.uasset"
+    ],
+    "Bigfoot": [
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SM_Bigfoot_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset"
+    ],
+    "RobinHood": [
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.uasset"
+    ],
+    "Chupacabra": [
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SM_Chupacabra_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Chupacabra/H2Anim/AM_Chupacabra_Idle.uasset"
+    ],
+    "BloodyMary": [
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle.uasset"
+    ],
+    "LittleRed": [
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SM_LittleRed_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_Idle.uasset"
+    ],
+    "SunWukong": [
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle.uasset"
+    ],
+    "Yennenga": [
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SM_Yennenga_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle.uasset"
+    ],
+    "OdaNobunaga": [
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SM_OdaNobunaga_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle.uasset"
+    ],
+    "Ashigaru": [
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SM_Ashigaru_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_Idle.uasset"
+    ],
+    "TomoeGozen": [
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SM_TomoeGozen_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle.uasset"
+    ],
+    "Blackbeard": [
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SM_Blackbeard_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.uasset"
+    ],
+    "HarryHoudini": [
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_Idle.uasset"
+    ],
+    "BessHoudini": [
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle.uasset"
+    ],
+    "PirateCrewman": [
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SM_PirateCrewman_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_Idle.uasset"
+    ],
+    "Dracula": [
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/dracula/H2Anim/AM_Dracula_Idle.uasset"
+    ],
+    "SisterWife": [
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.uasset"
+    ],
+    "InvisibleMan": [
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.uasset"
+    ],
+    "DrJekyll": [
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SM_DrJekyll_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.uasset"
+    ],
+    "MrHyde": [
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SM_MrHyde_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle.uasset"
+    ],
+    "LittleJohn": [
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SM_LittleJohn_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.uasset"
+    ],
+    "Wiglaf": [
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SM_Wiglaf_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_Idle.uasset"
+    ],
+    "Hamlet": [
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SM_Hamlet_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_Idle.uasset"
+    ],
+    "WilliamShakespeare": [
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SM_WilliamShakespeare_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_Idle.uasset"
+    ],
+    "Pandora": [
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Meshes/SM_Pandora_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.uasset"
+    ],
+    "WaywardSister": [
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SM_WaywardSister_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_Idle.uasset"
+    ],
+    "WaywardSister2": [
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SM_WaywardSister2_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister2/H2Anim/AM_WaywardSister2_Idle.uasset"
+    ],
+    "WaywardSister3": [
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SM_WaywardSister3_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/WaywardSister3/H2Anim/AM_WaywardSister3_Idle.uasset"
+    ],
+    "AnnieChristmas": [
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SM_AnnieChristmas_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/AnnieChristmas/H2Anim/AM_AnnieChristmas_Idle.uasset"
+    ],
+    "NikolaTesla": [
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SM_NikolaTesla_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/NikolaTesla/H2Anim/AM_NikolaTesla_Idle.uasset"
+    ],
+    "DrJillTrent": [
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SM_DrJillTrent_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/DrJillTrent/H2Anim/AM_DrJillTrent_Idle.uasset"
+    ],
+    "SunWukongClone": [
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/SunWukongClone/H2Anim/AM_SunWukongClone_Idle.uasset"
+    ],
+    "Titania": [
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SM_Titania_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Titania/H2Anim/AM_Titania_Idle.uasset"
+    ],
+    "Oberon": [
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SM_Oberon_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Oberon/H2Anim/AM_Oberon_Idle.uasset"
+    ],
+    "ShakespeareActor": [
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SM_ShakespeareActor_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/ShakespeareActor/H2Anim/AM_ShakespeareActor_Idle.uasset"
+    ],
+    "Charlie": [
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SM_Charlie_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Charlie/H2Anim/AM_Charlie_Idle.uasset"
+    ],
+    "Daisy": [
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SM_Daisy_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Daisy/H2Anim/AM_Daisy_Idle.uasset"
+    ],
+    "Loki": [
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset"
+    ],
+    "YennengaArcher": [
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P1.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.uasset",
+      "../../../Unmatched/Content/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_Idle.uasset"
+    ]
+  },
+  "additionalShowcaseMeshes": {
+    "Dracula": {
+      "filename": "../../../Unmatched/Content/PipelineCandidates/dracula/HP2/dracula-h2-tripo-629e3e8b-parts12-clean.uasset",
+      "chunkHash": "0xe94169f2c136908ced0b34c4aa806228ab50d7b5",
+      "packageId": "0x59088001415C8571"
+    },
+    "InvisibleMan": {
+      "filename": "../../../Unmatched/Content/PipelineCandidates/InvisibleMan/HP2/invisible-man-h2-tripo-62e01e95-parts16-clean.uasset",
+      "chunkHash": "0x165abb4989f0bc18dc873f3bc05776cf93952581",
+      "packageId": "0xEBA7126DEE4A5E74"
+    }
+  },
+  "ioStoreExportCount": 4634,
+  "achillesCookedPackageId": "0x129D96E7316CDBCB",
+  "achillesCookedHash": "0x960f60eca3ef7648ec22471a35c69500bfe3db37",
+  "containerSha256": {
+    "Unmatched-Windows.pak": "4c0fa8295fe0c0ecb934313424d2b857c885996fde66ffc2989d0cbc67f57edb",
+    "Unmatched-Windows.utoc": "ce7391dadbf1b29f51cf4675f52dc1380639debe30e196fd43bd0cb07d52cb55"
+  },
+  "gameExeSha256": "27e98030f65a6b934a335c4a88b31eb0cf387adcd2a617191e2b3c8611d2509e",
+  "boards": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopRelease.json",
+      "fixtureSha256": "bdd4abc0a1f9d537a67d0d5e9bf37ed6f208a14646b97adff241933327bf3300",
+      "runtimeSeconds": 57.7,
+      "scene": "2026.11.28-05.14.02 BENCH scene fixture=S08BenchMarmoreal-TabletopRelease.json board=7x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-1-achilles art=1 profile=marmoreal-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "v2Summary": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 summary fighters=6 mapped=6 v2=6",
+      "actorTrace": {
+        "f-0-hero": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "f-1-hero": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "f-1-achilles": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-1-achilles mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "f-0-sk0": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+        "f-0-sk1": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+        "f-0-sk2": "2026.11.28-05.14.02 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0"
+      },
+      "visibleDigits": {
+        "1": [
+          "2026.11.28-05.14.02 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+          "2026.11.28-05.14.02 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ],
+        "2": [
+          "2026.11.28-05.14.02 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+          "2026.11.28-05.14.02 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ],
+        "3": [
+          "2026.11.28-05.14.02 ARTPREVIEW basedigit fighter=f-0-sk2 n=3 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ]
+      },
+      "achillesPoses": [
+        "2026.11.28-05.14.10 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-05.14.25 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=11 t=0.458 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-05.14.40 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "2026.11.28-05.14.17 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "originalImageSha256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "db05f142bda58ff83d10f9516664ad7040b8bfefeff9f99b8aa527f970a0a461",
+        "bench-K2x1.8-DeathSettle-f00-1920x1080.png": "ec7f4c88f4a2c7fedb383d81ca346304bdf541ea2eda550fcfe3c65b0d07b0fe",
+        "bench-K1-DeathSettle-f11-1920x1080.png": "5eaab6aa11666e0924d38a992eeef2c2528c34016780f26d68c444d7656c3c2a",
+        "bench-K2x1.8-DeathSettle-f11-1920x1080.png": "a21bc1dab8ecbbb027e4bfe89cb974c86c9092572af8dbee2dc41a1762733729",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "de246d29d9988a1c87f6fe5bafcba351cb7d67e04d4da27445468796a910a7da",
+        "bench-K2x1.8-DeathSettle-f21-1920x1080.png": "762fa3166f679b95617d9df39331cc9c27c6293b7875839770e8d5d3d0932b07"
+      },
+      "savedImages": {
+        "marmoreal-K2-Achilles.jpg": "75f9d08f23decac54e2d1994a23da5a201a7b51a6399a5a69b07296bb24633fd",
+        "marmoreal-K1.jpg": "ccd0c26aca6bf9ab1717e83d450b9f02f6eb7d2198eba730708be5f57db60e07"
+      }
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopRelease.json",
+      "fixtureSha256": "d3ab2dc60387e02524161afdd968c07eaafe14eec1d070ecbaba59b057820646",
+      "runtimeSeconds": 57.5,
+      "scene": "2026.11.28-05.15.00 BENCH scene fixture=S08BenchSarpedon-TabletopRelease.json board=9x6 fighters=6 viewer=cmukie55u0000wiao06h107t9 hero=f-1-achilles art=1 profile=sarpedon-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "v2Summary": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 summary fighters=6 mapped=6 v2=6",
+      "actorTrace": {
+        "f-0-hero": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "f-1-hero": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "f-1-achilles": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-1-achilles mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "f-0-sk0": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+        "f-0-sk1": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+        "f-0-sk2": "2026.11.28-05.15.00 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0"
+      },
+      "visibleDigits": {
+        "1": [
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk0 n=1 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ],
+        "2": [
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk1 n=2 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ],
+        "3": [
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk2 n=3 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline",
+          "2026.11.28-05.15.00 ARTPREVIEW basedigit fighter=f-0-sk2 n=3 discUU=20.8 capUU=14.2 topRadiusUU=26.0 side=-1 turn=-25 centre=0.60 drawable=1 font=F_UM_RobotoBoldCondensed_Offline"
+        ]
+      },
+      "achillesPoses": [
+        "2026.11.28-05.15.08 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-05.15.23 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=11 t=0.458 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-05.15.38 ARTPREVIEW clippose fighter=f-1-achilles clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "renderFingerprint": "2026.11.28-05.15.15 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "originalImageSha256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "7d425954d2508b1fe61700b3909fb1e1ad64ccc907ae2e7be0fa5f31d91362f5",
+        "bench-K2x1.8-DeathSettle-f00-1920x1080.png": "6e294b8e1c4e24fefd916cddd8a5fba2f203c1396a159b8c284a110d781d9c0b",
+        "bench-K1-DeathSettle-f11-1920x1080.png": "687029072252e2710cf856348a851fb2de6d856bf538bb7c3d83daf8fb031009",
+        "bench-K2x1.8-DeathSettle-f11-1920x1080.png": "7a738878cf70bb401515edbd2f565e889b3f2aab3cc7801a8f428f7d20e64859",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "fa5008f29c776eb649fe37d9b74280c0c09b08928e5a0d5a666dd2a50c7a9d8b",
+        "bench-K2x1.8-DeathSettle-f21-1920x1080.png": "c52c41c135abcd0210cb09b92ab6abc9c56f85e4e6f2d6f51d673fe7262d5dfc"
+      },
+      "savedImages": {
+        "sarpedon-K2-Achilles.jpg": "a3d8dadc1ff8628435069a28a5f7b43c8dc7c153f9fa833f71530ee56ae87625",
+        "sarpedon-K1.jpg": "c4ba0a914162b58c022b9a0cfa696e6cf1a2ff6ac3306d14e4514d1daa203883"
+      }
+    }
+  }
+}
