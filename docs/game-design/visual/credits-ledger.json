@@ -113,6 +113,12 @@
       "model": "Gemini Desktop Videos (Omni)",
       "url": "https://policies.google.com/terms",
       "checked": "2026-11-28"
+    },
+    {
+      "service": "Gemini",
+      "model": "Gemini app Create music (Lyria, web)",
+      "url": "https://policies.google.com/terms",
+      "checked": "2026-11-29"
     }
   ],
   "entries": [
@@ -15055,13 +15061,49 @@
       "result_path": "C:/tmp/cobble-and-fog-vo-20261128/dracula-efforts-web-lyria-2.mp3",
       "status": "failed",
       "note": "Gemini web, same Dracula chat as Desktop. Rejected as a complete set: timed floor noise, prolonged takes and clear timbre drift compared to the original; SHA-256 9D88599F2C7FE2A17A257A01A0659DD54ADF73F4B926C8831AFB528A1BD89C96."
+    },
+    {
+      "date": "2026-11-29T00:45:32+05:00",
+      "service": "Gemini",
+      "model": "Gemini app Create music (Lyria, web)",
+      "template": "T-GEMINI-AUDIO",
+      "task_id": "AUC-SUN-VO",
+      "units": "3 генераций",
+      "quoted": null,
+      "cost": null,
+      "balance_before": null,
+      "balance_after": null,
+      "service_task_id": null,
+      "seed": null,
+      "prompt_file": "",
+      "result_path": "docs/game-design/evidence/2026-11-29-suns-origin/audio",
+      "status": "ok",
+      "note": "Два исходных дубля Оды и один Томоэ. 84 отдельных файла после монтажа."
+    },
+    {
+      "date": "2026-11-29T00:45:32+05:00",
+      "service": "Gemini",
+      "model": "Gemini app Create music (Lyria, web)",
+      "template": "T-GEMINI-AUDIO",
+      "task_id": "AUC-SUN-MUSIC",
+      "units": "3 генераций",
+      "quoted": null,
+      "cost": null,
+      "balance_before": null,
+      "balance_after": null,
+      "service_task_id": null,
+      "seed": null,
+      "prompt_file": "",
+      "result_path": "docs/game-design/evidence/2026-11-29-suns-origin/audio",
+      "status": "ok",
+      "note": "Один инструментальный дубль Оды и два Томоэ. Из двух выбранных дорожек смонтированы семь стингов."
     }
   ],
   "totals": {
     "syntx_spent": 6.0,
     "tripo_spent": 25745.0,
     "codex_packages": 149,
-    "gemini_generations": 25,
+    "gemini_generations": 31,
     "stiva_generations": 0
   }
 }

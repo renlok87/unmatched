@@ -2834,7 +2834,11 @@ void AS08FlowGameMode::UmHudLogEffect(const FS09LastEffect& Area) {
       }
     }
   }
-  if (CardName.IsEmpty()) CardName = UmText::Get(EUmTable::Hud, TEXT("hud.log.area.effect")).ToString();
+  if (Area.Kind == TEXT("ZONE_LEAVE_DAMAGE")) {
+    CardName = bRu ? TEXT("Атака при отходе") : TEXT("Attack of Opportunity");
+  } else if (CardName.IsEmpty()) {
+    CardName = UmText::Get(EUmTable::Hud, TEXT("hud.log.area.effect")).ToString();
+  }
   auto Name = [this](const FString& Id) -> FString {
     const FS08BoardFighter* F = FindFighter(Id);
     return F ? UmWorldLayer::DisplayName(*F).ToString() : Id;

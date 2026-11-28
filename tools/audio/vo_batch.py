@@ -34,7 +34,7 @@ EFFORT_SOUND = {
     "MEDUSA-DEATH-01": "Hsssssss... ahh...",
 }
 MVP_FIGHTERS = {"ARTHUR", "MERLIN", "MEDUSA"}
-ROW = re.compile(r"^\| ((?:ARTHUR|MERLIN|MEDUSA|DRACULA|INVISIBLEMAN)-[A-Z-]+-\d\d) \| (.*?) \| (.*?) \| (.*?) \|$")
+ROW = re.compile(r"^\| ((?:ARTHUR|MERLIN|MEDUSA|DRACULA|INVISIBLEMAN|ODANOBUNAGA|TOMOEGOZEN)-[A-Z-]+-\d\d) \| (.*?) \| (.*?) \| (.*?) \|$")
 
 
 def lines() -> list[dict]:

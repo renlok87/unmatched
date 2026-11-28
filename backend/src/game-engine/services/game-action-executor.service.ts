@@ -3289,31 +3289,26 @@ export class GameActionExecutorService {
           ),
         );
 
-        // АУРНЫЕ модификаторы (Oda-style): аура исходит от ДРУГОГО героя
-        // (гранителя), а не от героя бойца боя — поэтому консультируем ВСЕ
-        // зарегистрированные handler'ы для каждого бойца-бенефициара.
-        // Аддитивно: математику heroMods/stateful не трогаем.
-        const auraAttack = this.sumAddModifiers(
-          this.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker'),
-        );
-        const auraDefense = this.sumAddModifiers(
-          this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender'),
-        );
-
         const turnAttack = calc.state.fighters.find(f => f.id === attacker.id)?.effects.reduce(
           (sum, effect) => effect.type === 'turnAttackBonus' ? sum + (effect.value ?? 0) : sum, 0,
         ) ?? 0;
         const fixed = calc.state.metadata.fixedTurnCardValue;
         const fixedAttack = !!attackerCard && fixed?.playerId === attacker.ownerId ? fixed.value : undefined;
         const fixedDefense = !!defenderCard && fixed?.playerId === defenderFighter.ownerId ? fixed.value : undefined;
+        const ignoreAttack = ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, reveal.appliedEffects);
+        const ignoreDefense = reveal.ignoreDefense ||
+          ignoresOpposingCombatValue(attackerCard, attacker.ownerId, reveal.appliedEffects);
+        // The aura modifies a played card, never an undefended hit or a scripted attack.
+        const applyAttackAura = !progress.damage && !combatInfo.bonusAttackName && fixedAttack === undefined && !ignoreAttack;
+        const applyDefenseAura = !progress.damage && !!combatInfo.defenderCardId && fixedDefense === undefined && !ignoreDefense;
+        const auraAttackBonus = progress.damage?.auraAttackBonus ?? (applyAttackAura
+          ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker')) : 0);
+        const auraDefenseBonus = progress.damage?.auraDefenseBonus ?? (applyDefenseAura
+          ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender')) : 0);
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
-          (ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, reveal.appliedEffects)
-            ? 0
-            : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttack + turnAttack));
+          (ignoreAttack ? 0 : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack));
         const finalDefense = progress.damage?.finalDefense ?? fixedDefense ??
-          (reveal.ignoreDefense || ignoresOpposingCombatValue(attackerCard, attacker.ownerId, reveal.appliedEffects)
-            ? 0
-            : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefense +
+          (ignoreDefense ? 0 : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus +
               (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
 
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>
@@ -3324,6 +3319,8 @@ export class GameActionExecutorService {
           (calc.reflectDamageFromDefender && !calc.preventDamageToAttacker ? damage : 0);
         const defenderDamage = progress.damage?.defenderDamage ?? (calc.reflectDamageFromDefender ? 0 : damage);
         const attackerWon = defenderDamage > 0;
+        const resolvedDamage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon,
+          auraAttackBonus, auraDefenseBonus };
 
         let workState = calc.state;
         const targetId = attackerDamage > 0 ? attacker.id : defenderFighter.id;
@@ -3348,13 +3345,13 @@ export class GameActionExecutorService {
               const pending: PendingEffect = { id: `${recovery.id}-s${currentState.sequenceNumber}`,
                 type: 'PLACE', playerId: damaged.ownerId, fighterIds: [damaged.id], allowedCells,
                 text: 'Разместите спасённого бойца на свободной клетке' };
-              progress.damage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon };
+              progress.damage = resolvedDamage;
               return pause({ ...workState, metadata: { ...workState.metadata, pendingEffects: [pending] } });
             }
           }
           workState = await this.abilityRegistry.triggerNewDefeats(calc.state, workState);
         }
-        progress.damage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon };
+        progress.damage = resolvedDamage;
 
         // 4. AFTER_COMBAT: defender first, unless the duel has ended.
         const savedAfter = progress.after;
@@ -3545,6 +3542,8 @@ export class GameActionExecutorService {
               attackerBoostCardIds,
               finalAttack,
               finalDefense,
+              ...(auraAttackBonus ? { auraAttackBonus } : {}),
+              ...(auraDefenseBonus ? { auraDefenseBonus } : {}),
               defenderDamage,
               attackerWon,
               attackerCardCancelled: cancelled.attacker,

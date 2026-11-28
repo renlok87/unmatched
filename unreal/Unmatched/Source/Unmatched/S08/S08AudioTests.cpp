@@ -41,8 +41,8 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("185 imported VO lines", VoiceLines.Num(), 185);
-  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN")}) {
+  TestEqual("269 imported VO lines", VoiceLines.Num(), 269);
+  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN"), TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN")}) {
     int32 FighterLines = 0;
     int32 Efforts = 0;
     TSet<FString> Paths;
@@ -60,6 +60,15 @@ bool FS08AudioBankTest::RunTest(const FString&) {
     TestEqual(FString(Fighter) + TEXT(" one sound wave per line"), Paths.Num(), FighterLines);
     TestEqual(FString(Fighter) + TEXT(" recorded efforts without subtitles"), Efforts, 4);
   }
+  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN")}) {
+    for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
+      const FString Key = FString::Printf(TEXT("STG-%s-%s"), Event, Hero);
+      const TArray<FString>* Motif = S08AudioBank::Find(Key);
+      TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1);
+    }
+  }
+  TestTrue("Oda's fallen-guard motif is registered", S08AudioBank::Find(TEXT("STG-SIDEKICK-DOWN-ODANOBUNAGA")) != nullptr);
+  TestEqual("Tomoe's ranged attack sound", S08AudioBank::HitType(TEXT("TOMOEGOZEN")), FString(TEXT("ARROW")));
   const FS08VoLine* L = S08AudioBank::FindVoLine(TEXT("ARTHUR-ATTACK-02"));
   TestTrue("a line with EN and RU", L && L->En == TEXT("For Camelot!") && !L->Ru.IsEmpty());
   const FS08VoLine* Effort = S08AudioBank::FindVoLine(TEXT("MEDUSA-HURT-01"));

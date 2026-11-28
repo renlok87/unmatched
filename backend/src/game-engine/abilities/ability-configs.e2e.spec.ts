@@ -650,6 +650,7 @@ describe('ABILITY_CONFIGS — real registry + real executor (consolidation)', ()
       expect(result.success).toBe(true);
       // finalAttack = 4 + 1(aura) = 5
       expect(result.metadata?.combatSummary?.finalAttack).toBe(5);
+      expect(result.gameState?.metadata.lastCombat?.auraAttackBonus).toBe(1);
       const defender = result.gameState!.fighters.find((f) => f.id === 'fighter2')!;
       expect(defender.health).toBe(17 - 4); // урон 5 - 1 = 4
     });
@@ -666,6 +667,30 @@ describe('ABILITY_CONFIGS — real registry + real executor (consolidation)', ()
 
       expect(result.success).toBe(true);
       expect(result.metadata?.combatSummary?.finalAttack).toBe(4); // без +1
+    });
+
+    it.each([true, false])('oda-nobunaga only buffs a played defense card (defended: %s)', async (defended) => {
+      const adjacency = (service as any).adjacencyService;
+      adjacency.isInSameZone.mockReturnValue(true);
+      const base = combatState({}, { attackValue: 4, defenseValue: defended ? 1 : 0 });
+      const target = base.fighters.find(fighter => fighter.id === 'fighter2')!;
+      const state: GameState = {
+        ...base,
+        metadata: {
+          ...base.metadata,
+          combatInfo: { ...base.metadata.combatInfo!, defenderCardId: defended ? 'card-d' : undefined },
+        },
+        fighters: [
+          ...base.fighters.map(fighter => fighter.id === target.id ? { ...fighter, type: FighterType.MINION } : fighter),
+          { ...target, id: 'oda-hero', name: 'Oda Nobunaga', heroSlug: 'oda-nobunaga' },
+        ],
+      };
+      const result = await service.executeResolveCombat({ gameId: 'test-game-1' } as ResolveCombatDto, ctxFor('player1', state));
+
+      expect(result.success).toBe(true);
+      expect(result.metadata?.combatSummary?.finalDefense).toBe(defended ? 2 : 0);
+      expect(result.metadata?.combatSummary?.defenderDamage).toBe(defended ? 2 : 4);
+      expect(result.gameState?.metadata.lastCombat?.auraDefenseBonus).toBe(defended ? 1 : undefined);
     });
   });
 

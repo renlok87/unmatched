@@ -542,11 +542,32 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
       const stillInZone = this.deps.zone.isInSameZone(current, reactor.position, toPos);
       if (!wasInZone || stillInZone) continue;
 
-      current = this.applyReactiveDamage(
+      const hpBefore = current.fighters.find((fighter) => fighter.id === movedFighter.id)?.health ?? 0;
+      const damaged = this.applyReactiveDamage(
         current,
         movedFighter.id,
         (rule.effect as ReactiveDamageEffect).value,
       );
+      const target = damaged.fighters.find((fighter) => fighter.id === movedFighter.id);
+      if (!target || target.health >= hpBefore) continue;
+      current = {
+        ...damaged,
+        metadata: {
+          ...damaged.metadata,
+          lastEffect: {
+            n: (current.metadata.lastEffect?.n ?? 0) + 1,
+            seq: damaged.sequenceNumber,
+            playerId: reactor.ownerId,
+            sourceRef: reactor.id,
+            kind: 'ZONE_LEAVE_DAMAGE',
+            cells: [toPos],
+            targets: [target.id],
+            damage: hpBefore - target.health,
+            defeated: target.isDefeated ? [target.id] : [],
+            drawn: 0,
+          },
+        },
+      };
     }
 
     return current;

@@ -1389,7 +1389,22 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
                                               Combat.TargetFighterId);
   In.Reveal = FS09CombatReveal::Derive(Combat, Attacker->OwnerId, Baseline.DiscardPiles, Closing.DiscardPiles,
                                       bOwnLog ? &Log : nullptr);
-  if (bOwnLog) In.Effects = S09CombatEffectLog::Lines(Log);
+  if (bOwnLog) {
+    In.Effects = S09CombatEffectLog::Lines(Log);
+    In.AuraAttackBonus = Log.AuraAttackBonus;
+    In.AuraDefenseBonus = Log.AuraDefenseBonus;
+    const auto AddAuraLine = [&In](int32 Bonus, bool bAttacker) {
+      if (Bonus <= 0) return;
+      FS09CombatEffectLine& Line = In.Effects.AddDefaulted_GetRef();
+      Line.bAttackerSide = bAttacker;
+      Line.Outcome = TEXT("APPLIED");
+      Line.CardName = UmCardMedia::PreferredLang() == TEXT("en") ? TEXT("Master Strategist") : TEXT("Великий стратег");
+      Line.Text = FString::Printf(TEXT("%s +%d"), *Line.CardName, Bonus);
+      Line.bPrintedText = true;
+    };
+    AddAuraLine(In.AuraAttackBonus, true);
+    AddAuraLine(In.AuraDefenseBonus, false);
+  }
   // 2026-10-21 playtest F9 (Sarpedon seq 91): the AI's BOOST_CHOICE resolved in the closing step - the baseline's
   // combatInfo had no cardBoostCardId, the centre showed 2 : 3 with the attacker winning. The new boost face of the
   // attacker's pile is the boost; the score is the server's (finalAttack / finalDefense of lastCombat).
@@ -2904,7 +2919,12 @@ void AS08FlowGameMode::FeedPendingPresentation(const FS08Snapshot& Snapshot) {
     if (BoardActor) {
       for (const FIntPoint& C : Area.Cells) BoardActor->PlayConfirmPulse(C.X, C.Y, true);
     }
-    PlayBankSfx(TEXT("FX-SPIRITS"), TEXT("SFX"), TEXT("spirits"));
+    if (Area.Kind == TEXT("ZONE_LEAVE_DAMAGE")) {
+      PlayBankSfx(TEXT("CMB-LUNGE-ARROW"), TEXT("SFX"), TEXT("zone-leave-damage"));
+      OfferVoLine(TEXT("ABILITY"), HeroKeyOfOwner(Area.PlayerId));
+    } else {
+      PlayBankSfx(TEXT("FX-SPIRITS"), TEXT("SFX"), TEXT("spirits"));
+    }
     FS08Trace::Write(FString::Printf(TEXT("MS-AREA n=%d seq=%d kind=%s cells=%d targets=%d damage=%d defeated=%d own=%d"), Area.N,
                                      Area.Seq, Area.Kind.IsEmpty() ? TEXT("-") : *Area.Kind, Area.Cells.Num(), Area.Targets.Num(),
                                      Area.Damage, Area.Defeated.Num(), Area.PlayerId == CommandUi.ViewerId ? 1 : 0));

@@ -79,6 +79,8 @@ struct UNMATCHED_API FS09CombatStageInput {
   FS09CombatReveal Reveal;      // the cards for the edge-of-field HUD layer (SD-48 p. 4)
   bool bAttackCardCancelled = false;  // VS-3 HB-33: metadata.lastCombat.attackerCardCancelled (the centre's X line)
   bool bAbilityBoost = false;   // VS-6 F3 FX-28 (ВР-FX10): King Arthur attacks with a boost - CUE-014 at FlipAttack
+  int32 AuraAttackBonus = 0;
+  int32 AuraDefenseBonus = 0;
 };
 
 // AU-S4: FlipAttack / FlipDefense (the reveal flips, the defense +120 ms), Effect (a fired effect line), Slam and

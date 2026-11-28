@@ -1658,6 +1658,11 @@ describe('GenericHeroAbilityHandler', () => {
       const next = await handler.onFighterMoved(state, moved, { x: 2, y: 1 }, { x: 5, y: 1 });
 
       expect(next.fighters.find((f) => f.id === 'enemy-fighter-1')!.health).toBe(11); // 12 - 1
+      expect(next.metadata.lastEffect).toEqual({
+        n: 1, seq: state.sequenceNumber, playerId: 'player1', sourceRef: 'hero-fighter-1',
+        kind: 'ZONE_LEAVE_DAMAGE', cells: [{ x: 5, y: 1 }], targets: ['enemy-fighter-1'],
+        damage: 1, defeated: [], drawn: 0,
+      });
       // исходный state не мутирован
       expect(state.fighters.find((f) => f.id === 'enemy-fighter-1')!.health).toBe(12);
     });
