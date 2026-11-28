@@ -1,0 +1,86 @@
+ROOM marmoreal-initial FD9GVV
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Jekyll & Hyde', True], ['Yennenga', True]]}
+INITIAL [('f-0-hero', 'Dr. Jekyll', 16)]
+CHOICE 1 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:1:1 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 1 1 Mr. Hyde
+FD9GVV seq=1 turn=1 seat=0 CHOOSE_ONE
+FD9GVV seq=2 turn=1 seat=0 begin maneuver
+FD9GVV seq=3 turn=1 seat=0 Mr. Hyde moves to M21
+FD9GVV seq=4 turn=1 seat=0 begin maneuver
+FD9GVV seq=5 turn=1 seat=0 Mr. Hyde moves to M26
+FD9GVV seq=6 turn=2 seat=1 Archers: Divide and Conquer vs Mr. Hyde
+DEFENSE WINDOW 7 Divide and Conquer 2 Mr. Hyde
+FD9GVV seq=7 turn=2 seat=0 Mr. Hyde defends with Skirmish
+CHOICE 9 seat=0 kind=MOVE id=cmq7d7b0f00mwwi74s5fz5ksq-after-0-p0 optional=False options=[]
+FD9GVV seq=9 turn=2 seat=0 MOVE
+COMBAT 10 2 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Mr. Hyde', 14), ('Yennenga', 15), ('Archers', 2), ('Archers', 2)]
+FD9GVV seq=10 turn=2 seat=1 Archers: Pin the Prey vs Mr. Hyde
+FD9GVV seq=10 turn=2 seat=1 Archers: Pin the Prey vs Mr. Hyde
+DEFENSE WINDOW 11 Pin the Prey 1 Mr. Hyde
+FD9GVV seq=11 turn=2 seat=0 Mr. Hyde defends with Madness Relents
+CHOICE 13 seat=1 kind=MOVE id=cmq7d7bjf01b8wi74w5ej4vfz-after-0-p0 optional=True options=[]
+FD9GVV seq=13 turn=2 seat=1 MOVE
+CHOICE 14 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7bjf01b8wi74w5ej4vfz-after-1-13 optional=None options=[]
+FD9GVV seq=14 turn=2 seat=0 DISCARD_CARDS
+COMBAT 15 1 4 0 False [('TRANSFORM_JEKYLL', None, 'APPLIED', 'Madness Relents'), ('MOVE', None, 'CHOICE', 'Pin the Prey'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Pin the Prey')] [('Dr. Jekyll', 14), ('Yennenga', 15), ('Archers', 2), ('Archers', 2)]
+CHOICE 15 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:3:15 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 15 1 Mr. Hyde
+FD9GVV seq=15 turn=3 seat=0 CHOOSE_ONE
+FD9GVV seq=16 turn=3 seat=0 begin maneuver
+FD9GVV seq=17 turn=3 seat=0 Mr. Hyde moves to M26
+FD9GVV seq=18 turn=3 seat=0 Mr. Hyde: Forever Hyde vs Archers
+DEFENSE WINDOW 19 Forever Hyde 5 Archers
+FD9GVV seq=19 turn=3 seat=1 Archers defends with Momentous Shift
+CHOICE 21 seat=0 kind=DISCARD_CARDS id=cmq7d7b0d00muwi74i7bd4ruy-during-0-p0 optional=True options=[]
+FD9GVV seq=21 turn=3 seat=0 DISCARD_CARDS
+COMBAT 22 7 3 4 False [('DISCARD_FOR_VALUE', None, 'CHOICE', 'Forever Hyde')] [('Mr. Hyde', 13), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+FD9GVV seq=22 turn=4 seat=1 Yennenga: Rain of Arrows vs Mr. Hyde
+FD9GVV seq=22 turn=4 seat=1 Yennenga: Rain of Arrows vs Mr. Hyde
+DEFENSE WINDOW 23 Rain of Arrows 3 Mr. Hyde
+FD9GVV seq=23 turn=4 seat=0 no defense
+COMBAT 25 3 0 3 False [] [('Mr. Hyde', 7), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+FD9GVV seq=25 turn=4 seat=1 Yennenga: Point Blank vs Mr. Hyde
+DEFENSE WINDOW 26 Point Blank 2 Mr. Hyde
+FD9GVV seq=26 turn=4 seat=0 no defense
+COMBAT 27 2 0 2 False [] [('Mr. Hyde', 5), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+CHOICE 27 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:5:27 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 27 1 Dr. Jekyll
+FD9GVV seq=27 turn=5 seat=0 CHOOSE_ONE
+FD9GVV seq=28 turn=5 seat=0 begin maneuver
+FD9GVV seq=29 turn=5 seat=0 Dr. Jekyll moves to M23
+FD9GVV seq=30 turn=5 seat=0 Dr. Jekyll: Feint vs Yennenga
+DEFENSE WINDOW 31 Feint 2 Yennenga
+FD9GVV seq=31 turn=5 seat=1 no defense
+COMBAT 32 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Dr. Jekyll', 5), ('Yennenga', 13), ('Archers', 0), ('Archers', 2)]
+FD9GVV seq=32 turn=6 seat=1 begin maneuver
+FD9GVV seq=33 turn=6 seat=1 Archers moves to M30
+FD9GVV seq=34 turn=6 seat=1 begin maneuver
+FD9GVV seq=35 turn=6 seat=1 draw without moving
+CHOICE 36 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:7:36 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 36 1 Mr. Hyde
+FD9GVV seq=36 turn=7 seat=0 CHOOSE_ONE
+FD9GVV seq=37 turn=7 seat=0 Mr. Hyde: Forever Hyde vs Yennenga
+DEFENSE WINDOW 38 Forever Hyde 5 Yennenga
+FD9GVV seq=38 turn=7 seat=1 no defense
+FD9GVV seq=39 turn=7 seat=0 DISCARD_CARDS
+CHOICE 40 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:39:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}, {'index': 2, 'label': '������������� 2'}]
+OPTIONS_PICK 40 0 �� ��������������
+FD9GVV seq=40 turn=7 seat=1 CHOOSE_ONE
+COMBAT 41 7 0 7 False [('DISCARD_FOR_VALUE', None, 'CHOICE', 'Forever Hyde')] [('Mr. Hyde', 5), ('Yennenga', 6), ('Archers', 0), ('Archers', 2)]
+FD9GVV seq=41 turn=7 seat=0 Mr. Hyde: Feint vs Yennenga
+DEFENSE WINDOW 42 Feint 2 Yennenga
+FD9GVV seq=42 turn=7 seat=1 no defense
+CHOICE 43 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:42:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}, {'index': 2, 'label': '������������� 2'}]
+OPTIONS_PICK 43 0 �� ��������������
+FD9GVV seq=43 turn=7 seat=1 CHOOSE_ONE
+COMBAT 44 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Mr. Hyde', 5), ('Yennenga', 4), ('Archers', 0), ('Archers', 2)]
+FD9GVV seq=44 turn=8 seat=1 begin maneuver
+FD9GVV seq=45 turn=8 seat=1 draw without moving
+FD9GVV seq=46 turn=8 seat=1 Yennenga: Rain of Arrows vs Mr. Hyde
+DEFENSE WINDOW 47 Rain of Arrows 3 Mr. Hyde
+FD9GVV seq=47 turn=8 seat=0 no defense
+FINAL code=FD9GVV status=FINISHED game=cmx0ed7bo0009l44m83xjgxcn turn=8 seq=49 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Mr. Hyde 0
+FINAL FIGHTER Yennenga 4
+FINAL FIGHTER Archers 0
+FINAL FIGHTER Archers 2

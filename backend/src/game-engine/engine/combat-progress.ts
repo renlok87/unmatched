@@ -9,6 +9,7 @@ export interface CombatResolutionProgress {
     finalAttack: number; finalDefense: number;
     attackerDamage: number; defenderDamage: number; attackerWon: boolean;
   };
+  archerDamage?: import('./yennenga').ArcherDamage;
   /** Present only on older paused combats whose defeat reactions were deferred. */
   defeatedBefore?: readonly string[];
 }

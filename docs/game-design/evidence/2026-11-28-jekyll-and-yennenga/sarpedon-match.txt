@@ -1,0 +1,115 @@
+853QKY seq=1 turn=1 seat=0 begin maneuver
+853QKY seq=2 turn=1 seat=0 Yennenga moves to S21
+853QKY seq=3 turn=1 seat=0 Yennenga: Skirmish vs Dr. Jekyll
+ADVERSARIAL attempt_attack_against_own_ally 3 3
+DEFENSE WINDOW 4 Skirmish 4 Dr. Jekyll
+853QKY seq=4 turn=1 seat=1 Dr. Jekyll defends with With Haste!
+CHOICE 6 seat=1 kind=MOVE id=cmq7d7b0o00ncwi748g8231xy-after-0-p0 optional=True options=[]
+853QKY seq=6 turn=1 seat=1 MOVE
+COMBAT 7 4 4 0 False [('MOVE', None, 'CHOICE', 'With Haste!')] [('Yennenga', 15), ('Archers', 2), ('Archers', 2), ('Dr. Jekyll', 16)]
+CHOICE 7 seat=1 kind=CHOOSE_ONE id=jekyll-form:f-1-hero:2:7 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 7 0 Dr. Jekyll
+ADVERSARIAL choice_from_wrong_seat 7 7
+ADVERSARIAL form_option_out_of_range 7 7
+ADVERSARIAL disconnect_rejoin_during_active_form_choice 7 7
+853QKY seq=7 turn=2 seat=1 CHOOSE_ONE
+853QKY seq=8 turn=2 seat=1 Dr. Jekyll: scheme Calming Research
+CHOICE 9 seat=1 kind=CHOOSE_ONE id=cmq7d7b0k00n6wi74ii8twr7g-fullText-1-p0 optional=True options=[{'index': 0, 'label': 'Посмотреть карт: 1'}, {'index': 1, 'label': 'Посмотреть карт: 2'}, {'index': 2, 'label': 'Посмотреть карт: 3'}]
+OPTIONS_PICK 9 0 Посмотреть карт: 1
+853QKY seq=9 turn=2 seat=1 CHOOSE_ONE
+CHOICE 10 seat=1 kind=DECK_TOP_PICK id=cmq7d7b0k00n6wi74ii8twr7g-fullText-1-opt0-0-p1 optional=None options=[]
+853QKY seq=10 turn=2 seat=1 DECK_TOP_PICK
+853QKY seq=10 turn=2 seat=1 DECK_TOP_PICK
+853QKY seq=10 turn=2 seat=1 DECK_TOP_PICK
+853QKY seq=11 turn=2 seat=1 begin maneuver
+853QKY seq=12 turn=2 seat=1 Dr. Jekyll moves to S16
+853QKY seq=13 turn=3 seat=0 Yennenga: Point Blank vs Dr. Jekyll
+853QKY seq=13 turn=3 seat=0 Yennenga: Point Blank vs Dr. Jekyll
+DEFENSE WINDOW 14 Point Blank 2 Dr. Jekyll
+853QKY seq=14 turn=3 seat=1 Dr. Jekyll defends with Skirmish
+CHOICE 16 seat=1 kind=MOVE id=cmq7d7b0f00mwwi74s5fz5ksq-after-0-p0 optional=False options=[]
+853QKY seq=16 turn=3 seat=1 MOVE
+COMBAT 17 2 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Yennenga', 15), ('Archers', 2), ('Archers', 2), ('Dr. Jekyll', 16)]
+853QKY seq=17 turn=3 seat=0 begin maneuver
+853QKY seq=18 turn=3 seat=0 Yennenga moves to S12
+CHOICE 19 seat=1 kind=CHOOSE_ONE id=jekyll-form:f-1-hero:4:19 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 19 1 Mr. Hyde
+853QKY seq=19 turn=4 seat=1 CHOOSE_ONE
+853QKY seq=20 turn=4 seat=1 Mr. Hyde: scheme Strange Case
+853QKY seq=21 turn=4 seat=1 Mr. Hyde: scheme Pure Evil
+CHOICE 22 seat=1 kind=PLACE id=cmq7d7b0g00mywi74uq8cwzk7-fullText-0-p0 optional=None options=[]
+853QKY seq=22 turn=4 seat=1 PLACE
+853QKY seq=23 turn=5 seat=0 Yennenga: Surprise Volley vs Mr. Hyde
+DEFENSE WINDOW 24 Surprise Volley 3 Mr. Hyde
+853QKY seq=24 turn=5 seat=1 Mr. Hyde defends with Skirmish
+853QKY seq=26 turn=5 seat=1 MOVE
+COMBAT 27 3 4 0 False [('RETURN_DEFEATED', 1, 'APPLIED', 'Surprise Volley'), ('MOVE', None, 'CHOICE', 'Skirmish')] [('Yennenga', 15), ('Archers', 2), ('Archers', 2), ('Mr. Hyde', 16)]
+853QKY seq=27 turn=5 seat=0 Yennenga: Surprise Volley vs Mr. Hyde
+853QKY seq=27 turn=5 seat=0 Yennenga: Surprise Volley vs Mr. Hyde
+DEFENSE WINDOW 28 Surprise Volley 3 Mr. Hyde
+853QKY seq=28 turn=5 seat=1 no defense
+COMBAT 29 3 0 3 False [('RETURN_DEFEATED', 1, 'APPLIED', 'Surprise Volley')] [('Yennenga', 15), ('Archers', 2), ('Archers', 2), ('Mr. Hyde', 13)]
+853QKY seq=29 turn=5 seat=0 begin maneuver
+853QKY seq=30 turn=5 seat=0 Archers moves to S21
+853QKY seq=31 turn=5 seat=0 Archers: Divide and Conquer vs Mr. Hyde
+DEFENSE WINDOW 32 Divide and Conquer 2 Mr. Hyde
+853QKY seq=32 turn=5 seat=1 no defense
+COMBAT 33 2 0 2 False [] [('Yennenga', 15), ('Archers', 2), ('Archers', 2), ('Mr. Hyde', 11)]
+CHOICE 33 seat=1 kind=CHOOSE_ONE id=jekyll-form:f-1-hero:6:33 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 33 0 Mr. Hyde
+853QKY seq=33 turn=6 seat=1 CHOOSE_ONE
+853QKY seq=34 turn=6 seat=1 begin maneuver
+853QKY seq=35 turn=6 seat=1 Mr. Hyde moves to S13
+853QKY seq=36 turn=6 seat=1 Mr. Hyde: Recoiling Blow vs Yennenga
+DEFENSE WINDOW 37 Recoiling Blow 5 Yennenga
+853QKY seq=37 turn=6 seat=0 no defense
+CHOICE 38 seat=0 kind=CHOOSE_ONE id=yennenga-damage:f-0-hero:37:0:1 optional=None options=[{'index': 0, 'label': 'Не перенаправлять'}, {'index': 1, 'label': 'Перенаправить 1'}, {'index': 2, 'label': 'Перенаправить 2'}]
+OPTIONS_PICK 38 2 Перенаправить 2
+ADVERSARIAL archer_damage_from_wrong_seat 38 38
+ADVERSARIAL archer_damage_out_of_range 38 38
+ADVERSARIAL rapid_duplicate_confirm 38 39
+853QKY seq=38 turn=6 seat=0 CHOOSE_ONE
+CHOICE 39 seat=1 kind=PLACE id=cmq7d7b0m00nawi74upg8l6iw-after-0-p0 optional=None options=[]
+853QKY seq=39 turn=6 seat=1 PLACE
+COMBAT 40 5 0 5 False [('PLACE', None, 'CHOICE', 'Recoiling Blow'), ('TRANSFORM_JEKYLL', None, 'APPLIED', 'Recoiling Blow')] [('Yennenga', 12), ('Archers', 0), ('Archers', 2), ('Dr. Jekyll', 10)]
+853QKY seq=40 turn=7 seat=0 Yennenga: Stallion Charge vs Dr. Jekyll
+853QKY seq=40 turn=7 seat=0 Yennenga: Stallion Charge vs Dr. Jekyll
+DEFENSE WINDOW 41 Stallion Charge 3 Dr. Jekyll
+853QKY seq=41 turn=7 seat=1 Dr. Jekyll defends with Scientific Method
+CHOICE 43 seat=0 kind=MOVE id=cmq7d7bjm01bmwi74s8tvgjcv-after-0-p0 optional=True options=[]
+853QKY seq=43 turn=7 seat=0 MOVE
+COMBAT 44 3 2 1 False [('DRAW_CARD', 1, 'APPLIED', 'Scientific Method'), ('MOVE', None, 'CHOICE', 'Stallion Charge')] [('Yennenga', 12), ('Archers', 0), ('Archers', 2), ('Dr. Jekyll', 9)]
+853QKY seq=44 turn=7 seat=0 begin maneuver
+853QKY seq=45 turn=7 seat=0 Yennenga moves to S05
+CHOICE 46 seat=1 kind=CHOOSE_ONE id=jekyll-form:f-1-hero:8:46 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 46 0 Dr. Jekyll
+853QKY seq=46 turn=8 seat=1 CHOOSE_ONE
+853QKY seq=47 turn=8 seat=1 Dr. Jekyll: scheme Calming Research
+OPTIONS_PICK 48 0 Посмотреть карт: 1
+853QKY seq=48 turn=8 seat=1 CHOOSE_ONE
+853QKY seq=49 turn=8 seat=1 DECK_TOP_PICK
+853QKY seq=50 turn=8 seat=1 Dr. Jekyll: Feint vs Yennenga
+DEFENSE WINDOW 51 Feint 2 Yennenga
+853QKY seq=51 turn=8 seat=0 no defense
+COMBAT 52 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Yennenga', 10), ('Archers', 0), ('Archers', 2), ('Dr. Jekyll', 11)]
+853QKY seq=52 turn=9 seat=0 Yennenga: Rain of Arrows vs Dr. Jekyll
+DEFENSE WINDOW 53 Rain of Arrows 3 Dr. Jekyll
+853QKY seq=53 turn=9 seat=1 no defense
+COMBAT 55 3 0 3 False [] [('Yennenga', 10), ('Archers', 0), ('Archers', 2), ('Dr. Jekyll', 5)]
+853QKY seq=55 turn=9 seat=0 begin maneuver
+853QKY seq=56 turn=9 seat=0 Archers moves to S20
+CHOICE 57 seat=1 kind=CHOOSE_ONE id=jekyll-form:f-1-hero:10:57 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 57 1 Mr. Hyde
+853QKY seq=57 turn=10 seat=1 CHOOSE_ONE
+853QKY seq=58 turn=10 seat=1 Mr. Hyde: scheme Pure Evil
+853QKY seq=59 turn=10 seat=1 PLACE
+853QKY seq=60 turn=10 seat=1 begin maneuver
+853QKY seq=61 turn=10 seat=1 Mr. Hyde moves to S21
+853QKY seq=62 turn=11 seat=0 Archers: Divide and Conquer vs Mr. Hyde
+DEFENSE WINDOW 63 Divide and Conquer 2 Mr. Hyde
+853QKY seq=63 turn=11 seat=1 no defense
+FINAL code=853QKY status=FINISHED game=cmx0ek0bg0009l44ma6j9rjfi turn=11 seq=64 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Yennenga 8
+FINAL FIGHTER Archers 0
+FINAL FIGHTER Archers 2
+FINAL FIGHTER Mr. Hyde 0

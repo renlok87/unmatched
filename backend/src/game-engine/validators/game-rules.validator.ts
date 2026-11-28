@@ -598,17 +598,6 @@ export class GameRulesValidator {
   }
 }
 
-/**
- * Банеры форм героя, у которого нет отдельного бойца на каждую форму.
- * Jekyll & Hyde — один боец «Jekyll & Hyde», а карты подписаны формой
- * («Dr. Jekyll» / «Mr. Hyde»). Пока трансформации нет, обе формы играет этот
- * боец. Ключ и значения — в нормализованном виде (normalizeBannerWords).
- */
-export const BANNER_FORM_ALIASES: Readonly<Record<string, readonly string[]>> = {
-  'dr jekyll': ['jekyll hyde'],
-  'mr hyde': ['jekyll hyde'],
-};
-
 /** Регистр, пунктуация и пробелы → слова через один пробел («T. Rex» → «t rex»). */
 export function normalizeBannerWords(name: string): string {
   return name.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -622,7 +611,7 @@ export function normalizeBannerWords(name: string): string {
  *    идущие слова полного имени);
  *  - «T-Rex» = «T. Rex», «Spider Man» = «Spiderman», «Sea dog» = «Seadog»
  *    (сравнение без пробелов);
- *  - формы из BANNER_FORM_ALIASES («Mr. Hyde» играет «Jekyll & Hyde»).
+ *  - сохранения со старым именем «Jekyll & Hyde» начинают как Dr. Jekyll.
  */
 export function bannerAllows(banner: string, fighter: { name: string }): boolean {
   // нормализация множественного числа: harpies → harpy, wolves → wolf, dogs → dog
@@ -640,7 +629,7 @@ export function bannerAllows(banner: string, fighter: { name: string }): boolean
   for (let i = 0; i + bannerWords.length <= nameWords.length; i++) {
     if (bannerWords.every((w, j) => nameWords[i + j] === w)) return true;
   }
-  return (BANNER_FORM_ALIASES[normalizeBannerWords(banner)] ?? []).includes(base);
+  return base === 'jekyll hyde' && normalizeBannerWords(banner) === 'dr jekyll';
 }
 
 /**
@@ -658,5 +647,8 @@ export function bannerVerdict(
   const banner = bannerName?.trim();
   if (!banner || banner.toLowerCase() === 'any') return 'allowed';
   if (bannerAllows(banner, fighter)) return 'allowed';
+  const form = normalizeBannerWords(banner);
+  if ((form === 'dr jekyll' || form === 'mr hyde') && fighters.some(f =>
+    ['jekyll hyde', 'dr jekyll', 'mr hyde'].includes(normalizeBannerWords(f.name)))) return 'denied';
   return fighters.some((f) => bannerAllows(banner, f)) ? 'denied' : 'unknown';
 }

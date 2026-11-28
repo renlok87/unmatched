@@ -41,6 +41,7 @@ import { handSizeLimitsFor } from '../../game-engine/abilities/ability-rules';
 import { distancesFrom, hasTopology, posKey } from '../../game-engine/engine/board-topology';
 import { randomRngState, rngShuffle, type RngState } from '../../game-engine/engine/rng';
 import { fogPending, isInvisibleMan } from '../../game-engine/engine/invisible-man';
+import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hyde';
 import type { Board } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
@@ -200,7 +201,7 @@ export class GameInitializationService {
         id: heroFighterId,
         ownerId: player.userId,
         heroId: hero.id,
-        name: hero.name,
+        name: heroSlug === 'jekyll-hyde' ? JEKYLL : hero.name,
         type: (hero.fighterType as FighterType) || FighterType.HERO,
         health: hero.health,
         maxHealth: hero.health,
@@ -307,6 +308,7 @@ export class GameInitializationService {
       return pending ? [pending] : [];
     });
     if (fogSetup.length) state = { ...state, metadata: { ...state.metadata, pendingEffects: fogSetup } };
+    state = openJekyllTurnChoice(state);
     if (fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId && fighter.heroSlug === 'dracula') && this.abilityRegistry) {
       state = await this.abilityRegistry.triggerOnTurnStartExtended('dracula', state, state.currentTurnPlayerId);
     }

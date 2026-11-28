@@ -126,13 +126,14 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
 function hasDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): boolean {
   if (fighter.effects.some(effect => effect.type === 'immobilized')) return false;
   const zoneAnchor = pending.zoneFighterName
-    ? state.fighters.find((f) => (!pending.restoreFullHealth || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
+    ? state.fighters.find((f) => (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
     : undefined;
   if (pending.zoneFighterName && !zoneAnchor) return false;
   const revive = pending.restoreFullHealth === true && (fighter.isDefeated === true || fighter.health <= 0);
   const counts = (p: Position): boolean =>
-    (revive || p.x !== fighter.position.x || p.y !== fighter.position.y) &&
+    (revive || pending.damageAdjacentAfterPlace || p.x !== fighter.position.x || p.y !== fighter.position.y) &&
     isFreeEndpoint(state, fighter.id, p) &&
+    (!pending.allowedCells || pending.allowedCells.some(cell => p.x === cell.x && p.y === cell.y)) &&
     (!pending.anchor || isAdjacent(state.boardState, pending.anchor, p)) &&
     (!zoneAnchor || zone.isInSameZone(state, zoneAnchor.position, p));
 

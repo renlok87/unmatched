@@ -85,6 +85,7 @@ static FString SingularLower(FString Word) {
 bool FS09CommandUi::BannerAllowsFighter(const FString& Banner, const FString& FighterName) {
   const FString B = SingularLower(Banner);
   FString Full = FighterName.TrimStartAndEnd().ToLower();
+  if (Full == TEXT("jekyll & hyde")) return B == TEXT("dr. jekyll");
   // numeric suffix: 'harpy 2' -> 'harpy'
   int32 SpaceIdx = INDEX_NONE;
   if (Full.FindLastChar(' ', SpaceIdx)) {
@@ -116,8 +117,10 @@ bool FS09CommandUi::SchemePlayableByLivingFighters(
   if (Banner.IsEmpty() || Banner.ToLower() == TEXT("any")) return true;
   bool bKnownInGame = false;
   bool bHasLivingOwn = false;
+  const bool bFormBanner = Banner.Equals(TEXT("Dr. Jekyll"), ESearchCase::IgnoreCase) ||
+                           Banner.Equals(TEXT("Mr. Hyde"), ESearchCase::IgnoreCase);
   for (const FS08BoardFighter& Fighter : Fighters) {
-    if (BannerAllowsFighter(Banner, Fighter.Name)) {
+    if (BannerAllowsFighter(Banner, Fighter.Name) || (bFormBanner && Fighter.HeroSlug == TEXT("jekyll-hyde"))) {
       bKnownInGame = true; // matches a fighter of the game (dead or alive)
     }
     if (Fighter.OwnerId == ViewerId && Fighter.Health > 0) {
@@ -2370,6 +2373,7 @@ TSet<uint64> FS09CommandUi::PendingCellsFor(const FString& FighterId, const FS08
           const FS08Cell* Cell = Board.CellAt(X, Y);
           if (!Cell || !Cell->IsPassable()) continue;
           if (FS08BoardModel::FighterAt(Fighters, X, Y, Fighter.Id) != nullptr) continue;
+          if (PendingChoice.bHasAllowedCells && !PendingChoice.AllowedCells.Contains(FIntPoint(X, Y))) continue;
           if (PendingChoice.bHasAnchor &&
               !Board.IsAdjacent(FIntPoint(PendingChoice.AnchorX, PendingChoice.AnchorY), FIntPoint(X, Y))) continue;
           if (!PendingChoice.ZoneFighterName.IsEmpty() &&

@@ -74,10 +74,15 @@ describe('bannerAllows', () => {
     expect(bannerAllows('Trent Jill', fighter('f1', 'Dr. Jill Trent'))).toBe(false);
   });
 
-  it('формы Jekyll & Hyde (BANNER_FORM_ALIASES): Dr. Jekyll и Mr. Hyde играет боец «Jekyll & Hyde»', () => {
+  it('permits only the current form and interprets the older combined name as Jekyll', () => {
     expect(bannerAllows('Dr. Jekyll', fighter('f1', 'Jekyll & Hyde'))).toBe(true);
-    expect(bannerAllows('Mr. Hyde', fighter('f1', 'Jekyll & Hyde'))).toBe(true);
+    expect(bannerAllows('Mr. Hyde', fighter('f1', 'Jekyll & Hyde'))).toBe(false);
+    expect(bannerAllows('Mr. Hyde', fighter('f1', 'Mr. Hyde'))).toBe(true);
     expect(bannerAllows('Mr. Hyde', fighter('f1', 'Invisible Man'))).toBe(false);
+    const hyde = fighter('f1', 'Mr. Hyde');
+    expect(bannerVerdict([hyde], 'Dr. Jekyll', hyde)).toBe('denied');
+    const jekyll = fighter('f1', 'Dr. Jekyll');
+    expect(bannerVerdict([jekyll], 'Mr. Hyde', jekyll)).toBe('denied');
   });
 
   it('опечатки данных нормализация НЕ прощает (их правит BANNER_FIXES)', () => {

@@ -56,7 +56,7 @@ def validate_clip(clip, skeleton, bones, duration, name):
     seconds = LIB.get_sequence_length(clip)
     keys = LIB.get_num_keys(clip)
     tracks = [str(track) for track in LIB.get_animation_track_names(clip)]
-    if abs(seconds - duration) > .001 or keys != round(duration * 24) + 1 or set(tracks) != set(bones):
+    if abs(seconds - duration) > .001 or keys != round(duration * 24) + 1 or {track.lower() for track in tracks} != {bone.lower() for bone in bones}:
         raise RuntimeError(f"{clip.get_name()} has unexpected duration, sample count or tracks: {seconds}, {keys}, {tracks}")
     reference = u.AnimPoseExtensions.get_reference_pose(skeleton)
     max_rotation = 0.0
@@ -70,7 +70,7 @@ def validate_clip(clip, skeleton, bones, duration, name):
         for frame in range(keys):
             pose = LIB.get_bone_pose_for_frame(clip, bone, frame, False)
             angle = rotation_distance(first.rotation, pose.rotation)
-            if bone == "root" and (angle > .1 or (pose.translation - first.translation).length() > .001):
+            if bone in ("root", "SKEL_UM_Humanoid") and (angle > .1 or (pose.translation - first.translation).length() > .001):
                 raise RuntimeError(f"{clip.get_name()} moved its anchored root")
             if frame == keys - 1 and name != "DeathSettle" and angle > .1:
                 raise RuntimeError(f"{clip.get_name()} does not return to neutral")
@@ -81,7 +81,7 @@ def validate_clip(clip, skeleton, bones, duration, name):
             "tracks": tracks, "maxTrackRotationDegrees": round(max_rotation, 3)}
 
 
-def import_cast(directory, name):
+def import_cast(directory, name, replace_mesh=True):
     report = json.loads((directory / "motion-report.json").read_text(encoding="utf-8"))
     root = f"/Game/PipelineCandidates/{name}"
     stage = "TabletopMetal"
@@ -93,20 +93,24 @@ def import_cast(directory, name):
         if ASSETS.does_asset_exist(canonical_path) or not ASSETS.rename_loaded_asset(skeleton, canonical_path):
             raise RuntimeError(f"{name} could not move its skeleton to {canonical_path}")
     bounds = RECIPE["skeletal_bounds"](existing_body)
-    mesh_name = body_path.rsplit("/", 1)[1]
-    mesh_file = checked_source(directory / f"{mesh_name}.fbx", report["meshExportSha256"])
-    mesh = import_asset(mesh_file, body_path, IMPORT_OPTIONS("body", skeleton))
+    mesh = existing_body
+    if replace_mesh:
+        mesh_name = body_path.rsplit("/", 1)[1]
+        mesh_file = checked_source(directory / f"{mesh_name}.fbx", report["meshExportSha256"])
+        mesh = import_asset(mesh_file, body_path, IMPORT_OPTIONS("body", skeleton))
     if mesh.get_editor_property("skeleton") != skeleton or RECIPE["skeletal_bounds"](mesh) != bounds:
         raise RuntimeError(f"{name} import changed its skeleton asset or neutral bounds")
     bones = [str(bone) for bone in u.AnimPoseExtensions.get_bone_names(u.AnimPoseExtensions.get_reference_pose(skeleton))]
-    if set(bones) != set(report["bones"]):
+    expected_bones = report.get("unrealBones", report["bones"])
+    if set(bones) != set(expected_bones):
         raise RuntimeError(f"{name} imported unexpected bones: {bones}")
     body_material = RECIPE["required_asset"](RECIPE["material_path"](name, "P1"), u.MaterialInstanceConstant)
-    RECIPE["set_body_material"](mesh, body_material)
+    if replace_mesh:
+        RECIPE["set_body_material"](mesh, body_material)
     pedestal = RECIPE["required_asset"](base_path, u.StaticMesh)
     master = RECIPE["required_asset"](RECIPE["MASTER"], u.Material)
     materials = RECIPE["read_materials"](name, master, mesh, pedestal)
-    changes = [mesh, skeleton]
+    changes = [mesh, skeleton] if replace_mesh else []
     clips = {}
     for clip_name, check in report["clips"].items():
         asset_name = f"AM_{name}_{clip_name}"
@@ -126,18 +130,19 @@ def import_cast(directory, name):
             clips[clip_name]["contactSeconds"] = round(contacts[0], 5)
         ASSETS.set_metadata_tag(clip, "UM_SourceFbxSha256", check["sha256"])
         changes.append(clip)
-    ASSETS.set_metadata_tag(mesh, "UM_SourceFbxSha256", report["meshExportSha256"])
+    if replace_mesh:
+        ASSETS.set_metadata_tag(mesh, "UM_SourceFbxSha256", report["meshExportSha256"])
     return changes, {"mesh": mesh.get_path_name(), "skeleton": skeleton.get_path_name(), "bones": bones,
                      "bounds": bounds, "pedestal": pedestal.get_path_name(), "materials": materials, "clips": clips}
 
 
-def run(path, expected_project):
+def run(path, expected_project, keys=KEYS, keep_mesh=()):
     RECIPE["checked_project"](expected_project)
     changed = []
     figures = {}
     audio = {}
-    for name in KEYS:
-        assets, figures[name] = import_cast(path / name, name)
+    for name in keys:
+        assets, figures[name] = import_cast(path / name, name, name not in keep_mesh)
         changed.extend(assets)
     for item in json.loads((path / "audio/import-manifest.json").read_text(encoding="utf-8")):
         source = Path(item["src"])

@@ -1,5 +1,6 @@
 // SEL 3D hero showcases - see UmHeroShowcase.h.
 #include "UmHeroShowcase.h"
+#include "UmPortrait.h"
 
 #include "../S08TraceLog.h"
 #include "Animation/AnimSequenceBase.h"
@@ -54,7 +55,8 @@ FString FighterForSlug(FName Slug, const FString& Fallback) {
   const FString Want = Slug.ToString().ToLower();
   if (!Want.IsEmpty()) {
     for (const S08HeroesV2::FHeroSpec& Spec : S08HeroesV2::Specs()) {
-      if (Spec.FighterName.ToLower().Replace(TEXT(" "), TEXT("-")) == Want) return Spec.FighterName;
+      if (UmPortrait::SlugOf(Spec.FighterName) == Want ||
+          (!Spec.GameplayAlias.IsEmpty() && UmPortrait::SlugOf(Spec.GameplayAlias) == Want)) return Spec.FighterName;
     }
   }
   return Fallback;

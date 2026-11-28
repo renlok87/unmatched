@@ -446,10 +446,19 @@ export interface GameStateMetadata {
  */
 export interface PendingEffect {
   readonly id: string;
+  readonly jekyllFighterId?: string;
+  readonly yennengaDamage?: import('../engine/yennenga').YennengaDamage;
+  readonly damageArcherId?: string;
+  readonly declineChoice?: PendingEffect;
+  readonly reviveAsAttacker?: boolean;
   readonly declineDraw?: { readonly playerId: string; readonly count: number };
   readonly declineFogPlayerId?: string;
   readonly damagePerAdjacentAlly?: string;
   readonly discardForValue?: boolean;
+  readonly discardValuePerCard?: number;
+  readonly damagePassed?: number;
+  readonly damageAdjacentAfterPlace?: number;
+  readonly deckRemainderToBottom?: boolean;
   readonly selectableCardIds?: readonly string[];
   readonly fogChoice?: import('../engine/invisible-man').FogChoice;
   readonly allowedCells?: readonly Position[];
