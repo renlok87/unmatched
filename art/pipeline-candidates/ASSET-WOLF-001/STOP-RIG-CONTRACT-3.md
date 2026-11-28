@@ -18,7 +18,7 @@ UM_HUMANOID_17_v2 описывает две опорные ноги. Волку 
 
 Проверка отчёта для нейтрального Idle принимает четыре метки `fore.L`, `fore.R`, `hind.L`, `hind.R`. Каждая точка должна лежать над плоской частью подставки внутри фаски, в пределах 0,35 UU от верхней плоскости. При чтении меша после импорта проверяется и ближайшая вершина. Между точками требуется больше 0,70 UU, чтобы две лапы не могли совпасть с одной импортированной вершиной. Проверяются порядок передней и задней пар и площадь опор. Производственный импорт потребует FBX с этими метками. Для деформации потребуется проверка четырёх цепей в `rig_rules.py`, сборке H2 и `clip_contact_check.py`. [Импорт нейтральных отливок](../../../tools/art/tabletop_metal/import_source_cast_batch_ue.py) · [Тесты отчёта](../../../tools/tripo-pipeline/tests/test_tabletop_cast_contacts.py) · [Проверка опор в клипах](../../../tools/tripo-pipeline/anim/clip_contact_check.py).
 
-## Вход для будущей стадии 1a
+## Вход и итог стадии 1a
 
 > Original natural woodland wolf cast as a satin-silver tabletop miniature. Strict orthographic front view and one solid matte background. Show the full muzzle, both upright ears and complete low round pedestal viewed edge-on. Four stout paws are planted on the same plane in a neutral square stance. Leave a clean gap between the front legs. Use a horizontal back, broad blunt fur planes and a low tail that stays within the pedestal when seen from the side. No costume, markings, ornaments or text. Centre the sculpture horizontally, place the pedestal bottom at 93% of the image height and keep at least 4% clear above the ears.
 
