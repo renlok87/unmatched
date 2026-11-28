@@ -1,0 +1,1024 @@
+{
+  "ao_distance_m": 0.044,
+  "checks": {
+    "cage_miss_share": {
+      "expected": "<= 0.01 per part",
+      "measured": {
+        "tripo_part_0": 0.001701,
+        "tripo_part_1": 0.000512,
+        "tripo_part_10": 0.000385,
+        "tripo_part_11": 0.006537,
+        "tripo_part_12": 0.001703,
+        "tripo_part_13": 0.000692,
+        "tripo_part_14": 0.000392,
+        "tripo_part_15": 0.000309,
+        "tripo_part_2": 0.001366,
+        "tripo_part_3": 0.000182,
+        "tripo_part_4": 0.001323,
+        "tripo_part_5": 0.001106,
+        "tripo_part_6": 0.000615,
+        "tripo_part_7": 0.000865,
+        "tripo_part_8": 0.000509,
+        "tripo_part_9": 0.00047
+      },
+      "note": "non-cap UV texels whose cage ray found no high-poly (filled by dilation from neighbours); cap texels (parts.<part>.HIT.cap_texels) are filled from their rim by the textures stage",
+      "passed": true
+    },
+    "texels_outside_own_islands_share": {
+      "expected": "<= 0.1 % of the part's baked texels",
+      "measured": {
+        "tripo_part_0": 40,
+        "tripo_part_1": 19,
+        "tripo_part_10": 6,
+        "tripo_part_11": 3,
+        "tripo_part_12": 9,
+        "tripo_part_13": 4,
+        "tripo_part_14": 0,
+        "tripo_part_15": 0,
+        "tripo_part_2": 22,
+        "tripo_part_3": 20,
+        "tripo_part_4": 7,
+        "tripo_part_5": 12,
+        "tripo_part_6": 23,
+        "tripo_part_7": 6,
+        "tripo_part_8": 4,
+        "tripo_part_9": 9
+      },
+      "note": "edge texels Cycles covered but the UV raster (pixel centres) did not; dropped from the composite, refilled by the textures stage dilation",
+      "passed": true
+    }
+  },
+  "device": "GPU:OPTIX:NVIDIA GeForce RTX 4090",
+  "normal": {
+    "includes_tripo_normal_map": true,
+    "space": "TANGENT",
+    "swizzle": "POS_X POS_Y POS_Z (OpenGL)"
+  },
+  "note": "per-part bakes, margin 0; high-poly = the textured Tripo twin (identical geometry, prepare stage)",
+  "parts": {
+    "tripo_part_0": {
+      "AO": {
+        "baked_texels": 2483769,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 40
+      },
+      "BC": {
+        "baked_texels": 2483769,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 40
+      },
+      "HIT": {
+        "baked_texels": 2483769,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 2483769,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001701,
+        "outside_own_islands": 40,
+        "uv_texels": 2488000
+      },
+      "NORMAL": {
+        "baked_texels": 2483769,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 40
+      },
+      "RM": {
+        "baked_texels": 2483769,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 40
+      }
+    },
+    "tripo_part_1": {
+      "AO": {
+        "baked_texels": 1029888,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "BC": {
+        "baked_texels": 1029888,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "HIT": {
+        "baked_texels": 1029888,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 1029888,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000512,
+        "outside_own_islands": 19,
+        "uv_texels": 1030416
+      },
+      "NORMAL": {
+        "baked_texels": 1029888,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "RM": {
+        "baked_texels": 1029888,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      }
+    },
+    "tripo_part_10": {
+      "AO": {
+        "baked_texels": 259758,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "BC": {
+        "baked_texels": 259758,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "HIT": {
+        "baked_texels": 259758,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 259758,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000385,
+        "outside_own_islands": 6,
+        "uv_texels": 259858
+      },
+      "NORMAL": {
+        "baked_texels": 259758,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "RM": {
+        "baked_texels": 259758,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      }
+    },
+    "tripo_part_11": {
+      "AO": {
+        "baked_texels": 99854,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "BC": {
+        "baked_texels": 99854,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "HIT": {
+        "baked_texels": 99854,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 99854,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.006537,
+        "outside_own_islands": 3,
+        "uv_texels": 100511
+      },
+      "NORMAL": {
+        "baked_texels": 99854,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "RM": {
+        "baked_texels": 99854,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      }
+    },
+    "tripo_part_12": {
+      "AO": {
+        "baked_texels": 297799,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "BC": {
+        "baked_texels": 297799,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "HIT": {
+        "baked_texels": 297799,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 297799,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001703,
+        "outside_own_islands": 9,
+        "uv_texels": 298307
+      },
+      "NORMAL": {
+        "baked_texels": 297799,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "RM": {
+        "baked_texels": 297799,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      }
+    },
+    "tripo_part_13": {
+      "AO": {
+        "baked_texels": 108338,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "BC": {
+        "baked_texels": 108338,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "HIT": {
+        "baked_texels": 108338,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 108338,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000692,
+        "outside_own_islands": 4,
+        "uv_texels": 108413
+      },
+      "NORMAL": {
+        "baked_texels": 108338,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "RM": {
+        "baked_texels": 108338,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      }
+    },
+    "tripo_part_14": {
+      "AO": {
+        "baked_texels": 30575,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "BC": {
+        "baked_texels": 30575,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "HIT": {
+        "baked_texels": 30575,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 30575,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000392,
+        "outside_own_islands": 0,
+        "uv_texels": 30587
+      },
+      "NORMAL": {
+        "baked_texels": 30575,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "RM": {
+        "baked_texels": 30575,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      }
+    },
+    "tripo_part_15": {
+      "AO": {
+        "baked_texels": 16164,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "BC": {
+        "baked_texels": 16164,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "HIT": {
+        "baked_texels": 16164,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 16164,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000309,
+        "outside_own_islands": 0,
+        "uv_texels": 16169
+      },
+      "NORMAL": {
+        "baked_texels": 16164,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      },
+      "RM": {
+        "baked_texels": 16164,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 0
+      }
+    },
+    "tripo_part_2": {
+      "AO": {
+        "baked_texels": 855890,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 22
+      },
+      "BC": {
+        "baked_texels": 855890,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 22
+      },
+      "HIT": {
+        "baked_texels": 855890,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 855890,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001366,
+        "outside_own_islands": 22,
+        "uv_texels": 857061
+      },
+      "NORMAL": {
+        "baked_texels": 855890,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 22
+      },
+      "RM": {
+        "baked_texels": 855890,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 22
+      }
+    },
+    "tripo_part_3": {
+      "AO": {
+        "baked_texels": 971242,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 20
+      },
+      "BC": {
+        "baked_texels": 971242,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 20
+      },
+      "HIT": {
+        "baked_texels": 971242,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 971242,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000182,
+        "outside_own_islands": 20,
+        "uv_texels": 971419
+      },
+      "NORMAL": {
+        "baked_texels": 971242,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 20
+      },
+      "RM": {
+        "baked_texels": 971242,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 20
+      }
+    },
+    "tripo_part_4": {
+      "AO": {
+        "baked_texels": 326782,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "BC": {
+        "baked_texels": 326782,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "HIT": {
+        "baked_texels": 326782,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 326782,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001323,
+        "outside_own_islands": 7,
+        "uv_texels": 327215
+      },
+      "NORMAL": {
+        "baked_texels": 326782,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "RM": {
+        "baked_texels": 326782,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      }
+    },
+    "tripo_part_5": {
+      "AO": {
+        "baked_texels": 324165,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "BC": {
+        "baked_texels": 324165,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "HIT": {
+        "baked_texels": 324165,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 324165,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001106,
+        "outside_own_islands": 12,
+        "uv_texels": 324524
+      },
+      "NORMAL": {
+        "baked_texels": 324165,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "RM": {
+        "baked_texels": 324165,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      }
+    },
+    "tripo_part_6": {
+      "AO": {
+        "baked_texels": 845180,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "BC": {
+        "baked_texels": 845180,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "HIT": {
+        "baked_texels": 845180,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 845180,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000615,
+        "outside_own_islands": 23,
+        "uv_texels": 845700
+      },
+      "NORMAL": {
+        "baked_texels": 845180,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "RM": {
+        "baked_texels": 845180,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      }
+    },
+    "tripo_part_7": {
+      "AO": {
+        "baked_texels": 161707,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "BC": {
+        "baked_texels": 161707,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "HIT": {
+        "baked_texels": 161707,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 161707,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000865,
+        "outside_own_islands": 6,
+        "uv_texels": 161847
+      },
+      "NORMAL": {
+        "baked_texels": 161707,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      },
+      "RM": {
+        "baked_texels": 161707,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 6
+      }
+    },
+    "tripo_part_8": {
+      "AO": {
+        "baked_texels": 172705,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "BC": {
+        "baked_texels": 172705,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "HIT": {
+        "baked_texels": 172705,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 172705,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000509,
+        "outside_own_islands": 4,
+        "uv_texels": 172793
+      },
+      "NORMAL": {
+        "baked_texels": 172705,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      },
+      "RM": {
+        "baked_texels": 172705,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 4
+      }
+    },
+    "tripo_part_9": {
+      "AO": {
+        "baked_texels": 300143,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "BC": {
+        "baked_texels": 300143,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "HIT": {
+        "baked_texels": 300143,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 300143,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.00047,
+        "outside_own_islands": 9,
+        "uv_texels": 300284
+      },
+      "NORMAL": {
+        "baked_texels": 300143,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      },
+      "RM": {
+        "baked_texels": 300143,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 9
+      }
+    }
+  },
+  "passed": true,
+  "passes": [
+    "NORMAL",
+    "AO",
+    "BC",
+    "RM",
+    "HIT"
+  ],
+  "resolution": 4096,
+  "samples": {
+    "AO": 128,
+    "BC": 1,
+    "HIT": 1,
+    "NORMAL": 1,
+    "RM": 1
+  },
+  "source_images": {
+    "tripo_part_0": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_0_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_0_normal.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_0_rm.png",
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "tripo_part_1": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_1_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_1_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_1_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_10": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_10_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_10_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_10_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_11": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_11_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_11_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_11_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_12": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_12_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_12_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_12_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_13": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_13_basecolor.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_13_normal.jpg",
+        [
+          128,
+          128
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_13_rm.png",
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "tripo_part_14": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_14_basecolor.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_14_normal.jpg",
+        [
+          128,
+          128
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_14_rm.png",
+        [
+          128,
+          128
+        ]
+      ]
+    },
+    "tripo_part_15": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_15_basecolor.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_15_normal.jpg",
+        [
+          64,
+          64
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_15_rm.png",
+        [
+          64,
+          64
+        ]
+      ]
+    },
+    "tripo_part_2": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_2_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_2_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_2_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_3": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_3_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_3_normal.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_3_rm.png",
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "tripo_part_4": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_4_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_4_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_4_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_5": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_5_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_5_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_5_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_6": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_6_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_6_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_6_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_7": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_7_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_7_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_7_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_8": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_8_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_8_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_8_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_9": {
+      "BC": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_9_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_9_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "loki-h2-tripo-a2bc0b7d-tex8k-pbr_tripo_part_9_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    }
+  },
+  "stage": "bake",
+  "status": "измерено"
+}

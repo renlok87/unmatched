@@ -1,0 +1,1560 @@
+{
+  "cap_area_cm2": 0.0,
+  "cap_triangles": 0,
+  "caps": [],
+  "checks": {
+    "all_cap_loops_found_and_built": {
+      "expected": "no problems",
+      "measured": "all",
+      "passed": true
+    },
+    "caps_hidden_at_rest": {
+      "expected": "front-facing cap pixels that hide a real front face at rest: <= 0.0001 of the figure pixels and no 8-connected blob > 9 px (17 views, 1.0 mm pitch; a back-facing cap pixel is culled in UE)",
+      "measured": {
+        "covers_front_px": 0,
+        "figure_px": 1215585,
+        "largest_blob_px": 0,
+        "per_cap": {}
+      },
+      "passed": true
+    },
+    "caps_not_seen_only_from_behind": {
+      "expected": "no contact cap with > 100 px seen from behind at rest and front pixels < 0.1 of them (UE culls the back face: the gap stays open; drop the cap, close the loop by rig.junctions or rig.cloth_shell)",
+      "measured": {
+        "per_cap_backside_front_px": {},
+        "seen_only_from_behind": "none"
+      },
+      "passed": true
+    },
+    "no_degenerate_or_inverted_cap_triangles": {
+      "expected": "[0 degenerate, area share of cap triangles facing away from the cap normal <= 0.02]",
+      "measured": {},
+      "note": "triangles along rim zig-zags / local folds of the decimated Tripo loop (1-3 mm) may face away",
+      "passed": true
+    }
+  },
+  "contact_caps": 0,
+  "loops_after": {
+    "tripo_part_0": [
+      {
+        "centre_cm": [
+          1.35,
+          -0.51,
+          35.43
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_11",
+            0.16
+          ],
+          [
+            "tripo_part_7",
+            24.14
+          ]
+        ],
+        "perimeter_cm": 67.63
+      },
+      {
+        "centre_cm": [
+          0.36,
+          0.67,
+          23.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.06
+          ],
+          [
+            "tripo_part_6",
+            98.32
+          ]
+        ],
+        "perimeter_cm": 40.36
+      },
+      {
+        "centre_cm": [
+          -0.51,
+          0.85,
+          42.35
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.1
+          ],
+          [
+            "tripo_part_2",
+            31.75
+          ]
+        ],
+        "perimeter_cm": 28.43
+      }
+    ],
+    "tripo_part_1": [
+      {
+        "centre_cm": [
+          0.33,
+          0.66,
+          23.85
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.09
+          ],
+          [
+            "tripo_part_6",
+            98.34
+          ]
+        ],
+        "perimeter_cm": 42.13
+      },
+      {
+        "centre_cm": [
+          -4.26,
+          1.73,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            43.81
+          ]
+        ],
+        "perimeter_cm": 12.24
+      },
+      {
+        "centre_cm": [
+          4.29,
+          1.79,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            0.07
+          ],
+          [
+            "tripo_part_5",
+            67.8
+          ]
+        ],
+        "perimeter_cm": 11.13
+      }
+    ],
+    "tripo_part_10": [
+      {
+        "centre_cm": [
+          2.28,
+          -8.07,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_13",
+            0.01
+          ],
+          [
+            "tripo_part_7",
+            32.38
+          ]
+        ],
+        "perimeter_cm": 14.61
+      },
+      {
+        "centre_cm": [
+          4.01,
+          -5.34,
+          35.06
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_7",
+            0.03
+          ],
+          [
+            "tripo_part_13",
+            15.64
+          ]
+        ],
+        "perimeter_cm": 5.76
+      }
+    ],
+    "tripo_part_11": [
+      {
+        "centre_cm": [
+          -0.16,
+          -0.83,
+          34.86
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.14
+          ],
+          [
+            "tripo_part_7",
+            42.66
+          ]
+        ],
+        "perimeter_cm": 53.51
+      }
+    ],
+    "tripo_part_12": [
+      {
+        "centre_cm": [
+          -1.71,
+          1.0,
+          42.21
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.16
+          ],
+          [
+            "tripo_part_8",
+            23.36
+          ]
+        ],
+        "perimeter_cm": 44.05
+      },
+      {
+        "centre_cm": [
+          -0.02,
+          0.18,
+          46.19
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_2",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            18.55
+          ]
+        ],
+        "perimeter_cm": 16.9
+      }
+    ],
+    "tripo_part_13": [
+      {
+        "centre_cm": [
+          2.25,
+          -8.09,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_10",
+            0.01
+          ],
+          [
+            "tripo_part_7",
+            32.44
+          ]
+        ],
+        "perimeter_cm": 14.59
+      }
+    ],
+    "tripo_part_14": [
+      {
+        "centre_cm": [
+          5.9,
+          -0.08,
+          37.81
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.12
+          ],
+          [
+            "tripo_part_7",
+            11.5
+          ]
+        ],
+        "perimeter_cm": 16.64
+      }
+    ],
+    "tripo_part_15": [
+      {
+        "centre_cm": [
+          4.05,
+          1.75,
+          35.46
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            2.46
+          ],
+          [
+            "tripo_part_7",
+            6.45
+          ]
+        ],
+        "perimeter_cm": 12.51
+      }
+    ],
+    "tripo_part_2": [
+      {
+        "centre_cm": [
+          0.03,
+          0.13,
+          46.14
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            17.34
+          ]
+        ],
+        "perimeter_cm": 17.08
+      }
+    ],
+    "tripo_part_3": [
+      {
+        "centre_cm": [
+          -7.1,
+          -2.75,
+          4.74
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            10.32
+          ],
+          [
+            "tripo_part_1",
+            93.81
+          ]
+        ],
+        "perimeter_cm": 17.36
+      },
+      {
+        "centre_cm": [
+          7.01,
+          -2.74,
+          4.76
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            10.12
+          ],
+          [
+            "tripo_part_1",
+            91.29
+          ]
+        ],
+        "perimeter_cm": 17.2
+      },
+      {
+        "centre_cm": [
+          -6.03,
+          2.74,
+          4.83
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            12.0
+          ],
+          [
+            "tripo_part_1",
+            81.76
+          ]
+        ],
+        "perimeter_cm": 12.93
+      },
+      {
+        "centre_cm": [
+          5.93,
+          2.63,
+          4.83
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            11.24
+          ],
+          [
+            "tripo_part_1",
+            80.81
+          ]
+        ],
+        "perimeter_cm": 12.81
+      }
+    ],
+    "tripo_part_4": [
+      {
+        "centre_cm": [
+          5.22,
+          -1.95,
+          4.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.65
+          ],
+          [
+            "tripo_part_1",
+            83.85
+          ]
+        ],
+        "perimeter_cm": 11.96
+      },
+      {
+        "centre_cm": [
+          4.32,
+          1.84,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.06
+          ],
+          [
+            "tripo_part_5",
+            68.11
+          ]
+        ],
+        "perimeter_cm": 11.1
+      },
+      {
+        "centre_cm": [
+          4.49,
+          1.93,
+          4.93
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.57
+          ],
+          [
+            "tripo_part_5",
+            76.37
+          ]
+        ],
+        "perimeter_cm": 8.78
+      }
+    ],
+    "tripo_part_5": [
+      {
+        "centre_cm": [
+          -5.32,
+          -2.0,
+          4.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.58
+          ],
+          [
+            "tripo_part_1",
+            85.41
+          ]
+        ],
+        "perimeter_cm": 12.29
+      },
+      {
+        "centre_cm": [
+          -4.24,
+          1.76,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.05
+          ],
+          [
+            "tripo_part_0",
+            43.79
+          ]
+        ],
+        "perimeter_cm": 12.21
+      },
+      {
+        "centre_cm": [
+          -4.48,
+          2.1,
+          4.93
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.82
+          ],
+          [
+            "tripo_part_4",
+            78.18
+          ]
+        ],
+        "perimeter_cm": 9.16
+      }
+    ],
+    "tripo_part_6": [
+      {
+        "centre_cm": [
+          -8.14,
+          -1.73,
+          27.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_9",
+            0.03
+          ],
+          [
+            "tripo_part_0",
+            27.45
+          ]
+        ],
+        "perimeter_cm": 18.05
+      },
+      {
+        "centre_cm": [
+          -6.51,
+          0.69,
+          36.14
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_8",
+            0.02
+          ],
+          [
+            "tripo_part_0",
+            25.93
+          ]
+        ],
+        "perimeter_cm": 9.77
+      }
+    ],
+    "tripo_part_7": [
+      {
+        "centre_cm": [
+          5.05,
+          0.0,
+          35.99
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            2.03
+          ],
+          [
+            "tripo_part_11",
+            12.01
+          ]
+        ],
+        "perimeter_cm": 20.7
+      },
+      {
+        "centre_cm": [
+          3.97,
+          -5.31,
+          35.01
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_10",
+            0.02
+          ],
+          [
+            "tripo_part_13",
+            15.71
+          ]
+        ],
+        "perimeter_cm": 5.7
+      }
+    ],
+    "tripo_part_8": [
+      {
+        "centre_cm": [
+          -4.55,
+          1.24,
+          41.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.05
+          ],
+          [
+            "tripo_part_0",
+            18.21
+          ]
+        ],
+        "perimeter_cm": 18.25
+      },
+      {
+        "centre_cm": [
+          -6.52,
+          0.7,
+          36.13
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_6",
+            0.02
+          ],
+          [
+            "tripo_part_0",
+            25.77
+          ]
+        ],
+        "perimeter_cm": 9.79
+      }
+    ],
+    "tripo_part_9": [
+      {
+        "centre_cm": [
+          -8.12,
+          -1.72,
+          27.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_6",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            27.28
+          ]
+        ],
+        "perimeter_cm": 18.2
+      }
+    ]
+  },
+  "loops_before": {
+    "tripo_part_0": [
+      {
+        "centre_cm": [
+          1.35,
+          -0.51,
+          35.43
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_11",
+            0.16
+          ],
+          [
+            "tripo_part_7",
+            24.14
+          ]
+        ],
+        "perimeter_cm": 67.63
+      },
+      {
+        "centre_cm": [
+          0.36,
+          0.67,
+          23.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.06
+          ],
+          [
+            "tripo_part_6",
+            98.32
+          ]
+        ],
+        "perimeter_cm": 40.36
+      },
+      {
+        "centre_cm": [
+          -0.51,
+          0.85,
+          42.35
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.1
+          ],
+          [
+            "tripo_part_2",
+            31.75
+          ]
+        ],
+        "perimeter_cm": 28.43
+      }
+    ],
+    "tripo_part_1": [
+      {
+        "centre_cm": [
+          0.33,
+          0.66,
+          23.85
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.09
+          ],
+          [
+            "tripo_part_6",
+            98.34
+          ]
+        ],
+        "perimeter_cm": 42.13
+      },
+      {
+        "centre_cm": [
+          -4.26,
+          1.73,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            43.81
+          ]
+        ],
+        "perimeter_cm": 12.24
+      },
+      {
+        "centre_cm": [
+          4.29,
+          1.79,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            0.07
+          ],
+          [
+            "tripo_part_5",
+            67.8
+          ]
+        ],
+        "perimeter_cm": 11.13
+      }
+    ],
+    "tripo_part_10": [
+      {
+        "centre_cm": [
+          2.28,
+          -8.07,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_13",
+            0.01
+          ],
+          [
+            "tripo_part_7",
+            32.38
+          ]
+        ],
+        "perimeter_cm": 14.61
+      },
+      {
+        "centre_cm": [
+          4.01,
+          -5.34,
+          35.06
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_7",
+            0.03
+          ],
+          [
+            "tripo_part_13",
+            15.64
+          ]
+        ],
+        "perimeter_cm": 5.76
+      }
+    ],
+    "tripo_part_11": [
+      {
+        "centre_cm": [
+          -0.16,
+          -0.83,
+          34.86
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.14
+          ],
+          [
+            "tripo_part_7",
+            42.66
+          ]
+        ],
+        "perimeter_cm": 53.51
+      }
+    ],
+    "tripo_part_12": [
+      {
+        "centre_cm": [
+          -1.71,
+          1.0,
+          42.21
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.16
+          ],
+          [
+            "tripo_part_8",
+            23.36
+          ]
+        ],
+        "perimeter_cm": 44.05
+      },
+      {
+        "centre_cm": [
+          -0.02,
+          0.18,
+          46.19
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_2",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            18.55
+          ]
+        ],
+        "perimeter_cm": 16.9
+      }
+    ],
+    "tripo_part_13": [
+      {
+        "centre_cm": [
+          2.25,
+          -8.09,
+          34.3
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_10",
+            0.01
+          ],
+          [
+            "tripo_part_7",
+            32.44
+          ]
+        ],
+        "perimeter_cm": 14.59
+      }
+    ],
+    "tripo_part_14": [
+      {
+        "centre_cm": [
+          5.9,
+          -0.08,
+          37.81
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            0.12
+          ],
+          [
+            "tripo_part_7",
+            11.5
+          ]
+        ],
+        "perimeter_cm": 16.64
+      }
+    ],
+    "tripo_part_15": [
+      {
+        "centre_cm": [
+          4.05,
+          1.75,
+          35.46
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            2.46
+          ],
+          [
+            "tripo_part_7",
+            6.45
+          ]
+        ],
+        "perimeter_cm": 12.51
+      }
+    ],
+    "tripo_part_2": [
+      {
+        "centre_cm": [
+          0.03,
+          0.13,
+          46.14
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            17.34
+          ]
+        ],
+        "perimeter_cm": 17.08
+      }
+    ],
+    "tripo_part_3": [
+      {
+        "centre_cm": [
+          -7.1,
+          -2.75,
+          4.74
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            10.32
+          ],
+          [
+            "tripo_part_1",
+            93.81
+          ]
+        ],
+        "perimeter_cm": 17.36
+      },
+      {
+        "centre_cm": [
+          7.01,
+          -2.74,
+          4.76
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            10.12
+          ],
+          [
+            "tripo_part_1",
+            91.29
+          ]
+        ],
+        "perimeter_cm": 17.2
+      },
+      {
+        "centre_cm": [
+          -6.03,
+          2.74,
+          4.83
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_5",
+            12.0
+          ],
+          [
+            "tripo_part_1",
+            81.76
+          ]
+        ],
+        "perimeter_cm": 12.93
+      },
+      {
+        "centre_cm": [
+          5.93,
+          2.63,
+          4.83
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_4",
+            11.24
+          ],
+          [
+            "tripo_part_1",
+            80.81
+          ]
+        ],
+        "perimeter_cm": 12.81
+      }
+    ],
+    "tripo_part_4": [
+      {
+        "centre_cm": [
+          5.22,
+          -1.95,
+          4.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.65
+          ],
+          [
+            "tripo_part_1",
+            83.85
+          ]
+        ],
+        "perimeter_cm": 11.96
+      },
+      {
+        "centre_cm": [
+          4.32,
+          1.84,
+          12.88
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.06
+          ],
+          [
+            "tripo_part_5",
+            68.11
+          ]
+        ],
+        "perimeter_cm": 11.1
+      },
+      {
+        "centre_cm": [
+          4.49,
+          1.93,
+          4.93
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.57
+          ],
+          [
+            "tripo_part_5",
+            76.37
+          ]
+        ],
+        "perimeter_cm": 8.78
+      }
+    ],
+    "tripo_part_5": [
+      {
+        "centre_cm": [
+          -5.32,
+          -2.0,
+          4.9
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.58
+          ],
+          [
+            "tripo_part_1",
+            85.41
+          ]
+        ],
+        "perimeter_cm": 12.29
+      },
+      {
+        "centre_cm": [
+          -4.24,
+          1.76,
+          12.94
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_1",
+            0.05
+          ],
+          [
+            "tripo_part_0",
+            43.79
+          ]
+        ],
+        "perimeter_cm": 12.21
+      },
+      {
+        "centre_cm": [
+          -4.48,
+          2.1,
+          4.93
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_3",
+            1.82
+          ],
+          [
+            "tripo_part_4",
+            78.18
+          ]
+        ],
+        "perimeter_cm": 9.16
+      }
+    ],
+    "tripo_part_6": [
+      {
+        "centre_cm": [
+          -8.14,
+          -1.73,
+          27.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_9",
+            0.03
+          ],
+          [
+            "tripo_part_0",
+            27.45
+          ]
+        ],
+        "perimeter_cm": 18.05
+      },
+      {
+        "centre_cm": [
+          -6.51,
+          0.69,
+          36.14
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_8",
+            0.02
+          ],
+          [
+            "tripo_part_0",
+            25.93
+          ]
+        ],
+        "perimeter_cm": 9.77
+      }
+    ],
+    "tripo_part_7": [
+      {
+        "centre_cm": [
+          5.05,
+          0.0,
+          35.99
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_0",
+            2.03
+          ],
+          [
+            "tripo_part_11",
+            12.01
+          ]
+        ],
+        "perimeter_cm": 20.7
+      },
+      {
+        "centre_cm": [
+          3.97,
+          -5.31,
+          35.01
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_10",
+            0.02
+          ],
+          [
+            "tripo_part_13",
+            15.71
+          ]
+        ],
+        "perimeter_cm": 5.7
+      }
+    ],
+    "tripo_part_8": [
+      {
+        "centre_cm": [
+          -4.55,
+          1.24,
+          41.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_12",
+            0.05
+          ],
+          [
+            "tripo_part_0",
+            18.21
+          ]
+        ],
+        "perimeter_cm": 18.25
+      },
+      {
+        "centre_cm": [
+          -6.52,
+          0.7,
+          36.13
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_6",
+            0.02
+          ],
+          [
+            "tripo_part_0",
+            25.77
+          ]
+        ],
+        "perimeter_cm": 9.79
+      }
+    ],
+    "tripo_part_9": [
+      {
+        "centre_cm": [
+          -8.12,
+          -1.72,
+          27.02
+        ],
+        "closed_by_cap": null,
+        "nearest": [
+          [
+            "tripo_part_6",
+            0.04
+          ],
+          [
+            "tripo_part_0",
+            27.28
+          ]
+        ],
+        "perimeter_cm": 18.2
+      }
+    ]
+  },
+  "note": "loops_* = rim loops (perimeter >= inventory_min_perimeter_cm) of every part, nearest other part by median distance; closed_by_cap = the cap that closes the loop (cap boundaries are not rim loops); open loops left are judged in poses by the seams stage",
+  "open_loops_after": {
+    "closed_by_caps": 0,
+    "count": 32,
+    "count_before": 32
+  },
+  "passed": true,
+  "rest_visibility": {
+    "per_cap": {},
+    "per_view": {
+      "back": {
+        "backface_px_without_with_caps": [
+          49,
+          49
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "back_hi": {
+        "backface_px_without_with_caps": [
+          1914,
+          1914
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "back_l": {
+        "backface_px_without_with_caps": [
+          44,
+          44
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "back_lo": {
+        "backface_px_without_with_caps": [
+          5,
+          5
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "back_r": {
+        "backface_px_without_with_caps": [
+          58,
+          58
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "front": {
+        "backface_px_without_with_caps": [
+          77,
+          77
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "front_hi": {
+        "backface_px_without_with_caps": [
+          1781,
+          1781
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "front_l": {
+        "backface_px_without_with_caps": [
+          88,
+          88
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "front_lo": {
+        "backface_px_without_with_caps": [
+          9,
+          9
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "front_r": {
+        "backface_px_without_with_caps": [
+          44,
+          44
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "k2": {
+        "backface_px_without_with_caps": [
+          2559,
+          2559
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "left": {
+        "backface_px_without_with_caps": [
+          44,
+          44
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "left_hi": {
+        "backface_px_without_with_caps": [
+          1405,
+          1405
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "left_lo": {
+        "backface_px_without_with_caps": [
+          13,
+          13
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "right": {
+        "backface_px_without_with_caps": [
+          26,
+          26
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "right_hi": {
+        "backface_px_without_with_caps": [
+          1414,
+          1414
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      },
+      "right_lo": {
+        "backface_px_without_with_caps": [
+          3,
+          3
+        ],
+        "cap_backside_px": 0,
+        "cap_px": 0,
+        "covers_front_blobs_top3": [],
+        "covers_front_px": 0
+      }
+    },
+    "pitch_m": 0.001,
+    "totals": {
+      "backface_px_with_caps": 9533,
+      "backface_px_without_caps": 9533,
+      "cap_backside_px": 0,
+      "cap_px": 0,
+      "covers_front_px": 0,
+      "figure_px": 1215585,
+      "fills_gap_px": 0,
+      "largest_covers_front_blob_px": 0
+    },
+    "views": [
+      "front",
+      "front_l",
+      "left",
+      "back_l",
+      "back",
+      "back_r",
+      "right",
+      "front_r",
+      "front_hi",
+      "left_hi",
+      "back_hi",
+      "right_hi",
+      "k2",
+      "front_lo",
+      "left_lo",
+      "back_lo",
+      "right_lo"
+    ]
+  },
+  "stage": "close",
+  "status": "измерено",
+  "tagged_retopo_caps": 0,
+  "triangles_by_mesh": {
+    "base": 1800,
+    "body": 35940,
+    "weapon": 1899
+  },
+  "triangles_by_part": {
+    "tripo_part_0": 6199,
+    "tripo_part_1": 4799,
+    "tripo_part_10": 1749,
+    "tripo_part_11": 1149,
+    "tripo_part_12": 2849,
+    "tripo_part_13": 900,
+    "tripo_part_14": 799,
+    "tripo_part_15": 450,
+    "tripo_part_2": 6050,
+    "tripo_part_3": 1800,
+    "tripo_part_4": 2299,
+    "tripo_part_5": 2300,
+    "tripo_part_6": 3297,
+    "tripo_part_7": 1550,
+    "tripo_part_8": 1550,
+    "tripo_part_9": 1899
+  },
+  "triangles_figure": 37839
+}

@@ -1,0 +1,871 @@
+{
+  "atlas_px": 4096,
+  "caps": {
+    "count": 0,
+    "note": "cap texels are filled by the textures stage from their rim (caps.npz), not baked",
+    "per_cap": [],
+    "rim_samples": 0,
+    "texel_priority": 0.7,
+    "texels_4k": 0
+  },
+  "checks": {
+    "island_gap_px_at_4k": {
+      "expected": ">= 8",
+      "measured": 8,
+      "note": "raster at pixel centres; None = no two islands closer than the BFS horizon",
+      "passed": true
+    },
+    "no_folded_uv_triangles": {
+      "expected": 0,
+      "measured": {
+        "tripo_part_0": 0,
+        "tripo_part_1": 0,
+        "tripo_part_10": 0,
+        "tripo_part_11": 0,
+        "tripo_part_12": 0,
+        "tripo_part_13": 0,
+        "tripo_part_14": 0,
+        "tripo_part_15": 0,
+        "tripo_part_2": 0,
+        "tripo_part_3": 0,
+        "tripo_part_4": 0,
+        "tripo_part_5": 0,
+        "tripo_part_6": 0,
+        "tripo_part_7": 0,
+        "tripo_part_8": 0,
+        "tripo_part_9": 0
+      },
+      "passed": true
+    },
+    "priority_face_denser_than_body": {
+      "expected": "face >= 1.5 x dress",
+      "measured": {
+        "dress": 52.067,
+        "face": 104.134,
+        "reference_part": "tripo_part_0"
+      },
+      "passed": true
+    },
+    "raster_overlap_px": {
+      "expected": "<= 0",
+      "measured": 0,
+      "note": "pixel centres strictly inside two or more UV triangles (any islands, any parts)",
+      "passed": true
+    },
+    "uv_inside_0_1": {
+      "expected": "[0, 1]",
+      "measured": [
+        [
+          0.0013,
+          0.0013
+        ],
+        [
+          0.997037,
+          0.992093
+        ]
+      ],
+      "passed": true
+    }
+  },
+  "coverage_share": 0.4943,
+  "footprints": {
+    "note": "BC/RM/AO of faces hidden at rest under the covering part, from the visible surface around them (footprints.npz); their normal map stays baked",
+    "per_contact": [],
+    "texels_4k": 0
+  },
+  "islands_total": 902,
+  "min_gap_px": 8,
+  "pack": {
+    "margin": 0.0013,
+    "margin_method": "FRACTION",
+    "rotate": "ANY",
+    "shape_method": "CONCAVE"
+  },
+  "parts": {
+    "tripo_part_0": {
+      "area_cm2": 917.801,
+      "caps": null,
+      "islands": 97,
+      "priority_factor_default": 1,
+      "raster_px": 2488000,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 2488126.6
+    },
+    "tripo_part_1": {
+      "area_cm2": 380.112,
+      "caps": null,
+      "islands": 41,
+      "priority_factor_default": 1,
+      "raster_px": 1030416,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 1030471.5
+    },
+    "tripo_part_10": {
+      "area_cm2": 31.304,
+      "caps": null,
+      "islands": 11,
+      "priority_factor_default": 1.75,
+      "raster_px": 259858,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 45.559,
+      "texel_density_px_per_cm_4k": 91.117,
+      "uv_area_px": 259895.6
+    },
+    "tripo_part_11": {
+      "area_cm2": 37.099,
+      "caps": null,
+      "islands": 98,
+      "priority_factor_default": 1,
+      "raster_px": 100511,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 100573.1
+    },
+    "tripo_part_12": {
+      "area_cm2": 110.036,
+      "caps": null,
+      "islands": 15,
+      "priority_factor_default": 1,
+      "raster_px": 298307,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 298303.6
+    },
+    "tripo_part_13": {
+      "area_cm2": 13.053,
+      "caps": null,
+      "islands": 58,
+      "priority_factor_default": 1.75,
+      "raster_px": 108413,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 45.559,
+      "texel_density_px_per_cm_4k": 91.117,
+      "uv_area_px": 108369.4
+    },
+    "tripo_part_14": {
+      "area_cm2": 11.282,
+      "caps": null,
+      "islands": 2,
+      "priority_factor_default": 1,
+      "raster_px": 30587,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 30585.2
+    },
+    "tripo_part_15": {
+      "area_cm2": 5.965,
+      "caps": null,
+      "islands": 1,
+      "priority_factor_default": 1,
+      "raster_px": 16169,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 16170.2
+    },
+    "tripo_part_2": {
+      "area_cm2": 212.93,
+      "caps": null,
+      "islands": 192,
+      "priority_factor_default": 1,
+      "raster_px": 857061,
+      "regions": [
+        "face"
+      ],
+      "texel_density_px_per_cm_2k": 31.721,
+      "texel_density_px_per_cm_4k": 63.442,
+      "uv_area_px": 857010.2
+    },
+    "tripo_part_3": {
+      "area_cm2": 1769.73,
+      "caps": null,
+      "islands": 244,
+      "priority_factor_default": 0.45,
+      "raster_px": 971419,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 11.715,
+      "texel_density_px_per_cm_4k": 23.43,
+      "uv_area_px": 971529.2
+    },
+    "tripo_part_4": {
+      "area_cm2": 120.673,
+      "caps": null,
+      "islands": 17,
+      "priority_factor_default": 1,
+      "raster_px": 327215,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 327139.3
+    },
+    "tripo_part_5": {
+      "area_cm2": 119.735,
+      "caps": null,
+      "islands": 37,
+      "priority_factor_default": 1,
+      "raster_px": 324524,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 324596.4
+    },
+    "tripo_part_6": {
+      "area_cm2": 101.871,
+      "caps": null,
+      "islands": 52,
+      "priority_factor_default": 1.75,
+      "raster_px": 845700,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 45.559,
+      "texel_density_px_per_cm_4k": 91.117,
+      "uv_area_px": 845769.3
+    },
+    "tripo_part_7": {
+      "area_cm2": 59.7,
+      "caps": null,
+      "islands": 19,
+      "priority_factor_default": 1,
+      "raster_px": 161847,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 161843.4
+    },
+    "tripo_part_8": {
+      "area_cm2": 63.748,
+      "caps": null,
+      "islands": 5,
+      "priority_factor_default": 1,
+      "raster_px": 172793,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 26.033,
+      "texel_density_px_per_cm_4k": 52.067,
+      "uv_area_px": 172819.9
+    },
+    "tripo_part_9": {
+      "area_cm2": 49.22,
+      "caps": null,
+      "islands": 13,
+      "priority_factor_default": 1.5,
+      "raster_px": 300284,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 39.05,
+      "texel_density_px_per_cm_4k": 78.1,
+      "uv_area_px": 300227.0
+    }
+  },
+  "passed": true,
+  "region_density_px_per_cm_4k": {
+    "face": 104.134
+  },
+  "stage": "uv",
+  "status": "измерено",
+  "unwrap": {
+    "charts": {
+      "tripo_part_0": {
+        "charts": 95,
+        "fallback_charts": 3,
+        "fallback_faces": 48,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 8,
+            "charts_unwrapped": 20,
+            "round": 0
+          },
+          {
+            "bad": 7,
+            "charts_unwrapped": 16,
+            "round": 1
+          },
+          {
+            "bad": 5,
+            "charts_unwrapped": 14,
+            "round": 2
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 10,
+            "round": 3
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 8,
+            "round": 4
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 5
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 1.4305,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_1": {
+        "charts": 37,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 8,
+            "charts_unwrapped": 22,
+            "round": 0
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 16,
+            "round": 1
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 8,
+            "round": 2
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 3
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 4
+          }
+        ],
+        "stretch_log_p95_max": 1.4881,
+        "stretch_log_p95_median": 0.2191
+      },
+      "tripo_part_10": {
+        "charts": 9,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 2,
+            "charts_unwrapped": 2,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 4
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 5
+          }
+        ],
+        "stretch_log_p95_max": 0.3649,
+        "stretch_log_p95_median": 0.1737
+      },
+      "tripo_part_11": {
+        "charts": 98,
+        "fallback_charts": 2,
+        "fallback_faces": 79,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 3,
+            "round": 0
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 2
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 3
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 6,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 8,
+            "round": 5
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.53,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_12": {
+        "charts": 14,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 7,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 3
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 4
+          }
+        ],
+        "stretch_log_p95_max": 0.4685,
+        "stretch_log_p95_median": 0.2062
+      },
+      "tripo_part_13": {
+        "charts": 58,
+        "fallback_charts": 1,
+        "fallback_faces": 50,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 1,
+            "charts_unwrapped": 1,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 2,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 2,
+            "round": 5
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.4683,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_14": {
+        "charts": 2,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 1,
+            "charts_unwrapped": 1,
+            "round": 0
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 1
+          }
+        ],
+        "stretch_log_p95_max": 0.1349,
+        "stretch_log_p95_median": 0.1067
+      },
+      "tripo_part_15": {
+        "charts": 1,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 0,
+            "charts_unwrapped": 1,
+            "round": 0
+          }
+        ],
+        "stretch_log_p95_max": 0.1302,
+        "stretch_log_p95_median": 0.1302
+      },
+      "tripo_part_2": {
+        "charts": 186,
+        "fallback_charts": 3,
+        "fallback_faces": 100,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 12,
+            "charts_unwrapped": 23,
+            "round": 0
+          },
+          {
+            "bad": 15,
+            "charts_unwrapped": 24,
+            "round": 1
+          },
+          {
+            "bad": 14,
+            "charts_unwrapped": 30,
+            "round": 2
+          },
+          {
+            "bad": 12,
+            "charts_unwrapped": 28,
+            "round": 3
+          },
+          {
+            "bad": 9,
+            "charts_unwrapped": 24,
+            "round": 4
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 18,
+            "round": 5
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 8,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 1.0823,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_3": {
+        "charts": 244,
+        "fallback_charts": 10,
+        "fallback_faces": 198,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 11,
+            "round": 0
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 6,
+            "charts_unwrapped": 8,
+            "round": 2
+          },
+          {
+            "bad": 10,
+            "charts_unwrapped": 12,
+            "round": 3
+          },
+          {
+            "bad": 12,
+            "charts_unwrapped": 20,
+            "round": 4
+          },
+          {
+            "bad": 10,
+            "charts_unwrapped": 24,
+            "round": 5
+          },
+          {
+            "bad": 10,
+            "charts_unwrapped": 20,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 1.842,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_4": {
+        "charts": 10,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 1,
+            "charts_unwrapped": 7,
+            "round": 0
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 2
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 3
+          }
+        ],
+        "stretch_log_p95_max": 0.4139,
+        "stretch_log_p95_median": 0.2461
+      },
+      "tripo_part_5": {
+        "charts": 36,
+        "fallback_charts": 1,
+        "fallback_faces": 20,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 2,
+            "charts_unwrapped": 7,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 1
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 4
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 5
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.436,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_6": {
+        "charts": 52,
+        "fallback_charts": 1,
+        "fallback_faces": 25,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 9,
+            "round": 0
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 8,
+            "round": 2
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 8,
+            "round": 3
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 5
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.4927,
+        "stretch_log_p95_median": 0.0338
+      },
+      "tripo_part_7": {
+        "charts": 19,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 5,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 4,
+            "round": 3
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 5
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.6656,
+        "stretch_log_p95_median": 0.2062
+      },
+      "tripo_part_8": {
+        "charts": 4,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 0,
+            "charts_unwrapped": 4,
+            "round": 0
+          }
+        ],
+        "stretch_log_p95_max": 0.2861,
+        "stretch_log_p95_median": 0.2394
+      },
+      "tripo_part_9": {
+        "charts": 11,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 3
+          }
+        ],
+        "stretch_log_p95_max": 0.3564,
+        "stretch_log_p95_median": 0.1981
+      }
+    },
+    "method": "voronoi charts + MINIMUM_STRETCH (fallback: one island per face)"
+  }
+}
