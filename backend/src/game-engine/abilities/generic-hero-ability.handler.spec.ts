@@ -1770,6 +1770,9 @@ describe('GenericHeroAbilityHandler', () => {
       const enemy = next.fighters.find((f) => f.id === 'enemy-fighter-1')!;
       expect(enemy.health).toBe(0);
       expect(enemy.isDefeated).toBe(true);
+      expect(next.metadata.lastEffect).toMatchObject({
+        kind: 'ZONE_LEAVE_DAMAGE', targets: [enemy.id], defeated: [enemy.id], damage: 1,
+      });
       // player2 без живых бойцов → isAlive false
       expect(next.players.find((p) => p.userId === 'player2')!.isAlive).toBe(false);
       // Hero defeat is terminal at the damage boundary.

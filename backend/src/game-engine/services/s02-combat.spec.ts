@@ -123,14 +123,15 @@ describe('S02 real executor regression harness (R-08…R-13)', () => {
   });
   it('Feint removes precommitted attack boost while retaining printed value and spent cards', async () => {
     const base = fixture(5, 2, [], [effect('boost-feint', Effect.CANCEL_EFFECTS, { timing: Timing.ON_REVEAL })]);
+    const spentBoost = card('spent-boost', 3);
     const input = { ...base,
-      discardPiles: { ...base.discardPiles, p1: [...base.discardPiles.p1, card('spent-boost', 3)] },
+      discardPiles: { ...base.discardPiles, p1: [...base.discardPiles.p1, spentBoost] },
       metadata: { ...base.metadata, combatInfo: { ...base.metadata.combatInfo!, attackValue: 8 } },
     };
     const { state, result } = await resolve('feint-boost', input);
     expect(hp(state)).toEqual([10, 7, 10]);
     expect(result.metadata?.combatSummary).toMatchObject({ finalAttack: 5, attackerCardCancelled: true });
-    expect(state.discardPiles).toEqual(input.discardPiles);
+    expect(state.discardPiles).toEqual({ ...input.discardPiles, p1: [spentBoost, ...base.discardPiles.p1] });
     expect(state.handZones).toEqual(input.handZones);
   });
   it('hero combat death ends duel despite living sidekick; cannot heal after death or act again', async () => {
