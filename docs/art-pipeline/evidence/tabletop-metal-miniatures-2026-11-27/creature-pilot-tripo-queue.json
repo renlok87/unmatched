@@ -62,7 +62,30 @@
           "report": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/reports/repair-readback.json",
           "orthos": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho-framing.json",
           "next_cycle": "r2",
-          "sheet_status": "in_progress"
+          "sheet_status": "automated_rework_required",
+          "sheet": "art/imagegen/concept-wolf-codex-r2/sheet-wolf.png",
+          "checks_report": "art/imagegen/concept-wolf-codex-r2/checks-report.json",
+          "checks": {
+            "PASS": 35,
+            "WARN": 1,
+            "FAIL": 1
+          },
+          "manifest": "art/imagegen/concept-wolf-codex-r2/manifest-sha256.json",
+          "score": null,
+          "review_final": null,
+          "blocking_issue": {
+            "check": "set.size",
+            "front": [
+              1055,
+              1491
+            ],
+            "other_views": [
+              1086,
+              1448
+            ],
+            "front_attempts_used": 3,
+            "front_attempts_remaining_across_runs": 1
+          }
         }
       }
     },

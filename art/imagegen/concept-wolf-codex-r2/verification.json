@@ -1,0 +1,57 @@
+{
+  "assetId": "ASSET-WOLF-001",
+  "stage": "1c",
+  "cycle": "r2",
+  "status": "automated_checks_require_rework",
+  "side_view": "left",
+  "design_front": {
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+    "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb",
+    "acceptance_final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json"
+  },
+  "draft": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/reports/repair-readback.json",
+  "tripoJobId": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+  "previous_sheet": {
+    "path": "art/imagegen/concept-wolf-codex/generation-records.json",
+    "sha256": "2785a4cecdc9c09089f2715abbdbc316fc4fc2a6bd8f9d2fd30bd093c50247ed"
+  },
+  "previous_review": {
+    "path": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+    "sha256": "ce0f693bcbc946da445b1176e414f1438bf6ac9e1052b2eca66bc221e8babc7c"
+  },
+  "sheet_1c": {
+    "selected": {
+      "front": "wolf-tabletop-metal-1c-front-g3",
+      "side": "wolf-tabletop-metal-1c-side-g3",
+      "back": "wolf-tabletop-metal-1c-back-g2"
+    },
+    "checks": "art/imagegen/concept-wolf-codex-r2/checks-report.json",
+    "summary": {
+      "PASS": 35,
+      "WARN": 1,
+      "FAIL": 1
+    },
+    "productionEligible": false,
+    "cumulative_attempts": {
+      "front": 3,
+      "side": 3,
+      "back": 2
+    },
+    "blocking_issue": {
+      "check": "set.size",
+      "front": [
+        1055,
+        1491
+      ],
+      "other_views": [
+        1086,
+        1448
+      ],
+      "front_attempts_used": 3,
+      "front_attempts_remaining_across_runs": 1
+    }
+  },
+  "limit_reached": [
+    "front"
+  ]
+}
