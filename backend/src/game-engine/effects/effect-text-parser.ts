@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 14;
+export const PARSER_VERSION = 15;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -281,7 +281,7 @@ function matchCompound(text: string): Draft[] | null {
   }
   if (/^Cancel all effects on your opponent's card\. 🌹 Also ignore the value of your opponent's card\.?$/iu.test(text)) {
     return [{ type: EffectType.CANCEL_EFFECTS },
-      { type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero', when: wolfsbane }];
+      { type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'ignore', when: wolfsbane }];
   }
   if (isBasketDefenseText(text)) {
     return [{ type: EffectType.ALLOW_BASKET_DEFENSE, timing: EffectTiming.ON_PLAY }];

@@ -1,0 +1,41 @@
+trace-2026.11.28-07.13.00.log | WNN2Z2 | 5602-6890
+2026.11.28-02.18.56 createGame -> room=cmwzs7fam0031l44meqko7tcd code=WNN2Z2 status=LOBBY
+2026.11.28-02.18.56 HUD-SCREEN route=room stage=Room
+2026.11.28-02.19.13 ROOM ready toggle
+2026.11.28-02.19.17 MODE seq=1 mode=0 combat=0 pending=0
+2026.11.28-02.19.21 HUD-SCREEN route=loading stage=Started
+2026.11.28-02.19.24 HUD-SCREEN route=game stage=Started
+2026.11.28-02.19.29 MODE seq=2 mode=0 combat=0 pending=0
+2026.11.28-02.19.32 HUD plate content fighter=f-0-hero name=King Arthur hp=18/18 team=own statuses=HERO  |  MELEE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.19.32 HUD plate content fighter=f-0-hero name=King Arthur hp=18/18 team=own statuses=HERO  |  MELEE  |  ATTACKER teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.19.32 HUD plate content fighter=f-1-hero name=Achilles hp=18/18 team=enemy statuses=HERO  |  MELEE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.19.32 HUD plate content fighter=f-1-hero name=Achilles hp=18/18 team=enemy statuses=HERO  |  MELEE  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.19.33 HUD-PENDING view=compact kind=ABILITY head=- body=- queue=0 pick=0/0 sel=-1 seq=2
+2026.11.28-02.19.33 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=2
+2026.11.28-02.19.34 MODE seq=3 mode=0 combat=1 pending=0
+2026.11.28-02.19.36 MODE seq=4 mode=5 combat=1 pending=0
+2026.11.28-02.19.37 MODE seq=5 mode=5 combat=1 pending=1
+2026.11.28-02.19.37 HUD-PENDING view=opp kind=CHOOSE_ONE head=cmq7d7aj90008wi74nl1vn14d-immediately-0-p0 body=- queue=0 pick=0/0 sel=-1 seq=5
+2026.11.28-02.19.42 COMBAT-RESULT seq=6 damage=4 role=attacked
+2026.11.28-02.19.42 CUE combat seq=6 stage=start t=399236 attacker=f-0-hero target=f-1-sk0 text=1 lines=1 damage=4 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=6 d=2 outcome=win
+2026.11.28-02.19.42 MODE seq=6 mode=0 combat=0 pending=0
+2026.11.28-02.19.42 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=6
+2026.11.28-02.19.42 HUD-COMBAT center=read seq=6 lines=0 current=-1
+2026.11.28-02.19.43 CUE combat seq=6 stage=read t=400856 ms=1000 skipped=0
+2026.11.28-02.19.44 CUE combat seq=6 stage=effect t=401456 i=1 ms=600 skipped=0
+2026.11.28-02.19.44 CUE combat seq=6 stage=slam t=401456 a=6 d=2 outcome=win
+2026.11.28-02.19.44 CUE combat seq=6 stage=face t=401816 ms=120 lunge=120
+2026.11.28-02.19.45 CUE combat seq=6 stage=pause t=401936 ms=300 skipped=0
+2026.11.28-02.19.45 CUE combat seq=6 stage=lunge t=401936 attacker=f-0-hero rate=1.00
+2026.11.28-02.19.45 CUE combat seq=6 stage=contact t=402228 offset=292 window=900 src=notify
+2026.11.28-02.19.45 CUE combat seq=6 stage=hit t=402228 target=f-1-sk0 tint=550
+2026.11.28-02.19.45 CUE combat seq=6 stage=minus t=402288 amount=4 life=900
+2026.11.28-02.19.45 CUE combat seq=6 stage=hp t=402308 from=4 to=0
+2026.11.28-02.19.45 CUE combat seq=6 stage=fall t=402678 target=f-1-sk0
+2026.11.28-02.19.46 CUE combat seq=6 stage=end t=403128 total=4492 skipped=0 cut=0
+2026.11.28-02.19.47 PAUSE leave asked
+2026.11.28-02.19.48 PAUSE leave confirmed (leaveGame)
+2026.11.28-02.19.48 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.28-02.19.48 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.28-02.19.48 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.28-02.19.48 HUD-SCREEN route=lobby stage=Lobby

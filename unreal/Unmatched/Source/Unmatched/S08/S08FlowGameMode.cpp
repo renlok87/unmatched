@@ -639,9 +639,9 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   FS08CombatInfo OpeningCombat;
   const bool bHasOpening = bNowCombat && FS08Contracts::CombatInfo(Snapshot, OpeningCombat);
   FS09LastCombat Resolved;
+  const bool bHasResolved = FS09LastCombat::Read(Snapshot, Resolved);
   const bool bFollowUp = bPrevCombat && bHasOpening && Snapshot.Phase == TEXT("COMBAT") &&
-                         !OpeningCombat.BonusAttackName.IsEmpty() &&
-                         FS09LastCombat::Read(Snapshot, Resolved) &&
+                         !OpeningCombat.BonusAttackName.IsEmpty() && bHasResolved &&
                          Resolved.Seq == Snapshot.SequenceNumber;
   // DE-018 (01 F-03): the attacker's LungeAttack no longer starts at COMBAT_RESOLVE - the combat staging plays it
   // on the result snapshot, after the slam and the 300 ms pause. Here only the CUE lines of the open combat:
@@ -668,7 +668,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   if (Decision == ES08SeqDecision::Apply && !bPrevCombat && bNowCombat) {
     bCombatDamageShownEarly = false;
     CombatStartTargetId.Reset();
-    CombatStartTargetHealth = -1;
+    CombatStartFighterHealth.Reset();
     TArray<FS08BoardFighter> OpeningFighters;
     // A client can first subscribe after ATTACK opened COMBAT. That initial
     // COMBAT snapshot is still pre-resolution, so its target HP is a valid
@@ -680,10 +680,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
         FS08BoardModel::DecodeFighters(OpeningSource, OpeningFighters)) {
       CombatStartTargetId = OpeningCombat.TargetFighterId;
       for (const FS08BoardFighter& Fighter : OpeningFighters) {
-        if (Fighter.Id == CombatStartTargetId) {
-          CombatStartTargetHealth = Fighter.Health;
-          break;
-        }
+        CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
       }
     }
   }
@@ -697,9 +694,16 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   const bool bHadCombat = FS08Contracts::CombatInfo(Baseline, PrevCombat);
   if (!bHadCombat) {
     CombatStartTargetId.Reset();
-    CombatStartTargetHealth = -1;
+    CombatStartFighterHealth.Reset();
     return;
   }
+
+  const bool bRedirected = bHasResolved && !CombatStartTargetId.IsEmpty() &&
+      Resolved.Seq > Baseline.SequenceNumber && Resolved.Seq <= Snapshot.SequenceNumber &&
+      Resolved.AttackerFighterId == PrevCombat.AttackerId && Resolved.DefenderPlayerId == PrevCombat.DefenderId &&
+      Resolved.TargetFighterId != CombatStartTargetId;
+  const bool bRedirectedOnClose = bRedirected && Resolved.TargetFighterId != PrevCombat.TargetFighterId;
+  if (bRedirected) PrevCombat.TargetFighterId = Resolved.TargetFighterId;
 
   // Damage can be applied on an earlier COMBAT_RESOLVE event. Compare the
   // public target HP at combat opening with the first non-combat snapshot,
@@ -707,19 +711,23 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   // remain unknown rather than being falsely reported as zero.
   TArray<FS08BoardFighter> NewFighters;
   FS08BoardModel::DecodeFighters(Snapshot.Fighters, NewFighters);
+  const int32* OpeningHealth = CombatStartFighterHealth.Find(PrevCombat.TargetFighterId);
+  const int32 StageHpBefore = OpeningHealth ? *OpeningHealth : -1;
   int32 Damage = -1;
   const FS08BoardFighter* Target = nullptr;
   for (const FS08BoardFighter& New : NewFighters) {
     if (New.Id != PrevCombat.TargetFighterId) continue;
     Target = &New;
-    if (CombatStartTargetId == New.Id && CombatStartTargetHealth >= 0) {
-      Damage = FMath::Max(0, CombatStartTargetHealth - New.Health);
+    if (bRedirected) {
+      // The score reports the damage attempted. The figure loses at most its available HP.
+      Damage = StageHpBefore >= 0 ? FMath::Min(Resolved.DefenderDamage, StageHpBefore) : Resolved.DefenderDamage;
+    } else if (CombatStartTargetId == New.Id && StageHpBefore >= 0) {
+      Damage = FMath::Max(0, StageHpBefore - New.Health);
     }
     break;
   }
-  const int32 StageHpBefore = CombatStartTargetId == PrevCombat.TargetFighterId ? CombatStartTargetHealth : -1;
   CombatStartTargetId.Reset();
-  CombatStartTargetHealth = -1;
+  CombatStartFighterHealth.Reset();
   LastCombatResult = FS09CombatResult();
   LastCombatResult.bValid = true;
   LastCombatResult.SequenceNumber = Snapshot.SequenceNumber;
@@ -757,16 +765,13 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   // no known damage and no staging: the snapshot shows the final state, CUE on_reconnect = skip).
   // VS-6 FX-36 (D4): a combat that closed while the link was lost lands as the final state, no staging
   if (Damage >= 0 && Target && !S08FxStale(Snapshot.SequenceNumber, TEXT("staging"))) {
-    StartCombatStage(Snapshot, Baseline, PrevCombat, Damage, StageHpBefore);
+    StartCombatStage(Snapshot, Baseline, PrevCombat, Damage, StageHpBefore, bRedirectedOnClose);
   }
   if (bFollowUp) {
     bCombatDamageShownEarly = false;
     CombatStartTargetId = OpeningCombat.TargetFighterId;
     for (const FS08BoardFighter& Fighter : NewFighters) {
-      if (Fighter.Id == CombatStartTargetId) {
-        CombatStartTargetHealth = Fighter.Health;
-        break;
-      }
+      CombatStartFighterHealth.Add(Fighter.Id, Fighter.Health);
     }
   }
   // W5b-R: a combat whose damage CUE arrived before its combat state (reconnect / merged snapshots): take the combat
@@ -1356,7 +1361,8 @@ void AS08FlowGameMode::WriteCueLines(const TArray<FString>& Lines) {
 }
 
 void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08Snapshot& Baseline,
-                                        const FS08CombatInfo& Combat, int32 Damage, int32 HpBefore) {
+                                        const FS08CombatInfo& Combat, int32 Damage, int32 HpBefore,
+                                        bool bRedirectedOnClose) {
   TArray<FS08BoardFighter> Before, After;
   FS08BoardModel::DecodeFighters(Baseline.Fighters, Before);
   FS08BoardModel::DecodeFighters(Closing.Fighters, After);
@@ -1374,7 +1380,6 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
   In.TargetId = Combat.TargetFighterId;
   In.AttackerLabel = Attacker->Label;
   In.TargetLabel = TargetAfter->Label;
-  In.Reveal = FS09CombatReveal::Derive(Combat, Attacker->OwnerId, Baseline.DiscardPiles, Closing.DiscardPiles);
   // R-02 (F-01): the fired effect lines come from the server's public combat log (metadata.lastCombat, R-01) of
   // this combat - resolved after the baseline, no later than the closing snapshot, between the same fighters. No
   // record (an older server) or a record of another combat gives 0 lines; `hidden` is never read.
@@ -1382,6 +1387,8 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
   const bool bHasLog = FS09LastCombat::Read(Closing, Log);
   const bool bOwnLog = bHasLog && Log.Matches(Baseline.SequenceNumber, Closing.SequenceNumber, Combat.AttackerId,
                                               Combat.TargetFighterId);
+  In.Reveal = FS09CombatReveal::Derive(Combat, Attacker->OwnerId, Baseline.DiscardPiles, Closing.DiscardPiles,
+                                      bOwnLog ? &Log : nullptr);
   if (bOwnLog) In.Effects = S09CombatEffectLog::Lines(Log);
   // 2026-10-21 playtest F9 (Sarpedon seq 91): the AI's BOOST_CHOICE resolved in the closing step - the baseline's
   // combatInfo had no cardBoostCardId, the centre showed 2 : 3 with the attacker winning. The new boost face of the
@@ -1392,7 +1399,8 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
     const bool bBoostChoiceOpen = BasePending.ContainsByPredicate([&Attacker](const FS08PendingEffect& P) {
       return P.Type == TEXT("BOOST_CHOICE") && (P.PlayerId.IsEmpty() || P.PlayerId == Attacker->OwnerId);
     });
-    const bool bLateBoost = bBoostChoiceOpen && In.Reveal.AddClosingBoosts(Attacker->OwnerId, Baseline.DiscardPiles, Closing.DiscardPiles);
+    const bool bLateBoost = (!bOwnLog || !Log.bHasAttackerBoostCardIds) && bBoostChoiceOpen &&
+                            In.Reveal.AddClosingBoosts(Attacker->OwnerId, Baseline.DiscardPiles, Closing.DiscardPiles);
     const int32 DerivedA = In.Reveal.AttackValue, DerivedD = In.Reveal.DefenseValue;
     if (bOwnLog) In.Reveal.ApplyFinalValues(Log.FinalAttack, Log.FinalDefense);
     if (bLateBoost || In.Reveal.AttackValue != DerivedA || In.Reveal.DefenseValue != DerivedD) {
@@ -1419,9 +1427,10 @@ void AS08FlowGameMode::StartCombatStage(const FS08Snapshot& Closing, const FS08S
   In.HpAfter = TargetAfter->Health;
   In.bLethal = Damage > 0 && !TargetAfter->IsAlive();
   In.bDamageShown = bCombatDamageShownEarly;
-  if (TargetBefore) {
-    In.TargetX = TargetBefore->X;
-    In.TargetY = TargetBefore->Y;
+  const FS08BoardFighter* TargetPose = bRedirectedOnClose ? TargetAfter : TargetBefore;
+  if (TargetPose) {
+    In.TargetX = TargetPose->X;
+    In.TargetY = TargetPose->Y;
   }
   FString Source;
   const int32 Contact = BoardActor ? BoardActor->GetFighterContactMs(Combat.AttackerId, Source) : -1;
@@ -5869,7 +5878,7 @@ void AS08FlowGameMode::ClearGameplayHud() {
   PrevApplied = FS08Snapshot();
   bHasPrevApplied = false;
   CombatStartTargetId.Reset();
-  CombatStartTargetHealth = -1;
+  CombatStartFighterHealth.Reset();
   CombatStage = FS09CombatStage();
   CueDispatcher = FS08CueDispatcher();
   DeathStage = FS09DeathStage();

@@ -8,6 +8,7 @@
 #if WITH_AUTOMATION_TESTS
 
 #include "S09CombatStage.h"
+#include "S09CombatEffectLog.h"
 #include "S09HudModel.h"
 #include "../S08/S08Contracts.h"
 #include "../S08/S08CueDispatcher.h"
@@ -487,6 +488,27 @@ bool FS09CombatStageRevealTest::RunTest(const FString&) {
     TestEqual("-1 keeps the values (no record)", FString::Printf(TEXT("%d:%d"), R.AttackValue, R.DefenseValue), FString(TEXT("4:3")));
     FS09CombatReveal Same = FS09CombatReveal::Derive(Combat, TEXT("pA"), Base, Base);
     TestFalse("no new face: no boost", Same.AddClosingBoosts(TEXT("pA"), Base, Base));
+
+    Combat.bHasAttackerCard = false;
+    Combat.AttackerCardId.Reset();
+    const TSharedPtr<FJsonValue> HiddenBase = Piles(FString::Printf(
+        TEXT("{\"pA\":[%s,{\"id\":\"hidden-1\",\"isVisible\":false}],\"pD\":[%s]}"), *Old, *Dash));
+    const TSharedPtr<FJsonValue> Reordered = Piles(FString::Printf(
+        TEXT("{\"pA\":[%s,%s,%s],\"pD\":[]}"), *Old, *Storm, *Noble));
+    FS08Snapshot Closing;
+    Closing.Metadata = Piles(TEXT("{\"lastCombat\":{\"seq\":7,\"attackerFighterId\":\"arthur\","
+        "\"targetFighterId\":\"medusa\",\"attackerCardId\":\"noble::0\",\"defenderCardId\":\"dash::2\","
+        "\"attackerBoostCardIds\":[]}}"));
+    FS09LastCombat Record;
+    TestTrue("resolved card identities decode", FS09LastCombat::Read(Closing, Record));
+    FS09CombatReveal Identified = FS09CombatReveal::Derive(Combat, TEXT("pA"), HiddenBase, Reordered, &Record);
+    TestTrue("cleanup reordering preserves the actual attack", Identified.bAttackKnown && Identified.Attack.InstanceId == TEXT("noble::0"));
+    TestTrue("the already revealed defense may have returned to hand", Identified.bDefenseKnown && Identified.Defense.InstanceId == TEXT("dash::2"));
+    TestEqual("discarded cards are not mistaken for boosts", Identified.Boosts.Num(), 0);
+    Record.AttackerBoostCardIds.Add(TEXT("storm::0"));
+    Identified = FS09CombatReveal::Derive(Combat, TEXT("pA"), HiddenBase, Reordered, &Record);
+    TestTrue("the boost follows its recorded identity",
+             Identified.Boosts.Num() == 1 && Identified.Boosts[0].InstanceId == TEXT("storm::0"));
   }
   // Effect text: Text or effects[] on a revealed attack / defense card.
   {

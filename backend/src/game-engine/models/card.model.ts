@@ -104,7 +104,7 @@ export interface CardEffect {
   /** ZONE_AREA_DAMAGE: условный добор при ≥1 повержённом («draw 1 card») */
   readonly drawIfDefeated?: number;
   readonly recoverSourceOnDefeat?: boolean;
-  readonly opposingCardValue?: 'boost' | 'printed' | 'zero';
+  readonly opposingCardValue?: 'boost' | 'printed' | 'zero' | 'ignore';
   /** Swap the defending fighter with its named ally, keeping the committed defense. */
   readonly replaceDefenderOnSwap?: boolean;
   readonly chooseTarget?: boolean;

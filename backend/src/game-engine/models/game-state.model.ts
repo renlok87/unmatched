@@ -321,6 +321,8 @@ export interface LastCombat {
   readonly defenderPlayerId: string;
   readonly attackerCardId: string;
   readonly defenderCardId?: string;
+  /** Public support cards used by the attacker, in the order they were played. */
+  readonly attackerBoostCardIds?: readonly string[];
   readonly finalAttack: number;
   readonly finalDefense: number;
   readonly defenderDamage: number;

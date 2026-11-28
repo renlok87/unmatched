@@ -189,6 +189,8 @@ describe('S05 rulebook p.12-13: карточный BOOST — выбор ПОСЛ
     // 12 − (2 печатное + 4 буст − 0 защита) = 6
     expect(boosted.gameState!.fighters.find((f) => f.id === 'bhero')!.health).toBe(6);
     expect(boosted.gameState!.discardPiles.a.map((c) => c.id)).toContain('boost::0');
+    expect(boosted.gameState!.metadata.lastCombat?.attackerBoostCardIds).toEqual(['boost::0']);
+    expect(boosted.gameState!.discardPiles.a.at(-1)?.nameEn).toBe('Noble Sacrifice');
     expect(boosted.gameState!.metadata.combatInfo).toBeUndefined();
   });
 

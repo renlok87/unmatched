@@ -1,5 +1,6 @@
 #include "S09HudModel.h"
 #include "Dom/JsonObject.h"
+#include "S09CombatEffectLog.h"
 
 FString FS09CardView::ChipText() const {
   FString Chip = FString::Printf(TEXT("[%s] %s"), *CardType, *Name);
@@ -347,6 +348,13 @@ const FS09CardView* CardById(const TArray<FS09CardView>& Pile, const FString& In
   return Pile.FindByPredicate([&InstanceId](const FS09CardView& Card) { return Card.InstanceId == InstanceId; });
 }
 
+const FS09CardView* PublicFaceById(const FString& Id, const TArray<FS09CardView>& Closing,
+                                 const TArray<FS09CardView>& Baseline) {
+  if (const FS09CardView* Face = CardById(Closing, Id); Face && !Face->bHidden) return Face;
+  const FS09CardView* Face = CardById(Baseline, Id);
+  return Face && !Face->bHidden ? Face : nullptr;
+}
+
 /** Indices of the face-down placeholders of a baseline pile, oldest first. */
 TArray<int32> HiddenIndices(const TArray<FS09CardView>& Pile) {
   TArray<int32> Out;
@@ -364,7 +372,8 @@ const FS09CardView* FaceAt(const TArray<FS09CardView>& Pile, int32 Index) {
 
 FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FString& AttackerOwnerId,
                                           const TSharedPtr<FJsonValue>& BaselinePiles,
-                                          const TSharedPtr<FJsonValue>& ClosingPiles) {
+                                          const TSharedPtr<FJsonValue>& ClosingPiles,
+                                          const FS09LastCombat* Resolved) {
   FS09CombatReveal Out;
   if (!Combat.bPresent) return Out;
   const TArray<FS09CardView> AttackBase = PileCards(BaselinePiles, AttackerOwnerId);
@@ -372,7 +381,8 @@ FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FS
   const TArray<FS09CardView> DefenseBase = PileCards(BaselinePiles, Combat.DefenderId);
   const TArray<FS09CardView> DefenseNow = PileCards(ClosingPiles, Combat.DefenderId);
 
-  // Attack card + boosts: by instance id when this seat saw them, else by the placeholder positions.
+  const bool bResolvedCards = Resolved && !Resolved->AttackerCardId.IsEmpty();
+  const bool bResolvedBoosts = Resolved && Resolved->bHasAttackerBoostCardIds;
   TArray<int32> AttackHidden = HiddenIndices(AttackBase);
   if (!Combat.BonusAttackName.IsEmpty()) {
     Out.Attack.InstanceId = Combat.AttackerCardId;
@@ -380,28 +390,35 @@ FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FS
     Out.Attack.CardType = TEXT("ATTACK");
     Out.Attack.AttackValue = Combat.AttackValue;
     Out.bAttackKnown = true;
-  } else if (const FS09CardView* Card = Combat.bHasAttackerCard ? CardById(AttackNow, Combat.AttackerCardId) : nullptr) {
+  } else if (const FS09CardView* Card = PublicFaceById(
+                 bResolvedCards ? Resolved->AttackerCardId : Combat.AttackerCardId, AttackNow, AttackBase)) {
     Out.Attack = *Card;
     Out.bAttackKnown = true;
-  } else if (AttackHidden.Num() > 0) {
+  } else if (!bResolvedCards && AttackHidden.Num() > 0) {
     if (const FS09CardView* Face = FaceAt(AttackNow, AttackHidden[0])) {
       Out.Attack = *Face;
       Out.bAttackKnown = true;
     }
-    AttackHidden.RemoveAt(0);
   }
-  for (const FString& BoostId : {Combat.bHasAbilityBoostCardId ? Combat.AbilityBoostCardId : FString(),
-                                 Combat.bHasCardBoostCardId ? Combat.CardBoostCardId : FString()}) {
-    if (const FS09CardView* Card = CardById(AttackNow, BoostId)) Out.Boosts.Add(*Card);
+  if (!Combat.bHasAttackerCard && AttackHidden.Num() > 0) AttackHidden.RemoveAt(0);
+  if (bResolvedBoosts) {
+    for (const FString& Id : Resolved->AttackerBoostCardIds) {
+      if (const FS09CardView* Card = PublicFaceById(Id, AttackNow, AttackBase)) Out.Boosts.Add(*Card);
+    }
+  } else {
+    for (const FString& BoostId : {Combat.bHasAbilityBoostCardId ? Combat.AbilityBoostCardId : FString(),
+                                   Combat.bHasCardBoostCardId ? Combat.CardBoostCardId : FString()}) {
+      if (const FS09CardView* Card = CardById(AttackNow, BoostId)) Out.Boosts.Add(*Card);
+    }
   }
-  if (Out.Boosts.Num() == 0) {
+  if (!bResolvedBoosts && Out.Boosts.Num() == 0) {
     for (const int32 Index : AttackHidden) {
       if (const FS09CardView* Face = FaceAt(AttackNow, Index)) Out.Boosts.Add(*Face);
     }
   }
   if (Out.bAttackKnown) {
     int32 Boost = 0;
-    if (Combat.bHasBoostValue) {
+    if (!bResolvedBoosts && Combat.bHasBoostValue) {
       Boost = Combat.BoostValue;
     } else {
       for (const FS09CardView& Card : Out.Boosts) Boost += Card.BoostValue;
@@ -409,17 +426,17 @@ FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FS
     Out.AttackValue = Out.Attack.AttackValue + Boost;
   }
 
-  // Defense card: the defender's own id, else the placeholder the defender's pile held in the baseline.
   const TArray<int32> DefenseHidden = HiddenIndices(DefenseBase);
-  if (const FS09CardView* Card = Combat.bHasDefenderCard ? CardById(DefenseNow, Combat.DefenderCardId) : nullptr) {
+  if (const FS09CardView* Card = PublicFaceById(
+          bResolvedCards ? Resolved->DefenderCardId : Combat.DefenderCardId, DefenseNow, DefenseBase)) {
     Out.Defense = *Card;
     Out.bDefenseKnown = true;
-  } else if (DefenseHidden.Num() > 0) {
+  } else if (!bResolvedCards && DefenseHidden.Num() > 0) {
     if (const FS09CardView* Face = FaceAt(DefenseNow, DefenseHidden.Last())) {
       Out.Defense = *Face;
       Out.bDefenseKnown = true;
     }
-  } else if (!Combat.bHasDefenderCard) {
+  } else if (bResolvedCards ? Resolved->DefenderCardId.IsEmpty() : !Combat.bHasDefenderCard) {
     Out.bNoDefense = true;
   }
   Out.DefenseValue = Out.bDefenseKnown ? Out.Defense.DefenseValue : Out.bNoDefense ? 0 : -1;

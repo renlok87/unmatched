@@ -38,6 +38,16 @@ bool FS09LastCombat::Read(const FS08Snapshot& Snapshot, FS09LastCombat& Out) {
   ReadInt(Record, TEXT("n"), Out.N);
   Record->TryGetStringField(TEXT("attackerPlayerId"), Out.AttackerPlayerId);
   Record->TryGetStringField(TEXT("defenderPlayerId"), Out.DefenderPlayerId);
+  Record->TryGetStringField(TEXT("attackerCardId"), Out.AttackerCardId);
+  Record->TryGetStringField(TEXT("defenderCardId"), Out.DefenderCardId);
+  const TArray<TSharedPtr<FJsonValue>>* Boosts = nullptr;
+  Out.bHasAttackerBoostCardIds = Record->TryGetArrayField(TEXT("attackerBoostCardIds"), Boosts) && Boosts;
+  if (Out.bHasAttackerBoostCardIds) {
+    for (const TSharedPtr<FJsonValue>& Boost : *Boosts) {
+      FString Id;
+      if (Boost.IsValid() && Boost->TryGetString(Id) && !Id.IsEmpty()) Out.AttackerBoostCardIds.AddUnique(Id);
+    }
+  }
   ReadInt(Record, TEXT("defenderDamage"), Out.DefenderDamage);
   if (!ReadInt(Record, TEXT("finalAttack"), Out.FinalAttack) || Out.FinalAttack < 0) Out.FinalAttack = -1;
   if (!ReadInt(Record, TEXT("finalDefense"), Out.FinalDefense) || Out.FinalDefense < 0) Out.FinalDefense = -1;

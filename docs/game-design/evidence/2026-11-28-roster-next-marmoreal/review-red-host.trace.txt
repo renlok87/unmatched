@@ -1,0 +1,73 @@
+trace-2026.11.28-07.13.00.log | UC7D7R | 1715-3064
+2026.11.28-02.14.32 createGame -> room=cmwzs1r7v000yl44mz7wzms2k code=UC7D7R status=LOBBY
+2026.11.28-02.14.32 HUD-SCREEN route=room stage=Room
+2026.11.28-02.14.51 ROOM ready toggle
+2026.11.28-02.14.55 MODE seq=1 mode=0 combat=0 pending=0
+2026.11.28-02.14.59 HUD-SCREEN route=loading stage=Started
+2026.11.28-02.15.02 HUD-SCREEN route=game stage=Started
+2026.11.28-02.15.06 MODE seq=2 mode=0 combat=0 pending=0
+2026.11.28-02.15.10 HUD plate content fighter=f-0-hero name=Achilles hp=18/18 team=own statuses=HERO  |  MELEE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.15.10 HUD plate content fighter=f-0-hero name=Achilles hp=18/18 team=own statuses=HERO  |  MELEE  |  ATTACKER teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.15.11 HUD plate content fighter=f-1-hero name=Little Red hp=14/14 team=enemy statuses=HERO  |  MELEE  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.15.11 HUD plate content fighter=f-1-hero name=Little Red hp=14/14 team=enemy statuses=HERO  |  MELEE  |  TARGET  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.15.11 MODE seq=3 mode=0 combat=1 pending=0
+2026.11.28-02.15.15 COMBAT-RESULT seq=4 damage=3 role=attacked
+2026.11.28-02.15.15 COMBAT-SCORE seq=4 derived=1:0 final=3:0 lateBoost=0
+2026.11.28-02.15.15 CUE combat seq=4 stage=start t=131989 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=3 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-02.15.15 MODE seq=4 mode=0 combat=1 pending=0
+2026.11.28-02.15.16 CUE combat seq=4 stage=read t=133609 ms=1000 skipped=0
+2026.11.28-02.15.17 CUE combat seq=4 stage=effect t=134209 i=1 ms=600 skipped=0
+2026.11.28-02.15.17 CUE combat seq=4 stage=slam t=134209 a=3 d=0 outcome=win
+2026.11.28-02.15.17 CUE combat seq=4 stage=face t=134569 ms=120 lunge=120
+2026.11.28-02.15.17 CUE combat seq=4 stage=pause t=134689 ms=300 skipped=0
+2026.11.28-02.15.17 CUE combat seq=4 stage=lunge t=134689 attacker=f-0-hero rate=1.00
+2026.11.28-02.15.18 CUE combat seq=4 stage=contact t=134981 offset=292 window=900 src=notify
+2026.11.28-02.15.18 CUE combat seq=4 stage=hit t=134981 target=f-1-hero tint=450
+2026.11.28-02.15.18 CUE combat seq=4 stage=minus t=135041 amount=3 life=900
+2026.11.28-02.15.18 CUE combat seq=4 stage=hp t=135061 from=14 to=11
+2026.11.28-02.15.18 HUD plate content fighter=f-1-hero name=Little Red hp=11/14 team=enemy statuses=HERO  |  MELEE  |  TARGET  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.15.18 CUE combat seq=4 stage=end t=135881 total=4492 skipped=0 cut=0
+2026.11.28-02.15.45 COMBAT-RESULT seq=5 damage=5 role=attacked
+2026.11.28-02.15.45 COMBAT-SCORE seq=5 derived=3:0 final=5:0 lateBoost=0
+2026.11.28-02.15.45 CUE combat seq=5 stage=start t=162162 attacker=f-0-hero target=f-1-hero text=0 lines=0 damage=5 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=5 d=0 outcome=win
+2026.11.28-02.15.45 MODE seq=5 mode=0 combat=0 pending=0
+2026.11.28-02.15.45 HUD-COMBAT center=read seq=5 lines=0 current=-1
+2026.11.28-02.15.45 CUE combat seq=5 stage=slam t=162782 a=5 d=0 outcome=win
+2026.11.28-02.15.46 CUE combat seq=5 stage=face t=163142 ms=120 lunge=120
+2026.11.28-02.15.46 CUE combat seq=5 stage=pause t=163262 ms=300 skipped=0
+2026.11.28-02.15.46 CUE combat seq=5 stage=lunge t=163262 attacker=f-0-hero rate=1.00
+2026.11.28-02.15.46 CUE combat seq=5 stage=contact t=163554 offset=292 window=900 src=notify
+2026.11.28-02.15.46 CUE combat seq=5 stage=hit t=163554 target=f-1-hero tint=450
+2026.11.28-02.15.46 CUE combat seq=5 stage=minus t=163614 amount=5 life=900
+2026.11.28-02.15.46 CUE combat seq=5 stage=hp t=163634 from=11 to=6
+2026.11.28-02.15.46 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  TARGET  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.15.47 CUE combat seq=5 stage=end t=164454 total=2892 skipped=0 cut=0
+2026.11.28-02.15.47 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.16.00 HUD plate content fighter=f-0-hero name=Achilles hp=18/18 team=own statuses=HERO  |  MELEE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.16.00 HUD plate content fighter=f-0-hero name=Achilles hp=18/18 team=own statuses=HERO  |  MELEE  |  ATTACKER teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-02.16.01 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.16.01 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  TARGET  |  BASKET WOLFSBANE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.16.01 MODE seq=6 mode=0 combat=1 pending=0
+2026.11.28-02.16.04 MODE seq=7 mode=5 combat=1 pending=0
+2026.11.28-02.16.04 COMBAT-RESULT seq=8 damage=0 role=attacked
+2026.11.28-02.16.04 COMBAT-SCORE seq=8 derived=3:3 final=0:3 lateBoost=0
+2026.11.28-02.16.04 CUE combat seq=8 stage=start t=181835 attacker=f-0-hero target=f-1-hero text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=0 d=3 outcome=hold
+2026.11.28-02.16.04 MODE seq=8 mode=0 combat=0 pending=0
+2026.11.28-02.16.04 HUD-COMBAT center=read seq=8 lines=0 current=-1
+2026.11.28-02.16.04 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  TARGET  |  BASKET PELT teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.16.06 CUE combat seq=8 stage=read t=183455 ms=1000 skipped=0
+2026.11.28-02.16.07 CUE combat seq=8 stage=effect t=184055 i=1 ms=600 skipped=0
+2026.11.28-02.16.07 CUE combat seq=8 stage=effect t=184655 i=2 ms=600 skipped=0
+2026.11.28-02.16.07 CUE combat seq=8 stage=slam t=184655 a=0 d=3 outcome=hold
+2026.11.28-02.16.08 CUE combat seq=8 stage=face t=185015 ms=120 lunge=120
+2026.11.28-02.16.08 CUE combat seq=8 stage=pause t=185135 ms=300 skipped=0
+2026.11.28-02.16.08 CUE combat seq=8 stage=lunge t=185135 attacker=f-0-hero rate=1.00
+2026.11.28-02.16.08 CUE combat seq=8 stage=contact t=185427 offset=292 window=900 src=notify
+2026.11.28-02.16.09 CUE combat seq=8 stage=end t=186327 total=5092 skipped=0 cut=0
+2026.11.28-02.16.09 HUD plate content fighter=f-1-hero name=Little Red hp=6/14 team=enemy statuses=HERO  |  MELEE  |  BASKET PELT teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-02.16.19 PAUSE leave asked
+2026.11.28-02.16.19 PAUSE leave confirmed (leaveGame)
+2026.11.28-02.16.19 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.28-02.16.19 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.28-02.16.19 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.28-02.16.19 HUD-SCREEN route=lobby stage=Lobby

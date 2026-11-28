@@ -311,7 +311,7 @@ private:
   // scale (reveal -> holds -> slam -> pause -> LungeAttack -> contact -> HitReact / "-N" / HP) ----
   /** Builds the staging input from the last open-combat snapshot and the closing one and starts it. */
   void StartCombatStage(const FS08Snapshot& Closing, const FS08Snapshot& Baseline, const FS08CombatInfo& Combat,
-                        int32 Damage, int32 HpBefore);
+                        int32 Damage, int32 HpBefore, bool bRedirectedOnClose);
   /** Emits the due staging boundaries (lines + events) - every tick, and before any other cue is fed. */
   void TickCombatStage();
   /** Click / Space / Enter during a staging hold: skips the holds (true = the input was consumed). */
@@ -500,7 +500,7 @@ private:
   FS08Snapshot PrevApplied;    // combat-close detection baseline
   bool bHasPrevApplied = false;
   FString CombatStartTargetId;
-  int32 CombatStartTargetHealth = -1;
+  TMap<FString, int32> CombatStartFighterHealth;
   // DE-018: the CUE dispatcher (CUE-008..011 lines, dedupe per seq) and the combat staging. The attacker's
   // LungeAttack is no longer sent at COMBAT_RESOLVE: the staging plays it after the slam + 300 ms (01 F-03).
   FS08CueDispatcher CueDispatcher;

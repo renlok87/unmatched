@@ -47,6 +47,10 @@ struct UNMATCHED_API FS09LastCombat {
   FString TargetFighterId;
   FString AttackerPlayerId;
   FString DefenderPlayerId;
+  FString AttackerCardId;
+  FString DefenderCardId;
+  TArray<FString> AttackerBoostCardIds;
+  bool bHasAttackerBoostCardIds = false;
   int32 DefenderDamage = 0;
   /** 2026-10-21 playtest F9: the server's final values of the combat (printed + boosts + hero / aura modifiers) - the
    *  score of the centre; -1 when the record has none (saves before R-01's finalAttack / finalDefense). */
