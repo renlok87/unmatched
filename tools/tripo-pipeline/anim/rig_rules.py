@@ -156,6 +156,22 @@ def _mean(points):
     return tuple(sum(p[i] for p in points) / n for i in range(3))
 
 
+def facing_joint_names(ref_pose, bones):
+    """Select the joints for facing. Explicit pairs must have both sides present."""
+    if "facing_joint_pairs" not in ref_pose:
+        return (
+            [name for name in ("arm_upper.L", "leg_upper.L") if name in bones],
+            [name for name in ("arm_upper.R", "leg_upper.R") if name in bones],
+            [],
+        )
+    pairs = ref_pose["facing_joint_pairs"]
+    if not pairs or any(len(pair) != 2 or pair[0] == pair[1] for pair in pairs):
+        raise ValueError("ref_pose.facing_joint_pairs must contain distinct left/right names")
+    left, right = zip(*pairs)
+    missing = sorted((set(left) | set(right)) - set(bones))
+    return list(left), list(right), missing
+
+
 def facing_yaw_deg(left_points, right_points):
     """Направление «лицом» по анатомии: боковой вектор (среднее .L − среднее .R) в плоскости XY,
     вперёд = боковой × Z (при .L = +X и лице −Y это даёт −Y). Угол от +X, градусы, (−180, 180]."""
