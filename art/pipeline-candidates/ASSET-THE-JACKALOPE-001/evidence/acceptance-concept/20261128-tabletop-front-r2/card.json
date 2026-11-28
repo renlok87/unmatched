@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "cycle": "r2",
+  "date": "2026-11-28",
+  "previous_card": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+      "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3",
+    "files": [
+      "the-jackalope-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+    "art/imagegen/concept-the-jackalope-codex/generation-records.json",
+    "art/imagegen/concept-the-jackalope-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "На миниатюре 96×128 читаются широкие заячьи уши, обе роговые вилки, массивные бёдра и четыре лапы. Зазоры между ушами и рогами сохраняются. Передние лапы разделены.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается; фиксированное значение concept-sheet.md §11.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Сатиновая отливка и крупный рельеф морды и груди читаются. Границы век и пальцев местами мягче, чем выборочный рельеф эталона Медузы.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "Серебряные тона и видимые спереди признаки соответствуют карточке. Главные ветви рогов чуть выше ушей и выглядят длиннее заявленных коротких рогов.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "fix": "Shorten only the two main antler tines by about 10%; preserve both shorter forks, the ear spread and the charcoal gaps at 96×128.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "note": "Главные ветви рогов выше ушей. Хвост проверить в боковом и заднем видах."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/jackalope_g3_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}

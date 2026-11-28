@@ -1,0 +1,222 @@
+{
+  "schema": "unmatched.kakodaemon-1c-inputs/1",
+  "assetId": "ASSET-KAKODAEMON-001",
+  "stage": "1c",
+  "generator": "Codex ImageGen",
+  "status": "generated_pending_acceptance",
+  "generationCount": 3,
+  "perViewLimits": {
+    "thisRun": 2,
+    "allRuns": 4
+  },
+  "geometry": {
+    "tripoDraftJobId": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+    "sha256": "c3f8ba0568679a7f226d0eea102bbca504a3f1aaf6db1e8666b9b811b1d01cbb",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "ba721a3598d226713e3a986f3ca079348f8f2f85cbf7c5d95d3a409dbaa8534e"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/source-specs/tripo-5be35b6b-draft.json",
+      "sha256": "a37e416f7efa4219aa86f62d77aef06a717fa72f9b012e109019233476045c94"
+    },
+    "profileObservation": {
+      "camera": "+X looking -X; nose faces image left",
+      "sourceSize": [
+        1152,
+        1536
+      ],
+      "inclusiveXAtLuminanceAbove110": {
+        "figureCropY0To1346": [
+          189,
+          867
+        ],
+        "pedestalCropY1357To1438": [
+          153,
+          998
+        ],
+        "curlNearJoinCropY1338To1344": [
+          307,
+          854
+        ]
+      },
+      "projectionClearancePixels": {
+        "front": 36,
+        "rear": 131
+      },
+      "occlusion": "The far hand is readable against the background. The near hand overlaps the lower curl in this projection. Keep its fingers and wrist distinct through relief."
+    },
+    "frontObservation": {
+      "figureX": [
+        115,
+        1056
+      ],
+      "pedestalX": [
+        145,
+        1006
+      ],
+      "elbowOverhangViewerLeftPixels": 30,
+      "handOverhangViewerRightPixels": 50,
+      "scope": "Projected overhang. Confirm actual contact and full hand span against Marmoreal and Sarpedon cell boundaries on the production mesh."
+    }
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
+    "sha256": "cb9b5cf3a6905e8a7b7e09dcdc5822753d5736ca2c3a82ee25475f5efdc1309e"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #ABB1B6, shaded relief #757D84, edge highlights #D2D7DC",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-kakodaemon-codex/prompts/draft-1c/front.txt",
+        "sha256": "479f3e92d8449252d10dc1a4582df98e5d7cad1b8587ac0d627ff38955694f86"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_front.png",
+          "sha256": "cd3032120041d976d6edb8b20a0b6029e556a3550930c2aa38310023298a0560"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+          "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+        }
+      ],
+      "expectedOutputName": "kakodaemon-front.png",
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-front-g1.png",
+        "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/front-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 12,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
+    },
+    {
+      "view": "left",
+      "tripoSlot": "LEFT",
+      "prompt": {
+        "path": "art/imagegen/concept-kakodaemon-codex/prompts/draft-1c/left.txt",
+        "sha256": "dac8264f0cd3bf2611c73ca3c89031ea79f5886dc45f6808c5c276d9a5aed512"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png",
+          "sha256": "1e7af110e2e9f495cf8b9b12e4674fa4d683b72de02436a4f22379d30527970a"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+          "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+        }
+      ],
+      "expectedOutputName": "kakodaemon-side.png",
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-side-g1.png",
+        "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/side-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 13,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-kakodaemon-codex/prompts/draft-1c/back.txt",
+        "sha256": "9b85604aa4fb9d703d69f695e6017572b6b67cb00df84991511475e03ebf0427"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_back.png",
+          "sha256": "793a4f7cc03688dbba25bfa7f11748b25253440984feb4bff46cf29e3e9b384e"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+          "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+        },
+        {
+          "role": "selected_left_profile_horn_hand_and_curl_consistency",
+          "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+          "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b",
+          "status": "frozen_before_back_call"
+        }
+      ],
+      "expectedOutputName": "kakodaemon-back.png",
+      "result": {
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+        "candidate": "art/imagegen/concept-kakodaemon-codex/concepts/kakodaemon-back-g1.png",
+        "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae",
+        "attempt": 1,
+        "width": 1086,
+        "height": 1448,
+        "checks": "art/imagegen/concept-kakodaemon-codex/checks/back-g1/checks-report.json",
+        "checkSummary": {
+          "PASS": 12,
+          "WARN": 1,
+          "FAIL": 0
+        }
+      }
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "kakodaemon",
+    "role": "creature",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho_left.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/palette.json",
+      "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+    },
+    "qualityReference": {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    "minimumTopPct": 4,
+    "generateSheet": true,
+    "aggregatePalette": {
+      "path": "art/imagegen/concept-kakodaemon-codex/palette.json",
+      "sha256": "5c0f7ca197ae598bc75e8449ed13218296bec5d7ba9d396687f5803aee3bd48c"
+    }
+  },
+  "sourceControls": {
+    "allViewsUseSameDraft": true,
+    "rightSlotEmpty": true,
+    "backRequiresFrozenSelectedLeftView": true,
+    "singleBroadAnchoredCurlAndOriginalJoint": true,
+    "maintainBothEmptyHandsAndOriginalNegativeSpaces": true,
+    "verifyActualContactAndGameCellFootprintOnProductionMesh": true
+  },
+  "productionEligible": false
+}

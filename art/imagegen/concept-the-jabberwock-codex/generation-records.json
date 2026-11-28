@@ -131,7 +131,7 @@
     "width": 1752,
     "height": 2336,
     "date": "2026-11-27",
-    "selected": true,
+    "selected": false,
     "checks": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g3/checks-report.json",
     "prompt": {
       "path": "art/imagegen/concept-the-jabberwock-codex/prompts/the-jabberwock-design-front-g3.txt",
@@ -154,11 +154,54 @@
       "visibleWatermark": false
     },
     "visualCheck": "Анфас с уровнем опоры у кромки подставки. Две лапы, две кисти и оба крыла видны. Проекция крыльев в этом фронте находится внутри ширины подставки. Хвост остаётся у основания.",
-    "status": "selected_for_review",
+    "status": "superseded_after_review",
     "checkSummary": {
       "PASS": 13,
       "WARN": 0,
       "FAIL": 0
     }
+  },
+  {
+    "id": "the-jabberwock-tabletop-metal-1a-design-front-g4",
+    "card_id": "ASSET-THE-JABBERWOCK-001",
+    "figure_id": "Alice/sidekick/the-jabberwock",
+    "stage": "1a",
+    "view": "design-front",
+    "attempt": 4,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jabberwock-codex/design/the-jabberwock-front.png",
+        "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8",
+        "attachment": "referenced_image_paths[0]"
+      }
+    ],
+    "prompt": {
+      "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/prompt.txt",
+      "sha256": "58ed6c4c6d2047208187c0556244eb27e03d1fe7c4a8f74e5e8c146c6f1b34ee"
+    },
+    "saved_path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+    "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1940914,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "nativeFile": "exec-afd18658-0006-48fc-a03b-5fe07e6dc882.png",
+      "savedAtUtc": "2026-11-28T01:26:45+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "В масштабе 96×128 читаются клиновидная голова, складки крыльев и две опорные лапы. На каждом колене остаётся небольшое перекрытие кончиков когтей. У левой для зрителя пятки виден короткий участок поджатого хвоста.",
+    "status": "front_accepted"
   }
 ]

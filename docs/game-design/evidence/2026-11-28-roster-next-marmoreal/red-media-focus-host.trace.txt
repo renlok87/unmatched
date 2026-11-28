@@ -1,0 +1,50 @@
+trace-2026.11.28-06.22.19.log lines 23608-24888 | room 8VURBB
+2026.11.28-01.49.18 createGame -> room=cmwzr5bcr005vl45qajx9wsni code=8VURBB status=LOBBY
+2026.11.28-01.49.18 HUD-SCREEN route=room stage=Room
+2026.11.28-01.49.21 selectHero -> room=cmwzr5bcr005vl45qajx9wsni code=8VURBB status=LOBBY
+2026.11.28-01.49.21 ROOM picked hero=cmq7d7b2e00p5wi747xstc0b5 sting=1
+2026.11.28-01.49.38 ROOM ready toggle
+2026.11.28-01.49.38 toggleReady -> room=cmwzr5bcr005vl45qajx9wsni code=8VURBB status=LOBBY
+2026.11.28-01.49.41 startGame -> room=cmwzr5bcr005vl45qajx9wsni code=8VURBB status=IN_PROGRESS
+2026.11.28-01.49.41 MODE seq=1 mode=0 combat=0 pending=0
+2026.11.28-01.49.41 TOAST hud=hud.toast.reconnected missed=1 seqBefore=0 seq=1 shown=1
+2026.11.28-01.49.41 TOAST place=top step=upward overlap=0 n=1 kinds=info dropped=0 y=210 h=48 sub=0 external=0 attempts=3
+2026.11.28-01.49.45 HUD-SCREEN route=loading stage=Started
+2026.11.28-01.49.48 HUD-SCREEN route=game stage=Started
+2026.11.28-01.49.52 MODE seq=2 mode=0 combat=0 pending=0
+2026.11.28-01.49.57 TOAST text="scheme choice: click or 1-9 picks the EXACT card; Enter plays it; G/Esc cancels"
+2026.11.28-01.49.58 TOAST text="scheme pick set - Enter plays THIS card"
+2026.11.28-01.49.58 TOAST text="scheme sent"
+2026.11.28-01.49.58 MODE seq=3 mode=0 combat=0 pending=0
+2026.11.28-01.50.00 TOAST text="attack draft open: click an own fighter with an enemy in range, pick a card (1-9)"
+2026.11.28-01.50.01 HUD plate content fighter=f-0-hero name=Little Red hp=14/14 team=own statuses=HERO  |  MELEE  |  BASKET WOLFSBANE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.50.01 INPUT click button=left src=os screen=(962,590) mouse=1 hit=1 actor=S08FighterActor_30 comp=ClickCapsule fighter=f-0-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.50.01 TOAST text="attack draft: attacker = Little Red - targets: f-1-hero@M18(adjacent) f-1-sk0@M30(adjacent)"
+2026.11.28-01.50.01 HUD plate content fighter=f-0-hero name=Little Red hp=14/14 team=own statuses=HERO  |  MELEE  |  ATTACKER  |  BASKET WOLFSBANE teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.50.01 HUD plate content fighter=f-1-hero name=King Arthur hp=18/18 team=enemy statuses=HERO  |  MELEE teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.50.01 INPUT click button=left src=os screen=(1065,530) mouse=1 hit=1 actor=S08FighterActor_32 comp=ClickCapsule fighter=f-1-hero cell=(-1,-1) mode=3 dispatch=1
+2026.11.28-01.50.01 TOAST text="attack draft: target = King Arthur"
+2026.11.28-01.50.01 HUD plate content fighter=f-1-hero name=King Arthur hp=18/18 team=enemy statuses=HERO  |  MELEE  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.50.02 TOAST text="attack sent"
+2026.11.28-01.50.02 MODE seq=4 mode=0 combat=1 pending=0
+2026.11.28-01.50.04 MODE seq=5 mode=6 combat=1 pending=1
+2026.11.28-01.50.04 HUD-PENDING view=modal kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s4-p0 body=pick queue=0 pick=0/1 sel=-1 seq=5
+2026.11.28-01.50.04 TOAST place=bottom step=fail overlap=1300 n=0 kinds=- dropped=0 y=854 h=29 sub=1 external=0 attempts=2
+2026.11.28-01.50.04 HUD plate content fighter=f-1-hero name=King Arthur hp=16/18 team=enemy statuses=HERO  |  MELEE  |  TARGET teamSlot=P2 look=P2 shape=hexagon chip=#5786A8
+2026.11.28-01.50.10 HUD-PENDING card toggle ok=1 picked=1
+2026.11.28-01.50.10 HUD-PENDING view=modal kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s4-p0 body=pick queue=0 pick=1/1 sel=-1 seq=5
+2026.11.28-01.50.10 TOAST text="choice sent"
+2026.11.28-01.50.10 COMBAT-RESULT seq=6 damage=2 role=attacked
+2026.11.28-01.50.10 HUD-PENDING view=compact kind=REVEALED_CARD_CHOICE head=cmq7d7b2r00prwi74c5et0qsk-after-0-s4-p0 body=- queue=0 pick=0/0 sel=-1 wait=combat seq=5
+2026.11.28-01.50.10 MODE seq=6 mode=0 combat=0 pending=0
+2026.11.28-01.50.10 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=6
+2026.11.28-01.50.10 MODE seq=6 mode=0 combat=0 pending=0
+2026.11.28-01.50.16 PAUSE open why=top context=game tab=sound
+2026.11.28-01.50.17 PAUSE leave asked
+2026.11.28-01.50.18 PAUSE close why=leave
+2026.11.28-01.50.18 PAUSE leave confirmed (leaveGame)
+2026.11.28-01.50.18 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.28-01.50.18 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.28-01.50.18 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.28-01.50.18 ARTPREVIEW board active profile=marmoreal-original 7x6 surface=map-image map=Marmoreal spaces=31 links=42 starts=4 zoneKeys=8 multizone=21 triple=7 obstacles=11 size=891.3x577.3 src=1337x866 uuPerPx=0.6666667 frameUU=24 surfaceParts=0 corners=0 zoneMarks=0 lattice=0 pick=445.7x288.7 mi=MI_Marmoreal_MapBoard wood=1 expectOk=1
+2026.11.28-01.50.18 HUD-SCREEN route=lobby stage=Lobby

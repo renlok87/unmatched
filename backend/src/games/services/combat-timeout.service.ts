@@ -408,6 +408,10 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
         }
         current = drained.state;
 
+        if (current.phase === GamePhase.COMBAT &&
+            current.metadata.combatInfo?.attackerCardId !== combatInfo.attackerCardId) {
+          break;
+        }
         if (
           current.phase !== GamePhase.COMBAT &&
           current.phase !== GamePhase.COMBAT_RESOLVE
@@ -488,6 +492,10 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
       }
 
       await this.publishCue(gameId, 'COMBAT_RESOLVED', current);
+      if (current.phase === GamePhase.COMBAT && current.metadata.combatInfo?.bonusAttackName) {
+        const delay = Math.max(1, Math.ceil((this.deadlineOf(current) - this.now().getTime()) / 1000));
+        await this.scheduleAutoResolve(gameId, delay, current.sequenceNumber, 'DEFENSE');
+      }
       if (current.phase === GamePhase.GAME_OVER) {
         // Финальный удар нанесён таймаутом: saveState уже закоммитил FINISHED
         // вместе со строкой GAME_ENDED журнала — авторитетный исход несут
@@ -581,7 +589,8 @@ export class CombatTimeoutService implements OnModuleInit, OnModuleDestroy {
       state = result.gameState;
       // Шаг, который сам довёл бой до конца (resume после выбора), — исход
       // боя: ровно один COMBAT_RESOLVED на бой, завершённый таймаутом.
-      const finishedCombat = state.phase !== GamePhase.COMBAT && state.phase !== GamePhase.COMBAT_RESOLVE;
+      const finishedCombat = state.phase !== GamePhase.COMBAT_RESOLVE &&
+        (state.phase !== GamePhase.COMBAT || Boolean(state.metadata.combatInfo?.bonusAttackName));
       await this.gameStateService.saveState(gameId, state, {
         journal: [{
           type: finishedCombat ? GameActionType.COMBAT_RESOLVED : GameActionType.CARD_PLAYED,

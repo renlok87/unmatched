@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-5be35b6b-draft",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "service": "tripo-studio",
+  "task_id": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/5be35b6b-24e8-4e0f-94cb-afb70c645245",
+  "date": "2026-11-28",
+  "iteration": "этап 1b 3d-model-pipeline: черновик для ортопроекций",
+  "model_version": {
+    "ui_label": "H3.1 - Макс.кач.",
+    "backend": null,
+    "note": "подпись UI формы"
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+        "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
+      },
+      "left": null,
+      "right": null,
+      "back": null
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/generation-request/generation-requests/6fbdf0dc239c5a46.json",
+    "concept_prompts": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/prompt.txt",
+    "slot_note": "черновик: один дизайн-front (tripo3d-stages.md §5.2)",
+    "settings": {
+      "output": "Геометрия и текстура (по умолчанию формы)",
+      "generate_parts": false,
+      "parts_mode": null,
+      "ultra_mesh_quality": null,
+      "polygon_count": null,
+      "texture_8k": false,
+      "remove_lighting": null,
+      "pbr": false,
+      "privacy": true,
+      "topology": null,
+      "ai_completion": null,
+      "seed": null,
+      "settings_note": "форма HD модель по умолчанию, по частям выкл., 8K выкл., Приватный"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD модель, одно изображение, H3.1 Макс.кач.",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30.0,
+        "balance_before": 19290.0,
+        "balance_after": 19260.0
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb",
+      "expected_sha256": "c3f8ba0568679a7f226d0eea102bbca504a3f1aaf6db1e8666b9b811b1d01cbb",
+      "expected_bytes": 45344976,
+      "produced_by": "generate",
+      "origin": "Studio GLB export, unmodified",
+      "in_git": false
+    }
+  ],
+  "git_policy": "черновик не идёт в этап 3, GLB не коммитится (tripo3d-stages.md §5.2 п.10); восстанавливается по task_url",
+  "expectations": {
+    "draft-glb": {
+      "glb_mesh_count": 1,
+      "glb_triangles": 1889326,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/reports/tripo-run.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

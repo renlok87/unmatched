@@ -27,6 +27,7 @@ import { GamePhase } from '../dto';
 import {
   ACTIONS_PER_TURN,
   CardType,
+  EffectTiming,
   FighterType,
   getCellZones,
   normalizeAttackType,
@@ -201,7 +202,7 @@ export class GameInitializationService {
         health: hero.health,
         maxHealth: hero.health,
         position: basePos,
-        effects: [],
+        effects: heroSlug === 'beowulf' ? [{ type: 'rage', value: 1, duration: 'permanent', source: 'beowulf' }] : [],
         hasSidekick: sidekickFighters.length > 0,
         sidekickIds: sidekickFighters.map((f) => f.id),
         // Мусор в БД (0/null/NaN/строка) → дефолт 2
@@ -330,7 +331,8 @@ export class GameInitializationService {
     effectOngoing?: string | null;
   }): CardEffect[] {
     const effects = normalizeCardEffects(card.effects, card.id);
-    const fullText = card.cardType === 'SCHEME' && card.text?.trim() ? card.text : undefined;
+    const printedText = card.text?.trim() || undefined;
+    const fullText = card.cardType === 'SCHEME' ? printedText : undefined;
     // ATTACK-карты несут боевой текст в effectDuring («You may BOOST this
     // attack», Second Shot / Noble Sacrifice): без этого fallback их эффекты
     // терялись и сервер никогда не ставил пост-reveal BOOST_CHOICE паузу.
@@ -357,12 +359,16 @@ export class GameInitializationService {
         card.id,
       );
     }
-    if (!fullText && !duringText && !afterText) return [];
-    const { effects: parsed } = parseCardEffectTexts(
+    if (!fullText && !duringText && !afterText) {
+      // Untimed printed text can change card eligibility before combat.
+      // Only use rules whose parser explicitly provides that timing.
+      return parseCardEffectTexts({ fullText: printedText }, card.id).effects
+        .filter(effect => effect.timing === EffectTiming.ON_PLAY);
+    }
+    return parseCardEffectTexts(
       { fullText, during: duringText, after: afterText },
       card.id,
-    );
-    return parsed;
+    ).effects;
   }
 
   /**

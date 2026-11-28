@@ -304,7 +304,8 @@ bool FUmCardKeyTest::RunTest(const FString&) {
   TestEqual(TEXT("54 MVP scans in the registry"), Found, 54);
   TestEqual(TEXT("54 MVP scans loaded"), Loaded, 54);
   TestEqual(TEXT("slug rule"), UmCardWidget::Slug(TEXT("The Hounds of Mighty Zeus")), FString(TEXT("the-hounds-of-mighty-zeus")));
-  TestEqual(TEXT("slug rule drops punctuation"), UmCardWidget::Slug(TEXT("Hit & Run!")), FString(TEXT("hit-run")));
+  TestEqual(TEXT("slug rule collapses punctuation"), UmCardWidget::Slug(TEXT("Hit & Run!")), FString(TEXT("hit-run")));
+  TestEqual(TEXT("apostrophe separates registry words"), UmCardWidget::Slug(TEXT("The Wolf's Skin")), FString(TEXT("the-wolf-s-skin")));
   FWorld W(TEXT("UmCardKey"));
   UUmCardWidget* C = Make(W.World);
   if (!TestNotNull(TEXT("card"), C)) return false;
@@ -315,6 +316,9 @@ bool FUmCardKeyTest::RunTest(const FString&) {
   C->ApplyModel(Card(TEXT("medusa"), TEXT("Gaze of Stone")), State(EUmCardShow::Hand, TEXT("medusa"), TEXT("ru")));
   TestEqual(TEXT("RU scan"), C->GetFace(), EUmCardFace::Ru);
   TestTrue(TEXT("CARD-ART lang=ru ") + C->ArtLine(), C->ArtLine().Contains(TEXT("key=medusa:gaze-of-stone lang=ru")));
+  C->ApplyModel(Card(TEXT("little-red"), TEXT("What's That In My Basket?")), State(EUmCardShow::Hand, TEXT("little-red"), TEXT("ru")));
+  TestEqual(TEXT("Little Red apostrophe title loads RU face"), C->GetFace(), EUmCardFace::Ru);
+  TestTrue(TEXT("Little Red card texture"), C->GetTexturePath().EndsWith(TEXT("what_s_that_in_my_basket_RU")));
   // unknown key: the 02 §6.1 fallback and one Warning with the key (INT-018 p. 4)
   AddExpectedMessagePlain(TEXT("CARD-ART fallback key=king-arthur:not-a-card"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
   UUmCardWidget* U = Make(W.World);

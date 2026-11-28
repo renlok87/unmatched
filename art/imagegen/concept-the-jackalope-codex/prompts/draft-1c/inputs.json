@@ -1,0 +1,208 @@
+{
+  "schema": "unmatched.the-jackalope-1c-inputs/1",
+  "assetId": "ASSET-THE-JACKALOPE-001",
+  "stage": "1c",
+  "generator": "Codex ImageGen",
+  "status": "generated_awaiting_acceptance",
+  "generationCount": 4,
+  "perViewLimits": {
+    "thisRun": 2,
+    "allRuns": 4
+  },
+  "geometry": {
+    "tripoDraftJobId": "6e646a20-f009-4a08-b867-aefba49650e5",
+    "sha256": "43762c8907fdf455f9535bfefde49bcdabf728e62ea7f5c012b04bba192aa15e",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "d5507b0c6d5c146734b18154685bb7f7c58d73b6197039cf6284f55b56842181"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/source-specs/tripo-6e646a20-draft.json",
+      "sha256": "62cf2fccfc26be7b4b2eace22100e6118b765b14f9c7b39d23916a1b3ffa8a35"
+    },
+    "leftProfileObservation": {
+      "camera": "+X looking -X; nose faces image left",
+      "sourceSize": [
+        1152,
+        1536
+      ],
+      "inclusiveXAtLuminanceAbove110": {
+        "pedestalCropY1326To1438": [
+          132,
+          1019
+        ],
+        "muzzleLeftmost": 90,
+        "tailRightmost": 1074
+      },
+      "muzzleOverhangPixels": 42,
+      "tailOverhangPixels": 55,
+      "nearHaunch": "Meets the pedestal top in the left projection, behind the planted rear paw. The actual depth and support contact remain unproven."
+    },
+    "frontObservation": "A low central body silhouette partly fills the opening between the inner forepaws. Preserve the original four sole positions while separating paw masses from the body by clear small gaps."
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
+    "sha256": "a84f54207b9a3cf6c21cca61aaa0d62e2f339e6b453aefe6dd8024bffbb66e7b"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #ABB1B6, shaded relief #757D84, edge highlights #D2D7DC",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/front.txt",
+        "sha256": "90471d1c05e0fbd80a945d09ed0031b34020ccd018be1bb7c7e138880531882e"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_front.png",
+          "sha256": "485690d6085f5159bd8eca55bff1a353f6a37e11f0a84a04420f8142945249fe"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-front.png",
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-front-g1",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-front.png",
+        "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/the-jackalope-front.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/front.txt",
+          "sha256": "90471d1c05e0fbd80a945d09ed0031b34020ccd018be1bb7c7e138880531882e"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/checks-report.json"
+      }
+    },
+    {
+      "view": "left",
+      "tripoSlot": "LEFT",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left.txt",
+        "sha256": "930d957701cfabf7d03f3897a92da2a8695922a78df85660d4bd56c18aded35b"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+          "sha256": "81b4fcf1963fdf9e603deb9faa6e8eab70cf74d145d13446251acac446afcc1c"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-side.png",
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-side-g2",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+        "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/the-jackalope-side.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left-g2.txt",
+          "sha256": "2deb5dabdbccd83f454db099f790baac06ae5c7f696cc4f041ee3f616d64f932"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/checks-report.json"
+      }
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/back.txt",
+        "sha256": "12e46d4582fd411f9b9fc6122b69b384aae5cfbcca8c271b48e80dc2ed4c225b"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_back.png",
+          "sha256": "4cf6e8eadd6098cf4af08f1f315f94c0090db34ff4546a4ed809b3edaf7e07f1"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+          "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+        },
+        {
+          "role": "selected_left_profile_surface_and_tail_consistency",
+          "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+          "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+          "status": "frozen_selected_left_view"
+        }
+      ],
+      "expectedOutputName": "the-jackalope-back.png",
+      "result": {
+        "generationId": "the-jackalope-tabletop-metal-1c-back-g1",
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-back.png",
+        "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6",
+        "width": 1086,
+        "height": 1448,
+        "candidate": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/the-jackalope-back.png",
+        "prompt": {
+          "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/back.txt",
+          "sha256": "12e46d4582fd411f9b9fc6122b69b384aae5cfbcca8c271b48e80dc2ed4c225b"
+        },
+        "checks": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/checks-report.json"
+      }
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "the-jackalope",
+    "role": "creature",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/palette.json",
+      "sha256": "824657a46b751f10b2500fbfd42aaf0f49f6fa7992096fbfbd9f501e6073ed86"
+    },
+    "qualityReference": {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    "minimumTopPct": null,
+    "generateSheet": true,
+    "result": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+      "summary": {
+        "PASS": 34,
+        "WARN": 0,
+        "FAIL": 0
+      }
+    },
+    "sheet": "art/imagegen/concept-the-jackalope-codex/sheet-the-jackalope.png",
+    "selectedPalette": {
+      "path": "art/imagegen/concept-the-jackalope-codex/palette.json",
+      "sha256": "824657a46b751f10b2500fbfd42aaf0f49f6fa7992096fbfbd9f501e6073ed86"
+    }
+  },
+  "sourceControls": {
+    "allViewsUseSameDraft": true,
+    "rightSlotEmpty": true,
+    "backRequiresFrozenSelectedLeftView": true,
+    "retainFourOriginalPawContactsAndOneCommonPose": true,
+    "clearlySeparateEarAndAntlerSilhouettesWhereVisible": true,
+    "confirmMuzzleAndTailExtentAndActualContactsOnProductionMesh": true
+  },
+  "productionEligible": false
+}

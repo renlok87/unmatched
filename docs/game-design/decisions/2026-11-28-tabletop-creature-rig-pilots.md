@@ -1,0 +1,12 @@
+# 2026-11-28 · Пилотные риги для трёх серебряных миниатюр
+
+Владелец ответил «Делал я всё утверждаю» на вопрос об обоих пилотах. Решение разрешает этап 1b для трёх скульптов по принятым фронтам и съёмку ортопроекций из выгруженных черновиков.
+
+| Схема пилота | Фигуры и входы | Основание |
+| --- | --- | --- |
+| Четыре опоры, 18 костей | [Wolf G3](../../../art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json) и [The Jackalope G3](../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json) | После повторного импорта FBX в Blender максимальный дрейф подошвы в пробе переноса веса составил 0,00002382 UU. При подъёме передних лап задние опоры сместились максимум на 0,00001209 UU. Корень сохранил положение. Замеры получены на прокси. [Проба четырёх опор](../../art-pipeline/rig/quadruped-probe-2026-11-28/README.md) |
+| Неподвижная опора, 10 костей | [Kakodaemon G4](../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json) | В четырёх статических позах The Genie смещение закреплённой области было меньше 0,000004 UU. Кисти двигались независимо на 3,43 и 3,71 UU. [Проба The Genie](../../../art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/README.md) |
+
+Для 1b сверяются хэш принятого фронта, очередь и кредиты Tripo. В пакет черновика входят идентификатор задачи, настройки, фактические траты, GLB, source-spec и ортопроекции. По ним готовится лист 1c с проверкой фактической стороны профиля, нулём автоматических FAIL, оценкой от 8,0 и отсутствием вето. [Порядок Tripo 1b](../../../.agents/skills/3d-model-pipeline/references/tripo3d-stages.md).
+
+Перед допуском игрового ассета нужны проверки фактической геометрии, иерархии, весов и деформаций H2, контактов и циклов клипов, повторного чтения импорта, а также K1 и K2 на Marmoreal и Sarpedon. Для Волка и Джекалопа проверяются четыре отдельные лапы и неподвижность заданных опор. Для Какодемона проверяются неподвижность нижней дуги, независимые жесты рук, просветы и габарит кисти. Замеры этих фигур и штатные регрессии служат основанием для выпуска производственных семейств. [Wolf](../../../art/pipeline-candidates/ASSET-WOLF-001/STOP-RIG-CONTRACT-3.md) · [The Jackalope](../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/STOP-RIG-CONTRACT-3.md) · [Kakodaemon](../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/STOP-RIG-CONTRACT-3.md).

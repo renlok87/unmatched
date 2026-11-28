@@ -11,6 +11,12 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 # shows the game look (import_hipoly_lookdev.py) and is not imported here
 SOURCES = {
     "KingArthur": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20261016-h2-tripo/source/king-arthur-h2-tripo-4f059621-tex8k-pbr-clean.glb",
+    "Achilles": "art/pipeline-candidates/ASSET-ACHILLES-001/20261013-h2-tripo/source/achilles-h2-tripo-b467cd91-tex8k-pbr-clean.glb",
+    "Beowulf": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-tripo/source/beowulf-h2-tripo-ada45143-tex8k-pbr-clean.glb",
+    "LittleRed": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/source/little-red-h2-tripo-d6fc3621-parts14-clean.glb",
+}
+MATERIAL_OVERRIDES = {
+    "LittleRed": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P1",
 }
 
 
@@ -78,8 +84,19 @@ def import_one(key, rel):
             unreal.EditorAssetLibrary.save_loaded_asset(m)
     meshes = [a for a in assets if isinstance(unreal.load_asset(a), unreal.StaticMesh)]
     log("%s assets=%d staticMeshes=%s" % (key, len(assets), meshes))
+    if not ok or len(meshes) != 1:
+        raise RuntimeError("Expected one combined showcase mesh for " + key)
+    material_path = MATERIAL_OVERRIDES.get(key)
+    material = unreal.load_asset(material_path) if material_path else None
+    if material_path and not material:
+        raise RuntimeError("Showcase material missing: " + material_path)
     for a in meshes:
         sm = unreal.load_asset(a)
+        if material:
+            slots = sm.get_editor_property("static_materials")
+            for slot in slots:
+                slot.set_editor_property("material_interface", material)
+            sm.set_editor_property("static_materials", slots)
         try:
             nanite = sm.get_editor_property("nanite_settings")
             nanite.set_editor_property("enabled", True)
@@ -92,6 +109,6 @@ def import_one(key, rel):
     unreal.EditorAssetLibrary.save_directory(dest)
 
 
-for k, r in SOURCES.items():
-    import_one(k, r)
+for k in os.environ.get("UM_SHOWCASE_HEROES", "KingArthur").split(","):
+    import_one(k, SOURCES[k])
 log("done")

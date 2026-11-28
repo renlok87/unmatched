@@ -106,6 +106,9 @@ export interface CombatState {
   readonly defenseValue: number;
   readonly predictedAttackValue?: number;
   readonly defenseFaceUp?: boolean;
+  readonly bonusAttackName?: string;
+  readonly bonusAttackBoost?: number;
+  readonly followUpAttack?: { readonly name: string; readonly value: number; readonly boost?: number };
   readonly startedAt: Date;
   readonly timeoutAt?: Date;
 }
@@ -367,6 +370,7 @@ export interface LastEffect {
 export interface GameStateMetadata {
   /** Maneuver has drawn and spent its action; movement/boost still await the owner. */
   readonly pendingManeuver?: { readonly id: string; readonly playerId: string };
+  readonly pendingSchemeCardId?: string;
   /** MS-T-14: public trail of the last maneuver or MOVE/PLACE effect (see LastMovement) */
   readonly lastMovement?: LastMovement;
   /** DE-016: effects skipped for lack of a legal target (see SkippedEffect) */
@@ -496,6 +500,7 @@ export interface PendingEffect {
   readonly numberChoice?: 'PREDICT_ATTACK' | 'CALL_OPPONENT_CARD_VALUE';
   readonly cardChoice?: CardChoice;
   readonly cardOwnerId?: string;
+  readonly rageCost?: number;
   /** Исходный текст — для лога/тестера */
   readonly text?: string;
 

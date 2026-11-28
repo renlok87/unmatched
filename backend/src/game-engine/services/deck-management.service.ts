@@ -8,9 +8,11 @@
  * - Проверка лимитов руки
  */
 
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { GameState, GamePhase } from '../models/game-state.model';
 import { applyTerminalState } from '../engine/terminal-state';
+import { damageFighter } from '../engine/fighter-damage';
+import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { Card, HandCard, DeckState, HandZone } from '../models/card.model';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 
@@ -27,6 +29,8 @@ export interface DeckOperationResult {
 
 @Injectable()
 export class DeckManagementService {
+  constructor(@Optional() private readonly abilityRegistry?: HeroAbilityRegistry) {}
+
   private readonly logger = new Logger(DeckManagementService.name);
 
   // initializeDeck/createHeroCards удалены (A8): были заглушками с
@@ -46,6 +50,7 @@ export class DeckManagementService {
     userId: string,
     count: number,
   ): Promise<GameState> {
+    const before = state;
     state = applyTerminalState(state);
     if (state.phase === GamePhase.GAME_OVER) return state;
     this.logger.debug(`Drawing ${count} cards for user ${userId}`);
@@ -66,8 +71,7 @@ export class DeckManagementService {
       if (currentDrawPile.length === 0) {
         state = applyTerminalState({
           ...state,
-          fighters: state.fighters.map(f => f.ownerId === userId && f.health > 0 && !f.isDefeated
-            ? { ...f, health: Math.max(0, f.health - 2) } : f),
+          fighters: state.fighters.map(f => f.ownerId === userId ? damageFighter(f, 2) : f),
         });
         if (state.phase === GamePhase.GAME_OVER) break;
         continue;
@@ -96,7 +100,7 @@ export class DeckManagementService {
       cards: currentHand,
     };
 
-    return {
+    const updated: GameState = {
       ...state,
       decks: {
         ...state.decks,
@@ -107,6 +111,7 @@ export class DeckManagementService {
         [userId]: newHandZone,
       },
     };
+    return this.abilityRegistry ? this.abilityRegistry.triggerNewDefeats(before, updated) : updated;
   }
 
   /**

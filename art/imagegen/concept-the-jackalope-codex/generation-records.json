@@ -83,7 +83,7 @@
     "width": 1752,
     "height": 2336,
     "date": "2026-11-27",
-    "selected": true,
+    "selected": false,
     "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g2/checks-report.json",
     "prompt": {
       "path": "art/imagegen/concept-the-jackalope-codex/prompts/the-jackalope-design-front-g2.txt",
@@ -106,11 +106,292 @@
       "visibleWatermark": false
     },
     "visualCheck": "Фигура и подставка полностью в кадре. Верхняя площадка показана ребром, четыре лапы имеют общую линию опоры, уши и рога читаются.",
-    "status": "selected_for_review",
+    "status": "superseded_after_review",
     "checkSummary": {
       "PASS": 13,
       "WARN": 0,
       "FAIL": 0
     }
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1a-design-front-g3",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1a",
+    "view": "design-front",
+    "attempt": 3,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/design/the-jackalope-front.png",
+        "sha256": "d90f7cf7538c2d60be3e99624a7337e6d93fed164cb743e9710034713cd421cb",
+        "attachment": "referenced_image_paths[0]"
+      }
+    ],
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/prompt.txt",
+      "sha256": "45bb92b25b4c334d6b07e18c3de11408bd75690394d1074f3d5346187fd6a236"
+    },
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+    "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1510338,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "nativeFile": "exec-ef8f61a9-117d-4c8b-8af6-a41aea435b33.png",
+      "savedAtUtc": "2026-11-28T01:23:55+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "На 96×128 между ушами и роговыми вилками сохраняется тёмный просвет. Видны четыре лапы, передний просвет и прямая кромка подставки. Основные ветви рогов немного выше ушей.",
+    "status": "front_accepted"
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1c-front-g1",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1c",
+    "view": "front",
+    "side_view": null,
+    "attempt": 1,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_front.png",
+        "sha256": "485690d6085f5159bd8eca55bff1a353f6a37e11f0a84a04420f8142945249fe",
+        "role": "pose_camera_and_occlusion",
+        "attachment": "referenced_image_paths[0]"
+      },
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+        "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+        "role": "design_and_material",
+        "attachment": "referenced_image_paths[1]"
+      }
+    ],
+    "prompt_key": "1c/front/g1",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/front.txt",
+      "sha256": "90471d1c05e0fbd80a945d09ed0031b34020ccd018be1bb7c7e138880531882e"
+    },
+    "correction": null,
+    "original_path": "C:/Users/ren/.codex/generated_images/01a21fce-539a-7de3-872f-571577eb2d9a/exec-0105bf10-0744-4440-98ee-d56b019b0b2b.png",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/the-jackalope-front.png",
+    "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1601053,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "arguments": {
+        "transparent_background": false
+      },
+      "format": "PNG",
+      "nativeFile": "exec-0105bf10-0744-4440-98ee-d56b019b0b2b.png",
+      "savedAtUtc": "2026-11-28T01:39:55.789924+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/front-g1/checks-report.json",
+    "checkSummary": {
+      "PASS": 12,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "Прямой анфас, четыре группы лап на общей линии. Уши и рога раздельны. Тонкий тёмный просвет до подставки между передними лапами. Подставка и фигура целиком в кадре.",
+    "status": "selected_for_review"
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1c-side-g1",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1c",
+    "view": "side",
+    "side_view": "left",
+    "attempt": 1,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "81b4fcf1963fdf9e603deb9faa6e8eab70cf74d145d13446251acac446afcc1c",
+        "role": "pose_camera_and_occlusion",
+        "attachment": "referenced_image_paths[0]"
+      },
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+        "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+        "role": "design_and_material",
+        "attachment": "referenced_image_paths[1]"
+      }
+    ],
+    "prompt_key": "1c/side/g1",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left.txt",
+      "sha256": "930d957701cfabf7d03f3897a92da2a8695922a78df85660d4bd56c18aded35b"
+    },
+    "correction": null,
+    "original_path": "C:/Users/ren/.codex/generated_images/01a21fce-539a-7de3-872f-571577eb2d9a/exec-b38ba18e-444d-499b-8b34-dd80944597ca.png",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/side-g1/the-jackalope-side.png",
+    "sha256": "13b897a7f8a44a2a14ada1f407a861717efb5af71c6459757546d1751fa681ed",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1552469,
+    "date": "2026-11-28",
+    "selected": false,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "arguments": {
+        "transparent_background": false
+      },
+      "format": "PNG",
+      "nativeFile": "exec-b38ba18e-444d-499b-8b34-dd80944597ca.png",
+      "savedAtUtc": "2026-11-28T01:40:22.125815+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/side-g1/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "Камера показывает левый бок. Хвост выступает за заднюю кромку, а нижний контур бедра касается верхней кромки. Назначена коррекция G2.",
+    "status": "superseded_after_visual_check"
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1c-side-g2",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1c",
+    "view": "side",
+    "side_view": "left",
+    "attempt": 2,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "81b4fcf1963fdf9e603deb9faa6e8eab70cf74d145d13446251acac446afcc1c",
+        "role": "pose_camera_and_occlusion",
+        "attachment": "referenced_image_paths[0]"
+      },
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+        "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+        "role": "design_and_material",
+        "attachment": "referenced_image_paths[1]"
+      }
+    ],
+    "prompt_key": "1c/side/g2",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/left-g2.txt",
+      "sha256": "2deb5dabdbccd83f454db099f790baac06ae5c7f696cc4f041ee3f616d64f932"
+    },
+    "correction": "Correction for the left elevation: the compact tail is a very small rounded mound attached high and close against the rump, entirely inside the rear plinth edge. The tail tip sits distinctly to the LEFT of the right plinth edge, with clear empty charcoal between the tip and the vertical line from the right plinth edge. From just behind the planted near rear paw to the back of the rump, leave a clearly visible uninterrupted ribbon of charcoal above the plinth; the rump is suspended and the paw alone meets the plinth. Keep the same two overlapping legs and the same tightly packed silhouette, true left camera and overall framing.",
+    "original_path": "C:/Users/ren/.codex/generated_images/01a21fce-539a-7de3-872f-571577eb2d9a/exec-3a75b2d3-5cb7-4737-ba6c-1b51f4db6207.png",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/the-jackalope-side.png",
+    "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1529246,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "arguments": {
+        "transparent_background": false
+      },
+      "format": "PNG",
+      "nativeFile": "exec-3a75b2d3-5cb7-4737-ba6c-1b51f4db6207.png",
+      "savedAtUtc": "2026-11-28T01:41:30.634357+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/side-g2/checks-report.json",
+    "checkSummary": {
+      "PASS": 13,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "Левый бок, морда направлена влево. Компактный хвост внутри задней кромки. За ближней задней лапой над подставкой виден тёмный просвет. Морда сохраняет вынос перед подставкой из орто черновика.",
+    "status": "selected_for_review"
+  },
+  {
+    "id": "the-jackalope-tabletop-metal-1c-back-g1",
+    "card_id": "ASSET-THE-JACKALOPE-001",
+    "figure_id": "Bigfoot/sidekick/the-jackalope",
+    "stage": "1c",
+    "view": "back",
+    "side_view": null,
+    "attempt": 1,
+    "tool": "Codex ImageGen",
+    "mode": "edit",
+    "references": [
+      {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_back.png",
+        "sha256": "4cf6e8eadd6098cf4af08f1f315f94c0090db34ff4546a4ed809b3edaf7e07f1",
+        "role": "pose_camera_and_occlusion",
+        "attachment": "referenced_image_paths[0]"
+      },
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+        "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+        "role": "design_and_material",
+        "attachment": "referenced_image_paths[1]"
+      },
+      {
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+        "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029",
+        "role": "selected_left_profile_surface_and_tail_consistency",
+        "attachment": "referenced_image_paths[2]"
+      }
+    ],
+    "prompt_key": "1c/back/g1",
+    "prompt": {
+      "path": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/back.txt",
+      "sha256": "12e46d4582fd411f9b9fc6122b69b384aae5cfbcca8c271b48e80dc2ed4c225b"
+    },
+    "correction": null,
+    "original_path": "C:/Users/ren/.codex/generated_images/01a21fce-539a-7de3-872f-571577eb2d9a/exec-c1a54d97-752f-40f8-b9d0-ed1ac876cdda.png",
+    "saved_path": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/the-jackalope-back.png",
+    "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6",
+    "width": 1086,
+    "height": 1448,
+    "bytes": 1525990,
+    "date": "2026-11-28",
+    "selected": true,
+    "imagegen": {
+      "tool": "image_gen.imagegen",
+      "arguments": {
+        "transparent_background": false
+      },
+      "format": "PNG",
+      "nativeFile": "exec-c1a54d97-752f-40f8-b9d0-ed1ac876cdda.png",
+      "savedAtUtc": "2026-11-28T01:42:08.124723+00:00",
+      "export": "Byte-for-byte copy of the native PNG",
+      "visibleWatermark": false
+    },
+    "checks": "art/imagegen/concept-the-jackalope-codex/checks/back-g1/checks-report.json",
+    "checkSummary": {
+      "PASS": 12,
+      "WARN": 0,
+      "FAIL": 0
+    },
+    "visualCheck": "Вид строго сзади. Два уха и два рога разделены. Видны обе задние лапы, отдельные массы бёдер, компактный хвост и просвет над подставкой.",
+    "status": "selected_for_review"
   }
 ]

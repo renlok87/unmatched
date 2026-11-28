@@ -1,0 +1,47 @@
+ROOM roster-next-red-focus WPB2DE
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Little Red', True], ['Medusa', True]]}
+FIXTURE {"code":"WPB2DE","sequence":2,"fixture":{"positions":{"Little Red":{"x":3,"y":3},"Huntsman":{"x":3,"y":5},"Medusa":{"x":4,"y":3},"Harpies 1":{"x":2,"y":3},"Harpies 2":{"x":4,"y":5},"Harpies 3":{"x":5,"y":2}},"hands":{"Little Red":{"hand":["Never Leave the Path","What Big Ears You Have","What Big Eyes You Have","A Grimm Tale","What's That In My Basket?"],"top":["What Big Ears You Have","Long Have I Sought You","A Grimm Tale","What Large Hands You Have"]},"Medusa":{"hand":["Snipe","Feint","Second Shot","Hiss and Slither","Regroup"],"top":["Snipe"]}}}}
+WPB2DE seq=2 seat=0 scheme Never Leave the Path
+OPTIONS_PICK 3 1 Нож — нанести 2 урона врагам в зоне
+WPB2DE seq=3 seat=0 CHOOSE_ONE
+CHECK WPB2DE 4 wild-knife [('Little Red', 14, []), ('Huntsman', 9, []), ('Medusa', 14, []), ('Harpies', 0, []), ('Harpies', 0, []), ('Harpies', 0, [])]
+WPB2DE seq=4 seat=0 scheme A Grimm Tale
+CHOICE 5 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+WPB2DE seq=5 seat=1 TARGET_FIGHTER
+WPB2DE seq=6 seat=1 Medusa: Snipe vs Little Red
+WPB2DE seq=7 seat=0 defense What Big Eyes You Have
+COMBAT {"n": 1, "seq": 9, "attackerWon": false, "finalAttack": 0, "finalDefense": 3, "appliedEffects": [{"i": 0, "kind": "CANCEL_EFFECTS", "side": "DEFENDER", "text": "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.", "hidden": {"note": "Эффекты карты противника отменены"}, "source": {"kind": "CARD", "name": "What Big Eyes You Have 🐺", "cardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "catalogId": "cmq7d7b2j00pfwi74v9h6igpj"}, "timing": "IMMEDIATELY", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b2j00pfwi74v9h6igpj-immediately-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}, {"i": 1, "kind": "SET_OPPONENT_CARD_VALUE", "side": "DEFENDER", "text": "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.", "value": 0, "source": {"kind": "CARD", "name": "What Big Eyes You Have 🐺", "cardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "catalogId": "cmq7d7b2j00pfwi74v9h6igpj"}, "timing": "IMMEDIATELY", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b2j00pfwi74v9h6igpj-immediately-1", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b4800rowi74iywm5i8b::0", "defenderCardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "defenderDamage": 0, "targetFighterId": "f-0-hero", "attackerPlayerId": "cmq7d4b260007wi20tutudxoa", "defenderPlayerId": "cmq7d4b3z000ewi205ca0fphl", "attackerFighterId": "f-1-hero", "attackerCardCancelled": true, "defenderCardCancelled": false}
+CHECK WPB2DE 9 wolfsbane-eyes [('Little Red', 13, []), ('Huntsman', 9, []), ('Medusa', 14, []), ('Harpies', 0, []), ('Harpies', 0, []), ('Harpies', 0, [])]
+WPB2DE seq=9 seat=1 Medusa: Feint vs Little Red
+COMBAT {"n": 1, "seq": 9, "attackerWon": false, "finalAttack": 0, "finalDefense": 3, "appliedEffects": [{"i": 0, "kind": "CANCEL_EFFECTS", "side": "DEFENDER", "text": "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.", "hidden": {"note": "Эффекты карты противника отменены"}, "source": {"kind": "CARD", "name": "What Big Eyes You Have 🐺", "cardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "catalogId": "cmq7d7b2j00pfwi74v9h6igpj"}, "timing": "IMMEDIATELY", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b2j00pfwi74v9h6igpj-immediately-0", "playerId": "cmq7d4b3z000ewi205ca0fphl"}, {"i": 1, "kind": "SET_OPPONENT_CARD_VALUE", "side": "DEFENDER", "text": "Cancel all effects on your opponent's card. 🌹 Also ignore the value of your opponent's card.", "value": 0, "source": {"kind": "CARD", "name": "What Big Eyes You Have 🐺", "cardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "catalogId": "cmq7d7b2j00pfwi74v9h6igpj"}, "timing": "IMMEDIATELY", "outcome": "APPLIED", "targets": [], "effectId": "cmq7d7b2j00pfwi74v9h6igpj-immediately-1", "playerId": "cmq7d4b3z000ewi205ca0fphl"}], "attackerCardId": "cmq7d7b4800rowi74iywm5i8b::0", "defenderCardId": "cmq7d7b2j00pfwi74v9h6igpj::1", "defenderDamage": 0, "targetFighterId": "f-0-hero", "attackerPlayerId": "cmq7d4b260007wi20tutudxoa", "defenderPlayerId": "cmq7d4b3z000ewi205ca0fphl", "attackerFighterId": "f-1-hero", "attackerCardCancelled": true, "defenderCardCancelled": false}
+CHECK WPB2DE 10 ears-disabled [('Little Red', 13, []), ('Huntsman', 9, []), ('Medusa', 14, []), ('Harpies', 0, []), ('Harpies', 0, []), ('Harpies', 0, [])]
+WPB2DE seq=10 seat=0 no defense
+WPB2DE seq=11 seat=0 Little Red: What's That In My Basket? vs Medusa
+WPB2DE seq=12 seat=1 no defense
+WPB2DE seq=13 seat=0 maneuver with no move
+WPB2DE seq=15 seat=1 TARGET_FIGHTER
+WPB2DE seq=16 seat=1 Medusa: Second Shot vs Little Red
+WPB2DE seq=17 seat=0 defense What Big Ears You Have
+WPB2DE seq=19 seat=1 decline Second Shot BOOST
+COMBAT {"n": 4, "seq": 20, "attackerWon": false, "finalAttack": 3, "finalDefense": 4, "appliedEffects": [{"i": 0, "kind": "BOOST", "side": "ATTACKER", "text": "You may BOOST this attack.", "hidden": {"note": "Ожидает выбора BOOST-карты (после reveal)"}, "source": {"kind": "CARD", "name": "Second Shot", "cardId": "cmq7d7b4100rawi746oxx1hsf::1", "catalogId": "cmq7d7b4100rawi746oxx1hsf"}, "timing": "DURING", "outcome": "CHOICE", "targets": ["cmq7d4b260007wi20tutudxoa"], "effectId": "cmq7d7b4100rawi746oxx1hsf-during-0", "playerId": "cmq7d4b260007wi20tutudxoa"}], "attackerCardId": "cmq7d7b4100rawi746oxx1hsf::1", "defenderCardId": "cmq7d7b2l00phwi74hucdcbtt::1", "defenderDamage": 0, "targetFighterId": "f-0-hero", "attackerPlayerId": "cmq7d4b260007wi20tutudxoa", "defenderPlayerId": "cmq7d4b3z000ewi205ca0fphl", "attackerFighterId": "f-1-hero", "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK WPB2DE 20 wild-ears [('Little Red', 10, []), ('Huntsman', 9, []), ('Medusa', 10, []), ('Harpies', 0, []), ('Harpies', 0, []), ('Harpies', 0, [])]
+WPB2DE seq=20 seat=1 maneuver with no move
+WPB2DE seq=22 seat=0 draw Huntsman card
+WPB2DE seq=24 seat=0 Huntsman: Long Have I Sought You vs Medusa
+WPB2DE seq=25 seat=1 no defense
+WPB2DE seq=26 seat=1 TARGET_FIGHTER
+WPB2DE seq=27 seat=1 Medusa: Snipe vs Little Red
+WPB2DE seq=28 seat=0 defense What Big Ears You Have
+COMBAT {"n": 6, "seq": 30, "attackerWon": false, "finalAttack": 3, "finalDefense": 4, "appliedEffects": [{"i": 0, "kind": "DRAW_CARD", "side": "ATTACKER", "text": "Draw 1 card.", "value": 1, "source": {"kind": "CARD", "name": "Snipe", "cardId": "cmq7d7b4800rowi74iywm5i8b::1", "catalogId": "cmq7d7b4800rowi74iywm5i8b"}, "timing": "AFTER", "outcome": "APPLIED", "targets": ["cmq7d4b260007wi20tutudxoa"], "effectId": "cmq7d7b4800rowi74iywm5i8b-after-0", "playerId": "cmq7d4b260007wi20tutudxoa"}], "attackerCardId": "cmq7d7b4800rowi74iywm5i8b::1", "defenderCardId": "cmq7d7b2l00phwi74hucdcbtt::0", "defenderDamage": 0, "targetFighterId": "f-0-hero", "attackerPlayerId": "cmq7d4b260007wi20tutudxoa", "defenderPlayerId": "cmq7d4b3z000ewi205ca0fphl", "attackerFighterId": "f-1-hero", "attackerCardCancelled": false, "defenderCardCancelled": false}
+CHECK WPB2DE 30 knife-ears [('Little Red', 9, []), ('Huntsman', 9, []), ('Medusa', 6, []), ('Harpies', 0, []), ('Harpies', 0, []), ('Harpies', 0, [])]
+WPB2DE seq=30 seat=1 maneuver with no move
+WPB2DE seq=32 seat=0 draw from Little Red deck
+WPB2DE seq=34 seat=0 draw from Little Red deck
+WPB2DE seq=36 seat=1 TARGET_FIGHTER
+WPB2DE seq=37 seat=1 draw from Medusa deck
+WPB2DE seq=39 seat=1 draw from Medusa deck
+WPB2DE seq=41 seat=0 scheme A Grimm Tale
+WPB2DE seq=42 seat=0 Little Red: What Large Hands You Have vs Medusa
+WPB2DE seq=43 seat=1 no defense
+WPB2DE seq=44 seat=0 recover previous discard
+FOCUS_PASS red-basket-defense WPB2DE

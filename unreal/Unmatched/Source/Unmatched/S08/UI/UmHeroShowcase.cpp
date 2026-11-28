@@ -350,7 +350,10 @@ void AUmHeroShowcase::Frame(int32 Side) {
   // vertical FOV of the 2:3 target from the horizontal FOV
   const double HalfH = FMath::DegreesToRadians(CaptureFovDeg * 0.5);
   const double HalfV = FMath::Atan(FMath::Tan(HalfH) * double(UmShowcase::TargetH) / double(UmShowcase::TargetW));
-  const double Dist = (TopUU * FrameMargin * 0.5) / FMath::Tan(HalfV);
+  // Beowulf's upright sword sits in front of the figure and projects past the bounds-based framing.
+  const bool bBeowulfShowcase = HiPoly[Side]->GetStaticMesh() && Spec[Side] && Spec[Side]->Key == TEXT("Beowulf");
+  const double Margin = bBeowulfShowcase ? FrameMargin * 1.08 : FrameMargin;
+  const double Dist = (TopUU * Margin * 0.5) / FMath::Tan(HalfV);
   const double CamZ = TopUU * CameraHeightK;
   const double AimZ = TopUU * 0.5;
   const FVector Cam = O + FVector(-Dist, 0.0, CamZ);

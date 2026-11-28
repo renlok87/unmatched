@@ -113,16 +113,26 @@ void UUmSelectTile::Apply(const FUmSelectTileModel& InModel, const FVector2D& In
     Band->SetBrush(FSlateRoundedBoxBrush(Ink, FVector4(0.0f, 0.0f, 6.0f, 6.0f)));
   }
   if (Caption) {
-    const FText Label = FText::FromString(Model.Label);
     const FName CaptionToken(TEXT("type.caption"));
     FSlateFontInfo Font = Theme.Font(CaptionToken);
-    const float Available = SizeSu.X - 2.0f * (TileInsetSu + TileCaptionPaddingSu);
-    const float Natural = UmTextFit::WidthSu(Label, CaptionToken);
+    FString Label = Model.Label;
+    const float Available = SizeSu.X - 2.0f * (TileInsetSu + TileCaptionPaddingSu) - 2.0f;
+    const float Natural = UmTextFit::WidthSu(FText::FromString(Label), CaptionToken);
     if (Natural > Available && Available > 0.0f) {
-      Font.Size = FMath::Max(9.0f, FMath::FloorToFloat(Font.Size * Available / Natural));
+      const float SingleLineSize = FMath::FloorToFloat(Font.Size * Available / Natural);
+      int32 SplitAt = INDEX_NONE;
+      if (SingleLineSize < 10.0f && Label.FindChar(TEXT(' '), SplitAt)) {
+        const float FirstWidth = UmTextFit::WidthSu(FText::FromString(Label.Left(SplitAt)), CaptionToken);
+        const float RestWidth = UmTextFit::WidthSu(FText::FromString(Label.Mid(SplitAt + 1)), CaptionToken);
+        const float Longest = FMath::Max(FirstWidth, RestWidth);
+        Font.Size = FMath::Clamp(FMath::FloorToFloat(Font.Size * Available / Longest), 7.0f, 11.0f);
+        Label[SplitAt] = TEXT('\n');
+      } else {
+        Font.Size = FMath::Max(7.0f, SingleLineSize);
+      }
     }
     Caption->SetFont(Font);
-    Caption->SetText(Label);
+    Caption->SetText(FText::FromString(Label));
   }
   if (Badge && BadgeText) {
     Badge->SetBrush(FSlateRoundedBoxBrush(TeamColor(Model.BadgeLook), 0.5f * TileBadgeSu, S08TeamPalette::Keyline(), 2.0f));
@@ -137,14 +147,18 @@ void UUmSelectTile::Layout() {
   const float Rise = bHover && IsClickable() ? TileHoverRiseSu : 0.0f;
   const float W = SizeSu.X, H = SizeSu.Y;
   const float Y0 = -Rise;
+  const bool bTwoLines = Caption && Caption->GetText().ToString().Contains(TEXT("\n"));
+  const float BandHeight = bTwoLines ? TileBandSu + 8.0f : TileBandSu;
   Place(Plate, FVector2D(0.0f, Y0), FVector2D(W, H));
   // the image inside the plate rim (4 su), above the caption band
   const float Inset = TileInsetSu;
-  Place(Picture, FVector2D(Inset, Y0 + Inset), FVector2D(W - 2.0f * Inset, H - 2.0f * Inset - TileBandSu));
-  Place(Glyph, FVector2D(Inset, Y0 + 0.5f * (H - TileBandSu) - 36.0f), FVector2D(W - 2.0f * Inset, 64.0f));
-  Place(Band, FVector2D(Inset, Y0 + H - Inset - TileBandSu), FVector2D(W - 2.0f * Inset, TileBandSu));
+  Place(Picture, FVector2D(Inset, Y0 + Inset), FVector2D(W - 2.0f * Inset, H - 2.0f * Inset - BandHeight));
+  Place(Glyph, FVector2D(Inset, Y0 + 0.5f * (H - BandHeight) - 36.0f), FVector2D(W - 2.0f * Inset, 64.0f));
+  Place(Band, FVector2D(Inset, Y0 + H - Inset - BandHeight), FVector2D(W - 2.0f * Inset, BandHeight));
   const float CaptionInset = Inset + TileCaptionPaddingSu;
-  Place(Caption, FVector2D(CaptionInset, Y0 + H - Inset - TileBandSu + 5.0f), FVector2D(W - 2.0f * CaptionInset, 20.0f));
+  const float CaptionPadY = bTwoLines ? 1.0f : 5.0f;
+  Place(Caption, FVector2D(CaptionInset, Y0 + H - Inset - BandHeight + CaptionPadY),
+        FVector2D(W - 2.0f * CaptionInset, BandHeight - 2.0f * CaptionPadY));
   // the frame: the viewer's team colour on hover / selected, the bronze edge otherwise
   if (Frame) {
     const bool bLit = (bHover && IsClickable()) || Model.bSelected;

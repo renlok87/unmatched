@@ -761,7 +761,15 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
               !(*EffectObject)->TryGetStringField(TEXT("name"), Name)) {
             (*EffectObject)->TryGetStringField(TEXT("id"), Name);
           }
+          if (Name == TEXT("rage")) {
+            int32 Rage = 0;
+            bool bRagePresent = false;
+            if (FS08Contracts::ReadIntLike(EffectObject->ToSharedRef(), TEXT("value"), Rage, bRagePresent) && bRagePresent) {
+              Name = FString::Printf(TEXT("RAGE %d/3"), FMath::Clamp(Rage, 0, 3));
+            }
+          }
         }
+        if (Name.RemoveFromStart(TEXT("basket-"))) Name = TEXT("BASKET ") + Name;
         Name.TrimStartAndEndInline();
         if (!Name.IsEmpty()) Entry.Effects.Add(Name);
       }

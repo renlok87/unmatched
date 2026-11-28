@@ -346,7 +346,70 @@ def test_prepare_second_writes_opus_prompt_and_ascii_args(tmp_path, capsys):
         s.prepare(row, 1, second=True)
 
 
-def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path, capsys):
+def set_up_versioned_front(repo: Path):
+    package = repo / S.default_row(K)["package"]
+    asset = repo / "art/pipeline-candidates" / AID
+    card = asset / "asset-card.yaml"
+    card.write_text(S.read(card).replace("ROLE: hero", 'ROLE: "hero" # checker role').replace(
+        "  - art/imagegen/hero-quality-v1/reference/q.png", '  - "art/imagegen/hero-quality-v1/reference/q.png"'),
+        encoding="utf-8")
+    orthos = asset / "20261014-draft-tripo/orthos"
+    draft = orthos.parent / "reports/tripo-run.json"
+    approved = package / f"checks/design-front-g3/{K}-front.png"
+    view_png(approved)
+
+    def ref(path):
+        return {"path": b.rel(path, repo), "sha256": b.sha256(path)}
+
+    design = ref(approved)
+    view_png(orthos / "ortho_right.png")
+    S.write(draft, {
+        "asset_id": AID, "stage": "1b draft", "front_input": design,
+        "orthos": {"exit": 0, "dir": b.rel(orthos, repo),
+                   "views": {view: ref(orthos / f"ortho_{view}.png") for view in ("front", "left", "back", "right")}},
+    })
+    records = S.data(package / "generation-records.json")
+    for record, ortho in zip(records, ("front", "left", "back")):
+        record["references"] = [ref(orthos / f"ortho_{ortho}.png"), design]
+    side = records[1]
+    side["side_view"] = "left"
+    parent = dict(side, id="side-g1", selected=False)
+    records.append(parent)
+    edited = package / f"concepts/1c/{K}-side-g2.png"
+    view_png(edited)
+    S.write(package / "checks/side-g2/checks-report.json", {})
+    side.update(dict(id="side-g2", attempt=2, parent_generation_id=parent["id"], saved_path=b.rel(edited, repo),
+                     sha256=b.sha256(edited), references=[ref(repo / parent["saved_path"]), design]))
+    records[2]["references"].append(ref(edited))
+    S.write(package / "generation-records.json", records)
+
+    evidence = asset / "evidence/acceptance-concept/20261013-tabletop-front-r2"
+    cards = []
+    for index, name in enumerate(("card.json", "card-2.json"), 1):
+        acceptor = {"profile": "Codex independent", "session_id": f"codex:front-reviewer-{index}"}
+        S.write(evidence / name, dict(schema="unmatched.concept-acceptance/1", kind="concept", asset_id=AID,
+                                     cycle="r2", accepted_object=[design], score=8.1, verdict="pass",
+                                     acceptor=acceptor, executor_session_id="codex:front-author"))
+        cards.append(dict(path=b.rel(evidence / name, repo), score=8.1, verdict="pass", **acceptor))
+    final = evidence / "final.json"
+    S.write(final, dict(schema="unmatched.acceptance-final/1", asset_id=AID, cycle="r2", cards=cards,
+                        score=8.1, verdict="pass"))
+    S.write(package / "verification.json", dict(draft=b.rel(draft, repo),
+                                               design_front=dict(design, acceptance_final=b.rel(final, repo))))
+    checker = b.run([sys.executable, "tools/art/concept/check_concept_views.py", "--set", b.rel(package, repo),
+                     "--key", K, "--views", "front,side,back", "--role", "hero",
+                     "--palette", b.rel(package / "palette.json", repo), "--sheet", "--out", b.rel(package, repo),
+                     "--min-top-pct", "4", "--side-ortho", b.rel(orthos / "ortho_left.png", repo)], repo)
+    assert checker.returncode == 0, checker.stdout + checker.stderr
+    files = {f.relative_to(package).as_posix(): {"sha256": b.sha256(f), "bytes": f.stat().st_size}
+             for f in package.rglob("*") if f.is_file() and f.name != "manifest-sha256.json"}
+    S.write(package / "manifest-sha256.json", {"files": files})
+    return approved, final
+
+
+@pytest.mark.parametrize("case", ["legacy", "versioned", "versioned_separate_package"])
+def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path, capsys, case):
+    versioned = case != "legacy"
     repo = make_repo(tmp_path)
     work = tmp_path / "work"
     validation_dir = repo / "tools/art/acceptance"
@@ -358,12 +421,55 @@ def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path
     second = ["--acceptor-session-id", "codex:reviewer-2"]
     assert S.main(["prepare", K, "1", *common]) == 2
     assert "--acceptor-session-id" in capsys.readouterr().err
+    if versioned:
+        approved, approval = set_up_versioned_front(repo)
+        approval_card = approval.with_name("card-2.json")
+        original_card = approval_card.read_bytes()
+        wrong_object = S.data(approval_card)
+        wrong_object["accepted_object"][0]["path"] = b.rel(approved.parents[2] / "design" / f"{K}-front.png", repo)
+        S.write(approval_card, wrong_object)
+        assert S.main(["prepare", K, "1", *common, *first]) == 2
+        assert "карточка должна принимать точный анфас 1a" in capsys.readouterr().err
+        approval_card.unlink()
+        assert S.main(["prepare", K, "1", *common, *first]) == 2
+        assert "нет карточки этого цикла" in capsys.readouterr().err
+        approval_card.write_bytes(original_card)
+        draft = repo / "art/pipeline-candidates" / AID / "20261014-draft-tripo/reports/tripo-run.json"
+        original_draft = draft.read_bytes()
+        wrong_draft = S.data(draft)
+        wrong_draft["front_input"]["sha256"] = "0" * 64
+        S.write(draft, wrong_draft)
+        assert S.main(["prepare", K, "1", *common, *first]) == 2
+        assert "черновик должен быть сделан из утверждённого анфаса" in capsys.readouterr().err
+        wrong_draft = json.loads(original_draft)
+        wrong_draft["orthos"]["views"]["left"]["sha256"] = "0" * 64
+        S.write(draft, wrong_draft)
+        assert S.main(["prepare", K, "1", *common, *first]) == 2
+        assert "не совпадает путь или SHA-256 ortho_left.png" in capsys.readouterr().err
+        draft.write_bytes(original_draft)
+    if case == "versioned_separate_package":
+        row = S.default_row(K)
+        original_package = repo / row["package"]
+        row["package"] += "-r2"
+        shutil.copytree(original_package, repo / row["package"])
+        owned = work / "sheet-acceptance-owned.json"
+        S.write(owned, [row])
+        common += ["--owned", str(owned)]
     assert S.main(["prepare", K, "1", *common, *first]) == 0
     prepared = json.loads(capsys.readouterr().out)
     e = repo / prepared["evidence"]
     review = S.data(repo / prepared["review"])
     assert review["profile"] == "Codex independent" and review["session_id"] == first[-1]
     assert not (e / "acceptor-args.json").exists()
+    if versioned:
+        inputs = S.data(e / "launcher-inputs.json")
+        assert b.rel(approved, repo) in inputs["images"]
+        assert "/design/" not in "\n".join(inputs["images"])
+        assert b.rel(approval, repo) in inputs["review_hashes"]
+        assert inputs["review_hashes"][b.rel(draft, repo)] == b.sha256(draft)
+        if case == "versioned_separate_package":
+            assert inputs["constants"]["frames"]["dir"] == row["package"]
+            assert inputs["images"][4] == b.rel(approved, repo)
 
     def response(tag="", score=8.1):
         const = S.data(e / f"launcher-inputs{tag}.json")["constants"]
@@ -383,6 +489,15 @@ def test_codex_sheet_pair_validates_independent_sessions_and_references(tmp_path
     assert "сессии двух приёмщиков должны различаться" in capsys.readouterr().err
     assert S.main(["prepare-second", K, "1", *common, *second]) == 0
     result2 = response("-2", score=10.0)
+    if versioned:
+        approval_card.write_bytes(original_card + b"\n")
+        assert S.main(["finish-second", str(result2), *common]) == 1
+        assert b.rel(approval_card, repo) in S.read(e / "launcher-error.txt")
+        approval_card.write_bytes(original_card)
+        draft.write_bytes(original_draft + b"\n")
+        assert S.main(["finish-second", str(result2), *common]) == 1
+        assert b.rel(draft, repo) in S.read(e / "launcher-error.txt")
+        draft.write_bytes(original_draft)
     ortho = repo / "art/pipeline-candidates" / AID / "20261014-draft-tripo/orthos/ortho-framing.json"
     original = ortho.read_bytes()
     ortho.write_text('{"changed":true}', encoding="utf-8")

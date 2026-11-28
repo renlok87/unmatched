@@ -1,0 +1,114 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WOLF-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-front.png",
+      "sha256": "a55b172d3bb9a81c908d527e11df1235b30940bc093c9c69482823b98cfcffae"
+    },
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
+      "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a"
+    },
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-back.png",
+      "sha256": "8172122a322d8e426ab1cc625827343b651d32a3311bd855265db1ac26f0ca7e"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wolf-codex",
+    "files": [
+      "sheet-wolf.png",
+      "wolf-front.png",
+      "wolf-side.png",
+      "wolf-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wolf-codex/checks-report.json",
+    "art/imagegen/concept-wolf-codex/generation-records.json",
+    "art/imagegen/concept-wolf-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wolf-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 0, FAIL 0. Левый профиль совпадает по направлению с ortho_left.png (IoU 0.8567 против 0.5516 у зеркального)."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На wolf-front.png и wolf-back.png сразу читаются волчьи уши, широкий воротник и четыре опоры на одной линии. Пальцы соседних лап местами сливаются попарно. На wolf-side.png читаются морда, линия спины и один низкий хвост, дальние лапы почти полностью перекрыты в строгом профиле.",
+      "frames": [
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "C": {
+      "value": 1,
+      "rationale": "На sheet-wolf.png сходятся высота, линия лап, основной объём головы и гривы. wolf-front.png сохраняет утверждённый дизайн, wolf-back.png показывает симметричную стойку. В wolf-side.png низкий хвост идёт почти вертикально вдоль скакательного сустава, а в обеих ортопроекциях 1b он заметно отведён назад по диагонали. Это существенное расхождение формы и положения одного якоря относительно 1b.",
+      "frames": [
+        "sheet-wolf.png",
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "На wolf-front.png, wolf-side.png и wolf-back.png читаются крупные плоскости, промежуточные пряди и тонкая насечка. Веки, нос, усы в рельефе, пальцы и переход гривы в короткую шерсть различимы в едином сатиновом металле. По иерархии и чистоте скульптурных деталей лист достигает уровня Medusa.",
+      "frames": [
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "На sheet-wolf.png свотч #B7B6B3 соответствует сатиновому серебру фигуры. Все главные элементы видны в подходящих ракурсах. В wolf-side.png контур цельного низкого хвоста на 6 пикселей выходит за заднюю кромку подставки вместо положения внутри посадочного габарита.",
+      "frames": [
+        "sheet-wolf.png",
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Итог 7,5 ниже порога 8,0 при PASS G-CHECKS. Положение хвоста в профильной ортопроекции 1b существенно расходится с wolf-side.png, а выбранное изображение ещё немного выходит хвостом за заднюю кромку подставки.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "wolf-front.png",
+      "fix": "Give the adjacent front and rear paw toe groups a small readable separation in the frontal and rear projections while keeping all four paws on the same support plane.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "C",
+      "frame": "wolf-side.png",
+      "fix": "Revise the draft tail from its diagonally rearward projection to the low tucked tail shown in the selected left profile and regenerate the corresponding orthographic references.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "P",
+      "frame": "wolf-side.png",
+      "fix": "Keep the entire continuous low tail inside the rear pedestal rim with a small visible clearance in the left orthographic projection.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "known_issues": [],
+  "status_note": "Лист 1c возвращён на этап 1 для согласования формы хвоста с черновиком и проверки посадки на подставку."
+}

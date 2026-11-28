@@ -1,0 +1,179 @@
+{
+  "schema": "unmatched.wolf-1c-inputs/1",
+  "assetId": "ASSET-WOLF-001",
+  "stage": "1c",
+  "generator": "Codex ImageGen",
+  "status": "rendered_pending_visual_review",
+  "generationCount": 4,
+  "perViewLimits": {
+    "thisRun": 2,
+    "allRuns": 4
+  },
+  "geometry": {
+    "tripoDraftJobId": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+    "sha256": "505a5dce0cc4ffc0a24a62f4486f7ed7c10b6ae768843e788875563d3948e293",
+    "framing": {
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sha256": "b827fa83fd71bc0ab6401e0205f68f0ee23445ff7989633224584277df1ee09a"
+    },
+    "sourceSpec": {
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/source-specs/tripo-eb78f70c-draft.json",
+      "sha256": "743e3696e011acfc11fc9022734d0062a5184e3fa9be3509118f89ab3a3c011f"
+    },
+    "leftProfileObservation": {
+      "camera": "+X looking -X; nose faces image left",
+      "sourceSize": [
+        1152,
+        1536
+      ],
+      "inclusiveXAtLuminanceAbove110": {
+        "pedestalCropY1404To1439": [
+          229,
+          922
+        ],
+        "muzzleLeftmost": 58,
+        "tailRightmost": 1105
+      },
+      "muzzleOverhangPixels": 171,
+      "tailOverhangPixels": 183,
+      "geometryCorrection": "Tuck the tail low inside the pedestal rim in 1c. Preserve the natural muzzle and verify actual 3D horizontal extent including it before board validation."
+    }
+  },
+  "designReview": {
+    "score": 8.1,
+    "recordedVerdict": "pass",
+    "path": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json",
+    "sha256": "c36a8c8357a8be1e1523fd5af3c5c23bf140ed21c796c501a2c694318fcb899d"
+  },
+  "format": {
+    "aspect": "3:4",
+    "surface": "satin silver #B7B6B3",
+    "background": "#2E2E2E"
+  },
+  "views": [
+    {
+      "view": "front",
+      "tripoSlot": "FRONT",
+      "prompt": {
+        "path": "art/imagegen/concept-wolf-codex/prompts/draft-1c/front.txt",
+        "sha256": "9ca70cc26372bdbdbf2a9ed70c599c05591fa7be868bab70755d191e4f6ebb9d"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_front.png",
+          "sha256": "d672bf8ffb1c281bb0c1d1d27d892485652d5eacc9d391f0913df9d8ea120bd2"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+          "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+        }
+      ],
+      "expectedOutputName": "wolf-front.png",
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-front-g1",
+        "path": "art/imagegen/concept-wolf-codex/wolf-front.png",
+        "sha256": "a55b172d3bb9a81c908d527e11df1235b30940bc093c9c69482823b98cfcffae"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-front-g1"
+      ]
+    },
+    {
+      "view": "left",
+      "tripoSlot": "LEFT",
+      "prompt": {
+        "path": "art/imagegen/concept-wolf-codex/prompts/draft-1c/left.txt",
+        "sha256": "8e65bd98811881000dcd104c8d637ce1263256f3975d14f237d4cdccf0c8ac63"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_left.png",
+          "sha256": "7488910c225baf4986095bcb367267f685e07f5a99ca3132f907d48c11bf4650"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+          "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+        }
+      ],
+      "expectedOutputName": "wolf-side.png",
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-side-g2",
+        "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
+        "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-side-g1",
+        "wolf-tabletop-metal-1c-side-g2"
+      ]
+    },
+    {
+      "view": "back",
+      "tripoSlot": "BACK",
+      "prompt": {
+        "path": "art/imagegen/concept-wolf-codex/prompts/draft-1c/back.txt",
+        "sha256": "bc545805ddacb99ad0ade2498739f985fcd86a0c90336317df83b32f7ad2e604"
+      },
+      "orderedAttachments": [
+        {
+          "role": "pose_camera_and_occlusion",
+          "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_back.png",
+          "sha256": "1d043089839229b9e41f7ba2bf8b1e79f7d3db19a8083862270656c5ca35b77f"
+        },
+        {
+          "role": "design_and_material",
+          "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+          "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+        },
+        {
+          "role": "selected_left_profile_surface_and_tail_consistency",
+          "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
+          "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a",
+          "status": "selected_generation_attachment"
+        }
+      ],
+      "expectedOutputName": "wolf-back.png",
+      "result": {
+        "generation_id": "wolf-tabletop-metal-1c-back-g1",
+        "path": "art/imagegen/concept-wolf-codex/wolf-back.png",
+        "sha256": "8172122a322d8e426ab1cc625827343b651d32a3311bd855265db1ac26f0ca7e"
+      },
+      "attempt_ids": [
+        "wolf-tabletop-metal-1c-back-g1"
+      ]
+    }
+  ],
+  "checks": {
+    "tool": "tools/art/concept/check_concept_views.py",
+    "key": "wolf",
+    "role": "creature",
+    "views": [
+      "front",
+      "side",
+      "back"
+    ],
+    "sideOrtho": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho_left.png",
+    "sideView": "side",
+    "palette": {
+      "path": "art/imagegen/concept-wolf-codex/palette.json",
+      "sha256": "93f210a8168b60b2114f6c6eab6332e42fd081a8557bff92b3f2b32c2354fde7"
+    },
+    "qualityReference": {
+      "path": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+      "sha256": "e97c4a28be8adc63b560a323aa5283d791ae9c098473862f6f834ad7cb42bfc9"
+    },
+    "minimumTopPct": 4,
+    "generateSheet": true
+  },
+  "sourceControls": {
+    "allViewsUseSameDraft": true,
+    "rightSlotEmpty": true,
+    "backRequiresFrozenSelectedLeftView": true,
+    "fourFootPositionsAndOneCommonPose": true,
+    "tailAdjustmentMaintainsAllFourPawContacts": true
+  },
+  "productionEligible": false
+}

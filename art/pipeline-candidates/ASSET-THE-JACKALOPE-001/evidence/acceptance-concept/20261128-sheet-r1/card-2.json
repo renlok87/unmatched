@@ -1,0 +1,108 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-front.png",
+      "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3"
+    },
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+      "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029"
+    },
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-back.png",
+      "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jackalope-codex",
+    "files": [
+      "sheet-the-jackalope.png",
+      "the-jackalope-front.png",
+      "the-jackalope-side.png",
+      "the-jackalope-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+    "art/imagegen/concept-the-jackalope-codex/generation-records.json",
+    "art/imagegen/concept-the-jackalope-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 0, FAIL 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "Приземистый заяц, мощные бёдра, две раздельные пары ушей и рогов считываются с фаса и тыла. На фасе четыре лапы различимы, а в левом профиле передняя и задняя опоры разведены. Тонкие кончики ветвей хорошо видны, их толщину следует проверить на этапе модели.",
+      "frames": [
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Три вида совпадают по линии опоры, высоте и изгибу рогов, положению ушей и сидячей позе. Боковая орто черновика даёт больший вынос задней части хвоста за диск и доводит бедро до кромки опоры. В 1c хвост прижат к телу, а под бедром и под хвостом добавлен просвет.",
+      "frames": [
+        "sheet-the-jackalope.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Крупные пряди, ободки ушей, надбровья, роговые розетки и пальцы читаются на сатиновом литье. По сравнению со скульптурной детализацией Medusa гладкие глаза и широкие плоскости бёдер содержат мало вторичного рельефа; на тыле это заметно сильнее.",
+      "frames": [
+        "the-jackalope-front.png",
+        "the-jackalope-side.png",
+        "the-jackalope-back.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "Один материал передаёт заданное холодное серебро со светлыми кромками и синим отливом в тенях. Заячьи якоря присутствуют, включая короткий хвост, но ветвистые рога выше ушей и выглядят более длинными, чем короткие рога из заявки. Форма перенесена из утверждённого фронта.",
+      "frames": [
+        "sheet-the-jackalope.png",
+        "the-jackalope-front.png",
+        "the-jackalope-side.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "C",
+      "frame": "the-jackalope-side.png",
+      "note": "При сверке геометрии восстановить просвет под бедром и согласовать положение хвоста: на боковых орто хвост выходит за диск, в 1c он находится внутри его заднего края."
+    },
+    {
+      "item": "Q",
+      "frame": "the-jackalope-back.png",
+      "note": "На крупных плоскостях бёдер и спины вторичный рельеф проще, чем на других участках фигурки."
+    },
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "note": "Рога продолжают рисунок утверждённого фронта, но поднимаются выше ушей; при проверке модели сверить пропорцию и минимальную толщину острых кончиков."
+    }
+  ],
+  "status_note": "Лист 1c художественно принят, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)."
+}

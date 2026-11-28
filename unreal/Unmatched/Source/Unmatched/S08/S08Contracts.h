@@ -111,6 +111,7 @@ struct UNMATCHED_API FS08CombatInfo {
   FString TargetFighterId; // attacked fighter id
   bool bHasAttackerCard = false;
   FString AttackerCardId;
+  FString BonusAttackName;
   bool bHasDefenderCard = false;
   FString DefenderCardId;
   bool bHasAttackValue = false;

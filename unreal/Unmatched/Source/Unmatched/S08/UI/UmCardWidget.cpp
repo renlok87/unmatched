@@ -89,13 +89,12 @@ FVector2D ShowSize(EUmCardShow Show, bool bEnglishScan) {
 }
 
 FString Slug(const FString& Name) {
-  // INT-014 / CP-15 p. 2: lower case, ' ' -> '-', anything but a-z 0-9 '-' dropped (runs of '-' collapse, ends trimmed:
-  // the registry keys of ue_import_card_media.py)
+  // Match convert_card_media.py so titles with punctuation resolve to their imported art.
   FString Out;
   for (const TCHAR C : Name.ToLower()) {
     if ((C >= TEXT('a') && C <= TEXT('z')) || (C >= TEXT('0') && C <= TEXT('9'))) {
       Out.AppendChar(C);
-    } else if ((C == TEXT(' ') || C == TEXT('-')) && !Out.IsEmpty() && !Out.EndsWith(TEXT("-"))) {
+    } else if (!Out.IsEmpty() && !Out.EndsWith(TEXT("-"))) {
       Out.AppendChar(TEXT('-'));
     }
   }

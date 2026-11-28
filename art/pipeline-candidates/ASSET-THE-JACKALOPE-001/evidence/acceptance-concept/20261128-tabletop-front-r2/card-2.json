@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "cycle": "r2",
+  "date": "2026-11-28",
+  "previous_card": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+      "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3",
+    "files": [
+      "the-jackalope-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+    "art/imagegen/concept-the-jackalope-codex/generation-records.json",
+    "art/imagegen/concept-the-jackalope-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 2,
+      "rationale": "На 96×128 видны обе пары разветвлений и тёмный просвет до раскрытых ушей. Просвет между передними лапами и четыре отдельные опоры читаются над горизонтальной подставкой.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "1a: один вид, C не оценивается; фиксированное значение concept-sheet.md §11.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Морда, уши, бёдра и пальцы вылеплены объёмно. Верхние веки мягче, фактура шерсти повторяется, а ложбины между парами лап мельче, чем границы соседних объёмов у Медузы.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Три холодных серебряных тона согласуются с сатиновой отливкой. Все видимые в анфас якоря карточки на месте. Короткий хвост нужно сверить сбоку и сзади.",
+      "frames": [
+        "the-jackalope-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "Q",
+      "frame": "the-jackalope-front.png",
+      "fix": "Sharpen the upper eyelid and cheek-plane breaks, and deepen the recesses between forepaw and hindpaw groups, preserving the current satin silver and antler-to-ear gaps.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "P",
+      "frame": "the-jackalope-front.png",
+      "note": "Короткий хвост закрыт корпусом во фронте. Сверить сбоку и сзади."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/jackalope_g3_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}

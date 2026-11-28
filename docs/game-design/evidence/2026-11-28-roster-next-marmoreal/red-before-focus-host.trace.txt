@@ -1,0 +1,67 @@
+trace-2026.11.28-06.22.19.log lines 14805-16952 | room 7BQKEV
+2026.11.28-01.38.22 createGame -> room=cmwzqr8pm00g5l44moq4tblgl code=7BQKEV status=LOBBY
+2026.11.28-01.38.22 HUD-SCREEN route=room stage=Room
+2026.11.28-01.38.24 selectHero -> room=cmwzqr8pm00g5l44moq4tblgl code=7BQKEV status=LOBBY
+2026.11.28-01.38.24 ROOM picked hero=cmq7d7b2e00p5wi747xstc0b5 sting=1
+2026.11.28-01.38.55 ROOM ready toggle
+2026.11.28-01.38.55 toggleReady -> room=cmwzqr8pm00g5l44moq4tblgl code=7BQKEV status=LOBBY
+2026.11.28-01.38.59 startGame -> room=cmwzqr8pm00g5l44moq4tblgl code=7BQKEV status=IN_PROGRESS
+2026.11.28-01.38.59 MODE seq=1 mode=0 combat=0 pending=0
+2026.11.28-01.39.00 TOAST hud=hud.toast.reconnected missed=1 seqBefore=0 seq=1 shown=1
+2026.11.28-01.39.00 TOAST place=top step=upward overlap=0 n=1 kinds=info dropped=0 y=210 h=48 sub=0 external=0 attempts=3
+2026.11.28-01.39.03 HUD-SCREEN route=loading stage=Started
+2026.11.28-01.39.06 HUD-SCREEN route=game stage=Started
+2026.11.28-01.39.11 MODE seq=2 mode=0 combat=0 pending=0
+2026.11.28-01.39.16 TOAST text="begin maneuver sent (server draws 1 card)"
+2026.11.28-01.39.16 MODE seq=3 mode=1 combat=0 pending=0
+2026.11.28-01.39.17 MODE seq=4 mode=0 combat=0 pending=0
+2026.11.28-01.39.19 MODE seq=5 mode=1 combat=0 pending=0
+2026.11.28-01.39.19 TOAST place=top step=upward overlap=0 n=1 kinds=warning dropped=0 y=198 h=60 sub=0 external=0 attempts=3
+2026.11.28-01.39.19 MODE seq=6 mode=0 combat=0 pending=1
+2026.11.28-01.39.19 HUD-PENDING view=opp kind=TARGET_FIGHTER head=ability-medusa-target-p0 body=- queue=0 pick=0/0 sel=-1 seq=6
+2026.11.28-01.39.19 MODE seq=6 mode=0 combat=0 pending=1
+2026.11.28-01.40.00 MODE seq=7 mode=0 combat=0 pending=0
+2026.11.28-01.40.00 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=7
+2026.11.28-01.40.03 MODE seq=8 mode=4 combat=1 pending=0
+2026.11.28-01.40.03 TOAST place=bottom step=bottom overlap=0 n=0 kinds=- dropped=0 y=854 h=29 sub=1 external=0 attempts=1
+2026.11.28-01.40.06 TOAST text="defense card rejected: defense card must be a DEFENSE/VERSATILE/UNIVERSAL hand card the attacked fighter may play"
+2026.11.28-01.40.07 TOAST text="defense rejected: pick a defense card or choose 'no defense'"
+2026.11.28-01.40.11 TOAST text="defense card set"
+2026.11.28-01.40.11 TOAST text="defense sent"
+2026.11.28-01.40.11 MODE seq=9 mode=5 combat=1 pending=0
+2026.11.28-01.40.12 TOAST text="resolve sent"
+2026.11.28-01.40.12 COMBAT-RESULT seq=10 damage=0 role=defended
+2026.11.28-01.40.12 MODE seq=10 mode=0 combat=0 pending=0
+2026.11.28-01.40.18 MODE seq=11 mode=0 combat=0 pending=0
+2026.11.28-01.40.18 MODE seq=12 mode=0 combat=0 pending=0
+2026.11.28-01.40.21 TOAST text="scheme choice: click or 1-9 picks the EXACT card; Enter plays it; G/Esc cancels"
+2026.11.28-01.40.22 TOAST text="scheme pick set - Enter plays THIS card"
+2026.11.28-01.40.22 TOAST text="scheme sent"
+2026.11.28-01.40.22 MODE seq=13 mode=6 combat=0 pending=1
+2026.11.28-01.40.22 HUD-PENDING view=modal kind=CHOOSE_ONE head=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-p0 body=options queue=0 pick=0/0 sel=-1 seq=13
+2026.11.28-01.40.22 MODE seq=13 mode=6 combat=0 pending=1
+2026.11.28-01.40.26 HUD-PENDING view=modal kind=CHOOSE_ONE head=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-p0 body=options queue=0 pick=0/0 sel=0 seq=13
+2026.11.28-01.40.26 TOAST text="option selected - Enter confirms"
+2026.11.28-01.40.26 TOAST text="choice sent"
+2026.11.28-01.40.27 MODE seq=14 mode=6 combat=0 pending=1
+2026.11.28-01.40.27 HUD-PENDING view=compact kind=PLACE head=cmq7d7b2f00p7wi74e08ra8rr-fullText-4-opt0-0-p1 body=- queue=0 pick=0/0 sel=-1 seq=14
+2026.11.28-01.40.27 MODE seq=14 mode=6 combat=0 pending=1
+2026.11.28-01.40.27 HUD plate content fighter=f-0-hero name=Little Red hp=13/14 team=own statuses=HERO  |  MELEE  |  BASKET WILD teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.40.33 INPUT click button=left src=os screen=(962,590) mouse=1 hit=1 actor=S08FighterActor_10 comp=ClickCapsule fighter=f-0-hero cell=(-1,-1) mode=6 dispatch=1
+2026.11.28-01.40.33 TOAST text="M22: stay in place - Enter confirms"
+2026.11.28-01.40.34 INPUT click button=left src=os screen=(567,308) mouse=1 hit=1 actor=S08BoardActor_2 comp=MapPickBox fighter=none cell=(0,0) mode=6 dispatch=1
+2026.11.28-01.40.34 TOAST text="M01: destination set - Enter confirms"
+2026.11.28-01.40.34 TOAST text="choice sent"
+2026.11.28-01.40.34 MODE seq=15 mode=0 combat=0 pending=0
+2026.11.28-01.40.34 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=15
+2026.11.28-01.40.34 MODE seq=15 mode=0 combat=0 pending=0
+2026.11.28-01.40.34 HUD plate content fighter=f-0-hero name=Little Red hp=13/14 team=own statuses=HERO  |  MELEE  |  BASKET PELT teamSlot=P1 look=P1 shape=circle chip=#DAC576
+2026.11.28-01.41.19 PAUSE open why=top context=game tab=sound
+2026.11.28-01.41.29 PAUSE leave asked
+2026.11.28-01.41.34 PAUSE close why=leave
+2026.11.28-01.41.34 PAUSE leave confirmed (leaveGame)
+2026.11.28-01.41.34 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.28-01.41.34 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.28-01.41.34 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.28-01.41.34 ARTPREVIEW board active profile=marmoreal-original 7x6 surface=map-image map=Marmoreal spaces=31 links=42 starts=4 zoneKeys=8 multizone=21 triple=7 obstacles=11 size=891.3x577.3 src=1337x866 uuPerPx=0.6666667 frameUU=24 surfaceParts=0 corners=0 zoneMarks=0 lattice=0 pick=445.7x288.7 mi=MI_Marmoreal_MapBoard wood=1 expectOk=1
+2026.11.28-01.41.34 HUD-SCREEN route=lobby stage=Lobby

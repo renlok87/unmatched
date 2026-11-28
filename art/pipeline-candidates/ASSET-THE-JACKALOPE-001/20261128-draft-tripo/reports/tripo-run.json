@@ -1,0 +1,88 @@
+{
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "stage": "1b draft",
+  "task_id": "6e646a20-f009-4a08-b867-aefba49650e5",
+  "task_url": "https://studio.tripo3d.ai/ru/workspace/generate/6e646a20-f009-4a08-b867-aefba49650e5",
+  "date": "2026-11-28",
+  "visual_card_id": "AN-181",
+  "front_input": {
+    "path": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+    "sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd"
+  },
+  "generation_request": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/generation-request/generation-requests/3f5047f1d476bc4d.json",
+  "studio_settings_before": {
+    "tab": "Модель → HD модель",
+    "input": "одно изображение",
+    "general": "Геометрия и текстура",
+    "generate_parts": false,
+    "texture_8k": false,
+    "privacy": "Приватный",
+    "model": "H3.1 - Макс.кач."
+  },
+  "price_on_button": 30,
+  "balance_before": 19320.0,
+  "balance_after": 19290.0,
+  "glb": {
+    "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/source/the-jackalope-draft-tripo-6e646a20.glb",
+    "sha256": "43762c8907fdf455f9535bfefde49bcdabf728e62ea7f5c012b04bba192aa15e",
+    "bytes": 45934800,
+    "container": "OK",
+    "format": "glb",
+    "gltf_version": 2,
+    "generator": "Tripo",
+    "mesh_count": 1,
+    "triangles": 1913910,
+    "materials": 1,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "primitive_modes": [
+      4
+    ],
+    "meshes": [
+      {
+        "name": "meshes[0]",
+        "triangles": 1913910
+      }
+    ]
+  },
+  "findings": [
+    "The front and rear retain separate ear and antler contours. The rear view shows both haunches and one short tail. True left profile faces toward image left.",
+    "Both side silhouettes place the muzzle and tail partly outside the draft pedestal. The low haunch appears to touch the upper edge in profile and the near-center forepaw gap is partly occluded in the front. Verify physical contact and the footprint on the next mesh; preserve four distinct planted paws and restore the gaps in the styling target."
+  ],
+  "studio_settings_after": {
+    "after_pilot_batch": true,
+    "model": "H3.5 Preview",
+    "generate_parts": true,
+    "texture_8k": false,
+    "privacy": "Private"
+  },
+  "register_source": {
+    "exit": 0,
+    "out": "register-source: registered tripo-6e646a20-draft (1 files, historical spend {'studio-credits': 30.0}; this command spent 0)"
+  },
+  "orthos": {
+    "exit": 0,
+    "dir": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos",
+    "out": "idates\\ASSET-THE-JACKALOPE-001\\20261128-draft-tripo\\source\\the-jackalope-draft-tripo-6e646a20.glb --render-dir C:\\tmp\\wt-tabletop-creature-fronts\\art\\pipeline-candidates\\ASSET-THE-JACKALOPE-001\\20261128-draft-tripo\\orthos\\draft-orthos-tvz2tqan --views front,left,back,right --res 1152x1536\nOK: 4 видов → art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos (ortho-framing.json)",
+    "views": {
+      "front": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_front.png",
+        "sha256": "485690d6085f5159bd8eca55bff1a353f6a37e11f0a84a04420f8142945249fe"
+      },
+      "left": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_left.png",
+        "sha256": "81b4fcf1963fdf9e603deb9faa6e8eab70cf74d145d13446251acac446afcc1c"
+      },
+      "back": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_back.png",
+        "sha256": "4cf6e8eadd6098cf4af08f1f315f94c0090db34ff4546a4ed809b3edaf7e07f1"
+      },
+      "right": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho_right.png",
+        "sha256": "8816daa8aca75d3bc5e1ad68ff3d2d379bf7a1854ebc50fae847cc81aee6387e"
+      }
+    },
+    "preferred_side": "left"
+  }
+}

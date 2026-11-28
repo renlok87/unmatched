@@ -1,0 +1,110 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+      "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41"
+    },
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+      "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b"
+    },
+    {
+      "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+      "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-kakodaemon-codex",
+    "files": [
+      "sheet-kakodaemon.png",
+      "kakodaemon-front.png",
+      "kakodaemon-side.png",
+      "kakodaemon-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+    "art/imagegen/concept-kakodaemon-codex/generation-records.json",
+    "art/imagegen/concept-kakodaemon-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 3, FAIL 0. Три WARN относятся к верхнему полю кадра. Левый профиль, прямой IoU 0.9477 против 0.5342 у зеркала."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png и kakodaemon-back.png видны две дуги рогов, просветы у локтей, разные жесты кистей и единый несущий завиток. Кончик одного пальца в анфас пересекает край завитка в проекции. На kakodaemon-side.png ближняя кисть накладывается на завиток, пальцы и запястье ещё различимы по рельефу.",
+      "frames": [
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Анфас kakodaemon-front.png сохраняет утверждённую маску и асимметричную постановку рук. На kakodaemon-back.png смещения рук и завитка отражены сзади, а kakodaemon-side.png согласуется с левым орто по наклону корпуса и расположению кистей. В профиле нижняя вогнутость завитка чуть сильнее, чем в 1b. У sheet-kakodaemon.png три WARN по верхнему полю 3,729–3,936% при ориентире 4%, фигура целиком в кадре.",
+      "frames": [
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png",
+        "sheet-kakodaemon.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На kakodaemon-front.png и kakodaemon-side.png хорошо вылеплены плоскости маски, рёбра рогов, сухожилия, суставы и ногти. На kakodaemon-back.png читаются лопатки и позвоночник. Нижняя опора остаётся крупной гладкой формой с мелкой фактурой металла. По глубине вторичного рельефа завиток и участки спины проще эталона Medusa.",
+      "frames": [
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Свотчи sheet-kakodaemon.png #ABB1B6, #757D84 и #D2D7DC соответствуют основному тону, теням рельефа и бликам одного сатинового серебра. На трёх видах присутствуют два коротких тараньих рога, лицевая маска, две разные кисти, просветы под локтями в анфас и сзади, широкий цельный завиток с выходом на подставку.",
+      "frames": [
+        "sheet-kakodaemon.png",
+        "kakodaemon-front.png",
+        "kakodaemon-side.png",
+        "kakodaemon-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "kakodaemon-side.png",
+      "note": "Ближняя кисть накладывается на завиток в профиль. Палец пересекает его край в анфас. В физическом меше потребуется подтвердить отдельность пальцев и зазор до опоры. Раскрытая кисть в анфас выступает за край подставки, поэтому при проверке габарита нужен контур всей фигуры."
+    },
+    {
+      "item": "C",
+      "frame": "sheet-kakodaemon.png",
+      "note": "Верхнее поле 3,729–3,936% даёт по одному WARN на вид. Все рога остаются в кадре, линии контакта с подставкой совпадают. У нижней вогнутости завитка небольшое расхождение с левым орто черновика."
+    },
+    {
+      "item": "Q",
+      "frame": "kakodaemon-back.png",
+      "note": "У гладкого основания завитка и участков спины меньше вторичного рельефа, чем у эталона. Основные плоскости и границы мышц читаются."
+    }
+  ],
+  "status_note": "Лист 1c художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)."
+}

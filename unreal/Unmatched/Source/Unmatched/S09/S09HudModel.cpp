@@ -374,7 +374,13 @@ FS09CombatReveal FS09CombatReveal::Derive(const FS08CombatInfo& Combat, const FS
 
   // Attack card + boosts: by instance id when this seat saw them, else by the placeholder positions.
   TArray<int32> AttackHidden = HiddenIndices(AttackBase);
-  if (const FS09CardView* Card = Combat.bHasAttackerCard ? CardById(AttackNow, Combat.AttackerCardId) : nullptr) {
+  if (!Combat.BonusAttackName.IsEmpty()) {
+    Out.Attack.InstanceId = Combat.AttackerCardId;
+    Out.Attack.Name = Combat.BonusAttackName;
+    Out.Attack.CardType = TEXT("ATTACK");
+    Out.Attack.AttackValue = Combat.AttackValue;
+    Out.bAttackKnown = true;
+  } else if (const FS09CardView* Card = Combat.bHasAttackerCard ? CardById(AttackNow, Combat.AttackerCardId) : nullptr) {
     Out.Attack = *Card;
     Out.bAttackKnown = true;
   } else if (AttackHidden.Num() > 0) {

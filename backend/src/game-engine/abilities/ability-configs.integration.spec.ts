@@ -1118,9 +1118,9 @@ describe('achilles (sidekick-defeated discard + all-sidekicks-defeated combat/af
       ],
     });
 
-  it('config: три правила (combat-modifier +2 attack / after-attack draw / sidekick-defeated discard 2)', () => {
+  it('config: +2 к атаке, добор за победу в атаке и защите, сброс при гибели Патрокла', () => {
     const config = configFor('achilles')!;
-    expect(config.rules).toHaveLength(3);
+    expect(config.rules).toHaveLength(4);
     expect(config.rules).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -1130,6 +1130,11 @@ describe('achilles (sidekick-defeated discard + all-sidekicks-defeated combat/af
         }),
         expect.objectContaining({
           trigger: 'after-attack',
+          condition: 'won-combat-and-all-sidekicks-defeated',
+          effect: { kind: 'turn-effect', draw: 1 },
+        }),
+        expect.objectContaining({
+          trigger: 'after-defense',
           condition: 'won-combat-and-all-sidekicks-defeated',
           effect: { kind: 'turn-effect', draw: 1 },
         }),

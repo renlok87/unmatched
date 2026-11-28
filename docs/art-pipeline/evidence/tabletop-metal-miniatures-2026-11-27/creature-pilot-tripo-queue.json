@@ -1,0 +1,195 @@
+{
+  "schema": "unmatched.tabletop-creature-draft-queue/1",
+  "date": "2026-11-28",
+  "decision": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-pilots.md",
+  "stage": "1b",
+  "studio_settings": {
+    "mode": "HD Model",
+    "input_slots": [
+      "front"
+    ],
+    "model": "H3.1",
+    "privacy": "Private",
+    "generate_parts": false,
+    "texture_8k": false
+  },
+  "jobs": [
+    {
+      "key": "wolf",
+      "asset_id": "ASSET-WOLF-001",
+      "an": "AN-180",
+      "role": "sidekick",
+      "why": "pair-pass",
+      "run_dir": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo",
+      "front": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+      "front_sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb",
+      "front_review_final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json",
+      "generation_request": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/generation-request/generation-requests/d1f112602f4161d9.json",
+      "status": "verified_glb",
+      "pilot_scope": "1b-draft-only",
+      "task_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
+      "source_spec": "art/pipeline-candidates/ASSET-WOLF-001/source-specs/tripo-eb78f70c-draft.json",
+      "task_url": "https://studio.tripo3d.ai/workspace/generate/eb78f70c-3089-4472-9ac1-80c9a55b5161",
+      "credits": {
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19350,
+        "balance_after": 19320,
+        "unit": "studio-credits"
+      },
+      "glb": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/source/wolf-draft-tripo-eb78f70c.glb",
+      "orthos": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sheet_1c_inputs": "art/imagegen/concept-wolf-codex/prompts/draft-1c/inputs.json",
+      "sheet_1c": {
+        "status": "rework_required",
+        "sheet": "art/imagegen/concept-wolf-codex/sheet-wolf.png",
+        "checks_report": "art/imagegen/concept-wolf-codex/checks-report.json",
+        "checks": {
+          "PASS": 34,
+          "WARN": 0,
+          "FAIL": 0
+        },
+        "manifest": "art/imagegen/concept-wolf-codex/manifest-sha256.json",
+        "review_prompt": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-sheet-r1/acceptor-prompt.md",
+        "review_final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+        "score": 7.5,
+        "observation": "The selected left profile reduced tail overhang past the pedestal rim from 61 to 6 px in the dark-background silhouette. Measure the spatial footprint on the next mesh.",
+        "replacement_draft": {
+          "status": "verified_local_glb",
+          "source_kind": "blender_derived",
+          "glb": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/source/wolf-draft-tail-repair.glb",
+          "glb_sha256": "0235db7b856b2c3b0a13f92f782c1d89849689a502467fcd1632106bc7d178d8",
+          "report": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/reports/repair-readback.json",
+          "orthos": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-tail-repair/orthos/ortho-framing.json",
+          "next_cycle": "r2",
+          "sheet_status": "front_generation_limit_reached",
+          "sheet": "art/imagegen/concept-wolf-codex-r2/sheet-wolf.png",
+          "checks_report": "art/imagegen/concept-wolf-codex-r2/checks-report.json",
+          "checks": {
+            "PASS": 35,
+            "WARN": 1,
+            "FAIL": 1
+          },
+          "manifest": "art/imagegen/concept-wolf-codex-r2/manifest-sha256.json",
+          "score": null,
+          "review_final": null,
+          "blocking_issue": {
+            "check": "set.size",
+            "front": [
+              1055,
+              1491
+            ],
+            "other_views": [
+              1086,
+              1448
+            ],
+            "front_attempts_used": 4,
+            "front_attempts_remaining_across_runs": 0,
+            "alternate_front_g4": {
+              "native": [
+                1086,
+                1448
+              ],
+              "check_report": "art/imagegen/concept-wolf-codex-r2/checks/combination-front-g4/checks-report.json",
+              "height_spread_pct": 9.282,
+              "base_bottom_spread_pct": 4.075,
+              "checks": {
+                "PASS": 35,
+                "WARN": 0,
+                "FAIL": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "the-jackalope",
+      "asset_id": "ASSET-THE-JACKALOPE-001",
+      "an": "AN-181",
+      "role": "sidekick",
+      "why": "pair-pass",
+      "run_dir": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo",
+      "front": "art/imagegen/concept-the-jackalope-codex/checks/design-front-g3/the-jackalope-front.png",
+      "front_sha256": "c1c778a51bfcf8176269e71ac670e62c8814511f164177f061745285e35cfbdd",
+      "front_review_final": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
+      "generation_request": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/generation-request/generation-requests/3f5047f1d476bc4d.json",
+      "status": "verified_glb",
+      "pilot_scope": "1b-draft-only",
+      "task_id": "6e646a20-f009-4a08-b867-aefba49650e5",
+      "source_spec": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/source-specs/tripo-6e646a20-draft.json",
+      "task_url": "https://studio.tripo3d.ai/workspace/generate/6e646a20-f009-4a08-b867-aefba49650e5",
+      "credits": {
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19320,
+        "balance_after": 19290,
+        "unit": "studio-credits"
+      },
+      "glb": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/source/the-jackalope-draft-tripo-6e646a20.glb",
+      "orthos": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sheet_1c_inputs": "art/imagegen/concept-the-jackalope-codex/prompts/draft-1c/inputs.json",
+      "sheet_1c": {
+        "status": "accepted",
+        "sheet": "art/imagegen/concept-the-jackalope-codex/sheet-the-jackalope.png",
+        "checks_report": "art/imagegen/concept-the-jackalope-codex/checks-report.json",
+        "checks": {
+          "PASS": 34,
+          "WARN": 0,
+          "FAIL": 0
+        },
+        "manifest": "art/imagegen/concept-the-jackalope-codex/manifest-sha256.json",
+        "review_prompt": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-sheet-r1/acceptor-prompt.md",
+        "review_final": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+        "score": 8.1,
+        "observation": "The selected left profile keeps the tail inside the rim and shows clearance above the base behind the rear paw. Measure the muzzle projection in 3D.",
+        "production_generation_request": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/generation-requests/dd80b77a67a5ba3e.json",
+        "production_generation_status": "dry_run_prepared"
+      }
+    },
+    {
+      "key": "kakodaemon",
+      "asset_id": "ASSET-KAKODAEMON-001",
+      "an": "AN-182",
+      "role": "sidekick",
+      "why": "pair-pass",
+      "run_dir": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo",
+      "front": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+      "front_sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f",
+      "front_review_final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
+      "generation_request": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/generation-request/generation-requests/6fbdf0dc239c5a46.json",
+      "status": "verified_glb",
+      "pilot_scope": "1b-draft-only",
+      "task_id": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+      "source_spec": "art/pipeline-candidates/ASSET-KAKODAEMON-001/source-specs/tripo-5be35b6b-draft.json",
+      "task_url": "https://studio.tripo3d.ai/workspace/generate/5be35b6b-24e8-4e0f-94cb-afb70c645245",
+      "credits": {
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19290,
+        "balance_after": 19260,
+        "unit": "studio-credits"
+      },
+      "glb": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb",
+      "orthos": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/orthos/ortho-framing.json",
+      "sheet_1c_inputs": "art/imagegen/concept-kakodaemon-codex/prompts/draft-1c/inputs.json",
+      "sheet_1c": {
+        "status": "accepted",
+        "sheet": "art/imagegen/concept-kakodaemon-codex/sheet-kakodaemon.png",
+        "checks_report": "art/imagegen/concept-kakodaemon-codex/checks-report.json",
+        "checks": {
+          "PASS": 34,
+          "WARN": 3,
+          "FAIL": 0
+        },
+        "manifest": "art/imagegen/concept-kakodaemon-codex/manifest-sha256.json",
+        "review_prompt": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-sheet-r1/acceptor-prompt.md",
+        "review_final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+        "score": 8.1,
+        "observation": "Three WARNs indicate top clearance between 3.729% and 3.936% against 4%; all figures remain fully visible.",
+        "production_generation_request": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/generation-requests/ac32bd53572a292a.json",
+        "production_generation_status": "dry_run_prepared"
+      }
+    }
+  ]
+}

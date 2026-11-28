@@ -1,0 +1,118 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-WOLF-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-front.png",
+      "sha256": "a55b172d3bb9a81c908d527e11df1235b30940bc093c9c69482823b98cfcffae"
+    },
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-side.png",
+      "sha256": "83b75b8f2a92adc5d91198bd0d2d06213b3bb17a671cc115878ff5c22b24743a"
+    },
+    {
+      "path": "art/imagegen/concept-wolf-codex/wolf-back.png",
+      "sha256": "8172122a322d8e426ab1cc625827343b651d32a3311bd855265db1ac26f0ca7e"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-wolf-codex",
+    "files": [
+      "sheet-wolf.png",
+      "wolf-front.png",
+      "wolf-side.png",
+      "wolf-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-wolf-codex/checks-report.json",
+    "art/imagegen/concept-wolf-codex/generation-records.json",
+    "art/imagegen/concept-wolf-codex/verification.json"
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/creature_sheet_review_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-wolf-codex/checks-report.json",
+      "note": "checks-report.json#summary: PASS 34, WARN 0, FAIL 0."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "Два стоячих уха, морда, широкая грива и низкий хвост хорошо читаются. Четыре лапы стоят на одной линии, но на фронте и сзади пальцы передней и задней лап с каждой стороны смыкаются на линии опоры; это снижает читаемость пар в масштабе фигурки. Сбоку дальние лапы ожидаемо перекрыты.",
+      "frames": [
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Строгие фас, левый профиль и тыл согласованы по посадке лап, высоте ушей, типу подставки и форме гривы. В боковой орто черновика хвост заметно отходит назад, а на 1c прижат к бедру. Фронт и тыл сходятся по высоте кончика, но текущий черновик не задаёт эту глубину хвоста.",
+      "frames": [
+        "sheet-wolf.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Глаза, ноздри, когти и края крупных прядей сформованы и хорошо читаются в серебре. По сравнению с Medusa у поясницы и верхней части хвоста меньше различий в масштабе рельефа: повторяющиеся каплевидные пряди местами скрывают переход от корпуса к основанию хвоста.",
+      "frames": [
+        "wolf-front.png",
+        "wolf-side.png",
+        "wolf-back.png"
+      ]
+    },
+    "P": {
+      "value": 1.5,
+      "rationale": "Сатиновое серебро близко к свотчу #B7B6B3, без акцента. Волчьи якоря присутствуют, но край низкого хвоста всё ещё слегка выходит за край диска в левом профиле, примерно на 6 пикселей; исходная орто показывает значительно больший выступ.",
+      "frames": [
+        "wolf-side.png",
+        "wolf-back.png",
+        "sheet-wolf.png"
+      ]
+    }
+  },
+  "score": 7.5,
+  "verdict": "return_to_stage_1",
+  "verdict_reason": "Итог 7,5 ниже порога 8,0. На боковой орто черновика хвост заметно выступает за диск, а на 1c выступ уменьшен, но сохраняется; это мешает использовать оба вида как согласованный референс.",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "wolf-front.png",
+      "fix": "Separate the adjacent fore and hind toe silhouettes at pedestal contact with shallow clean notches while keeping all four soles on the same plane.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "C",
+      "frame": "wolf-side.png",
+      "fix": "Tuck the draft tail closer to the hindquarters to match the corrected left profile while preserving the centered tail root and the rear-view tip height.",
+      "tool": "Tripo 1b черновик"
+    },
+    {
+      "item": "Q",
+      "frame": "wolf-back.png",
+      "fix": "Sculpt broader rump planes and varied directional fur relief around the tail root so the root reads clearly against the haunches in satin silver.",
+      "tool": "Gemini 1c CORRECTION"
+    },
+    {
+      "item": "P",
+      "frame": "wolf-side.png",
+      "fix": "Keep the complete low tail silhouette slightly inside the rear rim of the existing round pedestal in the updated side projection.",
+      "tool": "Tripo 1b черновик"
+    }
+  ],
+  "known_issues": [],
+  "status_note": "Визуальная оценка листа 1c по делегированию. Результат относится к закреплённым изображениям."
+}

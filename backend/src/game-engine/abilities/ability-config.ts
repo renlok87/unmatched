@@ -81,7 +81,7 @@ export type AbilityTrigger =
  *  - 'first-lost-combat-this-turn' — [after-attack] это ПЕРВЫЙ проигранный бой
  *                                    атакующего в этом ходу (ctx.won===false &&
  *                                    ctx.firstLossThisTurn).
- *  - 'won-combat-and-all-sidekicks-defeated' — [after-attack] КОМПАУНД-условие
+ *  - 'won-combat-and-all-sidekicks-defeated' — условие после атаки или защиты
  *                                    (Achilles-style): атакующий победил
  *                                    (ctx.won===true) И все сайдкики действующего
  *                                    героя (ctx.playerId) повержены
@@ -890,6 +890,11 @@ export const ABILITY_CONFIGS: readonly AbilityConfig[] = [
       },
       {
         trigger: 'after-attack',
+        condition: 'won-combat-and-all-sidekicks-defeated',
+        effect: { kind: 'turn-effect', draw: 1 },
+      },
+      {
+        trigger: 'after-defense',
         condition: 'won-combat-and-all-sidekicks-defeated',
         effect: { kind: 'turn-effect', draw: 1 },
       },
