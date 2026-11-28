@@ -1,0 +1,619 @@
+{
+  "bc_mean_srgb_in_islands": [
+    182.91,
+    182.0,
+    179.4
+  ],
+  "checks": {
+    "cap_texels_filled_from_rim": {
+      "expected": "every cap texel of the uv raster painted, none outside",
+      "measured": {
+        "cap_texels": 691000,
+        "cap_texels_not_painted": 0,
+        "cap_triangles": 4837,
+        "cap_vertices": 3448,
+        "painted_outside_cap_raster": 0,
+        "painted_texels": 691000,
+        "rim_samples": 5394
+      },
+      "passed": true
+    },
+    "dx_equals_opengl_g_inverted_2k": {
+      "measured": "exact",
+      "passed": true
+    },
+    "dx_equals_opengl_g_inverted_4k": {
+      "measured": "exact",
+      "passed": true
+    },
+    "h21_metal_basecolor_plausible": {
+      "expected": "metal BaseColor = reflectance: linear max channel median >= 0.5 (cavities darker by the Tripo detail)",
+      "measured": {
+        "linear_max_channel_p5_p50_p95": [
+          0.3712,
+          0.5149,
+          0.624
+        ],
+        "srgb_mean": [
+          186.1,
+          185.1,
+          182.3
+        ]
+      },
+      "passed": true
+    },
+    "h21_metal_core_metallic": {
+      "expected": "metal core (mask >= 0.99): metallic p1 >= 0.89",
+      "measured": {
+        "median": 0.9725,
+        "p1": 0.9412,
+        "texels": 7013296
+      },
+      "passed": true
+    },
+    "h21_metal_core_roughness": {
+      "expected": "metal core roughness p1..p99 within 0.3..0.46 (varied, not a constant)",
+      "measured": {
+        "p1": 0.3529,
+        "p50": 0.3961,
+        "p99": 0.451
+      },
+      "passed": true
+    },
+    "h21_non_metal_metallic_zero": {
+      "expected": "cloth, skin, leather, wood, snakes, base (mask 0): metallic <= 1/255",
+      "measured": {
+        "max_8bit": 0,
+        "texels": 703079
+      },
+      "passed": true
+    },
+    "h21_rim_filters_applied": {
+      "expected": "every filtered contact cap found, with kept rim samples",
+      "measured": [],
+      "passed": true
+    },
+    "in_island_unbaked_share": {
+      "expected": "<= 1 % of the non-cap island texels (filled by dilation from baked neighbours; cap texels are filled from their rim)",
+      "measured": {
+        "AO": 0.001167,
+        "BC": 0.001167,
+        "NORMAL": 0.001167,
+        "RM": 0.001167
+      },
+      "passed": true
+    },
+    "normal_length_2k": {
+      "expected": "|len - 1| p99.9 < 0.02",
+      "measured": {
+        "p50": 1.0003,
+        "p99.9_abs_dev": 0.0054
+      },
+      "passed": true
+    },
+    "normal_length_4k": {
+      "expected": "|len - 1| p99.9 < 0.02",
+      "measured": {
+        "p50": 1.0003,
+        "p99.9_abs_dev": 0.0052
+      },
+      "passed": true
+    },
+    "orm_occlusion_baked_not_constant": {
+      "expected": {
+        "occluded_fraction_min": 0.02,
+        "p99_minus_p1_min": 32
+      },
+      "measured": {
+        "occluded_fraction": 0.6773,
+        "p1": 6.0,
+        "p99": 255.0
+      },
+      "passed": true
+    },
+    "sizes_2k": {
+      "measured": 2048,
+      "passed": true
+    },
+    "sizes_4k": {
+      "measured": 4096,
+      "passed": true
+    },
+    "team_mask_cloth_share": {
+      "expected": "not applicable: team_mask.cloth_parts is empty (a hero without cloth; TeamMask is deprecated, TeamAccent carries the team colour)",
+      "measured": null,
+      "not_applicable": true,
+      "passed": true
+    }
+  },
+  "edge_extend_px": 16,
+  "fill": "8-neighbour dilation 16 px, then pull-push pyramid",
+  "materials": {
+    "config": {
+      "ao_exclusions": [],
+      "checks": {
+        "metal_core_bc_linear_max_channel_p50_min": 0.5,
+        "metal_core_metallic_min": 0.89,
+        "metal_core_roughness": [
+          0.3,
+          0.46
+        ],
+        "non_metal_metallic_max_8bit": 1
+      },
+      "metal": {
+        "basecolor": {
+          "detail_clip": [
+            0.65,
+            1.3
+          ],
+          "detail_gamma": 0.75,
+          "target_srgb": "#BEBDBA"
+        },
+        "blur": 1,
+        "close_px": 0,
+        "hue_deg": [
+          -10,
+          370
+        ],
+        "hue_ramp_deg": 1,
+        "local_radius_px": 3,
+        "metallic": {
+          "max": 1,
+          "min": 0.94
+        },
+        "parts": {
+          "tripo_part_0": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_1": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_10": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_11": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_12": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_13": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_2": {
+            "half_spaces": [
+              {
+                "min_m": 0.003,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "point_m": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_3": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_4": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_5": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_6": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_7": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_8": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_9": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          }
+        },
+        "ramp": 0.04,
+        "roughness": {
+          "detail_weight": 0.6,
+          "max": 0.45,
+          "min": 0.35
+        }
+      },
+      "note": "Satin silver for all visible sculpture and pedestal surfaces. The bottom face is the non-metal control of the H2 gate.",
+      "rim_filters": []
+    },
+    "note": "H2.1: маска металла и перенастройка BC/ORM (materials.py); статус — измерено, художественно не принято",
+    "stats": {
+      "metal_mask": {
+        "tripo_part_0": {
+          "gate": null,
+          "mask_mean": 0.9901,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            1364505
+          ]
+        },
+        "tripo_part_1": {
+          "gate": null,
+          "mask_mean": 0.9896,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            1279978
+          ]
+        },
+        "tripo_part_10": {
+          "gate": null,
+          "mask_mean": 0.9901,
+          "metal_share": 0.9996,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            244900
+          ]
+        },
+        "tripo_part_11": {
+          "gate": null,
+          "mask_mean": 0.9912,
+          "metal_share": 0.9997,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            243945
+          ]
+        },
+        "tripo_part_12": {
+          "gate": null,
+          "mask_mean": 0.9878,
+          "metal_share": 0.9996,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            334944
+          ]
+        },
+        "tripo_part_13": {
+          "gate": null,
+          "mask_mean": 0.9533,
+          "metal_share": 0.9961,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            215852
+          ]
+        },
+        "tripo_part_2": {
+          "gate": {
+            "texels_kept": 1061838,
+            "texels_tested": 1768417
+          },
+          "mask_mean": 0.5939,
+          "metal_share": 0.5999,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            1768417
+          ]
+        },
+        "tripo_part_3": {
+          "gate": null,
+          "mask_mean": 0.9875,
+          "metal_share": 0.9993,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            579001
+          ]
+        },
+        "tripo_part_4": {
+          "gate": null,
+          "mask_mean": 0.9871,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            391580
+          ]
+        },
+        "tripo_part_5": {
+          "gate": null,
+          "mask_mean": 0.9908,
+          "metal_share": 0.9993,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            584149
+          ]
+        },
+        "tripo_part_6": {
+          "gate": null,
+          "mask_mean": 0.9581,
+          "metal_share": 0.9932,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            209670
+          ]
+        },
+        "tripo_part_7": {
+          "gate": null,
+          "mask_mean": 0.9881,
+          "metal_share": 0.9992,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            407254
+          ]
+        },
+        "tripo_part_8": {
+          "gate": null,
+          "mask_mean": 0.9886,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            216545
+          ]
+        },
+        "tripo_part_9": {
+          "gate": null,
+          "mask_mean": 0.9886,
+          "metal_share": 0.9994,
+          "small_component_texels_removed": 0,
+          "term_texels": [
+            216648
+          ]
+        }
+      },
+      "remap": {
+        "after": {
+          "cloth": {
+            "texels": 0
+          },
+          "metal": {
+            "bc_srgb_mean": [
+              186.8,
+              185.5,
+              182.7
+            ],
+            "metallic_mean": 0.9576,
+            "metallic_p5_p95": [
+              0.94,
+              1.0
+            ],
+            "roughness_mean": 0.4032,
+            "roughness_p5_p95": [
+              0.3561,
+              0.449
+            ],
+            "texels": 7335505
+          },
+          "metal_core_m_ge_0.99": {
+            "bc_srgb_mean": [
+              187.0,
+              185.7,
+              183.4
+            ],
+            "metallic_mean": 0.9695,
+            "metallic_p5_p95": [
+              0.94,
+              1.0
+            ],
+            "roughness_mean": 0.4005,
+            "roughness_p5_p95": [
+              0.3561,
+              0.447
+            ],
+            "texels": 7010303
+          },
+          "non_metal_metallic_max": 0.0
+        },
+        "before": {
+          "cloth": {
+            "texels": 0
+          },
+          "metal": {
+            "bc_srgb_mean": [
+              161.9,
+              161.3,
+              160.0
+            ],
+            "metallic_mean": 0.5297,
+            "roughness_mean": 0.5894,
+            "texels": 7335505
+          }
+        },
+        "luminance_reference_linear": 0.39988,
+        "metal_bc_linear_max_channel_p5_p50_p95": [
+          0.3728,
+          0.5129,
+          0.6269
+        ],
+        "target_linear": [
+          0.5149,
+          0.5089,
+          0.491
+        ],
+        "target_srgb": "#BEBDBA",
+        "tripo_roughness_rank_q5_q95": {
+          "cloth": null,
+          "metal": [
+            0.3492,
+            0.8275
+          ]
+        }
+      }
+    }
+  },
+  "outputs": {
+    "T_YennengaArcher_H2_2K_BC.png": {
+      "bytes": 2449687,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "ef6a1cac42f52980e204d60da4116d1b7a34e49c898134f97aad4a0dd7d12910"
+    },
+    "T_YennengaArcher_H2_2K_N.png": {
+      "bytes": 3867907,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "01346a07beeff9ecbaea5b86a4835621b5dfbe89127ae0c67162bcee8153f0da"
+    },
+    "T_YennengaArcher_H2_2K_N_OpenGL.png": {
+      "bytes": 3867797,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "e335d9e1adf593c0c8a9aa7ca403d372e7198c40041d76b8816553fa026f7ba4"
+    },
+    "T_YennengaArcher_H2_2K_ORM.png": {
+      "bytes": 3936304,
+      "mode": "RGB",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "49ee7925fb6ec3a222bf95ff8b42b710300ab242141fbf8f56d5fa54da7ddf58"
+    },
+    "T_YennengaArcher_H2_2K_TeamMask.png": {
+      "bytes": 43983,
+      "mode": "RGBA",
+      "px": [
+        2048,
+        2048
+      ],
+      "sha256": "e5c0856e626fd1e2364eb6cec4515075e28b491dcf0d3552626453b0c5901595"
+    },
+    "T_YennengaArcher_H2_BC.png": {
+      "bytes": 7288400,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "5e99c0dd381725b5b8bfb65ffbd9e5b0bc01240e13392bdfe0a5cccd5848c893"
+    },
+    "T_YennengaArcher_H2_N.png": {
+      "bytes": 11449997,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "e6a8b522f179ec796df5cf2174aeca788a5016cd550ab79f42b6d98c0896cfbf"
+    },
+    "T_YennengaArcher_H2_N_OpenGL.png": {
+      "bytes": 11451178,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "8ad760e4e9cf71cf6dddc083b1148d2a578aa77ef4c66806a08da77992e2ca72"
+    },
+    "T_YennengaArcher_H2_ORM.png": {
+      "bytes": 12300305,
+      "mode": "RGB",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "5e741c557a33730ab3cf4f201202a7668ae167cd5ab0784694d6355332bae3ba"
+    },
+    "T_YennengaArcher_H2_TeamMask.png": {
+      "bytes": 111920,
+      "mode": "RGBA",
+      "px": [
+        4096,
+        4096
+      ],
+      "sha256": "7961f776edab43c73e8331c33cc4c86f1f9a1cce19139828b59e40aefbedaccf"
+    }
+  },
+  "passed": true,
+  "prefix": "T_YennengaArcher_H2",
+  "stage": "textures",
+  "stats": {
+    "baked_texels": {
+      "AO": 7375831,
+      "BC": 7375831,
+      "HIT": 7375831,
+      "NORMAL": 7375831,
+      "RM": 7375831
+    },
+    "caps": {
+      "cap_texels": 691000,
+      "cap_texels_not_painted": 0,
+      "cap_triangles": 4837,
+      "cap_vertices": 3448,
+      "painted_outside_cap_raster": 0,
+      "painted_texels": 691000,
+      "rim_samples": 5394
+    },
+    "footprints": null,
+    "in_island_unbaked_texels": {
+      "AO": 681557,
+      "BC": 681557,
+      "HIT": 681557,
+      "NORMAL": 681557,
+      "RM": 681557
+    },
+    "size": 4096,
+    "uv_texels": 8057388
+  },
+  "status": "измерено",
+  "team_mask": {
+    "base_band_texels": 324796,
+    "cloth_parts": [],
+    "cloth_share_of_cloth_texels": 0.0,
+    "format": "RGBA: R = clothing (TeamColor), G = base side band, B = 0, A = 255",
+    "hsv": null
+  }
+}

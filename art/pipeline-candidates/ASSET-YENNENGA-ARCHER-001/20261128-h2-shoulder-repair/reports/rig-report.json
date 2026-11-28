@@ -1,0 +1,1167 @@
+{
+  "armature_object": "SKEL_UM_Humanoid",
+  "bones": {
+    "arm_lower.L": {
+      "head_m": [
+        0.064,
+        0.008,
+        0.292
+      ],
+      "parent": "arm_upper.L",
+      "tail_m": [
+        0.096,
+        -0.011,
+        0.274
+      ]
+    },
+    "arm_lower.R": {
+      "head_m": [
+        -0.073,
+        0,
+        0.302
+      ],
+      "parent": "arm_upper.R",
+      "tail_m": [
+        -0.088,
+        -0.022,
+        0.258
+      ]
+    },
+    "arm_upper.L": {
+      "head_m": [
+        0.044,
+        0.011,
+        0.35
+      ],
+      "parent": "spine",
+      "tail_m": [
+        0.064,
+        0.008,
+        0.292
+      ]
+    },
+    "arm_upper.R": {
+      "head_m": [
+        -0.044,
+        0.003,
+        0.354
+      ],
+      "parent": "spine",
+      "tail_m": [
+        -0.073,
+        0,
+        0.302
+      ]
+    },
+    "foot.L": {
+      "head_m": [
+        0.046,
+        0.008,
+        0.09
+      ],
+      "parent": "leg_lower.L",
+      "tail_m": [
+        0.059,
+        -0.027,
+        0.067
+      ]
+    },
+    "foot.R": {
+      "head_m": [
+        -0.049,
+        0.008,
+        0.09
+      ],
+      "parent": "leg_lower.R",
+      "tail_m": [
+        -0.06,
+        -0.026,
+        0.067
+      ]
+    },
+    "hand.L": {
+      "head_m": [
+        0.096,
+        -0.011,
+        0.274
+      ],
+      "parent": "arm_lower.L",
+      "tail_m": [
+        0.115,
+        -0.029,
+        0.267
+      ]
+    },
+    "hand.R": {
+      "head_m": [
+        -0.088,
+        -0.022,
+        0.258
+      ],
+      "parent": "arm_lower.R",
+      "tail_m": [
+        -0.091,
+        -0.031,
+        0.23
+      ]
+    },
+    "head": {
+      "head_m": [
+        0,
+        0.007,
+        0.381
+      ],
+      "parent": "spine",
+      "tail_m": [
+        -0.002,
+        0.01,
+        0.44
+      ]
+    },
+    "hips": {
+      "head_m": [
+        -0.001,
+        0.006,
+        0.216
+      ],
+      "parent": "root",
+      "tail_m": [
+        -0.002,
+        0.008,
+        0.267
+      ]
+    },
+    "leg_lower.L": {
+      "head_m": [
+        0.034,
+        0.007,
+        0.169
+      ],
+      "parent": "leg_upper.L",
+      "tail_m": [
+        0.046,
+        0.008,
+        0.09
+      ]
+    },
+    "leg_lower.R": {
+      "head_m": [
+        -0.037,
+        0.006,
+        0.169
+      ],
+      "parent": "leg_upper.R",
+      "tail_m": [
+        -0.049,
+        0.008,
+        0.09
+      ]
+    },
+    "leg_upper.L": {
+      "head_m": [
+        0.028,
+        0.004,
+        0.214
+      ],
+      "parent": "hips",
+      "tail_m": [
+        0.034,
+        0.007,
+        0.169
+      ]
+    },
+    "leg_upper.R": {
+      "head_m": [
+        -0.029,
+        0.005,
+        0.214
+      ],
+      "parent": "hips",
+      "tail_m": [
+        -0.037,
+        0.006,
+        0.169
+      ]
+    },
+    "root": {
+      "head_m": [
+        0,
+        0,
+        0
+      ],
+      "parent": null,
+      "tail_m": [
+        0,
+        0,
+        0.045
+      ]
+    },
+    "spine": {
+      "head_m": [
+        -0.002,
+        0.008,
+        0.267
+      ],
+      "parent": "hips",
+      "tail_m": [
+        0,
+        0.007,
+        0.381
+      ]
+    },
+    "weapon.L": {
+      "head_m": [
+        0.11015,
+        -0.02515,
+        0.26705
+      ],
+      "parent": "hand.L",
+      "tail_m": [
+        0.13815,
+        -0.02515,
+        0.26705
+      ]
+    }
+  },
+  "bounds_authored_m": {
+    "base": [
+      [
+        -0.20807,
+        -0.20798,
+        0.0
+      ],
+      [
+        0.20803,
+        0.208,
+        0.06005
+      ]
+    ],
+    "skeletal": [
+      [
+        -0.10159,
+        -0.04418,
+        0.05807
+      ],
+      [
+        0.12917,
+        0.04976,
+        0.45005
+      ]
+    ]
+  },
+  "bow_centroid_authored_m": [
+    0.1101,
+    -0.02066,
+    0.33922
+  ],
+  "checks": {
+    "armature_object_is_bone0_name": {
+      "expected": [
+        "SKEL_UM_Humanoid"
+      ],
+      "measured": [
+        "SKEL_UM_Humanoid.001"
+      ],
+      "passed": true
+    },
+    "authored_bounds_after_inverse_rotation": {
+      "expected": {
+        "max_cm": [
+          12.917,
+          4.976,
+          45.005
+        ],
+        "min_cm": [
+          -10.159,
+          -4.418,
+          5.807
+        ]
+      },
+      "measured": {
+        "max_cm": [
+          12.917,
+          4.976,
+          45.005
+        ],
+        "min_cm": [
+          -10.159,
+          -4.418,
+          5.807
+        ]
+      },
+      "passed": true
+    },
+    "bones_and_parents_as_profile": {
+      "expected": 17,
+      "measured": 17,
+      "passed": true
+    },
+    "export_frame_bow_on_rotated_left": {
+      "expected": "bow on +Y of the export frame (UE -Y)",
+      "measured": {
+        "bow_centroid_cm": [
+          0.02066,
+          0.1101,
+          0.33922
+        ],
+        "rotated_bow_side": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "passed": true
+    },
+    "export_frame_face_points_along_rotated_front": {
+      "expected": "dot > 0.5 (UE +X)",
+      "measured": {
+        "face_normal": [
+          0.6343,
+          -0.0079,
+          0.024
+        ],
+        "rotated_front": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "passed": true
+    },
+    "material_slots": {
+      "expected": "1 per mesh (<= 2 total)",
+      "measured": {
+        "SK_YennengaArcher_H2_Body": [
+          "M_YennengaArcher_H2_Atlas"
+        ],
+        "SK_YennengaArcher_H2_Bow": [
+          "M_YennengaArcher_H2_Atlas"
+        ],
+        "SM_YennengaArcher_H2_Base": [
+          "M_YennengaArcher_H2_Atlas"
+        ]
+      },
+      "passed": true
+    },
+    "max_influences": {
+      "expected": "<= 4",
+      "measured": 3,
+      "passed": true
+    },
+    "no_unweighted_vertices": {
+      "expected": 0,
+      "measured": 0,
+      "passed": true
+    },
+    "triangles_round_trip": {
+      "expected": {
+        "SK_YennengaArcher_H2_Body": 40705,
+        "SK_YennengaArcher_H2_Bow": 2199,
+        "SM_YennengaArcher_H2_Base": 2472
+      },
+      "measured": {
+        "SK_YennengaArcher_H2_Body": 40705,
+        "SK_YennengaArcher_H2_Bow": 2199,
+        "SM_YennengaArcher_H2_Base": 2472
+      },
+      "passed": true
+    },
+    "unit_scale_1_and_height": {
+      "expected": {
+        "base_top_cm": 6.005,
+        "skeletal_top_cm": 45.005
+      },
+      "measured": {
+        "base_top_cm": 6.005,
+        "skeletal_top_cm": 45.005
+      },
+      "passed": true
+    },
+    "uv0_present_in_unit_square": {
+      "expected": "UV0 in [0,1]",
+      "measured": {
+        "SK_YennengaArcher_H2_Body": [
+          "UVMap"
+        ],
+        "SK_YennengaArcher_H2_Bow": [
+          "UVMap"
+        ],
+        "SM_YennengaArcher_H2_Base": [
+          "UVMap"
+        ]
+      },
+      "passed": true
+    },
+    "weapon_bone_by_side_v2": {
+      "expected": "hand.L",
+      "measured": "hand.L",
+      "passed": true
+    }
+  },
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false
+  },
+  "expected_ue_bounds_uu_at_import_scale_1": {
+    "base": {
+      "max": [
+        20.798,
+        20.807,
+        6.005
+      ],
+      "min": [
+        -20.8,
+        -20.803,
+        0.0
+      ]
+    },
+    "skeletal": {
+      "max": [
+        4.418,
+        10.159,
+        45.005
+      ],
+      "min": [
+        -4.976,
+        -12.917,
+        5.807
+      ]
+    }
+  },
+  "exports": {
+    "base_fbx": {
+      "bytes": 112188,
+      "path": "C:/tmp/yennenga-archer-h2-working/run-shoulders-b/export/SM_YennengaArcher_H2_Base.fbx",
+      "sha256": "7f9b8733f1347558d9bd864ea7b1b440d788b142fb032b2c4414297d244b3733"
+    },
+    "settings": {
+      "add_leaf_bones": false,
+      "apply_scale_options": "FBX_SCALE_UNITS",
+      "apply_unit_scale": true,
+      "axis_forward": "-Y",
+      "axis_up": "Z",
+      "bake_anim": false,
+      "bone_rotation": "EditBone.transform(roll=True): rest pose rotated rigidly",
+      "colors_type": "SRGB",
+      "creation_time_pinned": "2000-01-01T00:00:00",
+      "data_scale": 100.0,
+      "deviations_from_preset": {
+        "bake_anim": "off: the candidate FBX carries no clips",
+        "path_mode": "STRIP instead of AUTO: bare texture names; textures reach UE from the atlas stage, not through the FBX"
+      },
+      "embed_textures": false,
+      "export_space_rotation_z_degrees": 90.0,
+      "mesh_smooth_type": "FACE",
+      "path_mode": "STRIP",
+      "preset": {
+        "name": "UM_FBX_v1",
+        "path": "blender/_tools/presets/UM_FBX_v1.json",
+        "sha256": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9",
+        "version": "1.0.0"
+      },
+      "primary_bone_axis": "Y",
+      "secondary_bone_axis": "X",
+      "unit_scale_factor_after_patch": 1.0,
+      "use_triangles": true
+    },
+    "skeletal_fbx": {
+      "bytes": 1666940,
+      "path": "C:/tmp/yennenga-archer-h2-working/run-shoulders-b/export/SK_YennengaArcher_H2.fbx",
+      "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777"
+    }
+  },
+  "face_mean_normal_authored": [
+    -0.0079,
+    -0.6343,
+    0.024
+  ],
+  "face_polygons": 1804,
+  "failed": [],
+  "junctions": [
+    {
+      "band_m": 0.009,
+      "note": "neck to collar, preserving weighted continuity",
+      "part": "tripo_part_5",
+      "rim_points": 182,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.012,
+      "note": "right arm to shoulder wrap",
+      "part": "tripo_part_3",
+      "rim_points": 96,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.045,
+      "note": "Spread the proximal left-sleeve blend toward the upper arm to prevent folding in the raise probe.",
+      "part": "tripo_part_7",
+      "rim_points": 128,
+      "with": "tripo_part_0"
+    },
+    {
+      "band_m": 0.008,
+      "note": "right thigh rim to tunic",
+      "part": "tripo_part_10",
+      "rim_points": 128,
+      "with": "tripo_part_1"
+    },
+    {
+      "band_m": 0.008,
+      "note": "left thigh rim to tunic",
+      "part": "tripo_part_11",
+      "rim_points": 109,
+      "with": "tripo_part_1"
+    },
+    {
+      "band_m": 0.006,
+      "note": "quiver attachment rim in tunic",
+      "part": "tripo_part_1",
+      "rim_points": 170,
+      "with": "tripo_part_6"
+    }
+  ],
+  "meshes_pre_export": {
+    "SK_YennengaArcher_H2_Body": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_YennengaArcher_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 6,
+      "polygons": 40705,
+      "triangles": 40705,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 22702
+    },
+    "SK_YennengaArcher_H2_Bow": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_YennengaArcher_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 0,
+      "polygons": 2199,
+      "triangles": 2199,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 1148
+    },
+    "SM_YennengaArcher_H2_Base": {
+      "color_attributes": [],
+      "has_custom_normals": true,
+      "material_slots": [
+        "M_YennengaArcher_H2_Atlas"
+      ],
+      "near_degenerate_area_cm2_below": 0.0001,
+      "near_degenerate_triangles": 0,
+      "polygons": 2472,
+      "triangles": 2472,
+      "uv0_in_unit_square": true,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "vertices": 1687
+    }
+  },
+  "passed": true,
+  "roundtrip": {
+    "base": {
+      "armature_objects": [],
+      "armatures": 0,
+      "bones": {},
+      "meshes": {
+        "SM_YennengaArcher_H2_Base": {
+          "bounds_m": {
+            "max": [
+              0.20798,
+              0.20803,
+              0.06005
+            ],
+            "min": [
+              -0.208,
+              -0.20807,
+              0.0
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_YennengaArcher_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 0,
+          "polygons": 2472,
+          "triangles": 2472,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 1687,
+          "weights": null
+        }
+      }
+    },
+    "bounds_export_frame_cm": {
+      "max": [
+        4.418,
+        12.917,
+        45.005
+      ],
+      "min": [
+        -4.976,
+        -10.159,
+        5.807
+      ]
+    },
+    "skeletal": {
+      "armature_objects": [
+        "SKEL_UM_Humanoid"
+      ],
+      "armatures": 1,
+      "bones": {
+        "arm_lower.L": {
+          "head_m": [
+            -0.008,
+            0.064,
+            0.292
+          ],
+          "parent": "arm_upper.L",
+          "tail_m": [
+            0.011,
+            0.096,
+            0.274
+          ]
+        },
+        "arm_lower.R": {
+          "head_m": [
+            0.0,
+            -0.073,
+            0.302
+          ],
+          "parent": "arm_upper.R",
+          "tail_m": [
+            0.022,
+            -0.088,
+            0.258
+          ]
+        },
+        "arm_upper.L": {
+          "head_m": [
+            -0.011,
+            0.044,
+            0.35
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.008,
+            0.064,
+            0.292
+          ]
+        },
+        "arm_upper.R": {
+          "head_m": [
+            -0.003,
+            -0.044,
+            0.354
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.0,
+            -0.073,
+            0.302
+          ]
+        },
+        "foot.L": {
+          "head_m": [
+            -0.008,
+            0.046,
+            0.09
+          ],
+          "parent": "leg_lower.L",
+          "tail_m": [
+            0.05578,
+            0.06969,
+            0.04809
+          ]
+        },
+        "foot.R": {
+          "head_m": [
+            -0.008,
+            -0.049,
+            0.09
+          ],
+          "parent": "leg_lower.R",
+          "tail_m": [
+            0.05595,
+            -0.06969,
+            0.04674
+          ]
+        },
+        "hand.L": {
+          "head_m": [
+            0.011,
+            0.096,
+            0.274
+          ],
+          "parent": "arm_lower.L",
+          "tail_m": [
+            0.02507,
+            0.11086,
+            0.26853
+          ]
+        },
+        "hand.R": {
+          "head_m": [
+            0.022,
+            -0.088,
+            0.258
+          ],
+          "parent": "arm_lower.R",
+          "tail_m": [
+            0.03766,
+            -0.09322,
+            0.20929
+          ]
+        },
+        "head": {
+          "head_m": [
+            -0.007,
+            -0.0,
+            0.381
+          ],
+          "parent": "spine",
+          "tail_m": [
+            -0.01217,
+            -0.00345,
+            0.48271
+          ]
+        },
+        "hips": {
+          "head_m": [
+            -0.006,
+            -0.001,
+            0.216
+          ],
+          "parent": "root",
+          "tail_m": [
+            -0.00741,
+            -0.00171,
+            0.25206
+          ]
+        },
+        "leg_lower.L": {
+          "head_m": [
+            -0.007,
+            0.034,
+            0.169
+          ],
+          "parent": "leg_upper.L",
+          "tail_m": [
+            -0.008,
+            0.046,
+            0.09
+          ]
+        },
+        "leg_lower.R": {
+          "head_m": [
+            -0.006,
+            -0.037,
+            0.169
+          ],
+          "parent": "leg_upper.R",
+          "tail_m": [
+            -0.008,
+            -0.049,
+            0.09
+          ]
+        },
+        "leg_upper.L": {
+          "head_m": [
+            -0.004,
+            0.028,
+            0.214
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.007,
+            0.034,
+            0.169
+          ]
+        },
+        "leg_upper.R": {
+          "head_m": [
+            -0.005,
+            -0.029,
+            0.214
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.006,
+            -0.037,
+            0.169
+          ]
+        },
+        "root": {
+          "head_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parent": null,
+          "tail_m": [
+            0.0,
+            0.0,
+            0.21609
+          ]
+        },
+        "spine": {
+          "head_m": [
+            -0.008,
+            -0.002,
+            0.267
+          ],
+          "parent": "hips",
+          "tail_m": [
+            -0.00711,
+            -0.00021,
+            0.36888
+          ]
+        },
+        "weapon.L": {
+          "head_m": [
+            0.02515,
+            0.11015,
+            0.26705
+          ],
+          "parent": "hand.L",
+          "tail_m": [
+            0.02515,
+            0.13133,
+            0.26705
+          ]
+        }
+      },
+      "meshes": {
+        "SK_YennengaArcher_H2_Body": {
+          "bounds_m": {
+            "max": [
+              0.04418,
+              0.12354,
+              0.45005
+            ],
+            "min": [
+              -0.04976,
+              -0.10159,
+              0.05807
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_YennengaArcher_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 6,
+          "polygons": 40705,
+          "triangles": 40705,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 22702,
+          "weights": {
+            "bones_used": {
+              "arm_lower.L": 1125,
+              "arm_lower.R": 862,
+              "arm_upper.L": 428,
+              "arm_upper.R": 676,
+              "foot.L": 759,
+              "foot.R": 823,
+              "hand.L": 809,
+              "hand.R": 645,
+              "head": 2952,
+              "hips": 5487,
+              "leg_lower.L": 764,
+              "leg_lower.R": 759,
+              "leg_upper.L": 2437,
+              "leg_upper.R": 2053,
+              "spine": 7785,
+              "weapon.L": 1634
+            },
+            "max_influences": 3,
+            "not_normalised_vertices": 0,
+            "unweighted_vertices": 0,
+            "vertices": 22702,
+            "weight_share": {
+              "arm_lower.L": 0.0355,
+              "arm_lower.R": 0.0339,
+              "arm_upper.L": 0.0029,
+              "arm_upper.R": 0.0227,
+              "foot.L": 0.0299,
+              "foot.R": 0.0328,
+              "hand.L": 0.0314,
+              "hand.R": 0.0259,
+              "head": 0.128,
+              "hips": 0.1988,
+              "leg_lower.L": 0.0263,
+              "leg_lower.R": 0.0264,
+              "leg_upper.L": 0.0235,
+              "leg_upper.R": 0.0223,
+              "spine": 0.2876,
+              "weapon.L": 0.072
+            }
+          }
+        },
+        "SK_YennengaArcher_H2_Bow": {
+          "bounds_m": {
+            "max": [
+              0.04074,
+              0.12917,
+              0.44881
+            ],
+            "min": [
+              -0.00372,
+              0.09216,
+              0.27604
+            ]
+          },
+          "color_attributes": [],
+          "has_custom_normals": true,
+          "material_slots": [
+            "M_YennengaArcher_H2_Atlas"
+          ],
+          "near_degenerate_area_cm2_below": 0.0001,
+          "near_degenerate_triangles": 0,
+          "polygons": 2199,
+          "triangles": 2199,
+          "uv0_in_unit_square": true,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "vertices": 1148,
+          "weights": {
+            "bones_used": {
+              "weapon.L": 1148
+            },
+            "max_influences": 1,
+            "not_normalised_vertices": 0,
+            "unweighted_vertices": 0,
+            "vertices": 1148,
+            "weight_share": {
+              "weapon.L": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "skeleton": "UM_HUMANOID_17_v2",
+  "sockets": [
+    {
+      "bone": "weapon.L",
+      "location_uu_for_ue": [
+        0,
+        0,
+        0
+      ],
+      "name": "Weapon",
+      "offset_blender_bone_uu": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "source": "profile",
+      "target_blender_m": [
+        0.11015,
+        -0.02515,
+        0.26705
+      ],
+      "target_ue_component_uu": [
+        2.515,
+        -11.015,
+        26.705
+      ],
+      "ue_bone": "weapon_L"
+    },
+    {
+      "bone": "head",
+      "location_uu_for_ue": [
+        -0.077,
+        -3.61,
+        -0.019
+      ],
+      "name": "Head",
+      "offset_blender_bone_uu": [
+        -0.077,
+        3.61,
+        -0.019
+      ],
+      "source": "build prediction (x, -y, z)",
+      "target_blender_m": [
+        -0.002,
+        0.009,
+        0.417
+      ],
+      "target_ue_component_uu": [
+        -0.9,
+        0.2,
+        41.7
+      ],
+      "ue_bone": "head"
+    }
+  ],
+  "stage": "rig",
+  "status": "измерено",
+  "weight_continuity_at_part_junctions": {
+    "tripo_part_0|tripo_part_1": {
+      "max_l1": 0.0648,
+      "p95_l1": 0.0131,
+      "pairs": 743
+    },
+    "tripo_part_0|tripo_part_3": {
+      "max_l1": 0.2731,
+      "p95_l1": 0.0,
+      "pairs": 114
+    },
+    "tripo_part_0|tripo_part_5": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 87
+    },
+    "tripo_part_0|tripo_part_7": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 132
+    },
+    "tripo_part_10|tripo_part_6": {
+      "max_l1": 0.069,
+      "p95_l1": 0.0529,
+      "pairs": 9
+    },
+    "tripo_part_10|tripo_part_8": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 102
+    },
+    "tripo_part_11|tripo_part_9": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 78
+    },
+    "tripo_part_12|tripo_part_13": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 39
+    },
+    "tripo_part_12|tripo_part_7": {
+      "max_l1": 2.0,
+      "p95_l1": 2.0,
+      "pairs": 99
+    },
+    "tripo_part_13|tripo_part_4": {
+      "max_l1": 0.0,
+      "p95_l1": 0.0,
+      "pairs": 58
+    },
+    "tripo_part_13|tripo_part_7": {
+      "max_l1": 2.0,
+      "p95_l1": 2.0,
+      "pairs": 153
+    },
+    "tripo_part_1|tripo_part_10": {
+      "max_l1": 0.0308,
+      "p95_l1": 0.0287,
+      "pairs": 63
+    },
+    "tripo_part_1|tripo_part_11": {
+      "max_l1": 0.002,
+      "p95_l1": 0.0013,
+      "pairs": 61
+    },
+    "tripo_part_1|tripo_part_3": {
+      "max_l1": 2.0,
+      "p95_l1": 2.0,
+      "pairs": 125
+    },
+    "tripo_part_1|tripo_part_6": {
+      "max_l1": 0.2798,
+      "p95_l1": 0.0825,
+      "pairs": 183
+    },
+    "tripo_part_1|tripo_part_7": {
+      "max_l1": 0.4217,
+      "p95_l1": 0.4164,
+      "pairs": 47
+    },
+    "tripo_part_4|tripo_part_7": {
+      "max_l1": 2.0,
+      "p95_l1": 2.0,
+      "pairs": 81
+    }
+  },
+  "weights": {
+    "body": {
+      "bones_used": {
+        "arm_lower.L": 1125,
+        "arm_lower.R": 862,
+        "arm_upper.L": 428,
+        "arm_upper.R": 676,
+        "foot.L": 759,
+        "foot.R": 823,
+        "hand.L": 809,
+        "hand.R": 645,
+        "head": 2952,
+        "hips": 5487,
+        "leg_lower.L": 764,
+        "leg_lower.R": 759,
+        "leg_upper.L": 2437,
+        "leg_upper.R": 2053,
+        "spine": 7785,
+        "weapon.L": 1634
+      },
+      "max_influences": 3,
+      "not_normalised_vertices": 0,
+      "unweighted_vertices": 0,
+      "vertices": 22702,
+      "weight_share": {
+        "arm_lower.L": 0.0355,
+        "arm_lower.R": 0.0339,
+        "arm_upper.L": 0.0029,
+        "arm_upper.R": 0.0227,
+        "foot.L": 0.0299,
+        "foot.R": 0.0328,
+        "hand.L": 0.0314,
+        "hand.R": 0.0259,
+        "head": 0.128,
+        "hips": 0.1988,
+        "leg_lower.L": 0.0263,
+        "leg_lower.R": 0.0264,
+        "leg_upper.L": 0.0235,
+        "leg_upper.R": 0.0223,
+        "spine": 0.2876,
+        "weapon.L": 0.072
+      }
+    },
+    "weapon": {
+      "bones_used": {
+        "weapon.L": 1148
+      },
+      "max_influences": 1,
+      "not_normalised_vertices": 0,
+      "unweighted_vertices": 0,
+      "vertices": 1148,
+      "weight_share": {
+        "weapon.L": 1.0
+      }
+    }
+  }
+}
