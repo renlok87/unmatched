@@ -1,0 +1,179 @@
+ROOM slings-regression TV8W86
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Hamlet', True], ['Shakespeare', True]]}
+INITIAL [('f-0-hero', 'Hamlet', 15), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6)]
+FIGURES 1 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6, 0, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+HAMLET_QUESTION 1 One
+TV8W86 seq=1 turn=1 seat=0 CHOOSE_ONE
+TV8W86 seq=2 turn=1 seat=0 Hamlet: scheme Method In The Madness
+TV8W86 seq=3 turn=1 seat=0 CHOOSE_ONE
+CHOICE 4 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ayy00l7wi74duh0go7h:ON_PLAY:0-2-cards optional=None options=[]
+REVEALED ["The Play's The Thing", 'Blood Will Have Blood', 'Outrageous Fortune', 'The Readiness Is All']
+TV8W86 seq=4 turn=1 seat=0 REVEALED_CARD_CHOICE
+REVEALED ["The Play's The Thing", 'Blood Will Have Blood', 'Outrageous Fortune', 'The Readiness Is All']
+TV8W86 seq=4 turn=1 seat=0 REVEALED_CARD_CHOICE
+REVEALED ["The Play's The Thing", 'Blood Will Have Blood', 'Outrageous Fortune', 'The Readiness Is All']
+TV8W86 seq=4 turn=1 seat=0 REVEALED_CARD_CHOICE
+TV8W86 seq=5 turn=1 seat=0 CHOOSE_ONE
+TV8W86 seq=6 turn=1 seat=0 begin maneuver
+TV8W86 seq=7 turn=1 seat=0 Rosencrantz & Guildenstern moves to M09
+FIGURES 8 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+TV8W86 seq=8 turn=1 seat=0 begin maneuver
+TV8W86 seq=9 turn=1 seat=0 Rosencrantz & Guildenstern moves to M22
+FIGURES 10 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6, 3, 3), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+TV8W86 seq=10 turn=1 seat=0 hand limit
+TV8W86 seq=11 turn=2 seat=1 Actor: Et Tu, Brute? vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 12 Et Tu, Brute? 3 Rosencrantz & Guildenstern
+TV8W86 seq=12 turn=2 seat=0 Rosencrantz & Guildenstern defends with The Play's The Thing
+FIGURES 14 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 5, 3, 3), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 14 4 3 1 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?'), ('HAMLET_RANDOM_DISCARD', 0, 'APPLIED', "The Play's The Thing")] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 5), ('Shakespeare', 13), ('Actor', 1), ('Actor', 1), ('Actor', 1)]
+ROSTER_RESOURCES 14 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Et Tu, Brute?']}, {})
+TV8W86 seq=14 turn=2 seat=1 Actor: Deceive vs Rosencrantz & Guildenstern
+TV8W86 seq=14 turn=2 seat=1 Actor: Deceive vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 15 Deceive 2 Rosencrantz & Guildenstern
+TV8W86 seq=15 turn=2 seat=0 Rosencrantz & Guildenstern defends with The Readiness Is All
+COMBAT 17 2 2 0 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Deceive')] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 5), ('Shakespeare', 13), ('Actor', 1), ('Actor', 1), ('Actor', 1)]
+ROSTER_RESOURCES 17 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Et Tu, Brute?', 'Deceive']}, {})
+HAMLET_QUESTION 17 One
+TV8W86 seq=17 turn=3 seat=0 CHOOSE_ONE
+TV8W86 seq=18 turn=3 seat=0 Rosencrantz & Guildenstern: To Sleep, Perchance To Dream vs Actor
+DEFENSE WINDOW 19 To Sleep, Perchance To Dream 3 Actor
+TV8W86 seq=19 turn=3 seat=1 no defense
+FIGURES 20 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 5, 3, 3), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 20 3 0 3 False [('MOVE', None, 'NO_TARGETS', 'To Sleep, Perchance To Dream')] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 5), ('Shakespeare', 13), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+TV8W86 seq=20 turn=3 seat=0 begin maneuver
+TV8W86 seq=21 turn=3 seat=0 Rosencrantz & Guildenstern moves to M30
+FIGURES 22 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 5, 4, 5), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+TV8W86 seq=22 turn=4 seat=1 Shakespeare: Horror vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 23 Horror 4 Rosencrantz & Guildenstern
+TV8W86 seq=23 turn=4 seat=0 Rosencrantz & Guildenstern defends with Nothing Either Good Or Bad
+NAMED_REVEAL 23 Shakespeare Horror
+FIGURES 25 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 4, 5), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 25 4 2 2 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror')] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 3), ('Shakespeare', 13), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 25 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Et Tu, Brute?', 'Deceive', 'Horror']}, {})
+TV8W86 seq=25 turn=4 seat=1 Shakespeare: Alas vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 26 Alas 2 Rosencrantz & Guildenstern
+TV8W86 seq=26 turn=4 seat=0 no defense
+FIGURES 27 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 4, 5), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 27 2 0 2 False [] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 13), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 27 ({}, {'cmq7d4b5s000lwi2085yo8l01': []}, {})
+HAMLET_QUESTION 27 One
+TV8W86 seq=27 turn=5 seat=0 CHOOSE_ONE
+TV8W86 seq=28 turn=5 seat=0 Rosencrantz & Guildenstern: Uncertain Doom vs Shakespeare
+DEFENSE WINDOW 29 Uncertain Doom 2 Shakespeare
+TV8W86 seq=29 turn=5 seat=1 no defense
+FIGURES 30 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 30 2 0 2 False [] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 11), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+TV8W86 seq=30 turn=5 seat=0 begin maneuver
+TV8W86 seq=31 turn=5 seat=0 Hamlet moves to M21
+FIGURES 32 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+TV8W86 seq=32 turn=6 seat=1 Shakespeare: My Kingdom For a Horse vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 33 My Kingdom For a Horse 5 Rosencrantz & Guildenstern
+TV8W86 seq=33 turn=6 seat=0 Rosencrantz & Guildenstern defends with Nothing Either Good Or Bad
+FIGURES 35 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 35 5 2 3 False [] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 11), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 35 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['My Kingdom For a Horse']}, {})
+TV8W86 seq=35 turn=6 seat=1 begin maneuver
+TV8W86 seq=36 turn=6 seat=1 Actor moves to M25
+FIGURES 37 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+HAMLET_QUESTION 37 One
+TV8W86 seq=37 turn=7 seat=0 CHOOSE_ONE
+TV8W86 seq=38 turn=7 seat=0 Hamlet: Blood Will Have Blood vs Actor
+DEFENSE WINDOW 39 Blood Will Have Blood 2 Actor
+TV8W86 seq=39 turn=7 seat=1 no defense
+NAMED_REVEAL 39 Hamlet Blood Will Have Blood
+FIGURES 40 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+COMBAT 40 2 0 2 False [] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 1)]
+TV8W86 seq=40 turn=7 seat=0 begin maneuver
+TV8W86 seq=41 turn=7 seat=0 Hamlet moves to M26
+FIGURES 42 [('f-0-hero', 'Hamlet', 15, 4, 4), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+TV8W86 seq=42 turn=8 seat=1 begin maneuver
+TV8W86 seq=43 turn=8 seat=1 Actor moves to M23
+FIGURES 44 [('f-0-hero', 'Hamlet', 15, 4, 4), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 5, 3)]
+TV8W86 seq=44 turn=8 seat=1 Actor: Again vs Hamlet
+DEFENSE WINDOW 45 Again 3 Hamlet
+TV8W86 seq=45 turn=8 seat=0 Hamlet defends with The Rest Is Silence
+FIGURES 47 [('f-0-hero', 'Hamlet', 14, 4, 4), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 1, 5, 3)]
+CHOICE 47 seat=1 kind=CHOOSE_ONE id=cmq7d7bal00zuwi74vucip7i0:AFTER_COMBAT:0-46 optional=True options=[{'index': 0, 'label': 'Вернуть «My Kingdom For a Horse»'}]
+OPTIONS_PICK 47 0 Вернуть «My Kingdom For a Horse»
+TV8W86 seq=47 turn=8 seat=1 CHOOSE_ONE
+COMBAT 48 3 2 1 False [('END_TURN', None, 'APPLIED', 'The Rest Is Silence'), ('SHAKESPEARE_LINE_CARD', None, 'CHOICE', 'Again'), ('SHAKESPEARE_LINE_CARD', None, 'APPLIED', 'Again')] [('Hamlet', 14), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 48 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Again']}, {})
+HAMLET_QUESTION 48 One
+TV8W86 seq=48 turn=9 seat=0 CHOOSE_ONE
+HAMLET_QUESTION 48 One
+TV8W86 seq=48 turn=9 seat=0 CHOOSE_ONE
+TV8W86 seq=49 turn=9 seat=0 Hamlet: Cruel To Be Kind vs Actor
+DEFENSE WINDOW 50 Cruel To Be Kind 2 Actor
+TV8W86 seq=50 turn=9 seat=1 no defense
+CHOICE 51 seat=0 kind=BOOST_CHOICE id=cmq7d7ayx00l5wi74zgbt9chf-during-0-boost-50 optional=True options=[]
+TV8W86 seq=51 turn=9 seat=0 BOOST_CHOICE
+FIGURES 52 [('f-0-hero', 'Hamlet', 14, 4, 4), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 52 3 0 3 False [('BOOST', None, 'CHOICE', 'Cruel To Be Kind')] [('Hamlet', 14), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+TV8W86 seq=52 turn=9 seat=0 begin maneuver
+TV8W86 seq=53 turn=9 seat=0 Hamlet moves to M23
+FIGURES 54 [('f-0-hero', 'Hamlet', 14, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+TV8W86 seq=54 turn=10 seat=1 Shakespeare: My Kingdom For a Horse vs Hamlet
+DEFENSE WINDOW 55 My Kingdom For a Horse 5 Hamlet
+TV8W86 seq=55 turn=10 seat=0 Hamlet defends with The Rest Is Silence
+FIGURES 57 [('f-0-hero', 'Hamlet', 11, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 11, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 57 5 2 3 False [('END_TURN', None, 'APPLIED', 'The Rest Is Silence')] [('Hamlet', 11), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 57 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Again', 'My Kingdom For a Horse']}, {})
+HAMLET_QUESTION 57 One
+TV8W86 seq=57 turn=11 seat=0 CHOOSE_ONE
+TV8W86 seq=58 turn=11 seat=0 Hamlet: Cruel To Be Kind vs Shakespeare
+DEFENSE WINDOW 59 Cruel To Be Kind 2 Shakespeare
+TV8W86 seq=59 turn=11 seat=1 no defense
+CHOICE 60 seat=0 kind=BOOST_CHOICE id=cmq7d7ayx00l5wi74zgbt9chf-during-0-boost-59 optional=True options=[]
+TV8W86 seq=60 turn=11 seat=0 BOOST_CHOICE
+FIGURES 61 [('f-0-hero', 'Hamlet', 11, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 8, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 61 3 0 3 False [('BOOST', None, 'CHOICE', 'Cruel To Be Kind')] [('Hamlet', 11), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 8), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+TV8W86 seq=61 turn=11 seat=0 Hamlet: Outrageous Fortune vs Shakespeare
+TV8W86 seq=61 turn=11 seat=0 Hamlet: Outrageous Fortune vs Shakespeare
+DEFENSE WINDOW 62 Outrageous Fortune 1 Shakespeare
+TV8W86 seq=62 turn=11 seat=1 no defense
+FIGURES 63 [('f-0-hero', 'Hamlet', 11, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 5, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 63 3 0 3 False [('BOOST', 2, 'APPLIED', 'Outrageous Fortune')] [('Hamlet', 11), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+TV8W86 seq=63 turn=12 seat=1 Shakespeare: All Are Punished vs Hamlet
+DEFENSE WINDOW 64 All Are Punished 4 Hamlet
+TV8W86 seq=64 turn=12 seat=0 no defense
+FIGURES 65 [('f-0-hero', 'Hamlet', 6, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 5, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 65 4 0 4 False [('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Hamlet', 6), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 65 ({}, {'cmq7d4b5s000lwi2085yo8l01': []}, {})
+TV8W86 seq=65 turn=12 seat=1 Shakespeare: The Ides Of March vs Hamlet
+DEFENSE WINDOW 66 The Ides Of March 2 Hamlet
+TV8W86 seq=66 turn=12 seat=0 no defense
+FIGURES 67 [('f-0-hero', 'Hamlet', 4, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 5, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 67 2 0 2 False [] [('Hamlet', 4), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 67 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['The Ides Of March']}, {})
+HAMLET_QUESTION 67 One
+TV8W86 seq=67 turn=13 seat=0 CHOOSE_ONE
+TV8W86 seq=68 turn=13 seat=0 Hamlet: Uncertain Doom vs Shakespeare
+DEFENSE WINDOW 69 Uncertain Doom 2 Shakespeare
+TV8W86 seq=69 turn=13 seat=1 no defense
+FIGURES 70 [('f-0-hero', 'Hamlet', 4, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 3, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 70 2 0 2 False [] [('Hamlet', 4), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 3), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+TV8W86 seq=70 turn=13 seat=0 begin maneuver
+TV8W86 seq=71 turn=13 seat=0 draw without moving
+TV8W86 seq=72 turn=14 seat=1 begin maneuver
+TV8W86 seq=73 turn=14 seat=1 draw without moving
+TV8W86 seq=74 turn=14 seat=1 Shakespeare: Horror vs Hamlet
+DEFENSE WINDOW 75 Horror 4 Hamlet
+TV8W86 seq=75 turn=14 seat=0 Hamlet defends with The Play's The Thing
+FIGURES 77 [('f-0-hero', 'Hamlet', 3, 5, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 0, 4, 5), ('f-1-hero', 'Shakespeare', 3, 5, 5), ('f-1-sk0', 'Actor', 0, 2, 4), ('f-1-sk1', 'Actor', 0, 4, 5), ('f-1-sk2', 'Actor', 0, 5, 3)]
+COMBAT 77 4 3 1 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror'), ('HAMLET_RANDOM_DISCARD', None, 'NO_TARGETS', "The Play's The Thing")] [('Hamlet', 3), ('Rosencrantz & Guildenstern', 0), ('Shakespeare', 3), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 77 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['The Ides Of March', 'Horror']}, {})
+HAMLET_QUESTION 77 One
+TV8W86 seq=77 turn=15 seat=0 CHOOSE_ONE
+TV8W86 seq=78 turn=15 seat=0 begin maneuver
+TV8W86 seq=79 turn=15 seat=0 draw without moving
+TV8W86 seq=80 turn=15 seat=0 Hamlet: To Sleep, Perchance To Dream vs Shakespeare
+DEFENSE WINDOW 81 To Sleep, Perchance To Dream 3 Shakespeare
+TV8W86 seq=81 turn=15 seat=1 no defense
+FINAL code=TV8W86 status=FINISHED game=cmx0wlgp50041pp1kcaw6vjlq turn=15 seq=82 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Hamlet 3
+FINAL FIGHTER Rosencrantz & Guildenstern 0
+FINAL FIGHTER Shakespeare 0
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 0

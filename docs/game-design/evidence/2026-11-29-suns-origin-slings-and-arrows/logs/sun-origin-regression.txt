@@ -1,0 +1,95 @@
+ROOM sun-origin-regression 7VNPT7
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Oda Nobunaga', True], ['Tomoe Gozen', True]]}
+INITIAL [('f-0-hero', 'Oda Nobunaga', 13), ('f-0-sk0', 'Honor Guard', 6), ('f-0-sk1', 'Honor Guard', 6)]
+FIGURES 1 [('f-0-hero', 'Oda Nobunaga', 13, 2, 2), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 14, 5, 4)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+7VNPT7 seq=1 turn=1 seat=0 begin maneuver
+7VNPT7 seq=2 turn=1 seat=0 Oda Nobunaga moves to S31
+FIGURES 3 [('f-0-hero', 'Oda Nobunaga', 13, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 14, 5, 4)]
+7VNPT7 seq=3 turn=1 seat=0 Oda Nobunaga: scheme Demon King of the Sixth Heaven
+7VNPT7 seq=4 turn=2 seat=1 Tomoe Gozen: Piercing Shot vs Oda Nobunaga
+DEFENSE WINDOW 5 Piercing Shot 2 Oda Nobunaga
+7VNPT7 seq=5 turn=2 seat=0 Oda Nobunaga defends with Spring the Trap
+NAMED_REVEAL 5 Tomoe Gozen Piercing Shot
+FIGURES 7 [('f-0-hero', 'Oda Nobunaga', 13, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 13, 5, 4)]
+COMBAT 7 2 2 0 False [('SWAP_SPACES', None, 'NO_TARGETS', 'Spring the Trap'), ('DAMAGE', 1, 'APPLIED', 'Spring the Trap'), ('DRAW_CARD', 2, 'APPLIED', 'Piercing Shot')] [('Oda Nobunaga', 13), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 13)]
+7VNPT7 seq=7 turn=2 seat=1 Tomoe Gozen: A Worthy Opponent vs Oda Nobunaga
+DEFENSE WINDOW 8 A Worthy Opponent 3 Oda Nobunaga
+7VNPT7 seq=8 turn=2 seat=0 Oda Nobunaga defends with Spring the Trap
+FIGURES 10 [('f-0-hero', 'Oda Nobunaga', 10, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 5, 4)]
+COMBAT 10 5 2 3 False [('SWAP_SPACES', None, 'NO_TARGETS', 'Spring the Trap'), ('SET_VALUE', 5, 'APPLIED', 'A Worthy Opponent'), ('DAMAGE', 1, 'APPLIED', 'Spring the Trap')] [('Oda Nobunaga', 10), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 12)]
+7VNPT7 seq=10 turn=3 seat=0 begin maneuver
+7VNPT7 seq=11 turn=3 seat=0 Oda Nobunaga moves to S36
+FIGURES 12 [('f-0-hero', 'Oda Nobunaga', 10, 5, 5), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 5, 4)]
+7VNPT7 seq=12 turn=3 seat=0 Oda Nobunaga: Fire and Flames vs Tomoe Gozen
+DEFENSE WINDOW 13 Fire and Flames 3 Tomoe Gozen
+7VNPT7 seq=13 turn=3 seat=1 Tomoe Gozen defends with Refuse to Retreat
+CHOICE 15 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7bhc018iwi74z06m0uf6-after-1-14 optional=None options=[]
+7VNPT7 seq=15 turn=3 seat=0 DISCARD_CARDS
+COMBAT 16 3 3 0 False [('IMMOBILIZE', None, 'APPLIED', 'Refuse to Retreat'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Refuse to Retreat')] [('Oda Nobunaga', 10), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 12)]
+7VNPT7 seq=16 turn=4 seat=1 Tomoe Gozen: A Warrior's Way vs Oda Nobunaga
+7VNPT7 seq=16 turn=4 seat=1 Tomoe Gozen: A Warrior's Way vs Oda Nobunaga
+DEFENSE WINDOW 17 A Warrior's Way 2 Oda Nobunaga
+7VNPT7 seq=17 turn=4 seat=0 no defense
+FIGURES 18 [('f-0-hero', 'Oda Nobunaga', 8, 5, 5), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 5, 4)]
+CHOICE 18 seat=1 kind=MOVE id=cmq7d7bhe018mwi74o9aps4iy-after-0-p0 optional=True options=[]
+7VNPT7 seq=18 turn=4 seat=1 MOVE
+FIGURES 19 [('f-0-hero', 'Oda Nobunaga', 8, 4, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 5, 4)]
+CHOICE 19 seat=1 kind=PLACE id=cmq7d7bhe018mwi74o9aps4iy-after-1-p0 optional=None options=[]
+7VNPT7 seq=19 turn=4 seat=1 PLACE
+FIGURES 20 [('f-0-hero', 'Oda Nobunaga', 8, 4, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 3, 4)]
+COMBAT 20 2 0 2 False [('MOVE', None, 'CHOICE', "A Warrior's Way"), ('PLACE', None, 'CHOICE', "A Warrior's Way")] [('Oda Nobunaga', 8), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 12)]
+7VNPT7 seq=20 turn=4 seat=1 Tomoe Gozen: scheme Lord Kiso's Final Stand
+7VNPT7 seq=20 turn=4 seat=1 Tomoe Gozen: scheme Lord Kiso's Final Stand
+CHOICE 21 seat=1 kind=MOVE id=cmq7d7bhb018gwi7425k0dc7d-fullText-0-p0 optional=True options=[]
+7VNPT7 seq=21 turn=4 seat=1 MOVE
+FIGURES 22 [('f-0-hero', 'Oda Nobunaga', 8, 4, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 12, 3, 2)]
+CHOICE 22 seat=1 kind=CHOOSE_ONE id=cmq7d7bhb018gwi7425k0dc7d-fullText-1-p1 optional=None options=[{'index': 0, 'label': 'Tomoe Gozen recovers 2 health'}, {'index': 1, 'label': 'gain 1 action'}]
+OPTIONS_PICK 22 0 Tomoe Gozen recovers 2 health
+7VNPT7 seq=22 turn=4 seat=1 CHOOSE_ONE
+FIGURES 23 [('f-0-hero', 'Oda Nobunaga', 8, 4, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 14, 3, 2)]
+7VNPT7 seq=23 turn=5 seat=0 begin maneuver
+7VNPT7 seq=24 turn=5 seat=0 Oda Nobunaga moves to S31
+FIGURES 25 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 14, 3, 2)]
+7VNPT7 seq=25 turn=5 seat=0 Oda Nobunaga: Momentous Shift vs Tomoe Gozen
+DEFENSE WINDOW 26 Momentous Shift 3 Tomoe Gozen
+7VNPT7 seq=26 turn=5 seat=1 no defense
+FIGURES 27 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 9, 3, 2)]
+COMBAT 27 5 0 5 False [('SET_VALUE', 5, 'APPLIED', 'Momentous Shift')] [('Oda Nobunaga', 8), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 9)]
+7VNPT7 seq=27 turn=6 seat=1 Tomoe Gozen: scheme Lord Kiso's Final Stand
+7VNPT7 seq=28 turn=6 seat=1 MOVE
+FIGURES 29 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 9, 3, 1)]
+OPTIONS_PICK 29 0 Tomoe Gozen recovers 2 health
+7VNPT7 seq=29 turn=6 seat=1 CHOOSE_ONE
+FIGURES 30 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 11, 3, 1)]
+7VNPT7 seq=30 turn=6 seat=1 begin maneuver
+7VNPT7 seq=31 turn=6 seat=1 Tomoe Gozen moves to S21
+FIGURES 32 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 1, 3), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 11, 3, 2)]
+7VNPT7 seq=32 turn=7 seat=0 begin maneuver
+7VNPT7 seq=33 turn=7 seat=0 Honor Guard moves to S20
+FIGURES 34 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 2, 2), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 11, 3, 2)]
+7VNPT7 seq=34 turn=7 seat=0 Honor Guard: Lightning and Thunder vs Tomoe Gozen
+DEFENSE WINDOW 35 Lightning and Thunder 4 Tomoe Gozen
+7VNPT7 seq=35 turn=7 seat=1 no defense
+FIGURES 36 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 2, 2), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 7, 3, 2)]
+CHOICE 36 seat=0 kind=MOVE id=cmq7d7b6f00v3wi74jhqw7zkn-after-1-p0 optional=True options=[]
+7VNPT7 seq=36 turn=7 seat=0 MOVE
+FIGURES 37 [('f-0-hero', 'Oda Nobunaga', 8, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 2, 1), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 7, 3, 2)]
+COMBAT 37 4 0 4 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Lightning and Thunder'), ('MOVE', None, 'CHOICE', 'Lightning and Thunder')] [('Oda Nobunaga', 8), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 7)]
+7VNPT7 seq=37 turn=8 seat=1 Tomoe Gozen: Five Against Thousands vs Oda Nobunaga
+7VNPT7 seq=37 turn=8 seat=1 Tomoe Gozen: Five Against Thousands vs Oda Nobunaga
+DEFENSE WINDOW 38 Five Against Thousands 4 Oda Nobunaga
+7VNPT7 seq=38 turn=8 seat=0 no defense
+FIGURES 39 [('f-0-hero', 'Oda Nobunaga', 4, 3, 4), ('f-0-sk0', 'Honor Guard', 6, 2, 1), ('f-0-sk1', 'Honor Guard', 6, 0, 2), ('f-1-hero', 'Tomoe Gozen', 7, 3, 2)]
+CHOICE 39 seat=1 kind=DISCARD_CARDS id=cmq7d7bha018ewi74wwjdjxdb-after-0-s38-p0 optional=True options=[]
+7VNPT7 seq=39 turn=8 seat=1 DISCARD_CARDS
+COMBAT 40 4 0 4 False [('DISCARD_FOR_BENEFIT', None, 'CHOICE', 'Five Against Thousands')] [('Oda Nobunaga', 4), ('Honor Guard', 6), ('Honor Guard', 6), ('Tomoe Gozen', 7)]
+7VNPT7 seq=40 turn=8 seat=1 Tomoe Gozen: Five Against Thousands vs Oda Nobunaga
+7VNPT7 seq=40 turn=8 seat=1 Tomoe Gozen: Five Against Thousands vs Oda Nobunaga
+DEFENSE WINDOW 41 Five Against Thousands 4 Oda Nobunaga
+7VNPT7 seq=41 turn=8 seat=0 no defense
+FINAL code=7VNPT7 status=FINISHED game=cmx0whw0i0009pp1kprxptosh turn=8 seq=42 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Oda Nobunaga 0
+FINAL FIGHTER Honor Guard 6
+FINAL FIGHTER Honor Guard 6
+FINAL FIGHTER Tomoe Gozen 7

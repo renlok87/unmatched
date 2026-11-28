@@ -1,0 +1,153 @@
+ROOM slings-sarpedon-sisters-titania 4WXYFS
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['The Wayward Sisters', True], ['Titania', True]]}
+INITIAL [('f-0-hero', 'Wayward Sister 1', 6), ('f-0-sister2', 'Wayward Sister 2', 6), ('f-0-sister3', 'Wayward Sister 3', 6)]
+FIGURES 1 [('f-0-hero', 'Wayward Sister 1', 6, 2, 2), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Titania', 12, 5, 4), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+4WXYFS seq=1 turn=1 seat=0 begin maneuver
+4WXYFS seq=2 turn=1 seat=0 Wayward Sister 1 moves to S31
+FIGURES 3 [('f-0-hero', 'Wayward Sister 1', 6, 3, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Titania', 12, 5, 4), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+4WXYFS seq=3 turn=1 seat=0 begin maneuver
+4WXYFS seq=4 turn=1 seat=0 Wayward Sister 1 moves to S36
+FIGURES 5 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Titania', 12, 5, 4), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+ROSTER_RESOURCES 5 ({}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'love'})
+4WXYFS seq=5 turn=2 seat=1 Titania: As Wise As Beautiful vs Wayward Sister 1
+DEFENSE WINDOW 6 As Wise As Beautiful 2 Wayward Sister 1
+4WXYFS seq=6 turn=2 seat=0 Wayward Sister 1 defends with Ward
+CHOICE 8 seat=0 kind=PLACE id=cmq7d7bg8016ywi74o69i3hjb-after-0-p0 optional=False options=[]
+4WXYFS seq=8 turn=2 seat=0 PLACE
+FIGURES 9 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Titania', 12, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+CHOICE 9 seat=1 kind=CHOOSE_ONE id=cmq7d7bgq017jwi74k451lhfn:AFTER_COMBAT:0-8 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 9 0 Сбросить гламур
+4WXYFS seq=9 turn=2 seat=1 CHOOSE_ONE
+COMBAT 10 2 3 0 False [('PLACE', None, 'CHOICE', 'Ward'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Titania', 12), ('Oberon', 6)]
+ROSTER_RESOURCES 10 ({'cmq7d4b3z000ewi205ca0fphl': ['Ward']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=10 turn=2 seat=1 Titania: scheme Gift Of The Fair Folk
+4WXYFS seq=10 turn=2 seat=1 Titania: scheme Gift Of The Fair Folk
+CHOICE 11 seat=1 kind=CHOOSE_ONE id=cmq7d7bgy017zwi74dqnnajuq-fullText-0-p0 optional=None options=[{'index': 0, 'label': 'one fighter recovers 2 health'}, {'index': 1, 'label': 'draw 2 cards'}, {'index': 2, 'label': 'move two fighters up to 2 spaces each'}]
+OPTIONS_PICK 11 0 one fighter recovers 2 health
+4WXYFS seq=11 turn=2 seat=1 CHOOSE_ONE
+CHOICE 12 seat=1 kind=CHOOSE_ONE id=cmq7d7bgy017zwi74dqnnajuq-fullText-0-p0#2 optional=None options=[{'index': 0, 'label': 'draw 2 cards'}, {'index': 1, 'label': 'move two fighters up to 2 spaces each'}]
+OPTIONS_PICK 12 0 draw 2 cards
+4WXYFS seq=12 turn=2 seat=1 CHOOSE_ONE
+4WXYFS seq=13 turn=3 seat=0 begin maneuver
+4WXYFS seq=14 turn=3 seat=0 Wayward Sister 3 moves to S08
+FIGURES 15 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 1), ('f-1-hero', 'Titania', 12, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+4WXYFS seq=15 turn=3 seat=0 Wayward Sister 3: Curious Familiar vs Titania
+DEFENSE WINDOW 16 Curious Familiar 2 Titania
+4WXYFS seq=16 turn=3 seat=1 Titania defends with Whisked Away
+CHOICE 18 seat=1 kind=MOVE id=cmq7d7bh10185wi745m6fdrqc-after-0-p0 optional=True options=[]
+4WXYFS seq=18 turn=3 seat=1 MOVE
+FIGURES 19 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 1), ('f-1-hero', 'Titania', 12, 1, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+CHOICE 19 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bg90170wi742vl81fvx:AFTER_COMBAT:0-18 optional=None options=[]
+REVEALED ['Ward']
+4WXYFS seq=19 turn=3 seat=0 REVEALED_CARD_CHOICE
+COMBAT 20 2 4 0 False [('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'Whisked Away'), ('SISTERS_CAULDRON', None, 'CHOICE', 'Curious Familiar')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Titania', 12), ('Oberon', 6)]
+ROSTER_RESOURCES 20 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar']}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'rhyme'})
+4WXYFS seq=20 turn=4 seat=1 Titania: The Moon Looks Down vs Wayward Sister 3
+4WXYFS seq=20 turn=4 seat=1 Titania: The Moon Looks Down vs Wayward Sister 3
+DEFENSE WINDOW 21 The Moon Looks Down 3 Wayward Sister 3
+4WXYFS seq=21 turn=4 seat=0 Wayward Sister 3 defends with Ward
+NAMED_REVEAL 21 Titania The Moon Looks Down
+4WXYFS seq=23 turn=4 seat=0 PLACE
+FIGURES 24 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 1), ('f-1-hero', 'Titania', 12, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+CHOICE 24 seat=1 kind=CHOOSE_ONE id=cmq7d7bgt017pwi74k8lxndny:AFTER_COMBAT:0-23 optional=None options=[{'index': 0, 'label': 'love'}]
+OPTIONS_PICK 24 0 love
+4WXYFS seq=24 turn=4 seat=1 CHOOSE_ONE
+COMBAT 25 3 3 0 False [('PLACE', None, 'CHOICE', 'Ward'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'The Moon Looks Down')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Titania', 12), ('Oberon', 6)]
+ROSTER_RESOURCES 25 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar', 'Ward']}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'rhyme'})
+4WXYFS seq=25 turn=4 seat=1 Titania: Whisked Away vs Wayward Sister 3
+4WXYFS seq=25 turn=4 seat=1 Titania: Whisked Away vs Wayward Sister 3
+DEFENSE WINDOW 26 Whisked Away 4 Wayward Sister 3
+4WXYFS seq=26 turn=4 seat=0 Wayward Sister 3 defends with Toil And Trouble
+FIGURES 28 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 12, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+4WXYFS seq=28 turn=4 seat=1 MOVE
+FIGURES 29 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 12, 1, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+CHOICE 29 seat=1 kind=CHOOSE_ONE id=cmq7d7bh10185wi745m6fdrqc:AFTER_COMBAT:0-28 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 29 0 Сбросить гламур
+4WXYFS seq=29 turn=4 seat=1 CHOOSE_ONE
+ROSTER_RESOURCES 30 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar', 'Ward']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+CHOICE 30 seat=1 kind=PLACE id=cmq7d7bh10185wi745m6fdrqc:AFTER_COMBAT:0-p1 optional=False options=[]
+4WXYFS seq=30 turn=4 seat=1 PLACE
+FIGURES 31 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 12, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+COMBAT 31 4 3 1 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Toil And Trouble'), ('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 12), ('Oberon', 6)]
+ROSTER_RESOURCES 31 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar', 'Ward', 'Toil And Trouble']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=31 turn=5 seat=0 Wayward Sister 3: All-Seeing Familiar vs Titania
+4WXYFS seq=31 turn=5 seat=0 Wayward Sister 3: All-Seeing Familiar vs Titania
+DEFENSE WINDOW 32 All-Seeing Familiar 4 Titania
+4WXYFS seq=32 turn=5 seat=1 no defense
+FIGURES 33 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 8, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+CHOICE 33 seat=0 kind=CHOOSE_ONE id=cmq7d7bgj017ewi74kbejw9ag:AFTER_COMBAT:0-32 optional=None options=[{'index': 0, 'label': 'Взять в руку'}, {'index': 1, 'label': 'Положить в котёл'}]
+OPTIONS_PICK 33 0 Взять в руку
+4WXYFS seq=33 turn=5 seat=0 CHOOSE_ONE
+COMBAT 34 4 0 4 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'All-Seeing Familiar'), ('SISTERS_CAULDRON', None, 'CHOICE', 'All-Seeing Familiar')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 8), ('Oberon', 6)]
+ROSTER_RESOURCES 34 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar', 'Ward', 'Toil And Trouble', 'All-Seeing Familiar']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=34 turn=5 seat=0 CHOOSE_ONE
+4WXYFS seq=34 turn=5 seat=0 CHOOSE_ONE
+ROSTER_RESOURCES 35 ({'cmq7d4b3z000ewi205ca0fphl': []}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=35 turn=5 seat=0 Wayward Sister 3: All-Seeing Familiar vs Titania
+DEFENSE WINDOW 36 All-Seeing Familiar 4 Titania
+4WXYFS seq=36 turn=5 seat=1 no defense
+CHOICE 37 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bgj017ewi74kbejw9ag:ON_REVEAL:0-36 optional=None options=[]
+REVEALED ['Curious Familiar', 'Ward', 'Toil And Trouble', 'All-Seeing Familiar']
+4WXYFS seq=37 turn=5 seat=0 REVEALED_CARD_CHOICE
+FIGURES 38 [('f-0-hero', 'Wayward Sister 1', 6, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 4, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+ROSTER_RESOURCES 38 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+CHOICE 38 seat=0 kind=CHOOSE_ONE id=cmq7d7bgj017ewi74kbejw9ag:AFTER_COMBAT:0-37 optional=None options=[{'index': 0, 'label': 'Взять в руку'}, {'index': 1, 'label': 'Положить в котёл'}]
+OPTIONS_PICK 38 0 Взять в руку
+4WXYFS seq=38 turn=5 seat=0 CHOOSE_ONE
+COMBAT 39 4 0 4 False [('SISTERS_CAULDRON', None, 'CHOICE', 'All-Seeing Familiar'), ('SISTERS_CAULDRON', None, 'CHOICE', 'All-Seeing Familiar')] [('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 4), ('Oberon', 6)]
+ROSTER_RESOURCES 39 ({'cmq7d4b3z000ewi205ca0fphl': ['Curious Familiar', 'All-Seeing Familiar']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=39 turn=5 seat=0 CHOOSE_ONE
+4WXYFS seq=39 turn=5 seat=0 CHOOSE_ONE
+CHOICE 40 seat=0 kind=TARGET_FIGHTER id=sisters-spell-target:40:2 optional=None options=[]
+4WXYFS seq=40 turn=5 seat=0 TARGET_FIGHTER
+FIGURES 41 [('f-0-hero', 'Wayward Sister 1', 5, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 4, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+ROSTER_RESOURCES 41 ({'cmq7d4b3z000ewi205ca0fphl': []}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=41 turn=5 seat=0 Wayward Sister 3: Hurly-Burly vs Titania
+DEFENSE WINDOW 42 Hurly-Burly 3 Titania
+4WXYFS seq=42 turn=5 seat=1 no defense
+CHOICE 43 seat=1 kind=CHOOSE_ONE id=cmq7d7bgi017cwi74aqwqd6dq:DURING_COMBAT:0-42 optional=None options=[{'index': 0, 'label': 'Взять в руку'}, {'index': 1, 'label': 'Положить в котёл'}]
+OPTIONS_PICK 43 0 Взять в руку
+4WXYFS seq=43 turn=5 seat=1 CHOOSE_ONE
+FIGURES 44 [('f-0-hero', 'Wayward Sister 1', 5, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 1, 0, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+COMBAT 44 3 0 3 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Hurly-Burly')] [('Wayward Sister 1', 5), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 1), ('Oberon', 6)]
+ROSTER_RESOURCES 44 ({'cmq7d4b3z000ewi205ca0fphl': ['Hurly-Burly']}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'sleep'})
+4WXYFS seq=44 turn=6 seat=1 Titania: As Wise As Beautiful vs Wayward Sister 3
+4WXYFS seq=44 turn=6 seat=1 Titania: As Wise As Beautiful vs Wayward Sister 3
+DEFENSE WINDOW 45 As Wise As Beautiful 2 Wayward Sister 3
+4WXYFS seq=45 turn=6 seat=0 Wayward Sister 3 defends with Fire Burn And Cauldron Bubble
+CHOICE 47 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bg5016uwi74udwuiyrj:ON_REVEAL:0-46 optional=None options=[]
+REVEALED ['Ward', 'Toil And Trouble', 'All-Seeing Familiar', 'Curious Familiar', 'All-Seeing Familiar']
+4WXYFS seq=47 turn=6 seat=0 REVEALED_CARD_CHOICE
+ROSTER_RESOURCES 48 ({'cmq7d4b3z000ewi205ca0fphl': ['Hurly-Burly', 'Ward']}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'sleep'})
+CHOICE 48 seat=1 kind=CHOOSE_ONE id=cmq7d7bgq017jwi74k451lhfn:AFTER_COMBAT:0-47 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 48 0 Сбросить гламур
+4WXYFS seq=48 turn=6 seat=1 CHOOSE_ONE
+COMBAT 49 2 3 0 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Fire Burn And Cauldron Bubble'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Wayward Sister 1', 5), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 1), ('Oberon', 6)]
+ROSTER_RESOURCES 49 ({'cmq7d4b3z000ewi205ca0fphl': ['Hurly-Burly', 'Ward', 'Fire Burn And Cauldron Bubble']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=49 turn=6 seat=1 Titania: Whisked Away vs Wayward Sister 3
+4WXYFS seq=49 turn=6 seat=1 Titania: Whisked Away vs Wayward Sister 3
+DEFENSE WINDOW 50 Whisked Away 4 Wayward Sister 3
+4WXYFS seq=50 turn=6 seat=0 Wayward Sister 3 defends with Toil And Trouble
+4WXYFS seq=52 turn=6 seat=1 MOVE
+FIGURES 53 [('f-0-hero', 'Wayward Sister 1', 5, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 1), ('f-1-hero', 'Titania', 1, 1, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+COMBAT 53 4 4 0 False [('VALUE_PER_COUNT', 2, 'APPLIED', 'Toil And Trouble'), ('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'Whisked Away')] [('Wayward Sister 1', 5), ('Wayward Sister 2', 6), ('Wayward Sister 3', 5), ('Titania', 1), ('Oberon', 6)]
+ROSTER_RESOURCES 53 ({'cmq7d4b3z000ewi205ca0fphl': ['Hurly-Burly', 'Ward', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']}, {}, {'cmq7d4b5s000lwi2085yo8l01': None})
+4WXYFS seq=53 turn=7 seat=0 begin maneuver
+4WXYFS seq=54 turn=7 seat=0 Wayward Sister 3 moves to S01
+4WXYFS seq=55 turn=7 seat=0 begin maneuver
+4WXYFS seq=56 turn=7 seat=0 Wayward Sister 3 moves to S01
+FIGURES 57 [('f-0-hero', 'Wayward Sister 1', 5, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 5, 0, 0), ('f-1-hero', 'Titania', 1, 1, 0), ('f-1-sk0', 'Oberon', 6, 6, 3)]
+ROSTER_RESOURCES 57 ({'cmq7d4b3z000ewi205ca0fphl': ['Hurly-Burly', 'Ward', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']}, {}, {'cmq7d4b5s000lwi2085yo8l01': 'greed'})
+4WXYFS seq=57 turn=8 seat=1 Titania: Fairy Song vs Wayward Sister 3
+DEFENSE WINDOW 58 Fairy Song 3 Wayward Sister 3
+4WXYFS seq=58 turn=8 seat=0 Wayward Sister 3 defends with Pricking Of My Thumbs
+CHOICE 60 seat=1 kind=CHOOSE_ONE id=cmq7d7bgv017twi74rl9zkizn:DURING_COMBAT:0-59 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 60 0 Сбросить гламур
+4WXYFS seq=60 turn=8 seat=1 CHOOSE_ONE
+FINAL code=4WXYFS status=FINISHED game=cmx0w0nr7005cpp277uxx4g01 turn=8 seq=61 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Wayward Sister 1 5
+FINAL FIGHTER Wayward Sister 2 6
+FINAL FIGHTER Wayward Sister 3 2
+FINAL FIGHTER Titania 0
+FINAL FIGHTER Oberon 6

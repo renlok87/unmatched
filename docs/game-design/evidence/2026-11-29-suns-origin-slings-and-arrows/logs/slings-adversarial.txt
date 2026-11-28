@@ -1,0 +1,144 @@
+ROOM slings-adversarial CJ7RKH
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Hamlet', True], ['Shakespeare', True]]}
+INITIAL [('f-0-hero', 'Hamlet', 15), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6)]
+FIGURES 1 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 6, 0, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+HAMLET_QUESTION 1 Two
+ADVERSARIAL hamlet-unknown-option 1 1
+ADVERSARIAL hamlet-wrong-player 1 1
+ADVERSARIAL hamlet-reconnect-pending 1 1
+ADVERSARIAL hamlet-repeat-confirmation 1 2
+CJ7RKH seq=1 turn=1 seat=0 CHOOSE_ONE
+ADVERSARIAL damage-target-illegal-target 2 2
+ADVERSARIAL damage-target-wrong-player 2 2
+ADVERSARIAL damage-target-repeat-confirmation 2 3
+CJ7RKH seq=2 turn=1 seat=0 TARGET_FIGHTER
+FIGURES 3 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 4, 0, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CJ7RKH seq=3 turn=1 seat=0 Hamlet: scheme The Ghost
+CHOICE 4 seat=0 kind=CHOOSE_ONE id=cmq7d7ayl00klwi74p5et3qs2-fullText-0-p0 optional=None options=[{'index': 0, 'label': 'Hamlet recovers 2 health'}, {'index': 1, 'label': 'place Hamlet in any space in his zone and gain 1 action'}]
+OPTIONS_PICK 4 0 Hamlet recovers 2 health
+ADVERSARIAL printed-choice-unknown-option 4 4
+ADVERSARIAL printed-choice-wrong-player 4 4
+ADVERSARIAL printed-choice-repeat-confirmation 4 5
+CJ7RKH seq=4 turn=1 seat=0 CHOOSE_ONE
+CJ7RKH seq=5 turn=1 seat=0 begin maneuver
+CJ7RKH seq=6 turn=1 seat=0 Rosencrantz & Guildenstern moves to M09
+FIGURES 7 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 4, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 4, 5), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CJ7RKH seq=7 turn=2 seat=1 begin maneuver
+CJ7RKH seq=7 turn=2 seat=1 begin maneuver
+CJ7RKH seq=8 turn=2 seat=1 Actor moves to M17
+FIGURES 9 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 4, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 2, 3), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CJ7RKH seq=9 turn=2 seat=1 Actor: Places, Places! vs Rosencrantz & Guildenstern
+ADVERSARIAL wrong-attack-card 9 9
+DEFENSE WINDOW 10 Places, Places! 3 Rosencrantz & Guildenstern
+CJ7RKH seq=10 turn=2 seat=0 Rosencrantz & Guildenstern defends with Nothing Either Good Or Bad
+FIGURES 12 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 5, 3), ('f-1-sk1', 'Actor', 1, 2, 3), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CHOICE 12 seat=1 kind=MOVE id=cmq7d7bao00zywi741e4lf84f-after-0-p0 optional=True options=[]
+CJ7RKH seq=12 turn=2 seat=1 MOVE
+FIGURES 13 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 1, 2, 3), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CHOICE 13 seat=1 kind=MOVE id=cmq7d7bao00zywi741e4lf84f-after-0-p1 optional=True options=[]
+CJ7RKH seq=13 turn=2 seat=1 MOVE
+FIGURES 14 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 1, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 3)]
+CHOICE 14 seat=1 kind=MOVE id=cmq7d7bao00zywi741e4lf84f-after-0-p2 optional=True options=[]
+CJ7RKH seq=14 turn=2 seat=1 MOVE
+FIGURES 15 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 1, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+COMBAT 15 3 2 1 False [('MOVE', None, 'CHOICE', 'Places, Places!')] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 3), ('Shakespeare', 13), ('Actor', 1), ('Actor', 1), ('Actor', 1)]
+ROSTER_RESOURCES 15 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Places, Places!']}, {})
+HAMLET_QUESTION 15 One
+CJ7RKH seq=15 turn=3 seat=0 CHOOSE_ONE
+CJ7RKH seq=16 turn=3 seat=0 Rosencrantz & Guildenstern: The Readiness Is All vs Actor
+DEFENSE WINDOW 17 The Readiness Is All 2 Actor
+CJ7RKH seq=17 turn=3 seat=1 Actor defends with Revise
+NAMED_REVEAL 17 Hamlet The Readiness Is All
+FIGURES 19 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 2, 1), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+CHOICE 19 seat=0 kind=PLACE id=cmq7d7aym00knwi74qkqvdo9r:AFTER_COMBAT:0-p0 optional=None options=[]
+ADVERSARIAL placement-illegal-target 19 19
+ADVERSARIAL placement-wrong-player 19 19
+ADVERSARIAL placement-repeat-confirmation 19 20
+CJ7RKH seq=19 turn=3 seat=0 PLACE
+FIGURES 20 [('f-0-hero', 'Hamlet', 15, 0, 2), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+COMBAT 20 2 1 1 False [('DRAW_CARD', 1, 'APPLIED', 'Revise'), ('PLACE', None, 'CHOICE', 'The Readiness Is All')] [('Hamlet', 15), ('Rosencrantz & Guildenstern', 3), ('Shakespeare', 13), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 20 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Places, Places!', 'Revise']}, {})
+CJ7RKH seq=20 turn=3 seat=0 begin maneuver
+CJ7RKH seq=21 turn=3 seat=0 Hamlet moves to M21
+FIGURES 22 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+CJ7RKH seq=22 turn=4 seat=1 begin maneuver
+CJ7RKH seq=22 turn=4 seat=1 begin maneuver
+CJ7RKH seq=23 turn=4 seat=1 Actor moves to M25
+FIGURES 24 [('f-0-hero', 'Hamlet', 15, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+CJ7RKH seq=24 turn=4 seat=1 Actor: Places, Places! vs Hamlet
+DEFENSE WINDOW 25 Places, Places! 3 Hamlet
+CJ7RKH seq=25 turn=4 seat=0 Hamlet defends with The Rest Is Silence
+FIGURES 27 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+CJ7RKH seq=27 turn=4 seat=1 MOVE
+FIGURES 28 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 2)]
+CJ7RKH seq=28 turn=4 seat=1 MOVE
+FIGURES 29 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 5, 5), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 29 3 2 1 False [('END_TURN', None, 'APPLIED', 'The Rest Is Silence'), ('MOVE', None, 'CHOICE', 'Places, Places!')] [('Hamlet', 14), ('Rosencrantz & Guildenstern', 3), ('Shakespeare', 13), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 29 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Places, Places!', 'Revise', 'Places, Places!']}, {})
+CJ7RKH seq=29 turn=4 seat=1 PLACE
+FIGURES 30 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 3, 0, 0), ('f-1-hero', 'Shakespeare', 13, 0, 3), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+ROSTER_RESOURCES 30 ({}, {'cmq7d4b5s000lwi2085yo8l01': []}, {})
+HAMLET_QUESTION 30 Two
+CJ7RKH seq=30 turn=5 seat=0 CHOOSE_ONE
+CJ7RKH seq=31 turn=5 seat=0 TARGET_FIGHTER
+FIGURES 32 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 13, 0, 3), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+CJ7RKH seq=32 turn=5 seat=0 Hamlet: Blood Will Have Blood vs Shakespeare
+DEFENSE WINDOW 33 Blood Will Have Blood 2 Shakespeare
+CJ7RKH seq=33 turn=5 seat=1 no defense
+FIGURES 34 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 9, 0, 3), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 34 4 0 4 False [] [('Hamlet', 14), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 9), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+CJ7RKH seq=34 turn=5 seat=0 Hamlet: To Sleep, Perchance To Dream vs Shakespeare
+DEFENSE WINDOW 35 To Sleep, Perchance To Dream 3 Shakespeare
+CJ7RKH seq=35 turn=5 seat=1 no defense
+FIGURES 36 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 4, 0, 3), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+CHOICE 36 seat=0 kind=MOVE id=cmq7d7aym00kpwi74uw6z1jnh:AFTER_COMBAT:0-p0 optional=True options=[]
+CJ7RKH seq=36 turn=5 seat=0 MOVE
+FIGURES 37 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 4, 0, 2), ('f-1-sk0', 'Actor', 1, 4, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 37 5 0 5 False [('MOVE', None, 'CHOICE', 'To Sleep, Perchance To Dream')] [('Hamlet', 14), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 4), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+CJ7RKH seq=37 turn=6 seat=1 begin maneuver
+CJ7RKH seq=38 turn=6 seat=1 Actor moves to M25
+FIGURES 39 [('f-0-hero', 'Hamlet', 14, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 4, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+CJ7RKH seq=39 turn=6 seat=1 Actor: Et Tu, Brute? vs Hamlet
+DEFENSE WINDOW 40 Et Tu, Brute? 3 Hamlet
+CJ7RKH seq=40 turn=6 seat=0 Hamlet defends with The Rest Is Silence
+FIGURES 42 [('f-0-hero', 'Hamlet', 12, 1, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 4, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 42 4 2 2 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?'), ('END_TURN', None, 'APPLIED', 'The Rest Is Silence')] [('Hamlet', 12), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 4), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 42 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Et Tu, Brute?']}, {})
+HAMLET_QUESTION 42 One
+CJ7RKH seq=42 turn=7 seat=0 CHOOSE_ONE
+CJ7RKH seq=43 turn=7 seat=0 Hamlet: scheme Method In The Madness
+CJ7RKH seq=44 turn=7 seat=0 begin maneuver
+CJ7RKH seq=45 turn=7 seat=0 Hamlet moves to M20
+FIGURES 46 [('f-0-hero', 'Hamlet', 12, 0, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 4, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+CJ7RKH seq=46 turn=7 seat=0 Hamlet: Cruel To Be Kind vs Shakespeare
+DEFENSE WINDOW 47 Cruel To Be Kind 2 Shakespeare
+CJ7RKH seq=47 turn=7 seat=1 no defense
+CHOICE 48 seat=0 kind=BOOST_CHOICE id=cmq7d7ayx00l5wi74zgbt9chf-during-0-boost-47 optional=True options=[]
+CJ7RKH seq=48 turn=7 seat=0 BOOST_CHOICE
+FIGURES 49 [('f-0-hero', 'Hamlet', 12, 0, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 1, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 49 3 0 3 False [('BOOST', None, 'CHOICE', 'Cruel To Be Kind')] [('Hamlet', 12), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 1), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+CJ7RKH seq=49 turn=8 seat=1 Shakespeare: My Kingdom For a Horse vs Hamlet
+CJ7RKH seq=49 turn=8 seat=1 Shakespeare: My Kingdom For a Horse vs Hamlet
+DEFENSE WINDOW 50 My Kingdom For a Horse 5 Hamlet
+CJ7RKH seq=50 turn=8 seat=0 no defense
+NAMED_REVEAL 50 Shakespeare My Kingdom For a Horse
+FIGURES 51 [('f-0-hero', 'Hamlet', 7, 0, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 1, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 51 5 0 5 False [] [('Hamlet', 7), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 1), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 51 ({}, {'cmq7d4b5s000lwi2085yo8l01': []}, {})
+CJ7RKH seq=51 turn=8 seat=1 Shakespeare: Horror vs Hamlet
+DEFENSE WINDOW 52 Horror 4 Hamlet
+CJ7RKH seq=52 turn=8 seat=0 no defense
+FIGURES 53 [('f-0-hero', 'Hamlet', 3, 0, 3), ('f-0-sk0', 'Rosencrantz & Guildenstern', 1, 0, 0), ('f-1-hero', 'Shakespeare', 1, 0, 2), ('f-1-sk0', 'Actor', 1, 2, 4), ('f-1-sk1', 'Actor', 0, 1, 2), ('f-1-sk2', 'Actor', 1, 6, 1)]
+COMBAT 53 4 0 4 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror')] [('Hamlet', 3), ('Rosencrantz & Guildenstern', 1), ('Shakespeare', 1), ('Actor', 1), ('Actor', 0), ('Actor', 1)]
+ROSTER_RESOURCES 53 ({}, {'cmq7d4b5s000lwi2085yo8l01': ['Horror']}, {})
+CJ7RKH seq=53 turn=8 seat=1 Shakespeare: Once More Unto The Breach vs Hamlet
+DEFENSE WINDOW 54 Once More Unto The Breach 3 Hamlet
+CJ7RKH seq=54 turn=8 seat=0 no defense
+FINAL code=CJ7RKH status=FINISHED game=cmx0w5uvh00appp2743eqnqcv turn=8 seq=55 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Hamlet 0
+FINAL FIGHTER Rosencrantz & Guildenstern 1
+FINAL FIGHTER Shakespeare 1
+FINAL FIGHTER Actor 1
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 1

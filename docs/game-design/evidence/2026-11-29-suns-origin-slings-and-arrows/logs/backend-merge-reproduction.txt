@@ -1,0 +1,62 @@
+  ● S02 real executor regression harness (R-08…R-13) › Feint removes precommitted attack boost while retaining printed value and spent cards
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 11
+    + Received  + 11
+
+    @@ -1,28 +1,28 @@
+      Object {
+        "p1": Array [
+          Object {
+    -       "attackValue": 3,
+    -       "cardId": "spent-boost",
+    -       "cardType": "VERSATILE",
+    -       "defenseValue": 3,
+    -       "effects": Array [],
+    -       "id": "spent-boost",
+    -       "name": "spent-boost",
+    -       "nameEn": "spent-boost",
+    -       "nameRu": "spent-boost",
+    -     },
+    -     Object {
+            "attackValue": 5,
+            "cardId": "attack::1",
+            "cardType": "VERSATILE",
+            "defenseValue": 5,
+            "effects": Array [],
+            "id": "attack::1",
+            "name": "attack::1",
+            "nameEn": "attack::1",
+            "nameRu": "attack::1",
+    +     },
+    +     Object {
+    +       "attackValue": 3,
+    +       "cardId": "spent-boost",
+    +       "cardType": "VERSATILE",
+    +       "defenseValue": 3,
+    +       "effects": Array [],
+    +       "id": "spent-boost",
+    +       "name": "spent-boost",
+    +       "nameEn": "spent-boost",
+    +       "nameRu": "spent-boost",
+          },
+        ],
+        "p2": Array [
+          Object {
+            "attackValue": 2,
+
+      132 |     expect(hp(state)).toEqual([10, 7, 10]);
+      133 |     expect(result.metadata?.combatSummary).toMatchObject({ finalAttack: 5, attackerCardCancelled: true });
+    > 134 |     expect(state.discardPiles).toEqual({ ...input.discardPiles, p1: [spentBoost, ...base.discardPiles.p1] });
+          |                                ^
+      135 |     expect(state.handZones).toEqual(input.handZones);
+      136 |   });
+      137 |   it('hero combat death ends duel despite living sidekick; cannot heal after death or act again', async () => {
+
+      at Object.<anonymous> (game-engine/services/s02-combat.spec.ts:134:32)
+
+Test Suites: 1 failed, 7 passed, 8 total
+Tests:       1 failed, 352 passed, 353 total
+Snapshots:   0 total
+Time:        38.486 s

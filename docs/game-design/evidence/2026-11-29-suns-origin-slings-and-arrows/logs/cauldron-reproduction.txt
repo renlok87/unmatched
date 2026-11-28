@@ -1,0 +1,59 @@
+
+> backend@0.0.1 test
+> jest --runInBand --silent roster-expansion -t publishes a one-card cauldron choice
+
+[95m[Nest] 8659  - [39m11/28/2026, 8:48:23 PM [95m  DEBUG[39m [38;5;3m[HeroAbilityRegistry] [39m[95mRegistered extended ability for hero: achilles - Grief of Achilles[39m
+[95m[Nest] 8659  - [39m11/28/2026, 8:48:23 PM [95m  DEBUG[39m [38;5;3m[HeroAbilityRegistry] [39m[95mRegistered extended ability for hero: robin-hood - Trick Shot[39m
+[95m[Nest] 8659  - [39m11/28/2026, 8:48:23 PM [95m  DEBUG[39m [38;5;3m[HeroAbilityRegistry] [39m[95mRegistered extended ability for hero: bloody-mary - Infinity Mirror[39m
+[95m[Nest] 8659  - [39m11/28/2026, 8:48:23 PM [95m  DEBUG[39m [38;5;3m[HeroAbilityRegistry] [39m[95mRegistered extended ability for hero: tomoe-gozen - Unwavering Resolve[39m
+FAIL src/game-engine/services/roster-expansion.spec.ts (12.716 s)
+  ● Slings and Arrows public resources › publishes a one-card cauldron choice for RECOVER after reconnecting
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 0
+
+      Object {
+        "cardChoice": "RECOVER_CAULDRON",
+        "type": "REVEALED_CARD_CHOICE",
+    -   "value": 1,
+      }
+
+      186 |     const restored = deserializeGameState(serializeGameState(opened.state));
+      187 |     const pending = restored.metadata.pendingEffects![0];
+    > 188 |     expect(pending).toMatchObject({ type: 'REVEALED_CARD_CHOICE', cardChoice, value: 1 });
+          |                     ^
+      189 |     const submit = { gameId: 'roster', effectId: pending.id, cardIds: ['bat'] };
+      190 |     expect((await executor.executeResolvePendingEffect({ ...submit, cardIds: ['bat', 'snake'] },
+      191 |       ctx(restored, 'a'))).success).toBe(false);
+
+      at game-engine/services/roster-expansion.spec.ts:188:21
+
+  ● Slings and Arrows public resources › publishes a one-card cauldron choice for REFILL after reconnecting
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 0
+
+      Object {
+        "cardChoice": "MOVE_DISCARD_TO_CAULDRON",
+        "type": "REVEALED_CARD_CHOICE",
+    -   "value": 1,
+      }
+
+      186 |     const restored = deserializeGameState(serializeGameState(opened.state));
+      187 |     const pending = restored.metadata.pendingEffects![0];
+    > 188 |     expect(pending).toMatchObject({ type: 'REVEALED_CARD_CHOICE', cardChoice, value: 1 });
+          |                     ^
+      189 |     const submit = { gameId: 'roster', effectId: pending.id, cardIds: ['bat'] };
+      190 |     expect((await executor.executeResolvePendingEffect({ ...submit, cardIds: ['bat', 'snake'] },
+      191 |       ctx(restored, 'a'))).success).toBe(false);
+
+      at game-engine/services/roster-expansion.spec.ts:188:21
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 53 skipped, 55 total
+Snapshots:   0 total
+Time:        13.005 s

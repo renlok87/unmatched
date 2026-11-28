@@ -1,0 +1,188 @@
+ROOM slings-marmoreal-titania-sisters 2GYQ54
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Titania', True], ['The Wayward Sisters', True]]}
+INITIAL [('f-0-hero', 'Titania', 12), ('f-0-sk0', 'Oberon', 6)]
+FIGURES 1 [('f-0-hero', 'Titania', 12, 0, 2), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'invisibility'})
+2GYQ54 seq=1 turn=1 seat=0 Titania: scheme Gift Of The Fair Folk
+CHOICE 2 seat=0 kind=CHOOSE_ONE id=cmq7d7bgy017zwi74dqnnajuq-fullText-0-p0 optional=None options=[{'index': 0, 'label': 'one fighter recovers 2 health'}, {'index': 1, 'label': 'draw 2 cards'}, {'index': 2, 'label': 'move two fighters up to 2 spaces each'}]
+OPTIONS_PICK 2 0 one fighter recovers 2 health
+2GYQ54 seq=2 turn=1 seat=0 CHOOSE_ONE
+CHOICE 3 seat=0 kind=CHOOSE_ONE id=cmq7d7bgy017zwi74dqnnajuq-fullText-0-p0#2 optional=None options=[{'index': 0, 'label': 'draw 2 cards'}, {'index': 1, 'label': 'move two fighters up to 2 spaces each'}]
+OPTIONS_PICK 3 0 draw 2 cards
+2GYQ54 seq=3 turn=1 seat=0 CHOOSE_ONE
+2GYQ54 seq=4 turn=1 seat=0 begin maneuver
+2GYQ54 seq=5 turn=1 seat=0 Titania moves to M27
+FIGURES 6 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+2GYQ54 seq=6 turn=2 seat=1 Wayward Sister 3: scheme Something Wicked This Way Comes
+ROSTER_RESOURCES 7 ({'cmq7d4b5s000lwi2085yo8l01': ['Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'invisibility'})
+2GYQ54 seq=7 turn=2 seat=1 CHOOSE_ONE
+2GYQ54 seq=8 turn=2 seat=1 CHOOSE_ONE
+CHOICE 9 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:9:0 optional=None options=[]
+2GYQ54 seq=9 turn=2 seat=1 TARGET_FIGHTER
+2GYQ54 seq=10 turn=2 seat=1 begin maneuver
+2GYQ54 seq=11 turn=2 seat=1 Wayward Sister 3 moves to M28
+FIGURES 12 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 2, 5)]
+2GYQ54 seq=12 turn=2 seat=1 Wayward Sister 3: Fire Burn And Cauldron Bubble vs Titania
+DEFENSE WINDOW 13 Fire Burn And Cauldron Bubble 3 Titania
+2GYQ54 seq=13 turn=2 seat=0 Titania defends with But A Dream
+COMBAT 15 0 0 0 True [('CANCEL_EFFECTS', None, 'APPLIED', 'But A Dream'), ('SET_OPPONENT_CARD_VALUE', 0, 'APPLIED', 'But A Dream'), ('RETURN_OPPOSING_COMBAT_CARD', None, 'APPLIED', 'But A Dream'), ('DRAW_CARD', 1, 'APPLIED', 'But A Dream')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6)]
+2GYQ54 seq=15 turn=3 seat=0 Titania: The Moon Looks Down vs Wayward Sister 3
+2GYQ54 seq=15 turn=3 seat=0 Titania: The Moon Looks Down vs Wayward Sister 3
+DEFENSE WINDOW 16 The Moon Looks Down 3 Wayward Sister 3
+2GYQ54 seq=16 turn=3 seat=1 Wayward Sister 3 defends with Fire Burn And Cauldron Bubble
+NAMED_REVEAL 16 Titania The Moon Looks Down
+COMBAT 18 3 3 0 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'Fire Burn And Cauldron Bubble'), ('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'The Moon Looks Down')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6)]
+ROSTER_RESOURCES 18 ({'cmq7d4b5s000lwi2085yo8l01': ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'invisibility'})
+2GYQ54 seq=18 turn=3 seat=0 Titania: As Wise As Beautiful vs Wayward Sister 3
+DEFENSE WINDOW 19 As Wise As Beautiful 2 Wayward Sister 3
+2GYQ54 seq=19 turn=3 seat=1 Wayward Sister 3 defends with Toil And Trouble
+CHOICE 21 seat=0 kind=CHOOSE_ONE id=cmq7d7bgq017jwi74k451lhfn:AFTER_COMBAT:0-20 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 21 0 Сбросить гламур
+2GYQ54 seq=21 turn=3 seat=0 CHOOSE_ONE
+COMBAT 22 2 3 0 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Toil And Trouble'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6)]
+ROSTER_RESOURCES 22 ({'cmq7d4b5s000lwi2085yo8l01': ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+2GYQ54 seq=22 turn=4 seat=1 Wayward Sister 3: Curious Familiar vs Titania
+2GYQ54 seq=22 turn=4 seat=1 Wayward Sister 3: Curious Familiar vs Titania
+DEFENSE WINDOW 23 Curious Familiar 2 Titania
+2GYQ54 seq=23 turn=4 seat=0 Titania defends with Whisked Away
+CHOICE 25 seat=0 kind=MOVE id=cmq7d7bh10185wi745m6fdrqc-after-0-p0 optional=True options=[]
+2GYQ54 seq=25 turn=4 seat=0 MOVE
+FIGURES 26 [('f-0-hero', 'Titania', 12, 0, 3), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 2, 5)]
+CHOICE 26 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7bg90170wi742vl81fvx:AFTER_COMBAT:0-25 optional=None options=[]
+REVEALED ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']
+2GYQ54 seq=26 turn=4 seat=1 REVEALED_CARD_CHOICE
+REVEALED ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']
+2GYQ54 seq=26 turn=4 seat=1 REVEALED_CARD_CHOICE
+REVEALED ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']
+2GYQ54 seq=26 turn=4 seat=1 REVEALED_CARD_CHOICE
+FIGURES 28 [('f-0-hero', 'Titania', 12, 0, 3), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 2, 5)]
+COMBAT 27 2 4 0 False [('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'Whisked Away'), ('SISTERS_CAULDRON', None, 'CHOICE', 'Curious Familiar')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6)]
+ROSTER_RESOURCES 28 ({'cmq7d4b5s000lwi2085yo8l01': ['Fire Burn And Cauldron Bubble', 'Toil And Trouble', 'Curious Familiar']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+2GYQ54 seq=28 turn=4 seat=1 Wayward Sister 3: scheme Something Wicked This Way Comes
+ROSTER_RESOURCES 29 ({'cmq7d4b5s000lwi2085yo8l01': ['Fire Burn And Cauldron Bubble', 'Toil And Trouble', 'Curious Familiar', 'Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+2GYQ54 seq=29 turn=4 seat=1 CHOOSE_ONE
+2GYQ54 seq=30 turn=4 seat=1 CHOOSE_ONE
+CHOICE 31 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:31:0 optional=None options=[]
+2GYQ54 seq=31 turn=4 seat=1 TARGET_FIGHTER
+ROSTER_RESOURCES 32 ({'cmq7d4b5s000lwi2085yo8l01': ['Fire Burn And Cauldron Bubble', 'Toil And Trouble', 'Curious Familiar', 'Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'jealousy'})
+2GYQ54 seq=32 turn=5 seat=0 begin maneuver
+2GYQ54 seq=33 turn=5 seat=0 Titania moves to M27
+FIGURES 34 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 2, 5)]
+2GYQ54 seq=34 turn=5 seat=0 Titania: As Wise As Beautiful vs Wayward Sister 3
+DEFENSE WINDOW 35 As Wise As Beautiful 2 Wayward Sister 3
+2GYQ54 seq=35 turn=5 seat=1 no defense
+FIGURES 36 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 4, 2, 5)]
+CHOICE 36 seat=0 kind=CHOOSE_ONE id=cmq7d7bgq017jwi74k451lhfn:AFTER_COMBAT:0-35 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 36 0 Сбросить гламур
+2GYQ54 seq=36 turn=5 seat=0 CHOOSE_ONE
+COMBAT 37 2 0 2 False [('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 4)]
+ROSTER_RESOURCES 37 ({'cmq7d4b5s000lwi2085yo8l01': ['Fire Burn And Cauldron Bubble', 'Toil And Trouble', 'Curious Familiar', 'Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+2GYQ54 seq=37 turn=5 seat=0 hand limit
+2GYQ54 seq=37 turn=5 seat=0 hand limit
+2GYQ54 seq=37 turn=5 seat=0 hand limit
+2GYQ54 seq=38 turn=6 seat=1 begin maneuver
+2GYQ54 seq=39 turn=6 seat=1 Wayward Sister 1 moves to M29
+FIGURES 40 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 3, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 4, 2, 5)]
+2GYQ54 seq=40 turn=6 seat=1 Wayward Sister 3: Double, Double vs Titania
+DEFENSE WINDOW 41 Double, Double 3 Titania
+2GYQ54 seq=41 turn=6 seat=0 Titania defends with But A Dream
+COMBAT 43 0 0 0 True [('CANCEL_EFFECTS', None, 'APPLIED', 'But A Dream'), ('SET_OPPONENT_CARD_VALUE', 0, 'APPLIED', 'But A Dream'), ('RETURN_OPPOSING_COMBAT_CARD', None, 'APPLIED', 'But A Dream'), ('DRAW_CARD', 1, 'APPLIED', 'But A Dream')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 4)]
+2GYQ54 seq=43 turn=6 seat=1 CHOOSE_ONE
+CHOICE 44 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:44:0 optional=None options=[]
+2GYQ54 seq=44 turn=6 seat=1 TARGET_FIGHTER
+ROSTER_RESOURCES 45 ({'cmq7d4b5s000lwi2085yo8l01': []}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'greed'})
+2GYQ54 seq=45 turn=7 seat=0 Titania: Queen Of The Fairies vs Wayward Sister 3
+DEFENSE WINDOW 46 Queen Of The Fairies 2 Wayward Sister 3
+2GYQ54 seq=46 turn=7 seat=1 no defense
+NAMED_REVEAL 46 Titania Queen Of The Fairies
+FIGURES 47 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 6, 3, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+COMBAT 47 4 0 4 False [('VALUE_PER_COUNT', 2, 'APPLIED', 'Queen Of The Fairies')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 0)]
+2GYQ54 seq=47 turn=7 seat=0 Titania: Whisked Away vs Wayward Sister 1
+DEFENSE WINDOW 48 Whisked Away 4 Wayward Sister 1
+2GYQ54 seq=48 turn=7 seat=1 no defense
+FIGURES 49 [('f-0-hero', 'Titania', 12, 1, 5), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 2, 3, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+CHOICE 49 seat=0 kind=MOVE id=cmq7d7bh10185wi745m6fdrqc-after-0-p0 optional=True options=[]
+2GYQ54 seq=49 turn=7 seat=0 MOVE
+FIGURES 50 [('f-0-hero', 'Titania', 12, 0, 3), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 2, 3, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+CHOICE 50 seat=0 kind=CHOOSE_ONE id=cmq7d7bh10185wi745m6fdrqc:AFTER_COMBAT:0-49 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 50 0 Сбросить гламур
+2GYQ54 seq=50 turn=7 seat=0 CHOOSE_ONE
+ROSTER_RESOURCES 51 ({'cmq7d4b5s000lwi2085yo8l01': []}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+CHOICE 51 seat=0 kind=PLACE id=cmq7d7bh10185wi745m6fdrqc:AFTER_COMBAT:0-p1 optional=False options=[]
+2GYQ54 seq=51 turn=7 seat=0 PLACE
+FIGURES 52 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 2, 3, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+COMBAT 52 4 0 4 False [('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away')] [('Titania', 12), ('Oberon', 6), ('Wayward Sister 1', 2), ('Wayward Sister 2', 6), ('Wayward Sister 3', 0)]
+2GYQ54 seq=52 turn=8 seat=1 begin maneuver
+2GYQ54 seq=53 turn=8 seat=1 Wayward Sister 1 moves to M17
+FIGURES 54 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 2, 2, 3), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=54 turn=8 seat=1 begin maneuver
+2GYQ54 seq=55 turn=8 seat=1 Wayward Sister 1 moves to M08
+FIGURES 56 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 6, 0, 1), ('f-1-hero', 'Wayward Sister 1', 2, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=56 turn=8 seat=1 hand limit
+ROSTER_RESOURCES 57 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'rhyme'})
+2GYQ54 seq=57 turn=9 seat=0 Oberon: Met By Moonlight vs Wayward Sister 1
+DEFENSE WINDOW 58 Met By Moonlight 5 Wayward Sister 1
+2GYQ54 seq=58 turn=9 seat=1 Wayward Sister 1 defends with Pricking Of My Thumbs
+FIGURES 60 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 3, 0, 1), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+CHOICE 60 seat=0 kind=PLACE id=cmq7d7bgr017lwi741a99iww5-after-0-p0 optional=None options=[]
+2GYQ54 seq=60 turn=9 seat=0 PLACE
+FIGURES 61 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+COMBAT 61 5 2 3 False [('DAMAGE', 3, 'APPLIED', 'Pricking Of My Thumbs'), ('PLACE', None, 'CHOICE', 'Met By Moonlight')] [('Titania', 12), ('Oberon', 3), ('Wayward Sister 1', 0), ('Wayward Sister 2', 6), ('Wayward Sister 3', 0)]
+ROSTER_RESOURCES 61 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align', 'Pricking Of My Thumbs']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'rhyme'})
+2GYQ54 seq=61 turn=9 seat=0 Oberon: scheme What Fools These Mortals Be
+2GYQ54 seq=61 turn=9 seat=0 Oberon: scheme What Fools These Mortals Be
+CHOICE 62 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bgu017rwi74txo8mkey:ON_PLAY:0-s61-p0 optional=None options=[]
+REVEALED ['The Stars Align', 'The Stars Align', 'Double, Double', 'Hurly-Burly', 'Toil And Trouble', 'All-Seeing Familiar']
+2GYQ54 seq=62 turn=9 seat=0 REVEALED_CARD_CHOICE
+2GYQ54 seq=63 turn=9 seat=0 begin maneuver
+2GYQ54 seq=64 turn=9 seat=0 Titania moves to M13
+FIGURES 65 [('f-0-hero', 'Titania', 12, 0, 2), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=65 turn=10 seat=1 begin maneuver
+2GYQ54 seq=66 turn=10 seat=1 Wayward Sister 2 moves to M25
+FIGURES 67 [('f-0-hero', 'Titania', 12, 0, 2), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 2, 4), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=67 turn=10 seat=1 Wayward Sister 2: scheme Something Wicked This Way Comes
+ROSTER_RESOURCES 68 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align', 'Pricking Of My Thumbs', 'Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'rhyme'})
+2GYQ54 seq=68 turn=10 seat=1 CHOOSE_ONE
+2GYQ54 seq=69 turn=10 seat=1 CHOOSE_ONE
+CHOICE 70 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:70:0 optional=None options=[]
+2GYQ54 seq=70 turn=10 seat=1 TARGET_FIGHTER
+2GYQ54 seq=71 turn=11 seat=0 begin maneuver
+2GYQ54 seq=72 turn=11 seat=0 Titania moves to M07
+FIGURES 73 [('f-0-hero', 'Titania', 12, 0, 1), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 6, 2, 4), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=73 turn=11 seat=0 Titania: Whisked Away vs Wayward Sister 2
+DEFENSE WINDOW 74 Whisked Away 4 Wayward Sister 2
+2GYQ54 seq=74 turn=11 seat=1 no defense
+FIGURES 75 [('f-0-hero', 'Titania', 12, 0, 1), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 2, 2, 4), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=75 turn=11 seat=0 MOVE
+FIGURES 76 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 2, 2, 4), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+CHOICE 76 seat=0 kind=CHOOSE_ONE id=cmq7d7bh10185wi745m6fdrqc:AFTER_COMBAT:0-75 optional=True options=[{'index': 0, 'label': 'Сбросить гламур'}]
+OPTIONS_PICK 76 0 Сбросить гламур
+2GYQ54 seq=76 turn=11 seat=0 CHOOSE_ONE
+ROSTER_RESOURCES 77 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align', 'Pricking Of My Thumbs', 'Something Wicked This Way Comes']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+2GYQ54 seq=77 turn=11 seat=0 PLACE
+FIGURES 78 [('f-0-hero', 'Titania', 12, 2, 0), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 2, 2, 4), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+COMBAT 78 4 0 4 False [('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away')] [('Titania', 12), ('Oberon', 3), ('Wayward Sister 1', 0), ('Wayward Sister 2', 2), ('Wayward Sister 3', 0)]
+2GYQ54 seq=78 turn=12 seat=1 Wayward Sister 2: scheme Prophecy
+2GYQ54 seq=78 turn=12 seat=1 Wayward Sister 2: scheme Prophecy
+ROSTER_RESOURCES 79 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align', 'Pricking Of My Thumbs', 'Something Wicked This Way Comes', 'Prophecy']}, {}, {'cmq7d4b3z000ewi205ca0fphl': None})
+CHOICE 79 seat=1 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0 optional=None options=[]
+2GYQ54 seq=79 turn=12 seat=1 DECK_TOP_PICK
+CHOICE 80 seat=1 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0-order optional=None options=[]
+2GYQ54 seq=80 turn=12 seat=1 DECK_TOP_PICK
+2GYQ54 seq=81 turn=12 seat=1 begin maneuver
+2GYQ54 seq=82 turn=12 seat=1 Wayward Sister 2 moves to M20
+FIGURES 83 [('f-0-hero', 'Titania', 12, 2, 0), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 2, 0, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=83 turn=12 seat=1 hand limit
+ROSTER_RESOURCES 84 ({'cmq7d4b5s000lwi2085yo8l01': ['The Stars Align', 'Pricking Of My Thumbs', 'Something Wicked This Way Comes', 'Prophecy', 'The Stars Align']}, {}, {'cmq7d4b3z000ewi205ca0fphl': 'sleep'})
+2GYQ54 seq=84 turn=13 seat=0 begin maneuver
+2GYQ54 seq=85 turn=13 seat=0 Titania moves to M01
+FIGURES 86 [('f-0-hero', 'Titania', 12, 0, 0), ('f-0-sk0', 'Oberon', 3, 1, 0), ('f-1-hero', 'Wayward Sister 1', 0, 1, 1), ('f-1-sister2', 'Wayward Sister 2', 2, 0, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 2, 5)]
+2GYQ54 seq=86 turn=13 seat=0 Titania: Queen Of The Fairies vs Wayward Sister 2
+DEFENSE WINDOW 87 Queen Of The Fairies 2 Wayward Sister 2
+2GYQ54 seq=87 turn=13 seat=1 no defense
+FINAL code=2GYQ54 status=FINISHED game=cmx0vok180089pp0sod324vfq turn=13 seq=88 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Titania 12
+FINAL FIGHTER Oberon 3
+FINAL FIGHTER Wayward Sister 1 0
+FINAL FIGHTER Wayward Sister 2 0
+FINAL FIGHTER Wayward Sister 3 0

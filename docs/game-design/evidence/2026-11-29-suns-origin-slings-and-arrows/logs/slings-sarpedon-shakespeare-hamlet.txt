@@ -1,0 +1,82 @@
+ROOM slings-sarpedon-shakespeare-hamlet NRDFGL
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Jekyll & Hyde', True], ['Hamlet', True]]}
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Shakespeare', True], ['Hamlet', True]]}
+FIGURES 1 [('f-0-hero', 'Shakespeare', 13, 2, 2), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+NRDFGL seq=1 turn=1 seat=0 begin maneuver
+NRDFGL seq=2 turn=1 seat=0 Shakespeare moves to S31
+FIGURES 3 [('f-0-hero', 'Shakespeare', 13, 3, 4), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+NRDFGL seq=3 turn=1 seat=0 begin maneuver
+NRDFGL seq=4 turn=1 seat=0 Shakespeare moves to S36
+FIGURES 5 [('f-0-hero', 'Shakespeare', 13, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+HAMLET_QUESTION 5 One
+NRDFGL seq=5 turn=2 seat=1 CHOOSE_ONE
+NRDFGL seq=6 turn=2 seat=1 Hamlet: Cruel To Be Kind vs Shakespeare
+DEFENSE WINDOW 7 Cruel To Be Kind 2 Shakespeare
+NRDFGL seq=7 turn=2 seat=0 Shakespeare defends with Et Tu, Brute?
+CHOICE 9 seat=1 kind=BOOST_CHOICE id=cmq7d7ayx00l5wi74zgbt9chf-during-0-boost-8 optional=True options=[]
+NRDFGL seq=9 turn=2 seat=1 BOOST_CHOICE
+FIGURES 10 [('f-0-hero', 'Shakespeare', 12, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+COMBAT 10 5 4 1 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?'), ('BOOST', None, 'CHOICE', 'Cruel To Be Kind')] [('Shakespeare', 12), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 15), ('Rosencrantz & Guildenstern', 6)]
+ROSTER_RESOURCES 10 ({}, {'cmq7d4b3z000ewi205ca0fphl': ['Et Tu, Brute?']}, {})
+NRDFGL seq=10 turn=2 seat=1 Hamlet: Blood Will Have Blood vs Shakespeare
+NRDFGL seq=10 turn=2 seat=1 Hamlet: Blood Will Have Blood vs Shakespeare
+DEFENSE WINDOW 11 Blood Will Have Blood 2 Shakespeare
+NRDFGL seq=11 turn=2 seat=0 Shakespeare defends with Deceive
+NAMED_REVEAL 11 Hamlet Blood Will Have Blood
+COMBAT 13 2 2 0 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Deceive')] [('Shakespeare', 12), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 15), ('Rosencrantz & Guildenstern', 6)]
+ROSTER_RESOURCES 13 ({}, {'cmq7d4b3z000ewi205ca0fphl': ['Et Tu, Brute?', 'Deceive']}, {})
+NRDFGL seq=13 turn=3 seat=0 Shakespeare: Horror vs Hamlet
+DEFENSE WINDOW 14 Horror 4 Hamlet
+NRDFGL seq=14 turn=3 seat=1 Hamlet defends with The Rest Is Silence
+NAMED_REVEAL 14 Shakespeare Horror
+FIGURES 16 [('f-0-hero', 'Shakespeare', 12, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 13, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+COMBAT 16 4 2 2 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror'), ('END_TURN', None, 'APPLIED', 'The Rest Is Silence')] [('Shakespeare', 12), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 13), ('Rosencrantz & Guildenstern', 6)]
+ROSTER_RESOURCES 16 ({}, {'cmq7d4b3z000ewi205ca0fphl': ['Et Tu, Brute?', 'Deceive', 'Horror']}, {})
+HAMLET_QUESTION 16 Two
+NRDFGL seq=16 turn=4 seat=1 CHOOSE_ONE
+CHOICE 17 seat=1 kind=TARGET_FIGHTER id=hamlet-question-damage:f-1-hero:4:17 optional=None options=[]
+NRDFGL seq=17 turn=4 seat=1 TARGET_FIGHTER
+FIGURES 18 [('f-0-hero', 'Shakespeare', 12, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 11, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+NRDFGL seq=18 turn=4 seat=1 Hamlet: Outrageous Fortune vs Shakespeare
+DEFENSE WINDOW 19 Outrageous Fortune 1 Shakespeare
+NRDFGL seq=19 turn=4 seat=0 no defense
+FIGURES 20 [('f-0-hero', 'Shakespeare', 6, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 11, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+COMBAT 20 6 0 6 False [('BOOST', 3, 'APPLIED', 'Outrageous Fortune')] [('Shakespeare', 6), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 11), ('Rosencrantz & Guildenstern', 6)]
+NRDFGL seq=20 turn=4 seat=1 begin maneuver
+NRDFGL seq=21 turn=4 seat=1 Rosencrantz & Guildenstern moves to S16
+FIGURES 22 [('f-0-hero', 'Shakespeare', 6, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 11, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 1)]
+NRDFGL seq=22 turn=5 seat=0 Shakespeare: All Are Punished vs Hamlet
+DEFENSE WINDOW 23 All Are Punished 4 Hamlet
+NRDFGL seq=23 turn=5 seat=1 no defense
+FIGURES 24 [('f-0-hero', 'Shakespeare', 6, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 6, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 1)]
+COMBAT 24 4 0 4 False [('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Shakespeare', 6), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 6)]
+ROSTER_RESOURCES 24 ({}, {'cmq7d4b3z000ewi205ca0fphl': []}, {})
+NRDFGL seq=24 turn=5 seat=0 Shakespeare: All Are Punished vs Hamlet
+DEFENSE WINDOW 25 All Are Punished 4 Hamlet
+NRDFGL seq=25 turn=5 seat=1 no defense
+FIGURES 26 [('f-0-hero', 'Shakespeare', 6, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 1, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 1)]
+COMBAT 26 4 0 4 False [('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Shakespeare', 6), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 1), ('Rosencrantz & Guildenstern', 6)]
+ROSTER_RESOURCES 26 ({}, {'cmq7d4b3z000ewi205ca0fphl': ['All Are Punished']}, {})
+HAMLET_QUESTION 26 One
+NRDFGL seq=26 turn=6 seat=1 CHOOSE_ONE
+NRDFGL seq=27 turn=6 seat=1 Hamlet: Uncertain Doom vs Shakespeare
+DEFENSE WINDOW 28 Uncertain Doom 2 Shakespeare
+NRDFGL seq=28 turn=6 seat=0 no defense
+FIGURES 29 [('f-0-hero', 'Shakespeare', 4, 5, 5), ('f-0-sk0', 'Actor', 1, 1, 3), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 1, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 1)]
+COMBAT 29 2 0 2 False [] [('Shakespeare', 4), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Hamlet', 1), ('Rosencrantz & Guildenstern', 6)]
+NRDFGL seq=29 turn=6 seat=1 begin maneuver
+NRDFGL seq=30 turn=6 seat=1 draw without moving
+NRDFGL seq=31 turn=7 seat=0 begin maneuver
+NRDFGL seq=32 turn=7 seat=0 Actor moves to S21
+FIGURES 33 [('f-0-hero', 'Shakespeare', 4, 5, 5), ('f-0-sk0', 'Actor', 1, 3, 2), ('f-0-sk1', 'Actor', 1, 0, 2), ('f-0-sk2', 'Actor', 1, 0, 3), ('f-1-hero', 'Hamlet', 1, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 1)]
+NRDFGL seq=33 turn=7 seat=0 Shakespeare: Horror vs Hamlet
+DEFENSE WINDOW 34 Horror 4 Hamlet
+NRDFGL seq=34 turn=7 seat=1 no defense
+FINAL code=NRDFGL status=FINISHED game=cmx0vhn800052pp0s0m5fecut turn=7 seq=35 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Shakespeare 4
+FINAL FIGHTER Actor 1
+FINAL FIGHTER Actor 1
+FINAL FIGHTER Actor 1
+FINAL FIGHTER Hamlet 0
+FINAL FIGHTER Rosencrantz & Guildenstern 6
