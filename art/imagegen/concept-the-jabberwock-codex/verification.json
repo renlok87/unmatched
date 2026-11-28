@@ -1,14 +1,14 @@
 {
   "figureId": "Alice/sidekick/the-jabberwock",
   "stage": "1a",
-  "status": "ожидает приёмки",
+  "status": "анфас 1a принят, контракт шестиконечного рига ожидает согласования",
   "selected": {
-    "id": "design-front-g3",
-    "path": "art/imagegen/concept-the-jabberwock-codex/design/the-jabberwock-front.png",
-    "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8"
+    "id": "design-front-g4",
+    "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+    "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692"
   },
   "checks": {
-    "path": "art/imagegen/concept-the-jabberwock-codex/design/checks-report.json",
+    "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/checks-report.json",
     "summary": {
       "PASS": 13,
       "WARN": 0,
@@ -16,11 +16,17 @@
     }
   },
   "visibleWatermark": false,
-  "visualObservation": "Анфас с уровнем опоры у кромки подставки. Две лапы, две кисти и оба крыла видны. Проекция крыльев в этом фронте находится внутри ширины подставки. Хвост остаётся у основания.",
+  "visualObservation": "В масштабе 96×128 читаются клиновидная голова, складки крыльев и две опорные лапы. На каждом колене остаётся небольшое перекрытие кончиков когтей. У левой для зрителя пятки виден короткий участок поджатого хвоста.",
   "acceptance": {
-    "visualScore": null,
-    "verdict": null,
-    "reason": "Штатная приёмка пока недоступна. Сохранён кандидат для визуальной оценки."
+    "visualScore": 8.1,
+    "verdict": "pass",
+    "reason": "Две независимые оценки Codex (8,1 и 8,8). Использован один профиль по указанию продолжать без Opus.",
+    "final": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
   },
-  "tripoJobId": null
+  "tripoJobId": null,
+  "previousSelected": {
+    "id": "design-front-g3",
+    "path": "art/imagegen/concept-the-jabberwock-codex/design/the-jabberwock-front.png",
+    "sha256": "20e787edf177d57d8cf7a430642b6c885fcaa41a1f5ec732741278d8c27470f8"
+  }
 }

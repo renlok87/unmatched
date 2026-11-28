@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-THE-JABBERWOCK-001",
+  "cycle": "r2",
+  "date": "2026-11-28",
+  "previous_card": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/evidence/acceptance-concept/20261128-tabletop-front-r1/card.json",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+      "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4",
+    "files": [
+      "the-jabberwock-front.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/checks-report.json",
+    "art/imagegen/concept-the-jabberwock-codex/generation-records.json",
+    "art/imagegen/concept-the-jabberwock-codex/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/checks-report.json",
+      "note": "13 PASS, 0 WARN, 0 FAIL. SHA-256 совпадает с проверенным PNG."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "При 96×128 читаются рогатая клиновидная голова, изогнутая шея, два крыла, две короткие передние конечности и две опорные задние стопы. Видны просветы возле шеи и между ног. Кончики когтей частично сливаются с коленями.",
+      "frames": [
+        "the-jabberwock-front.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "Показан один анфас 1a. По §11 concept-sheet.md C принимает фиксированное значение.",
+      "frames": [
+        "the-jabberwock-front.png"
+      ]
+    },
+    "Q": {
+      "value": 2,
+      "rationale": "Чёткие края щитков, плоскости морды, зубы, рёбра и перепонки крыльев дают детализацию уровня эталона Медузы. Сатиновый рельеф выдержан в одном металле.",
+      "frames": [
+        "the-jabberwock-front.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Холодное сатиновое серебро, тёмные углубления и светлые грани соответствуют брифу. В анфас читаются широкая посадка, изогнутая шея, клиновидная голова, парные крылья и конечности, а из-за левой пятки виден поджатый хвост.",
+      "frames": [
+        "the-jabberwock-front.png"
+      ]
+    }
+  },
+  "score": 8.8,
+  "verdict": "pass",
+  "rework_fix_list": [
+    {
+      "item": "S",
+      "frame": "the-jabberwock-front.png",
+      "fix": "Lift both foreclaws slightly upward and toward their respective sides until a one-pixel charcoal break is visible between each claw tip and the adjoining knee at 96×128; retain the broad crouch and keep the complete wing contours inside the pedestal width.",
+      "tool": "Codex ImageGen 1a"
+    }
+  ],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "the-jabberwock-front.png",
+      "note": "Кончики когтей локально заходят на колени. В будущем черновике 1b нужно сверить раздельные корни крыльев и ход хвоста."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/jabberwock_g4_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "Pass по делегированию. Вето отсутствует. Итог серии рассчитан по двум независимым карточкам на один SHA-256."
+}
