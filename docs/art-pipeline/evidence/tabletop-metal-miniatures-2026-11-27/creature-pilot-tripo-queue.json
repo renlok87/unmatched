@@ -111,7 +111,14 @@
               "sha256": "c8374460517837adf2ff677b4dd014509e383b1b5430835f46ae8857fa80235e"
             },
             "production_eligible": false,
-            "limitation": "Four paw contacts and tail clearance validated in the draft; front ImageGen generation limit reached and full pose footprint pending."
+            "limitation": "Four paw contacts, tail clearance and corrected draft motion footprint validated. Front ImageGen generation limit reached; production rig approval pending.",
+            "motion_envelope_baseline": "docs/art-pipeline/rig/wolf-draft-envelope/envelope.json",
+            "motion_readback": "docs/art-pipeline/rig/wolf-draft-envelope/motion-readback.json",
+            "discrete_geometry_readback": "docs/art-pipeline/rig/wolf-draft-envelope/discrete-geometry-readback.json",
+            "verified_motion_fbx": {
+              "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/SK_Wolf_1bInCellProbe.fbx",
+              "sha256": "efe3fd522fd16efce84aa2cd4da2a590d4fb1ba45e4ce01867f1334144c290b2"
+            }
           },
           "production_gate": "front_generation_limit_reached_and_rig_contract_v3_pending"
         }
