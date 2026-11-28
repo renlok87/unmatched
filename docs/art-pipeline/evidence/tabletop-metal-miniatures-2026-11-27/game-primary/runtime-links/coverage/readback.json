@@ -1,0 +1,1317 @@
+{
+  "schema": "unmatched.tabletop-gameplay-coverage/1",
+  "buildStamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "ad2c41cd549070f0339ac5a5122e02629a7b5578",
+    "sourceHash": "f9d192203c9ce9444fe1c5a3382ebed0d4c330a1821df6ceffc12f0d0e74f951",
+    "sourceFiles": 517,
+    "builtAt": "2026-11-28T09:40:50.2783098+05:00",
+    "skipBuild": true
+  },
+  "iostoreIndexSha256": "0eea393adc76ace3dae622d22f7c14c7e8b31dcab0b2ff55ce193c5403a14e6f",
+  "rosterReadbackSha256": "e64fbd8c977f53eb147179d965332c25fbeda25bbe023e253bf39e2518393257",
+  "expected": {
+    "publishedDefaultKeys": 50,
+    "loadedDefaultKeys": 49,
+    "loadedVariantKeys": 3,
+    "knownUnmappedKey": "SisterWife",
+    "teamLooksPerLoadedAsset": 2
+  },
+  "clientStarts": 7,
+  "initialRun": {
+    "map": "Marmoreal",
+    "group": "01",
+    "seconds": 20.0,
+    "fixture": "marmoreal-01-team-prefix-preflight.json",
+    "fixtureSha256": "b43b4082f7d29aa31c446fe1ef70628412f2dbac8f6af482416d2eb48f6cae77",
+    "teamTrace": "2026.11.28-04.53.51 ARTPREVIEW team mapping mode=absolute source=fighter-prefix viewerTeam=- p1= p2=coverage-01,coverage-02,coverage-03,coverage-04,coverage-05,coverage-06,coverage-07,coverage-08,coverage-09,coverage-10,coverage-11,coverage-12,coverage-13,coverage-14,coverage-15,coverage-16,coverage-17,coverage-18",
+    "summary": "2026.11.28-04.53.51 ARTPREVIEW heroesV2 summary fighters=18 mapped=18 v2=18",
+    "repeatReason": "Synthetic fighter IDs lacked the production team prefixes. All 18 assets loaded with P2; the repeated fixture uses the f-0-/f-1- prefixes."
+  },
+  "runs": [
+    {
+      "map": "Marmoreal",
+      "group": "01",
+      "seconds": 18.7,
+      "fixture": "S08BenchMarmoreal-TabletopCoverage01.json",
+      "fixtureSha256": "9cf412d60c3d3bd38ced9f18f5e00715592c88939212f74823232b43e4ca61e4",
+      "scene": "2026.11.28-04.54.22 BENCH scene fixture=S08BenchMarmoreal-TabletopCoverage01.json board=7x6 fighters=18 viewer=tabletop-fixture-p1 hero=f-0-coverage-01 art=1 profile=marmoreal-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.54.37 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "marmoreal-01-K1.jpg",
+        "sha256": "dba1bfa5a4f6738c87f075465a4e6b5ed100bc0ce483ed8d1506620752cb4881",
+        "nativeSha256": "9714bcbf65b60eb89beb234251709e4067c27677fdaaa81d4eee0a5d075a0ac6"
+      },
+      "loaded": {
+        "Achilles": {
+          "name": "Achilles",
+          "ownerSlug": "achilles",
+          "role": "HERO",
+          "cell": "M01",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-01 mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Achilles hero=1 look=P1 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4"
+        },
+        "Bigfoot": {
+          "name": "Bigfoot",
+          "ownerSlug": "bigfoot",
+          "role": "HERO",
+          "cell": "M02",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton.SK_Bigfoot_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-02 mesh=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal mi=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bigfoot hero=1 look=P2 base=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SM_Bigfoot_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton.SK_Bigfoot_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Dracula": {
+          "name": "Dracula",
+          "ownerSlug": "dracula",
+          "role": "HERO",
+          "cell": "M03",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-03 mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P1 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4"
+        },
+        "HarryHoudini": {
+          "name": "Harry Houdini",
+          "ownerSlug": "harry-houdini",
+          "role": "HERO",
+          "cell": "M04",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton.SK_HarryHoudini_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-04 mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P2 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton.SK_HarryHoudini_TabletopMetal_Skeleton clips=1/4"
+        },
+        "KingArthur": {
+          "name": "King Arthur",
+          "ownerSlug": "king-arthur",
+          "role": "HERO",
+          "cell": "M05",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton.SK_KingArthur_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-05 mesh=/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal mi=/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=King Arthur hero=1 look=P1 base=/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base baseMi=/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton.SK_KingArthur_Skeleton clips=4/4"
+        },
+        "Loki": {
+          "name": "Loki",
+          "ownerSlug": "loki",
+          "role": "HERO",
+          "cell": "M06",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.SK_Loki_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-06 mesh=/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal mi=/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Loki hero=1 look=P2 base=/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.SK_Loki_Skeleton clips=1/4"
+        },
+        "MrHyde": {
+          "name": "Mr. Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "role": "HERO",
+          "cell": "M07",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-07 mesh=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal mi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Mr. Hyde hero=1 look=P1 base=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SM_MrHyde_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SunWukong": {
+          "name": "Sun Wukong",
+          "ownerSlug": "sun-wukong",
+          "role": "HERO",
+          "cell": "M08",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-08 mesh=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal mi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sun Wukong hero=1 look=P2 base=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister": {
+          "name": "The Wayward Sisters",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "M09",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-09 mesh=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Wayward Sisters hero=1 look=P1 base=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SM_WaywardSister_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton clips=1/4"
+        },
+        "ShakespeareActor": {
+          "name": "Actor",
+          "ownerSlug": "shakespeare",
+          "role": "SIDEKICK",
+          "cell": "M10",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.SK_ShakespeareActor_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-10 mesh=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal mi=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Actor hero=0 look=P2 base=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SM_ShakespeareActor_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.SK_ShakespeareActor_TabletopMetal_Skeleton clips=1/4"
+        },
+        "YennengaArcher": {
+          "name": "Archers",
+          "ownerSlug": "yennenga",
+          "role": "SIDEKICK",
+          "cell": "M11",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-11 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Archers hero=0 look=P1 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4"
+        },
+        "Charlie": {
+          "name": "Charlie",
+          "ownerSlug": "annie-christmas",
+          "role": "SIDEKICK",
+          "cell": "M12",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.SK_Charlie_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-12 mesh=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal mi=/Game/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Charlie hero=0 look=P2 base=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SM_Charlie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.SK_Charlie_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrWatson": {
+          "name": "Dr. Watson",
+          "ownerSlug": "sherlock-holmes",
+          "role": "SIDEKICK",
+          "cell": "M13",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.SK_DrWatson_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-13 mesh=/Game/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal mi=/Game/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Dr. Watson hero=0 look=P1 base=/Game/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.SK_DrWatson_Skeleton clips=4/4"
+        },
+        "Ashigaru": {
+          "name": "Honor Guard",
+          "ownerSlug": "oda-nobunaga",
+          "role": "SIDEKICK",
+          "cell": "M14",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton.SK_Ashigaru_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-14 mesh=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal mi=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Honor Guard hero=0 look=P2 base=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SM_Ashigaru_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton.SK_Ashigaru_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Oberon": {
+          "name": "Oberon",
+          "ownerSlug": "titania",
+          "role": "SIDEKICK",
+          "cell": "M15",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.SK_Oberon_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-15 mesh=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal mi=/Game/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Oberon hero=0 look=P1 base=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SM_Oberon_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.SK_Oberon_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Patroclus": {
+          "name": "Patroclus",
+          "ownerSlug": "achilles",
+          "role": "SIDEKICK",
+          "cell": "M19",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-16 mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton clips=1/4"
+        },
+        "ThePorter": {
+          "name": "The Porter",
+          "ownerSlug": "sinbad",
+          "role": "SIDEKICK",
+          "cell": "M16",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton.SK_ThePorter_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-17 mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P1 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton.SK_ThePorter_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Wiglaf": {
+          "name": "Wiglaf",
+          "ownerSlug": "beowulf",
+          "role": "SIDEKICK",
+          "cell": "M20",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton.SK_Wiglaf_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-18 mesh=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal mi=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Wiglaf hero=0 look=P2 base=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SM_Wiglaf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton.SK_Wiglaf_TabletopMetal_Skeleton clips=1/4"
+        }
+      },
+      "unmapped": []
+    },
+    {
+      "map": "Marmoreal",
+      "group": "02",
+      "seconds": 20.6,
+      "fixture": "S08BenchMarmoreal-TabletopCoverage02.json",
+      "fixtureSha256": "4d4cff47952386d4a06d42a55fe654c69c94afc2a23f3e6d32c4668843f2e026",
+      "scene": "2026.11.28-04.54.42 BENCH scene fixture=S08BenchMarmoreal-TabletopCoverage02.json board=7x6 fighters=17 viewer=tabletop-fixture-p1 hero=f-0-coverage-01 art=1 profile=marmoreal-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.54.56 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "marmoreal-02-K1.jpg",
+        "sha256": "7dcdba4d70998fbe66e58f4c27906e8f732e7a1077f80ad551d17359913e406c",
+        "nativeSha256": "611140a47c946aa8358f829dc240bd90d1b6582481f4024b0f0560c8de1e5af8"
+      },
+      "loaded": {
+        "Alice": {
+          "name": "Alice",
+          "ownerSlug": "alice",
+          "role": "HERO",
+          "cell": "M01",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-01 mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Beowulf": {
+          "name": "Beowulf",
+          "ownerSlug": "beowulf",
+          "role": "HERO",
+          "cell": "M02",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-02 mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Beowulf hero=1 look=P2 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4"
+        },
+        "Blackbeard": {
+          "name": "Blackbeard",
+          "ownerSlug": "blackbeard",
+          "role": "HERO",
+          "cell": "M03",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton.SK_Blackbeard_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-03 mesh=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal mi=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Blackbeard hero=1 look=P1 base=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SM_Blackbeard_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton.SK_Blackbeard_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Chupacabra": {
+          "name": "Chupacabra",
+          "ownerSlug": "chupacabra",
+          "role": "HERO",
+          "cell": "M04",
+          "scale": 1.4021,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton.SK_Chupacabra_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-04 mesh=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal mi=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_P2 yaw=90.0 scale=1.4021 name=Chupacabra hero=1 look=P2 base=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SM_Chupacabra_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton.SK_Chupacabra_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Hamlet": {
+          "name": "Hamlet",
+          "ownerSlug": "hamlet",
+          "role": "HERO",
+          "cell": "M05",
+          "scale": 1.5443,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton.SK_Hamlet_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-05 mesh=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal mi=/Game/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_P1 yaw=90.0 scale=1.5443 name=Hamlet hero=1 look=P1 base=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SM_Hamlet_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton.SK_Hamlet_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrJekyll": {
+          "name": "Jekyll & Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "role": "HERO",
+          "cell": "M06",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-06 mesh=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal mi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Jekyll & Hyde hero=1 look=P2 base=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SM_DrJekyll_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Medusa": {
+          "name": "Medusa",
+          "ownerSlug": "medusa",
+          "role": "HERO",
+          "cell": "M07",
+          "scale": 1.5997,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-07 mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=90.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4"
+        },
+        "MuhammadAli": {
+          "name": "Muhammad Ali",
+          "ownerSlug": "muhammad-ali",
+          "role": "HERO",
+          "cell": "M08",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton.SK_MuhammadAli_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-08 mesh=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SK_MuhammadAli_TabletopMetal mi=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Muhammad Ali hero=1 look=P2 base=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SM_MuhammadAli_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton.SK_MuhammadAli_Skeleton clips=4/4"
+        },
+        "OdaNobunaga": {
+          "name": "Oda Nobunaga",
+          "ownerSlug": "oda-nobunaga",
+          "role": "HERO",
+          "cell": "M09",
+          "scale": 1.303,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton.SK_OdaNobunaga_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-09 mesh=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal mi=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_P1 yaw=90.0 scale=1.3030 name=Oda Nobunaga hero=1 look=P1 base=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SM_OdaNobunaga_TabletopMetal_Base baseMi=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton.SK_OdaNobunaga_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WilliamShakespeare": {
+          "name": "Shakespeare",
+          "ownerSlug": "shakespeare",
+          "role": "HERO",
+          "cell": "M10",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton.SK_WilliamShakespeare_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-10 mesh=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal mi=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Shakespeare hero=1 look=P2 base=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SM_WilliamShakespeare_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton.SK_WilliamShakespeare_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SherlockHolmes": {
+          "name": "Sherlock Holmes",
+          "ownerSlug": "sherlock-holmes",
+          "role": "HERO",
+          "cell": "M11",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton.SK_SherlockHolmes_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-11 mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P1 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton.SK_SherlockHolmes_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Titania": {
+          "name": "Titania",
+          "ownerSlug": "titania",
+          "role": "HERO",
+          "cell": "M12",
+          "scale": 1.559,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.SK_Titania_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-12 mesh=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal mi=/Game/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P2 yaw=90.0 scale=1.5590 name=Titania hero=1 look=P2 base=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SM_Titania_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.SK_Titania_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister2": {
+          "name": "Wayward Sister 2",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "M13",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-13 mesh=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Wayward Sister 2 hero=1 look=P1 base=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SM_WaywardSister2_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SunWukongClone": {
+          "name": "Clones",
+          "ownerSlug": "sun-wukong",
+          "role": "SIDEKICK",
+          "cell": "M14",
+          "scale": 1.3091,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-14 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2 yaw=90.0 scale=1.3091 name=Clones hero=0 look=P2 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Huntsman": {
+          "name": "Huntsman",
+          "ownerSlug": "little-red",
+          "role": "SIDEKICK",
+          "cell": "M15",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton.SK_Huntsman_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-15 mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P1 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton.SK_Huntsman_TabletopMetal_Skeleton clips=1/4"
+        },
+        "LittleJohn": {
+          "name": "Outlaws",
+          "ownerSlug": "robin-hood",
+          "role": "SIDEKICK",
+          "cell": "M19",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton.SK_LittleJohn_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-16 mesh=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal mi=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Outlaws hero=0 look=P2 base=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SM_LittleJohn_TabletopMetal_Base baseMi=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton.SK_LittleJohn_TabletopMetal_Skeleton clips=1/4"
+        },
+        "PirateCrewman": {
+          "name": "Seadog",
+          "ownerSlug": "blackbeard",
+          "role": "SIDEKICK",
+          "cell": "M16",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton.SK_PirateCrewman_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-17 mesh=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal mi=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Seadog hero=0 look=P1 base=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SM_PirateCrewman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton.SK_PirateCrewman_TabletopMetal_Skeleton clips=1/4"
+        }
+      },
+      "unmapped": []
+    },
+    {
+      "map": "Marmoreal",
+      "group": "03",
+      "seconds": 20.0,
+      "fixture": "S08BenchMarmoreal-TabletopCoverage03.json",
+      "fixtureSha256": "393f8cd07b98c26386a568ef9f8e85475e665a82522827c55158b025d0c232d3",
+      "scene": "2026.11.28-04.55.02 BENCH scene fixture=S08BenchMarmoreal-TabletopCoverage03.json board=7x6 fighters=20 viewer=tabletop-fixture-p1 hero=f-0-coverage-01 art=1 profile=marmoreal-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.55.17 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "marmoreal-03-K1.jpg",
+        "sha256": "9fcf8a210139d65ea64f7e84192dc33c28ed8fa5af5f4f07c43c1155c7e82ec4",
+        "nativeSha256": "1769b119db6f12055eccf2b5d72a4dc7cb0d411ea9500118664a848e66b8d5b6"
+      },
+      "loaded": {
+        "AnnieChristmas": {
+          "name": "Annie Christmas",
+          "ownerSlug": "annie-christmas",
+          "role": "HERO",
+          "cell": "M01",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton.SK_AnnieChristmas_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-01 mesh=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal mi=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Annie Christmas hero=1 look=P1 base=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SM_AnnieChristmas_TabletopMetal_Base baseMi=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton.SK_AnnieChristmas_TabletopMetal_Skeleton clips=1/4"
+        },
+        "BloodyMary": {
+          "name": "Bloody Mary",
+          "ownerSlug": "bloody-mary",
+          "role": "HERO",
+          "cell": "M02",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton.SK_BloodyMary_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-02 mesh=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal mi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bloody Mary hero=1 look=P2 base=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton.SK_BloodyMary_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrJillTrent": {
+          "name": "Dr. Jill Trent",
+          "ownerSlug": "dr-jill-trent",
+          "role": "HERO",
+          "cell": "M03",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton.SK_DrJillTrent_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-03 mesh=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal mi=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Dr. Jill Trent hero=1 look=P1 base=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SM_DrJillTrent_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton.SK_DrJillTrent_TabletopMetal_Skeleton clips=1/4"
+        },
+        "InvisibleMan": {
+          "name": "Invisible Man",
+          "ownerSlug": "invisible-man",
+          "role": "HERO",
+          "cell": "M04",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-04 mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P2 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4"
+        },
+        "LittleRed": {
+          "name": "Little Red",
+          "ownerSlug": "little-red",
+          "role": "HERO",
+          "cell": "M05",
+          "scale": 1.5366,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton.SK_LittleRed_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-05 mesh=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal mi=/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P1 yaw=90.0 scale=1.5366 name=Little Red hero=1 look=P1 base=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SM_LittleRed_TabletopMetal_Base baseMi=/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton.SK_LittleRed_TabletopMetal_Skeleton clips=1/4"
+        },
+        "NikolaTesla": {
+          "name": "Nikola Tesla",
+          "ownerSlug": "nikola-tesla",
+          "role": "HERO",
+          "cell": "M06",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton.SK_NikolaTesla_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-06 mesh=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal mi=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Nikola Tesla hero=1 look=P2 base=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SM_NikolaTesla_TabletopMetal_Base baseMi=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton.SK_NikolaTesla_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Pandora": {
+          "name": "Pandora",
+          "ownerSlug": "pandora",
+          "role": "HERO",
+          "cell": "M07",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton.SK_Pandora_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-07 mesh=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal mi=/Game/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Pandora hero=1 look=P1 base=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SM_Pandora_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton.SK_Pandora_TabletopMetal_Skeleton clips=1/4"
+        },
+        "RobinHood": {
+          "name": "Robin Hood",
+          "ownerSlug": "robin-hood",
+          "role": "HERO",
+          "cell": "M08",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton.SK_RobinHood_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-08 mesh=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal mi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Robin Hood hero=1 look=P2 base=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base baseMi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton.SK_RobinHood_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Sinbad": {
+          "name": "Sinbad",
+          "ownerSlug": "sinbad",
+          "role": "HERO",
+          "cell": "M09",
+          "scale": 1.4824,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.SK_Sinbad_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-09 mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P1 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P1 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.SK_Sinbad_TabletopMetal_Skeleton clips=1/4"
+        },
+        "TheGenie": {
+          "name": "The Genie",
+          "ownerSlug": "the-genie",
+          "role": "HERO",
+          "cell": "M10",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton.SK_TheGenie_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-10 mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P2 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton.SK_TheGenie_TabletopMetal_Skeleton clips=1/4"
+        },
+        "TomoeGozen": {
+          "name": "Tomoe Gozen",
+          "ownerSlug": "tomoe-gozen",
+          "role": "HERO",
+          "cell": "M11",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton.SK_TomoeGozen_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-11 mesh=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal mi=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Tomoe Gozen hero=1 look=P1 base=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SM_TomoeGozen_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton.SK_TomoeGozen_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister3": {
+          "name": "Wayward Sister 3",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "M12",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-12 mesh=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Wayward Sister 3 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SM_WaywardSister3_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Yennenga": {
+          "name": "Yennenga",
+          "ownerSlug": "yennenga",
+          "role": "HERO",
+          "cell": "M13",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton.SK_Yennenga_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-13 mesh=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal mi=/Game/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Yennenga hero=1 look=P1 base=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SM_Yennenga_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton.SK_Yennenga_TabletopMetal_Skeleton clips=1/4"
+        },
+        "BessHoudini": {
+          "name": "Bess",
+          "ownerSlug": "harry-houdini",
+          "role": "SIDEKICK",
+          "cell": "M14",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton.SK_BessHoudini_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-14 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bess hero=0 look=P2 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton.SK_BessHoudini_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Daisy": {
+          "name": "Daisy",
+          "ownerSlug": "dr-jill-trent",
+          "role": "SIDEKICK",
+          "cell": "M15",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.SK_Daisy_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-15 mesh=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal mi=/Game/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Daisy hero=0 look=P1 base=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SM_Daisy_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.SK_Daisy_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Harpy": {
+          "name": "Harpies",
+          "ownerSlug": "medusa",
+          "role": "SIDEKICK",
+          "cell": "M19",
+          "scale": 1.5,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton.SK_Harpy_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-16 mesh=/Game/PipelineCandidates/Harpy/TabletopMetal/Meshes/SK_Harpy_TabletopMetal mi=/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_P2 yaw=90.0 scale=1.5000 name=Harpies hero=0 look=P2 base=/Game/PipelineCandidates/Harpy/TabletopMetal/Meshes/SM_Harpy_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton.SK_Harpy_Skeleton clips=4/4"
+        },
+        "Merlin": {
+          "name": "Merlin",
+          "ownerSlug": "king-arthur",
+          "role": "SIDEKICK",
+          "cell": "M16",
+          "scale": 1.6005,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-17 mesh=/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SK_Merlin_TabletopMetal mi=/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P1 yaw=90.0 scale=1.6005 name=Merlin hero=0 look=P1 base=/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SM_Merlin_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton clips=4/4"
+        }
+      },
+      "unmapped": [
+        {
+          "fighter": "f-0-coverage-18",
+          "name": "The Sisters 1",
+          "ownerSlug": "dracula",
+          "cell": "M20"
+        },
+        {
+          "fighter": "f-0-coverage-19",
+          "name": "The Sisters 2",
+          "ownerSlug": "dracula",
+          "cell": "M21"
+        },
+        {
+          "fighter": "f-0-coverage-20",
+          "name": "The Sisters 3",
+          "ownerSlug": "dracula",
+          "cell": "M17"
+        }
+      ]
+    },
+    {
+      "map": "Sarpedon",
+      "group": "01",
+      "seconds": 19.6,
+      "fixture": "S08BenchSarpedon-TabletopCoverage01.json",
+      "fixtureSha256": "6e00f525db1f116b8d2c6f18a68c503ba7fb649687d949009092e9c39aedc95b",
+      "scene": "2026.11.28-04.55.22 BENCH scene fixture=S08BenchSarpedon-TabletopCoverage01.json board=9x6 fighters=18 viewer=tabletop-fixture-p1 hero=f-1-coverage-01 art=1 profile=sarpedon-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.55.37 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "sarpedon-01-K1.jpg",
+        "sha256": "52141f00061f2bd70e0e538c4592e39303e4c0c55f0e2d98dc12673cf771961b",
+        "nativeSha256": "19aa9f355abaa26bf3d1481fec80ec93aea5c0770e70a79a9e514a1947a2b04b"
+      },
+      "loaded": {
+        "Achilles": {
+          "name": "Achilles",
+          "ownerSlug": "achilles",
+          "role": "HERO",
+          "cell": "S01",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-01 mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4"
+        },
+        "Bigfoot": {
+          "name": "Bigfoot",
+          "ownerSlug": "bigfoot",
+          "role": "HERO",
+          "cell": "S02",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton.SK_Bigfoot_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-02 mesh=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal mi=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Bigfoot hero=1 look=P1 base=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SM_Bigfoot_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Materials/MI_Bigfoot_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton.SK_Bigfoot_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Dracula": {
+          "name": "Dracula",
+          "ownerSlug": "dracula",
+          "role": "HERO",
+          "cell": "S03",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-03 mesh=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal mi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Dracula hero=1 look=P2 base=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SM_Dracula_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Dracula/TabletopMetal/Materials/MI_Dracula_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton.SK_Dracula_TabletopMetal_Skeleton clips=1/4"
+        },
+        "HarryHoudini": {
+          "name": "Harry Houdini",
+          "ownerSlug": "harry-houdini",
+          "role": "HERO",
+          "cell": "S04",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton.SK_HarryHoudini_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-04 mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton.SK_HarryHoudini_TabletopMetal_Skeleton clips=1/4"
+        },
+        "KingArthur": {
+          "name": "King Arthur",
+          "ownerSlug": "king-arthur",
+          "role": "HERO",
+          "cell": "S05",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton.SK_KingArthur_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-05 mesh=/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal mi=/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=King Arthur hero=1 look=P2 base=/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base baseMi=/Game/PipelineCandidates/KingArthur/TabletopMetal/Materials/MI_KingArthur_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton.SK_KingArthur_Skeleton clips=4/4"
+        },
+        "Loki": {
+          "name": "Loki",
+          "ownerSlug": "loki",
+          "role": "HERO",
+          "cell": "S06",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.SK_Loki_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-06 mesh=/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal mi=/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Loki hero=1 look=P1 base=/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.SK_Loki_Skeleton clips=1/4"
+        },
+        "MrHyde": {
+          "name": "Mr. Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "role": "HERO",
+          "cell": "S07",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-07 mesh=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal mi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Mr. Hyde hero=1 look=P2 base=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SM_MrHyde_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SunWukong": {
+          "name": "Sun Wukong",
+          "ownerSlug": "sun-wukong",
+          "role": "HERO",
+          "cell": "S08",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-08 mesh=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal mi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Sun Wukong hero=1 look=P1 base=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister": {
+          "name": "The Wayward Sisters",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "S09",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-09 mesh=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Wayward Sisters hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SM_WaywardSister_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton clips=1/4"
+        },
+        "ShakespeareActor": {
+          "name": "Actor",
+          "ownerSlug": "shakespeare",
+          "role": "SIDEKICK",
+          "cell": "S10",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.SK_ShakespeareActor_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-10 mesh=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal mi=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Actor hero=0 look=P1 base=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SM_ShakespeareActor_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Materials/MI_ShakespeareActor_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton.SK_ShakespeareActor_TabletopMetal_Skeleton clips=1/4"
+        },
+        "YennengaArcher": {
+          "name": "Archers",
+          "ownerSlug": "yennenga",
+          "role": "SIDEKICK",
+          "cell": "S11",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-11 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Archers hero=0 look=P2 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4"
+        },
+        "Charlie": {
+          "name": "Charlie",
+          "ownerSlug": "annie-christmas",
+          "role": "SIDEKICK",
+          "cell": "S12",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.SK_Charlie_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-12 mesh=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal mi=/Game/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Charlie hero=0 look=P1 base=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SM_Charlie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Charlie/TabletopMetal/Materials/MI_Charlie_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton.SK_Charlie_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrWatson": {
+          "name": "Dr. Watson",
+          "ownerSlug": "sherlock-holmes",
+          "role": "SIDEKICK",
+          "cell": "S13",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.SK_DrWatson_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-13 mesh=/Game/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal mi=/Game/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Dr. Watson hero=0 look=P2 base=/Game/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrWatson/TabletopMetal/Materials/MI_DrWatson_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.SK_DrWatson_Skeleton clips=4/4"
+        },
+        "Ashigaru": {
+          "name": "Honor Guard",
+          "ownerSlug": "oda-nobunaga",
+          "role": "SIDEKICK",
+          "cell": "S16",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton.SK_Ashigaru_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-14 mesh=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal mi=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Honor Guard hero=0 look=P1 base=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SM_Ashigaru_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Materials/MI_Ashigaru_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton.SK_Ashigaru_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Oberon": {
+          "name": "Oberon",
+          "ownerSlug": "titania",
+          "role": "SIDEKICK",
+          "cell": "S14",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.SK_Oberon_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-15 mesh=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal mi=/Game/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Oberon hero=0 look=P2 base=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SM_Oberon_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Oberon/TabletopMetal/Materials/MI_Oberon_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton.SK_Oberon_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Patroclus": {
+          "name": "Patroclus",
+          "ownerSlug": "achilles",
+          "role": "SIDEKICK",
+          "cell": "S15",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-16 mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P1 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton clips=1/4"
+        },
+        "ThePorter": {
+          "name": "The Porter",
+          "ownerSlug": "sinbad",
+          "role": "SIDEKICK",
+          "cell": "S18",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton.SK_ThePorter_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-17 mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton.SK_ThePorter_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Wiglaf": {
+          "name": "Wiglaf",
+          "ownerSlug": "beowulf",
+          "role": "SIDEKICK",
+          "cell": "S20",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton.SK_Wiglaf_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-18 mesh=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal mi=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Wiglaf hero=0 look=P1 base=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SM_Wiglaf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Materials/MI_Wiglaf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton.SK_Wiglaf_TabletopMetal_Skeleton clips=1/4"
+        }
+      },
+      "unmapped": []
+    },
+    {
+      "map": "Sarpedon",
+      "group": "02",
+      "seconds": 19.6,
+      "fixture": "S08BenchSarpedon-TabletopCoverage02.json",
+      "fixtureSha256": "b94b806fc88d8166d9709ac816f114d0ff9495fafbd60fb747430018ad166726",
+      "scene": "2026.11.28-04.55.42 BENCH scene fixture=S08BenchSarpedon-TabletopCoverage02.json board=9x6 fighters=17 viewer=tabletop-fixture-p1 hero=f-1-coverage-01 art=1 profile=sarpedon-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.55.56 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "sarpedon-02-K1.jpg",
+        "sha256": "e09df92aece7ce1615fdd6f3b2ece3b6b0b5fe9d1335824125be99a9c7764400",
+        "nativeSha256": "0d4c6570bfb620d75dad6784f84a1780605313bc6bec49802c452e8590f81259"
+      },
+      "loaded": {
+        "Alice": {
+          "name": "Alice",
+          "ownerSlug": "alice",
+          "role": "HERO",
+          "cell": "S01",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-01 mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Alice hero=1 look=P2 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Beowulf": {
+          "name": "Beowulf",
+          "ownerSlug": "beowulf",
+          "role": "HERO",
+          "cell": "S02",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-02 mesh=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal mi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Beowulf hero=1 look=P1 base=/Game/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Beowulf/TabletopMetal/Materials/MI_Beowulf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.SK_Beowulf_Skeleton clips=4/4"
+        },
+        "Blackbeard": {
+          "name": "Blackbeard",
+          "ownerSlug": "blackbeard",
+          "role": "HERO",
+          "cell": "S03",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton.SK_Blackbeard_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-03 mesh=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal mi=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Blackbeard hero=1 look=P2 base=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SM_Blackbeard_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Materials/MI_Blackbeard_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton.SK_Blackbeard_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Chupacabra": {
+          "name": "Chupacabra",
+          "ownerSlug": "chupacabra",
+          "role": "HERO",
+          "cell": "S04",
+          "scale": 1.4021,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton.SK_Chupacabra_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-04 mesh=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal mi=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_P1 yaw=90.0 scale=1.4021 name=Chupacabra hero=1 look=P1 base=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SM_Chupacabra_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Materials/MI_Chupacabra_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton.SK_Chupacabra_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Hamlet": {
+          "name": "Hamlet",
+          "ownerSlug": "hamlet",
+          "role": "HERO",
+          "cell": "S05",
+          "scale": 1.5443,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton.SK_Hamlet_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-05 mesh=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal mi=/Game/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_P2 yaw=90.0 scale=1.5443 name=Hamlet hero=1 look=P2 base=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SM_Hamlet_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Hamlet/TabletopMetal/Materials/MI_Hamlet_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton.SK_Hamlet_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrJekyll": {
+          "name": "Jekyll & Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "role": "HERO",
+          "cell": "S06",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-06 mesh=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal mi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Jekyll & Hyde hero=1 look=P1 base=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SM_DrJekyll_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Medusa": {
+          "name": "Medusa",
+          "ownerSlug": "medusa",
+          "role": "HERO",
+          "cell": "S07",
+          "scale": 1.5997,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-07 mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P2 yaw=90.0 scale=1.5997 name=Medusa hero=1 look=P2 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4"
+        },
+        "MuhammadAli": {
+          "name": "Muhammad Ali",
+          "ownerSlug": "muhammad-ali",
+          "role": "HERO",
+          "cell": "S08",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton.SK_MuhammadAli_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-08 mesh=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SK_MuhammadAli_TabletopMetal mi=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Muhammad Ali hero=1 look=P1 base=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SM_MuhammadAli_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Materials/MI_MuhammadAli_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton.SK_MuhammadAli_Skeleton clips=4/4"
+        },
+        "OdaNobunaga": {
+          "name": "Oda Nobunaga",
+          "ownerSlug": "oda-nobunaga",
+          "role": "HERO",
+          "cell": "S09",
+          "scale": 1.303,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton.SK_OdaNobunaga_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-09 mesh=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal mi=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_P2 yaw=90.0 scale=1.3030 name=Oda Nobunaga hero=1 look=P2 base=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SM_OdaNobunaga_TabletopMetal_Base baseMi=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Materials/MI_OdaNobunaga_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton.SK_OdaNobunaga_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WilliamShakespeare": {
+          "name": "Shakespeare",
+          "ownerSlug": "shakespeare",
+          "role": "HERO",
+          "cell": "S10",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton.SK_WilliamShakespeare_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-10 mesh=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal mi=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Shakespeare hero=1 look=P1 base=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SM_WilliamShakespeare_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Materials/MI_WilliamShakespeare_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton.SK_WilliamShakespeare_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SherlockHolmes": {
+          "name": "Sherlock Holmes",
+          "ownerSlug": "sherlock-holmes",
+          "role": "HERO",
+          "cell": "S11",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton.SK_SherlockHolmes_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-11 mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton.SK_SherlockHolmes_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Titania": {
+          "name": "Titania",
+          "ownerSlug": "titania",
+          "role": "HERO",
+          "cell": "S12",
+          "scale": 1.559,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.SK_Titania_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-12 mesh=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal mi=/Game/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_P1 yaw=90.0 scale=1.5590 name=Titania hero=1 look=P1 base=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SM_Titania_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Titania/TabletopMetal/Materials/MI_Titania_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton.SK_Titania_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister2": {
+          "name": "Wayward Sister 2",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "S13",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-13 mesh=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Wayward Sister 2 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SM_WaywardSister2_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton clips=1/4"
+        },
+        "SunWukongClone": {
+          "name": "Clones",
+          "ownerSlug": "sun-wukong",
+          "role": "SIDEKICK",
+          "cell": "S16",
+          "scale": 1.3091,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-14 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P1 yaw=90.0 scale=1.3091 name=Clones hero=0 look=P1 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton.SK_SunWukong_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Huntsman": {
+          "name": "Huntsman",
+          "ownerSlug": "little-red",
+          "role": "SIDEKICK",
+          "cell": "S14",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton.SK_Huntsman_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-15 mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton.SK_Huntsman_TabletopMetal_Skeleton clips=1/4"
+        },
+        "LittleJohn": {
+          "name": "Outlaws",
+          "ownerSlug": "robin-hood",
+          "role": "SIDEKICK",
+          "cell": "S15",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton.SK_LittleJohn_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-16 mesh=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal mi=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Outlaws hero=0 look=P1 base=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SM_LittleJohn_TabletopMetal_Base baseMi=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Materials/MI_LittleJohn_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton.SK_LittleJohn_TabletopMetal_Skeleton clips=1/4"
+        },
+        "PirateCrewman": {
+          "name": "Seadog",
+          "ownerSlug": "blackbeard",
+          "role": "SIDEKICK",
+          "cell": "S18",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton.SK_PirateCrewman_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-17 mesh=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal mi=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Seadog hero=0 look=P2 base=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SM_PirateCrewman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Materials/MI_PirateCrewman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton.SK_PirateCrewman_TabletopMetal_Skeleton clips=1/4"
+        }
+      },
+      "unmapped": []
+    },
+    {
+      "map": "Sarpedon",
+      "group": "03",
+      "seconds": 19.7,
+      "fixture": "S08BenchSarpedon-TabletopCoverage03.json",
+      "fixtureSha256": "022b721593db699c3f183a31356f9c3c7f86e22a44ad9fa7bfac5482d9c48853",
+      "scene": "2026.11.28-04.56.01 BENCH scene fixture=S08BenchSarpedon-TabletopCoverage03.json board=9x6 fighters=20 viewer=tabletop-fixture-p1 hero=f-1-coverage-01 art=1 profile=sarpedon-original views=K1 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "render": "2026.11.28-04.56.16 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "K1": {
+        "file": "sarpedon-03-K1.jpg",
+        "sha256": "a81025d4c5ba403813249bfc8f3d33333800b2913279bc0239d4796fa134ca39",
+        "nativeSha256": "31a7ac050879842361d5994ac60df25f149f87e8e691df9545d60554c9319714"
+      },
+      "loaded": {
+        "AnnieChristmas": {
+          "name": "Annie Christmas",
+          "ownerSlug": "annie-christmas",
+          "role": "HERO",
+          "cell": "S01",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton.SK_AnnieChristmas_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-01 mesh=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal mi=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Annie Christmas hero=1 look=P2 base=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SM_AnnieChristmas_TabletopMetal_Base baseMi=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Materials/MI_AnnieChristmas_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton.SK_AnnieChristmas_TabletopMetal_Skeleton clips=1/4"
+        },
+        "BloodyMary": {
+          "name": "Bloody Mary",
+          "ownerSlug": "bloody-mary",
+          "role": "HERO",
+          "cell": "S02",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton.SK_BloodyMary_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-02 mesh=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal mi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Bloody Mary hero=1 look=P1 base=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton.SK_BloodyMary_TabletopMetal_Skeleton clips=1/4"
+        },
+        "DrJillTrent": {
+          "name": "Dr. Jill Trent",
+          "ownerSlug": "dr-jill-trent",
+          "role": "HERO",
+          "cell": "S03",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton.SK_DrJillTrent_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-03 mesh=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal mi=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Dr. Jill Trent hero=1 look=P2 base=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SM_DrJillTrent_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Materials/MI_DrJillTrent_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton.SK_DrJillTrent_TabletopMetal_Skeleton clips=1/4"
+        },
+        "InvisibleMan": {
+          "name": "Invisible Man",
+          "ownerSlug": "invisible-man",
+          "role": "HERO",
+          "cell": "S04",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-04 mesh=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal mi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Invisible Man hero=1 look=P1 base=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SM_InvisibleMan_TabletopMetal_Base baseMi=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Materials/MI_InvisibleMan_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton.SK_InvisibleMan_TabletopMetal_Skeleton clips=1/4"
+        },
+        "LittleRed": {
+          "name": "Little Red",
+          "ownerSlug": "little-red",
+          "role": "HERO",
+          "cell": "S05",
+          "scale": 1.5366,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton.SK_LittleRed_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-05 mesh=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal mi=/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_P2 yaw=90.0 scale=1.5366 name=Little Red hero=1 look=P2 base=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SM_LittleRed_TabletopMetal_Base baseMi=/Game/PipelineCandidates/LittleRed/TabletopMetal/Materials/MI_LittleRed_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton.SK_LittleRed_TabletopMetal_Skeleton clips=1/4"
+        },
+        "NikolaTesla": {
+          "name": "Nikola Tesla",
+          "ownerSlug": "nikola-tesla",
+          "role": "HERO",
+          "cell": "S06",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton.SK_NikolaTesla_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-06 mesh=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal mi=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Nikola Tesla hero=1 look=P1 base=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SM_NikolaTesla_TabletopMetal_Base baseMi=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Materials/MI_NikolaTesla_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton.SK_NikolaTesla_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Pandora": {
+          "name": "Pandora",
+          "ownerSlug": "pandora",
+          "role": "HERO",
+          "cell": "S07",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton.SK_Pandora_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-07 mesh=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal mi=/Game/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Pandora hero=1 look=P2 base=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SM_Pandora_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Pandora/TabletopMetal/Materials/MI_Pandora_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton.SK_Pandora_TabletopMetal_Skeleton clips=1/4"
+        },
+        "RobinHood": {
+          "name": "Robin Hood",
+          "ownerSlug": "robin-hood",
+          "role": "HERO",
+          "cell": "S08",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton.SK_RobinHood_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-08 mesh=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal mi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Robin Hood hero=1 look=P1 base=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base baseMi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton.SK_RobinHood_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Sinbad": {
+          "name": "Sinbad",
+          "ownerSlug": "sinbad",
+          "role": "HERO",
+          "cell": "S09",
+          "scale": 1.4824,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.SK_Sinbad_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-09 mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.SK_Sinbad_TabletopMetal_Skeleton clips=1/4"
+        },
+        "TheGenie": {
+          "name": "The Genie",
+          "ownerSlug": "the-genie",
+          "role": "HERO",
+          "cell": "S10",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton.SK_TheGenie_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-10 mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton.SK_TheGenie_TabletopMetal_Skeleton clips=1/4"
+        },
+        "TomoeGozen": {
+          "name": "Tomoe Gozen",
+          "ownerSlug": "tomoe-gozen",
+          "role": "HERO",
+          "cell": "S11",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton.SK_TomoeGozen_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-11 mesh=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal mi=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Tomoe Gozen hero=1 look=P2 base=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SM_TomoeGozen_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Materials/MI_TomoeGozen_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton.SK_TomoeGozen_TabletopMetal_Skeleton clips=1/4"
+        },
+        "WaywardSister3": {
+          "name": "Wayward Sister 3",
+          "ownerSlug": "the-wayward-sisters",
+          "role": "HERO",
+          "cell": "S12",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-12 mesh=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Wayward Sister 3 hero=1 look=P1 base=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SM_WaywardSister3_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Yennenga": {
+          "name": "Yennenga",
+          "ownerSlug": "yennenga",
+          "role": "HERO",
+          "cell": "S13",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton.SK_Yennenga_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-13 mesh=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal mi=/Game/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Yennenga hero=1 look=P2 base=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SM_Yennenga_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Yennenga/TabletopMetal/Materials/MI_Yennenga_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton.SK_Yennenga_TabletopMetal_Skeleton clips=1/4"
+        },
+        "BessHoudini": {
+          "name": "Bess",
+          "ownerSlug": "harry-houdini",
+          "role": "SIDEKICK",
+          "cell": "S16",
+          "scale": 1.6,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton.SK_BessHoudini_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-14 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Bess hero=0 look=P1 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton.SK_BessHoudini_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Daisy": {
+          "name": "Daisy",
+          "ownerSlug": "dr-jill-trent",
+          "role": "SIDEKICK",
+          "cell": "S14",
+          "scale": 1.6,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.SK_Daisy_TabletopMetal_Skeleton",
+          "clips": "1/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-15 mesh=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal mi=/Game/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Daisy hero=0 look=P2 base=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SM_Daisy_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Daisy/TabletopMetal/Materials/MI_Daisy_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton.SK_Daisy_TabletopMetal_Skeleton clips=1/4"
+        },
+        "Harpy": {
+          "name": "Harpies",
+          "ownerSlug": "medusa",
+          "role": "SIDEKICK",
+          "cell": "S15",
+          "scale": 1.5,
+          "team": "P1",
+          "skeleton": "/Game/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton.SK_Harpy_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-0-coverage-16 mesh=/Game/PipelineCandidates/Harpy/TabletopMetal/Meshes/SK_Harpy_TabletopMetal mi=/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_P1 yaw=90.0 scale=1.5000 name=Harpies hero=0 look=P1 base=/Game/PipelineCandidates/Harpy/TabletopMetal/Meshes/SM_Harpy_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Harpy/TabletopMetal/Materials/MI_Harpy_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton.SK_Harpy_Skeleton clips=4/4"
+        },
+        "Merlin": {
+          "name": "Merlin",
+          "ownerSlug": "king-arthur",
+          "role": "SIDEKICK",
+          "cell": "S18",
+          "scale": 1.6005,
+          "team": "P2",
+          "skeleton": "/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton",
+          "clips": "4/4",
+          "trace": "ARTPREVIEW heroesV2 fighter=f-1-coverage-17 mesh=/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SK_Merlin_TabletopMetal mi=/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_P2 yaw=90.0 scale=1.6005 name=Merlin hero=0 look=P2 base=/Game/PipelineCandidates/Merlin/TabletopMetal/Meshes/SM_Merlin_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Merlin/TabletopMetal/Materials/MI_Merlin_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton clips=4/4"
+        }
+      },
+      "unmapped": [
+        {
+          "fighter": "f-1-coverage-18",
+          "name": "The Sisters 1",
+          "ownerSlug": "dracula",
+          "cell": "S20"
+        },
+        {
+          "fighter": "f-1-coverage-19",
+          "name": "The Sisters 2",
+          "ownerSlug": "dracula",
+          "cell": "S21"
+        },
+        {
+          "fighter": "f-1-coverage-20",
+          "name": "The Sisters 3",
+          "ownerSlug": "dracula",
+          "cell": "S22"
+        }
+      ]
+    }
+  ]
+}
