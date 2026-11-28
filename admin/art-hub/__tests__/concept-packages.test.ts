@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { aggregate } from '../aggregate';
+import { aggregate, ArtHubAggregator } from '../aggregate';
 import { ALLOWED_PREFIXES, isAllowedRelPath } from '../path-guard';
 import type { ArtHubData } from '../types';
 import { HERO, makeFixtureRepo, type FixtureRepo } from './fixture-repo';
@@ -134,6 +134,42 @@ describe('concept packages (3d-model-pipeline stage 1) on a fixture repo', () =>
     expect(isAllowedRelPath(`art/pipeline-candidates/${HERO}/evidence/acceptance-concept/20261013-front-r1/card.json`)).toBe(true);
     expect(isAllowedRelPath(`${PKG}/../../../.env`)).toBe(false);
   });
+});
+
+it('uses the replacement concept for the same asset and keeps a missing replacement from showing the archived concept', () => {
+  const repo = makeFixtureRepo();
+  const replacement = 'art/imagegen/concept-hero-original-2-codex';
+  const heroLinks = 'docs/art-pipeline/hero-links.json';
+  const writeLink = (conceptPackage?: string) => repo.write(heroLinks, JSON.stringify({
+    links: { hero: { hero: 'The Hero', role: 'hero', conceptPackage } },
+  }));
+  try {
+    repo.write(`art/pipeline-candidates/${HERO}/asset-card.yaml`, `ASSET_ID: ${HERO}\nCONTENT_KEY: hero\n`);
+    repo.write(`${PKG}/design/hero-front.png`, PNG);
+    repo.write(`${replacement}/design/hero-front.png`, PNG);
+    repo.write(`${replacement}/sheet-hero.png`, PNG);
+    repo.write(`art/pipeline-candidates/${HERO}/evidence/acceptance-concept/20261128-sheet-r1/card.json`, JSON.stringify({ verdict: 'pass' }));
+    const aggregator = new ArtHubAggregator(repo.root);
+    const hero = () => aggregator.get().lookdev.heroes.find((h) => h.key === 'hero')!;
+
+    writeLink();
+    expect(hero().conceptPackage?.dir).toBe(PKG);
+
+    writeLink('hero-original-2');
+    expect(hero().conceptPackage).toMatchObject({
+      assetId: HERO, contentKey: 'hero', stage: '1c-приёмка',
+      designFront: { path: `${replacement}/design/hero-front.png` },
+      sheet: { path: `${replacement}/sheet-hero.png` },
+    });
+    expect(hero().heroLink).toMatchObject({ hero: 'The Hero', role: 'hero' });
+    expect(aggregator.get().lookdev.heroes.some((h) => h.key === 'hero-original-2')).toBe(false);
+
+    writeLink('hero-missing');
+    expect(hero().conceptPackage).toBeUndefined();
+    expect(aggregator.get().warnings.some((warning) => warning.includes('hero-missing'))).toBe(true);
+  } finally {
+    repo.cleanup();
+  }
 });
 
 describe('art/ walk cap', () => {

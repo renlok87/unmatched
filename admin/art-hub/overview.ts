@@ -433,29 +433,42 @@ export function buildAcceptanceCards(h: OverviewHelpers): Map<string, Acceptance
 /**
  * Stage-1 packages art/imagegen/concept-<key>-codex/, mapped to hero keys by CONTENT_KEY of
  * art/pipeline-candidates/<ASSET>/asset-card.yaml (key = heroSlug(ASSET)); a package without a card keeps its folder key.
+ * A hero link can point to a replacement package while the original files remain in the archive.
  * Missing or half-written files never throw: they become warnings of the package.
  */
 export function buildConceptPackages(h: OverviewHelpers, acceptance: Map<string, AcceptanceCardView[]>): Map<string, ConceptPackageView> {
-  const cards = new Map<string, { assetId: string; contentKey: string }>(); // package stem → card
-  for (const f of h.watched) {
-    const m = ASSET_CARD_RE.exec(f.rel);
-    if (!m) continue;
-    const text = h.cache.readText(abs(h, f.rel));
-    const ck = text ? yamlScalar(text, 'CONTENT_KEY') : undefined;
-    if (ck) cards.set(kebab(ck), { assetId: yamlScalar(text!, 'ASSET_ID') ?? m[1]!, contentKey: ck });
-  }
   const byStem = new Map<string, WalkEntry[]>();
   for (const f of h.watched) {
     const m = CONCEPT_PKG_RE.exec(f.rel);
     if (m) byStem.set(m[1]!, [...(byStem.get(m[1]!) ?? []), f]);
   }
+  const links = asObj(h.readJson(OVERVIEW_SOURCES.heroLinks)?.links);
+  const cards = new Map<string, { assetId: string; contentKey: string }>(); // package stem → card
+  const replacedStems = new Set<string>();
+  for (const f of h.watched) {
+    const m = ASSET_CARD_RE.exec(f.rel);
+    if (!m) continue;
+    const text = h.cache.readText(abs(h, f.rel));
+    const contentKey = text ? yamlScalar(text, 'CONTENT_KEY') : undefined;
+    if (!contentKey) continue;
+    const assetId = yamlScalar(text!, 'ASSET_ID') ?? m[1]!;
+    const defaultStem = kebab(contentKey);
+    const replacement = asObj(links[heroSlug(assetId)]).conceptPackage;
+    const stem = typeof replacement === 'string' ? replacement : defaultStem;
+    if (stem !== defaultStem) {
+      replacedStems.add(defaultStem);
+      if (!byStem.has(stem)) h.warnings.push(`${assetId}: пакет концепта из hero-links.json не найден (${stem})`);
+    }
+    cards.set(stem, { assetId, contentKey });
+  }
   const mtimes = new Map(h.watched.map((f) => [f.rel, f.mtimeMs]));
   const result = new Map<string, ConceptPackageView>();
   for (const [stem, files] of byStem) {
+    const card = cards.get(stem);
+    if (!card && replacedStems.has(stem)) continue;
     const dir = `art/imagegen/concept-${stem}-codex`;
     const rels = files.map((f) => f.rel);
     const has = (rel: string) => mtimes.has(`${dir}/${rel}`);
-    const card = cards.get(stem);
     const warnings: string[] = [];
     const key = card ? heroSlug(card.assetId) : stem;
 
