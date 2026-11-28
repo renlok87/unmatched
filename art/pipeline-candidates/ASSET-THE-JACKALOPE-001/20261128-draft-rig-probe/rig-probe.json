@@ -1,0 +1,436 @@
+{
+  "schema": "unmatched.actual-creature-rig-probe/1",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "date": "2026-11-28",
+  "phase": "1b-draft-only",
+  "production_eligible": false,
+  "blender": "5.2.2 LTS",
+  "source": {
+    "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/source/the-jackalope-draft-tripo-6e646a20.glb",
+    "sha256": "43762c8907fdf455f9535bfefde49bcdabf728e62ea7f5c012b04bba192aa15e",
+    "verts": 956949,
+    "tris": 1913910,
+    "task_id": "6e646a20-f009-4a08-b867-aefba49650e5"
+  },
+  "proxy_reference": {
+    "path": "docs/art-pipeline/rig/quadruped-probe-2026-11-28/probe_quadruped.py",
+    "sha256": "38d14c6f00c14922f7f052447235c288b9c77e7e0a4d74f7585d38c000d52425"
+  },
+  "unit_scale_uu_per_source_m": 104.81984089845578,
+  "split_height_source_m": 0.0892,
+  "blender_decimation_ratio": 0.22,
+  "decimated_source_counts": {
+    "vertices": 210524,
+    "triangles": 421060
+  },
+  "artificial_cut_cap": {
+    "body": {
+      "cut_boundary_edges_before": 4287,
+      "uncapped_cut_boundary_edges": 0
+    },
+    "base": {
+      "cut_boundary_edges_before": 4287,
+      "uncapped_cut_boundary_edges": 0
+    }
+  },
+  "skin": {
+    "body_vertices": 188802,
+    "body_triangles": 377592,
+    "base_vertices": 30296,
+    "base_triangles": 60592,
+    "post_fbx_bone_count": 18,
+    "parents": {
+      "root": null,
+      "pelvis": "root",
+      "chest": "pelvis",
+      "neck": "chest",
+      "head": "neck",
+      "tail": "pelvis",
+      "fore_upper.L": "chest",
+      "fore_lower.L": "fore_upper.L",
+      "fore_paw.L": "fore_lower.L",
+      "fore_upper.R": "chest",
+      "fore_lower.R": "fore_upper.R",
+      "fore_paw.R": "fore_lower.R",
+      "hind_upper.L": "pelvis",
+      "hind_lower.L": "hind_upper.L",
+      "hind_paw.L": "hind_lower.L",
+      "hind_upper.R": "pelvis",
+      "hind_lower.R": "hind_upper.R",
+      "hind_paw.R": "hind_lower.R"
+    }
+  },
+  "source_rig": {
+    "anim": {
+      "diagonal_balance": {
+        "frames_inclusive": [
+          1,
+          30
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": true,
+            "max_xy_drift_uu": 7.62939453125e-06,
+            "max_abs_z_from_base_uu": 0.07416500896215439,
+            "max_sole_vertex_displacement_uu": 1.4607768189904131e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.1272262781858444e-05,
+            "peak_lift_frame": 9,
+            "min_z_uu": -1.404942486260552e-05
+          },
+          "fore.R": {
+            "planted": true,
+            "max_xy_drift_uu": 4.76837158203125e-06,
+            "max_abs_z_from_base_uu": 0.07472043484449387,
+            "max_sole_vertex_displacement_uu": 1.0564030019689504e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 8.14441591501236e-06,
+            "peak_lift_frame": 8,
+            "min_z_uu": -7.060706138872774e-06
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 5.135693366178993e-06,
+            "max_abs_z_from_base_uu": 0.0714622363448143,
+            "max_sole_vertex_displacement_uu": 1.1347813635596777e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 8.079688996076584e-06,
+            "peak_lift_frame": 12,
+            "min_z_uu": -3.3521291697979905e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 9.956652172956992e-06,
+            "max_abs_z_from_base_uu": 0.07481217384338379,
+            "max_sole_vertex_displacement_uu": 1.0333222693163412e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 8.369795978069305e-06,
+            "peak_lift_frame": 10,
+            "min_z_uu": -4.438859377842164e-06
+          }
+        },
+        "max_chest_translation_uu": 1.6869345441685424,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      },
+      "fore_gesture": {
+        "frames_inclusive": [
+          31,
+          60
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": false,
+            "max_xy_drift_uu": 1.724077464556127,
+            "max_abs_z_from_base_uu": 2.7241568565368652,
+            "max_sole_vertex_displacement_uu": 3.161491837970768,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.6500260941684246,
+            "peak_lift_frame": 41,
+            "min_z_uu": -1.1090832231275272e-05
+          },
+          "fore.R": {
+            "planted": false,
+            "max_xy_drift_uu": 1.4705578199039182,
+            "max_abs_z_from_base_uu": 2.3747124671936035,
+            "max_sole_vertex_displacement_uu": 2.729928728656218,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.300018367357552,
+            "peak_lift_frame": 50,
+            "min_z_uu": -7.281190846697427e-06
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 9.584308262940302e-06,
+            "max_abs_z_from_base_uu": 0.0714617371559143,
+            "max_sole_vertex_displacement_uu": 1.2612131920715853e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 7.641501724720001e-06,
+            "peak_lift_frame": 42,
+            "min_z_uu": -4.714006081485422e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 9.5367431640625e-06,
+            "max_abs_z_from_base_uu": 0.07480863481760025,
+            "max_sole_vertex_displacement_uu": 1.2215086607654588e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 4.922039806842804e-06,
+            "peak_lift_frame": 32,
+            "min_z_uu": -5.839317054778803e-06
+          }
+        },
+        "max_chest_translation_uu": 1.2057949682273212,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      }
+    },
+    "stance": {
+      "centers_uu": {
+        "fore.L": [
+          8.376163482666016,
+          -25.522438049316406,
+          0.0074288733303546906
+        ],
+        "fore.R": [
+          -8.870135307312012,
+          -25.65840721130371,
+          0.007999840192496777
+        ],
+        "hind.L": [
+          20.606708526611328,
+          -15.554816246032715,
+          0.006104826927185059
+        ],
+        "hind.R": [
+          -21.248973846435547,
+          -15.270585060119629,
+          0.008871357887983322
+        ]
+      },
+      "support_area_uu2": 300.75626971705833,
+      "min_centroid_separation_uu": 15.777823440652835,
+      "max_sole_vertex_radius_uu": 30.23549663819015,
+      "fore_hind_ordered": true,
+      "left_right_ordered": true
+    },
+    "contact_patch_vertex_counts": {
+      "fore.L": 763,
+      "fore.R": 716,
+      "hind.L": 204,
+      "hind.R": 230
+    },
+    "base_max_drift_uu": 0,
+    "whole_body_min_relative_to_cut_uu": -1.404942486260552e-05,
+    "selected_head_to_torso_overlap_candidates": {
+      "1": 0,
+      "16": 0,
+      "41": 0,
+      "50": 0,
+      "60": 0
+    },
+    "weights": {
+      "vertices": 188802,
+      "max_sum_error": 4.563480615615845e-08,
+      "unweighted_vertices": 0,
+      "blended_vertices": 113888
+    },
+    "checks": {
+      "strict_18_bones": true,
+      "four_distinct_ordered_patches": true,
+      "every_designated_sole_stable": true,
+      "no_sampled_skin_penetration": true,
+      "independent_forepaw_rises": true,
+      "root_base_fixed": true,
+      "returns_to_rest": true,
+      "torso_has_nontrivial_motion": true,
+      "head_z_region_is_separate_from_torso": true
+    }
+  },
+  "reimport": {
+    "anim": {
+      "diagonal_balance": {
+        "frames_inclusive": [
+          1,
+          30
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": true,
+            "max_xy_drift_uu": 1.1444091796875e-05,
+            "max_abs_z_from_base_uu": 0.07416922599077225,
+            "max_sole_vertex_displacement_uu": 1.850703261649991e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.1224765330553055e-05,
+            "peak_lift_frame": 13,
+            "min_z_uu": -7.708831617492251e-06
+          },
+          "fore.R": {
+            "planted": true,
+            "max_xy_drift_uu": 1.7271776462817034e-05,
+            "max_abs_z_from_base_uu": 0.07472191005945206,
+            "max_sole_vertex_displacement_uu": 2.129244378779326e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 1.2652017176151276e-05,
+            "peak_lift_frame": 8,
+            "min_z_uu": -9.786124792299233e-06
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 1.4896869041264828e-05,
+            "max_abs_z_from_base_uu": 0.07146556675434113,
+            "max_sole_vertex_displacement_uu": 1.9512497521729332e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 8.370261639356613e-06,
+            "peak_lift_frame": 6,
+            "min_z_uu": -1.2950055179317133e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 1.066240299940009e-05,
+            "max_abs_z_from_base_uu": 0.0748128592967987,
+            "max_sole_vertex_displacement_uu": 1.5275453047453264e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 5.647540092468262e-06,
+            "peak_lift_frame": 10,
+            "min_z_uu": -6.481644049927127e-06
+          }
+        },
+        "max_chest_translation_uu": 1.6869328305118092,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      },
+      "fore_gesture": {
+        "frames_inclusive": [
+          31,
+          60
+        ],
+        "paws": {
+          "fore.L": {
+            "planted": false,
+            "max_xy_drift_uu": 1.7240850012152549,
+            "max_abs_z_from_base_uu": 2.7241625785827637,
+            "max_sole_vertex_displacement_uu": 3.161500246544182,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.6500241784378886,
+            "peak_lift_frame": 41,
+            "min_z_uu": -6.8286053647170775e-06
+          },
+          "fore.R": {
+            "planted": false,
+            "max_xy_drift_uu": 1.4705729129287541,
+            "max_abs_z_from_base_uu": 2.374709129333496,
+            "max_sole_vertex_displacement_uu": 2.7299364850931367,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 2.300020944327116,
+            "peak_lift_frame": 50,
+            "min_z_uu": -1.2493826943682507e-05
+          },
+          "hind.L": {
+            "planted": true,
+            "max_xy_drift_uu": 1.758488551577165e-05,
+            "max_abs_z_from_base_uu": 0.07146689295768738,
+            "max_sole_vertex_displacement_uu": 2.2783570872451245e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 9.859446436166763e-06,
+            "peak_lift_frame": 34,
+            "min_z_uu": -3.7305705973267322e-06
+          },
+          "hind.R": {
+            "planted": true,
+            "max_xy_drift_uu": 9.725607897935456e-06,
+            "max_abs_z_from_base_uu": 0.07481399178504944,
+            "max_sole_vertex_displacement_uu": 1.2507783047331899e-05,
+            "start_error_uu": 0.0,
+            "return_error_uu": 0.0,
+            "peak_lift_uu": 6.66547566652298e-06,
+            "peak_lift_frame": 33,
+            "min_z_uu": -6.906009275553515e-06
+          }
+        },
+        "max_chest_translation_uu": 1.2057940290222975,
+        "max_root_translation_uu": 0.0,
+        "max_root_rotation_degrees": 0.0,
+        "max_pose_start_or_return_uu": 0.0
+      }
+    },
+    "stance": {
+      "centers_uu": {
+        "fore.L": [
+          8.376167297363281,
+          -25.522438049316406,
+          0.007432219572365284
+        ],
+        "fore.R": [
+          -8.870136260986328,
+          -25.658403396606445,
+          0.00799654796719551
+        ],
+        "hind.L": [
+          20.606704711914062,
+          -15.554815292358398,
+          0.006107875145971775
+        ],
+        "hind.R": [
+          -21.248973846435547,
+          -15.270580291748047,
+          0.008874834515154362
+        ]
+      },
+      "support_area_uu2": 300.7563022218965,
+      "min_centroid_separation_uu": 15.777818121582413,
+      "max_sole_vertex_radius_uu": 30.235498026018153,
+      "fore_hind_ordered": true,
+      "left_right_ordered": true
+    },
+    "contact_patch_vertex_counts": {
+      "fore.L": 763,
+      "fore.R": 716,
+      "hind.L": 204,
+      "hind.R": 230
+    },
+    "base_max_drift_uu": 7.688767430727348e-06,
+    "whole_body_min_relative_to_cut_uu": -1.249382675761301e-05,
+    "selected_head_to_torso_overlap_candidates": {
+      "1": 0,
+      "16": 0,
+      "41": 0,
+      "50": 0,
+      "60": 0
+    },
+    "weights": {
+      "vertices": 188802,
+      "max_sum_error": 4.563480615615845e-08,
+      "unweighted_vertices": 0,
+      "blended_vertices": 113888
+    },
+    "checks": {
+      "strict_18_bones": true,
+      "four_distinct_ordered_patches": true,
+      "every_designated_sole_stable": true,
+      "no_sampled_skin_penetration": true,
+      "independent_forepaw_rises": true,
+      "root_base_fixed": true,
+      "returns_to_rest": true,
+      "torso_has_nontrivial_motion": true,
+      "head_z_region_is_separate_from_torso": true
+    }
+  },
+  "roundtrip_max_centroid_delta_uu": {
+    "fore.L": 1.4611849390246771e-05,
+    "fore.R": 1.3880820689200174e-05,
+    "hind.L": 1.5867308813844656e-05,
+    "hind.R": 2.1943719212877462e-05
+  },
+  "fbx": {
+    "file": "SK_TheJackalope_1bRigProbe.fbx",
+    "bytes": 10440972,
+    "sha256": "4d895e6f63cfd099890ca1f47f722a43997a345c9cc0dd6b209d5b55d99863fb"
+  },
+  "art_gate": "The supplied 1b is a fused casting. At the pedestal height the posterior underbody and both hind soles share one broad contour. The pilot separates the pedestal by a planar cut and samples four physical toe regions on its derived skin. The additional posterior contact must be removed or revised on production geometry before promotion.",
+  "kinematic_probe_pass": true,
+  "renders": {
+    "01-neutral.png": "be5e397cd3450e95b5d00018fc04a6d8911d20245b51f755aa8dc764cc0fc10a",
+    "16-balance.png": "49388448abda342f0c67309cd3bcc47bb3286c9dab3c8d56c459fa599772ab84",
+    "41-fore-left.png": "c31a82897187eab02495acd898b8de51f7923ced11ff0ff9fa42d5277419824d",
+    "50-fore-right.png": "459c017fb40712e45702e643477eb75b1313c610f7767bf2f4f83b6a29f7f782"
+  }
+}
