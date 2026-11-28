@@ -1,0 +1,188 @@
+ROOM wukong-marmoreal SBPTSG
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Sun Wukong', True], ['Yennenga', True]]}
+INITIAL [('f-0-hero', 'Sun Wukong', 17), ('f-0-sk0', 'Clones', 0), ('f-0-sk1', 'Clones', 0), ('f-0-sk2', 'Clones', 0)]
+FIGURES 1 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 0, -1, -1), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 5, 5), ('f-1-sk0', 'Archers', 2, 5, 3), ('f-1-sk1', 'Archers', 2, 4, 5)]
+PLACE 1 wukong-summon:f-0-hero:1 ['f-0-sk0'] M20
+SBPTSG seq=1 turn=1 seat=0 PLACE
+FIGURES 2 [('f-0-hero', 'Sun Wukong', 16, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 5, 5), ('f-1-sk0', 'Archers', 2, 5, 3), ('f-1-sk1', 'Archers', 2, 4, 5)]
+SBPTSG seq=2 turn=1 seat=0 Sun Wukong: scheme Fiery Eyes That See
+CHOICE 3 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ben0151wi74ylyg1qgf-fullText-0-s2-p0 optional=None options=[]
+REVEALED ['Point Blank', 'Jaws of the Beast', 'Master of the Hunt', 'One With The Land', 'Point Blank']
+SBPTSG seq=3 turn=1 seat=0 REVEALED_CARD_CHOICE
+SBPTSG seq=4 turn=1 seat=0 Sun Wukong: scheme Phoenix Form
+FIGURES 5 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 5, 5), ('f-1-sk0', 'Archers', 2, 5, 3), ('f-1-sk1', 'Archers', 2, 4, 5)]
+SBPTSG seq=5 turn=2 seat=1 Yennenga: scheme Master of the Hunt
+SBPTSG seq=6 turn=2 seat=1 Yennenga: scheme One With The Land
+CHOICE 7 seat=1 kind=MOVE id=cmq7d7bjg01bawi74epk256mn-fullText-0-p0 optional=True options=[]
+SBPTSG seq=7 turn=2 seat=1 MOVE
+FIGURES 8 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 6, 3), ('f-1-sk0', 'Archers', 2, 5, 3), ('f-1-sk1', 'Archers', 2, 4, 5)]
+CHOICE 8 seat=1 kind=MOVE id=cmq7d7bjg01bawi74epk256mn-fullText-0-p1 optional=True options=[]
+SBPTSG seq=8 turn=2 seat=1 MOVE
+FIGURES 9 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 6, 3), ('f-1-sk0', 'Archers', 2, 4, 4), ('f-1-sk1', 'Archers', 2, 4, 5)]
+CHOICE 9 seat=1 kind=MOVE id=cmq7d7bjg01bawi74epk256mn-fullText-0-p2 optional=True options=[]
+SBPTSG seq=9 turn=2 seat=1 MOVE
+FIGURES 10 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 6, 3), ('f-1-sk0', 'Archers', 2, 4, 4), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=10 turn=2 seat=1 begin maneuver
+SBPTSG seq=11 turn=2 seat=1 Archers moves to M21
+FIGURES 12 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 6, 3), ('f-1-sk0', 'Archers', 2, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=12 turn=2 seat=1 Archers: Surprise Volley vs Sun Wukong
+DEFENSE WINDOW 13 Surprise Volley 3 Sun Wukong
+SBPTSG seq=13 turn=2 seat=0 Sun Wukong defends with Wily Fighting
+COMBAT 15 3 3 0 False [('RETURN_DEFEATED', 1, 'APPLIED', 'Surprise Volley'), ('DAMAGE', None, 'NO_TARGETS', 'Wily Fighting')] [('Sun Wukong', 17), ('Clones', 1), ('Clones', 0), ('Clones', 0), ('Yennenga', 15), ('Archers', 2), ('Archers', 2)]
+SBPTSG seq=15 turn=2 seat=1 begin maneuver
+SBPTSG seq=16 turn=2 seat=1 Yennenga moves to M26
+FIGURES 17 [('f-0-hero', 'Sun Wukong', 17, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, -1, -1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 2, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+PLACE 17 wukong-summon:f-0-hero:17 ['f-0-sk1'] M07
+SBPTSG seq=17 turn=3 seat=0 PLACE
+FIGURES 18 [('f-0-hero', 'Sun Wukong', 16, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 2, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=18 turn=3 seat=0 Clones: Infinite Strikes vs Archers
+DEFENSE WINDOW 19 Infinite Strikes 2 Archers
+SBPTSG seq=19 turn=3 seat=1 no defense
+FIGURES 20 [('f-0-hero', 'Sun Wukong', 16, 0, 2), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 20 2 0 2 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Infinite Strikes'), ('GAIN_ACTION', 1, 'APPLIED', 'Infinite Strikes')] [('Sun Wukong', 16), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=20 turn=3 seat=0 begin maneuver
+SBPTSG seq=21 turn=3 seat=0 Clones moves to M25
+FIGURES 22 [('f-0-hero', 'Sun Wukong', 16, 0, 2), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=22 turn=3 seat=0 Clones: Infinite Strikes vs Yennenga
+DEFENSE WINDOW 23 Infinite Strikes 2 Yennenga
+SBPTSG seq=23 turn=3 seat=1 Yennenga defends with Jaws of the Beast
+COMBAT 25 2 6 0 False [('VALUE_PER_COUNT', 3, 'APPLIED', 'Jaws of the Beast'), ('VALUE_PER_COUNT', 0, 'APPLIED', 'Infinite Strikes'), ('GAIN_ACTION', 1, 'APPLIED', 'Infinite Strikes')] [('Sun Wukong', 16), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=25 turn=3 seat=0 begin maneuver
+SBPTSG seq=26 turn=3 seat=0 Sun Wukong moves to M21
+FIGURES 27 [('f-0-hero', 'Sun Wukong', 16, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=27 turn=4 seat=1 Yennenga: Stallion Charge vs Clones
+DEFENSE WINDOW 28 Stallion Charge 3 Clones
+SBPTSG seq=28 turn=4 seat=0 Clones defends with Golden Chain Mail
+CHOICE 30 seat=1 kind=MOVE id=cmq7d7bjm01bmwi74s8tvgjcv-after-0-p0 optional=True options=[]
+SBPTSG seq=30 turn=4 seat=1 MOVE
+FIGURES 31 [('f-0-hero', 'Sun Wukong', 16, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 5, 3), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 31 3 4 0 False [('REFLECT_COMBAT_DAMAGE', None, 'APPLIED', 'Golden Chain Mail'), ('MOVE', None, 'CHOICE', 'Stallion Charge')] [('Sun Wukong', 16), ('Clones', 1), ('Clones', 1), ('Clones', 0), ('Yennenga', 15), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=31 turn=4 seat=1 begin maneuver
+SBPTSG seq=32 turn=4 seat=1 Yennenga moves to M26
+FIGURES 33 [('f-0-hero', 'Sun Wukong', 16, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 0, -1, -1), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+PLACE 33 wukong-summon:f-0-hero:33 ['f-0-sk2'] M20
+SBPTSG seq=33 turn=5 seat=0 PLACE
+FIGURES 34 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 15, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=34 turn=5 seat=0 Clones: Wily Fighting vs Yennenga
+DEFENSE WINDOW 35 Wily Fighting 3 Yennenga
+SBPTSG seq=35 turn=5 seat=1 no defense
+CHOICE 36 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:35:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}, {'index': 2, 'label': '������������� 2'}]
+OPTIONS_PICK 36 0 �� ��������������
+SBPTSG seq=36 turn=5 seat=1 CHOOSE_ONE
+FIGURES 37 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 12, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+CHOICE 37 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:36:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}]
+OPTIONS_PICK 37 0 �� ��������������
+SBPTSG seq=37 turn=5 seat=1 CHOOSE_ONE
+FIGURES 38 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 0, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 38 3 0 3 False [('DAMAGE', 1, 'CHOICE', 'Wily Fighting')] [('Sun Wukong', 15), ('Clones', 1), ('Clones', 1), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=38 turn=5 seat=0 begin maneuver
+SBPTSG seq=39 turn=5 seat=0 Clones moves to M09
+FIGURES 40 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 1, 2, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=40 turn=6 seat=1 Yennenga: Jaws of the Beast vs Clones
+DEFENSE WINDOW 41 Jaws of the Beast 3 Clones
+SBPTSG seq=41 turn=6 seat=0 Clones defends with Sly Monkey
+FIGURES 43 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 43 5 2 3 False [('VALUE_PER_COUNT', 2, 'APPLIED', 'Jaws of the Beast'), ('WUKONG_CLONE_SWAP', None, 'NO_TARGETS', 'Sly Monkey')] [('Sun Wukong', 15), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=43 turn=6 seat=1 Yennenga: Point Blank vs Clones
+DEFENSE WINDOW 44 Point Blank 2 Clones
+SBPTSG seq=44 turn=6 seat=0 no defense
+FIGURES 45 [('f-0-hero', 'Sun Wukong', 15, 1, 3), ('f-0-sk0', 'Clones', 0, 2, 4), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 45 2 0 2 False [] [('Sun Wukong', 15), ('Clones', 0), ('Clones', 0), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+PLACE 45 wukong-summon:f-0-hero:45 ['f-0-sk0'] M25
+SBPTSG seq=45 turn=7 seat=0 PLACE
+FIGURES 46 [('f-0-hero', 'Sun Wukong', 14, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 0, 3), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=46 turn=7 seat=0 begin maneuver
+SBPTSG seq=47 turn=7 seat=0 draw without moving
+SBPTSG seq=48 turn=7 seat=0 begin maneuver
+SBPTSG seq=49 turn=7 seat=0 Clones moves to M28
+FIGURES 50 [('f-0-hero', 'Sun Wukong', 14, 1, 3), ('f-0-sk0', 'Clones', 1, 2, 4), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 2, 5), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=50 turn=8 seat=1 Archers: Pin the Prey vs Clones
+DEFENSE WINDOW 51 Pin the Prey 1 Clones
+SBPTSG seq=51 turn=8 seat=0 Clones defends with Golden Chain Mail
+CHOICE 53 seat=1 kind=MOVE id=cmq7d7bjf01b8wi74w5ej4vfz-after-0-p0 optional=True options=[]
+SBPTSG seq=53 turn=8 seat=1 MOVE
+FIGURES 54 [('f-0-hero', 'Sun Wukong', 14, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 2, 5), ('f-1-hero', 'Yennenga', 11, 4, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+CHOICE 54 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7bjf01b8wi74w5ej4vfz-after-1-53 optional=None options=[]
+SBPTSG seq=54 turn=8 seat=0 DISCARD_CARDS
+COMBAT 55 1 4 0 False [('REFLECT_COMBAT_DAMAGE', None, 'APPLIED', 'Golden Chain Mail'), ('MOVE', None, 'CHOICE', 'Pin the Prey'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Pin the Prey')] [('Sun Wukong', 14), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=55 turn=8 seat=1 begin maneuver
+SBPTSG seq=56 turn=8 seat=1 Yennenga moves to M25
+FIGURES 57 [('f-0-hero', 'Sun Wukong', 14, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 2, 5), ('f-1-hero', 'Yennenga', 11, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=57 turn=9 seat=0 begin maneuver
+SBPTSG seq=58 turn=9 seat=0 draw without moving
+SBPTSG seq=59 turn=9 seat=0 begin maneuver
+SBPTSG seq=60 turn=9 seat=0 draw without moving
+SBPTSG seq=61 turn=10 seat=1 Yennenga: Momentous Shift vs Sun Wukong
+DEFENSE WINDOW 62 Momentous Shift 3 Sun Wukong
+SBPTSG seq=62 turn=10 seat=0 no defense
+FIGURES 63 [('f-0-hero', 'Sun Wukong', 11, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 2, 5), ('f-1-hero', 'Yennenga', 11, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 63 3 0 3 False [] [('Sun Wukong', 11), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=63 turn=10 seat=1 begin maneuver
+SBPTSG seq=64 turn=10 seat=1 draw without moving
+SBPTSG seq=65 turn=11 seat=0 begin maneuver
+SBPTSG seq=66 turn=11 seat=0 draw without moving
+SBPTSG seq=67 turn=11 seat=0 begin maneuver
+SBPTSG seq=68 turn=11 seat=0 Clones moves to M29
+FIGURES 69 [('f-0-hero', 'Sun Wukong', 11, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 5), ('f-1-hero', 'Yennenga', 11, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+SBPTSG seq=69 turn=12 seat=1 Yennenga: Point Blank vs Sun Wukong
+DEFENSE WINDOW 70 Point Blank 2 Sun Wukong
+SBPTSG seq=70 turn=12 seat=0 no defense
+FIGURES 71 [('f-0-hero', 'Sun Wukong', 7, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 5), ('f-1-hero', 'Yennenga', 11, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 71 2 0 2 False [('DAMAGE', 2, 'APPLIED', 'Point Blank')] [('Sun Wukong', 7), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 11), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=71 turn=12 seat=1 begin maneuver
+SBPTSG seq=72 turn=12 seat=1 draw without moving
+SBPTSG seq=73 turn=13 seat=0 Sun Wukong: Ox Form vs Yennenga
+DEFENSE WINDOW 74 Ox Form 7 Yennenga
+SBPTSG seq=74 turn=13 seat=1 no defense
+CHOICE 75 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:74:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}, {'index': 2, 'label': '������������� 2'}]
+OPTIONS_PICK 75 0 �� ��������������
+SBPTSG seq=75 turn=13 seat=1 CHOOSE_ONE
+FIGURES 76 [('f-0-hero', 'Sun Wukong', 7, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 76 7 0 7 False [('BOOST', None, 'NO_TARGETS', 'Ox Form')] [('Sun Wukong', 7), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 4), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=76 turn=13 seat=0 begin maneuver
+SBPTSG seq=77 turn=13 seat=0 draw without moving
+SBPTSG seq=78 turn=14 seat=1 Yennenga: Jaws of the Beast vs Sun Wukong
+DEFENSE WINDOW 79 Jaws of the Beast 3 Sun Wukong
+SBPTSG seq=79 turn=14 seat=0 no defense
+FIGURES 80 [('f-0-hero', 'Sun Wukong', 3, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 3, 3)]
+COMBAT 80 4 0 4 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Jaws of the Beast')] [('Sun Wukong', 3), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 4), ('Archers', 0), ('Archers', 2)]
+SBPTSG seq=80 turn=14 seat=1 begin maneuver
+SBPTSG seq=81 turn=14 seat=1 Archers moves to M31
+FIGURES 82 [('f-0-hero', 'Sun Wukong', 3, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 3, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 5, 5)]
+SBPTSG seq=82 turn=15 seat=0 Sun Wukong: scheme Fiery Eyes That See
+CHOICE 83 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ben0151wi74ylyg1qgf-fullText-0-s82-p0 optional=None options=[]
+REVEALED ['Shield Formation', 'Surprise Volley']
+SBPTSG seq=83 turn=15 seat=0 REVEALED_CARD_CHOICE
+SBPTSG seq=84 turn=15 seat=0 begin maneuver
+SBPTSG seq=85 turn=15 seat=0 Clones moves to M30
+FIGURES 86 [('f-0-hero', 'Sun Wukong', 3, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 0, 1, 3), ('f-1-sk1', 'Archers', 2, 5, 5)]
+SBPTSG seq=86 turn=16 seat=1 Yennenga: Surprise Volley vs Sun Wukong
+DEFENSE WINDOW 87 Surprise Volley 3 Sun Wukong
+SBPTSG seq=87 turn=16 seat=0 Sun Wukong defends with Tortoise Form
+PLACE 89 cmq7d7bjc01b2wi74p3zyt439-immediately-0-p0 ['f-1-sk0'] M13
+SBPTSG seq=89 turn=16 seat=1 PLACE
+FIGURES 90 [('f-0-hero', 'Sun Wukong', 3, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 2, 0, 2), ('f-1-sk1', 'Archers', 2, 5, 5)]
+CHOICE 90 seat=1 kind=BOOST_CHOICE id=cmq7d7bel014zwi7422w628i0-during-0-boost-89 optional=True options=[]
+SBPTSG seq=90 turn=16 seat=1 BOOST_CHOICE
+FIGURES 91 [('f-0-hero', 'Sun Wukong', 2, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 5), ('f-1-hero', 'Yennenga', 4, 2, 4), ('f-1-sk0', 'Archers', 2, 0, 2), ('f-1-sk1', 'Archers', 2, 5, 5)]
+COMBAT 91 6 5 1 False [('RETURN_DEFEATED', None, 'CHOICE', 'Surprise Volley'), ('BOOST', None, 'CHOICE', 'Tortoise Form')] [('Sun Wukong', 2), ('Clones', 1), ('Clones', 0), ('Clones', 1), ('Yennenga', 4), ('Archers', 2), ('Archers', 2)]
+SBPTSG seq=91 turn=16 seat=1 begin maneuver
+SBPTSG seq=92 turn=16 seat=1 draw without moving
+SBPTSG seq=93 turn=17 seat=0 Sun Wukong: Wily Fighting vs Yennenga
+DEFENSE WINDOW 94 Wily Fighting 3 Yennenga
+SBPTSG seq=94 turn=17 seat=1 no defense
+CHOICE 95 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:94:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}, {'index': 2, 'label': '������������� 2'}]
+OPTIONS_PICK 95 0 �� ��������������
+SBPTSG seq=95 turn=17 seat=1 CHOOSE_ONE
+FIGURES 96 [('f-0-hero', 'Sun Wukong', 2, 1, 3), ('f-0-sk0', 'Clones', 1, 0, 3), ('f-0-sk1', 'Clones', 0, 2, 1), ('f-0-sk2', 'Clones', 1, 4, 5), ('f-1-hero', 'Yennenga', 1, 2, 4), ('f-1-sk0', 'Archers', 2, 0, 2), ('f-1-sk1', 'Archers', 2, 5, 5)]
+CHOICE 96 seat=1 kind=CHOOSE_ONE id=yennenga-damage:f-1-hero:95:0:2 optional=None options=[{'index': 0, 'label': '�� ��������������'}, {'index': 1, 'label': '������������� 1'}]
+OPTIONS_PICK 96 0 �� ��������������
+SBPTSG seq=96 turn=17 seat=1 CHOOSE_ONE
+FINAL code=SBPTSG status=FINISHED game=cmx0gmhih0009s201xqqgox3u turn=17 seq=97 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Sun Wukong 2
+FINAL FIGHTER Clones 1
+FINAL FIGHTER Clones 0
+FINAL FIGHTER Clones 1
+FINAL FIGHTER Yennenga 0
+FINAL FIGHTER Archers 2
+FINAL FIGHTER Archers 2

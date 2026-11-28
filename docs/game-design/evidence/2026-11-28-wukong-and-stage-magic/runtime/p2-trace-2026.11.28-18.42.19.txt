@@ -1,0 +1,314 @@
+2026.11.28-13.42.26 HUD-SCREEN route=lobby stage=Login
+2026.11.28-13.42.47 SHOWCASE side=1 hero=SunWukong look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.42.47 SHOWCASE side=1 hero=SunWukong look=P1 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.42.48 SHOWCASE side=1 hero=SunWukong look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.43.01 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal mi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Sun Wukong hero=1 look=P1 base=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-13.43.01 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_SunWukong_Idle rate=1.00
+2026.11.28-13.43.02 SHOWCASE side=1 hero=SunWukong look=P1 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.43.03 SHOWCASE side=1 hero=SunWukong look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.43.05 SHOWCASE side=1 hero=SunWukong look=P1 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.43.12 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P1 yaw=270.0 scale=1.3091 name=Clones hero=0 look=P1 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.43.12 ARTPREVIEW anim fighter=f-0-sk0 clip=Idle len=2.333 event=spawn loop=1 phase=0.6635 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.43.12 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=2 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.43.54 CUE combat seq=15 stage=start t=92343 attacker=f-1-sk0 target=f-0-hero text=1 lines=1 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=3 outcome=hold
+2026.11.28-13.43.57 CUE combat seq=15 stage=contact t=95335 offset=292 window=900 src=notify
+2026.11.28-13.44.04 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P1 yaw=90.0 scale=1.3091 name=Clones hero=0 look=P1 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.44.04 ARTPREVIEW anim fighter=f-0-sk1 clip=Idle len=2.333 event=spawn loop=1 phase=0.9016 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.44.04 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=18 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.44.09 CUE combat seq=20 stage=start t=107398 attacker=f-0-sk0 target=f-1-sk0 text=1 lines=2 damage=2 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-13.44.13 ARTPREVIEW anim fighter=f-0-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=20 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.44.13 CUE combat seq=20 stage=contact t=110990 offset=292 window=900 src=notify
+2026.11.28-13.44.21 CUE combat seq=25 stage=start t=119598 attacker=f-0-sk0 target=f-1-hero text=1 lines=3 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=6 outcome=hold
+2026.11.28-13.44.25 ARTPREVIEW anim fighter=f-0-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=25 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.44.26 CUE combat seq=25 stage=contact t=123790 offset=292 window=900 src=notify
+2026.11.28-13.44.28 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal mi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Sun Wukong hero=1 look=P1 base=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-13.44.39 CUE combat seq=31 stage=start t=137089 attacker=f-1-hero target=f-0-sk1 text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=4 outcome=hold
+2026.11.28-13.44.43 CUE combat seq=31 stage=contact t=140681 offset=292 window=900 src=notify
+2026.11.28-13.44.48 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P1 yaw=270.0 scale=1.3091 name=Clones hero=0 look=P1 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.44.48 ARTPREVIEW anim fighter=f-0-sk2 clip=Idle len=2.333 event=spawn loop=1 phase=0.1873 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.44.48 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=34 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.45.04 CUE combat seq=38 stage=start t=161648 attacker=f-0-sk0 target=f-1-hero text=1 lines=1 damage=4 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.45.06 ARTPREVIEW anim fighter=f-0-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=38 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.45.07 CUE combat seq=38 stage=contact t=164640 offset=292 window=900 src=notify
+2026.11.28-13.45.15 CUE combat seq=43 stage=start t=173084 attacker=f-1-hero target=f-0-sk1 text=1 lines=1 damage=1 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=5 d=2 outcome=win
+2026.11.28-13.45.18 CUE combat seq=43 stage=contact t=176076 offset=292 window=900 src=notify
+2026.11.28-13.45.18 ARTPREVIEW anim fighter=f-0-sk1 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=43 asset=AM_SunWukongClone_HitReact rate=1.00
+2026.11.28-13.45.18 ARTPREVIEW anim fighter=f-0-sk1 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SunWukongClone_DeathSettle rate=1.00
+2026.11.28-13.45.18 ARTPREVIEW anim fighter=f-0-sk1 death hold=1.275 settle=0.875 still=0.000 dissolve=0.400 style=fade mi=MI_SunWukongClone_TabletopMetal_P1
+2026.11.28-13.45.19 ARTPREVIEW anim fighter=f-0-sk1 death dissolve ms=400 style=fade mi=MI_SunWukongClone_TabletopMetal_P1
+2026.11.28-13.45.21 CUE combat seq=45 stage=start t=178885 attacker=f-1-hero target=f-0-sk0 text=1 lines=0 damage=1 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-13.45.23 CUE combat seq=45 stage=contact t=181277 offset=292 window=900 src=notify
+2026.11.28-13.45.23 ARTPREVIEW anim fighter=f-0-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=45 asset=AM_SunWukongClone_HitReact rate=1.00
+2026.11.28-13.45.24 ARTPREVIEW anim fighter=f-0-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SunWukongClone_DeathSettle rate=1.00
+2026.11.28-13.45.24 ARTPREVIEW anim fighter=f-0-sk0 death hold=1.275 settle=0.875 still=0.000 dissolve=0.400 style=fade mi=MI_SunWukongClone_TabletopMetal_P1
+2026.11.28-13.45.25 ARTPREVIEW anim fighter=f-0-sk0 death dissolve ms=400 style=fade mi=MI_SunWukongClone_TabletopMetal_P1
+2026.11.28-13.45.26 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=46 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.45.50 CUE combat seq=55 stage=start t=208475 attacker=f-1-sk1 target=f-0-sk0 text=1 lines=3 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=4 outcome=hold
+2026.11.28-13.45.54 CUE combat seq=55 stage=contact t=212568 offset=292 window=900 src=notify
+2026.11.28-13.46.08 CUE combat seq=63 stage=start t=225784 attacker=f-1-hero target=f-0-hero text=1 lines=0 damage=3 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.46.10 CUE combat seq=63 stage=contact t=228176 offset=292 window=900 src=notify
+2026.11.28-13.46.10 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=63 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.46.27 CUE combat seq=71 stage=start t=244826 attacker=f-1-hero target=f-0-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-13.46.30 CUE combat seq=71 stage=contact t=247818 offset=292 window=900 src=notify
+2026.11.28-13.46.30 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=71 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.46.43 CUE combat seq=76 stage=start t=260831 attacker=f-0-hero target=f-1-hero text=1 lines=0 damage=7 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=7 d=0 outcome=win
+2026.11.28-13.46.45 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=76 asset=AM_SunWukong_LungeAttack rate=1.00
+2026.11.28-13.46.45 CUE combat seq=76 stage=contact t=263223 offset=292 window=900 src=notify
+2026.11.28-13.46.51 CUE combat seq=80 stage=start t=269628 attacker=f-1-hero target=f-0-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.46.54 CUE combat seq=80 stage=contact t=272620 offset=292 window=900 src=notify
+2026.11.28-13.46.54 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=80 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.47.24 CUE combat seq=91 stage=start t=301868 attacker=f-1-sk0 target=f-0-hero text=1 lines=2 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=6 d=5 outcome=win
+2026.11.28-13.47.27 CUE combat seq=91 stage=contact t=305460 offset=292 window=900 src=notify
+2026.11.28-13.47.27 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=91 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.47.43 CUE combat seq=97 stage=start t=321176 attacker=f-0-hero target=f-1-hero text=1 lines=0 damage=4 lethal=1 shown=1 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.47.45 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=97 asset=AM_SunWukong_LungeAttack rate=1.00
+2026.11.28-13.47.45 CUE combat seq=97 stage=contact t=323568 offset=292 window=900 src=notify
+2026.11.28-13.47.55 HUD-SCREEN route=lobby stage=Lobby
+2026.11.28-13.48.19 SHOWCASE side=1 hero=SunWukong look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.48.22 SHOWCASE side=0 hero=SunWukong look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.48.22 SFX bank=STG-SELECT-SUNWUKONG tag=select class=Music t=359744 sound=SW_STG_SELECT_SUNWUKONG gain=0.60
+2026.11.28-13.48.22 SHOWCASE side=0 hero=SunWukong look=P2 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.48.22 SHOWCASE side=0 hero=SunWukong look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.48.48 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal mi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Sun Wukong hero=1 look=P2 base=/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SM_SunWukong_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukong/TabletopMetal/Materials/MI_SunWukong_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0
+2026.11.28-13.48.48 ARTPREVIEW anim fighter=f-1-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.3470 seq=-1 asset=AM_SunWukong_Idle rate=1.00
+2026.11.28-13.48.51 SHOWCASE side=0 hero=SunWukong look=P2 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.49.03 CUE combat seq=6 stage=start t=400143 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.49.06 CUE combat seq=6 stage=contact t=403135 offset=292 window=900 src=notify
+2026.11.28-13.49.06 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=6 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.49.09 CUE combat seq=8 stage=start t=406542 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.49.09 MS-PENDING open id=wukong-summon:f-1-hero:8 type=PLACE value=absent(1) optional=1 fighter=f-1-sk0 owner=own legal=1 targets=2 stay=0 decline=1
+2026.11.28-13.49.09 MS-PENDING present=modal id=wukong-summon:f-1-hero:8 opens=0 collapsed=0 type=PLACE
+2026.11.28-13.49.12 CUE combat seq=8 stage=contact t=409534 offset=292 window=900 src=notify
+2026.11.28-13.49.12 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=8 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.49.15 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2 yaw=270.0 scale=1.3091 name=Clones hero=0 look=P2 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.49.15 ARTPREVIEW anim fighter=f-1-sk0 clip=Idle len=2.333 event=spawn loop=1 phase=0.8028 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.49.15 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=9 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.49.32 CUE combat seq=15 stage=start t=429500 attacker=f-1-sk0 target=f-0-hero text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=3 outcome=hold
+2026.11.28-13.49.35 ARTPREVIEW anim fighter=f-1-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=15 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.49.36 CUE combat seq=15 stage=contact t=433092 offset=292 window=900 src=notify
+2026.11.28-13.49.48 CUE combat seq=21 stage=start t=445124 attacker=f-0-hero target=f-1-hero text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=5 d=5 outcome=hold
+2026.11.28-13.49.51 CUE combat seq=21 stage=contact t=448716 offset=292 window=900 src=notify
+2026.11.28-13.49.57 CUE combat seq=24 stage=start t=454988 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=2 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=5 d=3 outcome=win
+2026.11.28-13.49.57 MS-PENDING open id=wukong-summon:f-1-hero:24 type=PLACE value=absent(1) optional=1 fighter=f-1-sk1 owner=own legal=1 targets=2 stay=0 decline=1
+2026.11.28-13.49.57 MS-PENDING present=toast id=wukong-summon:f-1-hero:24 opens=1 collapsed=0 type=PLACE remembered=fighter=f-1-sk0,cell=5,5 applied=cell=5,5
+2026.11.28-13.50.00 CUE combat seq=24 stage=contact t=457980 offset=292 window=900 src=notify
+2026.11.28-13.50.00 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=24 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.50.02 ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2 yaw=270.0 scale=1.3091 name=Clones hero=0 look=P2 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.50.02 ARTPREVIEW anim fighter=f-1-sk1 clip=Idle len=2.333 event=spawn loop=1 phase=0.5647 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.50.02 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=25 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.50.07 CUE combat seq=27 stage=start t=464617 attacker=f-1-sk0 target=f-0-hero text=1 lines=0 damage=7 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=7 d=0 outcome=win
+2026.11.28-13.50.09 ARTPREVIEW anim fighter=f-1-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=27 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.50.09 CUE combat seq=27 stage=contact t=467009 offset=292 window=900 src=notify
+2026.11.28-13.50.13 CUE combat seq=29 stage=start t=470882 attacker=f-1-sk0 target=f-0-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.50.16 ARTPREVIEW anim fighter=f-1-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=29 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.50.16 CUE combat seq=29 stage=contact t=473874 offset=292 window=900 src=notify
+2026.11.28-13.50.34 MS-PENDING open id=wukong-summon:f-1-hero:35 type=PLACE value=absent(1) optional=1 fighter=f-1-sk2 owner=own legal=1 targets=1 stay=0 decline=1
+2026.11.28-13.50.34 MS-PENDING present=toast id=wukong-summon:f-1-hero:35 opens=2 collapsed=0 type=PLACE remembered=fighter=f-1-sk1,cell=5,5 applied=none
+2026.11.28-13.50.38 ARTPREVIEW heroesV2 fighter=f-1-sk2 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2 yaw=270.0 scale=1.3091 name=Clones hero=0 look=P2 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.50.38 ARTPREVIEW anim fighter=f-1-sk2 clip=Idle len=2.333 event=spawn loop=1 phase=0.3266 seq=-1 asset=AM_SunWukongClone_Idle rate=1.00
+2026.11.28-13.50.38 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=36 asset=AM_SunWukong_HitReact rate=1.00
+2026.11.28-13.50.43 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SK_SunWukongClone_TabletopMetal mi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_P2 yaw=90.0 scale=1.3091 name=Clones hero=0 look=P2 base=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Meshes/SM_SunWukongClone_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SunWukongClone/TabletopMetal/Materials/MI_SunWukongClone_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SunWukong/Rig/SK_SunWukong_Skeleton.SK_SunWukong_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0
+2026.11.28-13.50.53 CUE combat seq=41 stage=start t=510856 attacker=f-1-sk0 target=f-0-hero text=1 lines=0 damage=3 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.50.55 ARTPREVIEW anim fighter=f-1-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=41 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.50.56 CUE combat seq=41 stage=contact t=513248 offset=292 window=900 src=notify
+2026.11.28-13.50.58 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_SunWukongClone_DeathSettle rate=1.00
+2026.11.28-13.50.58 ARTPREVIEW anim fighter=f-1-sk0 death hold=1.275 settle=0.875 still=0.000 dissolve=0.400 style=fade mi=MI_SunWukongClone_TabletopMetal_P2
+2026.11.28-13.50.58 SFX bank=STG-SIDEKICK-DOWN-SUNWUKONG tag=sting class=Music t=515991 sound=SW_STG_SIDEKICK_DOWN_SUNWUKONG gain=0.60
+2026.11.28-13.50.59 ARTPREVIEW anim fighter=f-1-sk0 death dissolve ms=400 style=fade mi=MI_SunWukongClone_TabletopMetal_P2
+2026.11.28-13.51.04 CUE combat seq=44 stage=start t=521194 attacker=f-0-sk0 target=f-1-sk0 text=1 lines=1 damage=1 lethal=1 shown=1 speed=1.00 flip=620 contact=292 src=notify a=1 d=0 outcome=win
+2026.11.28-13.51.07 CUE combat seq=44 stage=contact t=524186 offset=292 window=900 src=notify
+2026.11.28-13.51.18 CUE combat seq=50 stage=start t=535528 attacker=f-1-sk1 target=f-0-hero text=1 lines=0 damage=2 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.51.20 ARTPREVIEW anim fighter=f-1-sk1 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=50 asset=AM_SunWukongClone_LungeAttack rate=1.00
+2026.11.28-13.51.20 CUE combat seq=50 stage=contact t=537920 offset=292 window=900 src=notify
+2026.11.28-13.51.24 CUE sound id=CUE-016 point=result subject=- seq=50 t=541093 event_t=541093 dt=0 class=Music sound=SW_STG_WIN_SUNWUKONG gain=0.60 result=played bank=STG-WIN-SUNWUKONG
+2026.11.28-13.51.31 HUD-SCREEN route=lobby stage=Lobby
+2026.11.28-13.51.46 SHOWCASE side=0 hero=SunWukong look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.51.46 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.51.46 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.51.47 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.51.48 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.51.48 SFX bank=STG-SELECT-THEGENIE tag=select class=Music t=566021 sound=SW_STG_SELECT_THEGENIE gain=0.60
+2026.11.28-13.51.49 SHOWCASE side=0 hero=TheGenie look=P2 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.51.49 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.52.00 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-13.52.00 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_HarryHoudini_Idle rate=1.00
+2026.11.28-13.52.00 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Bess hero=0 look=P1 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/BessHoudini/Rig/SK_BessHoudini_Skeleton.SK_BessHoudini_Skeleton clips=4/4 boundsTop=72.02 figureTop=72.00 budget=72.0
+2026.11.28-13.52.00 ARTPREVIEW anim fighter=f-0-sk0 clip=Idle len=2.333 event=spawn loop=1 phase=0.6635 seq=-1 asset=AM_BessHoudini_Idle rate=1.00
+2026.11.28-13.52.00 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Genie hero=1 look=P2 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TheGenie/Rig/SK_TheGenie_Skeleton.SK_TheGenie_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-13.52.00 ARTPREVIEW anim fighter=f-1-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.3470 seq=-1 asset=AM_TheGenie_Idle rate=1.00
+2026.11.28-13.52.04 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.52.04 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.52.20 MS-PENDING present=modal id=genie-wish:cmq7d4b5s000lwi2085yo8l01:5 opens=0 collapsed=0 type=DISCARD_CARDS
+2026.11.28-13.52.34 CUE combat seq=11 stage=start t=611863 attacker=f-1-hero target=f-0-sk0 text=1 lines=0 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=3 outcome=hold
+2026.11.28-13.52.36 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=11 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.52.37 CUE combat seq=11 stage=contact t=614255 offset=292 window=900 src=notify
+2026.11.28-13.52.41 ARTPREVIEW anim fighter=f-0-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=14 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.52.46 CUE combat seq=15 stage=start t=623908 attacker=f-1-hero target=f-0-sk0 text=1 lines=1 damage=1 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=3 d=2 outcome=win
+2026.11.28-13.52.49 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=15 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.52.49 CUE combat seq=15 stage=contact t=626733 offset=292 window=900 src=notify
+2026.11.28-13.52.56 CUE combat seq=18 stage=start t=633473 attacker=f-1-hero target=f-0-sk0 text=1 lines=1 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=2 outcome=hold
+2026.11.28-13.52.59 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=18 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.52.59 CUE combat seq=18 stage=contact t=636465 offset=292 window=900 src=notify
+2026.11.28-13.53.05 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-13.53.20 CUE combat seq=25 stage=start t=657294 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.53.20 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=25 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.53.22 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=25 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.53.23 CUE combat seq=25 stage=contact t=660286 offset=292 window=900 src=notify
+2026.11.28-13.53.23 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=25 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.53.29 CUE combat seq=30 stage=start t=666625 attacker=f-1-hero target=f-0-sk0 text=1 lines=1 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=2 outcome=win
+2026.11.28-13.53.32 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=30 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.53.32 CUE combat seq=30 stage=contact t=669617 offset=292 window=900 src=notify
+2026.11.28-13.53.32 ARTPREVIEW anim fighter=f-0-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=30 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.53.35 CUE combat seq=32 stage=start t=672357 attacker=f-0-hero target=f-1-hero text=1 lines=0 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=0 outcome=win
+2026.11.28-13.53.37 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=32 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.53.37 CUE combat seq=32 stage=contact t=674749 offset=292 window=900 src=notify
+2026.11.28-13.53.37 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=32 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.53.49 CUE combat seq=38 stage=start t=686354 attacker=f-1-hero target=f-0-sk0 text=1 lines=2 damage=3 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.53.52 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=38 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.53.52 CUE combat seq=38 stage=contact t=689946 offset=292 window=900 src=notify
+2026.11.28-13.53.52 ARTPREVIEW anim fighter=f-0-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=38 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.53.53 ARTPREVIEW anim fighter=f-0-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_BessHoudini_DeathSettle rate=1.00
+2026.11.28-13.53.53 ARTPREVIEW anim fighter=f-0-sk0 death hold=1.275 settle=0.875 still=0.000 dissolve=0.400 style=fade mi=MI_BessHoudini_TabletopMetal_P1
+2026.11.28-13.53.54 ARTPREVIEW anim fighter=f-0-sk0 death dissolve ms=400 style=fade mi=MI_BessHoudini_TabletopMetal_P1
+2026.11.28-13.54.01 CUE combat seq=41 stage=start t=698726 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=7 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=7 d=0 outcome=win
+2026.11.28-13.54.04 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=41 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.54.04 CUE combat seq=41 stage=contact t=701718 offset=292 window=900 src=notify
+2026.11.28-13.54.04 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=41 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.54.05 MS-PENDING present=toast id=genie-wish:cmq7d4b5s000lwi2085yo8l01:43 opens=1 collapsed=0 type=DISCARD_CARDS
+2026.11.28-13.54.25 CUE combat seq=49 stage=start t=722606 attacker=f-1-hero target=f-0-hero text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=5 outcome=hold
+2026.11.28-13.54.25 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-13.54.28 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=49 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.54.29 CUE combat seq=49 stage=contact t=725998 offset=292 window=900 src=notify
+2026.11.28-13.54.30 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P2 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TheGenie/Rig/SK_TheGenie_Skeleton.SK_TheGenie_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-13.54.34 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=53 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.54.40 CUE combat seq=54 stage=start t=737307 attacker=f-1-hero target=f-0-hero text=1 lines=1 damage=4 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.54.40 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=54 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.54.43 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=54 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.54.43 CUE combat seq=54 stage=contact t=740299 offset=292 window=900 src=notify
+2026.11.28-13.54.54 CUE combat seq=60 stage=start t=751519 attacker=f-0-hero target=f-1-hero text=1 lines=4 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=2 outcome=hold
+2026.11.28-13.54.54 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=60 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.54.57 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=60 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.54.57 CUE combat seq=60 stage=contact t=754890 offset=292 window=900 src=notify
+2026.11.28-13.55.10 CUE combat seq=68 stage=start t=767917 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=3 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=0 outcome=win
+2026.11.28-13.55.10 MS-PENDING present=toast id=genie-wish:cmq7d4b5s000lwi2085yo8l01:68 opens=2 collapsed=0 type=DISCARD_CARDS
+2026.11.28-13.55.13 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=68 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.55.13 CUE combat seq=68 stage=contact t=770909 offset=292 window=900 src=notify
+2026.11.28-13.55.13 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=68 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.55.25 CUE combat seq=73 stage=start t=782491 attacker=f-1-hero target=f-0-hero text=1 lines=0 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=0 outcome=win
+2026.11.28-13.55.27 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=73 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.55.27 CUE combat seq=73 stage=contact t=784883 offset=292 window=900 src=notify
+2026.11.28-13.55.27 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=73 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.55.38 MS-PENDING present=toast id=genie-wish:cmq7d4b5s000lwi2085yo8l01:79 opens=3 collapsed=0 type=DISCARD_CARDS
+2026.11.28-13.55.50 CUE combat seq=84 stage=start t=807649 attacker=f-1-hero target=f-0-hero text=1 lines=0 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.55.52 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=84 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.55.53 CUE combat seq=84 stage=contact t=810041 offset=292 window=900 src=notify
+2026.11.28-13.55.53 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=84 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.56.02 CUE combat seq=89 stage=start t=819480 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=1 outcome=hold
+2026.11.28-13.56.05 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=89 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.56.05 CUE combat seq=89 stage=contact t=822472 offset=292 window=900 src=notify
+2026.11.28-13.56.07 MS-PENDING present=toast id=genie-wish:cmq7d4b5s000lwi2085yo8l01:91 opens=4 collapsed=0 type=DISCARD_CARDS
+2026.11.28-13.56.20 CUE combat seq=96 stage=start t=837481 attacker=f-1-hero target=f-0-hero text=1 lines=0 damage=2 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-13.56.22 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=96 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.56.22 CUE combat seq=96 stage=contact t=839873 offset=292 window=900 src=notify
+2026.11.28-13.56.22 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=96 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.56.23 ARTPREVIEW anim fighter=f-0-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_HarryHoudini_DeathSettle rate=1.00
+2026.11.28-13.56.23 ARTPREVIEW anim fighter=f-0-hero death hold=1.675 settle=0.875 still=0.300 dissolve=0.500 style=fade mi=MI_HarryHoudini_TabletopMetal_P1
+2026.11.28-13.56.24 ARTPREVIEW anim fighter=f-0-hero death dissolve ms=500 style=fade mi=MI_HarryHoudini_TabletopMetal_P1
+2026.11.28-13.56.26 CUE sound id=CUE-016 point=result subject=- seq=96 t=843047 event_t=843047 dt=0 class=Music sound=SW_STG_WIN_THEGENIE gain=0.60 result=played bank=STG-WIN-THEGENIE
+2026.11.28-13.56.33 HUD-SCREEN route=lobby stage=Lobby
+2026.11.28-13.56.46 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.56.46 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.56.46 SHOWCASE side=1 hero=TheGenie look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.56.46 SHOWCASE side=1 hero=TheGenie look=P1 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.56.46 SHOWCASE side=1 hero=TheGenie look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.56.48 SHOWCASE side=0 hero=HarryHoudini look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.56.48 SFX bank=STG-SELECT-HARRYHOUDINI tag=select class=Music t=865513 sound=SW_STG_SELECT_HARRYHOUDINI gain=0.60
+2026.11.28-13.56.48 SHOWCASE side=0 hero=HarryHoudini look=P2 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-13.56.49 SHOWCASE side=0 hero=HarryHoudini look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-13.57.01 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Genie hero=1 look=P1 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/TheGenie/Rig/SK_TheGenie_Skeleton.SK_TheGenie_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-13.57.01 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_TheGenie_Idle rate=1.00
+2026.11.28-13.57.01 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Harry Houdini hero=1 look=P2 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-13.57.01 ARTPREVIEW anim fighter=f-1-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.3470 seq=-1 asset=AM_HarryHoudini_Idle rate=1.00
+2026.11.28-13.57.01 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Bess hero=0 look=P2 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BessHoudini/Rig/SK_BessHoudini_Skeleton.SK_BessHoudini_Skeleton clips=4/4 boundsTop=72.02 figureTop=72.00 budget=72.0
+2026.11.28-13.57.01 ARTPREVIEW anim fighter=f-1-sk0 clip=Idle len=2.333 event=spawn loop=1 phase=0.8028 seq=-1 asset=AM_BessHoudini_Idle rate=1.00
+2026.11.28-13.57.04 SHOWCASE side=0 hero=HarryHoudini look=P2 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.57.04 SHOWCASE side=1 hero=TheGenie look=P1 clip=Idle rt=1024x1536 active=0
+2026.11.28-13.57.21 CUE combat seq=6 stage=start t=898034 attacker=f-0-hero target=f-1-hero text=1 lines=0 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.57.23 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=6 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.57.23 CUE combat seq=6 stage=contact t=900426 offset=292 window=900 src=notify
+2026.11.28-13.57.23 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=6 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.57.28 CUE combat seq=8 stage=start t=905048 attacker=f-0-hero target=f-1-hero text=1 lines=0 damage=4 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.57.30 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=8 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.57.30 CUE combat seq=8 stage=contact t=907440 offset=292 window=900 src=notify
+2026.11.28-13.57.30 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=8 asset=AM_HarryHoudini_HitReact rate=1.00
+2026.11.28-13.57.35 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bess hero=0 look=P2 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BessHoudini/Rig/SK_BessHoudini_Skeleton.SK_BessHoudini_Skeleton clips=4/4 boundsTop=72.02 figureTop=72.00 budget=72.0
+2026.11.28-13.57.39 MS-PENDING open id=escape-artist:maneuver:2:8 type=PLACE value=absent(1) optional=1 fighter=f-1-hero owner=own legal=1 targets=35 stay=0 decline=1
+2026.11.28-13.57.39 MS-PENDING present=modal id=escape-artist:maneuver:2:8 opens=0 collapsed=0 type=PLACE
+2026.11.28-13.57.42 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P2 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-13.57.59 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=17 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.58.03 CUE combat seq=18 stage=start t=939595 attacker=f-1-hero target=f-0-hero text=1 lines=4 damage=4 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=5 d=1 outcome=win
+2026.11.28-13.58.07 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=18 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.58.07 CUE combat seq=18 stage=contact t=944387 offset=292 window=900 src=notify
+2026.11.28-13.58.28 CUE combat seq=24 stage=start t=964732 attacker=f-0-hero target=f-1-hero text=1 lines=2 damage=0 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=3 outcome=hold
+2026.11.28-13.58.31 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=24 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.58.31 CUE combat seq=24 stage=contact t=968324 offset=292 window=900 src=notify
+2026.11.28-13.58.37 CUE combat seq=27 stage=start t=974030 attacker=f-0-hero target=f-1-sk0 text=1 lines=1 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=3 d=2 outcome=win
+2026.11.28-13.58.40 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=27 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.58.40 CUE combat seq=27 stage=contact t=977022 offset=292 window=900 src=notify
+2026.11.28-13.58.40 ARTPREVIEW anim fighter=f-1-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=27 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.58.43 CUE combat seq=29 stage=start t=979895 attacker=f-0-hero target=f-1-sk0 text=1 lines=0 damage=1 lethal=0 shown=0 speed=1.00 flip=620 contact=292 src=notify a=1 d=0 outcome=win
+2026.11.28-13.58.45 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=29 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.58.45 CUE combat seq=29 stage=contact t=982287 offset=292 window=900 src=notify
+2026.11.28-13.58.45 ARTPREVIEW anim fighter=f-1-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=29 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.58.56 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=34 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.59.02 CUE combat seq=35 stage=start t=999042 attacker=f-1-sk0 target=f-0-hero text=1 lines=3 damage=2 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-13.59.05 ARTPREVIEW anim fighter=f-1-sk0 clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=35 asset=AM_BessHoudini_LungeAttack rate=1.00
+2026.11.28-13.59.06 CUE combat seq=35 stage=contact t=1002780 offset=292 window=900 src=notify
+2026.11.28-13.59.21 CUE combat seq=42 stage=start t=1017593 attacker=f-0-hero target=f-1-sk0 text=1 lines=0 damage=3 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=4 d=0 outcome=win
+2026.11.28-13.59.23 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=42 asset=AM_TheGenie_LungeAttack rate=1.00
+2026.11.28-13.59.23 CUE combat seq=42 stage=contact t=1019985 offset=292 window=900 src=notify
+2026.11.28-13.59.23 ARTPREVIEW anim fighter=f-1-sk0 clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=42 asset=AM_BessHoudini_HitReact rate=1.00
+2026.11.28-13.59.23 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_BessHoudini_DeathSettle rate=1.00
+2026.11.28-13.59.23 ARTPREVIEW anim fighter=f-1-sk0 death hold=1.275 settle=0.875 still=0.000 dissolve=0.400 style=fade mi=MI_BessHoudini_TabletopMetal_P2
+2026.11.28-13.59.23 SFX bank=STG-SIDEKICK-DOWN-HARRYHOUDINI tag=sting class=Music t=1020492 sound=SW_STG_SIDEKICK_DOWN_HARRYHOUDINI gain=0.60
+2026.11.28-13.59.24 ARTPREVIEW anim fighter=f-1-sk0 death dissolve ms=400 style=fade mi=MI_BessHoudini_TabletopMetal_P2
+2026.11.28-13.59.47 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=51 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-13.59.51 CUE combat seq=52 stage=start t=1048249 attacker=f-1-hero target=f-0-hero text=1 lines=5 damage=3 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=6 d=3 outcome=win
+2026.11.28-13.59.56 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=52 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-13.59.57 CUE combat seq=52 stage=contact t=1053641 offset=292 window=900 src=notify
+2026.11.28-14.00.27 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=64 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-14.00.33 CUE combat seq=65 stage=start t=1089635 attacker=f-1-hero target=f-0-hero text=1 lines=1 damage=2 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-14.00.35 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=65 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-14.00.35 CUE combat seq=65 stage=contact t=1092150 offset=292 window=900 src=notify
+2026.11.28-14.00.47 CUE combat seq=68 stage=start t=1104012 attacker=f-1-hero target=f-0-hero text=1 lines=1 damage=5 lethal=1 shown=0 speed=1.00 flip=620 contact=292 src=notify a=5 d=0 outcome=win
+2026.11.28-14.00.50 ARTPREVIEW anim fighter=f-1-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=68 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-14.00.50 CUE combat seq=68 stage=contact t=1107004 offset=292 window=900 src=notify
+2026.11.28-14.00.50 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=68 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-14.00.50 ARTPREVIEW anim fighter=f-0-hero clip=DeathSettle len=0.875 event=defeated loop=0 phase=0.0000 seq=-1 asset=AM_TheGenie_DeathSettle rate=1.00
+2026.11.28-14.00.50 ARTPREVIEW anim fighter=f-0-hero death hold=1.675 settle=0.875 still=0.300 dissolve=0.500 style=fade mi=MI_TheGenie_TabletopMetal_P1
+2026.11.28-14.00.52 ARTPREVIEW anim fighter=f-0-hero death dissolve ms=500 style=fade mi=MI_TheGenie_TabletopMetal_P1
+2026.11.28-14.00.53 CUE sound id=CUE-016 point=result subject=- seq=68 t=1110180 event_t=1110180 dt=0 class=Music sound=SW_STG_WIN_HARRYHOUDINI gain=0.60 result=played bank=STG-WIN-HARRYHOUDINI
+2026.11.28-14.00.59 HUD-SCREEN route=lobby stage=Lobby
+2026.11.28-14.01.12 SHOWCASE side=0 hero=HarryHoudini look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.12 SHOWCASE side=1 hero=TheGenie look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.12 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.12 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-14.01.13 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.15 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.15 SFX bank=STG-SELECT-THEGENIE tag=select class=Music t=1131757 sound=SW_STG_SELECT_THEGENIE gain=0.60
+2026.11.28-14.01.15 SHOWCASE side=0 hero=TheGenie look=P2 clip=LungeAttack rt=1024x1536 active=1
+2026.11.28-14.01.15 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=1
+2026.11.28-14.01.28 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-14.01.28 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_HarryHoudini_Idle rate=1.00
+2026.11.28-14.01.28 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal mi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Bess hero=0 look=P1 base=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SM_BessHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BessHoudini/TabletopMetal/Materials/MI_BessHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/BessHoudini/Rig/SK_BessHoudini_Skeleton.SK_BessHoudini_Skeleton clips=4/4 boundsTop=72.02 figureTop=72.00 budget=72.0
+2026.11.28-14.01.28 ARTPREVIEW anim fighter=f-0-sk0 clip=Idle len=2.333 event=spawn loop=1 phase=0.6635 seq=-1 asset=AM_BessHoudini_Idle rate=1.00
+2026.11.28-14.01.28 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal mi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Genie hero=1 look=P2 base=/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SM_TheGenie_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheGenie/TabletopMetal/Materials/MI_TheGenie_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TheGenie/Rig/SK_TheGenie_Skeleton.SK_TheGenie_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0
+2026.11.28-14.01.28 ARTPREVIEW anim fighter=f-1-hero clip=Idle len=2.500 event=spawn loop=1 phase=0.3470 seq=-1 asset=AM_TheGenie_Idle rate=1.00
+2026.11.28-14.01.32 SHOWCASE side=0 hero=TheGenie look=P2 clip=Idle rt=1024x1536 active=0
+2026.11.28-14.01.32 SHOWCASE side=1 hero=HarryHoudini look=P1 clip=Idle rt=1024x1536 active=0
+2026.11.28-14.02.14 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal mi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Harry Houdini hero=1 look=P1 base=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SM_HarryHoudini_TabletopMetal_Base baseMi=/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Materials/MI_HarryHoudini_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/HarryHoudini/Rig/SK_HarryHoudini_Skeleton.SK_HarryHoudini_Skeleton clips=4/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.28-14.02.25 ARTPREVIEW anim fighter=f-1-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=6 asset=AM_TheGenie_HitReact rate=1.00
+2026.11.28-14.02.31 CUE combat seq=7 stage=start t=1208418 attacker=f-0-hero target=f-1-hero text=1 lines=1 damage=2 lethal=0 shown=1 speed=1.00 flip=620 contact=292 src=notify a=2 d=0 outcome=win
+2026.11.28-14.02.31 MS-PENDING present=modal id=genie-wish:cmq7d4b5s000lwi2085yo8l01:7 opens=0 collapsed=0 type=DISCARD_CARDS
+2026.11.28-14.02.34 ARTPREVIEW anim fighter=f-0-hero clip=LungeAttack len=0.583 event=attack loop=0 phase=0.0000 seq=7 asset=AM_HarryHoudini_LungeAttack rate=1.00
+2026.11.28-14.02.34 CUE combat seq=7 stage=contact t=1211410 offset=292 window=900 src=notify
