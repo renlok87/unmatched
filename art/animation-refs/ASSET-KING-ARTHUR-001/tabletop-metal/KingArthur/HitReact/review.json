@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "KingArthur-HitReact",
+  "packetId": "bae0cf1a711d312893ac0eab2327545d4cc59361545f06d0f27b4cae8c5d69b3",
+  "packet": {
+    "packetId": "bae0cf1a711d312893ac0eab2327545d4cc59361545f06d0f27b4cae8c5d69b3",
+    "clipId": "KingArthur-HitReact",
+    "variantMapSha256": "7b4b1fd1667f5271e7f1322111ef12a6223b735453b711709b2ec9d20d738812",
+    "payloadSha256": {
+      "X.mp4": "28c49153f23f949b5287e79a81312122df00313b5f3950ae3329369df024d0be",
+      "Y.mp4": "98cc81cd195fc318aa235c48853bda948ade835e6bd34a93d140ce1eed78d84c",
+      "figure.png": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profile.png": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+      "X-frames.jpg": "e0e19e49f486c9989d752c50d0460c6f42c8a20f624f816f828dc66b53edf309",
+      "Y-frames.jpg": "d213182977590fc5f78dc88aaff0794cd6d01de9b5dc2ea5d285782a172b135e",
+      "brief.md": "6aa537b1ccd961b195bb2f3b7b6042e24c604b0d55c8a32b9510c8a6e9ce3e60"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "bae0cf1a711d312893ac0eab2327545d4cc59361545f06d0f27b4cae8c5d69b3",
+      "choice": "retake",
+      "accentSeconds": null,
+      "evidence": [
+        "X показывает один короткий откат с 1,45 до 2,17 с. Правой кистью меч проводится перед нагрудником, виден в крупных планах. К 3,0 с меч снова вертикален, но остаётся далеко слева от исходной позиции.",
+        "Y выносит вверх и в стороны обе руки. Максимум на 3–4,5 с выглядит широким жестом; около 5,92 с начинается возврат, однако конечная стойка отличается от первой."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "bae0cf1a711d312893ac0eab2327545d4cc59361545f06d0f27b4cae8c5d69b3",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "Края подставки могут смещаться примерно на 0–2 px. В X носки в финале порядка 25 и 21 px левее исходных. В Y около 3,5 с видимый сдвиг порядка 30 и 24 px, при этом смена формы левого носка мешает точному замеру.",
+        "В X клинок в окне 1,12–2,38 с сокращается в проекции при наложении на доспехи. Читается связь с правой кистью. Это не доказывает точный возврат."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/A/ref.mp4",
+      "sha256": "f9063e222f307db2363e5b899f170d7e07a9e96b2e9a23b95cbb9801deb0b7ba"
+    },
+    "Y": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/B/ref.mp4",
+      "sha256": "6331716839d75af3e66300c3c2ee1fc42ea6aa86074a6509f5078c999efdff8d"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "reason": "У X быстрый откат читается, но стойка меняется. Y даёт широкое длительное раскрытие рук и тоже сдвигает опоры.",
+  "rigNotes": [
+    "Предпочтительный акцент для новой съёмки — короткий откат груди и плеч при неподвижных сапогах и меньшем выносе меча."
+  ],
+  "productionAcceptance": "pending",
+  "retake": "KingArthur-HitReact-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+      "sha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "KingArthur-HitReact-R2-A",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One brief shoulder recoil while both boots and the right sword grip stay on their exact starting contacts. Keep sword and grip readable separately from the chest. Recover to the exact first pose by second 5 and hold."
+      },
+      {
+        "id": "KingArthur-HitReact-R2-B",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One short shift through the upper torso, with a restrained lift of the free forearm. Keep both boots in the same position and the sword upright next to the body. Restore the exact input pose by second 5 and hold."
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "KingArthur-DeathSettle",
+  "packetId": "24a93e496db48a758a7f8f2e5942bf32642eba8185e7394433b2aa57786b1505",
+  "packet": {
+    "packetId": "24a93e496db48a758a7f8f2e5942bf32642eba8185e7394433b2aa57786b1505",
+    "clipId": "KingArthur-DeathSettle",
+    "variantMapSha256": "6969f3c3bb5c23d760b840bf96d6414cbd5dc1ce97a5cc126dc603e110a6fcce",
+    "payloadSha256": {
+      "X.mp4": "76360c36278fcb6c33948a0c724b0c926d16c1866996b3a9c261813736ae9893",
+      "Y.mp4": "d50e161d4d4c6a94ac89c38e222c73762ba29b6045b53d11e3ca79183d4bbc47",
+      "figure.png": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profile.png": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+      "X-frames.jpg": "27aec5730484f349c2369feb647f19b2f7bdfcb446aafbda40620f96736ba2bb",
+      "Y-frames.jpg": "d721dcf9c5986efdc69fc023dfa301193f762b9de982550a4195e9e00e2177e5",
+      "brief.md": "b658991eae5ee83dedad20a983cfdbe5cef202b9cd4f9a96be3e597f6cc9ff2c"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "24a93e496db48a758a7f8f2e5942bf32642eba8185e7394433b2aa57786b1505",
+      "choice": "retake",
+      "accentSeconds": null,
+      "evidence": [
+        "X быстро оседает к 2,25–2,5 с. Свободная рука опирается на колено. В стартовом кадре клинок направлен вверх, в ф54 стоит остриём вниз, корпус остаётся низким. К финалу сапог и клинок снова смещаются.",
+        "Y опускается более плавно с 1,5 до 4,5 с. У меча слабая читаемость на переходе около 3,1–3,3 с, затем он оказывается остриём к подставке. К 5,96 с корпус низко. Последний кадр отличается положением опоры и драпировкой."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "24a93e496db48a758a7f8f2e5942bf32642eba8185e7394433b2aa57786b1505",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "В X клинок ещё направлен вверх на 2,000 с, а на 2,083–2,167 с уже читается вниз. Опора о подставку кажется достигнутой около 2,2 с. Видно, что один сапог меняет контакт во время спуска.",
+        "В Y меч тонет в наложении на фигуру около 3,083–3,25 с. Острие вниз читается с 3,375 с. Интервалы 2,75–7,0 с в X и 4,75–8,5 с в Y дают временную выдержку, после которой поза снова смещается до 9,958 с."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/A/ref.mp4",
+      "sha256": "2adb2741540cf04dc5d3cf1608f5bdc93296ff7e8dd7a082ae07278d854825b0"
+    },
+    "Y": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/B/ref.mp4",
+      "sha256": "76c2da036902883f440006850d14c68b6340e4cb1c03b5e7c15d8e9fa5bbb271"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "reason": "Оба ролика опускают корпус, однако смещают опоры в конце выдержки; переворот меча и момент опоры не проходят проверку непрерывности.",
+  "rigNotes": [
+    "Сохранять оригинальное число ног и форму пол одежды. Удерживать исходную длину и хват меча, опоры и финальный кадр. Сохранённый проверенный игровой клип остаётся отдельным результатом."
+  ],
+  "productionAcceptance": "pending",
+  "retake": "KingArthur-DeathSettle-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+      "sha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "KingArthur-DeathSettle-R2-A",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One controlled kneel. Keep the right hand attached to the original grip and show the blade rotate continuously in a visible arc close to the body, then reach a single point on the deck. Hold both the support and the final low pose from second 6."
+      },
+      {
+        "id": "KingArthur-DeathSettle-R2-B",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A centered deep crouch with both boots in their starting places. Keep the sword as one rigid shape in the right hand in an upright close hold. The free hand settles on the thigh. Hold the exact final low pose from second 6."
+      }
+    ]
+  }
+}

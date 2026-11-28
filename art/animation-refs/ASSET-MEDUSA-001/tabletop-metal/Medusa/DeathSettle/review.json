@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Medusa-DeathSettle",
+  "packetId": "f3fe9cfcb7cd3d71e06a1eab1021145f8c62f2990155bed364ff1462b9b1b02e",
+  "packet": {
+    "packetId": "f3fe9cfcb7cd3d71e06a1eab1021145f8c62f2990155bed364ff1462b9b1b02e",
+    "clipId": "Medusa-DeathSettle",
+    "variantMapSha256": "a0e9ed607fcc30575188a6588a25bc6db063f4b1918752e3597635fb274799a7",
+    "payloadSha256": {
+      "X.mp4": "bdea87fe32cac5627501b4421a7b4af7e25eb307d29b8ac1803c563921fd089d",
+      "Y.mp4": "b686e3407eba3de0fdd78e7e42e6c2fb3ed13b119525d638d3241ffb0813ec9e",
+      "figure.png": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profile.png": "50bac5c9dca7f0cb8badc512d7b88e7cd2e192eb7568791105fe8d833d9e5d86",
+      "X-frames.jpg": "7f6740a84bc265157f857eb21b4335ad3ed1ee6d5dc9ba4ca5401b334c635bc1",
+      "Y-frames.jpg": "efa142af50e3dd7adfed04d37c80f252b5f057be52f76a38b2a74523b5bcd1f6",
+      "brief.md": "f46afa9cf52d3dd4f12aa516bfa550325b6f2eafcc24c3c2dbf2651cebdc4544"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "f3fe9cfcb7cd3d71e06a1eab1021145f8c62f2990155bed364ff1462b9b1b02e",
+      "choice": "retake",
+      "accentSeconds": null,
+      "evidence": [
+        "X с 1,5 до 4–5 с уводит лук наружу и даёт неглубокий присед. К 9,958 с линия колена и положение стоп всё ещё отличаются от позы в районе 4–6 с.",
+        "Y на 1,5 с переворачивает лук диагонально, на 2–2,5 с кладёт его горизонтально поперёк коленей. Из-под рукояти появляется тонкий предмет, похожий на стрелу. Он держится до последнего кадра, где ширина лука заметно больше ширины подставки."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "f3fe9cfcb7cd3d71e06a1eab1021145f8c62f2990155bed364ff1462b9b1b02e",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "У Y корпус опускается главным образом за счёт коленей и таза, устойчивый силуэт читается с 3,25 с. Хват левой кисти остаётся у рукояти. Ни колени, ни свободная ладонь явно не касаются подставки.",
+        "В X корпус опускается меньше, стойка продолжает расширяться. В обоих роликах лук удерживается, кувырка и падения за подставку нет. Это не устраняет дрейф опор в X и подмену силуэта реквизита в Y."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/B/ref.mp4",
+      "sha256": "2fcd38fed086c9bebb5d2c00e33f33a9c39fd7158d0bfb1b8f4212e5d0ac3cb1"
+    },
+    "Y": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/A/ref.mp4",
+      "sha256": "d55d2134c13cae5495f506869a2ed8f6e01aed7ac48483d760abf3364f6e3556"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "reason": "X остаётся почти стоять и продолжает менять опору. Y лучше показывает оседание, но добавляет отдельный предмет под луком и выводит длинный реквизит поперёк подставки.",
+  "rigNotes": [
+    "При пересъёмке отдельно закрепить обе опоры и устойчивую низкую позу. Лук и левая кисть идут одной траекторией. Сохранить узкий боковой силуэт."
+  ],
+  "productionAcceptance": "pending",
+  "retake": "Medusa-DeathSettle-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/gemini-landscape.png",
+      "sha256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profileCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "Medusa-DeathSettle-R2-A",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A single deliberate lowering of the hips into a visibly low supported pose. The left hand holds the same rigid bow nearly upright beside her and close to the body. No arrows in frame. Hold the final pose from second 6."
+      },
+      {
+        "id": "Medusa-DeathSettle-R2-B",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A controlled deeper knee bend with the bow angled along her original side, never across the front of the pedestal. Preserve both feet and the left grip. No new arrow, no new hand contact, and a stable low hold from second 6."
+      }
+    ]
+  }
+}

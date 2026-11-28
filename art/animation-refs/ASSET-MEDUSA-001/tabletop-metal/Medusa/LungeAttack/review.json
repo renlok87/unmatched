@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Medusa-LungeAttack",
+  "packetId": "095dfae902bb2bdaed17707716f0fa809a1e03bbc4415ba80d1d3fdf95a646d5",
+  "packet": {
+    "packetId": "095dfae902bb2bdaed17707716f0fa809a1e03bbc4415ba80d1d3fdf95a646d5",
+    "clipId": "Medusa-LungeAttack",
+    "variantMapSha256": "2aa53d0fc2f029c96b7c7b3e8a1f319ea94474321d1129da0bc61d418c8b70ad",
+    "payloadSha256": {
+      "X.mp4": "a9dffe2640a6fd92451bb7f1d94a85e5c05a0cdba1ab1e0af59a495ba0da162b",
+      "Y.mp4": "a30f1e964767e357064d306164895bdb10b769532ef328920e5325412c74dbb8",
+      "figure.png": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profile.png": "50bac5c9dca7f0cb8badc512d7b88e7cd2e192eb7568791105fe8d833d9e5d86",
+      "X-frames.jpg": "d0eae678ca7d95da58ae31f01fdbcdee31ddf5ed467906bd64edaab9627c338c",
+      "Y-frames.jpg": "c620d2993faf54ebb0a640c8356a18a15977a7a251a12b4017a213291fecd9d6",
+      "brief.md": "e35bcf27d0af8c7ba4e2524944878f4d85e6621f77ecd780f3f7728e7cd4d04d"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "095dfae902bb2bdaed17707716f0fa809a1e03bbc4415ba80d1d3fdf95a646d5",
+      "choice": "retake",
+      "accentSeconds": null,
+      "evidence": [
+        "У A лучше читается возврат к стойке. Выход в акцент медленнее. У B вынос лука занимает большую часть ширины фигуры, а итоговый хват дальше от исходного.",
+        "Окна акцента из технического разбора: A кадры 135–138, B кадры 73–76. У стрелы есть отдельное движение, поэтому оно само по себе не доказывает верный жест."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "095dfae902bb2bdaed17707716f0fa809a1e03bbc4415ba80d1d3fdf95a646d5",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "Ранее слепой разбор на исходных хэшах измерил правое запястье относительно украшения на голове. Сдвиг в окне выпуска составляет (0, 0) px у A и (−1, −1) px у B. Остаточный сдвиг верхнего кольца лука составляет (+42, −17) и (+31, −7) px.",
+        "Удержание левого хвата выглядит непрерывным. Снимок сбоку и крупный план не подтверждают отдельный от головы отвод кисти, требуемый для позы Contact."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/A/ref.mp4",
+      "sha256": "3cb0ceea21e2f738d3ecbbdb78b05c13169751f0fd5e4fab68a27cc7ae2a7b5c"
+    },
+    "Y": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/B/ref.mp4",
+      "sha256": "704e0607b9dc1c7235ac905ec259b02b6260469e6387183a7ce1879d7894a191"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "reason": "Обе версии скрывают движение правой кисти около лица. Выпуск читается по стреле и тетиве, а не по переносимой на риг траектории кисти.",
+  "rigNotes": [
+    "Левый хват удерживает жёсткий лук. Правой кисти нужен видимый отвод на игровом акценте. Событие выпуска остаётся в игре.",
+    "Перед допуском проверить траекторию оружия в обеих игровых камерах и радиус 33,60 UU."
+  ],
+  "productionAcceptance": "pending",
+  "priorCrossCheck": {
+    "path": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-lunge-challenge.json",
+    "sha256": "c4cbfd84be47ae4e4078242376006301271f49d7708931fea47b066ed47e3aab",
+    "packetId": "8faf690ed10601c01edbe5af59f90c535e049d2dc52a744f635953441cfc05ac",
+    "initialChoice": "A"
+  },
+  "retake": "Medusa-LungeAttack-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/gemini-landscape.png",
+      "sha256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profileCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "Medusa-LungeAttack-R2-A",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. Make one restrained bow gesture with both feet planted. Bring the right hand to the cheek and let it visibly peel away from the face as a distinct, short silhouette beat. After a brief accent, return both hands and bow to the exact starting angles. No visible projectile."
+      },
+      {
+        "id": "Medusa-LungeAttack-R2-B",
+        "prompt": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. Use a compact forward upper-body pulse, then show the right hand separate sideways from the cheek before the left hand begins to lower the rigid bow. Keep the feet planted and hold the exact initial pose from second 6. No visible projectile."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Medusa-HitReact",
+  "packetId": "55fefd4b17da36575036dcf7576b537244a2d6b4f19de3d9f175de02f4ba7292",
+  "packet": {
+    "packetId": "55fefd4b17da36575036dcf7576b537244a2d6b4f19de3d9f175de02f4ba7292",
+    "clipId": "Medusa-HitReact",
+    "variantMapSha256": "136dcb9fe25a8f63f2cc59f4dfb21c31b97a9afa36e378cc8de6b22b1388f74c",
+    "payloadSha256": {
+      "X.mp4": "25bf4dc78f65dceec54046b82b1f983a9dc2cbd9e417f24c765cb05f61a13133",
+      "Y.mp4": "7982bafc30843a9d491910974b39184d6928311d160b3e01389d30d76b3243b2",
+      "figure.png": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profile.png": "50bac5c9dca7f0cb8badc512d7b88e7cd2e192eb7568791105fe8d833d9e5d86",
+      "X-frames.jpg": "8921a92609b9c677d1db5dfe8d2b550c8bdf1b547697f26923e6a2d0206b3f76",
+      "Y-frames.jpg": "c7e836905f0940f8c02cf4a30c8b1d91ce0b269cc705e51ddbae5ad00bd446c8",
+      "brief.md": "5c76ca95d53ba27e7ce00633e8f75f7aa7473b3450ff477ca250d94f14d033bd"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "55fefd4b17da36575036dcf7576b537244a2d6b4f19de3d9f175de02f4ba7292",
+      "choice": "Y",
+      "accentSeconds": 1.875,
+      "evidence": [
+        "X добавляет стрелу около 1,25–1,5 с, поднимает лук и снимает стрелу к 3,75 с. Это выглядит атакой. Правая рука и лук не возвращаются к исходной стойке.",
+        "Y к 1,58 с делает единый наклон головы, грудной клетки и лука. На 2–2,5 с опоры всё ещё на подставке. К 3,42–4,67 с фигура выпрямляется; на 6,04 и 9,958 с сохраняется близкая к исходной стойка."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "55fefd4b17da36575036dcf7576b537244a2d6b4f19de3d9f175de02f4ba7292",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "В Y при наклоне нет новой стрелы, костюм, голова и шея движутся вместе с корпусом. Нижний и верхний конец лука меняют ракурс; видимого отпускания рукояти или отрыва стоп нет.",
+        "В X импульс корпуса совпадает с натяжением и выпуском, поэтому его нельзя читать как получение попадания. Статичная подставка сама по себе не доказывает фиксацию геометрии подошв.",
+        "В X стрелу видно на 3,500 с, а на 3,625 с справа отдельно движется светлая полоса. К 3,750 с стрела отсутствует.",
+        "У Y финальные контуры лука и одежды немного отличаются от исходных. Среднее отличие яркости в области фигуры между первым и последним кадром равно 10,55 из 255. Точный возврат и неподвижная выдержка на видео не доказаны."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/A/ref.mp4",
+      "sha256": "0ceedc2aa1afe46007bd3eed87718bd512acda7764f1f2796d7fd6a56d08c5d4"
+    },
+    "Y": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/B/ref.mp4",
+      "sha256": "95be9d1e8cd796e1a74045af40e3362dc31804980a4b46a5353d0d059ce35762"
+    }
+  },
+  "decision": "B",
+  "winner": "B",
+  "reason": "В Y узнаваемый одноразовый откат шеи и корпуса, непрерывный хват и восстановление близко к исходной позе.",
+  "rigNotes": [
+    "Брать из Y один ударный акцент. Сократить его до 10 интервалов при 24 кадрах/с. Удержать обе стопы на точном исходном месте.",
+    "Лук жёстко связан с левой кистью. При возврате повторить точную нейтраль, сохранить корень и проверить габарит на двух досках."
+  ],
+  "productionAcceptance": "pending",
+  "scope": "isolated_unreal_prototype",
+  "gameTiming": {
+    "fps": 24,
+    "intervals": 10,
+    "loop": false,
+    "lastPose": "rest",
+    "contactFrame": null
+  }
+}
