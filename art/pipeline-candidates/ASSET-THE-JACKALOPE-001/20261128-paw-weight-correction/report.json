@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "status": "verified_in_blender_and_uncooked_artview",
+  "scope": "candidate FBX and discrete independent paw sweeps",
+  "unrealArtViewReceipt": "ue-artview.json",
+  "candidate": {
+    "file": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/export/SK_TheJackalope_PawWeights.fbx",
+    "sha256": "a26be724ec9de0d8d70783d3507ad8c773f45cd5ff1ed5cb4e13f80442778fc3"
+  },
+  "source": {
+    "body": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
+      "sha256": "6fbd7de74e340d8c95201e7d50ab267b6af3a9cc7320fd115c685fb421c7b443"
+    },
+    "base": {
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx",
+      "sha256": "fe2c651360c4bf7256c8f3300caebb03438754a61c32ebbfcfe9e5bbd16ad85b"
+    }
+  },
+  "boneCount": 18,
+  "patch": {
+    "sourceSevereEdges": 104,
+    "geodesicRadiusBeforeDisplayScaleUU": 1.8,
+    "iterations": 32,
+    "changedVertices": 1210,
+    "weightMethod": "Local normalized neighbor diffusion, 4 influences, frozen original sole weights"
+  },
+  "scale": 1.6,
+  "baseRadiusUU": 33.60000045884473,
+  "originalSoleMask": {
+    "fore_paw.L": 112,
+    "fore_paw.R": 107,
+    "hind_paw.L": 154,
+    "hind_paw.R": 151
+  },
+  "neutralDeckClearanceUU": -0.015614009069808789,
+  "roundtrip": {
+    "vertices": 21955,
+    "triangles": 43906,
+    "neutralPositionMaxDeltaUU": 5.215882798337846e-05,
+    "uv0MaxDelta": 0.0,
+    "cornerNormalMaxDelta": 0.00014928165182936937,
+    "maxBindHeadDeltaUU": 4.353372712627144e-06,
+    "maxBindTailDeltaUU": 4.080851059445487e-06,
+    "maxBindRotationDeltaDegrees": 0.0,
+    "changedSkinVertices": 1210,
+    "soleWeightsMaxDelta": 0.0,
+    "maxInfluences": 4,
+    "maxSkinNormalizationError": 5.21540641784668e-08
+  },
+  "testSweeps": [
+    {
+      "chain": [
+        "fore_upper.L",
+        "fore_lower.L",
+        "fore_paw.L"
+      ],
+      "localZDegrees": 6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.015612709617029452,
+      "previousUncorrectedSevereEdges": 0,
+      "previousLiftedSevereEdges": 0,
+      "peakLiftAfterRepairUU": 0.0,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 0.0,
+      "maxLengthErrorUU": 0.0,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 9,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "fore_upper.L",
+        "fore_lower.L",
+        "fore_paw.L"
+      ],
+      "localZDegrees": -6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.976538529618739,
+      "previousUncorrectedSevereEdges": 0,
+      "previousLiftedSevereEdges": 4,
+      "peakLiftAfterRepairUU": 1.1118450438618275,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 3.6378370570342847e-06,
+      "maxLengthErrorUU": 3.5306690238101623e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 15,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "fore_upper.R",
+        "fore_lower.R",
+        "fore_paw.R"
+      ],
+      "localZDegrees": 6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.28917255983186435,
+      "previousUncorrectedSevereEdges": 0,
+      "previousLiftedSevereEdges": 0,
+      "peakLiftAfterRepairUU": 0.43684700964385337,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 4.693274422891027e-06,
+      "maxLengthErrorUU": 2.548629394194535e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 8,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "fore_upper.R",
+        "fore_lower.R",
+        "fore_paw.R"
+      ],
+      "localZDegrees": -6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.396564579955993,
+      "previousUncorrectedSevereEdges": 0,
+      "previousLiftedSevereEdges": 0,
+      "peakLiftAfterRepairUU": 0.5393391558859901,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 3.0719530773294424e-06,
+      "maxLengthErrorUU": 3.039649729696947e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 10,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "hind_upper.L",
+        "hind_lower.L",
+        "hind_paw.L"
+      ],
+      "localZDegrees": 6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.9869499314327492,
+      "previousUncorrectedSevereEdges": 40,
+      "previousLiftedSevereEdges": 32,
+      "peakLiftAfterRepairUU": 1.1411962854177389,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 3.7726726833498966e-06,
+      "maxLengthErrorUU": 2.5941246883931512e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 9,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "hind_upper.L",
+        "hind_lower.L",
+        "hind_paw.L"
+      ],
+      "localZDegrees": -6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.164741440667693,
+      "previousUncorrectedSevereEdges": 27,
+      "previousLiftedSevereEdges": 30,
+      "peakLiftAfterRepairUU": 0.2956485262826719,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 5.094802676820385e-06,
+      "maxLengthErrorUU": 2.964713960995624e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 5,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "hind_upper.R",
+        "hind_lower.R",
+        "hind_paw.R"
+      ],
+      "localZDegrees": 6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -0.12921675484290632,
+      "previousUncorrectedSevereEdges": 23,
+      "previousLiftedSevereEdges": 33,
+      "peakLiftAfterRepairUU": 0.2734410906424068,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 3.885747435809761e-06,
+      "maxLengthErrorUU": 3.70589214648831e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 1,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    },
+    {
+      "chain": [
+        "hind_upper.R",
+        "hind_lower.R",
+        "hind_paw.R"
+      ],
+      "localZDegrees": -6,
+      "samples": 65,
+      "previousUncorrectedDeckClearanceUU": -1.6768227018618447,
+      "previousUncorrectedSevereEdges": 36,
+      "previousLiftedSevereEdges": 20,
+      "peakLiftAfterRepairUU": 1.8245548472336464,
+      "liftedDeckClearanceAfterRepairUU": -0.015614009069808789,
+      "maxHeldSoleDriftUU": 0.0,
+      "maxIKTargetErrorUU": 3.625608998714816e-06,
+      "maxLengthErrorUU": 2.388241637785171e-06,
+      "maxOrientationErrorDegrees": 0.0,
+      "maxBodyRadiusUU": 26.58098067063473,
+      "remainingStretchWarnings": 7,
+      "severeEdges": 0,
+      "gates": {
+        "floor": true,
+        "heldSoles": true,
+        "radius": true,
+        "ankleTarget": true,
+        "segmentLength": true,
+        "ankleOrientation": true,
+        "skin": true,
+        "restReset": true
+      }
+    }
+  ]
+}
