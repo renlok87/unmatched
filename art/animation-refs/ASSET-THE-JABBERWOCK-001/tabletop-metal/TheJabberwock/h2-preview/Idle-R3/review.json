@@ -1,0 +1,64 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-Idle-R3",
+  "packetId": "b03eaca7ff8939a19bd46b9fe365ffa88b656e50b62b4c18bba461cf1e5209e6",
+  "packet": {
+    "packetId": "b03eaca7ff8939a19bd46b9fe365ffa88b656e50b62b4c18bba461cf1e5209e6",
+    "clipId": "TheJabberwock-H2-Idle-R3",
+    "variantMapSha256": "e4854293ae27998e28a73dee8fca8091edd0534f4ce910798f853a573e6d5244",
+    "payloadSha256": {
+      "X.mp4": "19b242dd3d6db29bcc8b95aa5ec1838934867cd3d6e82c121a4aa2211f87efda",
+      "Y.mp4": "d2abf2c2b9418c9d97919047d46256d6e61a4e125e29e6c4cbb5a3b7804c6408",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "f6a222c3ac3346b32995d8ba4c2f0b9c8c4cef3ede042a1da8c0953538a15165",
+      "Y-frames.jpg": "d3becf36376846c643b29295a42b1e838d7baccebf9b494a94b76f982e274e24",
+      "brief.md": "95a5629d7378cbf9e0aad9a26315206b70f092e3f5b4773291ccd435b1ecfca5"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "b03eaca7ff8939a19bd46b9fe365ffa88b656e50b62b4c18bba461cf1e5209e6",
+      "choice": "retake",
+      "evidence": [
+        "У X ближние пальцы на 1,875 с смещены примерно на 23 px относительно подставки, а хвост уходит в противоположную сторону. Движение повторяется около 5–7 с и перед финалом.",
+        "У Y опоры и хвост около 1,75 с остаются на месте. С 2,75 до 8,417 с голова удерживает другое положение. На кадре 203 (8,458 с) происходит резкий переход к исходному ракурсу."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "b03eaca7ff8939a19bd46b9fe365ffa88b656e50b62b4c18bba461cf1e5209e6",
+      "choice": "retake",
+      "evidence": [
+        "У X корпус разворачивается и обе опоры смещаются по неподвижному диску. У Y движение начинается с головы при устойчивых опорах, но с 2,75 с остаётся изменённый боковой силуэт.",
+        "Декодированные кадры 15–17 (0,625–0,708 с) дают небольшой подъём головы. К 1,25–1,50 с наклон шеи и поворот головы уже слишком заметны для буквального переноса."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "b03eaca7ff8939a19bd46b9fe365ffa88b656e50b62b4c18bba461cf1e5209e6",
+      "choice": "retake",
+      "evidence": [
+        "Подтверждён резкий переход Y между кадрами 202 и 203. Средняя разница в области головы 19,23/255 против 0,13/255 на предыдущем переходе.",
+        "У X смещение ближней опоры около 23–25 px на кадре 45 при смещении обода приблизительно на 1 px. Акцент Y на 1,75 с годится для тайминга при меньшей амплитуде в Unreal, а форму для сдержанного движения можно брать только до кадра 17. Начальный профиль уже показывает открытую пасть, поэтому по смене ракурса нельзя доказать изменение её анатомии."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "movementExcerpt": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R3/A/ref.mp4",
+    "sha256": "09fbac3ec4c235c190e32d8e51cbcdf447e726995320cc38233c0976ff80c19b",
+    "onset": 0.5,
+    "accent": 1.75,
+    "end": 1.75,
+    "lastSmallGeometryFrame": 17,
+    "scope": "timing of onset and accent only; author rest and recovery independently"
+  }
+}
