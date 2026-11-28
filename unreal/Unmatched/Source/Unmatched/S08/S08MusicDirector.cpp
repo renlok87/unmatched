@@ -123,6 +123,11 @@ void FS08MusicDirector::Sting(const FString& BankId, int32 StingMs, int64 TMs, T
   Trace(TEXT("sting"), TMs, OutLines, BankId);
 }
 
+void FS08MusicDirector::SidekickDown(const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines) {
+  const FString Motif = TEXT("STG-SIDEKICK-DOWN-") + OwnHeroKey;
+  Sting(S08AudioBank::Find(Motif) ? Motif : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY")), 1500, TMs, OutLines);
+}
+
 void FS08MusicDirector::SetVoActive(bool bActive, int64 TMs) { bVo = bActive; }
 
 void FS08MusicDirector::SetPaused(bool bInPaused, int64 TMs) { bPaused = bInPaused; }

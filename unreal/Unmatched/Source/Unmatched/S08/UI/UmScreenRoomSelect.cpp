@@ -302,7 +302,7 @@ void UUmScreenRoom::SelTileClick(int32 Index) {
 void UUmScreenRoom::SelTileHover(int32 Index, bool bOn) {
   if (bOn) {
     HoverTile = Index;
-    Sound(TEXT("UI-HOVER"));
+    Sound(TEXT("UI-BTN-HOVER"));
   } else if (HoverTile == Index) {
     HoverTile = INDEX_NONE;
   }
@@ -329,7 +329,7 @@ void UUmScreenRoom::SelBoardClick(int32 Index) {
 void UUmScreenRoom::SelBoardHover(int32 Index, bool bOn) {
   if (bOn) {
     HoverBoard = Index;
-    Sound(TEXT("UI-HOVER"));
+    Sound(TEXT("UI-BTN-HOVER"));
   } else if (HoverBoard == Index) {
     HoverBoard = INDEX_NONE;
   }

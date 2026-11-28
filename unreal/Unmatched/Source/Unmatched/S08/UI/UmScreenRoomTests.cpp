@@ -431,9 +431,11 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
   UUmScreenRoom* R = CreateWidget<UUmScreenRoom>(W.World, UUmScreenRoom::StaticClass());
   if (!TestNotNull(TEXT("room"), R)) return false;
   FString Picked, Board;
+  TArray<FName> SoundBanks;
   UUmScreenRoom::FInput In;
   In.OnPick = [&](const FString& Id) { Picked = Id; };
   In.OnBoard = [&](const FString& Id) { Board = Id; };
+  In.OnSound = [&](FName Id) { SoundBanks.Add(Id); };
   R->SetInput(MakeShared<FS09HudPressArbiter>(), MoveTemp(In));
   R->ApplyCanvas(FVector2D(1920.0, 1080.0), false, 1.0f);
   R->PlayShow();
@@ -452,6 +454,12 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
   TestEqual(TEXT("opp niche empty"), FString(R->NicheState(1)), FString(TEXT("empty")));
   TestFalse(TEXT("hero step"), R->IsBoardStep());
   if (UUmSelectTile* T = R->GetTile(2)) TestTrue(TEXT("random tile has no image"), T->GetModel().Image == nullptr);
+  if (UUmSelectTile* T = R->GetTile(1); TestTrue(TEXT("hero tile hover bound"), T && T->OnHover)) {
+    SoundBanks.Reset();
+    T->OnHover(true);
+    T->OnHover(false);
+    TestTrue(TEXT("hero tile enter uses the hover sound once"), SoundBanks == TArray<FName>{FName(TEXT("UI-BTN-HOVER"))});
+  }
   // ---- a tile click picks the hero (the server call)
   if (UUmSelectTile* T = R->GetTile(1); TestNotNull(TEXT("Medusa tile"), T) && T->OnClick) T->OnClick();
   TestEqual(TEXT("tile click sends Medusa"), Picked, FString(TEXT("h-medusa")));
@@ -478,6 +486,12 @@ bool FUmScreensRoomSelectTest::RunTest(const FString& Parameters) {
     TestTrue(TEXT("opp badge 2"), T->GetModel().bBadge && T->GetModel().BadgeDigit == 2);
   }
   TestFalse(TEXT("the lock-in beat: still the hero step right after both picked"), R->IsBoardStep());
+  if (UUmSelectTile* B = R->GetBoardTile(1); TestTrue(TEXT("board tile hover bound"), B && B->OnHover)) {
+    SoundBanks.Reset();
+    B->OnHover(true);
+    B->OnHover(false);
+    TestTrue(TEXT("board tile enter uses the hover sound once"), SoundBanks == TArray<FName>{FName(TEXT("UI-BTN-HOVER"))});
+  }
   // ---- step 2: the host's board tile asks selectBoard (Sarpedon); the room board is marked
   if (UUmSelectTile* B = R->GetBoardTile(1); TestNotNull(TEXT("Sarpedon tile"), B) && B->OnClick) B->OnClick();
   TestEqual(TEXT("board tile sends Sarpedon"), Board, FString(UmLobby::SarpedonId));

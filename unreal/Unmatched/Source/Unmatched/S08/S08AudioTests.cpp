@@ -26,11 +26,12 @@
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioBankTest, "Unmatched.S08.Audio.Bank",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FS08AudioBankTest::RunTest(const FString&) {
-  for (const TCHAR* Id : {TEXT("UI-SELECT"), TEXT("UI-TURN-CHIME"), TEXT("CRD-DRAW"), TEXT("BRD-STEP"),
+  for (const TCHAR* Id : {TEXT("UI-SELECT"), TEXT("UI-BTN-HOVER"), TEXT("UI-TURN-CHIME"), TEXT("CRD-DRAW"), TEXT("BRD-STEP"),
                           TEXT("CMB-HIT-BLADE"), TEXT("CMB-HIT-CLAW"), TEXT("CMB-HIT-ARROW"), TEXT("CMB-HIT-MAGIC"),
                           TEXT("CMB-BLOCK-SHIELD"), TEXT("DTH-ARTHUR"), TEXT("DTH-MEDUSA"), TEXT("FX-PETRIFY"),
                           TEXT("MUS-MENU-L1"), TEXT("MUS-MAP-MARMOREAL-L2"), TEXT("MUS-MAP-SARPEDON-L1"),
                           TEXT("STG-MATCH-START"), TEXT("STG-WIN-ARTHUR"), TEXT("STG-LOSE-MEDUSA"), TEXT("STG-ABORTED"),
+                          TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"),
                           TEXT("AMB-MARMOREAL-BED"), TEXT("AMB-SARPEDON-FALLS"), TEXT("VO-ARTHUR-ATTACK"),
                           TEXT("VO-HARPY-ATTACK-H2")}) {
     const TArray<FString>* V = S08AudioBank::Find(Id);
@@ -137,6 +138,12 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
             FString(TEXT("STG-LOSE-INVISIBLEMAN")));
   TestEqual("fallback sting", N.Result(ES08MatchOutcome::Win, TEXT("ROBIN"), 0, Lines), FString(TEXT("STG-WIN")));
   TestEqual("aborted", N.Result(ES08MatchOutcome::Aborted, TEXT("ARTHUR"), 0, Lines), FString(TEXT("STG-ABORTED")));
+  FS08MusicDirector Sidekicks;
+  Sidekicks.SidekickDown(TEXT("ARTHUR"), 1000, Lines);
+  Sidekicks.SidekickDown(TEXT("DRACULA"), 2000, Lines);
+  Sidekicks.SidekickDown(FString(), 3000, Lines);
+  TestTrue("own motif when present, shared accent otherwise", Sidekicks.TakeStings() == TArray<FString>{
+      TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"), TEXT("STG-SIDEKICK-DOWN-ENEMY")});
   return true;
 }
 

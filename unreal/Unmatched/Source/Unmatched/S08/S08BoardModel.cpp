@@ -642,16 +642,14 @@ bool FS08BoardModel::BuildManeuverPath(const FS08BoardModel& Board,
   const FS08ReachMap Reach = ComputeReachMap(Board, Fighters, FighterId, Allowance);
   int32 Steps = Reach.DistanceTo(FIntPoint(TargetX, TargetY));
   if (Steps == INDEX_NONE) return false;
-  // The former reverse walk, kept as it was: from the target, the FIRST
-  // board neighbour one step closer (Neighbours order) - not the canonical
-  // K choice of BuildCanonicalPath.
+  // Keep the legacy first-neighbour choice, using the same movement links as the reach map.
   TArray<FIntPoint> Reversed;
   FIntPoint Current(TargetX, TargetY);
   while (Steps > 0) {
     Reversed.Add(Current);
     --Steps;
     bool bAdvanced = false;
-    for (const FIntPoint& Prev : Board.Neighbours(Current)) {
+    for (const FIntPoint& Prev : Board.MovementNeighbours(Current, Mover)) {
       if (Reach.DistanceTo(Prev) == Steps) {
         Current = Prev;
         bAdvanced = true;

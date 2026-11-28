@@ -636,11 +636,7 @@ void AS08FlowGameMode::AudioOnDeath(const FString& FighterId, bool bHero, int32 
     // a sidekick: its hero grieves, the killer gloats, the music marks it (own: the hero's motif; enemy: an accent)
     const FString OwnerHero = HeroKeyOfOwner(F->OwnerId);
     if (!OwnerHero.IsEmpty()) DelaySoundVo(TEXT("ALLY-DOWN"), OwnerHero, 1400);
-    const bool bOwnSide = F->OwnerId == ViewerIdNow();
-    Music.Sting(bOwnSide && !AudioOwnHeroKey.IsEmpty()
-                    ? FString::Printf(TEXT("STG-SIDEKICK-DOWN-%s"), *AudioOwnHeroKey)
-                    : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY")),
-                1500, NowMs(), Lines);
+    Music.SidekickDown(F->OwnerId == ViewerIdNow() ? AudioOwnHeroKey : FString(), NowMs(), Lines);
     if (CombatStage.IsActive() && CombatStage.GetInput().TargetId == FighterId) {
       int32 KillerHarpy = 1;
       const FString Killer = AudioKeyOf(CombatStage.GetInput().AttackerId, &KillerHarpy);

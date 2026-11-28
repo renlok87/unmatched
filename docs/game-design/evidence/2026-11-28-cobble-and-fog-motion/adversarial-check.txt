@@ -1,0 +1,54 @@
+[baseline Marmoreal]
+ROOM review-baseline-dracula-invisible QK6QZL
+FINAL code=QK6QZL status=FINISHED game=cmx0d9ee500lnl44mi98kch7k turn=8 seq=49 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Dracula 0
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 0
+FINAL FIGHTER The Sisters 3 0
+FINAL FIGHTER Invisible Man 5
+2026.11.28-12.08.23 AUDIO-SCREEN unknown bank=UI-HOVER
+2026.11.28-12.08.36 AUDIO-SCREEN unknown bank=UI-HOVER
+2026.11.28-12.09.06 SFX bank=STG-SIDEKICK-DOWN-DRACULA tag=sting class=Music t=73229 sound=missing gain=0.60
+2026.11.28-12.09.24 SFX bank=STG-SIDEKICK-DOWN-DRACULA tag=sting class=Music t=91451 sound=missing gain=0.60
+2026.11.28-12.11.12 SFX bank=STG-SIDEKICK-DOWN-DRACULA tag=sting class=Music t=198641 sound=missing gain=0.60
+
+[baseline quick move test]
+[2026.11.28-12.12.17:477][290]LogAutomationController: Error: Test Completed. Result={Fail} Name={FogPath} Path={Unmatched.S08.BoardGraph.FogPath}
+[2026.11.28-12.12.17:477][290]LogAutomationController: Error: Expected 'quick move can send the reachable fog link' to be true. [C:\Users\ren\WebstormProjects\unmached\unmached\unreal\Unmatched\Source\Unmatched\S08\S08BoardGraphTests.cpp(666)]
+
+[fixed Sarpedon]
+ROOM review-fixed-invisible-dracula LPRYFG
+TAKEN_HERO ignored
+FOG negative checks: opponent input and occupied cell left state unchanged
+REJOIN same room, token and pending selection at 2
+FOG jump S20 S19 S29 ordinary distance 3 applied seq 6
+FOG quick move S29 S19 applied seq 8
+FINAL code=LPRYFG status=FINISHED game=cmx0dggiw00q8l44m8k88i1k3 turn=20 seq=123 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Invisible Man 0
+FINAL FIGHTER Dracula 3
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 0
+FINAL FIGHTER The Sisters 3 0
+2026.11.28-12.13.52 SFX bank=UI-BTN-HOVER tag=screen class=UI t=33486 sound=SW_UI_BTN_HOVER_02 gain=0.80
+2026.11.28-12.14.09 SFX bank=UI-BTN-HOVER tag=screen class=UI t=50420 sound=SW_UI_BTN_HOVER_01 gain=0.80
+2026.11.28-12.15.27 SFX bank=STG-SIDEKICK-DOWN-ENEMY tag=sting class=Music t=110493 sound=SW_STG_SIDEKICK_DOWN_ENEMY gain=0.60
+2026.11.28-12.15.42 SFX bank=STG-SIDEKICK-DOWN-ENEMY tag=sting class=Music t=125868 sound=SW_STG_SIDEKICK_DOWN_ENEMY gain=0.60
+2026.11.28-12.19.17 SFX bank=STG-SIDEKICK-DOWN-ENEMY tag=sting class=Music t=340467 sound=SW_STG_SIDEKICK_DOWN_ENEMY gain=0.60
+2026.11.28-12.14.58 BOOT resume shown game=cmx0dggiw00q8l44m8k88i1k3 mode=ONE_V_ONE players=2 board=c7fa64a26c29a0835f2383e63
+2026.11.28-12.15.03 FOG tokens=1 cells=S19
+2026.11.28-12.15.10 FOG tokens=2 cells=S19,S29
+2026.11.28-12.15.12 FOG tokens=3 cells=S18,S19,S29
+2026.11.28-12.15.17 MANEUVER done seq=6 (apply) fighters=5 boost=no
+2026.11.28-12.15.20 MANEUVER done seq=8 (apply) fighters=5 boost=no
+2026.11.28-12.16.16 FOG tokens=3 cells=S08,S18,S29
+2026.11.28-12.16.45 FOG tokens=3 cells=S08,S18,S23
+2026.11.28-12.16.46 FOG tokens=3 cells=S01,S08,S23
+2026.11.28-12.21.02 CUE sound id=CUE-016 point=result subject=- seq=123 t=365938 event_t=365938 dt=0 class=Music sound=SW_STG_LOSE_INVISIBLEMAN gain=0.60 result=played bank=STG-LOSE-INVISIBLEMAN
+2026.11.28-12.21.02 CUE sound id=CUE-016 point=result subject=- seq=123 t=445759 event_t=445759 dt=0 class=Music sound=SW_STG_WIN_DRACULA gain=0.60 result=played bank=STG-WIN-DRACULA
+
+[automated tests]
+[2026.11.28-12.13.20:299][298]LogAutomationCommandLine: Display: Found 35 automation tests based on 'Unmatched.S08.Audio+Unmatched.S08.BoardGraph+Unmatched.S08.Hud.Screens.Room+Unmatched.S08.HeroesV2'
+[2026.11.28-12.13.20:709][322]LogAutomationController: Display: Test Completed. Result={Success} Name={FogPath} Path={Unmatched.S08.BoardGraph.FogPath}
+[2026.11.28-12.13.31:612][396]LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****
+Test Suites: 3 passed, 3 total
+Tests:       39 passed, 39 total
