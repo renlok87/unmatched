@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T16:06:07+05:00",
+  "updatedAt": "2026-11-28T16:12:07+05:00",
   "pilotOrder": [
     "TheJabberwock",
     "Wolf"
@@ -10,13 +10,17 @@
     "TheJabberwock",
     "Wolf"
   ],
-  "verifiedVariants": 11,
-  "verifiedPairs": 5,
-  "lastCompletePair": "TheJabberwock-H2-Idle-R3",
-  "nextVariant": "TheJabberwock-H2-LungeAttack-R2-B",
+  "verifiedVariants": 14,
+  "verifiedPairs": 6,
+  "lastCompletePair": "TheJabberwock-H2-LungeAttack-R2",
+  "nextVariant": "TheJabberwock-H2-HitReact-B",
   "blockers": [
     {
-      "id": "TheJabberwock-H2-LungeAttack-R2-B",
+      "id": "TheJabberwock-H2-HitReact-B",
+      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    },
+    {
+      "id": "Wolf-H2-Idle-R2-A",
       "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
     }
   ],
@@ -72,9 +76,10 @@
     },
     {
       "id": "TheJabberwock-H2-LungeAttack-R2-B",
-      "status": "blocked",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/B/run.json",
-      "client": "Google Chrome"
+      "client": "Google Chrome",
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/B/ref.mp4"
     },
     {
       "id": "TheJabberwock-H2-Idle-R3-A",
@@ -92,14 +97,16 @@
     },
     {
       "id": "TheJabberwock-H2-HitReact-A",
-      "status": "submitted",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/A/run.json",
-      "client": "Google Chrome"
+      "client": "Google Chrome",
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/A/ref.mp4"
     },
     {
       "id": "TheJabberwock-H2-HitReact-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/B/run.json",
+      "client": "Google Chrome"
     },
     {
       "id": "TheJabberwock-H2-DeathSettle-A",
@@ -127,15 +134,16 @@
     },
     {
       "id": "Wolf-H2-Idle-R2-A",
-      "status": "submitted",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/A/run.json",
       "client": "Google Chrome"
     },
     {
       "id": "Wolf-H2-Idle-R2-B",
-      "status": "submitted",
+      "status": "verified",
       "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/B/run.json",
-      "client": "Google Chrome"
+      "client": "Google Chrome",
+      "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/B/ref.mp4"
     },
     {
       "id": "Wolf-H2-LungeAttack-A",

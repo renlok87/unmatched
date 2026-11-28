@@ -1,0 +1,63 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-LungeAttack-R2",
+  "packetId": "d41f4b2df6a0d5bcda751a39f11183518f38b226ce3da17b8f5dc3a26136af35",
+  "packet": {
+    "packetId": "d41f4b2df6a0d5bcda751a39f11183518f38b226ce3da17b8f5dc3a26136af35",
+    "clipId": "TheJabberwock-H2-LungeAttack-R2",
+    "variantMapSha256": "f88997d1eb965614df2ce00f17a3d96e5b5281e60930e6d2b70a44c015c7277e",
+    "payloadSha256": {
+      "X.mp4": "02fac002202273dc92667d7ed12d02fff3685200b4fd0dc255e85af46541e1fd",
+      "Y.mp4": "c7dc7cd8141d5c3f9c4776842959eb16f878927ecf702ffc2b21eb7886bb4c8b",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "94b40d74495af1c9dbb49c5cad3aec29cd6252c393dde430f62bfa45a5134c73",
+      "Y-frames.jpg": "2f8927f1cbecca01f9ef192c42f46b73104fe98e7116ee348b04d8b6e9b86275",
+      "brief.md": "f1d97a7860e52748fb1f6d9be4b87b69e48bd1c322b069ef866ac0da2c440553"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "d41f4b2df6a0d5bcda751a39f11183518f38b226ce3da17b8f5dc3a26136af35",
+      "choice": "retake",
+      "evidence": [
+        "В X повторный вынос лапы на 8,67–9,17 с, в Y — на 9,00–9,50 с. В X плечо и шея ведут ударную лапу вперёд и вниз к отметке 3,17 с, другая лапа остается ближе к груди.",
+        "Опоры X устойчивее. У Y на 2,50 с ближние пальцы смещаются относительно диска, а обе передние лапы выдвигаются почти одновременно."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "d41f4b2df6a0d5bcda751a39f11183518f38b226ce3da17b8f5dc3a26136af35",
+      "choice": "retake",
+      "evidence": [
+        "В обоих роликах после 8,6 с есть второе движение. У Y акцент на выносе дальней лапы приходится на 3,00–3,08 с, второе движение и приближение к покою видны раздельно.",
+        "Первоначально предпочтён более компактный силуэт Y. У X заметны сильный запрокид головы и раскрытие пасти при подготовке."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "d41f4b2df6a0d5bcda751a39f11183518f38b226ce3da17b8f5dc3a26136af35",
+      "choice": "retake",
+      "evidence": [
+        "Наложение на декодированный нулевой кадр подтверждает смещение задних пальцев Y на 2,42 и 3,25 с. Силуэт Y на 4,17 с ещё расходится с первым. В X видимые опоры на 3,25 с практически совпадают, а на 4,17 с возвращается почти исходный силуэт.",
+        "Для H2 согласован первый удар X. Основная подготовка 2,67–2,83 с, удар 3,125–3,167 с, возврат к 4,167 с. От Y полезна сдержанная форма головы. Лапу и корпус берём из X, амплитуду раскрытия челюсти не переносим."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "movementExcerpt": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/A/ref.mp4",
+    "sha256": "2b2033b545cceeb196ba03f85c69555c9e814a9f8b907ff4ef05812d9bc29309",
+    "onset": 2.375,
+    "accent": 3.167,
+    "end": 4.167,
+    "scope": "first lunge concept with planted hind paws, independent neutral closure, one strike and reduced jaw motion"
+  }
+}
