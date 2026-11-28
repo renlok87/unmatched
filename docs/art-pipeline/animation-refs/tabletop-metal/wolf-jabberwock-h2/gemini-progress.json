@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-29T00:28:34+05:00",
+  "updatedAt": "2026-11-29T00:33:11+05:00",
   "pilotOrder": [
     "TheJabberwock",
     "Wolf"
@@ -14,12 +14,18 @@
   "verifiedPairs": 6,
   "lastCompletePair": "TheJabberwock-H2-LungeAttack-R2",
   "nextVariant": "TheJabberwock-H2-HitReact-B",
-  "nextGenerationVariant": "TheJabberwock-H2-DeathSettle-A",
+  "nextGenerationVariant": "TheJabberwock-H2-DeathSettle-B",
   "awaitingDownload": [
     "TheJabberwock-H2-HitReact-B",
+    "TheJabberwock-H2-DeathSettle-A",
     "Wolf-H2-Idle-R2-A"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "TheJabberwock-H2-DeathSettle-B",
+      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
+    }
+  ],
   "attempts": [
     {
       "id": "TheJabberwock-H2-Idle-A",
@@ -110,12 +116,15 @@
       "id": "TheJabberwock-H2-DeathSettle-A",
       "status": "submitted",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/A/run.json",
-      "client": "Gemini desktop app"
+      "client": "Gemini desktop app",
+      "generationReadyAt": "2026-11-29T00:31:17+05:00",
+      "conversationUrl": "https://gemini.google.com/u/1/app/e57a55eb5240c38a"
     },
     {
       "id": "TheJabberwock-H2-DeathSettle-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/B/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "TheJabberwock-H2-Idle-R4-A",
