@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "result": "review",
+  "scope": "Diagnostic skin motions on final seam-repaired assets",
+  "boardCellRadiusLimitUU": 33.6,
+  "radiusToleranceUU": 0.0001,
+  "heldContactDriftLimitUU": 0.001,
+  "additionalDeckDepthLimitUU": 0.001,
+  "blenderVersion": "5.2.2 LTS",
+  "kakodaemonPoseReference": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/rig-probe.json",
+  "figures": [
+    {
+      "key": "Kakodaemon",
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-seam-repair/export/SK_Kakodaemon_TabletopMetal.fbx",
+        "sha256": "c099d133cf26084488e9a00ce9c5d351b4251562d1c7d4a9ce6a7b71de8e7afe"
+      },
+      "base": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/SM_Kakodaemon_TabletopMetal_Base.fbx",
+        "sha256": "df2729809e26547fbde1339b54b77955aa2bc7076ff85b5840e75664665d1e51"
+      },
+      "scale": 1.6,
+      "bodyVertices": 21984,
+      "baseVertices": 256,
+      "contactVertices": {
+        "root": 243
+      },
+      "sampleCount": 119,
+      "baseRadiusUU": 33.60000045884473,
+      "maximumRadiusUU": 33.60000045884473,
+      "maximumHeldContactDriftUU": 0.0,
+      "restDeckClearanceUU": -0.0009200532039997712,
+      "minimumDeckClearanceUU": -0.0009200532039997712,
+      "transitions": [
+        {
+          "start": "rest",
+          "end": "open-right",
+          "samples": 17,
+          "maximumBodyRadiusUU": 25.75370125825383,
+          "peakFraction": 1.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "open-right",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 25.75370125825383,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "rest",
+          "end": "open-left",
+          "samples": 17,
+          "maximumBodyRadiusUU": 25.657900236909683,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "open-left",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 25.657900236909683,
+          "peakFraction": 1.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "rest",
+          "end": "lean",
+          "samples": 17,
+          "maximumBodyRadiusUU": 25.657900236909683,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "lean",
+          "end": "low-hold",
+          "samples": 17,
+          "maximumBodyRadiusUU": 28.946689201888326,
+          "peakFraction": 1.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "low-hold",
+          "end": "return-rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 28.946689201888326,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "root": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.0009200532039997712,
+          "additionalDeckPenetrationUU": 0.0
+        }
+      ],
+      "gates": {
+        "envelope": true,
+        "heldContacts": true,
+        "noAdditionalDeckPenetration": true
+      }
+    },
+    {
+      "key": "TheJackalope",
+      "body": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
+        "sha256": "6fbd7de74e340d8c95201e7d50ab267b6af3a9cc7320fd115c685fb421c7b443"
+      },
+      "base": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx",
+        "sha256": "fe2c651360c4bf7256c8f3300caebb03438754a61c32ebbfcfe9e5bbd16ad85b"
+      },
+      "scale": 1.6,
+      "bodyVertices": 21955,
+      "baseVertices": 256,
+      "contactVertices": {
+        "fore_paw.L": 112,
+        "fore_paw.R": 107,
+        "hind_paw.L": 154,
+        "hind_paw.R": 151
+      },
+      "sampleCount": 306,
+      "baseRadiusUU": 33.60000045884473,
+      "maximumRadiusUU": 33.60000045884473,
+      "maximumHeldContactDriftUU": 0.0,
+      "restDeckClearanceUU": -0.015612709617029452,
+      "minimumDeckClearanceUU": -1.6768227018618704,
+      "transitions": [
+        {
+          "start": "rest",
+          "end": "fore_upper.L +6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.7292023030355512,
+          "minimumDeckClearanceUU": -0.015612709617029452,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "fore_upper.L +6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.7292023030355512,
+          "minimumDeckClearanceUU": -0.015612709617029452,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "rest",
+          "end": "fore_upper.L -6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.72920034720656,
+          "minimumDeckClearanceUU": -0.976538529618739,
+          "additionalDeckPenetrationUU": 0.9609258200017096
+        },
+        {
+          "start": "fore_upper.L -6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.72920034720656,
+          "minimumDeckClearanceUU": -0.976538529618739,
+          "additionalDeckPenetrationUU": 0.9609258200017096
+        },
+        {
+          "start": "rest",
+          "end": "fore_upper.R +6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.5694714166382744,
+          "minimumDeckClearanceUU": -0.28917255983186435,
+          "additionalDeckPenetrationUU": 0.2735598502148349
+        },
+        {
+          "start": "fore_upper.R +6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.5694714166382744,
+          "minimumDeckClearanceUU": -0.28917255983186435,
+          "additionalDeckPenetrationUU": 0.2735598502148349
+        },
+        {
+          "start": "rest",
+          "end": "fore_upper.R -6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.5694706816167316,
+          "minimumDeckClearanceUU": -0.396564579955993,
+          "additionalDeckPenetrationUU": 0.38095187033896355
+        },
+        {
+          "start": "fore_upper.R -6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 1.5694706816167316,
+          "minimumDeckClearanceUU": -0.396564579955993,
+          "additionalDeckPenetrationUU": 0.38095187033896355
+        },
+        {
+          "start": "rest",
+          "end": "hind_upper.L +6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 2.464737214798182,
+          "minimumDeckClearanceUU": -0.9869503129024673,
+          "additionalDeckPenetrationUU": 0.9713376032854378
+        },
+        {
+          "start": "hind_upper.L +6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 2.464737214798182,
+          "minimumDeckClearanceUU": -0.9869503129024673,
+          "additionalDeckPenetrationUU": 0.9713376032854378
+        },
+        {
+          "start": "rest",
+          "end": "hind_upper.L -6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 2.4647345819462956,
+          "minimumDeckClearanceUU": -0.164741440667693,
+          "additionalDeckPenetrationUU": 0.14912873105066354
+        },
+        {
+          "start": "hind_upper.L -6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 2.4647345819462956,
+          "minimumDeckClearanceUU": -0.164741440667693,
+          "additionalDeckPenetrationUU": 0.14912873105066354
+        },
+        {
+          "start": "rest",
+          "end": "hind_upper.R +6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0
+          },
+          "activeContactEndMotionUU": 2.400345258746862,
+          "minimumDeckClearanceUU": -0.12921675484291625,
+          "additionalDeckPenetrationUU": 0.1136040452258868
+        },
+        {
+          "start": "hind_upper.R +6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0
+          },
+          "activeContactEndMotionUU": 2.400345258746862,
+          "minimumDeckClearanceUU": -0.12921675484291625,
+          "additionalDeckPenetrationUU": 0.1136040452258868
+        },
+        {
+          "start": "rest",
+          "end": "hind_upper.R -6° Z",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0
+          },
+          "activeContactEndMotionUU": 2.4003487078572774,
+          "minimumDeckClearanceUU": -1.6768227018618704,
+          "additionalDeckPenetrationUU": 1.661209992244841
+        },
+        {
+          "start": "hind_upper.R -6° Z",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0
+          },
+          "activeContactEndMotionUU": 2.4003487078572774,
+          "minimumDeckClearanceUU": -1.6768227018618704,
+          "additionalDeckPenetrationUU": 1.661209992244841
+        },
+        {
+          "start": "rest",
+          "end": "tail",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.015612709617029452,
+          "additionalDeckPenetrationUU": 0.0
+        },
+        {
+          "start": "tail",
+          "end": "rest",
+          "samples": 17,
+          "maximumBodyRadiusUU": 26.580990048861537,
+          "peakFraction": 0.0,
+          "worstHeldContactDriftUU": {
+            "fore_paw.L": 0.0,
+            "fore_paw.R": 0.0,
+            "hind_paw.L": 0.0,
+            "hind_paw.R": 0.0
+          },
+          "activeContactEndMotionUU": 0,
+          "minimumDeckClearanceUU": -0.015612709617029452,
+          "additionalDeckPenetrationUU": 0.0
+        }
+      ],
+      "gates": {
+        "envelope": true,
+        "heldContacts": true,
+        "noAdditionalDeckPenetration": false
+      }
+    }
+  ]
+}
