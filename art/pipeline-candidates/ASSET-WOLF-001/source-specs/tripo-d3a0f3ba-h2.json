@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-d3a0f3ba-h2",
+  "asset_id": "ASSET-WOLF-001",
+  "service": "tripo-studio",
+  "task_id": "d3a0f3ba-8de7-483b-83be-1376571c3897",
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/d3a0f3ba-8de7-483b-83be-1376571c3897",
+  "parent_task_id": null,
+  "date": "2026-11-28",
+  "iteration": "H2 geometry from the two-review accepted 1c triplet of the repaired Wolf",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "bytes": 1590385,
+        "path": "art/imagegen/concept-wolf-codex-r4/wolf-front.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "ee31b2861f129ea3fa7c65173ed3ea03163aa74a78aa25fcb949e6aa05962a20"
+      },
+      "left": {
+        "bytes": 1789314,
+        "path": "art/imagegen/concept-wolf-codex-r4/wolf-side.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "b7ae8204b4cfc7d66af93774d6b4ca1492ba45d889f46f6e1bff6ad7159e4233"
+      },
+      "right": null,
+      "back": {
+        "bytes": 1621117,
+        "path": "art/imagegen/concept-wolf-codex-r4/wolf-back.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "83bb765e17c0749f68bdf8f50ce1437b2025c121bf38e1b220474d86d80c5af3"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/generation-request/generation-requests/0915b70b5bde94d4.json",
+    "slot_note": "FRONT = front, LEFT = left profile, BACK = rear. RIGHT left empty.",
+    "settings": {
+      "mode": "HD Model",
+      "input": "Multi-view",
+      "model": "H3.1 – Refined & Reliable",
+      "parts": "Balanced",
+      "privacy": "Private",
+      "ultra_mesh_quality": true,
+      "topology": "Triangle",
+      "texture": false,
+      "texture_8k": false
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model / Multi-view",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 18955,
+        "balance_after": 18895,
+        "unit": "studio-credits"
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/source/wolf-h2-tripo-d3a0f3ba-parts20.glb",
+      "expected_sha256": "4d1a0c64e450e1bbdd4272e66a55b198920d19e0ab8dd0a13471637cc77bea39",
+      "expected_bytes": 45184324,
+      "produced_by": "generate",
+      "origin": "Tripo Studio geometry-only multipart GLB export",
+      "in_git": false
+    }
+  ]
+}
