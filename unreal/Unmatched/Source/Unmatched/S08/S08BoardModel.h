@@ -177,6 +177,7 @@ public:
   int32 Width = 0;
   int32 Height = 0;
   TArray<FS08Cell> Cells; // flat, index = Y * Width + X (Unknown when absent)
+  TSet<FIntPoint> FogCells;
 
   /** ENV-MAPS: true iff any cell carried a `links` array (set by Decode /
    *  RebuildTopology). Never set it by hand - call RebuildTopology. */
@@ -213,6 +214,7 @@ public:
    *    order (+X, -X, +Y, -Y) - every grid BFS keeps its old result.
    *  Terrain and fighters are NOT checked here. */
   TArray<FIntPoint> Neighbours(const FIntPoint& Cell) const;
+  TArray<FIntPoint> MovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const;
   /** Topology: linked; grid: manhattan 1 (no bounds check, the old attack
    *  rule). A cell is never adjacent to itself. */
   bool IsAdjacent(const FIntPoint& A, const FIntPoint& B) const;

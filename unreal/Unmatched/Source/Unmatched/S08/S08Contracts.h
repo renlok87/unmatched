@@ -158,6 +158,11 @@ struct UNMATCHED_API FS08PendingEffect {
     return Type == TEXT("DECK_TOP_PICK") || Type == TEXT("REVEALED_CARD_CHOICE");
   }
   bool bOptional = false; // true ONLY when the server sends optional:true ("You may …")
+  bool bDiscardForValue = false;
+  bool bHasAllowedCells = false;
+  TArray<FIntPoint> AllowedCells;
+  TArray<FString> SelectableCardIds;
+  FString CardChoice;
   // MOVE distance / DISCARD_CARDS exact count / DECK_TOP_PICK pick count
   int32 Value = 0;
   bool bHasValue = false;

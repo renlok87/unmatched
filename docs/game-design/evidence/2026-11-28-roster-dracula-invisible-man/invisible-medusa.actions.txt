@@ -1,0 +1,270 @@
+ROOM roster-fog-invisible-medusa RCZKQ5
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Invisible Man', True], ['Medusa', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15)]
+CHOICE 1 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero optional=False options=[]
+FOG_CHOICE setup M21
+RCZKQ5 seq=1 turn=1 seat=0 CHOOSE_SPACE
+CHOICE 2 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero:2 optional=False options=[]
+FOG_CHOICE setup M08
+RCZKQ5 seq=2 turn=1 seat=0 CHOOSE_SPACE
+CHOICE 3 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero:2:3 optional=False options=[]
+FOG_CHOICE setup M20
+RCZKQ5 seq=3 turn=1 seat=0 CHOOSE_SPACE
+RCZKQ5 seq=4 turn=1 seat=0 Invisible Man: scheme Step Lightly
+CHOICE 5 seat=1 kind=CHOOSE_SPACE id=cmq7d7azy00mbwi74d1z8sd0p-fullText-2-p0 optional=False options=[]
+FOG_CHOICE source M21
+RCZKQ5 seq=5 turn=1 seat=1 CHOOSE_SPACE
+CHOICE 6 seat=1 kind=CHOOSE_SPACE id=cmq7d7azy00mbwi74d1z8sd0p-fullText-2-p0:6 optional=False options=[]
+FOG_CHOICE destination M13
+RCZKQ5 seq=6 turn=1 seat=1 CHOOSE_SPACE
+RCZKQ5 seq=7 turn=1 seat=0 begin maneuver
+RCZKQ5 seq=8 turn=1 seat=0 Invisible Man moves to M21
+RCZKQ5 seq=9 turn=2 seat=1 Medusa: scheme A Momentary Glance
+CHOICE 10 seat=1 kind=TARGET_FIGHTER id=cmq7d7b4200rcwi74qgawzf62-fullText-0-p0 optional=None options=[]
+RCZKQ5 seq=10 turn=2 seat=1 TARGET_FIGHTER
+RCZKQ5 seq=11 turn=2 seat=1 begin maneuver
+RCZKQ5 seq=12 turn=2 seat=1 Harpies moves to M25
+RCZKQ5 seq=13 turn=3 seat=0 Invisible Man: Surprise Attack vs Harpies
+DEFENSE WINDOW 14 Surprise Attack 5 Harpies
+RCZKQ5 seq=14 turn=3 seat=1 Harpies defends with Feint
+COMBAT 16 5 2 3 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Invisible Man', 15), ('Medusa', 14), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=16 turn=3 seat=0 begin maneuver
+RCZKQ5 seq=17 turn=3 seat=0 Invisible Man moves to M26
+CHOICE 18 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+RCZKQ5 seq=18 turn=4 seat=1 TARGET_FIGHTER
+RCZKQ5 seq=19 turn=4 seat=1 Medusa: Second Shot vs Invisible Man
+DEFENSE WINDOW 20 Second Shot 3 Invisible Man
+RCZKQ5 seq=20 turn=4 seat=0 Invisible Man defends with Impossible to See
+CHOICE 22 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-21 optional=True options=[]
+RCZKQ5 seq=22 turn=4 seat=1 BOOST_CHOICE
+COMBAT 23 0 2 0 False [('SET_OPPONENT_CARD_VALUE', 0, 'APPLIED', 'Impossible to See'), ('BOOST', None, 'CHOICE', 'Second Shot')] [('Invisible Man', 14), ('Medusa', 14), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=23 turn=4 seat=1 Medusa: Gaze of Stone vs Invisible Man
+RCZKQ5 seq=23 turn=4 seat=1 Medusa: Gaze of Stone vs Invisible Man
+DEFENSE WINDOW 24 Gaze of Stone 2 Invisible Man
+RCZKQ5 seq=24 turn=4 seat=0 Invisible Man defends with Into Thin Air
+CHOICE 26 seat=0 kind=MOVE id=cmq7d7azr00m1wi74vjkmvl3y-after-0-p0 optional=True options=[]
+RCZKQ5 seq=26 turn=4 seat=0 MOVE
+CHOICE 27 seat=1 kind=CHOOSE_SPACE id=cmq7d7azr00m1wi74vjkmvl3y-after-1-p0 optional=False options=[]
+FOG_CHOICE source M08
+RCZKQ5 seq=27 turn=4 seat=1 CHOOSE_SPACE
+CHOICE 28 seat=1 kind=CHOOSE_SPACE id=cmq7d7azr00m1wi74vjkmvl3y-after-1-p0:28 optional=False options=[]
+FOG_CHOICE destination M01
+RCZKQ5 seq=28 turn=4 seat=1 CHOOSE_SPACE
+COMBAT 29 2 4 0 False [('MOVE', None, 'CHOICE', 'Into Thin Air'), ('MOVE_FOG', None, 'CHOICE', 'Into Thin Air')] [('Invisible Man', 14), ('Medusa', 14), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=29 turn=5 seat=0 Invisible Man: Slip Away vs Medusa
+RCZKQ5 seq=29 turn=5 seat=0 Invisible Man: Slip Away vs Medusa
+DEFENSE WINDOW 30 Slip Away 3 Medusa
+RCZKQ5 seq=30 turn=5 seat=1 no defense
+CHOICE 31 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0 optional=False options=[]
+FOG_CHOICE source M20
+RCZKQ5 seq=31 turn=5 seat=0 CHOOSE_SPACE
+CHOICE 32 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0:32 optional=False options=[]
+FOG_CHOICE destination M02
+RCZKQ5 seq=32 turn=5 seat=0 CHOOSE_SPACE
+COMBAT 33 3 0 3 False [('MOVE_FOG', None, 'CHOICE', 'Slip Away')] [('Invisible Man', 14), ('Medusa', 11), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=33 turn=5 seat=0 Invisible Man: scheme Reign of Terror
+CHOICE 34 seat=0 kind=TARGET_FIGHTER id=cmq7d7b0600mpwi745a9llul2-fullText-0-s33-p0 optional=None options=[]
+RCZKQ5 seq=34 turn=5 seat=0 TARGET_FIGHTER
+RCZKQ5 seq=35 turn=6 seat=1 begin maneuver
+RCZKQ5 seq=36 turn=6 seat=1 Harpies moves to M09
+RCZKQ5 seq=37 turn=6 seat=1 begin maneuver
+RCZKQ5 seq=38 turn=6 seat=1 Harpies moves to M01
+RCZKQ5 seq=39 turn=7 seat=0 begin maneuver
+RCZKQ5 seq=40 turn=7 seat=0 Invisible Man moves to M04
+RCZKQ5 seq=41 turn=7 seat=0 begin maneuver
+RCZKQ5 seq=42 turn=7 seat=0 Invisible Man moves to M02
+RCZKQ5 seq=43 turn=8 seat=1 Harpies: Snipe vs Invisible Man
+DEFENSE WINDOW 44 Snipe 3 Invisible Man
+RCZKQ5 seq=44 turn=8 seat=0 Invisible Man defends with Coded Notes
+CHOICE 46 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b0000mfwi74u9a7wyam-after-1-p0 optional=None options=[]
+REVEALED ['Dreaming of Revenge', 'Dreaming of Revenge', 'Lurking', 'Covert Preparation', 'Slip Away']
+RCZKQ5 seq=46 turn=8 seat=0 REVEALED_CARD_CHOICE
+COMBAT 47 3 4 0 False [('DRAW_CARD', 3, 'APPLIED', 'Coded Notes'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Coded Notes'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=47 turn=8 seat=1 Harpies: Snipe vs Invisible Man
+RCZKQ5 seq=47 turn=8 seat=1 Harpies: Snipe vs Invisible Man
+DEFENSE WINDOW 48 Snipe 3 Invisible Man
+RCZKQ5 seq=48 turn=8 seat=0 Invisible Man defends with Lurking
+CHOICE 50 seat=0 kind=CHOOSE_ONE id=cmq7d7b0400mlwi74er40gtkl-after-1-p0 optional=None options=[{'index': 0, 'label': 'move Invisible Man to a space with a fog token'}, {'index': 1, 'label': 'move 1 fog token up to 3 spaces'}]
+OPTIONS_PICK 50 0 move Invisible Man to a space with a fog token
+RCZKQ5 seq=50 turn=8 seat=0 CHOOSE_ONE
+CHOICE 51 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0400mlwi74er40gtkl-after-1-opt0-0-p1 optional=False options=[]
+FOG_CHOICE teleport M13
+RCZKQ5 seq=51 turn=8 seat=0 CHOOSE_SPACE
+COMBAT 52 3 3 0 False [('DRAW_CARD', 1, 'APPLIED', 'Lurking'), ('CHOOSE_ONE', None, 'CHOICE', 'Lurking'), ('PLACE_ON_FOG', None, 'CHOICE', 'Lurking'), ('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 0), ('Harpies', 1), ('Harpies', 1)]
+RCZKQ5 seq=52 turn=9 seat=0 begin maneuver
+RCZKQ5 seq=53 turn=9 seat=0 Invisible Man moves to M07
+RCZKQ5 seq=54 turn=9 seat=0 Invisible Man: Slip Away vs Harpies
+DEFENSE WINDOW 55 Slip Away 3 Harpies
+RCZKQ5 seq=55 turn=9 seat=1 no defense
+FOG_CHOICE source M13
+RCZKQ5 seq=56 turn=9 seat=0 CHOOSE_SPACE
+CHOICE 57 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0:57 optional=False options=[]
+FOG_CHOICE destination M03
+RCZKQ5 seq=57 turn=9 seat=0 CHOOSE_SPACE
+COMBAT 58 3 0 3 False [('MOVE_FOG', None, 'CHOICE', 'Slip Away')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+RCZKQ5 seq=58 turn=10 seat=1 Medusa: scheme Winged Frenzy
+RCZKQ5 seq=58 turn=10 seat=1 Medusa: scheme Winged Frenzy
+CHOICE 59 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p0 optional=None options=[]
+RCZKQ5 seq=59 turn=10 seat=1 MOVE
+CHOICE 60 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p1 optional=None options=[]
+RCZKQ5 seq=60 turn=10 seat=1 MOVE
+CHOICE 61 seat=1 kind=PLACE id=cmq7d7b4300rewi741e13yzrw-fullText-1-p2 optional=True options=[]
+RCZKQ5 seq=61 turn=10 seat=1 PLACE
+RCZKQ5 seq=61 turn=10 seat=1 PLACE
+RCZKQ5 seq=61 turn=10 seat=1 PLACE
+COMBAT 58 3 0 3 False [('MOVE_FOG', None, 'CHOICE', 'Slip Away')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 0), ('Harpies', 0), ('Harpies', 1)]
+CHOICE 61 seat=1 kind=PLACE id=cmq7d7b4300rewi741e13yzrw-fullText-1-p2 optional=True options=[]
+RCZKQ5 seq=61 turn=10 seat=1 PLACE
+RCZKQ5 seq=62 turn=10 seat=1 Medusa: scheme Winged Frenzy
+CHOICE 63 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p0 optional=None options=[]
+RCZKQ5 seq=63 turn=10 seat=1 MOVE
+CHOICE 64 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p1 optional=None options=[]
+RCZKQ5 seq=64 turn=10 seat=1 MOVE
+CHOICE 65 seat=1 kind=MOVE id=cmq7d7b4300rewi741e13yzrw-fullText-0-p2 optional=None options=[]
+RCZKQ5 seq=65 turn=10 seat=1 MOVE
+CHOICE 66 seat=1 kind=PLACE id=cmq7d7b4300rewi741e13yzrw-fullText-1-p3 optional=True options=[]
+RCZKQ5 seq=66 turn=10 seat=1 PLACE
+RCZKQ5 seq=67 turn=11 seat=0 Invisible Man: Dreaming of Revenge vs Harpies
+DEFENSE WINDOW 68 Dreaming of Revenge 3 Harpies
+RCZKQ5 seq=68 turn=11 seat=1 no defense
+COMBAT 69 3 0 3 False [('DAMAGE', None, 'NO_TARGETS', 'Dreaming of Revenge')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+RCZKQ5 seq=69 turn=11 seat=0 begin maneuver
+RCZKQ5 seq=70 turn=11 seat=0 Invisible Man moves to M05
+RCZKQ5 seq=71 turn=12 seat=1 begin maneuver
+RCZKQ5 seq=72 turn=12 seat=1 Harpies moves to M06
+RCZKQ5 seq=73 turn=12 seat=1 Harpies: Snipe vs Invisible Man
+DEFENSE WINDOW 74 Snipe 3 Invisible Man
+RCZKQ5 seq=74 turn=12 seat=0 Invisible Man defends with Dreaming of Revenge
+COMBAT 76 3 3 0 False [('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 1), ('Harpies', 0), ('Harpies', 1)]
+RCZKQ5 seq=76 turn=13 seat=0 Invisible Man: Covert Preparation vs Harpies
+DEFENSE WINDOW 77 Covert Preparation 2 Harpies
+RCZKQ5 seq=77 turn=13 seat=1 no defense
+CHOICE 78 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0 optional=False options=[]
+FOG_CHOICE source M01
+RCZKQ5 seq=78 turn=13 seat=0 CHOOSE_SPACE
+CHOICE 79 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:79 optional=False options=[]
+FOG_CHOICE destination M01
+RCZKQ5 seq=79 turn=13 seat=0 CHOOSE_SPACE
+CHOICE 80 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:79:80 optional=False options=[]
+FOG_CHOICE source M02
+RCZKQ5 seq=80 turn=13 seat=1 CHOOSE_SPACE
+CHOICE 81 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:79:80:81 optional=False options=[]
+FOG_CHOICE destination M02
+RCZKQ5 seq=81 turn=13 seat=1 CHOOSE_SPACE
+COMBAT 82 2 0 2 False [('DRAW_CARD', 1, 'APPLIED', 'Covert Preparation'), ('MOVE_FOG', None, 'CHOICE', 'Covert Preparation')] [('Invisible Man', 14), ('Medusa', 9), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=82 turn=13 seat=0 Invisible Man: scheme Vanish
+RCZKQ5 seq=82 turn=13 seat=0 Invisible Man: scheme Vanish
+RCZKQ5 seq=83 turn=14 seat=1 begin maneuver
+RCZKQ5 seq=84 turn=14 seat=1 draw without moving
+RCZKQ5 seq=85 turn=14 seat=1 begin maneuver
+RCZKQ5 seq=86 turn=14 seat=1 draw without moving
+CHOICE 87 seat=0 kind=CHOOSE_SPACE id=fog-return:f-0-hero:15 optional=False options=[]
+FOG_CHOICE return M01
+RCZKQ5 seq=87 turn=15 seat=0 CHOOSE_SPACE
+RCZKQ5 seq=88 turn=15 seat=0 begin maneuver
+RCZKQ5 seq=89 turn=15 seat=0 Invisible Man moves to M13
+RCZKQ5 seq=90 turn=15 seat=0 begin maneuver
+RCZKQ5 seq=91 turn=15 seat=0 Invisible Man moves to M21
+RCZKQ5 seq=92 turn=16 seat=1 begin maneuver
+RCZKQ5 seq=93 turn=16 seat=1 Medusa moves to M25
+RCZKQ5 seq=94 turn=16 seat=1 Medusa: Second Shot vs Invisible Man
+DEFENSE WINDOW 95 Second Shot 3 Invisible Man
+RCZKQ5 seq=95 turn=16 seat=0 Invisible Man defends with Covert Preparation
+CHOICE 97 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-96 optional=True options=[]
+RCZKQ5 seq=97 turn=16 seat=1 BOOST_CHOICE
+FOG_CHOICE source M01
+RCZKQ5 seq=98 turn=16 seat=0 CHOOSE_SPACE
+CHOICE 99 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:99 optional=False options=[]
+FOG_CHOICE destination M01
+RCZKQ5 seq=99 turn=16 seat=0 CHOOSE_SPACE
+CHOICE 100 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:99:100 optional=False options=[]
+FOG_CHOICE source M02
+RCZKQ5 seq=100 turn=16 seat=1 CHOOSE_SPACE
+CHOICE 101 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:99:100:101 optional=False options=[]
+FOG_CHOICE destination M02
+RCZKQ5 seq=101 turn=16 seat=1 CHOOSE_SPACE
+COMBAT 102 5 2 3 False [('BOOST', None, 'CHOICE', 'Second Shot'), ('DRAW_CARD', 1, 'APPLIED', 'Covert Preparation'), ('MOVE_FOG', None, 'CHOICE', 'Covert Preparation')] [('Invisible Man', 12), ('Medusa', 9), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=102 turn=17 seat=0 Invisible Man: scheme Rolling Fog
+RCZKQ5 seq=102 turn=17 seat=0 Invisible Man: scheme Rolling Fog
+CHOICE 103 seat=0 kind=CHOOSE_SPACE id=cmq7d7azw00m9wi74tx9m7bdq-fullText-0-p0 optional=False options=[]
+FOG_CHOICE source M01
+RCZKQ5 seq=103 turn=17 seat=0 CHOOSE_SPACE
+CHOICE 104 seat=0 kind=CHOOSE_SPACE id=cmq7d7azw00m9wi74tx9m7bdq-fullText-0-p0:104 optional=False options=[]
+FOG_CHOICE destination M04
+RCZKQ5 seq=104 turn=17 seat=0 CHOOSE_SPACE
+RCZKQ5 seq=105 turn=17 seat=0 Invisible Man: Emerge From Mist vs Medusa
+DEFENSE WINDOW 106 Emerge From Mist 3 Medusa
+RCZKQ5 seq=106 turn=17 seat=1 no defense
+COMBAT 107 3 0 3 False [] [('Invisible Man', 12), ('Medusa', 6), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=107 turn=17 seat=0 Invisible Man: Covert Preparation vs Medusa
+DEFENSE WINDOW 108 Covert Preparation 2 Medusa
+RCZKQ5 seq=108 turn=17 seat=1 no defense
+FOG_CHOICE source M02
+RCZKQ5 seq=109 turn=17 seat=0 CHOOSE_SPACE
+CHOICE 110 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:110 optional=False options=[]
+FOG_CHOICE destination M01
+RCZKQ5 seq=110 turn=17 seat=0 CHOOSE_SPACE
+CHOICE 111 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:110:111 optional=False options=[]
+FOG_CHOICE source M03
+RCZKQ5 seq=111 turn=17 seat=1 CHOOSE_SPACE
+CHOICE 112 seat=1 kind=CHOOSE_SPACE id=cmq7d7b0100mhwi741vno6dct-after-1-p0:110:111:112 optional=False options=[]
+FOG_CHOICE destination M02
+RCZKQ5 seq=112 turn=17 seat=1 CHOOSE_SPACE
+COMBAT 113 2 0 2 False [('DRAW_CARD', 1, 'APPLIED', 'Covert Preparation'), ('MOVE_FOG', None, 'CHOICE', 'Covert Preparation')] [('Invisible Man', 12), ('Medusa', 4), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=113 turn=18 seat=1 begin maneuver
+RCZKQ5 seq=114 turn=18 seat=1 Harpies moves to M26
+RCZKQ5 seq=115 turn=18 seat=1 Medusa: Feint vs Invisible Man
+DEFENSE WINDOW 116 Feint 2 Invisible Man
+RCZKQ5 seq=116 turn=18 seat=0 no defense
+COMBAT 117 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Invisible Man', 10), ('Medusa', 4), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=117 turn=19 seat=0 Invisible Man: Slip Away vs Medusa
+DEFENSE WINDOW 118 Slip Away 3 Medusa
+RCZKQ5 seq=118 turn=19 seat=1 no defense
+CHOICE 119 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0 optional=False options=[]
+FOG_CHOICE source M04
+RCZKQ5 seq=119 turn=19 seat=0 CHOOSE_SPACE
+CHOICE 120 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0:120 optional=False options=[]
+FOG_CHOICE destination M03
+RCZKQ5 seq=120 turn=19 seat=0 CHOOSE_SPACE
+COMBAT 121 3 0 3 False [('MOVE_FOG', None, 'CHOICE', 'Slip Away')] [('Invisible Man', 10), ('Medusa', 1), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=121 turn=19 seat=0 begin maneuver
+RCZKQ5 seq=122 turn=19 seat=0 Invisible Man moves to M01
+RCZKQ5 seq=123 turn=20 seat=1 begin maneuver
+RCZKQ5 seq=124 turn=20 seat=1 Medusa moves to M20
+RCZKQ5 seq=125 turn=20 seat=1 Medusa: Dash vs Invisible Man
+DEFENSE WINDOW 126 Dash 3 Invisible Man
+RCZKQ5 seq=126 turn=20 seat=0 Invisible Man defends with Confound
+CHOICE 128 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7azt00m3wi742cazabnf-after-0-127 optional=True options=[]
+RCZKQ5 seq=128 turn=20 seat=1 DISCARD_CARDS
+CHOICE 129 seat=1 kind=MOVE id=cmq7d7b4b00ruwi74zyil05so-after-0-p0 optional=True options=[]
+RCZKQ5 seq=129 turn=20 seat=1 MOVE
+COMBAT 130 3 4 0 False [('OPPONENT_DISCARD', 1, 'CHOICE', 'Confound'), ('MOVE', None, 'CHOICE', 'Dash')] [('Invisible Man', 10), ('Medusa', 1), ('Harpies', 1), ('Harpies', 0), ('Harpies', 0)]
+RCZKQ5 seq=130 turn=21 seat=0 begin maneuver
+RCZKQ5 seq=131 turn=21 seat=0 draw without moving
+RCZKQ5 seq=132 turn=21 seat=0 begin maneuver
+RCZKQ5 seq=133 turn=21 seat=0 draw without moving
+CHOICE 134 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+RCZKQ5 seq=134 turn=22 seat=1 TARGET_FIGHTER
+RCZKQ5 seq=135 turn=22 seat=1 begin maneuver
+RCZKQ5 seq=136 turn=22 seat=1 draw without moving
+RCZKQ5 seq=137 turn=22 seat=1 begin maneuver
+RCZKQ5 seq=138 turn=22 seat=1 Harpies moves to M20
+RCZKQ5 seq=139 turn=23 seat=0 Invisible Man: scheme Vanish
+RCZKQ5 seq=140 turn=24 seat=1 begin maneuver
+RCZKQ5 seq=141 turn=24 seat=1 draw without moving
+RCZKQ5 seq=142 turn=24 seat=1 begin maneuver
+RCZKQ5 seq=143 turn=24 seat=1 draw without moving
+CHOICE 144 seat=0 kind=CHOOSE_SPACE id=fog-return:f-0-hero:25 optional=False options=[]
+FOG_CHOICE return M01
+RCZKQ5 seq=144 turn=25 seat=0 CHOOSE_SPACE
+RCZKQ5 seq=145 turn=25 seat=0 begin maneuver
+RCZKQ5 seq=146 turn=25 seat=0 Invisible Man moves to M07
+RCZKQ5 seq=147 turn=25 seat=0 Invisible Man: Impossible to See vs Medusa
+DEFENSE WINDOW 148 Impossible to See 2 Medusa
+RCZKQ5 seq=148 turn=25 seat=1 no defense
+FINAL code=RCZKQ5 status=FINISHED game=cmwzwlqg5006dl44mkw9odh77 turn=25 seq=149 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Invisible Man 10
+FINAL FIGHTER Medusa 0
+FINAL FIGHTER Harpies 1
+FINAL FIGHTER Harpies 0
+FINAL FIGHTER Harpies 0

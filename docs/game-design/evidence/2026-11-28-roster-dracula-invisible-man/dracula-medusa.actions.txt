@@ -1,0 +1,96 @@
+ROOM roster-fog-dracula-medusa EX7PDS
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Dracula', True], ['Medusa', True]]}
+INITIAL [('f-0-hero', 'Dracula', 13), ('f-0-sk0', 'The Sisters 1', 1), ('f-0-sk1', 'The Sisters 2', 1), ('f-0-sk2', 'The Sisters 3', 1)]
+CHOICE 1 seat=0 kind=TARGET_FIGHTER id=ability-dracula-target-p0 optional=True options=[]
+EX7PDS seq=1 turn=1 seat=0 TARGET_FIGHTER
+EX7PDS seq=2 turn=1 seat=0 Dracula: scheme Mistform
+CHOICE 3 seat=0 kind=PLACE id=cmq7d7ava00gpwi749pu44s6f-fullText-0-p0 optional=False options=[]
+EX7PDS seq=3 turn=1 seat=0 PLACE
+EX7PDS seq=4 turn=1 seat=0 begin maneuver
+EX7PDS seq=5 turn=1 seat=0 The Sisters 2 moves to M25
+EX7PDS seq=6 turn=1 seat=0 Dracula: scheme Mistform
+EX7PDS seq=7 turn=1 seat=0 PLACE
+EX7PDS seq=8 turn=1 seat=0 begin maneuver
+EX7PDS seq=9 turn=1 seat=0 The Sisters 2 moves to M26
+CHOICE 10 seat=1 kind=TARGET_FIGHTER id=ability-medusa-target-p0 optional=True options=[]
+EX7PDS seq=10 turn=2 seat=1 TARGET_FIGHTER
+EX7PDS seq=11 turn=2 seat=1 begin maneuver
+EX7PDS seq=12 turn=2 seat=1 Medusa moves to M22
+EX7PDS seq=13 turn=2 seat=1 Medusa: Second Shot vs The Sisters 1
+DEFENSE WINDOW 14 Second Shot 3 The Sisters 1
+EX7PDS seq=14 turn=2 seat=0 The Sisters 1 defends with Dash
+CHOICE 16 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-15 optional=True options=[]
+EX7PDS seq=16 turn=2 seat=1 BOOST_CHOICE
+COMBAT 17 4 3 1 False [('BOOST', None, 'CHOICE', 'Second Shot'), ('MOVE', None, 'NO_TARGETS', 'Dash')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('Medusa', 16), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=17 turn=3 seat=0 begin maneuver
+EX7PDS seq=18 turn=3 seat=0 The Sisters 3 moves to M08
+EX7PDS seq=19 turn=3 seat=0 begin maneuver
+EX7PDS seq=20 turn=3 seat=0 The Sisters 3 moves to M17
+EX7PDS seq=21 turn=4 seat=1 TARGET_FIGHTER
+EX7PDS seq=22 turn=4 seat=1 begin maneuver
+EX7PDS seq=23 turn=4 seat=1 Medusa moves to M15
+EX7PDS seq=24 turn=4 seat=1 begin maneuver
+EX7PDS seq=25 turn=4 seat=1 Medusa moves to M04
+EX7PDS seq=26 turn=5 seat=0 TARGET_FIGHTER
+EX7PDS seq=27 turn=5 seat=0 Dracula: Beastform vs Medusa
+DEFENSE WINDOW 28 Beastform 6 Medusa
+EX7PDS seq=28 turn=5 seat=1 no defense
+CHOICE 29 seat=0 kind=DISCARD_CARDS id=cmq7d7av500ghwi74ylshi2jm-during-0-p0 optional=True options=[]
+EX7PDS seq=29 turn=5 seat=0 DISCARD_CARDS
+COMBAT 30 8 0 8 False [('DISCARD_FOR_VALUE', None, 'CHOICE', 'Beastform')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 7), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=30 turn=5 seat=0 Dracula: Dash vs Medusa
+EX7PDS seq=30 turn=5 seat=0 Dracula: Dash vs Medusa
+DEFENSE WINDOW 31 Dash 3 Medusa
+EX7PDS seq=31 turn=5 seat=1 no defense
+CHOICE 32 seat=0 kind=MOVE id=cmq7d7av700gjwi74pv2ww3jw-after-0-p0 optional=True options=[]
+EX7PDS seq=32 turn=5 seat=0 MOVE
+COMBAT 33 3 0 3 False [('MOVE', None, 'CHOICE', 'Dash')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=33 turn=6 seat=1 TARGET_FIGHTER
+EX7PDS seq=33 turn=6 seat=1 TARGET_FIGHTER
+EX7PDS seq=34 turn=6 seat=1 Medusa: Second Shot vs Dracula
+DEFENSE WINDOW 35 Second Shot 3 Dracula
+EX7PDS seq=35 turn=6 seat=0 Dracula defends with Do My Bidding
+CHOICE 37 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7avd00gvwi74caffz0db-immediately-0-p0 optional=None options=[]
+REVEALED ['Regroup', 'Regroup', 'Snipe', 'Dash', 'Winged Frenzy', 'Second Shot']
+EX7PDS seq=37 turn=6 seat=0 REVEALED_CARD_CHOICE
+COMBAT 38 1 3 0 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Do My Bidding'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Dracula', 12), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=38 turn=6 seat=1 Medusa: Second Shot vs Dracula
+EX7PDS seq=38 turn=6 seat=1 Medusa: Second Shot vs Dracula
+DEFENSE WINDOW 39 Second Shot 3 Dracula
+EX7PDS seq=39 turn=6 seat=0 Dracula defends with Do My Bidding
+REVEALED ['Regroup', 'Snipe', 'Dash', 'Winged Frenzy', 'The Hounds of Mighty Zeus', 'Second Shot']
+EX7PDS seq=41 turn=6 seat=0 REVEALED_CARD_CHOICE
+COMBAT 42 1 3 0 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Do My Bidding'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Dracula', 12), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=42 turn=7 seat=0 begin maneuver
+EX7PDS seq=43 turn=7 seat=0 draw without moving
+EX7PDS seq=44 turn=7 seat=0 begin maneuver
+EX7PDS seq=45 turn=7 seat=0 draw without moving
+EX7PDS seq=46 turn=8 seat=1 TARGET_FIGHTER
+EX7PDS seq=47 turn=8 seat=1 Medusa: Second Shot vs Dracula
+DEFENSE WINDOW 48 Second Shot 3 Dracula
+EX7PDS seq=48 turn=8 seat=0 Dracula defends with Look Into My Eyes
+CHOICE 50 seat=1 kind=BOOST_CHOICE id=cmq7d7b4100rawi746oxx1hsf-during-0-boost-49 optional=True options=[]
+EX7PDS seq=50 turn=8 seat=1 BOOST_CHOICE
+COMBAT 51 5 4 1 False [('MODIFY_DEFENSE', 3, 'APPLIED', 'Look Into My Eyes'), ('BOOST', None, 'CHOICE', 'Second Shot')] [('Dracula', 10), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=51 turn=8 seat=1 Medusa: Snipe vs Dracula
+EX7PDS seq=51 turn=8 seat=1 Medusa: Snipe vs Dracula
+DEFENSE WINDOW 52 Snipe 3 Dracula
+EX7PDS seq=52 turn=8 seat=0 no defense
+COMBAT 53 3 0 3 False [('DRAW_CARD', 1, 'APPLIED', 'Snipe')] [('Dracula', 7), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('Medusa', 4), ('Harpies', 1), ('Harpies', 1), ('Harpies', 1)]
+EX7PDS seq=53 turn=9 seat=0 begin maneuver
+EX7PDS seq=54 turn=9 seat=0 draw without moving
+EX7PDS seq=55 turn=9 seat=0 begin maneuver
+EX7PDS seq=56 turn=9 seat=0 Dracula moves to M03
+EX7PDS seq=57 turn=10 seat=1 TARGET_FIGHTER
+EX7PDS seq=58 turn=10 seat=1 Medusa: Gaze of Stone vs Dracula
+DEFENSE WINDOW 59 Gaze of Stone 2 Dracula
+EX7PDS seq=59 turn=10 seat=0 no defense
+FINAL code=EX7PDS status=FINISHED game=cmwzwxvbx00j2l44mrgx9it9u turn=10 seq=60 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Dracula 0
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 0
+FINAL FIGHTER The Sisters 3 0
+FINAL FIGHTER Medusa 4
+FINAL FIGHTER Harpies 1
+FINAL FIGHTER Harpies 1
+FINAL FIGHTER Harpies 1

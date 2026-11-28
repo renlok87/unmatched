@@ -293,10 +293,13 @@ const TArray<FHeroSpec>& Specs() {
 
 const FHeroSpec* Find(bool bArtBoard, bool bHeroesV2, const FString& FighterName, const FString& OwnerHeroSlug) {
   if (!bArtBoard || !bHeroesV2) return nullptr;
+  const bool bNumberedSister = FighterName.Len() == 13 && FighterName.StartsWith(TEXT("The Sisters ")) &&
+                              FighterName[12] >= TEXT('1') && FighterName[12] <= TEXT('3');
   for (const FHeroSpec& Spec : Specs()) {
     if (!OwnerHeroSlug.IsEmpty() && !Spec.OwnerHeroSlug.IsEmpty() &&
         !OwnerHeroSlug.Equals(Spec.OwnerHeroSlug, ESearchCase::IgnoreCase)) continue;
-    if (FighterName.Equals(Spec.FighterName, ESearchCase::IgnoreCase) ||
+    if ((bNumberedSister && Spec.FighterName == TEXT("The Sisters")) ||
+        FighterName.Equals(Spec.FighterName, ESearchCase::IgnoreCase) ||
         (!Spec.GameplayAlias.IsEmpty() && FighterName.Equals(Spec.GameplayAlias, ESearchCase::IgnoreCase))) return &Spec;
   }
   return nullptr;

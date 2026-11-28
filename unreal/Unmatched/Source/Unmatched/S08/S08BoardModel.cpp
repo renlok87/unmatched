@@ -169,6 +169,7 @@ void DecodeTopologyFields(const TSharedPtr<FJsonObject>& CellObject, FS08Cell& C
 bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
   Width = Height = 0;
   Cells.Reset();
+  FogCells.Reset();
   bHasTopology = false;
   LinkIndex.Reset();
   // LayoutFrame is NOT reset: it belongs to the art profile, not the state.
@@ -248,6 +249,19 @@ bool FS08BoardModel::Decode(const TSharedPtr<FJsonValue>& BoardState) {
     }
   }
   RebuildTopology();
+  const TSharedPtr<FJsonObject>* Fog = nullptr;
+  if (Board->TryGetObjectField(TEXT("fog"), Fog) && Fog && Fog->IsValid()) {
+    for (const auto& Pair : (*Fog)->Values) {
+      bool bPresent = false;
+      FString XText, YText;
+      FIntPoint Point;
+      if (Pair.Value.IsValid() && Pair.Value->TryGetBool(bPresent) && bPresent &&
+          FString(*Pair.Key).Split(TEXT(":"), &XText, &YText) && LexTryParseString(Point.X, *XText) &&
+          LexTryParseString(Point.Y, *YText) && IsBoardSpace(Point.X, Point.Y)) {
+        FogCells.Add(Point);
+      }
+    }
+  }
   return true;
 }
 
@@ -323,6 +337,14 @@ TArray<FIntPoint> FS08BoardModel::Neighbours(const FIntPoint& Cell) const {
     const int32 NX = Cell.X + Dx[Dir];
     const int32 NY = Cell.Y + Dy[Dir];
     if (CellAt(NX, NY)) Out.Add(FIntPoint(NX, NY));
+  }
+  return Out;
+}
+
+TArray<FIntPoint> FS08BoardModel::MovementNeighbours(const FIntPoint& Cell, const FS08BoardFighter* Mover) const {
+  TArray<FIntPoint> Out = Neighbours(Cell);
+  if (Mover && Mover->Name.Equals(TEXT("Invisible Man"), ESearchCase::IgnoreCase) && FogCells.Contains(Cell)) {
+    for (const FIntPoint& Token : FogCells) if (Token != Cell) Out.AddUnique(Token);
   }
   return Out;
 }
@@ -504,7 +526,7 @@ FS08ReachMap FS08BoardModel::ComputeReachMap(const FS08BoardModel& Board,
     const uint64 CurrentKey = CellKey(Current.X, Current.Y);
     const int32 Steps = Reach.Dist.FindChecked(CurrentKey);
     if (Steps >= MaxSteps) continue; // `>=`: the server rule and the parity contract
-    for (const FIntPoint& Next : Board.Neighbours(Current)) {
+    for (const FIntPoint& Next : Board.MovementNeighbours(Current, Mover)) {
       const uint64 NextKey = CellKey(Next.X, Next.Y);
       if (Reach.Dist.Contains(NextKey)) continue;
       const FS08Cell* Cell = Board.CellAt(Next.X, Next.Y);
@@ -551,10 +573,11 @@ bool FS08BoardModel::BuildCanonicalPath(const FS08BoardModel& Board, const TArra
   OutPath.SetNum(Steps);
   OutPath[Steps - 1] = Dest;
   FIntPoint Current = Dest;
+  const FS08BoardFighter* Mover = FindFighter(Fighters, Reach.MoverId);
   for (int32 D = Steps; D > 1; --D) {
     bool bFound = false;
     FIntPoint Best(-1, -1);
-    for (const FIntPoint& Candidate : Board.Neighbours(Current)) {
+    for (const FIntPoint& Candidate : Board.MovementNeighbours(Current, Mover)) {
       if (Reach.DistanceTo(Candidate) != D - 1) continue;
       if (!bFound || CompareCanonical(Board, Candidate, Best) < 0) {
         Best = Candidate;

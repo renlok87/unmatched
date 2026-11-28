@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 16;
+export const PARSER_VERSION = 17;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -241,7 +241,83 @@ function spendRage(cost: number, label: string, drafts: Draft[]): OptionDraft {
   return { label, requiredRage: cost, drafts: [{ type: EffectType.MODIFY_RAGE, value: -cost }, ...drafts] };
 }
 
+function matchCobbleAndFog(text: string): Draft[] | null {
+  const onFog: EffectCondition = { kind: 'ON_FOG' };
+  if (/^Return a defeated Sister to any space in Dracula's zone\.?$/i.test(text)) {
+    return [{ type: EffectType.RETURN_DEFEATED, fighterName: 'Sister', zoneFighterName: 'Dracula', optional: false }];
+  }
+  if (/^You may discard any number of cards from your hand\. This card's value is \+1 for each card you discard\.?$/i.test(text)) {
+    return [{ type: EffectType.DISCARD_FOR_VALUE }];
+  }
+  if (/^Return your opponent's attack card to their hand\. Look at their hand and choose an attack or versatile card for them to play\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'REPLACE_ATTACK' }];
+  }
+  if (/^This card's value is \+1 for each Sister in the same zone as the opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.VALUE_PER_COUNT, count: { source: 'NAMED_ALLIES_IN_OPPONENT_ZONE', namePrefix: 'Sister' } }];
+  }
+  if (/^Add the BOOST value from your opponent's attack card to the defense value of this card\.?$/i.test(text)) {
+    return [{ type: EffectType.MODIFY_DEFENSE, opposingCardValue: 'boost' }];
+  }
+  if (/^Deal 1 damage to all opposing fighters adjacent to Dracula\. Dracula recovers 1 health for each damage dealt\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, value: 1, target: EffectTarget.ENEMIES_ADJACENT_TO_SELF, healPerDamage: true }];
+  }
+  if (/^Move any fighter up to 2 spaces\. After moving, deal 1 damage to the moved fighter for each Sister adjacent to them\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE, value: 2, target: EffectTarget.ANY_FIGHTER, damagePerAdjacentAlly: 'Sister' }];
+  }
+  if (/^If you won the combat, place Dracula in any space adjacent to the opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Dracula',
+      placeAdjacentToOpponent: true, when: { kind: 'WON_COMBAT' } }];
+  }
+  if (/^Draw 3 cards, then choose 2 cards from your hand and put them on top of your deck in any order\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, value: 3 }, { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'STACK_FROM_HAND', value: 2 }];
+  }
+  if (/^Your opponent may choose to discard 1 card\. If they do not, you may move each fog token to any other space\.?$/i.test(text)) {
+    return [{ type: EffectType.OPPONENT_DISCARD, value: 1, optional: true, moveFogOnDecline: true }];
+  }
+  if (/^Move 1 fog token up to 2 spaces, then your opponent moves a different fog token up to 2 spaces\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE_FOG, fogMove: { distance: 2, different: true } }];
+  }
+  if (/^If Invisible Man is on a space with a fog token, all opposing fighters on spaces with fog tokens take 1 damage\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, value: 1, target: EffectTarget.ENEMIES_ON_FOG, when: onFog }];
+  }
+  if (/^If Invisible Man started this turn on a space with a fog token, this card's value is 5 instead\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_VALUE, value: 5, when: { kind: 'STARTED_ON_FOG' } }];
+  }
+  if (/^The value of your opponent's attack or defense is 0 and cannot be changed by card effects\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero' }];
+  }
+  const opponentMove = /^Your opponent then moves a fog token up to ([23]) spaces\.?$/i.exec(text);
+  if (opponentMove) return [{ type: EffectType.MOVE_FOG, fogMove: { distance: Number(opponentMove[1]), opponent: true } }];
+  if (/^If Invisible Man is on a space with a fog token, deal 2 damage to any one opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, target: EffectTarget.ALL_ENEMIES, value: 2, chooseTarget: true, when: onFog }];
+  }
+  if (/^Move 1 fog token to a space without a fighter, then place Invisible Man on that space\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE_FOG, fogMove: { bringFighter: true } }];
+  }
+  if (/^Deal 1 damage to one adjacent fighter\. If Invisible Man is on a space with a fog token, deal 3 damage instead\. Your opponent then moves a fog token up to 2 spaces\.?$/i.test(text)) {
+    return [
+      { type: EffectType.DAMAGE, target: EffectTarget.ANY_ADJACENT_FIGHTER, value: 1, when: { ...onFog, negate: true } },
+      { type: EffectType.DAMAGE, target: EffectTarget.ANY_ADJACENT_FIGHTER, value: 3, when: onFog },
+      { type: EffectType.MOVE_FOG, fogMove: { distance: 2, opponent: true } },
+    ];
+  }
+  if (/^If Invisible Man is on a space with a fog token, move that fog token to another space\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE_FOG, fogMove: { fromFighter: true }, when: onFog }];
+  }
+  if (/^Recover 1 health\. Remove Invisible Man from the board\. At the start of your next turn, place Invisible Man in any space\.?$/i.test(text)) {
+    return [{ type: EffectType.HEAL, value: 1 }, { type: EffectType.VANISH_FIGHTER },
+      { type: EffectType.END_TURN, when: { kind: 'FIRST_ACTION' } }];
+  }
+  if (/^move Invisible Man to a space with a fog token\.?$/i.test(text)) return [{ type: EffectType.PLACE_ON_FOG }];
+  const fogDistance = /^move 1 fog token up to ([23]) spaces\.?$/i.exec(text);
+  if (fogDistance) return [{ type: EffectType.MOVE_FOG, fogMove: { distance: Number(fogDistance[1]) } }];
+  if (/^move 1 fog token to another space\.?$/i.test(text)) return [{ type: EffectType.MOVE_FOG, fogMove: {} }];
+  return null;
+}
+
 function matchCompound(text: string): Draft[] | null {
+  const cobbleAndFog = matchCobbleAndFog(text);
+  if (cobbleAndFog) return cobbleAndFog;
   const third: EffectCondition = { kind: 'THIRD_ACTION' };
   if (/^BLOODY REPRISE: 0 ATK\s*\|\s*If your opponent played a card against BLOODY REQUIEM, this attack's value is that card's printed value\.?$/i.test(text)) {
     return [{ type: EffectType.BONUS_ATTACK, value: 0, opposingCardValue: 'printed', bonusAttackName: 'Bloody Reprise' }];
@@ -710,6 +786,8 @@ function matchDoBoth(
 
 /** null — не распознано */
 function parseSentence(sentence: string): Draft[] | null {
+  const cobbleAndFog = matchCobbleAndFog(sentence);
+  if (cobbleAndFog) return cobbleAndFog;
   const s = sentence.trim().replace(/\.+$/, '');
 
   const stance = /^\[(butterfly|bee)\]\s+(.+)$/i.exec(s);

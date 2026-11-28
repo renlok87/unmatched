@@ -2154,6 +2154,12 @@ TSet<uint64> FS09CommandUi::ComputePendingCells(const FS08Snapshot& Snapshot,
   if (Type == TEXT("MOVE") || Type == TEXT("PLACE")) return PendingCellsFor(PendingFighterId, Board, Fighters);
   TSet<uint64> Out;
   if (Type == TEXT("CHOOSE_SPACE")) {
+    if (PendingChoice.bHasAllowedCells) {
+      for (const FIntPoint& Cell : PendingChoice.AllowedCells) {
+        if (Board.IsBoardSpace(Cell.X, Cell.Y)) Out.Add(FS08BoardModel::CellKey(Cell.X, Cell.Y));
+      }
+      return Out;
+    }
     if (PendingChoice.Stage != 2) {
       // Stage 1: any passable cell sharing the named fighter's zone.
       for (int32 Y = 0; Y < Board.Height; Y++) {
@@ -2481,7 +2487,9 @@ bool FS09CommandUi::PendingCardPickPlan(const FS08Snapshot& Snapshot,
   if (PendingChoice.IsRevealedCardChoice()) {
     TArray<FS09CardView> Revealed;
     if (!PendingRevealedCards(Revealed)) return false; // owner-only projection
-    for (const FS09CardView& Card : Revealed) OutPool.Add(Card.InstanceId);
+    for (const FS09CardView& Card : Revealed) {
+      if (PendingChoice.SelectableCardIds.IsEmpty() || PendingChoice.SelectableCardIds.Contains(Card.InstanceId)) OutPool.Add(Card.InstanceId);
+    }
     OutCount = PendingChoice.Mode == TEXT("ORDER")
                    ? Revealed.Num()
                    : (PendingChoice.bHasValue ? PendingChoice.Value : 2);
@@ -2520,6 +2528,10 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
     }
     if (!bKnown) {
       OutReason = TEXT("pick must be one of the revealed card instances");
+      return false;
+    }
+    if (!PendingChoice.SelectableCardIds.IsEmpty() && !PendingChoice.SelectableCardIds.Contains(InstanceId)) {
+      OutReason = TEXT("this card cannot replace the attack");
       return false;
     }
     const int32 Limit = PendingChoice.Mode == TEXT("ORDER")
@@ -2626,7 +2638,8 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
   }
   if (Type == TEXT("DISCARD_CARDS")) {
     const int32 Need = PendingChoice.bHasValue ? PendingChoice.Value : 1;
-    if (PendingCardIds.Num() != Need) {
+    const bool bValidCount = PendingChoice.bDiscardForValue ? PendingCardIds.Num() > 0 && PendingCardIds.Num() <= Need : PendingCardIds.Num() == Need;
+    if (!bValidCount) {
       OutReason = FString::Printf(TEXT("select exactly %d cards (%d chosen)"),
                                   Need, PendingCardIds.Num());
       return false;

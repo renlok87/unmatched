@@ -7,7 +7,7 @@
  */
 export function fighterNameMatches(fighterName: string, effectName: string): boolean {
   const stem = (s: string): string => {
-    const base = s.replace(/\s+\d+$/, '').trim().toLowerCase();
+    const base = s.replace(/\s+\d+$/, '').trim().toLowerCase().replace(/^the /, '');
     if (/ies$/.test(base)) return base.replace(/ies$/, 'y');
     if (/es$/.test(base)) return base.replace(/es$/, '');
     if (/s$/.test(base)) return base.replace(/s$/, '');

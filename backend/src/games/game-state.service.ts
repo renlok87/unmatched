@@ -80,6 +80,7 @@ export interface SerializedGameState {
     v: number; // version
     ar?: number; // actionsRemaining — оставшиеся действия в ходу (легаси-сейвы без поля → дефолт в getActionsRemaining)
     act?: number; // actionsTakenThisTurn
+    sf?: boolean; // startedOnFog
     // Раньше ТЕРЯЛИСЬ при save/load — бой выживал только в Redis-кеше (TTL!):
     ci?: SerializedCombatInfo; // combatInfo — текущий бой
     cc?: GameStateMetadata['combatEffectContinuation'];
@@ -265,6 +266,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       v: state.metadata.version,
       ar: state.metadata.actionsRemaining,
       act: state.metadata.actionsTakenThisTurn,
+      sf: state.metadata.startedOnFog,
       ci: state.metadata.combatInfo
         ? {
             aid: state.metadata.combatInfo.attackerId,
@@ -416,6 +418,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       // БЕЗ дефолта: undefined прозрачно проходит, дефолтит getActionsRemaining
       actionsRemaining: data.m.ar,
       actionsTakenThisTurn: data.m.act,
+      startedOnFog: data.m.sf,
       combatInfo: data.m.ci
         ? {
             attackerId: data.m.ci.aid,
@@ -1050,6 +1053,7 @@ export class GameStateService {
           ...choice,
           options: undefined,
           revealedCards: undefined,
+          selectableCardIds: undefined,
           revealedCount: choice.cardChoice === 'DISCARD_OWN_AND_DAMAGE_HERO'
             ? undefined
             : choice.revealedCards?.length,

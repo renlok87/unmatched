@@ -1,0 +1,101 @@
+ROOM roster-fog-invisible-arthur 34GA4R
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Invisible Man', True], ['King Arthur', True]]}
+INITIAL [('f-0-hero', 'Invisible Man', 15)]
+CHOICE 1 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero optional=False options=[]
+FOG_CHOICE setup M21
+34GA4R seq=1 turn=1 seat=0 CHOOSE_SPACE
+CHOICE 2 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero:2 optional=False options=[]
+FOG_CHOICE setup M08
+34GA4R seq=2 turn=1 seat=0 CHOOSE_SPACE
+CHOICE 3 seat=0 kind=CHOOSE_SPACE id=fog-setup:f-0-hero:2:3 optional=False options=[]
+FOG_CHOICE setup M20
+34GA4R seq=3 turn=1 seat=0 CHOOSE_SPACE
+34GA4R seq=4 turn=1 seat=0 Invisible Man: scheme Step Lightly
+CHOICE 5 seat=1 kind=CHOOSE_SPACE id=cmq7d7azy00mbwi74d1z8sd0p-fullText-2-p0 optional=False options=[]
+FOG_CHOICE source M21
+34GA4R seq=5 turn=1 seat=1 CHOOSE_SPACE
+CHOICE 6 seat=1 kind=CHOOSE_SPACE id=cmq7d7azy00mbwi74d1z8sd0p-fullText-2-p0:6 optional=False options=[]
+FOG_CHOICE destination M13
+34GA4R seq=6 turn=1 seat=1 CHOOSE_SPACE
+34GA4R seq=7 turn=1 seat=0 Invisible Man: scheme Reign of Terror
+CHOICE 8 seat=0 kind=TARGET_FIGHTER id=cmq7d7b0600mpwi745a9llul2-fullText-0-s7-p0 optional=None options=[]
+34GA4R seq=8 turn=1 seat=0 TARGET_FIGHTER
+34GA4R seq=9 turn=2 seat=1 Merlin: scheme Command the Storms
+CHOICE 10 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p0 optional=True options=[]
+34GA4R seq=10 turn=2 seat=1 MOVE
+CHOICE 11 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p1 optional=True options=[]
+34GA4R seq=11 turn=2 seat=1 MOVE
+CHOICE 12 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p2 optional=True options=[]
+34GA4R seq=12 turn=2 seat=1 MOVE
+34GA4R seq=13 turn=2 seat=1 begin maneuver
+34GA4R seq=14 turn=2 seat=1 Merlin moves to M19
+34GA4R seq=15 turn=3 seat=0 begin maneuver
+34GA4R seq=16 turn=3 seat=0 Invisible Man moves to M09
+34GA4R seq=17 turn=3 seat=0 begin maneuver
+34GA4R seq=18 turn=3 seat=0 Invisible Man moves to M22
+34GA4R seq=19 turn=4 seat=1 Merlin: Skirmish vs Invisible Man
+DEFENSE WINDOW 20 Skirmish 4 Invisible Man
+34GA4R seq=20 turn=4 seat=0 Invisible Man defends with Coded Notes
+CHOICE 22 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7b0000mfwi74u9a7wyam-after-1-p0 optional=None options=[]
+REVEALED ['Surprise Attack', 'Slip Away', 'Surprise Attack', 'Covert Preparation', 'Coded Notes', 'Into Thin Air', 'Confound']
+34GA4R seq=22 turn=4 seat=0 REVEALED_CARD_CHOICE
+CHOICE 23 seat=1 kind=MOVE id=cmq7d7b1l00odwi74c2cay62t-after-0-p0 optional=False options=[]
+34GA4R seq=23 turn=4 seat=1 MOVE
+COMBAT 24 4 3 1 False [('DRAW_CARD', 3, 'APPLIED', 'Coded Notes'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Coded Notes'), ('MOVE', None, 'CHOICE', 'Skirmish')] [('Invisible Man', 14), ('King Arthur', 16), ('Merlin', 7)]
+34GA4R seq=24 turn=4 seat=1 King Arthur: Noble Sacrifice vs Invisible Man
+34GA4R seq=24 turn=4 seat=1 King Arthur: Noble Sacrifice vs Invisible Man
+DEFENSE WINDOW 25 Noble Sacrifice 2 Invisible Man
+34GA4R seq=25 turn=4 seat=0 Invisible Man defends with Into Thin Air
+CHOICE 27 seat=1 kind=BOOST_CHOICE id=cmq7d7b1h00o9wi7467rrgo3a-during-0-boost-26 optional=True options=[]
+34GA4R seq=27 turn=4 seat=1 BOOST_CHOICE
+CHOICE 28 seat=0 kind=MOVE id=cmq7d7azr00m1wi74vjkmvl3y-after-0-p0 optional=True options=[]
+34GA4R seq=28 turn=4 seat=0 MOVE
+CHOICE 29 seat=1 kind=CHOOSE_SPACE id=cmq7d7azr00m1wi74vjkmvl3y-after-1-p0 optional=False options=[]
+FOG_CHOICE source M08
+34GA4R seq=29 turn=4 seat=1 CHOOSE_SPACE
+CHOICE 30 seat=1 kind=CHOOSE_SPACE id=cmq7d7azr00m1wi74vjkmvl3y-after-1-p0:30 optional=False options=[]
+FOG_CHOICE destination M01
+34GA4R seq=30 turn=4 seat=1 CHOOSE_SPACE
+COMBAT 31 5 4 1 False [('BOOST', None, 'CHOICE', 'Noble Sacrifice'), ('MOVE', None, 'CHOICE', 'Into Thin Air'), ('MOVE_FOG', None, 'CHOICE', 'Into Thin Air')] [('Invisible Man', 13), ('King Arthur', 16), ('Merlin', 7)]
+34GA4R seq=31 turn=5 seat=0 begin maneuver
+34GA4R seq=32 turn=5 seat=0 Invisible Man moves to M22
+34GA4R seq=33 turn=5 seat=0 Invisible Man: Surprise Attack vs King Arthur
+DEFENSE WINDOW 34 Surprise Attack 5 King Arthur
+34GA4R seq=34 turn=5 seat=1 no defense
+COMBAT 35 5 0 5 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Surprise Attack')] [('Invisible Man', 13), ('King Arthur', 11), ('Merlin', 7)]
+34GA4R seq=35 turn=6 seat=1 Merlin: Regroup vs Invisible Man
+DEFENSE WINDOW 36 Regroup 1 Invisible Man
+34GA4R seq=36 turn=6 seat=0 Invisible Man defends with Coded Notes
+REVEALED ['Covert Preparation', 'Confound', 'Slip Away', 'Surprise Attack', 'Emerge From Mist', 'Step Lightly']
+34GA4R seq=38 turn=6 seat=0 REVEALED_CARD_CHOICE
+COMBAT 39 1 3 0 False [('DRAW_CARD', 3, 'APPLIED', 'Coded Notes'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Coded Notes'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Invisible Man', 13), ('King Arthur', 11), ('Merlin', 7)]
+34GA4R seq=39 turn=6 seat=1 King Arthur: scheme The Lady of the Lake
+34GA4R seq=39 turn=6 seat=1 King Arthur: scheme The Lady of the Lake
+34GA4R seq=40 turn=7 seat=0 Invisible Man: Surprise Attack vs King Arthur
+DEFENSE WINDOW 41 Surprise Attack 5 King Arthur
+34GA4R seq=41 turn=7 seat=1 no defense
+COMBAT 42 5 0 5 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Surprise Attack')] [('Invisible Man', 13), ('King Arthur', 6), ('Merlin', 7)]
+34GA4R seq=42 turn=7 seat=0 Invisible Man: Slip Away vs King Arthur
+DEFENSE WINDOW 43 Slip Away 3 King Arthur
+34GA4R seq=43 turn=7 seat=1 no defense
+CHOICE 44 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0 optional=False options=[]
+FOG_CHOICE source M20
+34GA4R seq=44 turn=7 seat=0 CHOOSE_SPACE
+CHOICE 45 seat=0 kind=CHOOSE_SPACE id=cmq7d7b0700mrwi74qqescsug-after-0-p0:45 optional=False options=[]
+FOG_CHOICE destination M29
+34GA4R seq=45 turn=7 seat=0 CHOOSE_SPACE
+COMBAT 46 3 0 3 False [('MOVE_FOG', None, 'CHOICE', 'Slip Away')] [('Invisible Man', 13), ('King Arthur', 3), ('Merlin', 7)]
+34GA4R seq=46 turn=8 seat=1 King Arthur: Excalibur vs Invisible Man
+34GA4R seq=46 turn=8 seat=1 King Arthur: Excalibur vs Invisible Man
+DEFENSE WINDOW 47 Excalibur 6 Invisible Man
+34GA4R seq=47 turn=8 seat=0 no defense
+COMBAT 48 6 0 6 False [] [('Invisible Man', 7), ('King Arthur', 3), ('Merlin', 7)]
+34GA4R seq=48 turn=8 seat=1 begin maneuver
+34GA4R seq=49 turn=8 seat=1 Merlin moves to M18
+34GA4R seq=50 turn=9 seat=0 Invisible Man: Emerge From Mist vs King Arthur
+DEFENSE WINDOW 51 Emerge From Mist 3 King Arthur
+34GA4R seq=51 turn=9 seat=1 King Arthur defends with The Holy Grail
+FINAL code=34GA4R status=FINISHED game=cmwzx2ui00001l44mfnv76fwf turn=9 seq=53 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Invisible Man 7
+FINAL FIGHTER King Arthur 0
+FINAL FIGHTER Merlin 7

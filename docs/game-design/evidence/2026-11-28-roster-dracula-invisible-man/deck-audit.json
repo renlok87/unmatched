@@ -1,0 +1,679 @@
+[
+  {
+    "name": "Dracula",
+    "health": 13,
+    "movement": 2,
+    "attackType": "melee",
+    "ability": "At the start of your turn, you may deal 1 damage to a fighter adjacent to Dracula. If you do, draw a card.",
+    "declaredHasSidekick": true,
+    "sourceSidekicks": [
+      "The Sisters",
+      "The Sisters",
+      "The Sisters"
+    ],
+    "sidekicks": [
+      {
+        "name": "The Sisters 1",
+        "health": 1,
+        "attackType": "melee"
+      },
+      {
+        "name": "The Sisters 2",
+        "health": 1,
+        "attackType": "melee"
+      },
+      {
+        "name": "The Sisters 3",
+        "health": 1,
+        "attackType": "melee"
+      }
+    ],
+    "copies": 30,
+    "definitions": 13,
+    "cards": [
+      {
+        "name": "Ambush",
+        "copies": 2,
+        "banner": "Any",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BOOST",
+            "boostSource": "OPPONENT_RANDOM_HAND",
+            "timing": "DURING_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Baptism of Blood",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "HEAL",
+            "value": 2,
+            "target": "SELF",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "RETURN_DEFEATED",
+            "fighterName": "Sister",
+            "zoneFighterName": "Dracula",
+            "optional": false,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Beastform",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DISCARD_FOR_VALUE",
+            "timing": "DURING_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Dash",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "value": 3,
+            "optional": true,
+            "target": "SELF",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Do My Bidding",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "REVEALED_CARD_CHOICE",
+            "cardChoice": "REPLACE_ATTACK",
+            "timing": "ON_REVEAL",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Exploit",
+        "copies": 2,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Feeding Frenzy",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "VALUE_PER_COUNT",
+            "count": {
+              "source": "NAMED_ALLIES_IN_OPPONENT_ZONE",
+              "namePrefix": "Sister"
+            },
+            "timing": "DURING_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Feint",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Look Into My Eyes",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MODIFY_DEFENSE",
+            "opposingCardValue": "boost",
+            "timing": "DURING_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Mistform",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "PLACE",
+            "optional": false,
+            "target": "NAMED_FIGHTER",
+            "fighterName": "Dracula",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "GAIN_ACTION",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Prey Upon",
+        "copies": 2,
+        "banner": "Dracula",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "value": 1,
+            "target": "ENEMIES_ADJACENT_TO_SELF",
+            "healPerDamage": true,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Ravening Seduction",
+        "copies": 3,
+        "banner": "Sister",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "value": 2,
+            "target": "ANY_FIGHTER",
+            "damagePerAdjacentAlly": "Sister",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Thirst for Sustenance",
+        "copies": 3,
+        "banner": "Sister",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "PLACE",
+            "target": "NAMED_FIGHTER",
+            "fighterName": "Dracula",
+            "placeAdjacentToOpponent": true,
+            "when": {
+              "kind": "WON_COMBAT"
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Invisible Man",
+    "health": 15,
+    "movement": 2,
+    "attackType": "melee",
+    "ability": "At the start of the game, after you place Invisible Man, place 3 fog tokens in separate spaces in his zone. When Invisible Man is on a space with a fog token, add 1 to the value of his defense cards. Invisible Man may move between two spaces with fog tokens as if they were adjacent.",
+    "declaredHasSidekick": false,
+    "sourceSidekicks": [
+      "Unknown"
+    ],
+    "sidekicks": [],
+    "copies": 30,
+    "definitions": 14,
+    "cards": [
+      {
+        "name": "Coded Notes",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "value": 3,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "REVEALED_CARD_CHOICE",
+            "cardChoice": "STACK_FROM_HAND",
+            "value": 2,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Confound",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "OPPONENT_DISCARD",
+            "value": 1,
+            "optional": true,
+            "moveFogOnDecline": true,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Covert Preparation",
+        "copies": 3,
+        "banner": "Invisible Man",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {
+              "distance": 2,
+              "different": true
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Dreaming of Revenge",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "value": 1,
+            "target": "ENEMIES_ON_FOG",
+            "when": {
+              "kind": "ON_FOG"
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Emerge From Mist",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_VALUE",
+            "value": 5,
+            "when": {
+              "kind": "STARTED_ON_FOG"
+            },
+            "timing": "DURING_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Impossible to See",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_OPPONENT_CARD_VALUE",
+            "opposingCardValue": "zero",
+            "timing": "ON_REVEAL",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Into Thin Air",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "value": 1,
+            "optional": true,
+            "target": "NAMED_FIGHTER",
+            "fighterName": "Invisible Man",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {
+              "distance": 3,
+              "opponent": true
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Lurking",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "CHOOSE_ONE",
+            "chooseCount": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17,
+            "options": [
+              {
+                "label": "move Invisible Man to a space with a fog token",
+                "effects": [
+                  {
+                    "type": "PLACE_ON_FOG",
+                    "timing": "AFTER_COMBAT",
+                    "source": "parser",
+                    "parserVersion": 17
+                  }
+                ]
+              },
+              {
+                "label": "move 1 fog token up to 3 spaces",
+                "effects": [
+                  {
+                    "type": "MOVE_FOG",
+                    "fogMove": {
+                      "distance": 3
+                    },
+                    "timing": "AFTER_COMBAT",
+                    "source": "parser",
+                    "parserVersion": 17
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Reign of Terror",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target": "ALL_ENEMIES",
+            "value": 2,
+            "chooseTarget": true,
+            "when": {
+              "kind": "ON_FOG"
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Rolling Fog",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {},
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "GAIN_ACTION",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Slip Away",
+        "copies": 3,
+        "banner": "Invisible Man",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {
+              "bringFighter": true
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Step Lightly",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target": "ANY_ADJACENT_FIGHTER",
+            "value": 1,
+            "when": {
+              "kind": "ON_FOG",
+              "negate": true
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "DAMAGE",
+            "target": "ANY_ADJACENT_FIGHTER",
+            "value": 3,
+            "when": {
+              "kind": "ON_FOG"
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {
+              "distance": 2,
+              "opponent": true
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Surprise Attack",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "MOVE_FOG",
+            "fogMove": {
+              "fromFighter": true
+            },
+            "when": {
+              "kind": "ON_FOG"
+            },
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      },
+      {
+        "name": "Vanish",
+        "copies": 2,
+        "banner": "Invisible Man",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "HEAL",
+            "value": 1,
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "VANISH_FIGHTER",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          },
+          {
+            "type": "END_TURN",
+            "timing": "AFTER_COMBAT",
+            "source": "parser",
+            "parserVersion": 17
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -14,6 +14,8 @@ import { CombatResolverService } from '../engine/combat-resolver.service';
 import { beowulfRage, damageFighter } from '../engine/fighter-damage';
 import { basketSymbol } from '../engine/little-red-basket';
 import { MovementService } from '../engine/movement.service';
+import { fogPending, fogChoiceCells } from '../engine/invisible-man';
+import { canonicalPath, computeReach } from '../movement/canonical-path';
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { Card, CardType, EffectTiming, EffectType, Fighter, FighterType, GamePhase, GameState } from '../models';
 import { AStarService, PathCacheService } from '../movement';
@@ -170,6 +172,184 @@ async function resolve(state: GameState): Promise<GameState> {
   expect(result.success).toBe(true);
   return result.gameState!;
 }
+
+describe('Dracula and Invisible Man', () => {
+  const board = (state: GameState): GameState => ({ ...state, boardState: {
+    ...state.boardState, width: 6, height: 1,
+    cells: [Array.from({ length: 6 }, (_, x) => ({ x, y: 0, type: 'normal' as const, zones: ['fog-zone'] }))],
+  } });
+
+  async function choose(state: GameState, player: string, fields: { x?: number; y?: number; cardIds?: string[]; fighterId?: string }) {
+    const result = await executor.executeResolvePendingEffect({ gameId: state.gameId,
+      effectId: state.metadata.pendingEffects![0].id, ...fields }, ctx(state, player));
+    expect(result.success).toBe(true);
+    return result.gameState!;
+  }
+
+  it('sets three distinct fog tokens through the owning player and leaves normal adjacency intact', async () => {
+    const start = board(game('invisible-man', 'dracula', []));
+    const first = fogPending(start, 'setup', 'a', { mode: 'setup', fighterId: 'a-hero', left: 3 })!;
+    expect(first.allowedCells).toEqual([2, 3, 4, 5].map(x => ({ x, y: 0 })));
+    let state = { ...start, metadata: { ...start.metadata, pendingEffects: [first] } } as GameState;
+    expect((await executor.executeResolvePendingEffect({ gameId: state.gameId, effectId: 'setup', x: 2, y: 0 }, ctx(state, 'b'))).success).toBe(false);
+    for (const x of [2, 3, 5]) {
+      state = await choose(state, 'a', { x, y: 0 });
+      state = deserializeGameState(serializeGameState(state));
+    }
+    expect(state.metadata.pendingEffects).toEqual([]);
+    expect(state.boardState.fog).toEqual({ '2:0': true, '3:0': true, '5:0': true });
+    const moved = { ...state, fighters: state.fighters.map(fighter => fighter.id === 'a-hero'
+      ? { ...fighter, position: { x: 2, y: 0 } } : fighter) };
+    const dest = { x: 5, y: 0 };
+    expect(canonicalPath(computeReach(moved, 'a-hero', 1), moved, dest)).toEqual([dest]);
+    expect(await adjacency.isAdjacent(moved, { x: 2, y: 0 }, dest)).toBe(false);
+    expect(rules.validateManeuver(moved, 'a-hero', undefined, [dest], 'a').valid).toBe(true);
+    expect(fogChoiceCells(moved, { mode: 'destination', fighterId: 'a-hero', source: { x: 2, y: 0 }, distance: 1 }))
+      .toEqual([{ x: 1, y: 0 }, { x: 2, y: 0 }]);
+  });
+
+  it('adds the fog defense bonus after Feint and only when a defense is played', async () => {
+    const feint = card('atk', 'Feint', { attackValue: 4 }, { immediately: "Cancel all effects on your opponent's card." });
+    const defense = card('def', 'Defense', { cardType: CardType.DEFENSE, defenseValue: 2 });
+    const start = game('dracula', 'invisible-man', [feint], [defense]);
+    const home = { ...start, boardState: { ...start.boardState, fog: { '1:0': true } } };
+    const withDefense = await resolve(await defend(await attack(home, 'atk'), 'def'));
+    expect(withDefense.metadata.lastCombat).toMatchObject({ finalAttack: 4, finalDefense: 3, defenderDamage: 1 });
+    const withoutDefense = await resolve(await attack(home, 'atk'));
+    expect(withoutDefense.metadata.lastCombat).toMatchObject({ finalDefense: 0 });
+  });
+
+  it('returns the old attack and runs the replacement reveal with instance privacy', async () => {
+    const original = card('old', 'Attack', { attackValue: 5 });
+    const alternate = card('new', 'Feint', { cardType: CardType.VERSATILE, attackValue: 2 }, {
+      immediately: "Cancel all effects on your opponent's card.",
+    });
+    const scheme = card('scheme', 'Scheme', { cardType: CardType.SCHEME });
+    const bid = card('bid', 'Do My Bidding', { cardType: CardType.DEFENSE, defenseValue: 1 }, {
+      immediately: "Return your opponent's attack card to their hand. Look at their hand and choose an attack or versatile card for them to play. (It may be the same card.)",
+    });
+    const base = game('invisible-man', 'dracula', [original, alternate, scheme], [bid]);
+    const pending = await resolve(await defend(await attack(base, 'old'), 'bid'));
+    expect(pending.handZones.a.cards.map(c => c.id)).toEqual(['new', 'scheme', 'old']);
+    expect(pending.discardPiles.a).toEqual([]);
+    expect(stateService.filterPrivateData(pending, 'a').metadata.pendingEffects![0].selectableCardIds).toBeUndefined();
+    expect(pending.metadata.pendingEffects![0].selectableCardIds).toEqual(['new', 'old']);
+    const finished = await choose(deserializeGameState(serializeGameState(pending)), 'b', { cardIds: ['new'] });
+    expect(finished.metadata.lastCombat).toMatchObject({ attackerCardId: 'new', finalAttack: 2, defenderDamage: 1 });
+    expect(finished.discardPiles.a.map(c => c.id)).toEqual(['new']);
+    expect(finished.handZones.a.cards.some(c => c.id === 'old')).toBe(true);
+  });
+
+  it('uses the chosen Beastform count and returns Coded Notes in the chosen order', async () => {
+    const pay = card('pay', 'Payment', {});
+    const extra = card('extra', 'Extra', {});
+    const beast = card('beast', 'Beastform', { attackValue: 3 }, {
+      during: "You may discard any number of cards from your hand. This card's value is +1 for each card you discard.",
+    });
+    const beastChoice = await resolve(await attack(game('dracula', 'invisible-man', [beast, pay, extra]), 'beast'));
+    expect(beastChoice.metadata.pendingEffects![0]).toMatchObject({ discardForValue: true, value: 2 });
+    const beastResult = await choose(beastChoice, 'a', { cardIds: ['pay'] });
+    expect(beastResult.metadata.lastCombat).toMatchObject({ finalAttack: 4 });
+    expect(beastResult.handZones.a.cards.map(c => c.id)).toEqual(['extra']);
+
+    const notes = card('notes', 'Coded Notes', { cardType: CardType.SCHEME }, {
+      fullText: 'Draw 3 cards, then choose 2 cards from your hand and put them on top of your deck in any order.',
+    });
+    const draw = ['d1','d2','d3','d4'].map(id => card(id, id, {}));
+    const base = game('invisible-man', 'dracula', [notes, pay, extra]);
+    const action = await executor.executePlayScheme({ gameId: base.gameId, cardId: 'notes' },
+      ctx({ ...base, decks: { ...base.decks, a: { cards: draw, drawPile: draw } } }, 'a'));
+    expect(action.success).toBe(true);
+    const stacked = await choose(action.gameState!, 'a', { cardIds: ['d2', 'extra'] });
+    expect(stacked.decks.a.drawPile.map(c => c.id)).toEqual(['d2', 'extra', 'd4']);
+    expect(stacked.handZones.a.cards.map(c => c.id)).toEqual(['pay', 'd1', 'd3']);
+  });
+
+  it('hands the second Covert Preparation move to the opponent, excluding the first token', async () => {
+    const preparation = card('prep', 'Covert Preparation', { cardType: CardType.VERSATILE }, {
+      after: 'Draw 1 card. Move 1 fog token up to 2 spaces, then your opponent moves a different fog token up to 2 spaces.',
+    });
+    const base = board(game('invisible-man', 'dracula', [preparation]));
+    const start = { ...base, boardState: { ...base.boardState, fog: { '1:0': true, '3:0': true, '5:0': true } } };
+    let current = await resolve(await attack(start, 'prep'));
+    expect(current.metadata.pendingEffects![0]).toMatchObject({ playerId: 'a', fogChoice: { mode: 'source' } });
+    current = await choose(current, 'a', { x: 3, y: 0 });
+    current = await choose(current, 'a', { x: 2, y: 0 });
+    expect(current.metadata.pendingEffects![0]).toMatchObject({ playerId: 'b', fogChoice: { mode: 'source' },
+      allowedCells: [{ x: 1, y: 0 }, { x: 5, y: 0 }] });
+    current = await choose(current, 'b', { x: 5, y: 0 });
+    current = await choose(current, 'b', { x: 4, y: 0 });
+    expect(current.boardState.fog).toEqual({ '1:0': true, '2:0': true, '4:0': true });
+    expect(current.metadata.pendingEffects).toEqual([]);
+  });
+
+  it.each([[false, 1], [true, 3]])('deals the Step Lightly damage on fog=%s before the opponent moves fog', async (onFog, damage) => {
+    const step = card('step', 'Step Lightly', { cardType: CardType.SCHEME }, {
+      fullText: 'Deal 1 damage to one adjacent fighter. If Invisible Man is on a space with a fog token, deal 3 damage instead. Your opponent then moves a fog token up to 2 spaces.',
+    });
+    const base = board(game('invisible-man', 'dracula', [step]));
+    const fog = onFog ? { '0:0': true, '4:0': true } : { '4:0': true };
+    const start = { ...base, boardState: { ...base.boardState, fog } };
+    const played = await executor.executePlayScheme({ gameId: start.gameId, cardId: step.id }, ctx(start, 'a'));
+    expect(played.success).toBe(true);
+    expect(played.gameState!.metadata.pendingEffects![0]).toMatchObject({
+      type: 'TARGET_FIGHTER', playerId: 'a', targetFighterIds: ['b-hero'], damage,
+    });
+    const resolved = await choose(played.gameState!, 'a', { fighterId: 'b-hero' });
+    expect(resolved.fighters.find(fighter => fighter.id === 'b-hero')?.health).toBe(12 - damage);
+    expect(resolved.metadata.pendingEffects![0]).toMatchObject({ playerId: 'b', fogChoice: { mode: 'source' } });
+  });
+
+  it('Vanish keeps the invisible hero alive off the board and restores him before his next action', async () => {
+    const vanish = card('vanish', 'Vanish', { cardType: CardType.SCHEME }, {
+      fullText: 'Recover 1 health. Remove Invisible Man from the board. At the start of your next turn, place Invisible Man in any space. (If you played this as your first action, end your turn.)',
+    });
+    const base = board(game('invisible-man', 'dracula', [vanish]));
+    const start = { ...base, boardState: { ...base.boardState, fog: { '4:0': true } },
+      metadata: { ...base.metadata, actionsRemaining: 2 },
+      fighters: base.fighters.map(fighter => fighter.id === 'a-hero' ? { ...fighter, health: 11 } : fighter) };
+    const played = await executor.executePlayScheme({ gameId: start.gameId, cardId: 'vanish' }, ctx(start, 'a'));
+    expect(played.success).toBe(true);
+    const hidden = deserializeGameState(serializeGameState(played.gameState!));
+    expect(hidden.currentTurnPlayerId).toBe('b');
+    expect(hidden.fighters[0]).toMatchObject({ health: 12, position: { x: -1, y: -1 } });
+    expect(hidden.players[0].isAlive).toBe(true);
+    const ending = await executor.executeEndTurn({ gameId: hidden.gameId }, ctx({
+      ...hidden, metadata: { ...hidden.metadata, actionsRemaining: 0 },
+    }, 'b'));
+    expect(ending.success).toBe(true);
+    expect(ending.gameState!.metadata.pendingEffects![0]).toMatchObject({ playerId: 'a', fogChoice: { mode: 'return' } });
+    const returned = await choose(ending.gameState!, 'a', { x: 4, y: 0 });
+    expect(returned.fighters[0].position).toEqual({ x: 4, y: 0 });
+    expect(returned.metadata).toMatchObject({ actionsRemaining: 2, startedOnFog: true });
+  });
+
+  it('skips schemes that would swap with or damage an absent opposing hero', async () => {
+    const swap = card('swap', 'Swap', { cardType: CardType.SCHEME }, {
+      fullText: 'Choose an opponent. Dracula swaps spaces with their hero. Deal 1 damage to that hero.',
+    });
+    const base = board(game('dracula', 'invisible-man', [swap]));
+    const state = { ...base, fighters: base.fighters.map(fighter => fighter.id === 'b-hero'
+      ? { ...fighter, position: { x: -1, y: -1 } } : fighter) };
+    const played = await executor.executePlayScheme({ gameId: state.gameId, cardId: swap.id }, ctx(state, 'a'));
+    expect(played.success).toBe(true);
+    expect(played.gameState!.fighters).toEqual(state.fighters);
+  });
+
+  it('spends one action on Vanish after gaining an action earlier in the turn', async () => {
+    const bonus = card('extra', 'Extra action', { cardType: CardType.SCHEME }, { fullText: 'Gain 1 action.' });
+    const vanish = card('vanish', 'Vanish', { cardType: CardType.SCHEME }, {
+      fullText: 'Recover 1 health. Remove Invisible Man from the board. At the start of your next turn, place Invisible Man in any space. (If you played this as your first action, end your turn.)',
+    });
+    const base = board(game('invisible-man', 'dracula', [bonus, vanish]));
+    const start = { ...base, metadata: { ...base.metadata, actionsRemaining: 2 } };
+    const gained = await executor.executePlayScheme({ gameId: base.gameId, cardId: bonus.id }, ctx(start, 'a'));
+    expect(gained.gameState?.metadata).toMatchObject({ actionsRemaining: 2, actionsTakenThisTurn: 1 });
+    const hidden = await executor.executePlayScheme({ gameId: base.gameId, cardId: vanish.id }, ctx(gained.gameState!, 'a'));
+    expect(hidden.gameState).toMatchObject({ currentTurnPlayerId: 'a', metadata: { actionsRemaining: 1, actionsTakenThisTurn: 2 } });
+    expect(hidden.gameState!.fighters[0].position).toEqual({ x: -1, y: -1 });
+  });
+});
 
 describe('Robin Hood and Bloody Mary', () => {
   async function scheme(state: GameState, cardId: string): Promise<GameState> {

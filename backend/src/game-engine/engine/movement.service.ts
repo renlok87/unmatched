@@ -9,7 +9,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import type { GameState, Fighter, Position } from '../models';
 import { AStarService, PathCacheService } from '../movement';
 import { isCellPassable, isFreeEndpoint, isTraversable } from '../movement/traversal';
-import { isAdjacent, neighbours, ORTHOGONAL_NESW } from './board-topology';
+import { isMovementAdjacent, movementNeighbours } from './invisible-man';
 
 export interface MovementResult {
   readonly success: boolean;
@@ -129,7 +129,7 @@ export class MovementService {
         continue;
       }
 
-      for (const neighbor of neighbours(state.boardState, current.position, ORTHOGONAL_NESW)) {
+      for (const neighbor of movementNeighbours(state.boardState, fighter, current.position)) {
         const key = this.posKey(neighbor);
         if (visited.has(key)) {
           continue;
@@ -220,7 +220,7 @@ export class MovementService {
         continue;
       }
 
-      if (!isAdjacent(state.boardState, prev, pos)) {
+      if (!isMovementAdjacent(state.boardState, fighter, prev, pos)) {
         return {
           success: false,
           error: `Step (${prev.x},${prev.y})→(${pos.x},${pos.y}) is not a move to an adjacent cell`,

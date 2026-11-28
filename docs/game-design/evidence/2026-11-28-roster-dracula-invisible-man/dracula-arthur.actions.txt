@@ -1,0 +1,116 @@
+ROOM roster-fog-dracula-arthur BTGGAB
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Dracula', True], ['King Arthur', True]]}
+INITIAL [('f-0-hero', 'Dracula', 13), ('f-0-sk0', 'The Sisters 1', 1), ('f-0-sk1', 'The Sisters 2', 1), ('f-0-sk2', 'The Sisters 3', 1)]
+CHOICE 1 seat=0 kind=TARGET_FIGHTER id=ability-dracula-target-p0 optional=True options=[]
+BTGGAB seq=1 turn=1 seat=0 TARGET_FIGHTER
+BTGGAB seq=2 turn=1 seat=0 Dracula: scheme Baptism of Blood
+CHOICE 3 seat=0 kind=PLACE id=cmq7d7avc00gtwi744utv5uh0-fullText-1-p0 optional=False options=[]
+BTGGAB seq=3 turn=1 seat=0 PLACE
+BTGGAB seq=4 turn=1 seat=0 Dracula: scheme Prey Upon
+BTGGAB seq=5 turn=2 seat=1 begin maneuver
+BTGGAB seq=6 turn=2 seat=1 Merlin moves to M26
+BTGGAB seq=7 turn=2 seat=1 Merlin: Aid the Chosen One vs The Sisters 1
+DEFENSE WINDOW 8 Aid the Chosen One 4 The Sisters 1
+BTGGAB seq=8 turn=2 seat=0 no defense
+COMBAT 9 4 0 4 False [('DRAW_CARD', 2, 'APPLIED', 'Aid the Chosen One')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 1), ('The Sisters 3', 1), ('King Arthur', 18), ('Merlin', 7)]
+BTGGAB seq=9 turn=3 seat=0 TARGET_FIGHTER
+BTGGAB seq=10 turn=3 seat=0 Dracula: scheme Mistform
+CHOICE 11 seat=0 kind=PLACE id=cmq7d7ava00gpwi749pu44s6f-fullText-0-p0 optional=False options=[]
+BTGGAB seq=11 turn=3 seat=0 PLACE
+BTGGAB seq=12 turn=3 seat=0 begin maneuver
+BTGGAB seq=13 turn=3 seat=0 The Sisters 3 moves to M13
+BTGGAB seq=14 turn=3 seat=0 begin maneuver
+BTGGAB seq=15 turn=3 seat=0 The Sisters 3 moves to M21
+BTGGAB seq=16 turn=4 seat=1 King Arthur: scheme The Lady of the Lake
+BTGGAB seq=17 turn=4 seat=1 begin maneuver
+BTGGAB seq=18 turn=4 seat=1 Merlin moves to M25
+BTGGAB seq=19 turn=5 seat=0 The Sisters 3: Thirst for Sustenance vs Merlin
+DEFENSE WINDOW 20 Thirst for Sustenance 3 Merlin
+BTGGAB seq=20 turn=5 seat=1 no defense
+CHOICE 21 seat=0 kind=PLACE id=cmq7d7av400gfwi743h1syipw-after-0-p0 optional=None options=[]
+BTGGAB seq=21 turn=5 seat=0 PLACE
+COMBAT 22 3 0 3 False [('PLACE', None, 'CHOICE', 'Thirst for Sustenance')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 18), ('Merlin', 4)]
+BTGGAB seq=22 turn=5 seat=0 Dracula: Beastform vs Merlin
+BTGGAB seq=22 turn=5 seat=0 Dracula: Beastform vs Merlin
+DEFENSE WINDOW 23 Beastform 6 Merlin
+BTGGAB seq=23 turn=5 seat=1 no defense
+CHOICE 24 seat=0 kind=DISCARD_CARDS id=cmq7d7av500ghwi74ylshi2jm-during-0-p0 optional=True options=[]
+BTGGAB seq=24 turn=5 seat=0 DISCARD_CARDS
+COMBAT 25 8 0 8 False [('DISCARD_FOR_VALUE', None, 'CHOICE', 'Beastform')] [('Dracula', 13), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 18), ('Merlin', 0)]
+BTGGAB seq=25 turn=6 seat=1 begin maneuver
+BTGGAB seq=26 turn=6 seat=1 King Arthur moves to M23
+BTGGAB seq=27 turn=6 seat=1 King Arthur: Excalibur vs Dracula
+DEFENSE WINDOW 28 Excalibur 6 Dracula
+BTGGAB seq=28 turn=6 seat=0 Dracula defends with Feint
+COMBAT 30 6 2 4 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Dracula', 9), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 18), ('Merlin', 0)]
+BTGGAB seq=30 turn=7 seat=0 TARGET_FIGHTER
+BTGGAB seq=31 turn=7 seat=0 Dracula: Feint vs King Arthur
+DEFENSE WINDOW 32 Feint 2 King Arthur
+BTGGAB seq=32 turn=7 seat=1 no defense
+COMBAT 33 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Dracula', 9), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 15), ('Merlin', 0)]
+BTGGAB seq=33 turn=7 seat=0 begin maneuver
+BTGGAB seq=34 turn=7 seat=0 draw without moving
+BTGGAB seq=35 turn=8 seat=1 King Arthur: Skirmish vs Dracula
+DEFENSE WINDOW 36 Skirmish 4 Dracula
+BTGGAB seq=36 turn=8 seat=0 Dracula defends with Look Into My Eyes
+CHOICE 38 seat=1 kind=MOVE id=cmq7d7b1l00odwi74c2cay62t-after-0-p0 optional=False options=[]
+BTGGAB seq=38 turn=8 seat=1 MOVE
+COMBAT 39 4 2 2 False [('MODIFY_DEFENSE', 1, 'APPLIED', 'Look Into My Eyes'), ('MOVE', None, 'CHOICE', 'Skirmish')] [('Dracula', 7), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 15), ('Merlin', 0)]
+BTGGAB seq=39 turn=8 seat=1 begin maneuver
+BTGGAB seq=40 turn=8 seat=1 King Arthur moves to M23
+BTGGAB seq=41 turn=9 seat=0 TARGET_FIGHTER
+BTGGAB seq=42 turn=9 seat=0 Dracula: scheme Prey Upon
+BTGGAB seq=43 turn=9 seat=0 begin maneuver
+BTGGAB seq=44 turn=9 seat=0 The Sisters 3 moves to M25
+BTGGAB seq=45 turn=10 seat=1 King Arthur: Skirmish vs Dracula
+DEFENSE WINDOW 46 Skirmish 4 Dracula
+BTGGAB seq=46 turn=10 seat=0 no defense
+BTGGAB seq=47 turn=10 seat=1 MOVE
+COMBAT 48 4 0 4 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Dracula', 4), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 1), ('King Arthur', 13), ('Merlin', 0)]
+BTGGAB seq=48 turn=10 seat=1 begin maneuver
+BTGGAB seq=49 turn=10 seat=1 King Arthur moves to M23
+BTGGAB seq=50 turn=11 seat=0 TARGET_FIGHTER
+BTGGAB seq=51 turn=11 seat=0 Dracula: Ambush vs King Arthur
+DEFENSE WINDOW 52 Ambush 2 King Arthur
+BTGGAB seq=52 turn=11 seat=1 no defense
+COMBAT 53 3 0 3 False [('BOOST', 1, 'APPLIED', 'Ambush')] [('Dracula', 4), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('King Arthur', 10), ('Merlin', 0)]
+BTGGAB seq=53 turn=11 seat=0 begin maneuver
+BTGGAB seq=54 turn=11 seat=0 draw without moving
+BTGGAB seq=55 turn=12 seat=1 King Arthur: Noble Sacrifice vs Dracula
+DEFENSE WINDOW 56 Noble Sacrifice 2 Dracula
+BTGGAB seq=56 turn=12 seat=0 Dracula defends with Do My Bidding
+CHOICE 58 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7avd00gvwi74caffz0db-immediately-0-p0 optional=None options=[]
+REVEALED ['Regroup', 'Regroup', 'Feint', 'Command the Storms', 'Momentous Shift', 'Noble Sacrifice']
+BTGGAB seq=58 turn=12 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['Regroup', 'Regroup', 'Feint', 'Command the Storms', 'Momentous Shift', 'Noble Sacrifice']
+BTGGAB seq=58 turn=12 seat=0 REVEALED_CARD_CHOICE
+REVEALED ['Regroup', 'Regroup', 'Feint', 'Command the Storms', 'Momentous Shift', 'Noble Sacrifice']
+BTGGAB seq=58 turn=12 seat=0 REVEALED_CARD_CHOICE
+COMBAT 59 2 3 0 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Do My Bidding'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Dracula', 4), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('King Arthur', 10), ('Merlin', 0)]
+BTGGAB seq=59 turn=12 seat=1 King Arthur: Noble Sacrifice vs Dracula
+BTGGAB seq=59 turn=12 seat=1 King Arthur: Noble Sacrifice vs Dracula
+DEFENSE WINDOW 60 Noble Sacrifice 2 Dracula
+BTGGAB seq=60 turn=12 seat=0 no defense
+CHOICE 61 seat=1 kind=BOOST_CHOICE id=cmq7d7b1h00o9wi7467rrgo3a-during-0-boost-60 optional=True options=[]
+BTGGAB seq=61 turn=12 seat=1 BOOST_CHOICE
+COMBAT 62 3 0 3 False [('BOOST', None, 'CHOICE', 'Noble Sacrifice')] [('Dracula', 1), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('King Arthur', 10), ('Merlin', 0)]
+CHOICE 62 seat=0 kind=TARGET_FIGHTER id=ability-dracula-target-p0 optional=True options=[]
+BTGGAB seq=62 turn=13 seat=0 TARGET_FIGHTER
+BTGGAB seq=63 turn=13 seat=0 Dracula: Dash vs King Arthur
+DEFENSE WINDOW 64 Dash 3 King Arthur
+BTGGAB seq=64 turn=13 seat=1 no defense
+CHOICE 65 seat=0 kind=MOVE id=cmq7d7av700gjwi74pv2ww3jw-after-0-p0 optional=True options=[]
+BTGGAB seq=65 turn=13 seat=0 MOVE
+COMBAT 66 3 0 3 False [('MOVE', None, 'CHOICE', 'Dash')] [('Dracula', 1), ('The Sisters 1', 0), ('The Sisters 2', 0), ('The Sisters 3', 0), ('King Arthur', 6), ('Merlin', 0)]
+BTGGAB seq=66 turn=13 seat=0 begin maneuver
+BTGGAB seq=67 turn=13 seat=0 Dracula moves to M26
+BTGGAB seq=68 turn=14 seat=1 King Arthur: Regroup vs Dracula
+DEFENSE WINDOW 69 Regroup 1 Dracula
+BTGGAB seq=69 turn=14 seat=0 no defense
+FINAL code=BTGGAB status=FINISHED game=cmwzwfbvp0009l44m2hu1acmo turn=14 seq=70 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Dracula 0
+FINAL FIGHTER The Sisters 1 0
+FINAL FIGHTER The Sisters 2 0
+FINAL FIGHTER The Sisters 3 0
+FINAL FIGHTER King Arthur 6
+FINAL FIGHTER Merlin 0

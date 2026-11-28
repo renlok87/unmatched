@@ -1,4 +1,5 @@
 #include "S08BoardActor.h"
+#include "Algo/AllOf.h"
 #include "Fx/S08CueFx.h"
 #include "Fx/S08FieldFx.h"
 #include "S08ConceptPasteAnim.h"
@@ -1834,10 +1835,38 @@ bool AS08BoardActor::Rebuild(const FS08BoardModel& Board) {
   return true;
 }
 
+void AS08BoardActor::SyncFogTokens(const FS08BoardModel& Board) {
+  if (DrawnFogCells.Num() == Board.FogCells.Num() &&
+      Algo::AllOf(Board.FogCells, [this](const FIntPoint& Cell) { return DrawnFogCells.Contains(Cell); })) return;
+  if (!FogTokenDiscs && CylinderMesh && ArtSolidMaterial) {
+    FogTokenDiscs = NewObject<UInstancedStaticMeshComponent>(this, TEXT("FogTokenDiscs"));
+    FogTokenDiscs->SetupAttachment(RootComponent);
+    FogTokenDiscs->SetStaticMesh(CylinderMesh);
+    FogTokenDiscs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    S08ApplyGameLayerPrimitive(FogTokenDiscs);
+    UMaterialInstanceDynamic* Blue = UMaterialInstanceDynamic::Create(ArtSolidMaterial, FogTokenDiscs);
+    Blue->SetVectorParameterValue(TEXT("Tint"), FLinearColor::FromSRGBColor(FColor(143, 219, 232)));
+    FogTokenDiscs->SetMaterial(0, Blue);
+    FogTokenDiscs->RegisterComponent();
+  }
+  if (!FogTokenDiscs) return;
+  FogTokenDiscs->ClearInstances();
+  DrawnFogCells = Board.FogCells;
+  TArray<FString> Names;
+  for (const FIntPoint& Cell : DrawnFogCells) {
+    const FVector At = Board.CellToWorld(Cell.X, Cell.Y) + FVector(21.0f, -23.0f, 2.5f);
+    FogTokenDiscs->AddInstance(FTransform(FRotator::ZeroRotator, At, FVector(0.27f, 0.27f, 0.052f)));
+    Names.Add(Board.CellLabel(Cell.X, Cell.Y));
+  }
+  Names.Sort();
+  FS08Trace::Write(FString::Printf(TEXT("FOG tokens=%d cells=%s"), Names.Num(), *FString::Join(Names, TEXT(","))));
+}
+
 void AS08BoardActor::SyncFighters(const FS08BoardModel& Board,
                                   const TArray<FS08BoardFighter>& InFighters,
                                   const FString& OwnOwnerId) {
   Fighters = InFighters;
+  SyncFogTokens(Board);
   // Remove actors whose fighter disappeared from the projection.
   for (int32 i = FighterActors.Num() - 1; i >= 0; --i) {
     AS08FighterActor* Actor = FighterActors[i];
@@ -1847,7 +1876,7 @@ void AS08BoardActor::SyncFighters(const FS08BoardModel& Board,
     }
     bool bStillThere = false;
     for (const FS08BoardFighter& Fighter : Fighters) {
-      if (Fighter.Id == Actor->GetFighterId()) {
+      if (Fighter.Id == Actor->GetFighterId() && Board.IsBoardSpace(Fighter.X, Fighter.Y)) {
         bStillThere = true;
         break;
       }
@@ -1858,6 +1887,7 @@ void AS08BoardActor::SyncFighters(const FS08BoardModel& Board,
     }
   }
   for (const FS08BoardFighter& Fighter : Fighters) {
+    if (!Board.IsBoardSpace(Fighter.X, Fighter.Y)) continue;
     AS08FighterActor* Actor = FindFighterActor(Fighter.Id);
     if (!Actor) {
       FActorSpawnParameters Params;

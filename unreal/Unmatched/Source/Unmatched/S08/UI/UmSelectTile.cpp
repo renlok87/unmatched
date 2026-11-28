@@ -121,12 +121,14 @@ void UUmSelectTile::Apply(const FUmSelectTileModel& InModel, const FVector2D& In
     if (Natural > Available && Available > 0.0f) {
       const float SingleLineSize = FMath::FloorToFloat(Font.Size * Available / Natural);
       int32 SplitAt = INDEX_NONE;
-      if (SingleLineSize < 10.0f && Label.FindChar(TEXT(' '), SplitAt)) {
-        const float FirstWidth = UmTextFit::WidthSu(FText::FromString(Label.Left(SplitAt)), CaptionToken);
+      const bool bAtSpace = Label.FindChar(TEXT(' '), SplitAt);
+      if (SingleLineSize < 10.0f && (bAtSpace || Label.FindChar(TEXT('-'), SplitAt))) {
+        const float FirstWidth = UmTextFit::WidthSu(FText::FromString(Label.Left(bAtSpace ? SplitAt : SplitAt + 1)), CaptionToken);
         const float RestWidth = UmTextFit::WidthSu(FText::FromString(Label.Mid(SplitAt + 1)), CaptionToken);
         const float Longest = FMath::Max(FirstWidth, RestWidth);
         Font.Size = FMath::Clamp(FMath::FloorToFloat(Font.Size * Available / Longest), 7.0f, 11.0f);
-        Label[SplitAt] = TEXT('\n');
+        if (bAtSpace) Label[SplitAt] = TEXT('\n');
+        else Label.InsertAt(SplitAt + 1, TEXT('\n'));
       } else {
         Font.Size = FMath::Max(7.0f, SingleLineSize);
       }
