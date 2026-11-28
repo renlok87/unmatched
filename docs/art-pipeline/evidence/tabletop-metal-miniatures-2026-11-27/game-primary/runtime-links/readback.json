@@ -1,0 +1,543 @@
+{
+  "schema": "unmatched.tabletop-roster-linkage-readback/1",
+  "scope": "Current backend helper names, default key matching and explicit variant asset loads on synthetic production-owner fixtures",
+  "rosterCommit": "a9b977eb03226719a6f987734058312f0b263480",
+  "fighterRegistrySha256": "f9ecd338faeee3b16d71de6730ea24f89e6039342fd27ea4d28c1fe847f6d975",
+  "worktreeBuildStamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "ad2c41cd549070f0339ac5a5122e02629a7b5578",
+    "sourceHash": "f9d192203c9ce9444fe1c5a3382ebed0d4c330a1821df6ceffc12f0d0e74f951",
+    "sourceFiles": 517,
+    "builtAt": "2026-11-28T09:40:50.2783098+05:00",
+    "skipBuild": true
+  },
+  "iostoreIndexSha256": "0eea393adc76ace3dae622d22f7c14c7e8b31dcab0b2ff55ce193c5403a14e6f",
+  "backendReadback": {
+    "backend": "GameInitializationService.parseSidekicks and slugifyHeroName run against read-only records from live PostgreSQL",
+    "heroCount": 70,
+    "publishedDefaultKeys": 50,
+    "packagedLookupDefaultKeysMatched": 49,
+    "missingPackagedLookupKey": "SisterWife",
+    "staleNamedRowsSuppressed": {
+      "Bloody Mary": [
+        "Patroclus"
+      ],
+      "Golden Bat": [
+        "Daisy"
+      ],
+      "The Genie": [
+        "Bess"
+      ]
+    },
+    "matchingDefaultAssignments": {
+      "Achilles": {
+        "slug": "achilles",
+        "heroKey": "Achilles",
+        "sidekicks": [
+          {
+            "name": "Patroclus",
+            "key": "Patroclus"
+          }
+        ]
+      },
+      "Alice": {
+        "slug": "alice",
+        "heroKey": "Alice",
+        "sidekicks": [
+          {
+            "name": "The Jabberwock",
+            "key": null
+          }
+        ]
+      },
+      "Annie Christmas": {
+        "slug": "annie-christmas",
+        "heroKey": "AnnieChristmas",
+        "sidekicks": [
+          {
+            "name": "Charlie",
+            "key": "Charlie"
+          }
+        ]
+      },
+      "Beowulf": {
+        "slug": "beowulf",
+        "heroKey": "Beowulf",
+        "sidekicks": [
+          {
+            "name": "Wiglaf",
+            "key": "Wiglaf"
+          }
+        ]
+      },
+      "Bigfoot": {
+        "slug": "bigfoot",
+        "heroKey": "Bigfoot",
+        "sidekicks": [
+          {
+            "name": "The Jackalope",
+            "key": null
+          }
+        ]
+      },
+      "Blackbeard": {
+        "slug": "blackbeard",
+        "heroKey": "Blackbeard",
+        "sidekicks": [
+          {
+            "name": "Seadog",
+            "key": "PirateCrewman"
+          },
+          {
+            "name": "Seadog",
+            "key": "PirateCrewman"
+          }
+        ]
+      },
+      "Bloody Mary": {
+        "slug": "bloody-mary",
+        "heroKey": "BloodyMary",
+        "sidekicks": []
+      },
+      "Chupacabra": {
+        "slug": "chupacabra",
+        "heroKey": "Chupacabra",
+        "sidekicks": []
+      },
+      "Dr. Jill Trent": {
+        "slug": "dr-jill-trent",
+        "heroKey": "DrJillTrent",
+        "sidekicks": [
+          {
+            "name": "Daisy",
+            "key": "Daisy"
+          }
+        ]
+      },
+      "Dracula": {
+        "slug": "dracula",
+        "heroKey": "Dracula",
+        "sidekicks": [
+          {
+            "name": "The Sisters 1",
+            "key": null
+          },
+          {
+            "name": "The Sisters 2",
+            "key": null
+          },
+          {
+            "name": "The Sisters 3",
+            "key": null
+          }
+        ]
+      },
+      "Hamlet": {
+        "slug": "hamlet",
+        "heroKey": "Hamlet",
+        "sidekicks": [
+          {
+            "name": "Rosencrantz & Guildenstern",
+            "key": null
+          }
+        ]
+      },
+      "Harry Houdini": {
+        "slug": "harry-houdini",
+        "heroKey": "HarryHoudini",
+        "sidekicks": [
+          {
+            "name": "Bess",
+            "key": "BessHoudini"
+          }
+        ]
+      },
+      "Invisible Man": {
+        "slug": "invisible-man",
+        "heroKey": "InvisibleMan",
+        "sidekicks": []
+      },
+      "Jekyll & Hyde": {
+        "slug": "jekyll-hyde",
+        "heroKey": "DrJekyll",
+        "sidekicks": []
+      },
+      "King Arthur": {
+        "slug": "king-arthur",
+        "heroKey": "KingArthur",
+        "sidekicks": [
+          {
+            "name": "Merlin",
+            "key": "Merlin"
+          }
+        ]
+      },
+      "Little Red": {
+        "slug": "little-red",
+        "heroKey": "LittleRed",
+        "sidekicks": [
+          {
+            "name": "Huntsman",
+            "key": "Huntsman"
+          }
+        ]
+      },
+      "Loki": {
+        "slug": "loki",
+        "heroKey": "Loki",
+        "sidekicks": []
+      },
+      "Medusa": {
+        "slug": "medusa",
+        "heroKey": "Medusa",
+        "sidekicks": [
+          {
+            "name": "Harpies",
+            "key": "Harpy"
+          },
+          {
+            "name": "Harpies",
+            "key": "Harpy"
+          },
+          {
+            "name": "Harpies",
+            "key": "Harpy"
+          }
+        ]
+      },
+      "Muhammad Ali": {
+        "slug": "muhammad-ali",
+        "heroKey": "MuhammadAli",
+        "sidekicks": []
+      },
+      "Nikola Tesla": {
+        "slug": "nikola-tesla",
+        "heroKey": "NikolaTesla",
+        "sidekicks": []
+      },
+      "Oda Nobunaga": {
+        "slug": "oda-nobunaga",
+        "heroKey": "OdaNobunaga",
+        "sidekicks": [
+          {
+            "name": "Honor Guard",
+            "key": "Ashigaru"
+          },
+          {
+            "name": "Honor Guard",
+            "key": "Ashigaru"
+          }
+        ]
+      },
+      "Pandora": {
+        "slug": "pandora",
+        "heroKey": "Pandora",
+        "sidekicks": [
+          {
+            "name": "Kakodaemon",
+            "key": null
+          },
+          {
+            "name": "Kakodaemon",
+            "key": null
+          }
+        ]
+      },
+      "Robin Hood": {
+        "slug": "robin-hood",
+        "heroKey": "RobinHood",
+        "sidekicks": [
+          {
+            "name": "Outlaws",
+            "key": "LittleJohn"
+          },
+          {
+            "name": "Outlaws",
+            "key": "LittleJohn"
+          },
+          {
+            "name": "Outlaws",
+            "key": "LittleJohn"
+          },
+          {
+            "name": "Outlaws",
+            "key": "LittleJohn"
+          }
+        ]
+      },
+      "Shakespeare": {
+        "slug": "shakespeare",
+        "heroKey": "WilliamShakespeare",
+        "sidekicks": [
+          {
+            "name": "Actor",
+            "key": "ShakespeareActor"
+          },
+          {
+            "name": "Actor",
+            "key": "ShakespeareActor"
+          },
+          {
+            "name": "Actor",
+            "key": "ShakespeareActor"
+          }
+        ]
+      },
+      "Sherlock Holmes": {
+        "slug": "sherlock-holmes",
+        "heroKey": "SherlockHolmes",
+        "sidekicks": [
+          {
+            "name": "Dr. Watson",
+            "key": "DrWatson"
+          }
+        ]
+      },
+      "Sinbad": {
+        "slug": "sinbad",
+        "heroKey": "Sinbad",
+        "sidekicks": [
+          {
+            "name": "The Porter",
+            "key": "ThePorter"
+          }
+        ]
+      },
+      "Sun Wukong": {
+        "slug": "sun-wukong",
+        "heroKey": "SunWukong",
+        "sidekicks": [
+          {
+            "name": "Clones",
+            "key": "SunWukongClone"
+          },
+          {
+            "name": "Clones",
+            "key": "SunWukongClone"
+          },
+          {
+            "name": "Clones",
+            "key": "SunWukongClone"
+          }
+        ]
+      },
+      "The Genie": {
+        "slug": "the-genie",
+        "heroKey": "TheGenie",
+        "sidekicks": []
+      },
+      "The Wayward Sisters": {
+        "slug": "the-wayward-sisters",
+        "heroKey": "WaywardSister",
+        "sidekicks": []
+      },
+      "Titania": {
+        "slug": "titania",
+        "heroKey": "Titania",
+        "sidekicks": [
+          {
+            "name": "Oberon",
+            "key": "Oberon"
+          }
+        ]
+      },
+      "Tomoe Gozen": {
+        "slug": "tomoe-gozen",
+        "heroKey": "TomoeGozen",
+        "sidekicks": []
+      },
+      "Yennenga": {
+        "slug": "yennenga",
+        "heroKey": "Yennenga",
+        "sidekicks": [
+          {
+            "name": "Archers",
+            "key": "YennengaArcher"
+          },
+          {
+            "name": "Archers",
+            "key": "YennengaArcher"
+          }
+        ]
+      }
+    }
+  },
+  "boards": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopFormsGameplayOwners.json",
+      "fixtureSha256": "8f87be281019737f3d8c8fe8865064f2251442618cc291ce9b078108b2a4e918",
+      "seconds": 28.4,
+      "exitCode": 0,
+      "scene": "2026.11.28-04.48.57 BENCH scene fixture=S08BenchMarmoreal-TabletopFormsGameplayOwners.json board=7x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-0-hyde art=1 profile=marmoreal-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "focus": "f-0-hyde",
+      "nativeResolution": [
+        1920,
+        1080
+      ],
+      "shots": {
+        "K1": {
+          "nativeSha256": "f0039225114b8ce7f67b02f6192621daff43f3a69ba26b04cec34d8dbef79705",
+          "file": "marmoreal-K1.jpg",
+          "sha256": "da4a0c9f5383d9d666a5ccc683d9a32ba4ef92395836a8fafe9dc989241d7057"
+        },
+        "K2": {
+          "nativeSha256": "7c1756664fa00f8aa8a31e1342cb80c4050ab797b470818e50929863fe55d188",
+          "file": "marmoreal-K2.jpg",
+          "sha256": "ce41410a1ec66152690d4afc9d48a79a9f8cec1ff29f0c311073bf2a75de51c7"
+        }
+      },
+      "loaded": {
+        "DrJekyll": {
+          "label": "Jekyll & Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "teamLook": "P1",
+          "trace": "2026.11.28-04.48.57 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal mi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Jekyll & Hyde hero=1 look=P1 base=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SM_DrJekyll_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0"
+        },
+        "MrHyde": {
+          "label": "Mr. Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "teamLook": "P1",
+          "trace": "2026.11.28-04.48.57 ARTPREVIEW heroesV2 fighter=f-0-hyde mesh=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal mi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=Mr. Hyde hero=1 look=P1 base=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SM_MrHyde_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister": {
+          "label": "The Wayward Sisters",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.48.57 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Wayward Sisters hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SM_WaywardSister_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton clips=1/4 boundsTop=90.13 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister2": {
+          "label": "Wayward Sister 2",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.48.57 ARTPREVIEW heroesV2 fighter=f-1-sister2 mesh=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Wayward Sister 2 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SM_WaywardSister2_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton clips=1/4 boundsTop=88.16 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister3": {
+          "label": "Wayward Sister 3",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.48.57 ARTPREVIEW heroesV2 fighter=f-1-sister3 mesh=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Wayward Sister 3 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SM_WaywardSister3_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton clips=1/4 boundsTop=88.02 figureTop=88.00 budget=88.0"
+        }
+      },
+      "render": "2026.11.28-04.49.12 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1"
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopFormsGameplayOwners.json",
+      "fixtureSha256": "5985ef6660cdfc5d05da833106902e4fcacaa3dd1f971911b651aa0c06741a46",
+      "seconds": 28.2,
+      "exitCode": 0,
+      "scene": "2026.11.28-04.49.25 BENCH scene fixture=S08BenchSarpedon-TabletopFormsGameplayOwners.json board=9x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-1-sister3 art=1 profile=sarpedon-original views=K1+K2x1.8 warmup=8 settle=4 measure=0 fps=30 profileGpu=0 csv=0",
+      "focus": "f-1-sister3",
+      "nativeResolution": [
+        1920,
+        1080
+      ],
+      "shots": {
+        "K1": {
+          "nativeSha256": "32f36b165d4982530fffafb9c2228a7a3ebe61d9574f3266ab4ace045c25444e",
+          "file": "sarpedon-K1.jpg",
+          "sha256": "902a3431559d4aa1f0636a14901eaf03735dac0e53a4aa5b4d22683bc723e0e5"
+        },
+        "K2": {
+          "nativeSha256": "cd614c3efadce38157f37bc6984b68c7a3328153a0a270d41903f8e6347c48a8",
+          "file": "sarpedon-K2.jpg",
+          "sha256": "dc6ec63413d26c7fa41cf5a82d20321482c255a0026f90a79309ee8d732977d1"
+        }
+      },
+      "loaded": {
+        "DrJekyll": {
+          "label": "Jekyll & Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "teamLook": "P1",
+          "trace": "2026.11.28-04.49.25 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal mi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Jekyll & Hyde hero=1 look=P1 base=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SM_DrJekyll_TabletopMetal_Base baseMi=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Materials/MI_DrJekyll_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton.SK_DrJekyll_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0"
+        },
+        "MrHyde": {
+          "label": "Mr. Hyde",
+          "ownerSlug": "jekyll-hyde",
+          "teamLook": "P1",
+          "trace": "2026.11.28-04.49.25 ARTPREVIEW heroesV2 fighter=f-0-hyde mesh=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal mi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Mr. Hyde hero=1 look=P1 base=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SM_MrHyde_TabletopMetal_Base baseMi=/Game/PipelineCandidates/MrHyde/TabletopMetal/Materials/MI_MrHyde_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton.SK_MrHyde_TabletopMetal_Skeleton clips=1/4 boundsTop=87.99 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister": {
+          "label": "The Wayward Sisters",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.49.25 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Wayward Sisters hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SM_WaywardSister_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Materials/MI_WaywardSister_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton.SK_WaywardSister_TabletopMetal_Skeleton clips=1/4 boundsTop=90.13 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister2": {
+          "label": "Wayward Sister 2",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.49.25 ARTPREVIEW heroesV2 fighter=f-1-sister2 mesh=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Wayward Sister 2 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SM_WaywardSister2_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Materials/MI_WaywardSister2_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton.SK_WaywardSister2_TabletopMetal_Skeleton clips=1/4 boundsTop=88.16 figureTop=88.00 budget=88.0"
+        },
+        "WaywardSister3": {
+          "label": "Wayward Sister 3",
+          "ownerSlug": "the-wayward-sisters",
+          "teamLook": "P2",
+          "trace": "2026.11.28-04.49.25 ARTPREVIEW heroesV2 fighter=f-1-sister3 mesh=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal mi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Wayward Sister 3 hero=1 look=P2 base=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SM_WaywardSister3_TabletopMetal_Base baseMi=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Materials/MI_WaywardSister3_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton.SK_WaywardSister3_TabletopMetal_Skeleton clips=1/4 boundsTop=88.02 figureTop=88.00 budget=88.0"
+        }
+      },
+      "render": "2026.11.28-04.49.40 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1"
+    }
+  },
+  "numberedDraculaInPackage": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopDraculaNumberedSisters.json",
+      "fixtureSha256": "d083136813f0ef301eb5ca2d1ccc723a780a3b28358c2c4c4c99ea2162a82eae",
+      "elapsed": 27.4,
+      "namedSidekicks": [
+        "The Sisters 1",
+        "The Sisters 2",
+        "The Sisters 3"
+      ],
+      "v2Summary": "2026.11.28-04.50.13 ARTPREVIEW heroesV2 summary fighters=5 mapped=2 v2=2",
+      "shots": {
+        "K1": {
+          "file": "marmoreal-dracula-packaged-K1.jpg",
+          "sha256": "25b433d6aaf46fedbbefec8ee26e6a79b919a0cc67c5830a18a817c0b2c97d15",
+          "nativeSha256": "66e9a9ad6fd5b1b658ab271b97cc6db82468130a7fbab9bf4edc7ab72716df65"
+        },
+        "K2": {
+          "file": "marmoreal-dracula-packaged-K2.jpg",
+          "sha256": "4b1c285e88e9e455904bc2c01499ac6866040e86a52d9bae433f0b20ffcd8f52",
+          "nativeSha256": "39956649c9f562e8dcbf039c468b6514afad0ecaf8f8238f93a9f4b80eb6ad4b"
+        }
+      },
+      "render": "2026.11.28-04.50.28 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "expectedAfterFix": "fighters=5 mapped=5 v2=5; all three labels use SisterWife"
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopDraculaNumberedSisters.json",
+      "fixtureSha256": "1a419bfee780f40aba64db6b1cbf65d0dc19379916dc91f606f0d623348a5190",
+      "elapsed": 27.0,
+      "namedSidekicks": [
+        "The Sisters 1",
+        "The Sisters 2",
+        "The Sisters 3"
+      ],
+      "v2Summary": "2026.11.28-04.50.40 ARTPREVIEW heroesV2 summary fighters=5 mapped=2 v2=2",
+      "shots": {
+        "K1": {
+          "file": "sarpedon-dracula-packaged-K1.jpg",
+          "sha256": "5f4f0e40f8fb367a7a13ef9e1dc8aa99c12419bd31908b7a8dd1d406ddef4401",
+          "nativeSha256": "531d2cddfcb703bdd3212d9606afce5ae6071fcd13675f36045c9c81b2480fd5"
+        },
+        "K2": {
+          "file": "sarpedon-dracula-packaged-K2.jpg",
+          "sha256": "0998a221638af5ec9485918b280531ee600b4761cfd8f9147c46ef7cef267c8c",
+          "nativeSha256": "53f72f213160f42ebc6ddab5a00f6950f541e4e869f36e9fd931d7ac36ea3512"
+        }
+      },
+      "render": "2026.11.28-04.50.55 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "expectedAfterFix": "fighters=5 mapped=5 v2=5; all three labels use SisterWife"
+    }
+  },
+  "parallelUncookedMarmoreal": {
+    "source": "Parallel session, uncooked main checkout; changes in progress",
+    "profile": "marmoreal-original",
+    "trace": "trace-2026.11.28-09.16.41.log",
+    "assignments": [
+      "2026.11.28-04.42.16 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 1 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+      "2026.11.28-04.42.16 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=The Sisters 2 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0",
+      "2026.11.28-04.42.16 ARTPREVIEW heroesV2 fighter=f-0-sk2 mesh=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal mi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_P1 yaw=90.0 scale=1.6000 name=The Sisters 3 hero=0 look=P1 base=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SM_SisterWife_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SisterWife/TabletopMetal/Materials/MI_SisterWife_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton.SK_SisterWife_TabletopMetal_Skeleton clips=1/4 boundsTop=72.03 figureTop=72.00 budget=72.0"
+    ]
+  }
+}
