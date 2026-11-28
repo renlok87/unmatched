@@ -1,0 +1,443 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "registryCommit": "6fbbd3028159c54d89a1eca17b7054609c8cdb27",
+  "geometryRoots": {
+    "main": "Project checkout containing the reviewed FBX archives",
+    "metalWorktree": "."
+  },
+  "counts": {
+    "figures": 2,
+    "gamePrimary": 0,
+    "gameVariants": 0,
+    "owners": 2,
+    "clips": 8,
+    "candidateVideos": 16,
+    "pilotVideos": 16,
+    "existingFullRig": 0,
+    "rigRequired": 2
+  },
+  "generation": {
+    "provider": "Google Gemini",
+    "browser": "Google Chrome",
+    "entryPoint": "existing_tab",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "pilotSettings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    }
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "one current satin silver miniature and base on a neutral studio background",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "pilotKeys": [
+      "TheJabberwock",
+      "Wolf"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement",
+      "tail-wing or tail-paw intersection, planted paw slip, footprint above 80% of the board-cell diameter"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ],
+    "reviewPacketScript": "tools/art/prepare_tabletop_motion_review.py",
+    "reviewPacketSchema": "unmatched.tabletop-motion-review-packet/1",
+    "packetLabels": [
+      "X",
+      "Y",
+      "retake"
+    ]
+  },
+  "figures": [
+    {
+      "key": "TheJabberwock",
+      "assetId": "ASSET-THE-JABBERWOCK-001",
+      "ownerHeroSlug": "alice",
+      "fighterName": "The Jabberwock",
+      "displayName": "The Jabberwock",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal",
+        "base": "/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SM_TheJabberwock_TabletopMetal_Base",
+        "scale": 1.67451,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/marmoreal/K2-TheJabberwock-f-0-sk0.png",
+        "lookCheckK2Stage": "board_verified_h2_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "TheJabberwock",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SK_TheJabberwock_TabletopMetal.fbx",
+            "sha256": "99db1c08b4174d9eff47e447b52c4f2becb4f6270a3cab64453238d9102bb30f"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SM_TheJabberwock_TabletopMetal_Base.fbx",
+            "sha256": "c952f004864a4f64d17235ae7b4ce57ff466a1fedd8a1eed154d918312b10d7f"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/side.png",
+        "sha256": null,
+        "status": "awaiting_neutral_still",
+        "historicalManifest": null,
+        "appearanceAnchors": "Keep the same long neck, two short foreclaws, two planted hind soles, two folded wings and single curved tail",
+        "geminiConstraints": "Do not unfurl the wings or raise the miniature off its plinth. Keep the wings and tail apart from each other and clear of the deck. Keep the movement over the same compact footprint."
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Утверждённый 24-костный риг. Фиксировать root и обе задние опоры, отслеживать просветы хвост/крылья/подставка и радиус 33,6 UU. Диагностические 18 поз задают технический ориентир, а игровые клипы предстоит поставить после отбора.",
+        "rigDonor": {
+          "scope": "board_verified_h2_preview",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SK_TheJabberwock_TabletopMetal.fbx",
+            "sha256": "99db1c08b4174d9eff47e447b52c4f2becb4f6270a3cab64453238d9102bb30f"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SM_TheJabberwock_TabletopMetal_Base.fbx",
+            "sha256": "c952f004864a4f64d17235ae7b4ce57ff466a1fedd8a1eed154d918312b10d7f"
+          },
+          "scale": 1.67451,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/build.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "TheJabberwock-H2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-Idle-A",
+              "letter": "A",
+              "direction": "Show one slow breath. The rib cage and neck rise a little while the folded wings follow close to the body. Keep both hind soles planted and the foreclaws clear of the deck throughout",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-Idle-B",
+              "letter": "B",
+              "direction": "Make one alert head cant. One folded wing flexes slightly at the shoulder and settles while the tail counterbalances close to its initial arc. Keep both hind soles planted and both foreclaws clear of the deck",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJabberwock-H2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Wind the neck back a little, then snap the head and jaws forward for one clear accent as the near foreclaw reaches a short distance. Pull the neck and foreclaw back under control. Keep both hind feet planted and the wings folded",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Coil the upper torso and deliver one short downward rake with the near foreclaw, with the head following the strike. Recover along the same compact path. Keep the other foreclaw clear and both hind soles pinned",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJabberwock-H2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-HitReact-A",
+              "letter": "A",
+              "direction": "Give the chest one brisk rearward recoil. Tuck the chin and fold the foreclaws inward as the shoulders absorb the impulse, then recover without a second jolt. Both hind soles remain fixed",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-HitReact-B",
+              "letter": "B",
+              "direction": "Give the near shoulder one short sideways recoil and let the head follow a beat later. Fold the near wing slightly inward as the rear support absorbs the force. Keep both hind soles planted and the tail clear",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "TheJabberwock-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Let the hind knees bend into a controlled crouch. Hang the neck down over the chest and keep the foreclaws tucked clear of the deck. The two hind soles stay on their starting marks as the low pose settles",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Let one shoulder sink slightly before the other, then fold the neck down across the chest into a low asymmetric crouch. Keep both hind soles pinned, both wings folded and both wings clear of the tail and deck",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    },
+    {
+      "key": "Wolf",
+      "assetId": "ASSET-WOLF-001",
+      "ownerHeroSlug": "ancient-leshen",
+      "fighterName": "Wolf",
+      "displayName": "Wolf",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base",
+        "scale": null,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/marmoreal/K2-Wolf-f-1-sk0.png",
+        "lookCheckK2Stage": "board_verified_repaired_draft",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Wolf",
+          "body": {
+            "path": null,
+            "sha256": null
+          },
+          "base": {
+            "path": null,
+            "sha256": null
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/input/side.png",
+        "sha256": null,
+        "status": "awaiting_approved_h2",
+        "historicalManifest": null,
+        "appearanceAnchors": "Keep the same four paws, long muzzle, carved neck ruff, two ears and single lowered bushy tail",
+        "geminiConstraints": "Retain exactly one wolf with the same four limbs and anatomy. Show no full steps or forward travel. Keep the tail clear of both hind legs and the deck and the movement over the same compact footprint."
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Утверждённый 18-костный риг и донор четырёх опор. Для референсов дождаться подтверждённых H2 FBX корпуса и подставки, затем вписать их пути, SHA-256 и игровой масштаб. Два одинаковых помощника используют один комплект.",
+        "rigDonor": {
+          "scope": "board_verified_repaired_draft",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/fbx/SK_Wolf_TabletopMetal.fbx",
+            "sha256": "35e39af5c124ff64b710d6cbd8a15869803ac4a97d9014301b10e702da2b191d"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/fbx/SM_Wolf_TabletopMetal_Base.fbx",
+            "sha256": "968d8485eb56725e4aca51c2ea300465fa2f7ed975681d20ea3133d0c0323fa8"
+          },
+          "scale": 1.46287,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/build.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "Wolf-H2-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-Idle-A",
+              "letter": "A",
+              "direction": "Take one subtle breath through the chest and lift the muzzle just enough to read at tabletop scale. The neck ruff follows. Keep all four paws pinned and the tail in its neutral downward line",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-Idle-B",
+              "letter": "B",
+              "direction": "Shift weight gently from shoulders toward hips while making one small alert head tilt. Let the lowered tail follow with a short counter-motion and keep all four paw pads on their starting marks",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "Wolf-H2-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-LungeAttack-A",
+              "letter": "A",
+              "direction": "Gather the shoulders, then send the muzzle forward in one compact jaw-snap accent. Keep all four paw pads planted. Stop the head before the cell footprint grows, then pull it back along the same path",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-LungeAttack-B",
+              "letter": "B",
+              "direction": "Lower the shoulders briefly, then add one short near-forepaw feint paired with a muzzle thrust. Keep both hind paws and the far forepaw pinned. Put the lifted paw back on its exact original mark during recovery",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "Wolf-H2-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-HitReact-A",
+              "letter": "A",
+              "direction": "Flinch once back through the shoulders and dip the muzzle as the weight moves rearward. Keep the four paw pads still and the tail low and clear. Raise the head into the starting position without taking a step",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-HitReact-B",
+              "letter": "B",
+              "direction": "Turn the muzzle a short distance away from the near side as the rib cage recoils once across it. Brace through the four planted paws, then bring the torso, head and lowered tail smoothly to centre",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "Wolf-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Gradually buckle both forelegs into a low chest crouch and bow the muzzle, with the hindquarters lowering in support. Keep the four paw pads in place, the tail clear and the muzzle just above the deck",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Lower the hindquarters first, then let the chest and lowered head follow into a compact, slightly asymmetric crouch. Keep the original paw contacts and hold the low pose with the tail clear of the deck",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    }
+  ],
+  "candidateRegistry": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+  "timingSource": "Предварительные игровые тайминги для помощников и существ из основной очереди. Отдельный 10-секундный ролик Gemini служит референсом движения."
+}

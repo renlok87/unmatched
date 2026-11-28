@@ -131,23 +131,27 @@
         "reimport": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/ue-reimport.json"
       },
       "sheet_1c_candidate": {
-        "status": "generation_cap_reached",
+        "status": "accepted",
         "summary": {
           "PASS": 34,
           "WARN": 0,
           "FAIL": 0
         },
-        "verification": "art/imagegen/concept-wolf-codex-r3/verification.json",
-        "visual_score": null,
-        "h2_eligible": false,
-        "front_attempts_used": 4,
+        "verification": "art/imagegen/concept-wolf-codex-r4/verification.json",
+        "visual_score": 8.1,
+        "h2_eligible": true,
+        "front_attempts_used": 6,
         "aligned_front_comparison": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/front-ortho-comparison.json",
         "side_attempts_used": 4,
         "next_probe": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/framing-probe/receipt.json",
-        "block_reason": "Selected front predates the repaired draft. The final profile native raster is 1055×1491 while the correctly sourced front is 1086×1448.",
         "back_attempts_used": 3,
         "back_probe": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/framing-probe/back-g3-receipt.json",
-        "preferred_recovery": "Use the 1086×1448 repaired-draft side G3 and back G2 with one newly authorized matching front."
+        "approval": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-sheet-r2/final.json"
+      },
+      "h2": {
+        "status": "submitted",
+        "task_id": "d3a0f3ba-8de7-483b-83be-1376571c3897",
+        "report": "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/reports/tripo-run.json"
       }
     },
     {
