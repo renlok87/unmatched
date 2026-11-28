@@ -147,10 +147,13 @@ def set_body_material(mesh, instance):
 
 
 def build_pedestal(original, destination, radius):
+    bounds = original.get_bounding_box()
+    return build_pedestal_at_height(destination, radius, bounds.min.z, bounds.max.z)
+
+
+def build_pedestal_at_height(destination, radius, floor, top):
     if ASSETS.does_asset_exist(destination):
         return required_asset(destination, u.StaticMesh)
-    bounds = original.get_bounding_box()
-    floor, top = bounds.min.z, bounds.max.z
     # Keep the original contact planes. The wider bevel nearly meets the existing team ring at its inner edge.
     profile = [u.Vector2D(r, z) for r, z in (
         (radius - 0.85, floor), (radius, floor + 0.75), (radius, top - 0.95), (radius - 1.10, top),

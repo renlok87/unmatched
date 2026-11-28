@@ -1,0 +1,137 @@
+{
+  "mode": "verify",
+  "previewOnly": true,
+  "sources": {
+    "body": {
+      "file": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/export/SK_Loki_H2.fbx",
+      "sha256": "3f3df4ee9c36a88aa6677cbdf78603565c9b702ee4a91781fe0d082cec698d6a"
+    },
+    "base": {
+      "file": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/export/SM_Loki_H2_Base.fbx",
+      "sha256": "4a5c597507a4e461673637bd279954387b9e92b44eef0875f8334f1d83eb0fe6",
+      "usage": "H2 support planes for a procedural tabletop pedestal"
+    },
+    "normal": {
+      "file": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/textures/T_Loki_H2_2K_N.png",
+      "sha256": "9b56bdf86628ecfdf3dcaefa4c9877ba91db6c24f16ebff574af6c4c011af245"
+    },
+    "idle": {
+      "file": "C:/tmp/wt-tabletop-metal-miniatures/art/pipeline-candidates/ASSET-LOKI-001/20261128-tabletop-idle/export/AM_Loki_Idle.fbx",
+      "sha256": "6490ff4a49be58d8167dfd4166a1533f34e966905c01ff356db9085566595907"
+    }
+  },
+  "body": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal.SK_Loki_TabletopMetal",
+  "skeleton": "/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.SK_Loki_Skeleton",
+  "pedestal": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.SM_Loki_TabletopMetal_Base",
+  "idleOnly": {
+    "path": "/Game/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.AM_Loki_Idle",
+    "durationSeconds": 1.0,
+    "frames": 24,
+    "bones": [
+      "SKEL_UM_Humanoid",
+      "root",
+      "hips",
+      "spine",
+      "head",
+      "arm_upper_L",
+      "arm_lower_L",
+      "hand_L",
+      "arm_upper_R",
+      "arm_lower_R",
+      "hand_R",
+      "weapon_R",
+      "leg_upper_L",
+      "leg_lower_L",
+      "foot_L",
+      "leg_upper_R",
+      "leg_lower_R",
+      "foot_R"
+    ]
+  },
+  "rim": {
+    "radiusUU": 20.8,
+    "mesh": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.SM_Loki_TabletopMetal_Base",
+    "teams": {
+      "P1": {
+        "material": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1.MI_Loki_TabletopMetal_Base_P1",
+        "linearTint": [
+          0.807,
+          0.5271,
+          0.1441
+        ],
+        "seams": 0
+      },
+      "P2": {
+        "material": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2.MI_Loki_TabletopMetal_Base_P2",
+        "linearTint": [
+          0.1022,
+          0.2122,
+          0.3467
+        ],
+        "seams": 1
+      }
+    }
+  },
+  "materials": {
+    "MI_Loki_TabletopMetal_P1": {
+      "path": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P1.MI_Loki_TabletopMetal_P1",
+      "normal": "/Game/PipelineCandidates/Loki/TabletopMetal/Textures/T_Loki_TabletopMetal_N.T_Loki_TabletopMetal_N"
+    },
+    "MI_Loki_TabletopMetal_P2": {
+      "path": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P2.MI_Loki_TabletopMetal_P2",
+      "normal": "/Game/PipelineCandidates/Loki/TabletopMetal/Textures/T_Loki_TabletopMetal_N.T_Loki_TabletopMetal_N"
+    },
+    "MI_Loki_TabletopMetal_Base_P1": {
+      "path": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1.MI_Loki_TabletopMetal_Base_P1",
+      "paintedTeamRim": true
+    },
+    "MI_Loki_TabletopMetal_Base_P2": {
+      "path": "/Game/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2.MI_Loki_TabletopMetal_Base_P2",
+      "paintedTeamRim": true
+    }
+  },
+  "bodyBoundsUU": {
+    "center": [
+      2.602,
+      1.0247,
+      29.9234
+    ],
+    "halfSize": [
+      8.3865,
+      8.7276,
+      25.0676
+    ]
+  },
+  "pedestalBoundsUU": {
+    "minimum": [
+      -20.8,
+      -20.8,
+      0.003
+    ],
+    "maximum": [
+      20.8,
+      20.8,
+      5.0
+    ],
+    "size": [
+      41.6,
+      41.6,
+      4.997
+    ]
+  },
+  "contactsUU": {
+    "left": [
+      3.6557,
+      -4.8877,
+      4.8613
+    ],
+    "right": [
+      3.6621,
+      4.7665,
+      4.8558
+    ]
+  },
+  "figureTopUU": 54.991,
+  "bodyLod0Triangles": 44306,
+  "pedestalLod0Triangles": 512
+}

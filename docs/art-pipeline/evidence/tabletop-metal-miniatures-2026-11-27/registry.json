@@ -7012,7 +7012,7 @@
       "asset_id": "ASSET-LOKI-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-LOKI-001/asset-card.yaml",
       "concepts": [
@@ -7068,12 +7068,35 @@
         "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/reports/probes-report.json",
         "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/reports/run-manifest.json",
         "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/preview/compare-front.jpg",
-        "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/preview/probe-culled-closeups.jpg"
+        "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/preview/probe-culled-closeups.jpg",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/ue-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/scale-proof.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/capture-summary.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "a2bc0b7d-7e97-43d9-98de-9322166ab390",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/fixtures/S08BenchMarmoreal-TabletopMetalBatch16.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/marmoreal/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "M17",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/marmoreal/K2-Loki.png"
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/fixtures/S08BenchSarpedon-TabletopMetalBatch16.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/sarpedon/trace.txt",
+        "fighter_id": "f-0-hero",
+        "spaceId": "S31",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/sarpedon/K2-Loki.png"
+      },
       "figure_id": "Loki/hero/loki",
       "historical_local_prototype": {
         "concepts": [
@@ -7086,7 +7109,7 @@
           "art/pipeline-candidates/ASSET-LOKI-001/evidence/acceptance-concept/20261013-front-r2/card.json"
         ]
       },
-      "current_stage": "The original Norse 1c design scored 8.1/10 twice and both 16-part Tripo H2 sources are registered. The revised H2 export has 44,306 figure triangles and 2,260 base triangles. UV, textures, rig and 14/14 deformation probes pass on both the authored Blender mesh and reimported FBX. The largest new backface opening is 8 px (limit 8 px) and no boundary rims open. The tabletop material, game import and Marmoreal/Sarpedon verification are pending. The current H2 atlas shows visible lines on the plinth sidewall in the Blender preview; recheck with the shared tabletop material.",
+      "current_stage": "The original Norse design and 16-part Tripo H2 sources passed mesh validation. The 44,306-triangle cast and neutral board pose use the canonical Loki skeleton. A procedural satin-metal pedestal replaces the textured H2 base, with 79.2% cell usage. Both uncooked ArtView fixtures passed. Packaged readback is pending.",
       "front_approval_score": 8.1,
       "visual_card_id": "AN-79",
       "source_only_tripo_job_id": "3896d02b-f34e-4c81-a305-b55b2343fe14",
@@ -7100,7 +7123,19 @@
         "WARN": 0,
         "FAIL": 0
       },
-      "sheet_approval_score": 8.1
+      "sheet_approval_score": 8.1,
+      "ue_assets": [
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/Rig/SK_Loki.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P1.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P2.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.uasset",
+        "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Textures/T_Loki_TabletopMetal_N.uasset"
+      ]
     },
     {
       "hero": "Pandora",

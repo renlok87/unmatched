@@ -1,0 +1,169 @@
+{
+ "clips": {
+  "Idle": {
+   "validate": {
+    "code": 1,
+    "result": "fail",
+    "fails": [
+     "bones_move"
+    ],
+    "warnings": [
+     "visible_pose_change"
+    ],
+    "report": "art/pipeline-candidates/ASSET-LOKI-001/20261128-tabletop-idle/reports/neutral-rest-validation.json",
+    "peak_joint_shift_of_height": 0.0
+   },
+   "contact": {
+    "code": 0,
+    "result": "pass",
+    "fails": [],
+    "report": "art/pipeline-candidates/ASSET-LOKI-001/20261128-tabletop-idle/reports/contact-Idle.json",
+    "summary": {
+     "foot_slide_L": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 536
+     },
+     "foot_slide_R": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": null,
+      "pinned_frames": 0,
+      "tol": 0.005,
+      "foot_vertices": 560
+     },
+     "weapon_body": {
+      "status": "pass",
+      "soft_violations": [],
+      "soft_frames": 0,
+      "rest_pairs": 0,
+      "rest_bones": {},
+      "max_pairs": 0,
+      "frame": 0,
+      "body_bones": {},
+      "violations": [],
+      "violating_frames": 0,
+      "excluded_grip_bones": [
+       "arm_lower.R",
+       "hand.R"
+      ]
+     },
+     "limb_body_L": {
+      "status": "pass",
+      "rest_regions": {
+       "spine": 11
+      },
+      "max_pairs": 11,
+      "frame": 0,
+      "regions": {
+       "spine": 11
+      },
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "limb_body_R": {
+      "status": "pass",
+      "rest_regions": {},
+      "max_pairs": 0,
+      "frame": 0,
+      "regions": {},
+      "new_region_frames": 0,
+      "pair_violations": [],
+      "soft_violations": [],
+      "wings": false,
+      "level": "fail"
+     },
+     "skin_weight_bleed": {
+      "status": "info",
+      "frames": [],
+      "frame": 0,
+      "max_bleed_fail_edges": 0,
+      "bleed_vertices": 0,
+      "bleed_regions": {},
+      "radius_of_height": 0.1,
+      "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+     },
+     "skin_stretch": {
+      "status": "pass",
+      "fail_frames": [],
+      "torn_frames": [],
+      "warn_frames": [],
+      "frame": 0,
+      "visible_torn_edges": 0,
+      "visible_regions": {},
+      "visible_xyz_cm": [],
+      "fail_edges": 0,
+      "fail_regions": {},
+      "fail_z_of_height": null,
+      "warn_edges": 0,
+      "warn_regions": {},
+      "warn_z_of_height": null,
+      "max_ratio": 1.0,
+      "max_growth_of_height": 0.0,
+      "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+      "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+      "warn_rule": "ребро > 3× rest и > 1.0 % H"
+     },
+     "weapon_tip": {
+      "status": "info",
+      "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+     },
+     "weapon_below_base_top_outside": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0,
+      "tol": 0.002,
+      "note": "оружие вне круга подставки ниже её верха: висит в воздухе у бока подставки"
+     },
+     "below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "worst_bone": null,
+      "tol": 0.002,
+      "base_top_cm": 4.788,
+      "base_radius_cm": 14.702,
+      "base_top_max_vertex_cm": 5.0
+     },
+     "hem_below_base_top": {
+      "status": "pass",
+      "rest_penetration_of_height": 0.0,
+      "max_penetration_of_height": 0.0,
+      "frame": 0,
+      "warn_above": 0.002,
+      "fail_above": 0.015,
+      "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+     },
+     "below_ground": {
+      "status": "pass",
+      "max_of_height": 0.0,
+      "frame": 0
+     },
+     "loop_seam": {
+      "status": "pass",
+      "position_of_height": 0.0,
+      "velocity_of_height": 0.0,
+      "tol": 0.005
+     }
+    }
+   },
+   "passed": false
+  }
+ },
+ "author": {
+  "code": 0,
+  "seconds": 1.7,
+  "lines": [
+   "CLIP_AUTHOR OK Idle art/pipeline-candidates/ASSET-LOKI-001/20261128-tabletop-idle/export/AM_Loki_Idle.fbx rest 1.049e-05 pose 1.3e-05 unreached []"
+  ]
+ },
+ "spec": "art/pipeline-candidates/ASSET-LOKI-001/build-profiles/loki-tabletop-idle.json",
+ "validation_dir": "art/pipeline-candidates/ASSET-LOKI-001/20261128-tabletop-idle/reports"
+}

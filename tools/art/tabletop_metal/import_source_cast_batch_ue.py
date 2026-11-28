@@ -223,6 +223,9 @@ def import_options(role, skeleton):
         if role == "body":
             settings.set_editor_property("import_morph_targets", False)
             settings.set_editor_property("use_t0_as_ref_pose", False)
+            if skeleton is not None:
+                options.set_editor_property("skeleton", skeleton)
+                settings.set_editor_property("update_skeleton_reference_pose", False)
         else:
             settings.set_editor_property("auto_generate_collision", False)
             settings.set_editor_property("combine_meshes", True)
