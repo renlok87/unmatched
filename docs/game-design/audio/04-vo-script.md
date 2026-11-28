@@ -241,7 +241,7 @@
 |---|---|---|---|
 | INVISIBLEMAN-SELECT-01 | Present, if you insist. | Здесь, раз уж настаиваете. | [dry, audible smile] |
 | INVISIBLEMAN-SELECT-02 | Set aside the good coat. | Прибереги приличное пальто. | [businesslike] |
-| INVISIBLEMAN-MATCH-START-01 | Let us test a hypothesis. | Проверим одну гипотезу. | [keen, analytical] |
+| INVISIBLEMAN-MATCH-START-01 | Let us test our hypothesis. | Проверим нашу гипотезу. | [keen, analytical] |
 | INVISIBLEMAN-MATCH-START-02 | Keep looking straight ahead. | Продолжай смотреть прямо. | [false helpfulness] |
 | INVISIBLEMAN-MATCH-START-03 | Mind where you stand. | Смотри, где стоишь. | [clipped warning] |
 | INVISIBLEMAN-MATCHUP-DRACULA-01 | Count. I expected more mirrors. | Граф. Я ожидал больше зеркал. | [light, pointed] |
