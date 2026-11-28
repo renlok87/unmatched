@@ -1,0 +1,1227 @@
+{
+  "schema": "unmatched.h2-bake-profile/1",
+  "profile_id": "yennenga-archer-h2/1",
+  "profile_version": 2,
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "status": "proposed",
+  "expected_part_count": 14,
+  "sources": {
+    "parts_glb": {
+      "role": "geometry-only-scout",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-bowstring-and-soles-scout.glb",
+      "sha256": "c6390fb770fd9687c27a92b2ff999aeaae3d76787eb9b24fdb4f3a076e110034",
+      "bytes": 45187704
+    },
+    "tex_glb": {
+      "role": "repaired-8k-pbr-twin",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-tex8k-pbr-clearance.glb",
+      "sha256": "6ae1363dffe8ba1a925f625924571ff5f48c25cc3f287ea5dad11669dd6aa967",
+      "bytes": 69209240
+    },
+    "source_spec": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/source-specs/tripo-4afc71d0-h2.json",
+    "texture_source_spec": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/source-specs/tripo-4afc71d0-h2-textures.json"
+  },
+  "parts": {
+    "tripo_part_0": {
+      "mesh": "body",
+      "role": "Mantle"
+    },
+    "tripo_part_1": {
+      "mesh": "body",
+      "role": "Tunic and belt"
+    },
+    "tripo_part_2": {
+      "mesh": "base",
+      "role": "Pedestal"
+    },
+    "tripo_part_3": {
+      "mesh": "body",
+      "role": "Right arm"
+    },
+    "tripo_part_4": {
+      "mesh": "weapon",
+      "role": "Upper bow"
+    },
+    "tripo_part_5": {
+      "mesh": "body",
+      "role": "Head and neck"
+    },
+    "tripo_part_6": {
+      "mesh": "body",
+      "role": "Quiver"
+    },
+    "tripo_part_7": {
+      "mesh": "body",
+      "role": "Left arm and grip"
+    },
+    "tripo_part_8": {
+      "mesh": "body",
+      "role": "Right sandal"
+    },
+    "tripo_part_9": {
+      "mesh": "body",
+      "role": "Left sandal"
+    },
+    "tripo_part_10": {
+      "mesh": "body",
+      "role": "Right leg"
+    },
+    "tripo_part_11": {
+      "mesh": "body",
+      "role": "Left leg"
+    },
+    "tripo_part_12": {
+      "mesh": "body",
+      "role": "Lower bow"
+    },
+    "tripo_part_13": {
+      "mesh": "body",
+      "role": "Bowstring"
+    }
+  },
+  "scale": {
+    "figure_top_m": 0.45,
+    "base_diameter_m": 0.416,
+    "base_height_m": 0.06
+  },
+  "orientation": {
+    "method": "ray-escape",
+    "samples_per_part": 4000,
+    "seed": 0,
+    "flip_below_score": -0.5,
+    "expected_inside_out_parts": [],
+    "min_score_after_fix": 0.5
+  },
+  "retopo": {
+    "method": "decimate-collapse",
+    "seed": 0,
+    "deviation_samples": 12000,
+    "measure_hi_topology": false,
+    "target_tris": {
+      "tripo_part_0": 6300,
+      "tripo_part_1": 6800,
+      "tripo_part_2": 1800,
+      "tripo_part_3": 3600,
+      "tripo_part_4": 2200,
+      "tripo_part_5": 6100,
+      "tripo_part_6": 1800,
+      "tripo_part_7": 3700,
+      "tripo_part_8": 1150,
+      "tripo_part_9": 1150,
+      "tripo_part_10": 1550,
+      "tripo_part_11": 1550,
+      "tripo_part_12": 1850,
+      "tripo_part_13": 1000
+    },
+    "cleanup": {
+      "merge_distance_m": 1e-06,
+      "degenerate_distance_m": 1e-07,
+      "tiny_island_area_m2": 2e-07,
+      "degenerate_area_m2": 1e-10
+    },
+    "dense_regions": [
+      {
+        "part": "tripo_part_5",
+        "name": "face",
+        "box_m": [
+          [
+            -0.026,
+            -0.022,
+            0.401
+          ],
+          [
+            0.017,
+            0.007,
+            0.445
+          ]
+        ],
+        "target_tris": 2740
+      }
+    ]
+  },
+  "uv": {
+    "atlas_px": 4096,
+    "runtime_px": 2048,
+    "min_gap_px": 8,
+    "pack_margin_fraction": 0.0013,
+    "max_overlap_px": 0,
+    "density_reference_part": "tripo_part_1",
+    "charts": {
+      "unwrap_method": "MINIMUM_STRETCH",
+      "normal_penalty": 3,
+      "max_rounds": 6,
+      "max_overlap_share": 0,
+      "max_stretch_log_p95": 0.5,
+      "chart_area_cm2": {
+        "default": 18,
+        "tripo_part_0": 32,
+        "tripo_part_1": 30,
+        "tripo_part_2": 150,
+        "tripo_part_3": 10,
+        "tripo_part_4": 6,
+        "tripo_part_5": 9,
+        "tripo_part_7": 10,
+        "tripo_part_12": 6,
+        "tripo_part_13": 2
+      },
+      "regions": [
+        {
+          "part": "tripo_part_5",
+          "name": "face",
+          "box_m": [
+            [
+              -0.026,
+              -0.022,
+              0.401
+            ],
+            [
+              0.017,
+              0.007,
+              0.445
+            ]
+          ],
+          "chart_area_cm2": 28
+        }
+      ],
+      "stretch_min_faces": 12,
+      "smooth_iterations": 4
+    },
+    "texel_priority": {
+      "default": 1,
+      "parts": {
+        "tripo_part_2": 0.45,
+        "tripo_part_4": 1.5,
+        "tripo_part_12": 1.5,
+        "tripo_part_13": 1.5
+      },
+      "regions": [
+        {
+          "part": "tripo_part_5",
+          "name": "face",
+          "box_m": [
+            [
+              -0.026,
+              -0.022,
+              0.401
+            ],
+            [
+              0.017,
+              0.007,
+              0.445
+            ]
+          ],
+          "factor": 2
+        },
+        {
+          "part": "tripo_part_3",
+          "name": "right_hand",
+          "box_m": [
+            [
+              -0.106,
+              -0.046,
+              0.214
+            ],
+            [
+              -0.077,
+              0.019,
+              0.266
+            ]
+          ],
+          "factor": 1.75
+        },
+        {
+          "part": "tripo_part_7",
+          "name": "left_hand",
+          "box_m": [
+            [
+              0.087,
+              -0.044,
+              0.251
+            ],
+            [
+              0.125,
+              -0.011,
+              0.286
+            ]
+          ],
+          "factor": 1.75
+        }
+      ]
+    }
+  },
+  "bake": {
+    "device": "GPU",
+    "resolution": 4096,
+    "ao": {
+      "samples": 128,
+      "distance_m": 0.044,
+      "seed": 0
+    },
+    "normal": {
+      "space": "TANGENT",
+      "include_tripo_normal_map": true,
+      "samples": 1
+    },
+    "emission": {
+      "samples": 1
+    },
+    "cage": {
+      "extrusion_from": "retopo lo_to_hi p99 and hi_to_lo p99 by part",
+      "factor": 1.5,
+      "min_m": 0.0006,
+      "max_m": 0.004,
+      "max_ray_factor": 2.5
+    },
+    "hit_check": {
+      "max_miss_share_warn": 0.01
+    },
+    "ao_exclusions": []
+  },
+  "textures": {
+    "prefix": "T_YennengaArcher_H2",
+    "pad_fill": "8-neighbour dilation edge_extend_px, then pull-push pyramid",
+    "maps": {
+      "BC": "sRGB RGB, from delighted BaseColor",
+      "N": "DirectX for Unreal",
+      "N_OpenGL": "OpenGL for Blender",
+      "ORM": "R = AO, G = Roughness, B = Metallic",
+      "TeamMask": "Legacy RGBA. R = 0 for cast metal. G = plinth rim classification."
+    },
+    "ao_gate": {
+      "min_range_p1_p99": 32,
+      "min_occluded_fraction": 0.02,
+      "occluded_below": 250
+    },
+    "team_mask": {
+      "cloth_parts": [],
+      "base_band": {
+        "part": "tripo_part_2",
+        "normal_z_abs_max": 0.35
+      },
+      "blur": 3
+    },
+    "edge_extend_px": 16,
+    "materials": {
+      "note": "Satin silver for all visible sculpture and pedestal surfaces. The bottom face is the non-metal control of the H2 gate.",
+      "ao_exclusions": [],
+      "rim_filters": [],
+      "metal": {
+        "hue_deg": [
+          -10,
+          370
+        ],
+        "hue_ramp_deg": 1,
+        "ramp": 0.04,
+        "local_radius_px": 3,
+        "close_px": 0,
+        "blur": 1,
+        "parts": {
+          "tripo_part_0": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_1": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_2": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            },
+            "half_spaces": [
+              {
+                "point_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "min_m": 0.003
+              }
+            ]
+          },
+          "tripo_part_3": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_4": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_5": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_6": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_7": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_8": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_9": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_10": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_11": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_12": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          },
+          "tripo_part_13": {
+            "texel": {
+              "s_min": -1,
+              "v_min": -1
+            }
+          }
+        },
+        "basecolor": {
+          "target_srgb": "#BEBDBA",
+          "detail_gamma": 0.75,
+          "detail_clip": [
+            0.65,
+            1.3
+          ]
+        },
+        "metallic": {
+          "min": 0.94,
+          "max": 1
+        },
+        "roughness": {
+          "min": 0.35,
+          "max": 0.45,
+          "detail_weight": 0.6
+        }
+      },
+      "checks": {
+        "metal_core_metallic_min": 0.89,
+        "metal_core_roughness": [
+          0.3,
+          0.46
+        ],
+        "non_metal_metallic_max_8bit": 1,
+        "metal_core_bc_linear_max_channel_p50_min": 0.5
+      }
+    }
+  },
+  "rig": {
+    "skeleton": "UM_HUMANOID_17_v2",
+    "armature_object": "SKEL_UM_Humanoid",
+    "character": "YennengaArcher",
+    "weapon_bone": "weapon.L",
+    "max_influences": 4,
+    "clean_below": 0.01,
+    "bones": [
+      [
+        "root",
+        null,
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.045
+        ]
+      ],
+      [
+        "hips",
+        "root",
+        [
+          -0.001,
+          0.006,
+          0.216
+        ],
+        [
+          -0.002,
+          0.008,
+          0.267
+        ]
+      ],
+      [
+        "spine",
+        "hips",
+        [
+          -0.002,
+          0.008,
+          0.267
+        ],
+        [
+          0,
+          0.007,
+          0.381
+        ]
+      ],
+      [
+        "head",
+        "spine",
+        [
+          0,
+          0.007,
+          0.381
+        ],
+        [
+          -0.002,
+          0.01,
+          0.44
+        ]
+      ],
+      [
+        "arm_upper.L",
+        "spine",
+        [
+          0.044,
+          0.011,
+          0.35
+        ],
+        [
+          0.064,
+          0.008,
+          0.292
+        ]
+      ],
+      [
+        "arm_lower.L",
+        "arm_upper.L",
+        [
+          0.064,
+          0.008,
+          0.292
+        ],
+        [
+          0.096,
+          -0.011,
+          0.274
+        ]
+      ],
+      [
+        "hand.L",
+        "arm_lower.L",
+        [
+          0.096,
+          -0.011,
+          0.274
+        ],
+        [
+          0.115,
+          -0.029,
+          0.267
+        ]
+      ],
+      [
+        "arm_upper.R",
+        "spine",
+        [
+          -0.044,
+          0.003,
+          0.354
+        ],
+        [
+          -0.073,
+          0,
+          0.302
+        ]
+      ],
+      [
+        "arm_lower.R",
+        "arm_upper.R",
+        [
+          -0.073,
+          0,
+          0.302
+        ],
+        [
+          -0.088,
+          -0.022,
+          0.258
+        ]
+      ],
+      [
+        "hand.R",
+        "arm_lower.R",
+        [
+          -0.088,
+          -0.022,
+          0.258
+        ],
+        [
+          -0.091,
+          -0.031,
+          0.23
+        ]
+      ],
+      [
+        "leg_upper.L",
+        "hips",
+        [
+          0.028,
+          0.004,
+          0.214
+        ],
+        [
+          0.034,
+          0.007,
+          0.169
+        ]
+      ],
+      [
+        "leg_lower.L",
+        "leg_upper.L",
+        [
+          0.034,
+          0.007,
+          0.169
+        ],
+        [
+          0.046,
+          0.008,
+          0.09
+        ]
+      ],
+      [
+        "foot.L",
+        "leg_lower.L",
+        [
+          0.046,
+          0.008,
+          0.09
+        ],
+        [
+          0.059,
+          -0.027,
+          0.067
+        ]
+      ],
+      [
+        "leg_upper.R",
+        "hips",
+        [
+          -0.029,
+          0.005,
+          0.214
+        ],
+        [
+          -0.037,
+          0.006,
+          0.169
+        ]
+      ],
+      [
+        "leg_lower.R",
+        "leg_upper.R",
+        [
+          -0.037,
+          0.006,
+          0.169
+        ],
+        [
+          -0.049,
+          0.008,
+          0.09
+        ]
+      ],
+      [
+        "foot.R",
+        "leg_lower.R",
+        [
+          -0.049,
+          0.008,
+          0.09
+        ],
+        [
+          -0.06,
+          -0.026,
+          0.067
+        ]
+      ],
+      [
+        "weapon.L",
+        "hand.L",
+        [
+          0.11015,
+          -0.02515,
+          0.26705
+        ],
+        [
+          0.13815,
+          -0.02515,
+          0.26705
+        ]
+      ]
+    ],
+    "bones_note": "Authored in the numerically measured closed scout frame, with root on the disk floor.",
+    "weights": {
+      "tripo_part_0": {
+        "kind": "cloth",
+        "base_bone": "hips",
+        "top_bone": "spine",
+        "top_blend_z": [
+          0.236,
+          0.28
+        ],
+        "legs": {
+          "L": "leg_upper.L",
+          "R": "leg_upper.R"
+        },
+        "leg_start_z": 0.222,
+        "leg_full_z": 0.133,
+        "leg_max": 0.45,
+        "side_band_m": 0.02
+      },
+      "tripo_part_1": {
+        "kind": "cloth",
+        "base_bone": "hips",
+        "top_bone": "spine",
+        "top_blend_z": [
+          0.236,
+          0.28
+        ],
+        "legs": {
+          "L": "leg_upper.L",
+          "R": "leg_upper.R"
+        },
+        "leg_start_z": 0.222,
+        "leg_full_z": 0.133,
+        "leg_max": 0.45,
+        "side_band_m": 0.02
+      },
+      "tripo_part_3": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.R",
+          "arm_lower.R",
+          "hand.R"
+        ],
+        "bands_m": [
+          0.01,
+          0.008,
+          0.006
+        ]
+      },
+      "tripo_part_4": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      },
+      "tripo_part_5": {
+        "kind": "zblend",
+        "stops": [
+          [
+            "spine",
+            0.375
+          ],
+          [
+            "head",
+            0.397
+          ]
+        ]
+      },
+      "tripo_part_6": {
+        "kind": "rigid",
+        "bone": "hips"
+      },
+      "tripo_part_7": {
+        "kind": "chain",
+        "chain": [
+          "spine",
+          "arm_upper.L",
+          "arm_lower.L",
+          "hand.L"
+        ],
+        "bands_m": [
+          0.025,
+          0.008,
+          0.005
+        ]
+      },
+      "tripo_part_8": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.R",
+          "leg_lower.R",
+          "foot.R"
+        ],
+        "bands_m": [
+          0.011,
+          0.009,
+          0.008
+        ]
+      },
+      "tripo_part_9": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.L",
+          "leg_lower.L",
+          "foot.L"
+        ],
+        "bands_m": [
+          0.011,
+          0.009,
+          0.008
+        ]
+      },
+      "tripo_part_10": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.R",
+          "leg_lower.R",
+          "foot.R"
+        ],
+        "bands_m": [
+          0.011,
+          0.009,
+          0.008
+        ]
+      },
+      "tripo_part_11": {
+        "kind": "chain",
+        "chain": [
+          "hips",
+          "leg_upper.L",
+          "leg_lower.L",
+          "foot.L"
+        ],
+        "bands_m": [
+          0.011,
+          0.009,
+          0.008
+        ]
+      },
+      "tripo_part_12": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      },
+      "tripo_part_13": {
+        "kind": "rigid",
+        "bone": "weapon.L"
+      }
+    },
+    "junctions": [
+      {
+        "part": "tripo_part_5",
+        "with": "tripo_part_0",
+        "band_m": 0.009,
+        "max_distance_mm": 1.4,
+        "note": "neck to collar, preserving weighted continuity"
+      },
+      {
+        "part": "tripo_part_3",
+        "with": "tripo_part_0",
+        "band_m": 0.012,
+        "max_distance_mm": 1.5,
+        "note": "right arm to shoulder wrap"
+      },
+      {
+        "part": "tripo_part_7",
+        "with": "tripo_part_0",
+        "band_m": 0.045,
+        "max_distance_mm": 1.3,
+        "note": "Spread the proximal left-sleeve blend toward the upper arm to prevent folding in the raise probe."
+      },
+      {
+        "part": "tripo_part_10",
+        "with": "tripo_part_1",
+        "band_m": 0.008,
+        "max_distance_mm": 1.3,
+        "note": "right thigh rim to tunic"
+      },
+      {
+        "part": "tripo_part_11",
+        "with": "tripo_part_1",
+        "band_m": 0.008,
+        "max_distance_mm": 1.3,
+        "note": "left thigh rim to tunic"
+      },
+      {
+        "part": "tripo_part_1",
+        "with": "tripo_part_6",
+        "band_m": 0.006,
+        "max_distance_mm": 1.2,
+        "note": "quiver attachment rim in tunic"
+      }
+    ],
+    "seam_pairs": [
+      [
+        "tripo_part_0",
+        "tripo_part_1"
+      ],
+      [
+        "tripo_part_5",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_3",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_7",
+        "tripo_part_0"
+      ],
+      [
+        "tripo_part_10",
+        "tripo_part_1"
+      ],
+      [
+        "tripo_part_11",
+        "tripo_part_1"
+      ],
+      [
+        "tripo_part_8",
+        "tripo_part_10"
+      ],
+      [
+        "tripo_part_9",
+        "tripo_part_11"
+      ],
+      [
+        "tripo_part_1",
+        "tripo_part_6"
+      ]
+    ],
+    "seam_radius_m": 0.0015,
+    "continuity_radius_m": 0.0015
+  },
+  "exports": {
+    "fbx_preset": "blender/_tools/presets/UM_FBX_v1.json",
+    "skeletal_fbx": "SK_YennengaArcher_H2.fbx",
+    "base_fbx": "SM_YennengaArcher_H2_Base.fbx"
+  },
+  "meshes": {
+    "body": "SK_YennengaArcher_H2_Body",
+    "base": "SM_YennengaArcher_H2_Base",
+    "weapon": "SK_YennengaArcher_H2_Bow"
+  },
+  "materials": {
+    "atlas": "M_YennengaArcher_H2_Atlas",
+    "slots_note": "One shared atlas for figure, bow and base."
+  },
+  "preview": {
+    "label": "Yennenga Archer H2",
+    "concepts": {
+      "front": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+      "side": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+      "back": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png"
+    },
+    "frame": {
+      "checks_report": "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+      "side": "left"
+    },
+    "quality_reference": "art/imagegen/hero-quality-v1/reference/medusa-quality-reference.png",
+    "k2": {
+      "fov_deg_horizontal": 35,
+      "pitch_deg": -55,
+      "distances_uu": {
+        "k2-5x": 386,
+        "k2-1p6": 1207
+      },
+      "focus_z_m": 0.225,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "source": "docs/art-pipeline/evidence/p17-control-scene-2026-09-28/frames/p17-k2-5x-medusa-ue-editor.evidence.json, p17-k2-1p6-medusa-ue-editor.evidence.json"
+    },
+    "samples": 64,
+    "backface_culling": true,
+    "channel_views": [
+      {
+        "name": "metallic",
+        "channel": "Blue",
+        "view": "front"
+      },
+      {
+        "name": "metallic",
+        "channel": "Blue",
+        "view": "back"
+      },
+      {
+        "name": "roughness",
+        "channel": "Green",
+        "view": "front"
+      }
+    ],
+    "closeups": [
+      {
+        "name": "face_front",
+        "target_m": [
+          -0.005,
+          -0.008,
+          0.423
+        ],
+        "dir": [
+          0.15,
+          -1,
+          0.05
+        ],
+        "ortho_m": 0.085
+      },
+      {
+        "name": "hand_and_string",
+        "target_m": [
+          0.103,
+          -0.024,
+          0.268
+        ],
+        "dir": [
+          0.42,
+          -1,
+          0.06
+        ],
+        "ortho_m": 0.092
+      },
+      {
+        "name": "mantle_and_quiver",
+        "target_m": [
+          -0.04,
+          -0.004,
+          0.284
+        ],
+        "dir": [
+          -0.4,
+          -1,
+          0.1
+        ],
+        "ortho_m": 0.16
+      },
+      {
+        "name": "rear_ankles",
+        "target_m": [
+          0,
+          0.022,
+          0.095
+        ],
+        "dir": [
+          0.16,
+          1,
+          0.1
+        ],
+        "ortho_m": 0.155
+      },
+      {
+        "name": "bow_grip_and_tip",
+        "target_m": [
+          0.109,
+          -0.011,
+          0.286
+        ],
+        "dir": [
+          0.15,
+          -1,
+          0.08
+        ],
+        "ortho_m": 0.38
+      }
+    ]
+  },
+  "closure": {
+    "spacing_m": 0.005,
+    "bulge_m": 0,
+    "ring_m": 0.006,
+    "min_perimeter_cm": 1.0,
+    "max_median_mm": 1.5,
+    "inventory_min_perimeter_cm": 0.5,
+    "degenerate_area_m2": 1e-10,
+    "rest_visibility": {
+      "pitch_m": 0.001,
+      "max_covers_front_share": 0.0001,
+      "max_covers_front_blob_px": 9
+    },
+    "contact_caps": [
+      {
+        "name": "string_at_wrist",
+        "part": "tripo_part_13",
+        "covered_by": "tripo_part_7",
+        "expect": 1,
+        "min_perimeter_cm": 4.0,
+        "max_median_mm": 1.5,
+        "shape": "harmonic",
+        "spacing_m": 0.0015,
+        "bulge_m": -0.0002
+      },
+      {
+        "name": "wrist_under_string",
+        "part": "tripo_part_7",
+        "covered_by": "tripo_part_13",
+        "expect": 1,
+        "min_perimeter_cm": 4.0,
+        "max_median_mm": 1.5,
+        "shape": "harmonic",
+        "spacing_m": 0.0015,
+        "bulge_m": -0.0004
+      },
+      {
+        "name": "right_sandal_sole",
+        "part": "tripo_part_8",
+        "covered_by": "tripo_part_2",
+        "expect": 1,
+        "min_perimeter_cm": 17,
+        "max_median_mm": 1.0,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": 0
+      },
+      {
+        "name": "left_sandal_sole",
+        "part": "tripo_part_9",
+        "covered_by": "tripo_part_2",
+        "expect": 1,
+        "min_perimeter_cm": 17,
+        "max_median_mm": 1.0,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": 0
+      },
+      {
+        "name": "shoulder_R_hidden_face",
+        "part": "tripo_part_3",
+        "covered_by": "tripo_part_0",
+        "expect": 1,
+        "min_perimeter_cm": 14,
+        "max_median_mm": 0.5,
+        "shape": "harmonic",
+        "spacing_m": 0.003,
+        "bulge_m": -0.0004
+      },
+      {
+        "name": "shoulder_L_hidden_face",
+        "part": "tripo_part_7",
+        "covered_by": "tripo_part_0",
+        "expect": 1,
+        "min_perimeter_cm": 11,
+        "max_median_mm": 0.5,
+        "shape": "harmonic",
+        "spacing_m": 0.003,
+        "bulge_m": -0.0004
+      },
+      {
+        "name": "inner_mantle",
+        "part": "tripo_part_0",
+        "covered_by": "tripo_part_1",
+        "expect": 1,
+        "min_perimeter_cm": 70,
+        "max_median_mm": 0.5,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": -0.0004
+      },
+      {
+        "name": "inner_tunic",
+        "part": "tripo_part_1",
+        "covered_by": "tripo_part_0",
+        "expect": 1,
+        "min_perimeter_cm": 70,
+        "max_median_mm": 0.5,
+        "shape": "harmonic",
+        "spacing_m": 0.004,
+        "bulge_m": -0.0004
+      }
+    ],
+    "rebuild_retopo_caps": [
+      {
+        "name": "pedestal_contact_openings",
+        "part": "tripo_part_2",
+        "z_band_m": [
+          0.055,
+          0.061
+        ],
+        "expect": 2,
+        "shape": "harmonic",
+        "min_perimeter_cm": 40,
+        "spacing_m": 0.012,
+        "bulge_m": 0
+      }
+    ]
+  },
+  "status_note": "H2 assembly from the approved satin silver sculpt. Four inner contact caps close the shoulders and garments. A broader proximal left sleeve blend passes the measured arm raise aperture scout.",
+  "axes": {
+    "blender_front": "-Y",
+    "blender_bow_side": "+X",
+    "expected_ue_front": "+X",
+    "expected_ue_bow_side": "+Y"
+  },
+  "proposed_budget": {
+    "figure_tris_max": 45000,
+    "base_tris_max": 2500
+  },
+  "sockets": [
+    {
+      "name": "Weapon",
+      "bone": "weapon.L",
+      "target": "bone_head",
+      "location_uu": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "bone": "head",
+      "target_m": [
+        -0.002,
+        0.009,
+        0.417
+      ],
+      "location_uu": null
+    }
+  ],
+  "seams": {
+    "exposure_threshold_mm": 1.5,
+    "max_open_share": 0.05,
+    "loop_min_perimeter_cm": 1.0,
+    "max_new_blob_px": 8,
+    "raycast": {
+      "pitch_m": 0.0015,
+      "margin_m": 0.1,
+      "posed_clearance_m": 0.005
+    },
+    "loop_cover": "per_vertex",
+    "note": "Standard stress probes with diagnostic skin; full pose/ray/FBX gates target the atlas-integrated build."
+  }
+}

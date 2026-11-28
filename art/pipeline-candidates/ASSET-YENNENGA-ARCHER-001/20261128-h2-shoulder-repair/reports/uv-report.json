@@ -1,0 +1,899 @@
+{
+  "atlas_px": 4096,
+  "caps": {
+    "count": 10,
+    "note": "cap texels are filled by the textures stage from their rim (caps.npz), not baked",
+    "per_cap": [
+      {
+        "boundary_vertices": 435,
+        "cap": 1,
+        "faces": 1365,
+        "label": 1,
+        "part": "tripo_part_0",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 901
+      },
+      {
+        "boundary_vertices": 489,
+        "cap": 1,
+        "faces": 1187,
+        "label": 1001,
+        "part": "tripo_part_1",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 839
+      },
+      {
+        "boundary_vertices": 269,
+        "cap": 1,
+        "faces": 383,
+        "label": 2001,
+        "part": "tripo_part_2",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 327
+      },
+      {
+        "boundary_vertices": 180,
+        "cap": 2,
+        "faces": 290,
+        "label": 2002,
+        "part": "tripo_part_2",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 236
+      },
+      {
+        "boundary_vertices": 175,
+        "cap": 1,
+        "faces": 437,
+        "label": 3001,
+        "part": "tripo_part_3",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 307
+      },
+      {
+        "boundary_vertices": 42,
+        "cap": 1,
+        "faces": 64,
+        "label": 7001,
+        "part": "tripo_part_7",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 54
+      },
+      {
+        "boundary_vertices": 158,
+        "cap": 2,
+        "faces": 308,
+        "label": 7002,
+        "part": "tripo_part_7",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 234
+      },
+      {
+        "boundary_vertices": 131,
+        "cap": 1,
+        "faces": 377,
+        "label": 8001,
+        "part": "tripo_part_8",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 255
+      },
+      {
+        "boundary_vertices": 92,
+        "cap": 1,
+        "faces": 336,
+        "label": 9001,
+        "part": "tripo_part_9",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 215
+      },
+      {
+        "boundary_vertices": 68,
+        "cap": 1,
+        "faces": 90,
+        "label": 13001,
+        "part": "tripo_part_13",
+        "rim_match_max_mm": 0.0,
+        "rim_ring_m": null,
+        "vertices": 80
+      }
+    ],
+    "rim_samples": 5394,
+    "texel_priority": null,
+    "texels_4k": 691000
+  },
+  "checks": {
+    "island_gap_px_at_4k": {
+      "expected": ">= 8",
+      "measured": 8,
+      "note": "raster at pixel centres; None = no two islands closer than the BFS horizon",
+      "passed": true
+    },
+    "no_folded_uv_triangles": {
+      "expected": 0,
+      "measured": {
+        "tripo_part_0": 0,
+        "tripo_part_1": 0,
+        "tripo_part_10": 0,
+        "tripo_part_11": 0,
+        "tripo_part_12": 0,
+        "tripo_part_13": 0,
+        "tripo_part_2": 0,
+        "tripo_part_3": 0,
+        "tripo_part_4": 0,
+        "tripo_part_5": 0,
+        "tripo_part_6": 0,
+        "tripo_part_7": 0,
+        "tripo_part_8": 0,
+        "tripo_part_9": 0
+      },
+      "passed": true
+    },
+    "priority_face_denser_than_body": {
+      "expected": "face >= 1.5 x dress",
+      "measured": {
+        "dress": 49.463,
+        "face": 98.927,
+        "reference_part": "tripo_part_1"
+      },
+      "passed": true
+    },
+    "raster_overlap_px": {
+      "expected": "<= 0",
+      "measured": 0,
+      "note": "pixel centres strictly inside two or more UV triangles (any islands, any parts)",
+      "passed": true
+    },
+    "uv_inside_0_1": {
+      "expected": "[0, 1]",
+      "measured": [
+        [
+          0.0013,
+          0.0013
+        ],
+        [
+          0.995516,
+          0.996531
+        ]
+      ],
+      "passed": true
+    }
+  },
+  "coverage_share": 0.4803,
+  "footprints": {
+    "note": "BC/RM/AO of faces hidden at rest under the covering part, from the visible surface around them (footprints.npz); their normal map stays baked",
+    "per_contact": [],
+    "texels_4k": 0
+  },
+  "islands_total": 751,
+  "min_gap_px": 8,
+  "pack": {
+    "margin": 0.0013,
+    "margin_method": "FRACTION",
+    "rotate": "ANY",
+    "shape_method": "CONCAVE"
+  },
+  "parts": {
+    "tripo_part_0": {
+      "area_cm2": 462.428,
+      "caps": {
+        "area_cm2": 95.24,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 233016.6
+      },
+      "islands": 126,
+      "priority_factor_default": 1,
+      "raster_px": 1364505,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 1131391.7
+    },
+    "tripo_part_1": {
+      "area_cm2": 440.638,
+      "caps": {
+        "area_cm2": 82.511,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 201874.5
+      },
+      "islands": 83,
+      "priority_factor_default": 1,
+      "raster_px": 1279978,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 1078078.1
+    },
+    "tripo_part_10": {
+      "area_cm2": 100.096,
+      "caps": null,
+      "islands": 14,
+      "priority_factor_default": 1,
+      "raster_px": 244900,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 244898.2
+    },
+    "tripo_part_11": {
+      "area_cm2": 99.697,
+      "caps": null,
+      "islands": 6,
+      "priority_factor_default": 1,
+      "raster_px": 243945,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 243922.0
+    },
+    "tripo_part_12": {
+      "area_cm2": 60.845,
+      "caps": null,
+      "islands": 16,
+      "priority_factor_default": 1.5,
+      "raster_px": 334944,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 37.098,
+      "texel_density_px_per_cm_4k": 74.195,
+      "uv_area_px": 334947.7
+    },
+    "tripo_part_13": {
+      "area_cm2": 38.66,
+      "caps": {
+        "area_cm2": 0.577,
+        "texel_density_px_per_cm_4k": 74.195,
+        "uv_area_px": 3176.4
+      },
+      "islands": 31,
+      "priority_factor_default": 1.5,
+      "raster_px": 215852,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 37.098,
+      "texel_density_px_per_cm_4k": 74.195,
+      "uv_area_px": 212820.3
+    },
+    "tripo_part_2": {
+      "area_cm2": 3376.25,
+      "caps": {
+        "area_cm2": 192.357,
+        "texel_density_px_per_cm_4k": 22.259,
+        "uv_area_px": 95302.2
+      },
+      "islands": 121,
+      "priority_factor_default": 0.45,
+      "raster_px": 1768417,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 11.129,
+      "texel_density_px_per_cm_4k": 22.259,
+      "uv_area_px": 1672739.8
+    },
+    "tripo_part_3": {
+      "area_cm2": 132.665,
+      "caps": {
+        "area_cm2": 13.655,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 33408.4
+      },
+      "islands": 32,
+      "priority_factor_default": 1,
+      "raster_px": 579001,
+      "regions": [
+        "right_hand"
+      ],
+      "texel_density_px_per_cm_2k": 32.065,
+      "texel_density_px_per_cm_4k": 64.131,
+      "uv_area_px": 545616.2
+    },
+    "tripo_part_4": {
+      "area_cm2": 71.134,
+      "caps": null,
+      "islands": 22,
+      "priority_factor_default": 1.5,
+      "raster_px": 391580,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 37.098,
+      "texel_density_px_per_cm_4k": 74.195,
+      "uv_area_px": 391586.9
+    },
+    "tripo_part_5": {
+      "area_cm2": 127.81,
+      "caps": null,
+      "islands": 19,
+      "priority_factor_default": 1,
+      "raster_px": 584149,
+      "regions": [
+        "face"
+      ],
+      "texel_density_px_per_cm_2k": 33.803,
+      "texel_density_px_per_cm_4k": 67.605,
+      "uv_area_px": 584148.4
+    },
+    "tripo_part_6": {
+      "area_cm2": 85.619,
+      "caps": null,
+      "islands": 232,
+      "priority_factor_default": 1,
+      "raster_px": 209670,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 209478.7
+    },
+    "tripo_part_7": {
+      "area_cm2": 84.835,
+      "caps": {
+        "area_cm2": 9.093,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 22247.1
+      },
+      "islands": 28,
+      "priority_factor_default": 1,
+      "raster_px": 407254,
+      "regions": [
+        "left_hand"
+      ],
+      "texel_density_px_per_cm_2k": 33.682,
+      "texel_density_px_per_cm_4k": 67.364,
+      "uv_area_px": 384967.6
+    },
+    "tripo_part_8": {
+      "area_cm2": 67.603,
+      "caps": {
+        "area_cm2": 20.896,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 51124.1
+      },
+      "islands": 9,
+      "priority_factor_default": 1,
+      "raster_px": 216545,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 165400.4
+    },
+    "tripo_part_9": {
+      "area_cm2": 67.762,
+      "caps": {
+        "area_cm2": 20.795,
+        "texel_density_px_per_cm_4k": 49.463,
+        "uv_area_px": 50876.7
+      },
+      "islands": 12,
+      "priority_factor_default": 1,
+      "raster_px": 216648,
+      "regions": [],
+      "texel_density_px_per_cm_2k": 24.732,
+      "texel_density_px_per_cm_4k": 49.463,
+      "uv_area_px": 165788.1
+    }
+  },
+  "passed": true,
+  "region_density_px_per_cm_4k": {
+    "face": 98.927,
+    "left_hand": 86.561,
+    "right_hand": 86.561
+  },
+  "stage": "uv",
+  "status": "измерено",
+  "unwrap": {
+    "charts": {
+      "tripo_part_0": {
+        "charts": 124,
+        "fallback_charts": 2,
+        "fallback_faces": 91,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 18,
+            "round": 0
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 2
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 3
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 5
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.4695,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_1": {
+        "charts": 79,
+        "fallback_charts": 2,
+        "fallback_faces": 32,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 6,
+            "charts_unwrapped": 18,
+            "round": 0
+          },
+          {
+            "bad": 5,
+            "charts_unwrapped": 12,
+            "round": 1
+          },
+          {
+            "bad": 7,
+            "charts_unwrapped": 10,
+            "round": 2
+          },
+          {
+            "bad": 7,
+            "charts_unwrapped": 14,
+            "round": 3
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 14,
+            "round": 4
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 8,
+            "round": 5
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.5162,
+        "stretch_log_p95_median": 0.0343
+      },
+      "tripo_part_10": {
+        "charts": 13,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 0
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 2
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 4
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 5
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.4278,
+        "stretch_log_p95_median": 0.1095
+      },
+      "tripo_part_11": {
+        "charts": 6,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 0,
+            "charts_unwrapped": 6,
+            "round": 0
+          }
+        ],
+        "stretch_log_p95_max": 0.2767,
+        "stretch_log_p95_median": 0.1567
+      },
+      "tripo_part_12": {
+        "charts": 14,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 2,
+            "charts_unwrapped": 11,
+            "round": 0
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 1
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 2
+          }
+        ],
+        "stretch_log_p95_max": 0.3886,
+        "stretch_log_p95_median": 0.1724
+      },
+      "tripo_part_13": {
+        "charts": 31,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 5,
+            "charts_unwrapped": 21,
+            "round": 0
+          },
+          {
+            "bad": 4,
+            "charts_unwrapped": 10,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 8,
+            "round": 2
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 3
+          }
+        ],
+        "stretch_log_p95_max": 0.499,
+        "stretch_log_p95_median": 0.1577
+      },
+      "tripo_part_2": {
+        "charts": 121,
+        "fallback_charts": 3,
+        "fallback_faces": 56,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 5,
+            "charts_unwrapped": 25,
+            "round": 0
+          },
+          {
+            "bad": 8,
+            "charts_unwrapped": 10,
+            "round": 1
+          },
+          {
+            "bad": 9,
+            "charts_unwrapped": 16,
+            "round": 2
+          },
+          {
+            "bad": 9,
+            "charts_unwrapped": 18,
+            "round": 3
+          },
+          {
+            "bad": 9,
+            "charts_unwrapped": 18,
+            "round": 4
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 18,
+            "round": 5
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 2.09,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_3": {
+        "charts": 30,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 16,
+            "round": 0
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 2
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 3
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 4
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 4,
+            "round": 5
+          }
+        ],
+        "stretch_log_p95_max": 0.4768,
+        "stretch_log_p95_median": 0.1824
+      },
+      "tripo_part_4": {
+        "charts": 22,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 12,
+            "round": 0
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 1
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 2
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 4
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 5
+          }
+        ],
+        "stretch_log_p95_max": 0.4189,
+        "stretch_log_p95_median": 0.1486
+      },
+      "tripo_part_5": {
+        "charts": 17,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 1,
+            "charts_unwrapped": 14,
+            "round": 0
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 1
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 2
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 3
+          }
+        ],
+        "stretch_log_p95_max": 0.491,
+        "stretch_log_p95_median": 0.2821
+      },
+      "tripo_part_6": {
+        "charts": 232,
+        "fallback_charts": 5,
+        "fallback_faces": 194,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 4,
+            "charts_unwrapped": 5,
+            "round": 0
+          },
+          {
+            "bad": 6,
+            "charts_unwrapped": 8,
+            "round": 1
+          },
+          {
+            "bad": 7,
+            "charts_unwrapped": 12,
+            "round": 2
+          },
+          {
+            "bad": 7,
+            "charts_unwrapped": 14,
+            "round": 3
+          },
+          {
+            "bad": 8,
+            "charts_unwrapped": 14,
+            "round": 4
+          },
+          {
+            "bad": 6,
+            "charts_unwrapped": 16,
+            "round": 5
+          },
+          {
+            "bad": 5,
+            "charts_unwrapped": 12,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.4655,
+        "stretch_log_p95_median": 0.0
+      },
+      "tripo_part_7": {
+        "charts": 25,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 5,
+            "charts_unwrapped": 11,
+            "round": 0
+          },
+          {
+            "bad": 3,
+            "charts_unwrapped": 10,
+            "round": 1
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 6,
+            "round": 2
+          },
+          {
+            "bad": 2,
+            "charts_unwrapped": 4,
+            "round": 3
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 4,
+            "round": 4
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 5
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 6
+          }
+        ],
+        "stretch_log_p95_max": 0.9891,
+        "stretch_log_p95_median": 0.1751
+      },
+      "tripo_part_8": {
+        "charts": 9,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 3,
+            "charts_unwrapped": 6,
+            "round": 0
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 6,
+            "round": 1
+          }
+        ],
+        "stretch_log_p95_max": 0.374,
+        "stretch_log_p95_median": 0.2534
+      },
+      "tripo_part_9": {
+        "charts": 8,
+        "fallback_charts": 0,
+        "fallback_faces": 0,
+        "folded_triangles": 0,
+        "max_overlap_share": 0.0,
+        "rounds": [
+          {
+            "bad": 1,
+            "charts_unwrapped": 6,
+            "round": 0
+          },
+          {
+            "bad": 1,
+            "charts_unwrapped": 2,
+            "round": 1
+          },
+          {
+            "bad": 0,
+            "charts_unwrapped": 2,
+            "round": 2
+          }
+        ],
+        "stretch_log_p95_max": 0.4316,
+        "stretch_log_p95_median": 0.3108
+      }
+    },
+    "method": "voronoi charts + MINIMUM_STRETCH (fallback: one island per face)"
+  }
+}
