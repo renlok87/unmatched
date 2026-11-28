@@ -1,7 +1,7 @@
 {
   "asset_id": "ASSET-ROSENCRANTZ-001",
   "stage": "2 H2 paired supported geometry",
-  "status": "geometry exported, texture running",
+  "status": "source registered",
   "task_id": "cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
   "task_url": "https://studio.tripo3d.ai/workspace/segmentation/cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
   "date": "2026-11-28",
@@ -45,9 +45,9 @@
   "balance_after": 18805,
   "observed_debit": 60,
   "geometry_export_status": "complete",
-  "texture_status": "submitted",
-  "pbr_status": "not started",
-  "textured_export_status": "pending",
+  "texture_status": "complete in Studio",
+  "pbr_status": "complete in Studio",
+  "textured_export_status": "complete",
   "geometry_export": {
     "file": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
     "sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
@@ -81,5 +81,98 @@
     "observed_debit": 30
   },
   "geometry_audit": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-geometry-audit.json",
-  "texture_status_readback": "The 8K job remained active after reloading the same task. The balance stayed at 18775 and no replacement request was submitted."
+  "texture_status_readback": "The 8K task finished with no extra request. Its PBR form shows 1,899,436 triangle faces and 989,573 vertices after UV splitting.",
+  "pbr_settings_prepared": {
+    "same_task": true,
+    "quoted": 5,
+    "balance": 18775
+  },
+  "pbr": {
+    "same_task": true,
+    "price_on_button": 5,
+    "balance_before": 18775,
+    "balance_after": 18770,
+    "observed_debit": 5
+  },
+  "source_spec": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-cda51fb2-h2.json",
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model multi-view H3.1 / Balanced parts / Ultra triangle 2M",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 18865,
+        "balance_after": 18805
+      }
+    },
+    {
+      "op": "texture",
+      "mode": "8K with Remove Lighting",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 18805,
+        "balance_after": 18775
+      }
+    },
+    {
+      "op": "pbr",
+      "mode": "Studio PBR on the same private task",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 5,
+        "observed_debit": 5,
+        "balance_before": 18775,
+        "balance_after": 18770
+      }
+    }
+  ],
+  "exports": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
+      "expected_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
+      "expected_bytes": 45708740,
+      "produced_by": "generate",
+      "origin": "Raw Studio geometry export with parts",
+      "in_git": false
+    },
+    {
+      "role": "h2-tex8k-pbr-glb",
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-tex8k-pbr.glb",
+      "expected_sha256": "6c7e7f508cb150c0666afff58975e38962d7e47f90d86240990b1ce209277ad0",
+      "expected_bytes": 71127644,
+      "produced_by": "pbr",
+      "origin": "Raw Studio GLB after 8K unlit texture and PBR",
+      "in_git": false
+    }
+  ],
+  "geometry_match": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/geometry-match.json",
+  "observed_total_cost_credits": 95,
+  "source_registration": {
+    "exit": 0,
+    "id": "tripo-cda51fb2-h2",
+    "manifest": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/manifest.json",
+    "files": 2
+  },
+  "studio_settings_after": {
+    "tab": "HD Model",
+    "input": "Single image",
+    "generate_parts": true,
+    "part_detail": "Balanced",
+    "texture_8k": false,
+    "privacy": "Private",
+    "model": "H3.5 Preview",
+    "image_input": "empty in single-image form",
+    "restored": true
+  }
 }

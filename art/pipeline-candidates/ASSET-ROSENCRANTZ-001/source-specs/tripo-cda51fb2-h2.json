@@ -1,0 +1,143 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-cda51fb2-h2",
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "service": "tripo-studio",
+  "task_id": "cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
+  "date": "2026-11-28",
+  "iteration": "Stage 2 H2 from the accepted paired 1c sheet",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Studio selection"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-front.png",
+        "sha256": "7790beda6393014d161293fdbb660d9dd46a0480cdb9115ed3ab3a4af2216960"
+      },
+      "left": null,
+      "right": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
+        "sha256": "af95a6449c333e539d94453aec41684124b5760447661bda4de342762fb1f438"
+      },
+      "back": {
+        "path": "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-back.png",
+        "sha256": "61491c1809acfb4f04f9d12fc64f00efa5890e69f7ba36fac3bdaf0ee26345b7"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json",
+    "concept_prompts": "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/inputs.json",
+    "slot_note": "FRONT=front, RIGHT=side, BACK=back; LEFT empty. The near right dagger is visible in the verified draft profile.",
+    "settings": {
+      "tab": "HD Model",
+      "input": "Multi-view",
+      "slots": [
+        "FRONT",
+        "RIGHT",
+        "BACK"
+      ],
+      "left": null,
+      "generate_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "texture_8k": false,
+      "privacy": "Private",
+      "model": "H3.1 – Refined & Reliable"
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model multi-view H3.1 / Balanced parts / Ultra triangle 2M",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 18865,
+        "balance_after": 18805
+      }
+    },
+    {
+      "op": "texture",
+      "mode": "8K with Remove Lighting",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 18805,
+        "balance_after": 18775
+      }
+    },
+    {
+      "op": "pbr",
+      "mode": "Studio PBR on the same private task",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 5,
+        "observed_debit": 5,
+        "balance_before": 18775,
+        "balance_after": 18770
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
+      "expected_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
+      "expected_bytes": 45708740,
+      "produced_by": "generate",
+      "origin": "Raw Studio geometry export with parts",
+      "in_git": false
+    },
+    {
+      "role": "h2-tex8k-pbr-glb",
+      "path": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-tex8k-pbr.glb",
+      "expected_sha256": "6c7e7f508cb150c0666afff58975e38962d7e47f90d86240990b1ce209277ad0",
+      "expected_bytes": 71127644,
+      "produced_by": "pbr",
+      "origin": "Raw Studio GLB after 8K unlit texture and PBR",
+      "in_git": false
+    }
+  ],
+  "git_policy": "Both original GLB exports are ignored. Recoverable from the Studio job.",
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 19,
+      "glb_triangles": 1899436,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    },
+    "h2-tex8k-pbr-glb": {
+      "glb_mesh_count": 19,
+      "glb_triangles": 1899436,
+      "glb_materials": 19,
+      "glb_images": 57,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "evidence": [
+    "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/geometry-match.json",
+    "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-parts-glb.json",
+    "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-tex8k-pbr-glb.json",
+    "docs/game-design/visual/credits-ledger.json"
+  ]
+}

@@ -6364,7 +6364,7 @@
       "asset_id": "ASSET-ROSENCRANTZ-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "отправлен",
+      "status": "GLB получен",
       "source_gate": "source_identified",
       "brief": "art/imagegen/concept-rosencrantz-pair-codex/asset-card.yaml",
       "concepts": [
@@ -6375,7 +6375,10 @@
         "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-side.png",
         "art/imagegen/concept-rosencrantz-pair-codex/rosencrantz-pair-back.png"
       ],
-      "source_meshes": [],
+      "source_meshes": [
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-tex8k-pbr.glb"
+      ],
       "reports": [
         "art/imagegen/concept-rosencrantz-codex/generation-records.json",
         "art/imagegen/concept-rosencrantz-codex/verification.json",
@@ -6405,7 +6408,10 @@
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-parts-glb.json",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-geometry-audit.json",
-        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/preview-geometry/ortho-framing.json"
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/preview-geometry/ortho-framing.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-cda51fb2-h2.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/geometry-match.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-tex8k-pbr-glb.json"
       ],
       "historical_tripo_jobs": [
         {
@@ -6418,7 +6424,7 @@
       "Sarpedon": null,
       "note": "One grouped gameplay unit. Paired geometry uses the accepted G2 front and its own Tripo draft.",
       "figure_id": "Hamlet/sidekick/rosencrantz",
-      "current_stage": "The accepted 1c sheet was submitted as private H3.1 H2 in FRONT/RIGHT/BACK. The geometry GLB was verified with 19 parts, two separate figures and four sampled foot contacts on the shared base. 8K unlit texturing is active on the same Studio task. PBR, a finished mesh, the grouped rig and board checks are pending.",
+      "current_stage": "Both private H2 GLBs have been registered. All 19 oriented triangle sets match between the geometry export and the 8K/PBR export. The shared pedestal and four sampled sole contacts passed. The geometric clearance between Guildenstern’s dispatch and coat remains unresolved at the lower edge. The grouped rig and both Unreal board checks are pending.",
       "front_approval_score": 8.1,
       "front_approval_scope": "Paired Rosencrantz & Guildenstern G2",
       "visual_card_id": "AN-96",
@@ -6431,7 +6437,9 @@
       "sheet_review_score": 8.1,
       "concept_side_view": "right",
       "h2_geometry_export": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
-      "h2_geometry_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25"
+      "h2_geometry_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
+      "source_spec": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-cda51fb2-h2.json",
+      "h2_source_total_studio_credits": 95
     },
     {
       "hero": "Shakespeare",
@@ -10451,7 +10459,7 @@
       "hero": "Hamlet",
       "db_label": "Rosencrantz & Guildenstern",
       "db_instances": 1,
-      "issue": "paired_h2_geometry_exported_texture_pending"
+      "issue": "paired_h2_registered_grouped_rig_pending"
     }
   ],
   "art_hub_snapshot_location": "original checkout, generated and git-ignored"
