@@ -2457,15 +2457,17 @@
         "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json",
         "docs/art-pipeline/rig/jabberwock-proxy/probe-results.json",
         "docs/art-pipeline/rig/jabberwock-proxy/um-fbx/verification.json",
-        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/jabberwock-request.json"
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/jabberwock-request.json",
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": null,
       "Marmoreal": null,
       "Sarpedon": null,
       "figure_id": "Alice/sidekick/the-jabberwock",
-      "current_stage": "1a front G4 passed independent Codex reviews (8.1, 8.8). A weighted 24-bone proxy passed the UM_FBX_v1 mesh and four clip checks, with 468 samples and a visible-motion warning on Idle. Rig contract approval and a Tripo draft are pending. The single-image H3.1 draft request passed offline input and duplicate checks.",
-      "front_review_score": 8.1
+      "current_stage": "Owner approved the winged rig family. Accepted 1a front G4 and weighted 24-bone proxy preserved. Offline Tripo draft preflight passed; the draft is queued after Kakodaemon and The Jackalope.",
+      "front_review_score": 8.1,
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
     },
     {
       "hero": "Sinbad",
@@ -2933,7 +2935,7 @@
       "asset_id": "ASSET-THE-JACKALOPE-001",
       "art_hub": "lookdev_only",
       "route": "imagegen_tripo_studio",
-      "status": "принят для Tripo",
+      "status": "GLB получен",
       "source_gate": "source_identified",
       "brief": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/missing-sidekick-briefs.md",
       "concepts": [
@@ -2946,7 +2948,8 @@
       ],
       "source_meshes": [
         "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-tripo/source/the-jackalope-draft-tripo-6e646a20.glb",
-        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/source/the-jackalope-draft-rear-clearance.glb"
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/source/the-jackalope-draft-rear-clearance.glb",
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/source/the-jackalope-h2-tripo-7a1603a9-parts12.glb"
       ],
       "reports": [
         "art/imagegen/concept-the-jackalope-codex/generation-records.json",
@@ -2985,18 +2988,27 @@
         "docs/art-pipeline/rig/jackalope-draft-envelope/stock-contact/contacts-repaired.json",
         "docs/art-pipeline/rig/jackalope-draft-envelope/stock-contact/validation-repaired.json",
         "docs/art-pipeline/rig/jackalope-draft-envelope/weight-repair/README.md",
-        "docs/art-pipeline/rig/jackalope-draft-envelope/fold-study/README.md"
+        "docs/art-pipeline/rig/jackalope-draft-envelope/fold-study/README.md",
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/source-specs/tripo-7a1603a9-h2.json",
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/reports/tripo-run.json",
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/build-report.json",
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/pose-sample.json"
       ],
-      "historical_tripo_jobs": [],
-      "tripo_job_id": "6e646a20-f009-4a08-b867-aefba49650e5",
+      "historical_tripo_jobs": [
+        "6e646a20-f009-4a08-b867-aefba49650e5"
+      ],
+      "tripo_job_id": "7a1603a9-d1fc-4e40-8655-9c77ad413beb",
       "Marmoreal": null,
       "Sarpedon": null,
       "figure_id": "Bigfoot/sidekick/the-jackalope",
-      "current_stage": "Accepted 1c sheet and dry-run Tripo request preserved. The refined draft holds the original 33.599 UU radius and passes the four support checks and clip validator without warnings. No skin-stretch warning was found in 237 samples. Regional intersections fell from 1,991 to 1,147 in 18 poses. There are 472 new occurrences relative to the previous weights. A right hip draft comparison cut intersections from 1,684 to 753 over 5,166 common triangles, with peak new triangle straddle of 0.168 UU versus 0.116 UU. Working H2 topology and the production rig contract are pending.",
+      "current_stage": "Accepted 1c views generated and verified in Tripo H3.1. Owner approved the rig family. New H2 mesh skinned and round-tripped in Blender. Both-board gameplay preview pending.",
       "draft_fold_trial": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/fold-study/AM_TheJackalope_DraftMotionProbe_refined.fbx",
       "draft_skin_candidate": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/weight-repair/AM_TheJackalope_DraftMotionProbe_refined.fbx",
       "front_review_score": 8.1,
-      "sheet_review_score": 8.1
+      "sheet_review_score": 8.1,
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+      "draft_stage_history": "Accepted 1c sheet and dry-run Tripo request preserved. The refined draft holds the original 33.599 UU radius and passes the four support checks and clip validator without warnings. No skin-stretch warning was found in 237 samples. Regional intersections fell from 1,991 to 1,147 in 18 poses. There are 472 new occurrences relative to the previous weights. A right hip draft comparison cut intersections from 1,684 to 753 over 5,166 common triangles, with peak new triangle straddle of 0.168 UU versus 0.116 UU. Working H2 topology and the production rig contract are pending."
     },
     {
       "hero": "Robin Hood",
@@ -7454,7 +7466,7 @@
       "asset_id": "ASSET-KAKODAEMON-001",
       "art_hub": "lookdev_only",
       "route": "imagegen_tripo_studio",
-      "status": "принят для Tripo",
+      "status": "GLB получен",
       "source_gate": "source_identified",
       "brief": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/missing-sidekick-briefs.md",
       "concepts": [
@@ -7466,7 +7478,8 @@
         "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png"
       ],
       "source_meshes": [
-        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb"
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb",
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/source/kakodaemon-h2-tripo-afc0a30f-parts10.glb"
       ],
       "reports": [
         "art/imagegen/concept-kakodaemon-codex/generation-records.json",
@@ -7500,17 +7513,26 @@
         "docs/art-pipeline/rig/kakodaemon-draft-envelope/stock-contact/summary.json",
         "docs/art-pipeline/rig/kakodaemon-draft-envelope/joint-clearance.json",
         "docs/art-pipeline/rig/kakodaemon-draft-envelope/budget-probe/README.md",
-        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-draft-footprints.json"
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-draft-footprints.json",
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/source-specs/tripo-afc0a30f-h2.json",
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/reports/tripo-run.json",
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/build-report.json",
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/pose-sample.json"
       ],
-      "historical_tripo_jobs": [],
-      "tripo_job_id": "5be35b6b-24e8-4e0f-94cb-afb70c645245",
+      "historical_tripo_jobs": [
+        "5be35b6b-24e8-4e0f-94cb-afb70c645245"
+      ],
+      "tripo_job_id": "afc0a30f-66a0-48ff-9e4d-b12dcfce06f7",
       "Marmoreal": null,
       "Sarpedon": null,
       "figure_id": "Pandora/sidekick/kakodaemon",
-      "current_stage": "1c passed and main Tripo request prepared. The normalized 10-bone draft FBX clip passed review without warnings and held the original scale within 33.599 UU across 169 samples. The pinned lower smoke, pedestal and root stayed fixed. Production rig contract pending. The stock contact checker confirmed that all 245,650 support vertices stayed anchored across 85 frames. No non-adjacent triangle intersections at the shoulder and elbow weight transitions were found in 169 samples. The reduced draft uses 44,968 figure triangles and a separate 508-triangle pedestal. The 169 motion samples stay within 33.591 UU with no crossings at the measured joint transitions. Skeletal mesh, clip, and stock contact checks passed. Production geometry and rig approval remain pending.",
+      "current_stage": "Accepted 1c views generated and verified in Tripo H3.1. Owner approved the rig family. New H2 mesh skinned and round-tripped in Blender. Both-board gameplay preview pending.",
       "draft_budget_candidate": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-budget-probe/SK_Kakodaemon_BudgetProbe.fbx",
       "front_review_score": 8.1,
-      "sheet_review_score": 8.1
+      "sheet_review_score": 8.1,
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+      "draft_stage_history": "1c passed and main Tripo request prepared. The normalized 10-bone draft FBX clip passed review without warnings and held the original scale within 33.599 UU across 169 samples. The pinned lower smoke, pedestal and root stayed fixed. Production rig contract pending. The stock contact checker confirmed that all 245,650 support vertices stayed anchored across 85 frames. No non-adjacent triangle intersections at the shoulder and elbow weight transitions were found in 169 samples. The reduced draft uses 44,968 figure triangles and a separate 508-triangle pedestal. The 169 motion samples stay within 33.591 UU with no crossings at the measured joint transitions. Skeletal mesh, clip, and stock contact checks passed. Production geometry and rig approval remain pending."
     },
     {
       "hero": "Annie Christmas",
@@ -9053,7 +9075,8 @@
         "docs/art-pipeline/rig/wolf-draft-envelope/envelope.json",
         "docs/art-pipeline/rig/wolf-draft-envelope/motion-readback.json",
         "docs/art-pipeline/rig/wolf-draft-envelope/discrete-geometry-readback.json",
-        "docs/art-pipeline/rig/wolf-draft-envelope/stock-contact/summary.json"
+        "docs/art-pipeline/rig/wolf-draft-envelope/stock-contact/summary.json",
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
@@ -9064,7 +9087,8 @@
       "current_stage": "1c r2 regenerated after local tail repair. Front generation limit reached. G3 differs in native image size. G4 matches the dimensions and fails relative height and pedestal alignment. No saved G3 or G4 triplet passed. Reimported draft rig passed nine kinematics checks with four distinct source supports. The refined FBX passes the four support checks and preserves keyframes and the 33.599 UU radius. No skin-stretch warning was found in 237 samples. In 14 poses, intersecting triangle pair occurrences fell from 1,113 to 354 over the common region, with 54 new occurrences against the original motion. Working H2 topology and production acceptance are pending.",
       "draft_skin_candidate": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/fold-repair/AM_Wolf_DraftMotionProbe_smoothed.fbx",
       "front_review_score": 8.1,
-      "sheet_review_score": 7.5
+      "sheet_review_score": 7.5,
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
     },
     {
       "hero": "Ciri",

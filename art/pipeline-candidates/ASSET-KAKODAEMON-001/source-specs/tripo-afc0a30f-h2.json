@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-afc0a30f-h2",
+  "asset_id": "ASSET-KAKODAEMON-001",
+  "service": "tripo-studio",
+  "task_id": "afc0a30f-66a0-48ff-9e4d-b12dcfce06f7",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/afc0a30f-66a0-48ff-9e4d-b12dcfce06f7",
+  "date": "2026-11-28",
+  "iteration": "Stage 2 H2 geometry from the accepted tabletop 1c views",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI label"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "bytes": 1642627,
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-front.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "327d0f3aa81aa3046b3b63588377d78ac4af52e97d6d0f62fcc21ea2a9582c41"
+      },
+      "left": {
+        "bytes": 1626812,
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-side.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "d8e9a0f405fb969b9c92f95c68f0dc82bab2dfd509cf844683b76eaf4fedf34b"
+      },
+      "right": null,
+      "back": {
+        "bytes": 1714104,
+        "path": "art/imagegen/concept-kakodaemon-codex/kakodaemon-back.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "bfc198db96f72d71006f82273e19c3179c1a29134af1f8c460616d1b3b1c7eae"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/generation-requests/ac32bd53572a292a.json",
+    "slot_note": "FRONT=front, LEFT=side, BACK=back. RIGHT remains empty.",
+    "settings": {
+      "model": "H3.1 – Refined & Reliable",
+      "mode": "HD Model / Multi-view",
+      "slots": [
+        "Front",
+        "Left",
+        "Back"
+      ],
+      "right_slot": null,
+      "privacy": "Private",
+      "generate_in_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh_quality": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "8k_texture": false
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model / Multi-view",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 19165,
+        "balance_after": 19105
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/source/kakodaemon-h2-tripo-afc0a30f-parts10.glb",
+      "expected_sha256": "121811aa5ed868c571c5592481141c80dd90d654bbdcf0cb2dcab382a09c2aac",
+      "expected_bytes": 47531708,
+      "produced_by": "generate",
+      "origin": "Raw Studio geometry GLB export",
+      "in_git": false
+    }
+  ]
+}

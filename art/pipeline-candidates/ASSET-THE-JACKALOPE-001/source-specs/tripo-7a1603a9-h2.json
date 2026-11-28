@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-7a1603a9-h2",
+  "asset_id": "ASSET-THE-JACKALOPE-001",
+  "service": "tripo-studio",
+  "task_id": "7a1603a9-d1fc-4e40-8655-9c77ad413beb",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/7a1603a9-d1fc-4e40-8655-9c77ad413beb",
+  "date": "2026-11-28",
+  "iteration": "Stage 2 H2 geometry from the accepted tabletop 1c views",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI label"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "bytes": 1601053,
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-front.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "b5b2868e4604b35ce04e37c342d1eca00e99aea82a59fc8b33d95ac3723e46e3"
+      },
+      "left": {
+        "bytes": 1529246,
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-side.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "2d59b464df3a4cdb2efd83ff2c2a487957b0615e5a4c7faa449fd04d612fa029"
+      },
+      "right": null,
+      "back": {
+        "bytes": 1525990,
+        "path": "art/imagegen/concept-the-jackalope-codex/the-jackalope-back.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "c64a176ef7617b29db083636f989b4370842d670d76dbf24aa8310a837b622e6"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/generation-requests/dd80b77a67a5ba3e.json",
+    "slot_note": "FRONT=front, LEFT=side, BACK=back. RIGHT remains empty.",
+    "settings": {
+      "model": "H3.1 – Refined & Reliable",
+      "mode": "HD Model / Multi-view",
+      "slots": [
+        "Front",
+        "Left",
+        "Back"
+      ],
+      "right_slot": null,
+      "privacy": "Private",
+      "generate_in_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh_quality": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "8k_texture": false
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model / Multi-view",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 19105,
+        "balance_after": 19045
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/source/the-jackalope-h2-tripo-7a1603a9-parts12.glb",
+      "expected_sha256": "d082fa0249af789f7154076a570421554b27cdf6b1166f5197dc449b1e73877c",
+      "expected_bytes": 47478612,
+      "produced_by": "generate",
+      "origin": "Raw Studio geometry GLB export",
+      "in_git": false
+    }
+  ]
+}

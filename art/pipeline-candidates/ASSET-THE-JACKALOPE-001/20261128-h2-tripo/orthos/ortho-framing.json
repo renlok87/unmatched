@@ -1,0 +1,124 @@
+{
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+    624,
+    832
+  ],
+  "ortho_scale_m": 1.111111,
+  "metres_per_px": 0.0013354700854700853,
+  "axes": "Blender: front -Y, Z up, figure left (.L) = +X (BLENDER-MODEL-HANDBOOK §2.1)",
+  "bounds_m": {
+    "min": [
+      -0.32033,
+      -0.34166,
+      0.0
+    ],
+    "max": [
+      0.32033,
+      0.34166,
+      1.0
+    ]
+  },
+  "height_m": 1.0,
+  "base_center_m": [
+    2e-05,
+    0.01943
+  ],
+  "placement_pct": {
+    "figure_top_y": 4.0,
+    "base_bottom_y": 94.0,
+    "base_top_y_est": 85.9,
+    "base_center_x": 50.0
+  },
+  "light": "world grey 0.5 x1.0 + sun key 3.0 (az -35, el 35) + sun fill 1.2 (az 50, el 10), camera-relative; view transform Standard",
+  "views": {
+    "front": {
+      "file": "ortho_front.png",
+      "camera_location_m": [
+        2e-05,
+        -3.72092,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -0.0,
+        1.0,
+        -0.0
+      ],
+      "image_right_world_axis": "+X",
+      "base_width_pct": 76.868
+    },
+    "left": {
+      "file": "ortho_left.png",
+      "camera_location_m": [
+        3.74036,
+        0.01943,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "image_right_world_axis": "+Y",
+      "base_width_pct": 77.336
+    },
+    "back": {
+      "file": "ortho_back.png",
+      "camera_location_m": [
+        2e-05,
+        3.75977,
+        0.48889
+      ],
+      "camera_looks_along": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "image_right_world_axis": "-X",
+      "base_width_pct": 76.868
+    }
+  },
+  "vertices": 993002,
+  "mesh_objects": 12,
+  "schema": "unmatched.draft-orthos/1",
+  "tool": "tools/art/concept/draft_orthos.py",
+  "glb": {
+    "path": "D:/CodexScratch/unmatched/tabletop-creature-production-20261128/the-jackalope-h2-tripo-7a1603a9-parts12.glb",
+    "sha256": "d082fa0249af789f7154076a570421554b27cdf6b1166f5197dc449b1e73877c",
+    "bytes": 47478612
+  },
+  "background_srgb": [
+    46,
+    46,
+    46
+  ],
+  "aspect": "3:4",
+  "outputs": {
+    "front": {
+      "path": "D:/CodexScratch/unmatched/tabletop-creature-production-20261128/jack-ortho/ortho_front.png",
+      "sha256": "979ee5085eb353b2fece5feed36af9c5bd509fec7338effcf9a9945ffd535d51",
+      "size": [
+        624,
+        832
+      ]
+    },
+    "left": {
+      "path": "D:/CodexScratch/unmatched/tabletop-creature-production-20261128/jack-ortho/ortho_left.png",
+      "sha256": "1b09a75e5463e70a1a627d71615613babccb386f10bddba43c42c7a0feb3bf3b",
+      "size": [
+        624,
+        832
+      ]
+    },
+    "back": {
+      "path": "D:/CodexScratch/unmatched/tabletop-creature-production-20261128/jack-ortho/ortho_back.png",
+      "sha256": "11a61a7af62d052ec5a3c49cfc0658aa2d7b64c35a0a0cc21229fe6654834569",
+      "size": [
+        624,
+        832
+      ]
+    }
+  },
+  "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+  "prompt_hint": "в промптах этапа 1c: base centered x50%, base top y85.9%, bottom y94.0%, figure top y4.0% (места подставки в % кадра)"
+}
