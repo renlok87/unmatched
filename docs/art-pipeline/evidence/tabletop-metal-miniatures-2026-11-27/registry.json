@@ -6364,7 +6364,7 @@
       "asset_id": "ASSET-ROSENCRANTZ-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "принят для Tripo",
+      "status": "отправлен",
       "source_gate": "source_identified",
       "brief": "art/imagegen/concept-rosencrantz-pair-codex/asset-card.yaml",
       "concepts": [
@@ -6401,7 +6401,11 @@
         "art/imagegen/concept-rosencrantz-pair-codex/prompts/draft-1c/inputs.json",
         "art/imagegen/concept-rosencrantz-pair-codex/checks/draft-1c/checks-report.json",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-sheet-r1/final.json",
-        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json"
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/tripo-run.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-parts-glb.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-geometry-audit.json",
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/preview-geometry/ortho-framing.json"
       ],
       "historical_tripo_jobs": [
         {
@@ -6409,12 +6413,12 @@
           "source_spec": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-50d834b1-draft.json"
         }
       ],
-      "tripo_job_id": null,
+      "tripo_job_id": "cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
       "Marmoreal": null,
       "Sarpedon": null,
       "note": "One grouped gameplay unit. Paired geometry uses the accepted G2 front and its own Tripo draft.",
       "figure_id": "Hamlet/sidekick/rosencrantz",
-      "current_stage": "Paired G2 passed 1a at 8.1. Tripo H3.1 1b GLB received and registered for 30 credits. Four orthographic renders and six sampled geometry checks confirm two separate courtiers and four boots on one plinth. The 1c sheet passed at 8.1 with RIGHT selected. The H2 FRONT/RIGHT/BACK input hashes passed the dry run. H2 and both board checks are pending.",
+      "current_stage": "The accepted 1c sheet was submitted as private H3.1 H2 in FRONT/RIGHT/BACK. The geometry GLB was verified with 19 parts, two separate figures and four sampled foot contacts on the shared base. 8K unlit texturing is active on the same Studio task. PBR, a finished mesh, the grouped rig and board checks are pending.",
       "front_approval_score": 8.1,
       "front_approval_scope": "Paired Rosencrantz & Guildenstern G2",
       "visual_card_id": "AN-96",
@@ -6425,7 +6429,9 @@
       "tripo_draft_cost_studio_credits": 30,
       "paired_concept_review": "art/imagegen/concept-rosencrantz-pair-codex/paired-design-review.json",
       "sheet_review_score": 8.1,
-      "concept_side_view": "right"
+      "concept_side_view": "right",
+      "h2_geometry_export": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
+      "h2_geometry_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25"
     },
     {
       "hero": "Shakespeare",
@@ -10445,7 +10451,7 @@
       "hero": "Hamlet",
       "db_label": "Rosencrantz & Guildenstern",
       "db_instances": 1,
-      "issue": "paired_concept_accepted_h2_pending"
+      "issue": "paired_h2_geometry_exported_texture_pending"
     }
   ],
   "art_hub_snapshot_location": "original checkout, generated and git-ignored"

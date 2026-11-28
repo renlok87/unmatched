@@ -1,0 +1,85 @@
+{
+  "asset_id": "ASSET-ROSENCRANTZ-001",
+  "stage": "2 H2 paired supported geometry",
+  "status": "geometry exported, texture running",
+  "task_id": "cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/cda51fb2-dd75-4e8a-a3dd-6bd993ceb075",
+  "date": "2026-11-28",
+  "acceptance": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/evidence/acceptance-concept/20261128-tabletop-pair-sheet-r1/final.json",
+  "generation_request": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/generation-requests/b2ba2cee83888ae4.json",
+  "duplicate_check": {
+    "source_specs_checked": 135,
+    "matching_hashes": 0,
+    "studio_history": "The 1b paired draft was the only paired entry in the history before submission."
+  },
+  "studio_settings_before": {
+    "tab": "HD Model",
+    "input": "Single image",
+    "generate_parts": true,
+    "part_detail": "Balanced",
+    "texture_8k": false,
+    "privacy": "Private",
+    "model": "H3.5 Preview"
+  },
+  "studio_settings_submitted": {
+    "tab": "HD Model",
+    "input": "Multi-view",
+    "slots": [
+      "FRONT",
+      "RIGHT",
+      "BACK"
+    ],
+    "left": null,
+    "generate_parts": true,
+    "part_detail": "Balanced",
+    "ultra_mesh": true,
+    "polycount": 2000000,
+    "topology": "Triangle",
+    "texture": false,
+    "texture_8k": false,
+    "privacy": "Private",
+    "model": "H3.1 – Refined & Reliable"
+  },
+  "price_on_button": 60,
+  "balance_before": 18865,
+  "balance_after": 18805,
+  "observed_debit": 60,
+  "geometry_export_status": "complete",
+  "texture_status": "submitted",
+  "pbr_status": "not started",
+  "textured_export_status": "pending",
+  "geometry_export": {
+    "file": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/source/rosencrantz-pair-h2-tripo-cda51fb2-parts19.glb",
+    "sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
+    "bytes": 45708740,
+    "mesh_count": 19,
+    "triangles": 1899436,
+    "images": 0
+  },
+  "geometry_preview": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/preview-geometry/ortho-framing.json",
+  "geometry_visual_findings": [
+    "Two courtiers visibly separated above one deck. Both distinct faces and the feather are preserved.",
+    "Four soles approach the deck. Frontal and back views show the expected two outer props. The right view preserves the right-hand dagger. The other side shows the dispatch.",
+    "Part 4 is the shared plinth. The front orthographic view and part bounds identify two lateral groups and the dagger candidate part 13. The dispatch is visible near the left cuff of Guildenstern. Its separation and clearance require geometry-level validation.",
+    "Some forearms and props project over clothing. Physical clearance and moving contacts remain for the authored mesh."
+  ],
+  "texture_settings_before": {
+    "remove_lighting": false,
+    "resolution": "8K"
+  },
+  "texture_settings_prepared": {
+    "remove_lighting": true,
+    "resolution": "8K",
+    "quoted": 30
+  },
+  "texture_8k": {
+    "remove_lighting": true,
+    "resolution": "8K",
+    "price_on_button": 30,
+    "balance_before": 18805,
+    "balance_after": 18775,
+    "observed_debit": 30
+  },
+  "geometry_audit": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/reports/h2-geometry-audit.json",
+  "texture_status_readback": "The 8K job remained active after reloading the same task. The balance stayed at 18775 and no replacement request was submitted."
+}
