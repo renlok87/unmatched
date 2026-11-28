@@ -1,0 +1,688 @@
+{
+  "schema": "unmatched.rig-v3-scratch-regression/1",
+  "productionEligible": false,
+  "currentContract": {
+    "path": "docs/art-pipeline/rig/rig-contract.json",
+    "sha256": "f8fdfd8a4a4882ac6d4bed2bf47582f2046aa0ec6c2a9cfa8489086032f7dc7c",
+    "revision": "v2-2026-11-28b-yennenga-archer"
+  },
+  "draftOverlay": {
+    "path": "overlay-rig-contract.json",
+    "sha256": "b8488c6a7767d25f626008bb793c5a8e60578d999166335ff855546deebe7e9b",
+    "revision": "scratch-release-regression-2026-11-28",
+    "generatedInScratch": true
+  },
+  "normalizationPreset": {
+    "path": "blender/_tools/presets/UM_FBX_v1.json",
+    "sha256": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9"
+  },
+  "validator": {
+    "path": "tools/tripo-pipeline/anim/validate_clip.py",
+    "sha256": "145218f2ea8d51b9db8edfb2645eda1ab8b3c243f0ab490eb86b65f23042efa0"
+  },
+  "pilotSources": {
+    "TheJackalope": {
+      "fbx": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/SK_TheJackalope_1bRigProbe.fbx",
+        "sha256": "8b7f0a301beb4cbb2ff01261190dcf50b264297ca8f74b43ef3319dc52f6add9"
+      },
+      "glb": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/source/the-jackalope-draft-rear-clearance.glb",
+        "sha256": "77b2635ea0f7bdf218cc6b1b41d69f6f4e9ebd1e663f1058b5d73f8771db53ff"
+      },
+      "receipt": {
+        "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/rig-probe.json",
+        "sha256": "312ea01c40a338cad47c3e5ee96f554f49df356d70ec80cb6824e8865d4fe3f2"
+      }
+    },
+    "Kakodaemon": {
+      "fbx": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+        "sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45"
+      },
+      "glb": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-tripo/source/kakodaemon-draft-tripo-5be35b6b.glb",
+        "sha256": "c3f8ba0568679a7f226d0eea102bbca504a3f1aaf6db1e8666b9b811b1d01cbb"
+      },
+      "receipt": {
+        "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/rig-probe.json",
+        "sha256": "25e6652a024b68efea841bdf02e506ba9480c2ef190ca43231fdc52760cde82f"
+      }
+    }
+  },
+  "normalizationExit": 0,
+  "normalizedReadback": {
+    "path": "normalized/roundtrip.json",
+    "sha256": "3fc562dee6aea0ff463c8112f210c2aa68e9b539e6c1a9f4d54ae8aa62375930",
+    "generatedInScratch": true
+  },
+  "status": "pass",
+  "cases": [
+    {
+      "name": "TheJackalope",
+      "category": "new_pilot",
+      "character": "TheJackalope",
+      "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+      "artifactDate": "2026-11-28",
+      "productionProfile": "UM_FBX_v1 draft normalization",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "normalized/SK_TheJackalope_DraftExportProbe.fbx",
+        "sha256": "e587c7683171f00007730eaa3412bb8d185f76144b2ea55ccd94d8c1aeb4d5f2",
+        "generatedInScratch": true
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 18,
+        "skeletonRevision": "quadruped-draft-overlay-2026-11-28",
+        "sha256": "e587c7683171f00007730eaa3412bb8d185f76144b2ea55ccd94d8c1aeb4d5f2",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": null,
+      "unchanged": true,
+      "differingReportFields": null,
+      "expectationMet": true
+    },
+    {
+      "name": "Kakodaemon",
+      "category": "new_pilot",
+      "character": "Kakodaemon",
+      "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+      "artifactDate": "2026-11-28",
+      "productionProfile": "UM_FBX_v1 draft normalization",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "normalized/SK_Kakodaemon_DraftExportProbe.fbx",
+        "sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab",
+        "generatedInScratch": true
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 10,
+        "skeletonRevision": "anchored-spirit-v1-2026-11-28",
+        "sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": null,
+      "unchanged": true,
+      "differingReportFields": null,
+      "expectationMet": true
+    },
+    {
+      "name": "Medusa",
+      "category": "existing_mesh",
+      "character": "Medusa",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-29",
+      "productionProfile": "medusa-h2-lookdev/1",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+        "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Arthur",
+      "category": "existing_mesh",
+      "character": "Arthur",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-29",
+      "productionProfile": "king-arthur-h2-lookdev/1",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+        "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Merlin",
+      "category": "existing_mesh",
+      "character": "Merlin",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-29",
+      "productionProfile": "merlin-h2-lookdev/1",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2-lookdev/export/SK_Merlin_H2LD.fbx",
+        "sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Harpy",
+      "category": "existing_mesh",
+      "character": "Harpy",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-29",
+      "productionProfile": "harpy-h3-lookdev/1",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h3-lookdev/export/SK_Harpy_H3LD.fbx",
+        "sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 16,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 16,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "YennengaArcher",
+      "category": "existing_mesh",
+      "character": "YennengaArcher",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-11-28",
+      "productionProfile": "Accepted shoulder repair H2",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/export/SK_YennengaArcher_H2.fbx",
+        "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "YennengaArcher-NeutralHold-as-Idle",
+      "category": "expected_negative_control",
+      "character": "YennengaArcher",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-11-28",
+      "productionProfile": "Neutral tabletop hold presented as an authored Idle",
+      "flags": [
+        "--expect-duration=1.0",
+        "--clip-role=idle",
+        "--loop=true"
+      ],
+      "expectedExit": 1,
+      "expectedFailures": [
+        "bones_move"
+      ],
+      "requiredWarnings": [
+        "visible_pose_change"
+      ],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-tabletop-idle/export/AM_YennengaArcher_Idle.fbx",
+        "sha256": "bb68e76b8ce422dccf7427be91938e743ec8897ce3c32772686aa15df2afd7c4"
+      },
+      "overlay": {
+        "status": "fail",
+        "exit": 1,
+        "fails": [
+          "bones_move"
+        ],
+        "warnings": [
+          "visible_pose_change"
+        ],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "bb68e76b8ce422dccf7427be91938e743ec8897ce3c32772686aa15df2afd7c4",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "fail",
+        "exit": 1,
+        "fails": [
+          "bones_move"
+        ],
+        "warnings": [
+          "visible_pose_change"
+        ],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "bb68e76b8ce422dccf7427be91938e743ec8897ce3c32772686aa15df2afd7c4",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "TheGenie",
+      "category": "existing_mesh",
+      "character": "TheGenie",
+      "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+      "artifactDate": "2026-11-28",
+      "productionProfile": "UM_ANCHORED_SPIRIT_10_v1 cast rig probe",
+      "flags": [
+        "--kind=skeletal-mesh"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+        "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 10,
+        "skeletonRevision": "anchored-spirit-v1-2026-11-28",
+        "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 10,
+        "skeletonRevision": "anchored-spirit-v1-2026-11-28",
+        "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Medusa-v2-Lunge",
+      "category": "current_v2_clip_fixture",
+      "character": "Medusa",
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-29",
+      "productionProfile": "W4-D v2 fixture",
+      "flags": [
+        "--expect-duration=0.5833"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [],
+      "input": {
+        "path": "docs/art-pipeline/animation-library/fixtures/rig-contract-v2/AM_RigV2_LungeAttack_weaponL.fbx",
+        "sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Medusa-legacy-Lunge",
+      "category": "grandfathered_v1_clip",
+      "character": null,
+      "skeleton": "UM_HUMANOID_17_v1",
+      "artifactDate": "2026-09-28",
+      "productionProfile": "W4-D legacy allowlist",
+      "flags": [
+        "--expect-duration=0.5833"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [
+        "skeleton_version",
+        "armature_object_name"
+      ],
+      "input": {
+        "path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Medusa-legacy-DeathSettle",
+      "category": "grandfathered_v1_clip",
+      "character": null,
+      "skeleton": "UM_HUMANOID_17_v1",
+      "artifactDate": "2026-09-28",
+      "productionProfile": "W4-D legacy allowlist; terminal",
+      "flags": [
+        "--expect-duration=0.875",
+        "--clip-role=terminal"
+      ],
+      "expectedExit": 0,
+      "expectedFailures": [],
+      "requiredWarnings": [
+        "skeleton_version",
+        "armature_object_name"
+      ],
+      "input": {
+        "path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx",
+        "sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f"
+      },
+      "overlay": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "pass",
+        "exit": 0,
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    },
+    {
+      "name": "Medusa-legacy-Lunge-as-new-v2",
+      "category": "expected_negative_control",
+      "character": null,
+      "skeleton": "UM_HUMANOID_17_v2",
+      "artifactDate": "2026-09-28",
+      "productionProfile": "W4-D negative safeguard",
+      "flags": [],
+      "expectedExit": 1,
+      "expectedFailures": [
+        "armature_object_name",
+        "weapon_side",
+        "ref_pose_facing"
+      ],
+      "requiredWarnings": [
+        "skeleton_contract",
+        "ref_pose_root_axis"
+      ],
+      "input": {
+        "path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8"
+      },
+      "overlay": {
+        "status": "fail",
+        "exit": 1,
+        "fails": [
+          "armature_object_name",
+          "weapon_side",
+          "ref_pose_facing"
+        ],
+        "warnings": [
+          "skeleton_contract",
+          "ref_pose_root_axis"
+        ],
+        "bones": 17,
+        "skeletonRevision": "scratch-release-regression-2026-11-28",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "current": {
+        "status": "fail",
+        "exit": 1,
+        "fails": [
+          "armature_object_name",
+          "weapon_side",
+          "ref_pose_facing"
+        ],
+        "warnings": [
+          "skeleton_contract",
+          "ref_pose_root_axis"
+        ],
+        "bones": 17,
+        "skeletonRevision": "v2-2026-11-28b-yennenga-archer",
+        "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "blender": "5.2.2 LTS",
+        "expectationMet": true
+      },
+      "unchanged": true,
+      "differingReportFields": [
+        "contract",
+        "contract_revision"
+      ],
+      "expectationMet": true
+    }
+  ],
+  "runner_sha256": "3e9b815a3b0284918de8f00cb67054d8702868e9fd199c53198013b9ed0cb7dc"
+}

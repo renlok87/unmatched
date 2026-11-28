@@ -6,6 +6,24 @@
 
 В отдельной проверке пересечений сравнили предплечья и кисти с корпусом и друг с другом на 45 отсчётах исходных поз и 45 отсчётах исправленных. Пересечений выбранных треугольников нет. В участок входят только треугольники, у которых все три вершины имеют не менее 95% суммарного веса костей этого участка. Результат относится к отсчётам и выбранным участкам. Переходы у плеч и локтей, остальные самопересечения, рабочие клипы и доски Unreal ещё предстоит проверить. [Протокол пересечений](surface-clearance.json).
 
+## Экспорт чернового движения
+
+Исправленные позы собраны в черновой клип длиной 2,8 секунды при 30 FPS. Последовательно идут жест правой рукой, жест левой рукой, наклон, низкая поза и возврат в покой. Клип экспортирован и повторно импортирован в Blender с обычным пресетом `UM_FBX_v1`. Валидатор чернового `/3` подтвердил 10-костную иерархию, неподвижный корень и исходную стойку по краям клипа. Проверка прошла без предупреждений. [Отчёт валидатора](motion-fbx-validator.json).
+
+На 169 отсчётах проверили все 944 665 вершин. Радиус не превысил **33,598996 UU** при прежнем масштабе. Положение 245 650 вершин нижнего витка и подставки сохранилось. Смещения правого и левого запястий по поверхности составили 7,3290 и 1,9525 UU, пассивная рука в обоих жестах оставалась на месте. Совпали индексы 1 889 326 треугольников. Проверка относится к черновому мешу. [Замеры, входы и SHA-256](motion-fbx-readback.json).
+
+Повтор запускается из основной копии с исходным FBX. Выходной FBX и два отчёта записываются в `$out`.
+
+```powershell
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+$probe = 'docs/art-pipeline/rig/kakodaemon-draft-envelope'
+$out = 'C:/tmp/tabletop-kakodaemon-motion-repeat'
+& $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/export-draft-motion.py" -- --repo . --out $out
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+if (-not (Get-Content "$out/motion-readback.json" -Raw | ConvertFrom-Json).measurements_pass) { exit 1 }
+& $blender --background --factory-startup --threads 4 --python tools/tripo-pipeline/anim/validate_clip.py -- "$out/SK_Kakodaemon_1bAnchoredGesture30fps.fbx" --skeleton=UM_ANCHORED_SPIRIT_10_v1 --character=Kakodaemon --expect-fps=30 --expect-duration=2.8 --clip-role=oneshot --root-policy=in_place '--contract=docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json' "--out=$out/validate-clip.json"
+```
+
 ## Исходные позы
 
 В первой пробе тот же FBX просчитали в 85 замерах. Между пятью парами контрольных поз повороты костей интерполировали с шагом 1/16. Радиус измеряли от оси подставки. Сохранённые радиусы крайних поз воспроизвелись с отклонением менее 0,000002 м. [Использованный FBX и позы](../../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/README.md) · [Исходные измерения](report.json).
