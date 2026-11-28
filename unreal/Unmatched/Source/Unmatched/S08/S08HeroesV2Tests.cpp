@@ -378,7 +378,9 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
       const FString ExpectedPackage = SkeletonPath(Spec);
       const FString ExpectedSkeleton = ExpectedPackage + TEXT(".") + FPaths::GetBaseFilename(ExpectedPackage);
       const FString ActualSkeleton = Skeleton->GetPathName();
-      if (Spec.bIdleOnly && ActualSkeleton != ExpectedSkeleton) {
+      // Loki uses its canonical rig during the idle-only tabletop preview.
+      const bool bUsesRigidCastSkeleton = Spec.bIdleOnly && Spec.Key != TEXT("Loki");
+      if (bUsesRigidCastSkeleton) {
         const FReferenceSkeleton& RefSkeleton = Skeleton->GetReferenceSkeleton();
         TestTrue(FString::Printf(TEXT("%s rigid skeleton has one root"), *Spec.Key),
                  RefSkeleton.GetNum() == 1 && RefSkeleton.GetBoneName(0) == FName(TEXT("root")));

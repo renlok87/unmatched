@@ -10,9 +10,23 @@
   },
   "change": "Validate an idle-only figure against its canonical skeleton when it uses that skeleton. Keep the single-root checks for rigid casts.",
   "after": {
-    "status": "awaiting editor rebuild",
+    "status": "blocked_by_live_coding",
     "buildExitCode": 6,
     "buildError": "Unable to build while Live Coding is active",
     "buildTarget": "UnmatchedEditor Win64 Development, isolated worktree"
-  }
+  },
+  "latestAttempt": {
+    "merged_base": "9a5a54755",
+    "target": "UnmatchedEditor Win64 Development",
+    "buildExitCode": 6,
+    "liveCodingProject": "GenieMotionPreview",
+    "testExecuted": false
+  },
+  "standaloneGameBuild": {
+    "commit": "9a5a54755",
+    "target": "Unmatched Win64 Development",
+    "buildExitCode": 0,
+    "durationActionsSeconds": 162.56
+  },
+  "assertion": "Loki must use the canonical skeleton even in idle-only mode. The remaining idle-only rows are held to the single-root tabletop skeleton condition."
 }
