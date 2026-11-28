@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 19;
+export const PARSER_VERSION = 20;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -323,6 +323,19 @@ function matchCobbleAndFog(text: string): Draft[] | null {
 }
 
 function matchCompound(text: string): Draft[] | null {
+  if (/^your fighter may swap spaces with an adjacent friendly fighter\.\s*if they do, the other fighter is now the defender\.?$/i.test(text)) {
+    return [{ type: EffectType.SWAP_SPACES, target: EffectTarget.ADJACENT_ALLY, optional: true, replaceDefenderOnSwap: true }];
+  }
+  const moveThroughSidekicks = /^move ([\w.' ]+?) up to (\d+) spaces?\.\s*she may move through sidekicks\.\s*then,\s*(choose one:.+)$/i.exec(text);
+  if (moveThroughSidekicks) {
+    const choice = matchChooseOne(moveThroughSidekicks[3]);
+    if (choice) {
+      return [{
+        type: EffectType.MOVE, target: EffectTarget.NAMED_FIGHTER, fighterName: moveThroughSidekicks[1],
+        value: Number(moveThroughSidekicks[2]), optional: true, canPassThroughEnemySidekicks: true,
+      }, choice];
+    }
+  }
   if (/^Draw 3 cards\. Then, put a card in your hand on top of your deck\.?$/i.test(text)) {
     return [{ type: EffectType.DRAW_CARD, value: 3 }, { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'STACK_FROM_HAND' }];
   }
@@ -958,6 +971,43 @@ function parseSentence(sentence: string): Draft[] | null {
   if (cobbleAndFog) return cobbleAndFog;
   const s = sentence.trim().replace(/\.+$/, '');
 
+  const flank = /^if the opposing fighter is flanked,\s*(.+)$/i.exec(s);
+  if (flank) return wrapWhen(flank[1], { kind: 'OPPONENT_IS_FLANKED' });
+  const adjacentOpponent = /^if the opposing fighter is adjacent,\s*(.+)$/i.exec(s);
+  if (adjacentOpponent) {
+    return wrapWhen(adjacentOpponent[1].replace(/\bto them$/i, 'to the opposing fighter'), { kind: 'ADJACENT_TO_OPPONENT' });
+  }
+  const heroOpponent = /^if the opposing fighter is a hero,\s*(.+)$/i.exec(s);
+  if (heroOpponent) return wrapWhen(heroOpponent[1], { kind: 'OPPONENT_IS_HERO' });
+  const versatileOpponent = /^if your opponent played a versatile card,\s*(.+)$/i.exec(s);
+  if (versatileOpponent) {
+    const when: EffectCondition = { kind: 'OPPONENT_PLAYED_VERSATILE' };
+    if (/^ignore its value$/i.test(versatileOpponent[1])) {
+      return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'ignore', when }];
+    }
+    return wrapWhen(versatileOpponent[1], when);
+  }
+  const adjacentPlace = /^(?:then,\s*)?if they are a hero, place ([\w.' ]+?) in a space adjacent to them$/i.exec(s);
+  if (adjacentPlace) {
+    return [{
+      type: EffectType.PLACE, target: EffectTarget.NAMED_FIGHTER, fighterName: adjacentPlace[1],
+      placeAdjacentToOpponent: true, when: { kind: 'OPPONENT_IS_HERO' },
+    }];
+  }
+  const lookAndDiscard = /^(?:then,\s*)?if you lost the combat, look at your opponent's hand and choose 1 card for them to discard$/i.test(s);
+  if (lookAndDiscard) {
+    return [{
+      type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'DISCARD_FROM_OPPONENT_HAND', when: { kind: 'LOST_COMBAT' },
+    }];
+  }
+  if (/^draw a number of cards equal to the amount of combat damage dealt to the opposing fighter$/i.test(s)) {
+    return [{ type: EffectType.DRAW_CARD, count: { source: 'DAMAGE_DEALT' } }];
+  }
+  const flankedDamage = /^deal (\d+) damage to each opposing flanked fighter$/i.exec(s);
+  if (flankedDamage) return [{ type: EffectType.DAMAGE, value: Number(flankedDamage[1]), target: EffectTarget.FLANKED_ENEMIES }];
+  const moveOwn = /^(?:then,\s*)?move each of your fighters up to (\d+) spaces?$/i.exec(s);
+  if (moveOwn) return [{ type: EffectType.MOVE, value: Number(moveOwn[1]), target: EffectTarget.EACH_OWN_FIGHTER, optional: true }];
+
   const stance = /^\[(butterfly|bee)\]\s+(.+)$/i.exec(s);
   if (stance) {
     const whenStance = stance[1].toLowerCase() === 'butterfly' ? 'float' : 'sting';
@@ -1063,6 +1113,9 @@ function parseSentence(sentence: string): Draft[] | null {
       { type: EffectType.CANCEL_EFFECTS, when },
       { type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero', when },
     ];
+  }
+  if (/^ignore the value of your opponent's card$/i.test(s)) {
+    return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'ignore' }];
   }
   if (/^ignore the value of the opponent's card$/i.test(s)) {
     return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'zero' }];
@@ -1321,6 +1374,13 @@ function parseSentence(sentence: string): Draft[] | null {
       }],
     }];
   }
+  const swapAdjacent = /^([\w.' ]+?) may swap spaces with an adjacent fighter$/i.exec(s);
+  if (swapAdjacent) {
+    return [{ type: EffectType.SWAP_SPACES, target: EffectTarget.ANY_ADJACENT_FIGHTER, fighterName: swapAdjacent[1], optional: true }];
+  }
+  if (/^you may discard a card to put this card back into your hand$/i.test(s)) {
+    return [{ type: EffectType.DISCARD_FOR_BENEFIT, value: 1, recoverSourceAfterDiscard: true }];
+  }
 
   // IMMOBILIZE
   if (/^neither fighter can leave their space this turn$/i.test(s)) {
@@ -1328,6 +1388,14 @@ function parseSentence(sentence: string): Draft[] | null {
   }
   if (/^the opposing fighter cannot leave (?:their|her|his|its) space (?:this turn|for the rest of the turn)$/i.test(s)) {
     return [{ type: EffectType.IMMOBILIZE, target: EffectTarget.OPPOSING_FIGHTER }];
+  }
+  const immobilizeNamed = /^([\w.' ]+?) cannot leave (?:their|her|his|its) space (?:this turn|for the rest of the turn)$/i.exec(s);
+  if (immobilizeNamed) {
+    return [{ type: EffectType.IMMOBILIZE, target: EffectTarget.NAMED_FIGHTER, fighterName: immobilizeNamed[1] }];
+  }
+  const damageLimit = /^([\w.' ]+?) cannot take more than (\d+) combat damage this combat$/i.exec(s);
+  if (damageLimit) {
+    return [{ type: EffectType.LIMIT_COMBAT_DAMAGE, value: Number(damageLimit[2]), when: { kind: 'IS_DEFENDING', fighterName: damageLimit[1] } }];
   }
 
   // PREVENT_DAMAGE

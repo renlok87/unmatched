@@ -86,6 +86,7 @@ export interface CardEffect {
   /** MOVE: путь может проходить через клетки врагов (Winged Frenzy);
    *  конечная клетка всё равно обязана быть свободной */
   readonly canPassThroughEnemies?: boolean;
+  readonly canPassThroughEnemySidekicks?: boolean;
   /** RETURN_DEFEATED / pending: зона бойца с этим именем ограничивает выбор клетки */
   readonly zoneFighterName?: string;
   readonly placeAdjacentTo?: string;
@@ -119,6 +120,7 @@ export interface CardEffect {
   readonly opposingCardValue?: 'boost' | 'printed' | 'zero' | 'ignore';
   /** Swap the defending fighter with its named ally, keeping the committed defense. */
   readonly replaceDefenderOnSwap?: boolean;
+  readonly recoverSourceAfterDiscard?: boolean;
   readonly chooseTarget?: boolean;
   readonly rageCost?: number;
   /** Исходное предложение текста — для лога/manualEffects */
@@ -162,6 +164,8 @@ export type EffectConditionKind =
   | 'ON_FOG'
   | 'STARTED_ON_FOG'
   | 'OPPONENT_IS_HERO'
+  | 'OPPONENT_IS_FLANKED'
+  | 'OPPONENT_PLAYED_VERSATILE'
   | 'OPPONENT_PLAYED_DEFENSE'
   | 'SHARES_ZONE_WITH_ALLY'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
@@ -301,6 +305,7 @@ export enum EffectType {
   GAIN_ACTION = 'GAIN_ACTION',
   // «Prevent all damage»
   PREVENT_DAMAGE = 'PREVENT_DAMAGE',
+  LIMIT_COMBAT_DAMAGE = 'LIMIT_COMBAT_DAMAGE',
   END_TURN = 'END_TURN',
   // «Choose one: …» — игрок выбирает chooseCount опций из options (интерактивно)
   CHOOSE_ONE = 'CHOOSE_ONE',
@@ -356,6 +361,7 @@ export enum EffectTarget {
   DEFENDER = 'DEFENDER',
   SELF = 'SELF',
   ALL_ENEMIES = 'ALL_ENEMIES',
+  FLANKED_ENEMIES = 'FLANKED_ENEMIES',
   ALL_ALLIES = 'ALL_ALLIES',
   // противник в текущем бою
   OPPOSING_FIGHTER = 'OPPOSING_FIGHTER',
@@ -367,6 +373,7 @@ export enum EffectTarget {
   ENEMIES_ON_FOG = 'ENEMIES_ON_FOG',
   ANY_FIGHTER = 'ANY_FIGHTER',
   ANY_ADJACENT_FIGHTER = 'ANY_ADJACENT_FIGHTER',
+  ADJACENT_ALLY = 'ADJACENT_ALLY',
   // «Move Daredevil…» / «Dr. Watson recovers…» — по fighterName
   NAMED_FIGHTER = 'NAMED_FIGHTER',
   // игрок-оппонент (для OPPONENT_DISCARD)

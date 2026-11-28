@@ -609,6 +609,7 @@ export class GameActionExecutorService {
   private async applyMoveReactions(
     stateBefore: GameState,
     stateAfter: GameState,
+    trails: LastMovementMove[] = [],
   ): Promise<GameState> {
     // Снимок позиций ДО движения по id бойца
     const beforePos = new Map(
@@ -628,14 +629,27 @@ export class GameActionExecutorService {
       })
       .map((f) => f.id);
 
-    for (const id of movedIds) {
+    for (const id of new Set([...trails.map(trail => trail.fighterId), ...movedIds])) {
       next = applyTerminalState(next);
       if (next.phase === GamePhase.GAME_OVER) break;
-      const moved = next.fighters.find((f) => f.id === id);
-      if (!moved) continue; // мог исчезнуть из-за реакции предыдущего бойца
-      const from = beforePos.get(id)!;
-      const to = { x: moved.position.x, y: moved.position.y };
-      next = await this.abilityRegistry.triggerOnFighterMoved(next, moved, from, to);
+      let from = beforePos.get(id);
+      const destination = next.fighters.find(f => f.id === id)?.position;
+      if (!from || !destination) continue;
+      const trailIndex = trails.findIndex(trail => trail.fighterId === id);
+      const route = trails[trailIndex]?.path ?? [destination];
+      for (const [index, to] of route.entries()) {
+        const moved = next.fighters.find(f => f.id === id);
+        if (!moved || !isLivingFighter(moved)) break;
+        next = await this.abilityRegistry.triggerOnFighterMoved(next, moved, from, to);
+        const after = next.fighters.find(f => f.id === id);
+        if (after && !isLivingFighter(after)) {
+          next = { ...next, fighters: next.fighters.map(f => f.id === id ? { ...f, position: to } : f) };
+          if (trailIndex >= 0) trails[trailIndex] = { ...trails[trailIndex], path: route.slice(0, index + 1) };
+          break;
+        }
+        if (next.phase === GamePhase.GAME_OVER) break;
+        from = to;
+      }
     }
 
     // Реактивный пинг мог нанести смертельный урон — пере-проверяем game-over.
@@ -824,6 +838,7 @@ export class GameActionExecutorService {
           const allowance = pending.value ?? 1;
           const reach = computeReach(currentState, fighter.id, allowance, {
             passThroughEnemies: Boolean(pending.canPassThroughEnemies),
+            passThroughEnemySidekicks: pending.canPassThroughEnemySidekicks,
           });
           if (reachDistance(reach, target) === undefined) {
             return {
@@ -933,7 +948,10 @@ export class GameActionExecutorService {
       // РЕАКТИВНЫЕ on-move хуки (РЕАНИМАЦИЯ): MOVE/PLACE-эффект сдвинул бойца —
       // диффим позиции (currentState ДО vs newState ПОСЛЕ) и даём ДРУГИМ героям
       // отреагировать. seq НЕ бампим: «прицеплено» к +1 резолва эффекта выше.
-      newState = await this.applyMoveReactions(currentState, newState);
+      const trails: LastMovementMove[] = trailPath.length && (!summon || replacesHero)
+        ? [{ order: 0, fighterId: fighter.id, kind: pending.type === 'PLACE' ? 'PLACE' : 'MOVE', from, path: trailPath }]
+        : [];
+      newState = await this.applyMoveReactions(currentState, newState, trails);
       newState = await this.drainAfterChoice(newState, context);
       if (!summon || replacesHero) {
         // MS-T-14: the trail carries the final seq of this resolution (the drain
@@ -943,15 +961,7 @@ export class GameActionExecutorService {
           source: 'EFFECT',
           sourceRef: pending.id,
           boost: null,
-          moves: trailPath.length > 0
-            ? [{
-                order: 0,
-                fighterId: fighter.id,
-                kind: pending.type === 'PLACE' ? 'PLACE' : 'MOVE',
-                from,
-                path: trailPath,
-              }]
-            : [],
+          moves: trails,
         });
       }
 
@@ -1438,6 +1448,33 @@ export class GameActionExecutorService {
     if (!target || !isLivingFighter(target)) {
       return { success: false, error: 'Цель не найдена или повержена' };
     }
+    if (pending.swap) {
+      const { fighterId: sourceId, allyOnly, redirectDefense } = pending.swap;
+      const source = currentState.fighters.find(fighter => fighter.id === sourceId && fighter.ownerId === userId);
+      const combat = currentState.metadata.combatInfo;
+      if (!source || !isLivingFighter(source) || source.id === target.id ||
+          (allyOnly && target.ownerId !== userId) || (redirectDefense && combat?.targetFighterId !== source.id) ||
+          [source, target].some(fighter => fighter.effects.some(effect => effect.type === 'immobilized')) ||
+          !await this.adjacencyService.isAdjacent(currentState, source.position, target.position)) {
+        return { success: false, error: 'Боец недоступен для обмена', code: 'STATE_CHANGED' };
+      }
+      const swapped: GameState = {
+        ...currentState,
+        sequenceNumber: currentState.sequenceNumber + 1,
+        fighters: currentState.fighters.map(fighter => fighter.id === source.id
+          ? { ...fighter, position: target.position }
+          : fighter.id === target.id ? { ...fighter, position: source.position } : fighter),
+        metadata: {
+          ...currentState.metadata,
+          lastActionAt: actionNow(context),
+          lastActionBy: userId,
+          pendingEffects: (currentState.metadata.pendingEffects ?? []).filter(effect => effect.id !== pending.id),
+          ...(redirectDefense && combat && { combatInfo: { ...combat, targetFighterId: target.id } }),
+        },
+      };
+      const reacted = await this.applyMoveReactions(currentState, swapped);
+      return { success: true, gameState: await this.drainAfterChoice(reacted, context) };
+    }
     const damage = pending.damage ?? 0;
     const owner = pending.playerId;
     const pile = currentState.discardPiles[owner] ?? [];
@@ -1522,6 +1559,10 @@ export class GameActionExecutorService {
     const limit = pending.value ?? 1;
     const count = pending.discardForValue ? cardIds?.length ?? 0 : limit;
     const hand = currentState.handZones[userId]?.cards ?? [];
+    const recovered = (currentState.discardPiles[userId] ?? []).find(card => card.id === pending.recoverCardAfterDiscardId);
+    if (pending.recoverCardAfterDiscardId && !recovered) {
+      return { success: false, error: 'Карта для возврата больше недоступна', code: 'STATE_CHANGED' };
+    }
     if (
       !Array.isArray(cardIds) ||
       (pending.discardForValue && (count < 1 || count > limit)) ||
@@ -1539,6 +1580,14 @@ export class GameActionExecutorService {
     let next = currentState;
     for (const id of cardIds) {
       next = await this.deckManagement.discardCard(next, userId, id, pending.discardCausedBy);
+    }
+    if (recovered) {
+      const ownerHand = next.handZones[userId];
+      next = {
+        ...next,
+        discardPiles: { ...next.discardPiles, [userId]: (next.discardPiles[userId] ?? []).filter(card => card.id !== recovered.id) },
+        handZones: { ...next.handZones, [userId]: { ...ownerHand, cards: [...ownerHand.cards, { ...recovered, isVisible: true }] } },
+      };
     }
     const gain = pending.gainActionsOnDiscard;
     if (gain) {
@@ -2481,7 +2530,7 @@ export class GameActionExecutorService {
         // мутации vs newState ПОСЛЕ) и даём ДРУГИМ героям отреагировать на
         // сдвинувшихся бойцов. seq отдельно НЕ бампим — «прицеплено» к +1
         // манёвра выше. No-op, если никто не реагирует.
-        newState = await this.applyMoveReactions(currentState, newState);
+        newState = await this.applyMoveReactions(currentState, newState, trailMoves);
         const hyde = newState.fighters.find(f => f.ownerId === userId && isJekyllHyde(f) && f.name === HYDE);
         if (hyde) {
           newState = await this.abilityRegistry.triggerNewDefeats(newState, applyDamagePacket(newState, hyde.id, 1));
@@ -3314,7 +3363,7 @@ export class GameActionExecutorService {
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>
           calc.state.fighters.some(f => f.id === id && f.health > 0 && !f.isDefeated));
         const damage = calc.state.phase === GamePhase.GAME_OVER || !participantsAlive || calc.preventDamageToDefender
-          ? 0 : Math.max(0, finalAttack - finalDefense);
+          ? 0 : Math.min(Math.max(0, finalAttack - finalDefense), calc.defenderDamageLimit ?? Infinity);
         const attackerDamage = progress.damage?.attackerDamage ??
           (calc.reflectDamageFromDefender && !calc.preventDamageToAttacker ? damage : 0);
         const defenderDamage = progress.damage?.defenderDamage ?? (calc.reflectDamageFromDefender ? 0 : damage);

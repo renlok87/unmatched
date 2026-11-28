@@ -154,6 +154,7 @@ export interface EffectContext {
    *  способность его героя) — CANCEL_EFFECTS этой стороны не действует */
   readonly opposingCardUncancellable?: boolean;
   readonly opposingPrintedValue?: number;
+  readonly opposingCardType?: Card['cardType'];
   readonly opposingBoostValue?: number;
 }
 
@@ -169,6 +170,7 @@ export interface CombatEffectContinuation {
   readonly defenseValueLocked?: boolean;
   readonly preventDamageToAttacker: boolean;
   readonly preventDamageToDefender: boolean;
+  readonly defenderDamageLimit?: number;
   readonly reflectDamageFromDefender?: boolean;
   readonly ignoreDefense?: boolean;
 }
@@ -514,8 +516,15 @@ export interface PendingEffect {
    *  draw a card»); отказ от выбора — без добора */
   readonly drawAfterDamage?: number;
   readonly recoverCardOnDefeatId?: string;
+  readonly recoverCardAfterDiscardId?: string;
+  readonly swap?: {
+    readonly fighterId: string;
+    readonly allyOnly: boolean;
+    readonly redirectDefense: boolean;
+  };
   /** MOVE: путь может проходить через врагов (Winged Frenzy) */
   readonly canPassThroughEnemies?: boolean;
+  readonly canPassThroughEnemySidekicks?: boolean;
   /** PLACE: клетка обязана делить зону с этим бойцом (return Harpy в зону Medusa) */
   readonly zoneFighterName?: string;
   /** PLACE: revive — боец может быть defeated, возвращается с maxHealth */

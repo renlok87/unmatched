@@ -34,7 +34,7 @@
  */
 
 import type { Fighter, Position } from '../models';
-import { getFighterMovement } from '../models';
+import { FighterType, getFighterMovement } from '../models';
 import { hasTopology, isInBounds, posKey } from '../engine/board-topology';
 import { movementNeighbours } from '../engine/invisible-man';
 import type { TopologyBoard } from '../engine/board-topology';
@@ -49,6 +49,7 @@ export interface CanonicalState {
 export interface ReachOptions {
   /** Living enemies do not block steps (Winged Frenzy, pending.canPassThroughEnemies). */
   readonly passThroughEnemies?: boolean;
+  readonly passThroughEnemySidekicks?: boolean;
 }
 
 export interface ReachMap {
@@ -95,7 +96,8 @@ export function computeReach(
     opts.passThroughEnemies
       ? []
       : state.fighters
-          .filter((f) => f.id !== moverId && isLivingFighter(f) && f.ownerId !== mover.ownerId)
+          .filter((f) => f.id !== moverId && isLivingFighter(f) && f.ownerId !== mover.ownerId &&
+            (!opts.passThroughEnemySidekicks || f.type !== FighterType.MINION))
           .map((f) => posKey(f.position)),
   );
 

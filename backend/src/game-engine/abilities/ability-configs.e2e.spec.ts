@@ -1328,7 +1328,7 @@ describe('ABILITY_CONFIGS — real registry + real executor (consolidation)', ()
      * Мокаем isInSameZone так, что «зона Tomoe» = клетки с x <= 7: тогда
      * fromPos(6,5) ∈ зоне, toPos(10,5) вне → триггер срабатывает.
      */
-    it('вражеский герой, покинувший зону Tomoe в манёвре, получает 1 урон', async () => {
+    it.each([17, 1])('Tomoe applies 1 damage at the boundary during a maneuver (starting HP %d)', async (health) => {
       const adjacency = (service as any).adjacencyService;
       // isInSameZone(state, reactorPos, otherPos): «в зоне» ⟺ обе точки x<=7.
       adjacency.isInSameZone.mockImplementation(
@@ -1348,7 +1348,7 @@ describe('ABILITY_CONFIGS — real registry + real executor (consolidation)', ()
       });
       // fighter1 = Tomoe (player1); fighter2 = вражеский герой (player2), оба HERO.
       state = withHeroSlug(state, 'fighter1', 'tomoe-gozen');
-      state = { ...state, fighters: state.fighters.map(f => f.id === 'fighter2' ? { ...f, movement: 4 } : f) };
+      state = { ...state, fighters: state.fighters.map(f => f.id === 'fighter2' ? { ...f, movement: 4, health } : f) };
 
       // fighter2 двигается (6,5) -> (10,5): покидает зону Tomoe.
       const result = await maneuver(
@@ -1361,8 +1361,15 @@ describe('ABILITY_CONFIGS — real registry + real executor (consolidation)', ()
 
       expect(result.success).toBe(true);
       const enemyHero = result.gameState!.fighters.find((f) => f.id === 'fighter2')!;
-      expect(enemyHero.position).toEqual({ x: 10, y: 5 }); // движение прошло
-      expect(enemyHero.health).toBe(17 - 1); // реактивный урон Tomoe
+      const lethal = health === 1;
+      expect(enemyHero.position).toEqual({ x: lethal ? 8 : 10, y: 5 });
+      expect(enemyHero.health).toBe(health - 1);
+      expect(result.gameState?.metadata.lastEffect).toMatchObject({
+        kind: 'ZONE_LEAVE_DAMAGE', cells: [{ x: 8, y: 5 }], targets: ['fighter2'], damage: 1,
+        defeated: lethal ? ['fighter2'] : [],
+      });
+      expect(result.gameState?.metadata.lastMovement?.moves[0].path.at(-1)).toEqual(enemyHero.position);
+      if (lethal) expect(result.gameState?.phase).toBe(GamePhase.GAME_OVER);
     });
 
     it('negative: враг остался В зоне Tomoe → урона нет', async () => {

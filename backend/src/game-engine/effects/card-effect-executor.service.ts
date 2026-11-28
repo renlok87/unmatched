@@ -110,6 +110,7 @@ export interface CombatCalculation {
   readonly finalDefense: number;
   readonly preventDamageToAttacker: boolean;
   readonly preventDamageToDefender: boolean;
+  readonly defenderDamageLimit?: number;
   readonly reflectDamageFromDefender?: boolean;
   readonly appliedEffects: readonly EffectResult[];
   readonly manualEffects: readonly string[];
@@ -141,6 +142,7 @@ interface ApplyOutcome {
   manual?: string;
   cancelOpposingCard?: boolean;
   preventDamage?: boolean;
+  defenderDamageLimit?: number;
   reflectDamage?: boolean;
   ignoreDefense?: boolean;
   valueDelta?: number;
@@ -235,6 +237,7 @@ export class CardEffectExecutorService {
         ...this.combatSideContext(card, combat, role),
         ...(opposingCard ? {
           opposingPrintedValue: (isAttacker ? opposingCard.defenseValue : opposingCard.attackValue) ?? 0,
+          opposingCardType: opposingCard.cardType,
           opposingBoostValue: opposingCard.boostValue ?? 0,
         } : {}),
         ...(isCardUncancellable(state, opposingCard, opposingFighterId)
@@ -341,6 +344,9 @@ export class CardEffectExecutorService {
       if (outcome.preventDamage && queue.stage === 'DURING_COMBAT') {
         if (isAttacker) next.preventDamageToAttacker = true;
         else next.preventDamageToDefender = true;
+      }
+      if (!isAttacker && outcome.defenderDamageLimit !== undefined && queue.stage === 'DURING_COMBAT') {
+        next.defenderDamageLimit = Math.min(next.defenderDamageLimit ?? Infinity, outcome.defenderDamageLimit);
       }
     }
     return next;
@@ -595,8 +601,13 @@ export class CardEffectExecutorService {
         if ((state.handZones[context.playerId]?.cards.length ?? 0) < value || value <= 0) return noTargets();
         const queue = state.metadata.pendingEffects ?? [];
         const id = `${effect.id}-s${state.sequenceNumber}-p${queue.length}`;
-        let benefit: Pick<PendingEffect, 'damageChoiceAfterDiscard' | 'gainActionsOnDiscard'>;
-        if (effect.damageAdjacentAfterPlace) {
+        let benefit: Pick<PendingEffect, 'damageChoiceAfterDiscard' | 'gainActionsOnDiscard' | 'recoverCardAfterDiscardId'>;
+        if (effect.recoverSourceAfterDiscard) {
+          if (!(state.discardPiles[context.playerId] ?? []).some(card => card.id === context.card.id)) {
+            return noTargets();
+          }
+          benefit = { recoverCardAfterDiscardId: context.card.id };
+        } else if (effect.damageAdjacentAfterPlace) {
           const source = state.fighters.find(fighter => fighter.id === context.fighterId);
           if (!source) return noTargets();
           const targets: string[] = [];
@@ -725,6 +736,8 @@ export class CardEffectExecutorService {
 
       case EffectType.PREVENT_DAMAGE:
         return { state, result: ok({ message: 'Урон предотвращён' }), preventDamage: true };
+      case EffectType.LIMIT_COMBAT_DAMAGE:
+        return { state, result: ok({ valueApplied: value }), defenderDamageLimit: value };
       case EffectType.REFLECT_COMBAT_DAMAGE:
         return { state, result: ok({ message: 'Боевой урон отражён' }), reflectDamage: true };
       case EffectType.HOUDINI_DEFEAT_RECOVERY:
@@ -1188,6 +1201,33 @@ export class CardEffectExecutorService {
       }
 
       case EffectType.SWAP_SPACES: {
+        if (effect.target === EffectTarget.ADJACENT_ALLY || effect.target === EffectTarget.ANY_ADJACENT_FIGHTER) {
+          const actor = state.fighters.find(fighter => fighter.ownerId === context.playerId &&
+            fighter.id === context.fighterId && (!effect.fighterName || this.nameMatches(fighter.name, effect.fighterName)));
+          if (!actor || actor.isDefeated || actor.health <= 0 || actor.effects.some(active => active.type === 'immobilized')) {
+            return noTargets();
+          }
+          const allyOnly = effect.target === EffectTarget.ADJACENT_ALLY;
+          const candidates: string[] = [];
+          for (const fighter of state.fighters) {
+            if (fighter.id === actor.id || fighter.isDefeated || fighter.health <= 0 ||
+                isOffBoard(fighter) || (allyOnly && fighter.ownerId !== context.playerId) ||
+                fighter.effects.some(active => active.type === 'immobilized')) continue;
+            if (await this.adjacencyService.isAdjacent(state, actor.position, fighter.position)) candidates.push(fighter.id);
+          }
+          if (!candidates.length) return noTargets();
+          const queue = state.metadata.pendingEffects ?? [];
+          const pending: PendingEffect = {
+            id: `${effect.id}-s${state.sequenceNumber}-p${queue.length}`,
+            type: 'TARGET_FIGHTER',
+            playerId: context.playerId,
+            targetFighterIds: candidates,
+            swap: { fighterId: actor.id, allyOnly, redirectDefense: Boolean(effect.replaceDefenderOnSwap) },
+            optional: effect.optional,
+            text: effect.text,
+          };
+          return { state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } }, result: ok({}) };
+        }
         const [targetId] = await this.resolveTargets(state, effect, context);
         const target = state.fighters.find(fighter => fighter.id === targetId);
         const actor = state.fighters.find(fighter =>
@@ -1327,6 +1367,7 @@ export class CardEffectExecutorService {
               targetsOpponent: fighter ? fighter.ownerId !== context.playerId : false,
               optional: effect.target === EffectTarget.EACH_FIGHTER ? true : effect.optional,
               canPassThroughEnemies: effect.canPassThroughEnemies === true,
+              canPassThroughEnemySidekicks: effect.canPassThroughEnemySidekicks,
               text,
             };
           });
@@ -1391,6 +1432,7 @@ export class CardEffectExecutorService {
           anchor: anchor?.position,
           optional: effect.optional,
           canPassThroughEnemies: effect.canPassThroughEnemies === true,
+          canPassThroughEnemySidekicks: effect.canPassThroughEnemySidekicks,
           damagePassed: effect.damagePassed,
           damageAdjacentAfterPlace: effect.damageAdjacentAfterPlace,
           text,
@@ -1686,6 +1728,10 @@ export class CardEffectExecutorService {
         return state.currentTurnPlayerId === context.playerId;
       case 'OPPONENT_PLAYED_DEFENSE':
         return context.combat?.attackerPlayerId === context.playerId && !!context.combat.defenseCardId;
+      case 'OPPONENT_PLAYED_VERSATILE':
+        return context.opposingCardType === CardType.VERSATILE || context.opposingCardType === CardType.UNIVERSAL;
+      case 'OPPONENT_IS_FLANKED':
+        return !!context.opposingFighterId && this.isFlanked(state, context.playerId, context.opposingFighterId);
       case 'BASKET_SYMBOL': {
         const symbol = basketSymbol(state, context.playerId);
         const matches = symbol === when.basketSymbol || (symbol === 'WILD' && when.allowWildBasket === true);
@@ -1888,6 +1934,19 @@ export class CardEffectExecutorService {
   // Цели
   // =========================================================================
 
+  private async isFlanked(state: GameState, playerId: string, fighterId: string): Promise<boolean> {
+    const enemy = state.fighters.find(fighter => fighter.id === fighterId && fighter.ownerId !== playerId &&
+      !fighter.isDefeated && fighter.health > 0 && !isOffBoard(fighter));
+    if (!enemy) return false;
+    let adjacent = 0;
+    for (const fighter of state.fighters) {
+      if (fighter.ownerId !== playerId || fighter.isDefeated || fighter.health <= 0 || isOffBoard(fighter)) continue;
+      if (await this.adjacencyService.isAdjacent(state, enemy.position, fighter.position)) adjacent++;
+      if (adjacent === 2) return true;
+    }
+    return false;
+  }
+
   private async resolveTargets(
     state: GameState,
     effect: CardEffect,
@@ -1927,6 +1986,14 @@ export class CardEffectExecutorService {
 
       case EffectTarget.DEFENDER:
         return liveTarget(context.combat?.targetFighterId);
+
+      case EffectTarget.FLANKED_ENEMIES: {
+        const targets: string[] = [];
+        for (const fighter of state.fighters) {
+          if (await this.isFlanked(state, context.playerId, fighter.id)) targets.push(fighter.id);
+        }
+        return targets;
+      }
 
       case EffectTarget.ENEMIES_ON_FOG:
       case EffectTarget.ALL_ENEMIES:
