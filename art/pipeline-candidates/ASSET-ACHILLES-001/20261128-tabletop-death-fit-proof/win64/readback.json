@@ -1,0 +1,606 @@
+{
+  "schema": "unmatched.tabletop-win64-content-readback/1",
+  "method": "UnrealPak -ListContainer reads ExportBundleData entries from IoStore. UnrealPak -Extract reads the actual hero registry in each pak.",
+  "sourceRegistrySha256": "f9ecd338faeee3b16d71de6730ea24f89e6039342fd27ea4d28c1fe847f6d975",
+  "worktreeBuildStamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "ad2c41cd549070f0339ac5a5122e02629a7b5578",
+    "sourceHash": "f9d192203c9ce9444fe1c5a3382ebed0d4c330a1821df6ceffc12f0d0e74f951",
+    "sourceFiles": 517,
+    "builtAt": "2026-11-28T09:40:50.2783098+05:00",
+    "skipBuild": true
+  },
+  "archivedMainBuildStamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "ce6824dcb5e9378116ae47f6576989c20c24bc5c",
+    "sourceHash": "6d717fee08473646acc5c08326d111449f0793eac4bd2e46942815ba3e6b4718",
+    "sourceFiles": 517,
+    "builtAt": "2026-11-28T05:15:28.9826443+05:00",
+    "skipBuild": true
+  },
+  "packageDurationSeconds": 58.7,
+  "registeredTabletopFigures": 53,
+  "actualIoStoreExports": 4518,
+  "figurePackageReferences": 448,
+  "legacyMainTabletopFigures": 51,
+  "legacyMainRegistrySha256": "7ae7483f1c455ef077203e03d8e5425c1cdd748e11d0525e7322fc67ad088f30",
+  "legacyMainMissingFigureKeys": [
+    "Loki",
+    "YennengaArcher"
+  ],
+  "legacyMainMissingExportsByFigure": {
+    "Loki": [
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P1.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_P2.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P1.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Materials/MI_Loki_TabletopMetal_Base_P2.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton.uasset",
+      "../../Unmatched/Content/PipelineCandidates/Loki/H2Anim/AM_Loki_Idle.uasset"
+    ],
+    "YennengaArcher": [
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P1.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P1.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.uasset",
+      "../../Unmatched/Content/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_Idle.uasset"
+    ]
+  },
+  "correctedAchillesCookedExport": {
+    "packagePath": "../../Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_DeathSettle.uasset",
+    "packageId": "0x129D96E7316CDBCB",
+    "originalIoHash": "0x3a6b80b053e4d97f998ab8fa0b32ab7c4ff2e82c",
+    "correctedIoHash": "0x960f60eca3ef7648ec22471a35c69500bfe3db37",
+    "candidateUncookedSha256": "bfc97f1bacc85c5eb07923d7dacad1251dbf4f249d7d999c8fe648ded1ce1c73"
+  },
+  "figures": {
+    "KingArthur": {
+      "assetId": "ASSET-KING-ARTHUR-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/KingArthur/Rig/SK_KingArthur_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Merlin": {
+      "assetId": "ASSET-MERLIN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Medusa": {
+      "assetId": "ASSET-MEDUSA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Harpy": {
+      "assetId": "ASSET-HARPY-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Harpy/Rig/SK_Harpy_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Achilles": {
+      "assetId": "ASSET-ACHILLES-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Beowulf": {
+      "assetId": "ASSET-BEOWULF-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "MuhammadAli": {
+      "assetId": "ASSET-MUHAMMAD-ALI-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/MuhammadAli/Rig/SK_MuhammadAli_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "DrWatson": {
+      "assetId": "ASSET-DR-WATSON-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton",
+      "clipExports": [
+        "Idle",
+        "LungeAttack",
+        "HitReact",
+        "DeathSettle"
+      ]
+    },
+    "Sinbad": {
+      "assetId": "ASSET-SINBAD-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "ThePorter": {
+      "assetId": "ASSET-THE-PORTER-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "SherlockHolmes": {
+      "assetId": "ASSET-SHERLOCK-HOLMES-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Patroclus": {
+      "assetId": "ASSET-PATROCLUS-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Alice": {
+      "assetId": "ASSET-ALICE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Huntsman": {
+      "assetId": "ASSET-HUNTSMAN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "TheGenie": {
+      "assetId": "ASSET-THE-GENIE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/TheGenie/TabletopMetal/Meshes/SK_TheGenie_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Bigfoot": {
+      "assetId": "ASSET-BIGFOOT-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Bigfoot/TabletopMetal/Meshes/SK_Bigfoot_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "RobinHood": {
+      "assetId": "ASSET-ROBIN-HOOD-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Chupacabra": {
+      "assetId": "ASSET-CHUPACABRA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Chupacabra/TabletopMetal/Meshes/SK_Chupacabra_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "BloodyMary": {
+      "assetId": "ASSET-BLOODY-MARY-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "LittleRed": {
+      "assetId": "ASSET-LITTLE-RED-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "SunWukong": {
+      "assetId": "ASSET-SUN-WUKONG-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Yennenga": {
+      "assetId": "ASSET-YENNENGA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Yennenga/TabletopMetal/Meshes/SK_Yennenga_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "OdaNobunaga": {
+      "assetId": "ASSET-ODA-NOBUNAGA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/OdaNobunaga/TabletopMetal/Meshes/SK_OdaNobunaga_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Ashigaru": {
+      "assetId": "ASSET-ASHIGARU-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Ashigaru/TabletopMetal/Meshes/SK_Ashigaru_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "TomoeGozen": {
+      "assetId": "ASSET-TOMOE-GOZEN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/TomoeGozen/TabletopMetal/Meshes/SK_TomoeGozen_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Blackbeard": {
+      "assetId": "ASSET-BLACKBEARD-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Blackbeard/TabletopMetal/Meshes/SK_Blackbeard_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "HarryHoudini": {
+      "assetId": "ASSET-HARRY-HOUDINI-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/HarryHoudini/TabletopMetal/Meshes/SK_HarryHoudini_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "BessHoudini": {
+      "assetId": "ASSET-BESS-HOUDINI-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/BessHoudini/TabletopMetal/Meshes/SK_BessHoudini_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "PirateCrewman": {
+      "assetId": "ASSET-PIRATE-CREWMAN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/PirateCrewman/TabletopMetal/Meshes/SK_PirateCrewman_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Dracula": {
+      "assetId": "ASSET-DRACULA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Dracula/TabletopMetal/Meshes/SK_Dracula_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "SisterWife": {
+      "assetId": "ASSET-SISTER-WIFE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/SisterWife/TabletopMetal/Meshes/SK_SisterWife_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "InvisibleMan": {
+      "assetId": "ASSET-INVISIBLE-MAN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/InvisibleMan/TabletopMetal/Meshes/SK_InvisibleMan_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "DrJekyll": {
+      "assetId": "ASSET-DR-JEKYLL-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/DrJekyll/TabletopMetal/Meshes/SK_DrJekyll_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "MrHyde": {
+      "assetId": "ASSET-MR-HYDE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/MrHyde/TabletopMetal/Meshes/SK_MrHyde_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "LittleJohn": {
+      "assetId": "ASSET-LITTLE-JOHN-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/LittleJohn/TabletopMetal/Meshes/SK_LittleJohn_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Wiglaf": {
+      "assetId": "ASSET-WIGLAF-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Hamlet": {
+      "assetId": "ASSET-HAMLET-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Hamlet/TabletopMetal/Meshes/SK_Hamlet_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "WilliamShakespeare": {
+      "assetId": "ASSET-WILLIAM-SHAKESPEARE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/WilliamShakespeare/TabletopMetal/Meshes/SK_WilliamShakespeare_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Pandora": {
+      "assetId": "ASSET-PANDORA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Pandora/TabletopMetal/Meshes/SK_Pandora_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "WaywardSister": {
+      "assetId": "ASSET-WAYWARD-SISTER-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/WaywardSister/TabletopMetal/Meshes/SK_WaywardSister_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "WaywardSister2": {
+      "assetId": "ASSET-WAYWARD-SISTER-2-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/WaywardSister2/TabletopMetal/Meshes/SK_WaywardSister2_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "WaywardSister3": {
+      "assetId": "ASSET-WAYWARD-SISTER-3-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/WaywardSister3/TabletopMetal/Meshes/SK_WaywardSister3_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "AnnieChristmas": {
+      "assetId": "ASSET-ANNIE-CHRISTMAS-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/AnnieChristmas/TabletopMetal/Meshes/SK_AnnieChristmas_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "NikolaTesla": {
+      "assetId": "ASSET-NIKOLA-TESLA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/NikolaTesla/TabletopMetal/Meshes/SK_NikolaTesla_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "DrJillTrent": {
+      "assetId": "ASSET-DR-JILL-TRENT-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/DrJillTrent/TabletopMetal/Meshes/SK_DrJillTrent_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "SunWukongClone": {
+      "assetId": "ASSET-SUN-WUKONG-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/SunWukong/TabletopMetal/Meshes/SK_SunWukong_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Titania": {
+      "assetId": "ASSET-TITANIA-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Titania/TabletopMetal/Meshes/SK_Titania_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Oberon": {
+      "assetId": "ASSET-OBERON-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Oberon/TabletopMetal/Meshes/SK_Oberon_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "ShakespeareActor": {
+      "assetId": "ASSET-SHAKESPEARE-ACTOR-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/ShakespeareActor/TabletopMetal/Meshes/SK_ShakespeareActor_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Charlie": {
+      "assetId": "ASSET-CHARLIE-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Charlie/TabletopMetal/Meshes/SK_Charlie_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Daisy": {
+      "assetId": "ASSET-DAISY-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Daisy/TabletopMetal/Meshes/SK_Daisy_TabletopMetal_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "Loki": {
+      "assetId": "ASSET-LOKI-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/Loki/Rig/SK_Loki_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    },
+    "YennengaArcher": {
+      "assetId": "ASSET-YENNENGA-ARCHER-001",
+      "meshAndMaterialExports": 6,
+      "skeleton": "/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton",
+      "clipExports": [
+        "Idle"
+      ]
+    }
+  },
+  "packagedContainerSha256": {
+    "Unmatched-Windows.pak": "bdbda0e1d451458ceff5a84d26f6060b750869b4ab9c421b20bd8c40882c563b",
+    "Unmatched-Windows.utoc": "0eea393adc76ace3dae622d22f7c14c7e8b31dcab0b2ff55ce193c5403a14e6f"
+  },
+  "databaseRoster": {
+    "checkedTimeUtc": "2026-11-28T04:41:51.910441+00:00",
+    "filter": "Hero JOIN Card ON Card.heroId = Hero.id AND Card.count > 0",
+    "heroNamesAndCountsMatchingRegistry": 70,
+    "positiveCardRows": 880,
+    "positiveCardCopies": 2094
+  },
+  "cookWarnings": {
+    "reported": 6,
+    "affectedContent": "/Game/EnvKit/Soho/Materials/M_Soho_LitLampPBR",
+    "summary": "Soho lamp material falls back on SM5 and SM6. The cook also reports an old ModelContextProtocol INI section."
+  },
+  "boards": {
+    "Marmoreal": {
+      "fixture": "S08BenchMarmoreal-TabletopAchillesDefeat.json",
+      "fixtureSha256": "a2a58e38a1026f6b0000cc9980ce71f502278c9c4bdf23ce50e27cbfc189c3af",
+      "nativeResolution": [
+        1920,
+        1080
+      ],
+      "seconds": 65.2,
+      "exitCode": 0,
+      "scene": "2026.11.28-04.40.57 BENCH scene fixture=S08BenchMarmoreal-TabletopAchillesDefeat.json board=7x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-1-hero art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "registryLog": "[2026.11.28-04.40.57:020][  1]LogS08HeroesV2: Display: HERO_REGISTRY source=json count=56 path=../../../Unmatched/Config/Heroes/S08HeroesV2.json",
+      "assignments": {
+        "Medusa": "2026.11.28-04.40.57 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "Achilles": "2026.11.28-04.40.57 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "Patroclus": "2026.11.28-04.40.57 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton clips=1/4 boundsTop=68.81 figureTop=68.80 budget=68.8"
+      },
+      "poses": [
+        "2026.11.28-04.41.02 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.41.15 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=11 t=0.458 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.41.29 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=17 t=0.708 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.41.42 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "render": "2026.11.28-04.41.08 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "originalImageSha256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "ee03d37aeeceb1c6a1c15b8236d2c216294dda91c2dedf0b712db938c5d8e19c",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "d0c21934c5bb922c3f5bb0ce77bd8920aab6a4f275e6861ec4f24f7b90d51bf1",
+        "bench-K1-DeathSettle-f11-1920x1080.png": "d4a362f2f6e83d9ae475495e9a3cabdb2463998fffc8913bb4bf40cd47726f72",
+        "bench-K2x1.6-DeathSettle-f11-1920x1080.png": "f3beae43bb043d93f4bcd2120240670425160a18d7cc3e6cd7d115bcec1ddc58",
+        "bench-K1-DeathSettle-f17-1920x1080.png": "84721e1cbb38583c8212ad24bbb701e5c5b11bc6750cad7abf4ec077a7bd80c2",
+        "bench-K2x1.6-DeathSettle-f17-1920x1080.png": "c7d044eaf1fe03815864aaa98cd51800737c470314d208a963c38a9803e4a76d",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "554ef3576b93a0ecedae1bf7fbbda1338e54f8051ce4ba775fb86d0e7114cc39",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "6a7e9fbf4f0118e0a76178aa7eacee4247848d6dcb646257184de264866ac1a9"
+      },
+      "overview": "marmoreal-K1-final.jpg",
+      "overviewSha256": "c8f5dc32398f07694623037498b92369f5ace2fd302ae321d66c6708783d85e7",
+      "poseSheet": "marmoreal-K2-poses.jpg",
+      "poseSheetSha256": "fdc67d8d83970c5c49db6a26fa5ef1746afa27c2a4b23f943aa35c65ec6f9a92",
+      "traceSha256": "b5747972151987593b1cfc7acb68f86b06f4e8d27dbc027ee3ac0c89689e7bd6"
+    },
+    "Sarpedon": {
+      "fixture": "S08BenchSarpedon-TabletopAchillesDefeat.json",
+      "fixtureSha256": "d77ceae7146f617556f036523de719173b319d64c7e85c2d9460916b74ad6bf0",
+      "nativeResolution": [
+        1920,
+        1080
+      ],
+      "seconds": 63.1,
+      "exitCode": 0,
+      "scene": "2026.11.28-04.42.02 BENCH scene fixture=S08BenchSarpedon-TabletopAchillesDefeat.json board=9x6 fighters=3 viewer=cmukie55u0000wiao06h107t9 hero=f-1-hero art=1 profile=sarpedon-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0",
+      "registryLog": "[2026.11.28-04.42.01:557][  1]LogS08HeroesV2: Display: HERO_REGISTRY source=json count=56 path=../../../Unmatched/Config/Heroes/S08HeroesV2.json",
+      "assignments": {
+        "Medusa": "2026.11.28-04.42.02 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal mi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_P1 yaw=270.0 scale=1.5997 name=Medusa hero=1 look=P1 base=/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Medusa/TabletopMetal/Materials/MI_Medusa_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton.SK_Medusa_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "Achilles": "2026.11.28-04.42.02 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SK_Achilles_TabletopMetal mi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Achilles hero=1 look=P2 base=/Game/PipelineCandidates/Achilles/TabletopMetal/Meshes/SM_Achilles_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Achilles/TabletopMetal/Materials/MI_Achilles_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Achilles/Rig/SK_Achilles_Skeleton.SK_Achilles_Skeleton clips=4/4 boundsTop=87.99 figureTop=88.00 budget=88.0",
+        "Patroclus": "2026.11.28-04.42.02 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal_Skeleton.SK_Patroclus_TabletopMetal_Skeleton clips=1/4 boundsTop=68.81 figureTop=68.80 budget=68.8"
+      },
+      "poses": [
+        "2026.11.28-04.42.06 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.42.20 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=11 t=0.458 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.42.34 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=17 t=0.708 len=0.875 rootDeltaUU=0.00",
+        "2026.11.28-04.42.47 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00"
+      ],
+      "render": "2026.11.28-04.42.13 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+      "originalImageSha256": {
+        "bench-K1-DeathSettle-f00-1920x1080.png": "3efabb3adecdb72e4fc6655bb9a8c613f53d427dc0a7777e6b0aef6e075b6ff1",
+        "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "c3191610bbf348fde67b8810105ef39219524d21b2dbf1d9f02b512b7bff1558",
+        "bench-K1-DeathSettle-f11-1920x1080.png": "2e87ac8dbf72761874cef6534d00d60722c41632f2d21c033be8245ba0253e35",
+        "bench-K2x1.6-DeathSettle-f11-1920x1080.png": "0612f07b7d09ee5e3e18dd1fa8acaffa4ed1d0bf58d434b8ff4c8f73fee69156",
+        "bench-K1-DeathSettle-f17-1920x1080.png": "c1ae880db78bb28666e16472f94dbab6b395b0e06b93c4b3ef341d95c7cb3941",
+        "bench-K2x1.6-DeathSettle-f17-1920x1080.png": "e83c29a2a1c249080eebe928ba5d70c0c30ba52aa30c9bd62843e0af2c452bd9",
+        "bench-K1-DeathSettle-f21-1920x1080.png": "c125d5f79ac499c60d0c1c5a661d1969b6e3b8326d5fbd28ad87d92fcf97d104",
+        "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "03042f1a9cfc665868c0e2cd9070e4b54b794475f9edeb3162598afb95a5c5a1"
+      },
+      "overview": "sarpedon-K1-final.jpg",
+      "overviewSha256": "0cdbd3c27dfc4f102be892608522410eae89efa4705eaeab080b4cbcedb5200c",
+      "poseSheet": "sarpedon-K2-poses.jpg",
+      "poseSheetSha256": "670eac93a5cea4655761deb930cb3bb715c784c11b86521af34775a17463db46",
+      "traceSha256": "d2fc7eab45ea502134c5e0975ec791abb101f9988f40f4edb6cf11517ffc1463"
+    }
+  }
+}
