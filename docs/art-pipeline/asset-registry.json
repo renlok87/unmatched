@@ -3550,8 +3550,8 @@
         }
       ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 7 скилла 3d-model-pipeline закрыт (7b 2026-10-14). Дальше вне скилла: боец в эталонной БД сервера; FX и звук способности — отдельной задачей; «художественно принято» в этом реестре — только актом (ART|GD)-NNN.",
-      "blocker": "Нет. Открыто (не блокер): полоса команды на двухъярусной подставке — по кромке каждого яруса (F143/F150; на K2×2,5 читается, рваных пятен нет); у помощника Patroclus нет v2-фигуры (F135); FX и звук способности не делались; боец Achilles в эталонной БД сервера — вне скилла.",
+      "nextStep": "Ахиллес и Патрокл используют зарегистрированные игровые фигуры TabletopMetal. В витрине Ахиллеса используется Nanite-меш из исходника b467cd91.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -3559,7 +3559,9 @@
         {"path": "art/imagegen/concept-achilles-codex", "root": "repo", "kind": "file", "expect": "exists", "role": "концепт-лист этапа 1"},
         {"path": "/Game/PipelineCandidates/Achilles/H2LD", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "импорт этапа 7"},
         {"path": "art/pipeline-candidates/ASSET-ACHILLES-001/evidence/acceptance/20261014-r3/final.json", "root": "repo", "kind": "file", "expect": "exists", "role": "приёмка модели: этап 4 r3 pass 8.1 (пара Sol 8.1 + Opus 8.8)"},
-        {"path": "docs/art-pipeline/evidence/achilles-20261014/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "evidence этапа 7 (UE и игра)"}
+        {"path": "docs/art-pipeline/evidence/achilles-20261014/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "evidence этапа 7 (UE и игра)"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "проверка игрового ростера и витрин на Marmoreal"},
+        {"path": "/Game/PipelineCandidates/Achilles/HP2", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Nanite-витрина выбора героя"}
       ],
       "plannedPaths": []
     },
@@ -3677,8 +3679,8 @@
         }
       ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 7 скилла 3d-model-pipeline закрыт (7b 2026-10-14). Дальше вне скилла: боец в эталонной БД сервера; фигура помощника Wiglaf; FX и звук способности — отдельной задачей; «художественно принято» в этом реестре — только актом (ART|GD)-NNN.",
-      "blocker": "Нет. Открыто (не блокер): в DeathSettle к.16–21 за шлемом в вороте мантии виден тёмный провал (на K2×1,6 ≈ 5×10 px, на K1 — 2–3 px; README 7b); помощник Wiglaf без v2-фигуры (на f-1-sk0 — Merlin v2, F135); FX и звук способности не делались; боец Beowulf в эталонной БД сервера — вне скилла.",
+      "nextStep": "Зарегистрированные фигуры Беовульфа и Виглафа TabletopMetal, портреты, колода и витрина Беовульфа проверены на Marmoreal. Историческое наблюдение о вороте в DeathSettle сохранено в отчёте 7b.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -3686,7 +3688,10 @@
         {"path": "art/imagegen/concept-beowulf-codex", "root": "repo", "kind": "file", "expect": "exists", "role": "концепт-лист этапа 1"},
         {"path": "/Game/PipelineCandidates/Beowulf/H2LD", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "импорт этапа 7"},
         {"path": "art/pipeline-candidates/ASSET-BEOWULF-001/evidence/acceptance/20261014-r1/final.json", "root": "repo", "kind": "file", "expect": "exists", "role": "приёмка модели: этап 4 r1 pass 8.1 (пара карточек, final.json)"},
-        {"path": "docs/art-pipeline/evidence/beowulf-20261014/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "evidence этапа 7 (UE и игра)"}
+        {"path": "docs/art-pipeline/evidence/beowulf-20261014/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "evidence этапа 7 (UE и игра)"},
+        {"path": "/Game/PipelineCandidates/Beowulf/TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "зарегистрированная игровая фигура"},
+        {"path": "/Game/PipelineCandidates/Beowulf/HP2/beowulf-h2-tripo-ada45143-tex8k-pbr-clean", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Nanite-меш витрины с исходными PBR-материалами"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "две полные партии и витрина в обычном интерфейсе"}
       ],
       "plannedPaths": []
     },
@@ -3976,19 +3981,30 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "Игровая фигура TabletopMetal",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "игровой скелетный меш"}
+          ]
+        }
+      ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-huntsman-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Фигура TabletopMetal и портрет Охотника подключены в обычном лобби и матчах Красной Шапочки на Marmoreal.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
-        {"path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"}
+        {"path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "Охотник на Marmoreal в обычном интерфейсе"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-huntsman-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},
@@ -4060,19 +4076,31 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "Игровая фигура TabletopMetal и Nanite-меш витрины",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/LittleRed/TabletopMetal/Meshes/SK_LittleRed_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "игровой скелетный меш"},
+            {"path": "/Game/PipelineCandidates/LittleRed/HP2/little-red-h2-tripo-d6fc3621-parts14-clean", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Nanite-меш витрины с материалом TabletopMetal"}
+          ]
+        }
+      ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-little-red-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Игровая фигура, портрет, колода и витрина Красной Шапочки проверены в обычном интерфейсе Marmoreal.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
-        {"path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"}
+        {"path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "Красная Шапочка на Marmoreal в обычном интерфейсе"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-little-red-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},
@@ -4172,19 +4200,31 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "Игровая фигура TabletopMetal",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "игровой скелетный меш"}
+          ]
+        }
+      ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-patroclus-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Фигура Патрокла TabletopMetal, движение и розыгрыш карт подтверждены в матче на Marmoreal.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
-        {"path": "art/pipeline-candidates/ASSET-PATROCLUS-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"}
+        {"path": "art/pipeline-candidates/ASSET-PATROCLUS-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"},
+        {"path": "/Game/PipelineCandidates/Patroclus/TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "зарегистрированная игровая фигура"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/achilles-arthur-host.trace.txt", "root": "repo", "kind": "file", "expect": "exists", "role": "появление Патрокла и действия в матче"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-patroclus-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},
@@ -4368,19 +4408,30 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "ue-editor-import",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
       "source3d": [],
-      "layers": [],
+      "layers": [
+        {
+          "layer": "Игровая фигура TabletopMetal",
+          "stage": "ue-editor-import",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/Wiglaf/TabletopMetal/Meshes/SK_Wiglaf_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "игровой скелетный меш"}
+          ]
+        }
+      ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-wiglaf-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Портрет, появление фигуры и отдельное управление Виглафом подтверждены в живом матче на Marmoreal.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
-        {"path": "art/pipeline-candidates/ASSET-WIGLAF-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"}
+        {"path": "art/pipeline-candidates/ASSET-WIGLAF-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"},
+        {"path": "docs/game-design/evidence/2026-11-28-roster-next-marmoreal/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "Виглаф на Marmoreal в обычном интерфейсе"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-wiglaf-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},

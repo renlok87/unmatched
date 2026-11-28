@@ -12,6 +12,7 @@ import type {
   GameState,
   GameStatePlayer,
   GameStateMetadata,
+  CombatState,
   Fighter,
   FighterEffect,
   Card,
@@ -25,6 +26,7 @@ import { abilityConfigFor, getManeuverMovement } from '../game-engine/abilities/
 import { effectiveAbilityAttackRange } from '../game-engine/abilities/ability-config';
 import { projectLastCombat } from '../game-engine/effects/combat-effect-log';
 import { isRngState } from '../game-engine/engine/rng';
+import { basketSymbol, canDefendWithBasket, isLittleRed } from '../game-engine/engine/little-red-basket';
 import type { GameCommand } from '../game-engine/services/game-command';
 import { GameActionType } from './models/game-action.model';
 import {
@@ -86,6 +88,7 @@ export interface SerializedGameState {
     tsp?: Record<string, { x: number; y: number }>; // turnStartPositions (MOVED_THIS_TURN)
     pe?: readonly unknown[]; // pendingEffects — выборы игрока (C2)
     pm?: GameStateMetadata['pendingManeuver'];
+    ps?: string;
     phd?: GameStateMetadata['pendingHandDiscard'];
     // Per-turn флаги действий (TASK): сбрасываются в advanceTurn, читаются
     // combat-условиями способностей. Раньше отсутствовали — round-trip обязателен.
@@ -146,6 +149,9 @@ export interface SerializedCombatInfo {
   dv: number; // defenseValue
   pv?: number; // predictedAttackValue
   df?: boolean; // defenseFaceUp
+  bn?: string;
+  bb?: number;
+  fu?: CombatState['followUpAttack'];
   sa: string; // startedAt ISO
   ta?: string; // timeoutAt ISO
 }
@@ -271,6 +277,9 @@ export function serializeGameState(state: GameState): SerializedGameState {
             dv: state.metadata.combatInfo.defenseValue,
             pv: state.metadata.combatInfo.predictedAttackValue,
             df: state.metadata.combatInfo.defenseFaceUp,
+            bn: state.metadata.combatInfo.bonusAttackName,
+            bb: state.metadata.combatInfo.bonusAttackBoost,
+            fu: state.metadata.combatInfo.followUpAttack,
             sa: new Date(state.metadata.combatInfo.startedAt).toISOString(),
             ta: state.metadata.combatInfo.timeoutAt
               ? new Date(state.metadata.combatInfo.timeoutAt).toISOString()
@@ -282,6 +291,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       tsp: state.metadata.turnStartPositions as Record<string, { x: number; y: number }> | undefined,
       pe: state.metadata.pendingEffects,
       pm: state.metadata.pendingManeuver,
+      ps: state.metadata.pendingSchemeCardId,
       phd: state.metadata.pendingHandDiscard,
       cc: state.metadata.combatEffectContinuation,
       cp: state.metadata.combatResolutionProgress,
@@ -417,6 +427,9 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
             defenseValue: data.m.ci.dv,
             predictedAttackValue: data.m.ci.pv,
             defenseFaceUp: data.m.ci.df,
+            bonusAttackName: data.m.ci.bn,
+            bonusAttackBoost: data.m.ci.bb,
+            followUpAttack: data.m.ci.fu,
             startedAt: new Date(data.m.ci.sa),
             timeoutAt: data.m.ci.ta ? new Date(data.m.ci.ta) : undefined,
           }
@@ -426,6 +439,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       turnStartPositions: data.m.tsp,
       pendingEffects: data.m.pe,
       pendingManeuver: data.m.pm,
+      pendingSchemeCardId: data.m.ps,
       pendingHandDiscard: data.m.phd,
       combatEffectContinuation: data.m.cc,
       combatResolutionProgress: data.m.cp,
@@ -974,7 +988,13 @@ export class GameStateService {
     const handZones = Object.fromEntries(
       Object.entries(state.handZones).map(([userId, hand]) => {
         if (userId === playerId) {
-          return [userId, hand] as const;
+          if (state.phase !== GamePhase.COMBAT || state.metadata.combatInfo?.defenderId !== playerId) {
+            return [userId, hand] as const;
+          }
+          const cards = hand.cards.map((card) => canDefendWithBasket(state, userId, card)
+            ? { ...card, cardType: CardType.VERSATILE, defenseValue: card.attackValue }
+            : card);
+          return [userId, { ...hand, cards }] as const;
         }
         return [
           userId,
@@ -1019,13 +1039,19 @@ export class GameStateService {
 
     // Открытые для выбора карты видны только владельцу выбора.
     // Второму игроку отправляем лишь счётчик.
-    if (publicMetadata.pendingEffects?.some((p) => p.revealedCards?.length)) {
-      publicMetadata.pendingEffects = publicMetadata.pendingEffects.map((p) =>
-        p.revealedCards && p.playerId !== playerId
-          ? { ...p, revealedCards: undefined,
-              revealedCount: p.cardChoice === 'DISCARD_OWN_AND_DAMAGE_HERO' ? undefined : p.revealedCards.length }
-          : p,
-      );
+    if (publicMetadata.pendingEffects) {
+      publicMetadata.pendingEffects = publicMetadata.pendingEffects.map((effect) => {
+        const { optionEffects, effectContext, card, ...choice } = effect;
+        if (choice.playerId === playerId) return choice;
+        return {
+          ...choice,
+          options: undefined,
+          revealedCards: undefined,
+          revealedCount: choice.cardChoice === 'DISCARD_OWN_AND_DAMAGE_HERO'
+            ? undefined
+            : choice.revealedCards?.length,
+        };
+      });
     }
 
     // GD-017 (R-15) + GD-020: до reveal (executeResolveCombat) бой скрыт.
@@ -1042,6 +1068,10 @@ export class GameStateService {
     // 2) committed-карты в discardPiles ВЛАДЕЛЬЦА карт — от другого игрока
     //    (атакующая+boost-карты от защитника; защитная карта от атакатора).
     const combatInfo = publicMetadata.combatInfo;
+    if (combatInfo?.followUpAttack) {
+      const { followUpAttack, ...visibleCombat } = combatInfo;
+      publicMetadata.combatInfo = visibleCombat;
+    }
     const combatHidden =
       !!combatInfo &&
       !state.metadata.combatResolutionProgress &&
@@ -1102,7 +1132,8 @@ export class GameStateService {
       const isAttackOwner = attackerOwner === playerId;
       const isDefender = combatInfo.defenderId === playerId;
       const hiddenCombat: Record<string, unknown> = { ...projectedCombat };
-      if (!isAttackOwner) {
+      delete hiddenCombat.followUpAttack;
+      if (!isAttackOwner && !combatInfo.bonusAttackName) {
         hiddenCombat.attackValue = undefined;
         hiddenCombat.attackerCardId = undefined;
       }
@@ -1119,10 +1150,12 @@ export class GameStateService {
       const attackRange = effectiveAbilityAttackRange(config, state.metadata.heroStances?.[fighter.ownerId]);
       const movement = maneuver?.playerId === playerId && fighter.ownerId === playerId
         ? getManeuverMovement(state, fighter) : getFighterMovement(fighter);
-      return attackRange === undefined && movement === getFighterMovement(fighter) ? fighter : {
+      const basket = isLittleRed(fighter) ? basketSymbol(state, fighter.ownerId) : undefined;
+      return attackRange === undefined && movement === getFighterMovement(fighter) && !basket ? fighter : {
         ...fighter,
         ...(attackRange !== undefined && { attackRange }),
         ...(movement !== getFighterMovement(fighter) && { movement }),
+        ...(basket && { effects: [...fighter.effects, { type: `basket-${basket}`, duration: 'permanent' as const }] }),
       };
     });
 

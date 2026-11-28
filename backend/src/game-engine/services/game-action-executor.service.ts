@@ -57,6 +57,8 @@ import { AdjacencyService } from '../engine/adjacency.service';
 import { boardDistance, hasTopology } from '../engine/board-topology';
 import { DeckManagementService } from './deck-management.service';
 import { applyTerminalState } from '../engine/terminal-state';
+import { beowulfRage, changeRage, damageFighter, playerBeowulf } from '../engine/fighter-damage';
+import { isBasketDefenseCard, isLittleRed } from '../engine/little-red-basket';
 import { stateShuffle } from '../engine/rng';
 import { numberCardOptions } from '../effects/card-value-choice';
 import { pruneHeadPendingsWithoutTargets } from '../effects/pending-targets';
@@ -289,8 +291,11 @@ export class GameActionExecutorService {
     baseSeq: number,
   ): Promise<GameState> {
     if (resolvedChoice.phase === GamePhase.GAME_OVER) return resolvedChoice;
-    const resolved = pruneHeadPendingsWithoutTargets(resolvedChoice, this.adjacencyService);
+    let resolved = pruneHeadPendingsWithoutTargets(resolvedChoice, this.adjacencyService);
     if ((resolved.metadata.pendingEffects?.length ?? 0) > 0) return resolved;
+    if (resolved.metadata.pendingSchemeCardId) {
+      resolved = { ...resolved, metadata: { ...resolved.metadata, pendingSchemeCardId: undefined } };
+    }
     if (resolved.metadata.combatResolutionProgress) {
       const resumed = await this.executeResolveCombat({ gameId }, {
         userId, gameId, currentState: { ...resolved, sequenceNumber: baseSeq },
@@ -554,34 +559,6 @@ export class GameActionExecutorService {
   }
 
   /**
-   * Вызвать on-defeat хук героя ВЛАДЕЛЬЦА повергнутого бойца (TASK, РЕАНИМАЦИЯ).
-   *
-   * Зеркало triggerHeroAfterCombat: боец-герой ищется по ownerId повергнутого
-   * бойца (HERO-боец владельца), слаг = ownerHeroFighter.heroSlug ?? heroId —
-   * чтобы герой мог отреагировать на гибель своего САЙДКИКА (у сайдкика свой
-   * heroSlug, поэтому слаг берём именно с HERO-бойца владельца). Если бойца в
-   * state нет или у владельца нет HERO-бойца — no-op. seq не трогаем:
-   * «прицеплено» к инкременту резолва боя.
-   */
-  private async triggerHeroFighterDefeated(
-    state: GameState,
-    defeatedFighterId: string,
-  ): Promise<GameState> {
-    const fallen = state.fighters.find((f) => f.id === defeatedFighterId);
-    if (!fallen) {
-      return state;
-    }
-    const ownerHero = state.fighters.find(
-      (f) => f.ownerId === fallen.ownerId && f.type === FighterType.HERO,
-    );
-    if (!ownerHero) {
-      return state;
-    }
-    const slug = ownerHero.heroSlug ?? ownerHero.heroId;
-    return this.pruneOpenedChoice(state, await this.abilityRegistry.triggerOnFighterDefeated(slug, state, fallen));
-  }
-
-  /**
    * Применить РЕАКТИВНЫЕ on-move хуки героев после перемещения бойцов
    * (РЕАНИМИРОВАННЫЙ on-move через дифф позиций).
    *
@@ -625,7 +602,7 @@ export class GameActionExecutorService {
     }
 
     // Реактивный пинг мог нанести смертельный урон — пере-проверяем game-over.
-    return this.checkAndApplyGameOver(next);
+    return this.abilityRegistry.triggerNewDefeats(stateBefore, next);
   }
 
   /**
@@ -1310,11 +1287,7 @@ export class GameActionExecutorService {
         discardPiles: { ...currentState.discardPiles, [owner]: pile.filter(card => card.id !== recovered.id) },
       } : {}),
       sequenceNumber: currentState.sequenceNumber + 1,
-      fighters: currentState.fighters.map((f) => {
-        if (f.id !== fighterId) return f;
-        const health = Math.max(0, f.health - damage);
-        return { ...f, health, isDefeated: health <= 0 ? true : f.isDefeated };
-      }),
+      fighters: currentState.fighters.map(f => f.id === fighterId ? damageFighter(f, damage) : f),
       metadata: {
         ...currentState.metadata,
         lastActionAt: new Date(),
@@ -1325,6 +1298,7 @@ export class GameActionExecutorService {
       },
     });
 
+    newState = await this.abilityRegistry.triggerNewDefeats(currentState, newState);
     // Dracula: «If you do, draw a card» — добор только после нанесённого урона
     const drawn = pending.drawAfterDamage ?? 0;
     if (drawn > 0 && newState.phase !== GamePhase.GAME_OVER) {
@@ -1472,8 +1446,14 @@ export class GameActionExecutorService {
     }
     const card = hand.find((c) => c.id === cardIds[0])!;
     const boost = card.boostValue ?? 0;
+    const rageCost = pending.rageCost ?? 0;
+    const beowulf = rageCost ? playerBeowulf(currentState, userId) : undefined;
+    if (rageCost && (!beowulf || beowulfRage(beowulf) < rageCost)) {
+      return { success: false, error: 'Недостаточно ярости для усиления' };
+    }
 
     let next = await this.deckManagement.discardCard(currentState, userId, card.id);
+    if (rageCost) next = changeRage(next, userId, -rageCost);
 
     // Сторона выбора: владелец атакующего бойца бустит attack, иначе defense.
     // BOOST_CHOICE рождается только в paused-стадии боевой цепочки, поэтому
@@ -1646,12 +1626,7 @@ export class GameActionExecutorService {
       // «existing !== state - 1» («Expected N, got N»).
       sequenceNumber: currentState.sequenceNumber + 1,
       fighters: currentState.fighters.map((f) =>
-        targets.some((t) => t.id === f.id)
-          ? (() => {
-              const health = Math.max(0, f.health - damage);
-              return { ...f, health, isDefeated: health <= 0 ? true : f.isDefeated };
-            })()
-          : f,
+        targets.some(t => t.id === f.id) ? damageFighter(f, damage) : f,
       ),
       metadata: {
         ...currentState.metadata,
@@ -1674,6 +1649,7 @@ export class GameActionExecutorService {
         ? `ZONE_AREA_DAMAGE ${damage} → ${targets.map((t) => t.name).join(', ')}`
         : 'В выбранных клетках нет вражеских бойцов',
     }];
+    nextState = await this.abilityRegistry.triggerNewDefeats(currentState, nextState);
     const drawn = defeatedByEffect ? (pending.drawIfDefeated ?? 0) : 0;
     if (defeatedByEffect && (pending.drawIfDefeated ?? 0) > 0) {
       nextState = await this.deckManagement.drawCards(nextState, userId, pending.drawIfDefeated ?? 1);
@@ -1683,7 +1659,6 @@ export class GameActionExecutorService {
         message: `Повержен боец — добор ${pending.drawIfDefeated}`,
       });
     }
-    nextState = applyTerminalState(nextState);
     nextState = await this.drainAfterChoice(nextState, userId, gameId, currentState.sequenceNumber);
     // 2026-10-21 playtest F5c: the public record of the area (the client's journal line and the pulse on both spaces);
     // only fighter ids and positions - the pending id is already public in pendingEffects
@@ -1762,8 +1737,9 @@ export class GameActionExecutorService {
       next = {
         ...next,
         fighters: next.fighters.map(fighter => fighter.ownerId === ownerId && fighter.type === FighterType.HERO
-          ? { ...fighter, health: Math.max(0, fighter.health - (card.boostValue ?? 0)) } : fighter),
+          ? damageFighter(fighter, card.boostValue ?? 0) : fighter),
       };
+      next = await this.abilityRegistry.triggerNewDefeats(state, next);
     } else if (choice === 'SHUFFLE_NON_SCHEME_FROM_DISCARD' || choice === 'SHUFFLE_FROM_OPPONENT_HAND') {
       const fromDiscard = choice === 'SHUFFLE_NON_SCHEME_FROM_DISCARD';
       const source = fromDiscard ? state.discardPiles[ownerId] ?? [] : ownerHand.cards;
@@ -2605,7 +2581,8 @@ export class GameActionExecutorService {
       const updatedCombatInfo: CombatState = {
         ...combatInfo,
         defenderCardId: playedCard?.id ?? dto.cardId,
-        defenseValue: playedCard?.defenseValue ?? 0,
+        defenseValue: playedCard?.defenseValue ??
+          (playedCard && isBasketDefenseCard(playedCard) ? playedCard.attackValue ?? 0 : 0),
         ...(prediction ? { defenseFaceUp: true } : {}),
         // GD-026: после защиты наступает окно ручного резолва — таймаут
         // перепланируется (CombatTimeoutService в резолвере), а дедлайн
@@ -2703,6 +2680,7 @@ export class GameActionExecutorService {
         const schemeOwnFighters = currentState.fighters.filter(
           (f) => f.ownerId === userId && f.health > 0,
         );
+        const trackBasket = schemeOwnFighters.some(isLittleRed);
         if (schemeOwnFighters.length > 0) {
           const bannerOk = schemeOwnFighters.some(
             (f) => this.rulesValidator.validateBanner(currentState, playedCard, f).valid,
@@ -2748,6 +2726,8 @@ export class GameActionExecutorService {
           sequenceNumber: currentState.sequenceNumber + 1,
           metadata: {
             ...nextState.metadata,
+            ...(trackBasket && (nextState.metadata.pendingEffects?.length ?? 0) > 0 &&
+              { pendingSchemeCardId: playedCard.id }),
             lastActionAt: new Date(),
             lastActionBy: userId,
           },
@@ -2807,10 +2787,21 @@ export class GameActionExecutorService {
         if (currentState.metadata.combatResolutionProgress && currentState.metadata.pendingEffects?.length) {
           return { success: false, error: 'Resolve the pending combat effect first' };
         }
-        const progress: CombatResolutionProgress = {
-          defeatedBefore: currentState.fighters.filter(f => f.isDefeated).map(f => f.id),
-          ...currentState.metadata.combatResolutionProgress,
-        };
+        const progress: CombatResolutionProgress = { ...currentState.metadata.combatResolutionProgress };
+        let combatStateForEffects = currentState;
+        if (progress.defeatedBefore) {
+          // Older paused combats deferred this reaction until the combat ended.
+          const previouslyDefeated = new Set(progress.defeatedBefore);
+          const before = {
+            ...currentState,
+            fighters: currentState.fighters.map((fighter) => fighter.isDefeated &&
+              !previouslyDefeated.has(fighter.id)
+              ? { ...fighter, health: 1, isDefeated: false }
+              : fighter),
+          };
+          combatStateForEffects = await this.abilityRegistry.triggerNewDefeats(before, currentState);
+          delete progress.defeatedBefore;
+        }
         const pause = (state: GameState): ActionResult => ({
           success: true,
           gameState: { ...state, phase: GamePhase.COMBAT_RESOLVE,
@@ -2871,10 +2862,24 @@ export class GameActionExecutorService {
         }
 
         // Сыгранные карты (обе уже в сбросе — ищем везде по instance id)
-        const attackerCard = this.findCardAnywhere(currentState, combatInfo.attackerCardId);
-        const defenderCard = combatInfo.defenderCardId
+        const attackerCard = combatInfo.bonusAttackName
+          ? {
+              id: combatInfo.attackerCardId,
+              cardId: combatInfo.attackerCardId,
+              name: combatInfo.bonusAttackName,
+              nameEn: combatInfo.bonusAttackName,
+              nameRu: combatInfo.bonusAttackName,
+              cardType: CardType.ATTACK,
+              attackValue: combatInfo.attackValue,
+              boostValue: combatInfo.bonusAttackBoost,
+            }
+          : this.findCardAnywhere(currentState, combatInfo.attackerCardId);
+        const committedDefense = combatInfo.defenderCardId
           ? this.findCardAnywhere(currentState, combatInfo.defenderCardId)
           : null;
+        const defenderCard = committedDefense && isBasketDefenseCard(committedDefense)
+          ? { ...committedDefense, defenseValue: combatInfo.defenseValue }
+          : committedDefense;
 
         const combatCtx = {
           attackerFighterId: attacker.id,
@@ -2892,9 +2897,9 @@ export class GameActionExecutorService {
         const savedReveal = progress.reveal;
         let reveal = savedReveal
           ? savedReveal.paused
-            ? await this.cardEffectExecutor.resumeCombatEffects(currentState)
-            : { ...savedReveal, state: currentState }
-          : await this.cardEffectExecutor.executeRevealEffects(currentState, attackerCard, defenderCard, combatCtx);
+            ? await this.cardEffectExecutor.resumeCombatEffects(combatStateForEffects)
+            : { ...savedReveal, state: combatStateForEffects }
+          : await this.cardEffectExecutor.executeRevealEffects(combatStateForEffects, attackerCard, defenderCard, combatCtx);
         if (savedReveal?.paused) {
           reveal = { ...reveal, appliedEffects: [...savedReveal.appliedEffects, ...reveal.appliedEffects],
             manualEffects: [...savedReveal.manualEffects, ...reveal.manualEffects] };
@@ -2920,7 +2925,7 @@ export class GameActionExecutorService {
                 ? (attackerCard?.attackValue ?? combatCtx.attackValue)
                 : combatCtx.attackValue + (combatInfo.boostValue ?? 0),
               defenseValue: cancelled.defender ? (defenderCard?.defenseValue ?? combatCtx.defenseValue) : combatCtx.defenseValue,
-            }, cancelled);
+            }, cancelled, reveal);
         if (savedCalculation?.paused) {
           calc = { ...calc, appliedEffects: [...savedCalculation.appliedEffects, ...calc.appliedEffects],
             manualEffects: [...savedCalculation.manualEffects, ...calc.manualEffects] };
@@ -2995,16 +3000,16 @@ export class GameActionExecutorService {
           ...calc.state,
           fighters: progress.damage ? calc.state.fighters : calc.state.fighters.map((f) => {
             if (f.id === attacker.id && attackerDamage > 0) {
-              return { ...f, health: Math.max(0, f.health - attackerDamage) };
+              return damageFighter(f, attackerDamage);
             }
             if (f.id === defenderFighter.id && defenderDamage > 0) {
-              return { ...f, health: Math.max(0, f.health - defenderDamage) };
+              return damageFighter(f, defenderDamage);
             }
             return f;
           }),
         };
 
-        workState = applyTerminalState(workState);
+        if (!progress.damage) workState = await this.abilityRegistry.triggerNewDefeats(calc.state, workState);
         progress.damage = { finalAttack, finalDefense, attackerDamage, defenderDamage, attackerWon };
 
         // 4. AFTER_COMBAT: defender first, unless the duel has ended.
@@ -3034,19 +3039,7 @@ export class GameActionExecutorService {
           ...after.manualEffects,
         ];
 
-        // 5. Итоги: павшие бойцы и живость игроков (after-эффекты могли добить)
-        // Снимок id повергнутых ДО этого боя — чтобы вычислить НОВО-павших
-        // (для on-defeat хука: дёргаем только тех, кто пал ИМЕННО в этом бою).
-        const defeatedBefore = new Set(
-          progress.defeatedBefore,
-        );
-        const updatedFighters = workState.fighters.map((f) =>
-          f.health <= 0 && !f.isDefeated ? { ...f, isDefeated: true } : f,
-        );
-        const newlyDefeated = updatedFighters.filter(
-          (f) => f.isDefeated === true && !defeatedBefore.has(f.id),
-        );
-        let resolvedState = applyTerminalState({ ...workState, fighters: updatedFighters });
+        let resolvedState = applyTerminalState(workState);
 
         // Per-turn флаги действий (TASK). ВАЖНО про порядок:
         //  - stateful combat-модификаторы ЭТОЙ атаки уже собраны выше (видели
@@ -3094,16 +3087,6 @@ export class GameActionExecutorService {
           resolvedState = applyTerminalState(await this.triggerHeroAfterCombat(resolvedState, afterCombatCtx));
         }
 
-        // ON-DEFEAT хук (TASK, РЕАНИМАЦИЯ): для каждого НОВО-павшего бойца дёргаем
-        // onFighterDefeated героя ВЛАДЕЛЬЦА бойца — чтобы он отреагировал на гибель
-        // своего сайдкика (Achilles → discard 2). Бьём ПОСЛЕ after-combat хуков и
-        // установки isDefeated, но ДО game-over/передачи хода. seq не бампим:
-        // «прицеплено» к инкременту резолва. No-op для героев без хука.
-        for (const fallen of newlyDefeated) {
-          if (resolvedState.phase === GamePhase.GAME_OVER) break;
-          resolvedState = applyTerminalState(await this.triggerHeroFighterDefeated(resolvedState, fallen.id));
-        }
-
         // Конец игры (правило «остался один живой игрок») — единый helper.
         // checkAndApplyGameOver no-op при живых > 1 (фаза/metadata не тронуты);
         // при game-over ставит GAME_OVER + winnerId + чистит combatInfo.
@@ -3139,7 +3122,38 @@ export class GameActionExecutorService {
               combatEffectContinuation: undefined,
             },
           };
-          if (getActionsRemaining(intermediate) > 0) {
+          const currentCombat = resolvedState.metadata.combatInfo;
+          const followUp = currentCombat?.followUpAttack;
+          const targetId = currentCombat?.targetFighterId ?? defenderFighter.id;
+          const participants = [attacker.id, targetId];
+          const canFight = participants.every((id) =>
+            intermediate.fighters.some((f) => f.id === id && !f.isDefeated && f.health > 0),
+          );
+          if (followUp && canFight) {
+            const startedAt = actionNow(context);
+            newState = {
+              ...intermediate,
+              phase: GamePhase.COMBAT,
+              sequenceNumber: currentState.sequenceNumber + 1,
+              metadata: {
+                ...intermediate.metadata,
+                lastActionAt: startedAt,
+                lastActionBy: userId,
+                combatInfo: {
+                  attackerId: attacker.id,
+                  defenderId: combatInfo.defenderId,
+                  targetFighterId: targetId,
+                  attackerCardId: `bonus-attack::${currentState.sequenceNumber + 1}`,
+                  bonusAttackName: followUp.name,
+                  bonusAttackBoost: followUp.boost,
+                  attackValue: followUp.value,
+                  defenseValue: 0,
+                  startedAt,
+                  timeoutAt: new Date(startedAt.getTime() + DEFENSE_TIMEOUT_SECONDS * 1000),
+                },
+              },
+            };
+          } else if (getActionsRemaining(intermediate) > 0) {
             // У атакующего остались действия — возвращаем ему ход (свой +1 к seq)
             newState = {
               ...intermediate,

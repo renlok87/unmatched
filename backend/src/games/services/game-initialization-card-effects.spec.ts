@@ -118,6 +118,25 @@ describe('GameInitializationService.resolveCardEffects — инжест карт
     });
   });
 
+  it('loads Big Ears defense eligibility from the untimed text in the catalog row', () => {
+    const effects = resolve({
+      ...baseCard,
+      cardType: 'ATTACK',
+      effects: [],
+      text: '⚔️ You may play this card as a defense card.',
+    });
+
+    expect(effects).toHaveLength(1);
+    expect(effects[0]).toMatchObject({
+      type: EffectType.ALLOW_BASKET_DEFENSE,
+      timing: EffectTiming.ON_PLAY,
+    });
+  });
+
+  it('does not infer a combat timing from untimed non-scheme text', () => {
+    expect(resolve({ ...baseCard, cardType: 'ATTACK', text: 'Draw 1 card.' })).toEqual([]);
+  });
+
   it('непустые effects НЕ парсятся повторно (manual-эффекты нетронуты)', () => {
     const manual: CardEffect[] = [
       {

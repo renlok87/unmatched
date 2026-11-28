@@ -631,16 +631,18 @@ void UUmScreenRoom::SelLayout() {
     P(InfoSide, CardX + 24.0f, CardY + 94.0f * K, CardW - 48.0f, 24.0f);
     P(InfoAbility, CardX + 24.0f, CardY + 130.0f * K, CardW - 48.0f, CardH - 130.0f * K - 60.0f);
     if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 48.0f);
-    // Keep the six playable heroes and Random above the room footer on one row.
+    // Keep hero tiles and Random above the room footer at every supported viewport height.
     const int32 N = GetTileCount();
     const float G = SelGap * K;
     const int32 DefaultPerRow = FMath::Max(1, FMath::FloorToInt((CW + G) / (SelTileW * K + G)));
-    const int32 PerRow = N > 0 && N <= 7 ? N : DefaultPerRow;
-    const float TW = FMath::Min(SelTileW * K, (CW + G) / PerRow - G);
-    const float TH = TW * SelTileH / SelTileW;
+    const int32 PerRow = N > 0 && N <= 7 ? N : FMath::Max(DefaultPerRow, FMath::DivideAndRoundUp(N, 2));
     const int32 Rows = FMath::DivideAndRoundUp(FMath::Max(1, N), PerRow);
-    const float RowY = CardY + CardH + 40.0f * K;
-    P(TileRow, CX0, RowY, CW, Rows * (TH + G));
+    const float RowY = CardY + CardH + (Rows > 1 ? 12.0f : 40.0f) * K;
+    const float FooterY = UmRoom::Layout(CanvasSu, bClassS).Bottom.Y;
+    const float RowH = FMath::Max(40.0f, (FooterY - RowY - Rows * G) / Rows);
+    const float TW = FMath::Min3(SelTileW * K, (CW + G) / PerRow - G, RowH * SelTileW / SelTileH);
+    const float TH = TW * SelTileH / SelTileW;
+    P(TileRow, CX0, RowY, CW, Rows * TH + (Rows - 1) * G);
     for (int32 I = 0; I < N; ++I) {
       const int32 R = I / PerRow, C = I % PerRow;
       const int32 InRow = FMath::Min(PerRow, N - R * PerRow);

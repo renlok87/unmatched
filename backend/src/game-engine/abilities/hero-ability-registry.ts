@@ -6,7 +6,7 @@
  */
 
 import { Injectable, Logger } from '@nestjs/common';
-import { Fighter, Position, GamePhase } from '../models';
+import { Fighter, FighterType, Position, GamePhase } from '../models';
 import { applyTerminalState } from '../engine/terminal-state';
 import type { GameState } from '../models/game-state.model';
 
@@ -600,6 +600,21 @@ export class HeroAbilityRegistry {
       this.logger.error(`Error in onFighterDefeated for hero ${heroId}:`, error);
       return state;
     }
+  }
+
+  /** Dispatch defeat reactions for transitions in one resolved damage packet. */
+  async triggerNewDefeats(before: GameState, after: GameState): Promise<GameState> {
+    let next = applyTerminalState(after);
+    for (const fallen of next.fighters) {
+      if (next.phase === GamePhase.GAME_OVER) break;
+      if (!fallen.isDefeated || !before.fighters.some(
+        fighter => fighter.id === fallen.id && fighter.health > 0 && !fighter.isDefeated,
+      )) continue;
+      const hero = next.fighters.find(fighter => fighter.ownerId === fallen.ownerId &&
+        [FighterType.HERO, FighterType.HUGE].includes(fighter.type));
+      if (hero) next = applyTerminalState(await this.triggerOnFighterDefeated(hero.heroSlug ?? hero.heroId, next, fallen));
+    }
+    return next;
   }
 
   /**

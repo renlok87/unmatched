@@ -9,6 +9,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { MetricsService } from '../../metrics/metrics.service';
 import { GamePhase, type GameState, type Fighter } from '../models';
 import { applyTerminalState } from './terminal-state';
+import { damageFighter } from './fighter-damage';
 import { HeroAbilityRegistry, type ValueModifier } from '../abilities/hero-ability-registry';
 
 export interface CombatResult {
@@ -185,19 +186,17 @@ export class CombatResolverService {
   ): GameState {
     const updatedFighters = state.fighters.map(fighter => {
       if (fighter.id === attackerId) {
-        const newHealth = Math.max(0, fighter.health - attackerDamage);
+        const damaged = damageFighter(fighter, attackerDamage);
         return {
-          ...fighter,
-          health: newHealth,
-          isDefeated: newHealth <= 0,
+          ...damaged,
+          isDefeated: damaged.health <= 0,
         };
       }
       if (fighter.id === defenderId) {
-        const newHealth = Math.max(0, fighter.health - defenderDamage);
+        const damaged = damageFighter(fighter, defenderDamage);
         return {
-          ...fighter,
-          health: newHealth,
-          isDefeated: newHealth <= 0,
+          ...damaged,
+          isDefeated: damaged.health <= 0,
         };
       }
       return fighter;

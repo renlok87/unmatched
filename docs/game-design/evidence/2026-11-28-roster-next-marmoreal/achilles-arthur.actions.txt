@@ -1,0 +1,133 @@
+ROOM roster-next-achilles-arthur N2SP6N
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Achilles', True], ['King Arthur', True]]}
+N2SP6N seq=1 turn=1 seat=0 begin maneuver
+N2SP6N seq=2 turn=1 seat=0 Achilles moves to M21
+N2SP6N seq=3 turn=1 seat=0 begin maneuver
+N2SP6N seq=4 turn=1 seat=0 Achilles moves to M26
+N2SP6N seq=5 turn=2 seat=1 Merlin: Skirmish vs Achilles
+DEFENSE WINDOW 6 Skirmish 4 Achilles
+N2SP6N seq=6 turn=2 seat=0 Achilles defends with Under Achilles' Helm
+CHOICE 8 seat=0 kind=CHOOSE_ONE id=cmq7d7aj90008wi74nl1vn14d-immediately-0-p0 optional=True options=[{'index': 0, 'label': '�������� �������� � �������� �������'}]
+N2SP6N seq=8 turn=2 seat=0 CHOOSE_ONE
+CHOICE 9 seat=1 kind=MOVE id=cmq7d7b1l00odwi74c2cay62t-after-0-p0 optional=False options=[]
+N2SP6N seq=9 turn=2 seat=1 MOVE
+COMBAT 10 4 2 2 False [('CHOOSE_ONE', None, 'CHOICE', "Under Achilles' Helm"), ('SWAP_SPACES', None, 'APPLIED', "Under Achilles' Helm"), ('MOVE', None, 'CHOICE', 'Skirmish')] [('Achilles', 18), ('Patroclus', 4), ('King Arthur', 18), ('Merlin', 7)]
+N2SP6N seq=10 turn=2 seat=1 Merlin: scheme Command the Storms
+CHOICE 11 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p0 optional=True options=[]
+N2SP6N seq=11 turn=2 seat=1 MOVE
+CHOICE 12 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p1 optional=True options=[]
+N2SP6N seq=12 turn=2 seat=1 MOVE
+CHOICE 13 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p2 optional=True options=[]
+N2SP6N seq=13 turn=2 seat=1 MOVE
+CHOICE 14 seat=1 kind=MOVE id=cmq7d7b1900nxwi74vztxx4wk-fullText-0-p3 optional=True options=[]
+N2SP6N seq=14 turn=2 seat=1 MOVE
+N2SP6N seq=15 turn=3 seat=0 begin maneuver
+N2SP6N seq=16 turn=3 seat=0 Patroclus moves to M31
+N2SP6N seq=17 turn=3 seat=0 Patroclus: Test For Weakness vs King Arthur
+DEFENSE WINDOW 18 Test For Weakness 1 King Arthur
+N2SP6N seq=18 turn=3 seat=1 King Arthur defends with Feint
+COMBAT 20 1 2 0 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Achilles', 18), ('Patroclus', 4), ('King Arthur', 18), ('Merlin', 7)]
+N2SP6N seq=20 turn=4 seat=1 Merlin: Swift Strike vs Patroclus
+DEFENSE WINDOW 21 Swift Strike 3 Patroclus
+N2SP6N seq=21 turn=4 seat=0 Patroclus defends with Skirmish
+CHOICE 23 seat=0 kind=MOVE id=cmq7d7aja000awi74nnfwwhuc-after-0-p0 optional=False options=[]
+N2SP6N seq=23 turn=4 seat=0 MOVE
+CHOICE 24 seat=1 kind=MOVE id=cmq7d7b1c00o1wi74sjfulnr0-after-0-p0 optional=True options=[]
+N2SP6N seq=24 turn=4 seat=1 MOVE
+COMBAT 25 3 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish'), ('MOVE', None, 'CHOICE', 'Swift Strike')] [('Achilles', 18), ('Patroclus', 4), ('King Arthur', 18), ('Merlin', 7)]
+N2SP6N seq=25 turn=4 seat=1 begin maneuver
+N2SP6N seq=26 turn=4 seat=1 Merlin moves to M16
+N2SP6N seq=27 turn=5 seat=0 Patroclus: Brothers In Arms vs King Arthur
+DEFENSE WINDOW 28 Brothers In Arms 4 King Arthur
+N2SP6N seq=28 turn=5 seat=1 no defense
+COMBAT 29 4 0 4 False [('GAIN_ACTION', 1, 'APPLIED', 'Brothers In Arms')] [('Achilles', 18), ('Patroclus', 4), ('King Arthur', 14), ('Merlin', 7)]
+N2SP6N seq=29 turn=5 seat=0 Patroclus: Brothers In Arms vs King Arthur
+DEFENSE WINDOW 30 Brothers In Arms 4 King Arthur
+N2SP6N seq=30 turn=5 seat=1 no defense
+COMBAT 31 4 0 4 False [('GAIN_ACTION', 1, 'APPLIED', 'Brothers In Arms')] [('Achilles', 18), ('Patroclus', 4), ('King Arthur', 10), ('Merlin', 7)]
+N2SP6N seq=31 turn=5 seat=0 Patroclus: Battle Frenzy vs King Arthur
+DEFENSE WINDOW 32 Battle Frenzy 3 King Arthur
+N2SP6N seq=32 turn=5 seat=1 no defense
+COMBAT 33 3 0 3 False [('DAMAGE', 2, 'APPLIED', 'Battle Frenzy')] [('Achilles', 18), ('Patroclus', 2), ('King Arthur', 5), ('Merlin', 7)]
+N2SP6N seq=33 turn=5 seat=0 Patroclus: Feint vs King Arthur
+DEFENSE WINDOW 34 Feint 2 King Arthur
+N2SP6N seq=34 turn=5 seat=1 no defense
+COMBAT 35 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Achilles', 18), ('Patroclus', 2), ('King Arthur', 3), ('Merlin', 7)]
+N2SP6N seq=35 turn=6 seat=1 Merlin: Swift Strike vs Patroclus
+DEFENSE WINDOW 36 Swift Strike 3 Patroclus
+N2SP6N seq=36 turn=6 seat=0 Patroclus defends with Feint
+COMBAT 38 3 2 1 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Achilles', 18), ('Patroclus', 1), ('King Arthur', 3), ('Merlin', 7)]
+N2SP6N seq=38 turn=6 seat=1 begin maneuver
+N2SP6N seq=39 turn=6 seat=1 Merlin moves to M06
+N2SP6N seq=40 turn=7 seat=0 begin maneuver
+N2SP6N seq=41 turn=7 seat=0 Patroclus moves to M24
+N2SP6N seq=42 turn=7 seat=0 begin maneuver
+N2SP6N seq=43 turn=7 seat=0 Patroclus moves to M31
+N2SP6N seq=44 turn=8 seat=1 Merlin: Aid the Chosen One vs Achilles
+DEFENSE WINDOW 45 Aid the Chosen One 4 Achilles
+N2SP6N seq=45 turn=8 seat=0 Achilles defends with Wily Fighting
+COMBAT 47 4 3 1 False [('DAMAGE', None, 'NO_TARGETS', 'Wily Fighting'), ('DRAW_CARD', 2, 'APPLIED', 'Aid the Chosen One')] [('Achilles', 17), ('Patroclus', 1), ('King Arthur', 3), ('Merlin', 7)]
+N2SP6N seq=47 turn=8 seat=1 King Arthur: Noble Sacrifice vs Patroclus
+DEFENSE WINDOW 48 Noble Sacrifice 2 Patroclus
+N2SP6N seq=48 turn=8 seat=0 no defense
+CHOICE 49 seat=1 kind=BOOST_CHOICE id=cmq7d7b1h00o9wi7467rrgo3a-during-0-boost-48 optional=True options=[]
+N2SP6N seq=49 turn=8 seat=1 BOOST_CHOICE
+COMBAT 50 4 0 4 False [('BOOST', None, 'CHOICE', 'Noble Sacrifice')] [('Achilles', 17), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 7)]
+N2SP6N seq=50 turn=9 seat=0 begin maneuver
+N2SP6N seq=51 turn=9 seat=0 Achilles moves to M03
+N2SP6N seq=52 turn=9 seat=0 begin maneuver
+N2SP6N seq=53 turn=9 seat=0 Achilles moves to M05
+N2SP6N seq=54 turn=10 seat=1 begin maneuver
+N2SP6N seq=55 turn=10 seat=1 draw without moving
+N2SP6N seq=56 turn=10 seat=1 King Arthur: scheme The Lady of the Lake
+N2SP6N seq=57 turn=11 seat=0 Achilles: Wily Fighting vs Merlin
+DEFENSE WINDOW 58 Wily Fighting 3 Merlin
+N2SP6N seq=58 turn=11 seat=1 no defense
+COMBAT 59 5 0 5 False [('DAMAGE', 1, 'APPLIED', 'Wily Fighting')] [('Achilles', 17), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 1)]
+N2SP6N seq=59 turn=11 seat=0 begin maneuver
+N2SP6N seq=60 turn=11 seat=0 Achilles moves to M15
+N2SP6N seq=61 turn=12 seat=1 begin maneuver
+N2SP6N seq=62 turn=12 seat=1 Merlin moves to M12
+N2SP6N seq=63 turn=12 seat=1 Merlin: Regroup vs Achilles
+DEFENSE WINDOW 64 Regroup 1 Achilles
+N2SP6N seq=64 turn=12 seat=0 Achilles defends with Blessed By Hermes
+CHOICE 66 seat=0 kind=MOVE id=cmq7d7aji000owi74ao9s60dq-after-0-p0 optional=True options=[]
+N2SP6N seq=66 turn=12 seat=0 MOVE
+COMBAT 67 1 3 0 False [('MOVE', None, 'CHOICE', 'Blessed By Hermes'), ('DRAW_CARD', 1, 'APPLIED', 'Regroup')] [('Achilles', 17), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 1)]
+N2SP6N seq=67 turn=13 seat=0 begin maneuver
+N2SP6N seq=68 turn=13 seat=0 Achilles moves to M06
+N2SP6N seq=69 turn=13 seat=0 Achilles: Battle Hardened vs Merlin
+DEFENSE WINDOW 70 Battle Hardened 2 Merlin
+N2SP6N seq=70 turn=13 seat=1 no defense
+CHOICE 71 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7ajh000mwi74p0ayz202-after-0-s70-p0 optional=None options=[]
+REVEALED ["Under Achilles' Helm", 'Test For Weakness', 'Skirmish', 'Brothers In Arms', 'Brothers In Arms', 'Battle Frenzy', 'Feint', 'Feint', 'Wily Fighting', 'Spear Throw', 'Wily Fighting', 'Blessed By Hermes']
+N2SP6N seq=71 turn=13 seat=0 REVEALED_CARD_CHOICE
+COMBAT 72 4 0 4 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Battle Hardened')] [('Achilles', 17), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 0)]
+N2SP6N seq=72 turn=14 seat=1 begin maneuver
+N2SP6N seq=73 turn=14 seat=1 King Arthur moves to M18
+N2SP6N seq=74 turn=14 seat=1 begin maneuver
+N2SP6N seq=75 turn=14 seat=1 King Arthur moves to M11
+N2SP6N seq=76 turn=15 seat=0 begin maneuver
+N2SP6N seq=77 turn=15 seat=0 draw without moving
+N2SP6N seq=78 turn=15 seat=0 begin maneuver
+N2SP6N seq=79 turn=15 seat=0 Achilles moves to M12
+N2SP6N seq=80 turn=16 seat=1 King Arthur: Excalibur vs Achilles
+DEFENSE WINDOW 81 Excalibur 6 Achilles
+N2SP6N seq=81 turn=16 seat=0 Achilles defends with Under Achilles' Helm
+COMBAT 83 6 2 4 False [] [('Achilles', 13), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 0)]
+N2SP6N seq=83 turn=16 seat=1 King Arthur: Divine Intervention vs Achilles
+DEFENSE WINDOW 84 Divine Intervention 3 Achilles
+N2SP6N seq=84 turn=16 seat=0 Achilles defends with Under Achilles' Helm
+CHOICE 86 seat=1 kind=MOVE id=cmq7d7b1e00o5wi74xmy8zb0v-after-0-p0 optional=True options=[]
+N2SP6N seq=86 turn=16 seat=1 MOVE
+COMBAT 87 3 2 1 False [('MOVE', None, 'CHOICE', 'Divine Intervention')] [('Achilles', 12), ('Patroclus', 0), ('King Arthur', 3), ('Merlin', 0)]
+N2SP6N seq=87 turn=17 seat=0 begin maneuver
+N2SP6N seq=88 turn=17 seat=0 Achilles moves to M11
+N2SP6N seq=89 turn=17 seat=0 Achilles: Test For Weakness vs King Arthur
+DEFENSE WINDOW 90 Test For Weakness 1 King Arthur
+N2SP6N seq=90 turn=17 seat=1 no defense
+FINAL code=N2SP6N status=FINISHED game=cmwzp9i860009l44n62qoj23h turn=17 seq=91 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Achilles 12
+FINAL FIGHTER Patroclus 0
+FINAL FIGHTER King Arthur 0
+FINAL FIGHTER Merlin 0

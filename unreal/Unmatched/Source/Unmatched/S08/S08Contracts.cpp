@@ -651,6 +651,7 @@ bool FS08Contracts::CombatInfo(const FS08Snapshot& Snapshot, FS08CombatInfo& Out
   Out.DefenderId = C->GetStringField(TEXT("defenderId"));
   Out.TargetFighterId = C->GetStringField(TEXT("targetFighterId"));
   Out.AttackerCardId = C->GetStringField(TEXT("attackerCardId"));
+  C->TryGetStringField(TEXT("bonusAttackName"), Out.BonusAttackName);
   Out.DefenderCardId = C->GetStringField(TEXT("defenderCardId"));
   Out.CardBoostCardId = C->GetStringField(TEXT("cardBoostCardId"));
   Out.AbilityBoostCardId = C->GetStringField(TEXT("abilityBoostCardId"));

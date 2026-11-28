@@ -1,0 +1,20 @@
+Целевой прогон бэкенда
+docker exec unmatched-backend npm run test -- --runInBand roster-expansion effect-text-parser game-initialization-card-effects ability-configs.e2e s04-pending s05-boost-timing s05-medusa-cards combat-timeout game-state.spec
+9 наборов, 225 тестов прошли. Сюда входят загрузка What Big Ears из печатного текста и защита картой из сохранения с пустым списком эффектов.
+
+Интеграционные тесты, обновлённые под немедленную реакцию на гибель и добор Ахиллеса в защите
+docker exec unmatched-backend npm run test -- --runInBand game-action-executor.service.spec ability-configs.integration.spec
+2 набора, 127 тестов прошли.
+
+Полный прогон с локальными входными JSON для тестов скрейпа и контрактов досок
+docker exec unmatched-backend npm run test -- --runInBand
+102 набора прошли, 4 пропущены, 3 завершились ошибкой.
+2044 теста прошли, 23 пропущены, 3 завершились ошибкой.
+Падения сходятся на pending-marmoreal-move-immobilized. Ожидание фикстуры: ok. Активное правило: FIGHTER_IMMOBILIZED.
+
+Тот же сбой подтверждён на неизменённом c44448604 в изолированном каталоге
+last-movement.spec.ts — pending-marmoreal-move-immobilized
+move-parity.spec.ts — pending-marmoreal-move-immobilized
+fixture-freshness.spec.ts — pending-marmoreal-move-immobilized
+
+Бэкенд собирается через docker exec unmatched-backend npm run build.

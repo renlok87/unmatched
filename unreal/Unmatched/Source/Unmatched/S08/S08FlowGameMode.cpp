@@ -636,6 +636,13 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   const bool bNowCombat =
       Snapshot.Phase == TEXT("COMBAT") || Snapshot.Phase == TEXT("COMBAT_RESOLVE");
   const FS08Snapshot Baseline = PrevApplied; // copy before the bookkeeping
+  FS08CombatInfo OpeningCombat;
+  const bool bHasOpening = bNowCombat && FS08Contracts::CombatInfo(Snapshot, OpeningCombat);
+  FS09LastCombat Resolved;
+  const bool bFollowUp = bPrevCombat && bHasOpening && Snapshot.Phase == TEXT("COMBAT") &&
+                         !OpeningCombat.BonusAttackName.IsEmpty() &&
+                         FS09LastCombat::Read(Snapshot, Resolved) &&
+                         Resolved.Seq == Snapshot.SequenceNumber;
   // DE-018 (01 F-03): the attacker's LungeAttack no longer starts at COMBAT_RESOLVE - the combat staging plays it
   // on the result snapshot, after the slam and the 300 ms pause. Here only the CUE lines of the open combat:
   // CUE-008 (attack declared: aim ring + direction flash, no clip) and CUE-009 (defense played, face down).
@@ -644,7 +651,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     if (FS08Contracts::CombatInfo(Snapshot, Open)) {
       TickCombatStage();  // staging lines first: the CUE trace time never runs backwards (G9)
       TArray<FString> Lines;
-      if (!bPrevCombat && bHasPrevApplied && Snapshot.Phase == TEXT("COMBAT") && !Open.AttackerId.IsEmpty()) {
+      if ((!bPrevCombat || bFollowUp) && bHasPrevApplied && Snapshot.Phase == TEXT("COMBAT") && !Open.AttackerId.IsEmpty()) {
         CueDispatcher.Feed(TEXT("CUE-008"), Open.AttackerId, Snapshot.SequenceNumber, NowMs(), Lines);
         S08FxAttackDeclared(Open.AttackerId, Open.TargetFighterId, Snapshot.SequenceNumber);  // VS-6 FX-16 chevrons
         AudioOnAttackDeclared(Open.AttackerId, Snapshot.SequenceNumber, Open.bHasAbilityBoostCardId);  // AU-S4/S5
@@ -662,7 +669,6 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     bCombatDamageShownEarly = false;
     CombatStartTargetId.Reset();
     CombatStartTargetHealth = -1;
-    FS08CombatInfo OpeningCombat;
     TArray<FS08BoardFighter> OpeningFighters;
     // A client can first subscribe after ATTACK opened COMBAT. That initial
     // COMBAT snapshot is still pre-resolution, so its target HP is a valid
@@ -670,7 +676,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     const TSharedPtr<FJsonValue>& OpeningSource = bHasPrevApplied
         ? Baseline.Fighters : Snapshot.Fighters;
     if ((bHasPrevApplied || Snapshot.Phase == TEXT("COMBAT")) &&
-        FS08Contracts::CombatInfo(Snapshot, OpeningCombat) &&
+        bHasOpening &&
         FS08BoardModel::DecodeFighters(OpeningSource, OpeningFighters)) {
       CombatStartTargetId = OpeningCombat.TargetFighterId;
       for (const FS08BoardFighter& Fighter : OpeningFighters) {
@@ -685,7 +691,7 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
     PrevApplied = Snapshot;
     bHasPrevApplied = true;
   }
-  if (!(Decision == ES08SeqDecision::Apply && bPrevCombat && !bNowCombat)) return;
+  if (!(Decision == ES08SeqDecision::Apply && bPrevCombat && (!bNowCombat || bFollowUp))) return;
 
   FS08CombatInfo PrevCombat;
   const bool bHadCombat = FS08Contracts::CombatInfo(Baseline, PrevCombat);
@@ -752,6 +758,16 @@ void AS08FlowGameMode::TrackCombatResult(const FS08Snapshot& Snapshot,
   // VS-6 FX-36 (D4): a combat that closed while the link was lost lands as the final state, no staging
   if (Damage >= 0 && Target && !S08FxStale(Snapshot.SequenceNumber, TEXT("staging"))) {
     StartCombatStage(Snapshot, Baseline, PrevCombat, Damage, StageHpBefore);
+  }
+  if (bFollowUp) {
+    bCombatDamageShownEarly = false;
+    CombatStartTargetId = OpeningCombat.TargetFighterId;
+    for (const FS08BoardFighter& Fighter : NewFighters) {
+      if (Fighter.Id == CombatStartTargetId) {
+        CombatStartTargetHealth = Fighter.Health;
+        break;
+      }
+    }
   }
   // W5b-R: a combat whose damage CUE arrived before its combat state (reconnect / merged snapshots): take the combat
   // damage frame if the target's number is still alive and belongs to this combat (<= 2 snapshots before the result).
@@ -8146,7 +8162,11 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
         S08ArtHudText::PlateTexts(Fighter->Label, Fighter->Health, Fighter->MaxHealth, bOwn, Statuses);
     Texts.TeamSlot = PlateLook == ES08TeamSlot::P1 ? 0 : 1;
     UmWorldLayer::FillPlateTexts(Texts, *Fighter, bOwn, bPlateTarget);  // VS-4 HB-46: name, role, side, «ЦЕЛЬ»
-    if (!Stance.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Stance);
+    const FString* Resource = Fighter->Effects.FindByPredicate([](const FString& Effect) {
+      return Effect.StartsWith(TEXT("RAGE ")) || Effect.StartsWith(TEXT("BASKET "));
+    });
+    const FString& Status = Resource ? *Resource : Stance;
+    if (!Status.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Status);
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);
     FS08Trace::Write(FString::Printf(
         TEXT("HUD plate content fighter=%s name=%s hp=%d/%d team=%s statuses=%s teamSlot=%s look=%s shape=%s chip=%s"),

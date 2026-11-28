@@ -1,0 +1,639 @@
+[
+  {
+    "name": "Achilles",
+    "health": 18,
+    "movement": 2,
+    "sidekicks": [
+      {
+        "name": "Patroclus",
+        "health": 6,
+        "attackType": "melee"
+      }
+    ],
+    "copies": 30,
+    "definitions": 12,
+    "deckOverrideEntries": 0,
+    "cards": [
+      {
+        "name": "Achilles' Heel",
+        "copies": 3,
+        "banner": "Achilles",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPONENT_PLAYER",
+            "when": "LOST_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Battle Frenzy",
+        "copies": 2,
+        "banner": "Patroclus",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "COMBAT_FIGHTER"
+          }
+        ]
+      },
+      {
+        "name": "Battle Hardened",
+        "copies": 2,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "REVEALED_CARD_CHOICE",
+            "timing": "AFTER_COMBAT",
+            "cardChoice": "RECOVER_FROM_DISCARD"
+          }
+        ]
+      },
+      {
+        "name": "Blessed By Hermes",
+        "copies": 2,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "EACH_OWN_FIGHTER"
+          }
+        ]
+      },
+      {
+        "name": "Brothers In Arms",
+        "copies": 3,
+        "banner": "Patroclus",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT",
+            "when": "FIGHTER_ALIVE"
+          }
+        ]
+      },
+      {
+        "name": "Feint",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "Skirmish",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "COMBAT_FIGHTER",
+            "when": "WON_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Spear Throw",
+        "copies": 2,
+        "banner": "Achilles",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPONENT_FIGHTERS_IN_ZONE"
+          }
+        ]
+      },
+      {
+        "name": "Test For Weakness",
+        "copies": 3,
+        "banner": "Any",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BONUS_ATTACK",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "The Day of Your Doom",
+        "copies": 2,
+        "banner": "Patroclus",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "DURING_COMBAT",
+            "when": "FIGHTER_ALIVE"
+          }
+        ]
+      },
+      {
+        "name": "Under Achilles' Helm",
+        "copies": 3,
+        "banner": "Achilles",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "ON_REVEAL",
+            "when": "FIGHTER_ALIVE"
+          }
+        ]
+      },
+      {
+        "name": "Wily Fighting",
+        "copies": 2,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "ENEMIES_ADJACENT_TO_SELF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Beowulf",
+    "health": 17,
+    "movement": 2,
+    "sidekicks": [
+      {
+        "name": "Wiglaf",
+        "health": 9,
+        "attackType": "melee"
+      }
+    ],
+    "copies": 30,
+    "definitions": 12,
+    "deckOverrideEntries": 0,
+    "cards": [
+      {
+        "name": "Epic Poem",
+        "copies": 2,
+        "banner": "Beowulf",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MODIFY_RAGE",
+            "timing": "ON_REVEAL"
+          },
+          {
+            "type": "VALUE_PER_COUNT",
+            "timing": "DURING_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Fatal Struggle",
+        "copies": 3,
+        "banner": "Any",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "WON_COMBAT"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPONENT_PLAYER",
+            "when": "LOST_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Feint",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "Golden Drinking Horn",
+        "copies": 2,
+        "banner": "Beowulf",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Hot for the Battle",
+        "copies": 2,
+        "banner": "Wiglaf",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "AFTER_COMBAT",
+            "when": "FIGHTER_ALIVE"
+          }
+        ]
+      },
+      {
+        "name": "No Contest Expecteth",
+        "copies": 2,
+        "banner": "Beowulf",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "AFTER_COMBAT",
+            "when": "WON_ATTACK_AGAINST_SIDEKICK"
+          }
+        ]
+      },
+      {
+        "name": "Remnant of Valor",
+        "copies": 2,
+        "banner": "Wiglaf",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "FIGHTERS_ADJACENT_TO_SELF"
+          },
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT",
+            "when": "NAMED_ALLIES_ADJACENT"
+          }
+        ]
+      },
+      {
+        "name": "Skirmish",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "COMBAT_FIGHTER",
+            "when": "WON_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "The Ancient Heirloom",
+        "copies": 2,
+        "banner": "Beowulf",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "DURING_COMBAT"
+          },
+          {
+            "type": "BOOST",
+            "timing": "DURING_COMBAT",
+            "when": "RAGE_AT_LEAST"
+          }
+        ]
+      },
+      {
+        "name": "The Equal of Grendel",
+        "copies": 3,
+        "banner": "Beowulf",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "ON_REVEAL"
+          }
+        ]
+      },
+      {
+        "name": "The War-King",
+        "copies": 3,
+        "banner": "Beowulf",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "DURING_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Vigor and Courage",
+        "copies": 3,
+        "banner": "Beowulf",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "RAGE_FROM_OPPONENT_DISCARD",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Little Red",
+    "health": 14,
+    "movement": 2,
+    "sidekicks": [
+      {
+        "name": "Huntsman",
+        "health": 9,
+        "attackType": "range"
+      }
+    ],
+    "copies": 30,
+    "definitions": 12,
+    "deckOverrideEntries": 0,
+    "cards": [
+      {
+        "name": "A Grimm Tale 🌹",
+        "copies": 2,
+        "banner": "Huntsman",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "HEAL",
+            "timing": "AFTER_COMBAT",
+            "target": "NAMED_FIGHTER",
+            "when": "BASKET_SYMBOL"
+          },
+          {
+            "type": "HEAL",
+            "timing": "AFTER_COMBAT",
+            "target": "NAMED_FIGHTER",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "Into the Woods 🐺🌹⚔️",
+        "copies": 3,
+        "banner": "Little Red",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "MOVE",
+            "timing": "AFTER_COMBAT",
+            "target": "NAMED_FIGHTER"
+          },
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT"
+          }
+        ]
+      },
+      {
+        "name": "Long Have I Sought You ⚔️",
+        "copies": 3,
+        "banner": "Huntsman",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "SET_VALUE",
+            "timing": "DURING_COMBAT",
+            "when": "ADJACENT_TO_OPPONENT"
+          }
+        ]
+      },
+      {
+        "name": "Never Leave the Path 🐺",
+        "copies": 2,
+        "banner": "Little Red",
+        "type": "SCHEME",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "PLACE",
+            "timing": "AFTER_COMBAT",
+            "target": "NAMED_FIGHTER",
+            "when": "BASKET_SYMBOL"
+          },
+          {
+            "type": "GAIN_ACTION",
+            "timing": "AFTER_COMBAT",
+            "when": "BASKET_SYMBOL"
+          },
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPONENT_FIGHTERS_IN_ZONE",
+            "when": "BASKET_SYMBOL"
+          },
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "BASKET_SYMBOL"
+          },
+          {
+            "type": "CHOOSE_ONE",
+            "timing": "AFTER_COMBAT",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "Once Upon a Time 🌹",
+        "copies": 2,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPOSING_FIGHTER",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "Stones in the Belly 🌹",
+        "copies": 3,
+        "banner": "Any",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "BOOST",
+            "timing": "DURING_COMBAT",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "The Wolf's Skin ⚔️",
+        "copies": 3,
+        "banner": "Any",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DRAW_CARD",
+            "timing": "AFTER_COMBAT",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "What Big Ears You Have 🐺",
+        "copies": 2,
+        "banner": "Little Red",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "ALLOW_BASKET_DEFENSE",
+            "timing": "ON_PLAY"
+          }
+        ]
+      },
+      {
+        "name": "What Big Eyes You Have 🐺",
+        "copies": 2,
+        "banner": "Little Red",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "CANCEL_EFFECTS",
+            "timing": "ON_REVEAL"
+          },
+          {
+            "type": "SET_OPPONENT_CARD_VALUE",
+            "timing": "ON_REVEAL",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "What Large Hands You Have 🐺",
+        "copies": 2,
+        "banner": "Little Red",
+        "type": "ATTACK",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "REVEALED_CARD_CHOICE",
+            "timing": "AFTER_COMBAT",
+            "cardChoice": "RECOVER_FROM_DISCARD"
+          }
+        ]
+      },
+      {
+        "name": "What a Terrible Big Mouth You Have ⚔️",
+        "copies": 2,
+        "banner": "Little Red",
+        "type": "DEFENSE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "timing": "AFTER_COMBAT",
+            "target": "OPPOSING_FIGHTER",
+            "when": "BASKET_SYMBOL"
+          }
+        ]
+      },
+      {
+        "name": "What's That In My Basket? 🌟",
+        "copies": 4,
+        "banner": "Little Red",
+        "type": "VERSATILE",
+        "englishImage": true,
+        "russianImage": true,
+        "effects": []
+      }
+    ]
+  }
+]

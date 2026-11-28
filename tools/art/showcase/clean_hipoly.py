@@ -32,6 +32,13 @@ JOBS = {
                        "sherlock-holmes-h2-tripo-a5faa31f-tex8k-pbr.glb", "auto-base"),
     "DrWatson": ("art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-tripo/source/dr-watson-h2-tripo-5458aaff-tex8k-pbr.glb",
                  "auto-base"),
+    # Base part IDs match the accepted H2 prepare reports and the Little Red cast recipe.
+    "Achilles": ("art/pipeline-candidates/ASSET-ACHILLES-001/20261013-h2-tripo/source/"
+                 "achilles-h2-tripo-b467cd91-tex8k-pbr.glb", {1}),
+    "Beowulf": ("art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-tripo/source/"
+                "beowulf-h2-tripo-ada45143-tex8k-pbr.glb", {13}),
+    "LittleRed": ("art/pipeline-candidates/ASSET-LITTLE-RED-001/20261127-h2-tripo/source/"
+                  "little-red-h2-tripo-d6fc3621-parts14.glb", {3}),
 }
 
 

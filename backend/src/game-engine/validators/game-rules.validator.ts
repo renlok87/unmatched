@@ -12,6 +12,7 @@ import { isCellPassable, isFreeEndpoint, isLivingFighter, isTraversable } from '
 import { computeReach, reachDistance } from '../movement/canonical-path';
 import { isAdjacent, isWithinDistance } from '../engine/board-topology';
 import { getManeuverMovement } from '../abilities/ability-rules';
+import { canDefendWithBasket } from '../engine/little-red-basket';
 
 export interface ValidationResult {
   readonly valid: boolean;
@@ -478,7 +479,8 @@ export class GameRulesValidator {
     if (
       card.cardType !== 'DEFENSE' &&
       card.cardType !== 'UNIVERSAL' &&
-      card.cardType !== 'VERSATILE'
+      card.cardType !== 'VERSATILE' &&
+      !canDefendWithBasket(state, userId, card)
     ) {
       return {
         valid: false,

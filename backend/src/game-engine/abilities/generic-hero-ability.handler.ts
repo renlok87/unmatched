@@ -13,6 +13,7 @@
 import type { GameState } from '../models/game-state.model';
 import { getActionsRemaining, GamePhase } from '../models/game-state.model';
 import { applyTerminalState } from '../engine/terminal-state';
+import { damageFighter } from '../engine/fighter-damage';
 import { optionalDrawPending } from '../effects/optional-draw';
 import { hasTopology, isAdjacent as isAdjacentOnTopology } from '../engine/board-topology';
 import type { Fighter } from '../models/fighter.model';
@@ -420,15 +421,12 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
         continue;
       }
 
-      if (!this.evalAfterCombatCondition(rule.condition ?? 'always', ctx, current)) {
-        continue;
-      }
-
       // Цель эффекта: атакующий для 'after-attack', защитник для 'after-defense'.
       const targetPlayerId =
         rule.trigger === 'after-defense' ? ctx.defenderPlayerId : ctx.playerId;
       // 'after-defense' без известного защитника — нечего применять (no-op).
       if (!targetPlayerId) continue;
+      if (!this.evalAfterCombatCondition(rule.condition ?? 'always', ctx, current, targetPlayerId, rule.trigger)) continue;
 
       // STANCE: правило с whenStance активно только в своей стойке цели.
       if (!this.stanceRuleActive(rule, current, targetPlayerId)) continue;
@@ -564,14 +562,14 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     const target = state.fighters.find((f) => f.id === targetId);
     if (!target) return state;
 
-    const newHealth = Math.max(0, target.health - value);
-    const becomesDefeated = newHealth === 0;
+    const damaged = damageFighter(target, value);
+    const becomesDefeated = damaged.health === 0;
 
     let current: GameState = {
       ...state,
       fighters: state.fighters.map((f) =>
         f.id === target.id
-          ? { ...f, health: newHealth, ...(becomesDefeated ? { isDefeated: true } : {}) }
+          ? { ...damaged, ...(becomesDefeated ? { isDefeated: true } : {}) }
           : f,
       ),
     };
@@ -863,14 +861,14 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
 
     if (!target) return state; // нет цели → no-op (без добора)
 
-    const newHealth = Math.max(0, target.health - effect.value);
-    const becomesDefeated = newHealth === 0;
+    const damaged = damageFighter(target, effect.value);
+    const becomesDefeated = damaged.health === 0;
 
     let current: GameState = {
       ...state,
       fighters: state.fighters.map((f) =>
         f.id === target.id
-          ? { ...f, health: newHealth, ...(becomesDefeated ? { isDefeated: true } : {}) }
+          ? { ...damaged, ...(becomesDefeated ? { isDefeated: true } : {}) }
           : f,
       ),
     };
@@ -1152,6 +1150,8 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     condition: AbilityCondition,
     ctx: AfterCombatContext,
     state: GameState,
+    ownerId: string,
+    role: 'after-attack' | 'after-defense',
   ): boolean {
     if (typeof condition === 'object') {
       // { handSizeEquals } не применимо к after-attack → no-op
@@ -1167,8 +1167,12 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
         return ctx.won === false;
       case 'first-lost-combat-this-turn':
         return ctx.won === false && ctx.firstLossThisTurn === true;
-      case 'won-combat-and-all-sidekicks-defeated':
-        return ctx.won === true && this.allOwnSidekicksDefeated(state, ctx.playerId);
+      case 'won-combat-and-all-sidekicks-defeated': {
+        const fighterId = role === 'after-attack' ? ctx.attackerFighterId : ctx.defenderFighterId;
+        return ctx.won === (role === 'after-attack') &&
+          state.fighters.some(fighter => fighter.id === fighterId && fighter.type === FighterType.HERO) &&
+          this.allOwnSidekicksDefeated(state, ownerId);
+      }
       // combat-only / turn-only условия вне after-attack контекста → no-op
       default:
         return false;

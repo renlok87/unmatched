@@ -19,11 +19,13 @@
  *   не отменяет в ответ (его reveal уже не исполняется).
  */
 
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { MetricsService } from '../../metrics/metrics.service';
 import type { GameState, Card, CombatContext, EffectContext, CombatEffectContinuation, PendingEffect } from '../models';
 import { CardType, FighterType, GamePhase } from '../models';
 import { applyTerminalState } from '../engine/terminal-state';
+import { beowulfRage, changeRage, damageFighter, playerBeowulf } from '../engine/fighter-damage';
+import { basketSymbol, topBasketCard } from '../engine/little-red-basket';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 import {
   CardEffect,
@@ -45,6 +47,8 @@ import { describeEffectSource, type EffectSource } from './combat-effect-log';
 import { optionalDrawPending } from './optional-draw';
 import { numberCardOptions } from './card-value-choice';
 import { abilityConfigOfPlayer, isCardUncancellable, toggleHeroStance } from '../abilities/ability-rules';
+import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
+import { bannerAllows } from '../validators/game-rules.validator';
 
 /**
  * Результат выполнения одного эффекта
@@ -72,6 +76,8 @@ export interface RevealResult {
   readonly manualEffects: readonly string[];
   readonly attackerCardCancelled: boolean;
   readonly defenderCardCancelled: boolean;
+  readonly revealedAttackValue?: number;
+  readonly revealedDefenseValue?: number;
 }
 
 /** Результат стадии DURING_COMBAT */
@@ -126,6 +132,7 @@ export class CardEffectExecutorService {
     private readonly metrics: MetricsService,
     private readonly adjacencyService: AdjacencyService,
     private readonly deckManagement: DeckManagementService,
+    @Optional() private readonly abilityRegistry?: HeroAbilityRegistry,
   ) {}
 
   async executeRevealEffects(
@@ -145,11 +152,16 @@ export class CardEffectExecutorService {
     defenderCard: Card | null,
     combat: CombatContext,
     cancelled: { attacker: boolean; defender: boolean } = { attacker: false, defender: false },
+    reveal?: Pick<RevealResult, 'revealedAttackValue' | 'revealedDefenseValue'>,
   ): Promise<CombatCalculation> {
     return this.metrics.measureServiceDuration('executeCombatEffects', 'CardEffectExecutor', () =>
-      this.runCombatQueue(state, this.createCombatQueue(
-        state, 'DURING_COMBAT', attackerCard, defenderCard, combat, cancelled,
-      )),
+      this.runCombatQueue(state, {
+        ...this.createCombatQueue(state, 'DURING_COMBAT', attackerCard, defenderCard, combat, cancelled),
+        ...(reveal?.revealedAttackValue !== undefined &&
+          { finalAttack: reveal.revealedAttackValue, attackValueLocked: true }),
+        ...(reveal?.revealedDefenseValue !== undefined &&
+          { finalDefense: reveal.revealedDefenseValue, defenseValueLocked: true }),
+      }),
     );
   }
 
@@ -231,7 +243,13 @@ export class CardEffectExecutorService {
     let paused = false;
     for (let index = 0; index < queue.remaining.length; index++) {
       if (currentState.phase === GamePhase.GAME_OVER) break;
-      const { effect, context, isAttacker } = queue.remaining[index];
+      const { effect, context: savedContext, isAttacker } = queue.remaining[index];
+      const targetFighterId = currentState.metadata.combatInfo?.targetFighterId;
+      const context = targetFighterId && savedContext.combat &&
+        targetFighterId !== savedContext.combat.targetFighterId
+        ? { ...savedContext, combat: { ...savedContext.combat, targetFighterId },
+          ...(isAttacker ? { opposingFighterId: targetFighterId } : { fighterId: targetFighterId }) }
+        : savedContext;
       // «(This effect cannot be canceled.)» — эффект исполняется и на отменённой карте
       if ((isAttacker ? progress.attackerCardCancelled : progress.defenderCardCancelled) &&
           !effect.uncancellable) continue;
@@ -253,7 +271,11 @@ export class CardEffectExecutorService {
         break;
       }
     }
-    return { ...progress, state: currentState, appliedEffects, manualEffects, paused };
+    return {
+      ...progress, state: currentState, appliedEffects, manualEffects, paused,
+      ...(progress.stage === 'ON_REVEAL' && progress.attackValueLocked && { revealedAttackValue: progress.finalAttack }),
+      ...(progress.stage === 'ON_REVEAL' && progress.defenseValueLocked && { revealedDefenseValue: progress.finalDefense }),
+    };
   }
 
   private updateCombatProgress(
@@ -264,10 +286,10 @@ export class CardEffectExecutorService {
       if (isAttacker) next.defenderCardCancelled = true;
       else next.attackerCardCancelled = true;
     }
-    if (queue.stage === 'DURING_COMBAT') {
+    if (queue.stage === 'DURING_COMBAT' || queue.stage === 'ON_REVEAL') {
       const field = isAttacker ? 'finalAttack' : 'finalDefense';
       const lock = isAttacker ? 'attackValueLocked' : 'defenseValueLocked';
-      if (!next[lock]) {
+      if (!next[lock] && queue.stage === 'DURING_COMBAT') {
         if (outcome.setValue !== undefined) next[field] = outcome.setValue;
         if (outcome.valueDelta) next[field] += outcome.valueDelta;
       }
@@ -281,7 +303,7 @@ export class CardEffectExecutorService {
           next[otherField] += outcome.opposingValue.value;
         }
       }
-      if (outcome.preventDamage) {
+      if (outcome.preventDamage && queue.stage === 'DURING_COMBAT') {
         if (isAttacker) next.preventDamageToAttacker = true;
         else next.preventDamageToDefender = true;
       }
@@ -307,7 +329,8 @@ export class CardEffectExecutorService {
     let currentState = applyTerminalState(state);
     const appliedEffects: EffectResult[] = [];
     const manualEffects: string[] = [];
-    const fighter = currentState.fighters.find((f) => f.ownerId === playerId && !f.isDefeated);
+    const allies = currentState.fighters.filter(f => f.ownerId === playerId && !f.isDefeated && f.health > 0);
+    const fighter = (card.bannerName ? allies.find(f => bannerAllows(card.bannerName!, f)) : undefined) ?? allies[0];
 
     for (const effect of onPlayEffects) {
       if (currentState.phase === GamePhase.GAME_OVER) break;
@@ -481,6 +504,24 @@ export class CardEffectExecutorService {
       case EffectType.SET_VALUE:
         return { state, result: ok({ valueApplied: value }), setValue: value };
 
+      case EffectType.BONUS_ATTACK: {
+        const combat = state.metadata.combatInfo;
+        if (!combat || !context.combat || !effect.bonusAttackName) return noTargets();
+        return {
+          state: {
+            ...state,
+            metadata: {
+              ...state.metadata,
+              combatInfo: {
+                ...combat,
+                followUpAttack: { name: effect.bonusAttackName, value, boost: context.card.boostValue },
+              },
+            },
+          },
+          result: ok({ valueApplied: value, message: effect.bonusAttackName }),
+        };
+      }
+
       case EffectType.SET_OPPONENT_CARD_VALUE: {
         const printed = context.opposingPrintedValue;
         if (printed === undefined || !effect.opposingCardValue) return noTargets();
@@ -535,6 +576,7 @@ export class CardEffectExecutorService {
           id: `${effect.id}-boost-${state.sequenceNumber}`,
           type: 'BOOST_CHOICE',
           playerId: context.playerId,
+          ...(effect.rageCost && { rageCost: effect.rageCost }),
           optional: true,
           text: effect.text ?? 'You may BOOST this attack',
         };
@@ -580,7 +622,33 @@ export class CardEffectExecutorService {
         return { state, result: ok({ message: 'Урон предотвращён' }), preventDamage: true };
 
       // --- изменения состояния ---
+      case EffectType.MODIFY_RAGE: {
+        const beowulf = playerBeowulf(state, context.playerId);
+        if (!beowulf || beowulfRage(beowulf) + value < 0) return noTargets();
+        return {
+          state: changeRage(state, context.playerId, value),
+          result: ok({ targetIds: [beowulf.id], valueApplied: Math.min(value, 3 - beowulfRage(beowulf)) }),
+        };
+      }
+      case EffectType.RAGE_FROM_OPPONENT_DISCARD: {
+        const opponentId = this.opponentPlayerId(state, context);
+        const beowulf = playerBeowulf(state, context.playerId);
+        if (!beowulf || !opponentId) return noTargets();
+        const discard = await this.deckManagement.discardRandomCard(state, opponentId);
+        const boost = discard.discardedCard?.boostValue ?? 0;
+        return { state: changeRage(discard.gameState, context.playerId, boost),
+          result: ok({ targetIds: [opponentId, beowulf.id], valueApplied: Math.min(boost, 3 - beowulfRage(beowulf)) }) };
+      }
+      case EffectType.DEFEAT_FIGHTER: {
+        const targets = await this.resolveTargets(state, effect, context);
+        if (!targets.length) return noTargets();
+        const next = { ...state, fighters: state.fighters.map(fighter =>
+          targets.includes(fighter.id) ? { ...fighter, health: 0 } : fighter) };
+        const resolved = this.abilityRegistry ? await this.abilityRegistry.triggerNewDefeats(state, next) : next;
+        return { state: resolved, result: ok({ targetIds: targets }) };
+      }
       case EffectType.DAMAGE: {
+        const value = effect.opposingCardValue === 'printed' ? context.opposingPrintedValue ?? 0 : effect.value ?? 0;
         if (effect.target === EffectTarget.ANY_ADJACENT_FIGHTER) {
           const anchor = state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0);
           if (!anchor) return noTargets();
@@ -635,8 +703,21 @@ export class CardEffectExecutorService {
         if (targets.length === 0) {
           return noTargets();
         }
+        if (effect.chooseTarget) {
+          const queue = state.metadata.pendingEffects ?? [];
+          const pending: PendingEffect = {
+            id: `${effect.id}-s${state.sequenceNumber}-p${queue.length}`,
+            type: 'TARGET_FIGHTER', playerId: context.playerId, targetFighterIds: targets,
+            damage: value, optional: effect.optional, text: effect.text,
+          };
+          return {
+            state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } },
+            result: ok({ targetIds: targets, valueApplied: value, message: 'Ожидает выбора бойца' }),
+          };
+        }
         let next = state;
         for (const t of targets) next = this.applyDamage(next, t, value);
+        if (this.abilityRegistry) next = await this.abilityRegistry.triggerNewDefeats(state, next);
         return { state: next, result: ok({ targetIds: targets, valueApplied: value }) };
       }
 
@@ -739,6 +820,8 @@ export class CardEffectExecutorService {
       }
 
       case EffectType.GAIN_ACTION: {
+        if (effect.target === EffectTarget.OPPONENT_PLAYER &&
+          this.opponentPlayerId(state, context) !== state.currentTurnPlayerId) return noTargets();
         const next: GameState = {
           ...state,
           metadata: {
@@ -779,7 +862,7 @@ export class CardEffectExecutorService {
         if (!effect.cardChoice || !ownerId) return { state, result: ok({ valueApplied: 0 }) };
 
         const prefix = effect.cardTitlePrefix?.toLowerCase();
-        const revealed = fromDiscard
+        let revealed = fromDiscard
           ? (state.discardPiles[ownerId] ?? []).filter((card) => {
               // The engine stores combat cards in the pile before AFTER COMBAT.
               if (card.id === context.card.id) return false;
@@ -787,6 +870,13 @@ export class CardEffectExecutorService {
               return !prefix || (card.nameEn ?? card.name).toLowerCase().startsWith(`${prefix}:`);
             })
           : state.handZones[ownerId]?.cards ?? [];
+        if (effect.recoverPlayedOrBasketTop) {
+          const pile = state.discardPiles[ownerId] ?? [];
+          const played = pile.find((card) => card.id === context.card.id);
+          const symbol = basketSymbol(state, ownerId);
+          const top = symbol === 'WOLFSBANE' || symbol === 'WILD' ? topBasketCard(state, ownerId) : undefined;
+          revealed = [played, top].filter((card): card is Card => !!card && (card === played || card.id !== played?.id));
+        }
         if (revealed.length === 0) {
           return { state, result: ok({ targetIds: [ownerId], valueApplied: 0, message: 'Нет подходящих карт' }) };
         }
@@ -800,6 +890,7 @@ export class CardEffectExecutorService {
           playerId: context.playerId,
           value: effect.cardChoice === 'INSPECT_OPPONENT_HAND' ? 0 : 1,
           revealedCards: revealed,
+          optional: effect.optional,
           text: effect.text,
         };
         return {
@@ -828,15 +919,20 @@ export class CardEffectExecutorService {
         const [targetId] = await this.resolveTargets(state, effect, context);
         const target = state.fighters.find(fighter => fighter.id === targetId);
         const actor = state.fighters.find(fighter =>
-          fighter.ownerId === context.playerId && (!effect.fighterName
+          fighter.ownerId === context.playerId && (!effect.fighterName || effect.target === EffectTarget.NAMED_FIGHTER
             ? fighter.id === context.fighterId : this.nameMatches(fighter.name, effect.fighterName)));
         if (!actor || actor.isDefeated || actor.health <= 0 || !target ||
             [actor, target].some(fighter => fighter.effects.some(active => active.type === 'immobilized'))) {
           return noTargets();
         }
+        const combat = state.metadata.combatInfo;
+        if (effect.replaceDefenderOnSwap && combat?.targetFighterId !== actor.id) return noTargets();
         return {
           state: {
             ...state,
+            ...(effect.replaceDefenderOnSwap && combat ? {
+              metadata: { ...state.metadata, combatInfo: { ...combat, targetFighterId: target.id } },
+            } : {}),
             fighters: state.fighters.map(fighter => fighter.id === actor.id
               ? { ...fighter, position: target.position }
               : fighter.id === target.id ? { ...fighter, position: actor.position } : fighter),
@@ -870,9 +966,12 @@ export class CardEffectExecutorService {
       // --- CHOOSE_ONE: «Choose one: …» → pendingEffect с вариантами;
       //     резолвится resolvePendingEffect(optionIndex) → executeChosenEffects ---
       case EffectType.CHOOSE_ONE: {
-        const options = effect.options ?? [];
+        const beowulf = playerBeowulf(state, context.playerId);
+        const options = (effect.options ?? []).filter(option => option.requiredRage === undefined ||
+          (beowulf && beowulfRage(beowulf) >= option.requiredRage));
         const text = effect.text ?? 'Choose one';
         if (options.length === 0) {
+          if (effect.options?.length) return noTargets();
           // нет распознанных опций — в manualEffects (как UNSUPPORTED)
           return {
             state,
@@ -888,7 +987,7 @@ export class CardEffectExecutorService {
           options: options.map((o, i) => ({ index: i, label: o.label })),
           optionEffects: options.map((o) => o.effects),
           card: context.card,
-          effectContext: context.combat ? context : undefined,
+          effectContext: context,
           optional: effect.optional,
           text,
         };
@@ -1295,6 +1394,23 @@ export class CardEffectExecutorService {
       ? fighter.ownerId === context.playerId && this.nameMatches(fighter.name, when.fighterName)
       : fighter.id === context.fighterId);
     switch (when.kind) {
+      case 'BASKET_SYMBOL': {
+        const symbol = basketSymbol(state, context.playerId);
+        const matches = symbol === when.basketSymbol || (symbol === 'WILD' && when.allowWildBasket === true);
+        return when.negate ? !matches : matches;
+      }
+      case 'FIGHTER_ALIVE': {
+        const fighter = conditionFighter();
+        return !!fighter && fighter.health > 0 && !fighter.isDefeated;
+      }
+      case 'RAGE_AT_LEAST': {
+        const beowulf = playerBeowulf(state, context.playerId);
+        return !!beowulf && beowulfRage(beowulf) >= (when.value ?? 0);
+      }
+      case 'WON_ATTACK_AGAINST_SIDEKICK':
+        return context.wonCombat === true && context.combat?.attackerPlayerId === context.playerId &&
+          state.fighters.some(fighter => fighter.id === context.opposingFighterId &&
+            fighter.type === FighterType.MINION && fighter.health > 0 && !fighter.isDefeated);
       case 'WON_COMBAT':
         // в during-стадии исход неизвестен → false (эффект сработает в after)
         return context.wonCombat === true;
@@ -1399,6 +1515,10 @@ export class CardEffectExecutorService {
     const spec = effect.count;
     if (!spec) return 0;
     switch (spec.source) {
+      case 'RAGE': {
+        const beowulf = playerBeowulf(state, context.playerId);
+        return beowulf ? beowulfRage(beowulf) : 0;
+      }
       case 'CARDS_IN_HAND':
         return state.handZones[context.playerId]?.cards.length ?? 0;
       case 'FRIENDLY_ADJACENT_TO_OPPONENT': {
@@ -1460,6 +1580,14 @@ export class CardEffectExecutorService {
         const ownerId = this.opponentPlayerId(state, context);
         return liveTarget(state.fighters.find(fighter => fighter.ownerId === ownerId && fighter.type === FighterType.HERO)?.id);
       }
+      case EffectTarget.OPPONENT_FIGHTERS_IN_ZONE: {
+        const anchor = state.fighters.find(fighter => fighter.ownerId === context.playerId &&
+          !fighter.isDefeated && fighter.health > 0 && (effect.zoneFighterName
+            ? this.nameMatches(fighter.name, effect.zoneFighterName) : fighter.id === context.fighterId));
+        return anchor ? state.fighters.filter(fighter => fighter.ownerId !== context.playerId &&
+          !fighter.isDefeated && fighter.health > 0 &&
+          this.adjacencyService.isInSameZone(state, anchor.position, fighter.position)).map(fighter => fighter.id) : [];
+      }
       case EffectTarget.ATTACKER:
         return liveTarget(context.combat?.attackerFighterId);
 
@@ -1476,12 +1604,14 @@ export class CardEffectExecutorService {
           .filter((f) => f.ownerId === context.playerId && !f.isDefeated && f.health > 0)
           .map((f) => f.id);
 
-      case EffectTarget.ENEMIES_ADJACENT_TO_SELF: {
+      case EffectTarget.ENEMIES_ADJACENT_TO_SELF:
+      case EffectTarget.FIGHTERS_ADJACENT_TO_SELF: {
         const self = state.fighters.find((f) => f.id === context.fighterId && !f.isDefeated && f.health > 0);
         if (!self) return [];
         const result: string[] = [];
         for (const f of state.fighters) {
-          if (f.ownerId === context.playerId || f.isDefeated || f.health <= 0) continue;
+          if (f.id === self.id || f.isDefeated || f.health <= 0 ||
+              (effect.target === EffectTarget.ENEMIES_ADJACENT_TO_SELF && f.ownerId === context.playerId)) continue;
           if (await this.adjacencyService.isAdjacent(state, self.position, f.position)) {
             result.push(f.id);
           }
@@ -1612,7 +1742,7 @@ export class CardEffectExecutorService {
     return {
       ...state,
       fighters: state.fighters.map((f) =>
-        f.id === fighterId ? { ...f, health: Math.max(0, f.health - damage) } : f,
+        f.id === fighterId ? damageFighter(f, damage) : f,
       ),
     };
   }
