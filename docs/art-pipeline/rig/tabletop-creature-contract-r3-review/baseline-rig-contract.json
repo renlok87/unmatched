@@ -1,0 +1,362 @@
+{
+  "schema": "unmatched.rig-contract/2",
+  "revision": "v2-2026-11-28",
+  "previous_revision": "v2-2026-10-21 (до регистрации Loki; кости не менялись); до неё v2-2026-10-20 (до регистрации Sinbad, ThePorter, MuhammadAli — волна B ростера по наборам 2026-10-21; кости не менялись); до неё v2-2026-10-15 (до регистрации BruceLee, SherlockHolmes, Watson — мини-пачка 3d-model-pipeline 2026-10-20; кости не менялись); до неё v2-2026-10-14 (до регистрации Patroclus для H2 2026-10-15; кости не менялись); до неё v2-2026-10-13 (добавлен персонаж Beowulf — фигура-проверка 3d-model-pipeline 2026-10-14; кости не менялись); до неё v2-2026-09-29 (добавлены персонажи Achilles, Angel, AncientLeshen — пилот 3d-model-pipeline 2026-10-13; кости не менялись)",
+  "status": "предложено",
+  "status_note": "Контракт v2 (волна 4, W4-D, меморандум engine-gate §1 п.6): кость 0 = SKEL_UM_Humanoid у всех (SKEL_Medusa в новых клипах — FAIL), кость оружия по стороне (weapon.L / weapon.R), ref-поза по UM_FBX_v1 (лицо +X), кадр 0 и последний кадр = rest (кроме terminal), bForceRootLock при импорте клипов, цепочки ik_chains для IK Rig / IK Retargeter. Базовый скелет измерен на ASSET-MEDUSA-001 (P1.6) и на кандидатах Arthur/Merlin/Harpy (CLI 20260928-cli-um-fbx-v1). Художественно не принят; числа проб не являются бюджетами.",
+  "default_skeleton": "UM_HUMANOID_17_v2",
+  "source_of_truth": {
+    "measured_rig": "blender/ASSET-MEDUSA-001/export/SK_Medusa.fbx",
+    "builder": "blender/ASSET-MEDUSA-001/build_segmented_medusa.py#make_armature",
+    "ue_import": "tools/art/import_medusa_candidate.py",
+    "brief": "docs/game-design/18-animation-production-brief.md#9"
+  },
+  "skeletons": {
+    "UM_HUMANOID_17_v2": {
+      "status": "предложено",
+      "applies_to": ["ASSET-MEDUSA-001 (после пересборки по v2)", "ASSET-KING-ARTHUR-001", "ASSET-MERLIN-001", "ASSET-HARPY-001 (крылья = руки, без оружия)", "ASSET-ACHILLES-001", "ASSET-ANGEL-001", "ASSET-ANCIENT-LESHEN-001 (без оружия)", "ASSET-BEOWULF-001", "ASSET-PATROCLUS-001", "ASSET-BRUCE-LEE-001 (без оружия)", "ASSET-SHERLOCK-HOLMES-001", "ASSET-DR-WATSON-001", "ASSET-SINBAD-001", "ASSET-THE-PORTER-001", "ASSET-MUHAMMAD-ALI-001 (без оружия)"],
+      "applies_to_note": "все новые клипы и все пересборки SK. Существующие файлы v1 (черновики Medusa, SK кандидатов CLI 20260928) остаются на UM_HUMANOID_17_v1 до пересборки",
+      "blender_units": "1 unit = 1 m, Z-up, лицом к -Y (авторский кадр); в экспортированном FBX лицо +X (UM_FBX_v1, ref_pose)",
+      "armature_object": {
+        "name": "SKEL_UM_Humanoid",
+        "status": "предложено",
+        "rule": "одно фиксированное имя объекта арматуры для всех персонажей (Medusa, Arthur, Merlin, Harpy). Legacy FBX-импортёр UE делает из объекта кость 0 — носитель root motion; другое имя кости 0 не совмещается с общим USkeleton и с CompatibleSkeletons",
+        "ue_bone_index": 0,
+        "legacy_names": ["SKEL_Medusa", "SKEL_S05_Medusa", "SKEL_S05_Mannequin"],
+        "legacy_policy": "fail",
+        "legacy_note": "в v2 старые имена — FAIL для любого файла. Старые черновики проверяются только против UM_HUMANOID_17_v1 (там WARN по списку grandfathered_files)",
+        "check": "validate_clip.py armature_object_name (для BVH и --retarget-map — info)"
+      },
+      "bones": [
+        {"name": "root", "parent": null, "role": "опорная кость на полу, pose-ключи = 0"},
+        {"name": "hips", "parent": "root"},
+        {"name": "spine", "parent": "hips"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "leg_upper.L", "parent": "hips"},
+        {"name": "leg_lower.L", "parent": "leg_upper.L"},
+        {"name": "foot.L", "parent": "leg_lower.L"},
+        {"name": "leg_upper.R", "parent": "hips"},
+        {"name": "leg_lower.R", "parent": "leg_upper.R"},
+        {"name": "foot.R", "parent": "leg_lower.R"},
+        {"name": "weapon.L", "parent": "hand.L", "optional": true, "role": "оружие в левой руке, жёсткий вес 100 %; только у персонажа с characters.*.weapon_bone = weapon.L"},
+        {"name": "weapon.R", "parent": "hand.R", "optional": true, "role": "оружие в правой руке, жёсткий вес 100 %; только у персонажа с characters.*.weapon_bone = weapon.R"}
+      ],
+      "weapon_bones": {
+        "weapon.L": {"parent": "hand.L", "ue_name": "weapon_L"},
+        "weapon.R": {"parent": "hand.R", "ue_name": "weapon_R"}
+      },
+      "weapon_legacy_names": ["weapon"],
+      "weapon_rule": "кость оружия названа по стороне; у героя ровно одна своя (или ни одной). Одно имя weapon с разными родителями запрещено: USkeleton::MergeBonesToBoneTree сверяет цепочку родителей (Skeleton.cpp:1002-1003), и меш с weapon под hand_R не сольётся со скелетом, где weapon под hand_L; ремап по имени для такой кости некорректен. Сокет Weapon остаётся на меше и крепится к своей кости (weapon_L или weapon_R)",
+      "characters": {
+        "Medusa": {"asset_id": "ASSET-MEDUSA-001", "weapon_bone": "weapon.L", "weapon": "лук в левой руке", "ue_weapon_bone": "weapon_L"},
+        "Arthur": {"asset_id": "ASSET-KING-ARTHUR-001", "weapon_bone": "weapon.R", "weapon": "меч в правой руке", "ue_weapon_bone": "weapon_R"},
+        "Merlin": {"asset_id": "ASSET-MERLIN-001", "weapon_bone": "weapon.R", "weapon": "посох в правой руке", "ue_weapon_bone": "weapon_R"},
+        "Harpy": {"asset_id": "ASSET-HARPY-001", "weapon_bone": null, "weapon": "нет (удар когтями)", "note": "в v1-профиле Harpy кость weapon оставлена невзвешенной только ради 17 имён v1; в v2 её нет. Сокет Weapon Harpy (точка удара когтей) крепится к hand.L/hand.R профилем"},
+        "Achilles": {"asset_id": "ASSET-ACHILLES-001", "weapon_bone": "weapon.R", "weapon": "копьё в правой руке", "ue_weapon_bone": "weapon_R"},
+        "Angel": {"asset_id": "ASSET-ANGEL-001", "weapon_bone": "weapon.R", "weapon": "меч в правой руке", "ue_weapon_bone": "weapon_R"},
+        "AncientLeshen": {"asset_id": "ASSET-ANCIENT-LESHEN-001", "weapon_bone": null, "weapon": "нет (удар когтями-ветвями)", "note": "без оружия, как Harpy: сокет Weapon (точка удара) крепится к hand.L/hand.R профилем"},
+        "Beowulf": {"asset_id": "ASSET-BEOWULF-001", "weapon_bone": "weapon.R", "weapon": "меч в правой руке (круглый щит на левом предплечье — без своей кости, П3-2)", "ue_weapon_bone": "weapon_R"},
+        "Patroclus": {"asset_id": "ASSET-PATROCLUS-001", "weapon_bone": "weapon.R", "weapon": "короткий меч в правой руке; щит на левом предплечье без отдельной кости", "ue_weapon_bone": "weapon_R"},
+        "BruceLee": {"asset_id": "ASSET-BRUCE-LEE-001", "weapon_bone": null, "weapon": "нет (удары руками и ногами)", "note": "без оружия, как Harpy и AncientLeshen: сокет Weapon (точка удара) крепится к hand.R профилем"},
+        "SherlockHolmes": {"asset_id": "ASSET-SHERLOCK-HOLMES-001", "weapon_bone": "weapon.R", "weapon": "лупа в правой руке (удар кулаком; если лупа не отделена Tripo — П3-2, rigid на hand.R)", "ue_weapon_bone": "weapon_R"},
+        "Watson": {"asset_id": "ASSET-DR-WATSON-001", "weapon_bone": "weapon.R", "weapon": "револьвер в правой руке; саквояж в левой без отдельной кости (П3-2)", "ue_weapon_bone": "weapon_R"},
+        "Sinbad": {"asset_id": "ASSET-SINBAD-001", "weapon_bone": "weapon.R", "weapon": "сабля в правой руке; пустые ножны на левом бедре без отдельной кости (П3-2)", "ue_weapon_bone": "weapon_R"},
+        "ThePorter": {"asset_id": "ASSET-THE-PORTER-001", "weapon_bone": "weapon.R", "weapon": "дубинка в правой руке; корзина с тюками на спине без отдельной кости (rigid на spine, П3-2)", "ue_weapon_bone": "weapon_R"},
+        "MuhammadAli": {"asset_id": "ASSET-MUHAMMAD-ALI-001", "weapon_bone": null, "weapon": "нет (удар боксёрской перчаткой)", "note": "без оружия, как BruceLee: сокет Weapon (точка удара) крепится к hand.R профилем"},
+        "Loki": {"asset_id": "ASSET-LOKI-001", "weapon_bone": "weapon.R", "weapon": "кинжал в правой руке", "ue_weapon_bone": "weapon_R"}
+      },
+      "side_convention": ".L = левая сторона персонажа = +X в Blender при взгляде персонажа в -Y (авторский кадр). После поворота UM_FBX_v1 .L = +Y в кадре FBX",
+      "ue_names": "импортёр UE заменяет '.' на '_' (arm_upper.L -> arm_upper_L, weapon.R -> weapon_R); объект арматуры становится костью 0: 17 костей у Harpy, 18 у героев с оружием",
+      "rest_pose": "поза миниатюры, в которой смоделирован меш (bind pose = rest pose); не T/A-поза",
+      "ref_pose": {
+        "export_preset": "blender/_tools/presets/UM_FBX_v1.json",
+        "export_space_rotation_z_degrees": 90,
+        "rule": "SK и все клипы экспортируются только профилем UM_FBX_v1 с тем же поворотом +90° вокруг Z (EditBone.transform(roll=True) + поворот данных меша). В FBX, открытом в Blender, персонаж смотрит в +X (yaw 0); в UE лицо +X. Клип без поворота (+Y в UE) на скелете с поворотом даёт расхождение root 90° и до 17,97 uu (p1-evidence §3)",
+        "expected_facing_yaw_deg": 0,
+        "facing_tolerance_deg": 10,
+        "facing_method": "анатомически: боковой вектор = среднее голов arm_upper.L, leg_upper.L минус среднее .R в плоскости XY; вперёд = боковой × Z; угол от +X. Не зависит от roll костей",
+        "root_bone_x_axis_yaw_deg": 90,
+        "root_bone_x_axis_note": "вторичная проверка: при жёстком повороте с roll ось X pose-кости root уходит из +X в +Y. Расхождение — WARN",
+        "measured": {
+          "draft_clips_medusa": "AM_Medusa_Idle/LungeAttack/HitReact/DeathSettle.fbx, SK_Medusa.fbx: facing -90° (лицо -Y), ось X root = +X — без поворота UM_FBX_v1 (headless Blender 5.2.2, 2026-09-29)",
+          "um_fbx_v1_exports": "SK_KingArthur_Candidate.fbx (CLI 20260928-cli-um-fbx-v1), SK_Medusa_HeadTilt_v31a_UM_FBX_v1.fbx: facing 0° (лицо +X), ось X root = +Y"
+        },
+        "check": "validate_clip.py ref_pose_facing (FAIL вне допуска), ref_pose_root_axis (WARN)"
+      },
+      "clip_boundaries": {
+        "rule": "кадр 0 — rest-поза у всех клипов; последний кадр — rest-поза у idle и oneshot. terminal (DeathSettle) заканчивается финальной позой, которую держит фигура. Первая и последняя поза Idle совпадают с rest. Тогда single-node без blend почти не даёт скачка при смене клипа",
+        "roles": {
+          "idle": "цикл (Idle): кадр 0 = последний = rest; шов цикла по clips.loop_seam_tolerance_of_height",
+          "oneshot": "LungeAttack, HitReact: кадр 0 = последний = rest",
+          "terminal": "DeathSettle: кадр 0 = rest, последний = финальная поза"
+        },
+        "default_role": "idle при --loop=true, иначе oneshot; DeathSettle задаётся явно --clip-role=terminal",
+        "tolerance_of_height": 0.005,
+        "method": "макс. расстояние голов и хвостов pose-костей от rest-позы в мировых координатах того же кадра (движение объекта арматуры не входит), доля роста",
+        "measured": "черновики Medusa: Idle, LungeAttack, HitReact — кадр 0 и последний = rest (0,0); DeathSettle — последний 0,512 роста (финальная поза)",
+        "check": "validate_clip.py clip_boundary_rest"
+      },
+      "ik_chains": {
+        "status": "предложено, в UE не собрано",
+        "purpose": "имена цепочек для IK Rig UM17 и офлайн IK Retargeter (оценка mocap/библиотечных клипов, варианты Arthur↔Merlin). Автохарактеризация UE 5.8 имена UM17 не знает, поэтому IK Rig собирается скриптом из этого списка (IKRigController), retarget pose — AutoAlign. Blender остаётся источником истины: клип из UE возвращается в FBX/.blend и проходит validate_clip.py",
+        "retarget_root": "hips",
+        "chain_names_note": "имена совпадают с цепочками IK Rig UE5 Manny (Root, Spine, Head, LeftArm, RightArm, LeftLeg, RightLeg), чтобы AutoMapChains мог сопоставить их точно. Не проверено в UE",
+        "chains": [
+          {"name": "Root", "start": "root", "end": "root"},
+          {"name": "Spine", "start": "hips", "end": "spine"},
+          {"name": "Head", "start": "head", "end": "head"},
+          {"name": "LeftArm", "start": "arm_upper.L", "end": "hand.L", "goal": "hand.L"},
+          {"name": "RightArm", "start": "arm_upper.R", "end": "hand.R", "goal": "hand.R"},
+          {"name": "LeftLeg", "start": "leg_upper.L", "end": "foot.L", "goal": "foot.L"},
+          {"name": "RightLeg", "start": "leg_upper.R", "end": "foot.R", "goal": "foot.R"},
+          {"name": "WeaponL", "start": "weapon.L", "end": "weapon.L", "optional": true, "fk_only": true},
+          {"name": "WeaponR", "start": "weapon.R", "end": "weapon.R", "optional": true, "fk_only": true}
+        ],
+        "ue_names": "в IK Rig кости указываются UE-именами (arm_upper_L, hand_L, weapon_R)",
+        "check": "tests/test_rig_rules.py (самосогласованность: кости есть, start — предок end, цель — конец цепочки)"
+      },
+      "bone_scale": 1.0,
+      "max_influences": 4,
+      "leaf_bones": false
+    },
+    "UM_HUMANOID_17_v1": {
+      "status": "закрыт для новых клипов (v2, 2026-09-29)",
+      "closed_for_new_clips": true,
+      "superseded_by": "UM_HUMANOID_17_v2",
+      "closure_note": "описание ниже не изменено (P1.6). validate_clip.py --skeleton=UM_HUMANOID_17_v1 даёт WARN skeleton_version только для файлов из grandfathered_files (по sha256), для любого другого файла — FAIL. Кости v1 читают ещё сборка манекена (ASSET-PLACEHOLDER-MANNEQUIN) и SK кандидатов CLI 20260928 — до их пересборки",
+      "grandfathered_files": [
+        {"path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_Idle.fbx", "sha256": "03085e87b313d4be9d6102af3d348871b33d30b58304a5f4dcee883caab52105"},
+        {"path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx", "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8"},
+        {"path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_HitReact.fbx", "sha256": "606b998af967508ee0ddd000e3083b49e135bf9765ce14a313339aa054105af2"},
+        {"path": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx", "sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f"},
+        {"path": "blender/ASSET-MEDUSA-001/export/SK_Medusa.fbx", "sha256": "fb9772eaaffd591a221b50b1a6dec17a25a33712449d3c0e95f10ff9a87242aa"},
+        {"path": "art/pipeline-candidates/ASSET-MEDUSA-001/tripo-rig-20260928-p16/fixtures/AM_Medusa_LungeAttack.bvh", "sha256": "5dbe3c213836521395b0ca58c3e2375dfe13ed1cab57ff4ec8c79db770bbf014"},
+        {"path": "art/pipeline-candidates/ASSET-MEDUSA-001/tripo-rig-20260928-p16/fixtures/AM_Medusa_LungeAttack.glb", "sha256": "8204d33ca1c18299f5ae4e590f028cddd28198b7e43c6b1bee08621017c54bdf"}
+      ],
+      "applies_to": ["ASSET-MEDUSA-001", "Arthur (planned)", "Merlin (planned)", "Harpy (planned, arms = wings)"],
+      "blender_units": "1 unit = 1 m, Z-up, лицом к -Y",
+      "armature_object": {
+        "name": "SKEL_UM_Humanoid",
+        "status": "предложено",
+        "rule": "одно фиксированное имя объекта арматуры для всех персонажей скелета UM_HUMANOID_17_v1 (Medusa, Arthur, Merlin, Harpy). Legacy FBX-импортёр UE делает из этого объекта кость 0 — носитель root motion; разные имена (SKEL_Medusa, SKEL_Arthur) дали бы разную кость 0 и сломали бы общий UE Skeleton и ретаргет. Версия скелета в имя не входит.",
+        "ue_bone_index": 0,
+        "legacy_names": ["SKEL_Medusa", "SKEL_S05_Medusa", "SKEL_S05_Mannequin"],
+        "legacy_note": "существующие тестовые ассеты: SKEL_Medusa (ART004 SK_Medusa.fbx и 4 клипа, кандидат T4 — кость 0 в UE = SKEL_Medusa, medusa-local-pass-report.md находка 2), SKEL_S05_* (S05, docs/research/2026-09-27-animation-audit/inventory.md). validate_clip.py даёт для них WARN, для любого другого имени FAIL. Переименование — при следующей пересборке, не в этой задаче",
+        "check": "validate_clip.py armature_object_name (для BVH и клипов с --retarget-map — info)"
+      },
+      "bones": [
+        {"name": "root", "parent": null, "role": "опорная кость на полу, pose-ключи = 0"},
+        {"name": "hips", "parent": "root"},
+        {"name": "spine", "parent": "hips"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "leg_upper.L", "parent": "hips"},
+        {"name": "leg_lower.L", "parent": "leg_upper.L"},
+        {"name": "foot.L", "parent": "leg_lower.L"},
+        {"name": "leg_upper.R", "parent": "hips"},
+        {"name": "leg_lower.R", "parent": "leg_upper.R"},
+        {"name": "foot.R", "parent": "leg_lower.R"},
+        {"name": "weapon", "parent": "hand.L", "parent_by_character": {"Medusa": "hand.L", "Arthur": "hand.R", "Merlin": "hand.R", "Harpy": null}}
+      ],
+      "side_convention": ".L = левая сторона персонажа = +X в Blender при взгляде персонажа в -Y (у Medusa сторона лука)",
+      "ue_names": "импортёр UE заменяет '.' на '_' (arm_upper.L -> arm_upper_L); узел объекта арматуры (armature_object.name) становится костью 0, итого 18 костей в UE: кость 0 -> root -> ...",
+      "rest_pose": "поза миниатюры, в которой смоделирован меш (bind pose = rest pose); не T/A-поза. Клипы авторятся относительно неё; внешние T/A-клипы требуют позы ретаргета",
+      "bone_scale": 1.0,
+      "max_influences": 4,
+      "measured_influences_medusa": 2,
+      "leaf_bones": false
+    },
+    "UM_ANCHORED_SPIRIT_10_v1": {
+      "revision": "anchored-spirit-v1-2026-11-28",
+      "status": "предложено, проверен импорт меша",
+      "status_note": "Техническая проба со статичной лампой на root и подвижными торсом, головой и руками.",
+      "strict_bones": true,
+      "measured_rig": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/rig-probe.json",
+      "reference_fbx": {"path": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx", "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a"},
+      "armature_object": {"name": "Armature"},
+      "ue_root_bone": "root",
+      "bones": [
+        {"name": "root", "parent": null},
+        {"name": "smoke", "parent": "root"},
+        {"name": "spine", "parent": "smoke"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"}
+      ],
+      "characters": {"TheGenie": {"asset_id": "ASSET-THE-GENIE-001", "weapon_bone": null}},
+      "ref_pose": {"expected_facing_yaw_deg": 0, "facing_tolerance_deg": 10, "root_bone_x_axis_yaw_deg": 90}
+    },
+    "UM_TAILED_BIPED_19_v1": {
+      "revision": "tailed-biped-v1-2026-11-28",
+      "status": "предложено, проверен импорт меша",
+      "status_note": "Техническая проба со сгибом обеих задних ног и тремя костями хвоста.",
+      "strict_bones": true,
+      "measured_rig": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/rig-probe.json",
+      "reference_fbx": {"path": "art/pipeline-candidates/ASSET-CHUPACABRA-001/20261128-cast-rig-probe/SK_Chupacabra_TabletopMetalRigProbe.fbx", "sha256": "2b2a07c1bb1c5bfa5961ca755091651f44c7184651282fd247c2327736d484ed"},
+      "armature_object": {"name": "Armature"},
+      "ue_root_bone": "root",
+      "bones": [
+        {"name": "root", "parent": null},
+        {"name": "hips", "parent": "root"},
+        {"name": "spine", "parent": "hips"},
+        {"name": "head", "parent": "spine"},
+        {"name": "arm_upper.L", "parent": "spine"},
+        {"name": "arm_lower.L", "parent": "arm_upper.L"},
+        {"name": "hand.L", "parent": "arm_lower.L"},
+        {"name": "arm_upper.R", "parent": "spine"},
+        {"name": "arm_lower.R", "parent": "arm_upper.R"},
+        {"name": "hand.R", "parent": "arm_lower.R"},
+        {"name": "leg_upper.L", "parent": "hips"},
+        {"name": "leg_lower.L", "parent": "leg_upper.L"},
+        {"name": "foot.L", "parent": "leg_lower.L"},
+        {"name": "leg_upper.R", "parent": "hips"},
+        {"name": "leg_lower.R", "parent": "leg_upper.R"},
+        {"name": "foot.R", "parent": "leg_lower.R"},
+        {"name": "tail_01", "parent": "hips"},
+        {"name": "tail_02", "parent": "tail_01"},
+        {"name": "tail_03", "parent": "tail_02"}
+      ],
+      "characters": {"Chupacabra": {"asset_id": "ASSET-CHUPACABRA-001", "weapon_bone": null}},
+      "ref_pose": {"expected_facing_yaw_deg": 0, "facing_tolerance_deg": 10, "root_bone_x_axis_yaw_deg": 90}
+    }
+  },
+  "optional_extensions": {
+    "crown_snakes": {
+      "status": "предложено, не реализовано",
+      "rule": "база: вершины змей 100 % на head (жёсткая корона). Расширение: не более 4 листовых костей crown_snake.NN (родитель head) только если клип требует вторичного движения змей; ключи поворота ≤ 15°.",
+      "ue_note": "лишние листовые кости добавляются в общий UE Skeleton без поломки чужих клипов; клипы других персонажей их не анимируют"
+    },
+    "cloak": {
+      "status": "предложено, не реализовано",
+      "rule": "база: плащ/юбка взвешены плавно между hips и leg_upper.L/R (до 4 влияний). Расширение: cloth_front, cloth_back (родитель hips) — ключевые кости вторичного движения, без физики.",
+      "ue_note": "физика ткани (Chaos Cloth) вне D-11 и не входит в контракт"
+    },
+    "harpy_wings": {
+      "status": "предложено, не реализовано",
+      "rule": "крылья = arm_upper/arm_lower/hand.(L|R) базового скелета (04 §Harpy, бриф §9). Расширение: wing_tip.L/R (родитель hand.L/R) для складывания кончика. Отдельной цепочки перьев нет.",
+      "ue_note": "общий скелет с гуманоидами сохраняется, но гуманоидные клипы на Harpy не переносятся — авторить отдельно"
+    }
+  },
+  "root_motion": {
+    "carrier": "объект арматуры в Blender (имя — skeletons.*.armature_object.name; становится костью 0 в UE legacy FBX); pose-кость root не ключуется",
+    "policy_default": "in_place",
+    "in_place_tolerance_of_height": 0.005,
+    "evidence": "memory ue-pipeline-traps п.2; brief §12; ue-animation-report.json root_delta_uu=0"
+  },
+  "axes": {
+    "blender": {"up": "Z", "forward": "-Y"},
+    "fbx_export": {"axis_forward": "-Y", "axis_up": "Z", "primary_bone_axis": "Y", "secondary_bone_axis": "X"},
+    "ue_standard": "+X: стандарт UM_FBX_v1 (04-blender-production.md §1, строка «Оси»: лицо -Y в Blender -> +X в UE; стрелка ART-001 PASS). Решение оркестратора 2026-09-28: стандарт — 04 §1",
+    "ue_measured_medusa": "+Y: скелетный Medusa ART004 и кандидат T4 (ue(x,y,z) = blender(x,-y,z); medusa-local-pass-report.md, «Оси»). Это отклонение от стандарта, а не альтернативная норма",
+    "deviation": "причина расхождения ART-001 (+X, статичная стрелка) и ART004/T4 (+Y, скелетный меш) не установлена; разобрать на UE-этапе. Blender-сторона (лицо -Y, FBX Forward -Y / Up Z) и скелет не меняются; способ приведения к +X (опция импорта или поворот компонента) — проверить на UE-этапе"
+  },
+  "export_fbx": {
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "bake_anim": true,
+    "bake_anim_use_nla_strips": false,
+    "bake_anim_use_all_actions": false,
+    "bake_anim_force_startend_keying": true,
+    "mesh_smooth_type": "FACE",
+    "one_fbx_per_clip_with_mesh_node": true,
+    "post_export_patch": {
+      "UnitScaleFactor": 1.0,
+      "how": "patch_fbx_units() в blender/ASSET-MEDUSA-001/build_segmented_medusa.py после каждого export_fbx (SK и клипы); профиль T4: data_scale 100, unit_scale_factor_patched 1.0",
+      "status": "измерено (ART004, T4)"
+    }
+  },
+  "ue_import": {
+    "importer": "legacy FBX (Interchange.FeatureFlags.Import.FBX=False)",
+    "import_uniform_scale": 1.0,
+    "import_uniform_scale_status": "измерено для текущего профиля экспорта ART004/T4 (FBX_SCALE_UNITS + UnitScaleFactor=1.0)",
+    "import_uniform_scale_evidence": "tools/art/import_medusa_candidate.py: skeletal_mesh_import_data и static_mesh_import_data.import_uniform_scale = 1.0 (import_skeletal, import_base); для клипов (import_clip) масштаб не задаётся — значение по умолчанию. Результат: верх SK 55,0 uu (blender/ASSET-MEDUSA-001/ue-import-result.json height_55uu), root_delta_uu = 0 у 4 клипов (ue-animation-report.json); T4: «Коэффициент round-trip 1,0»",
+    "import_uniform_scale_conflict": "память S05 (ue-pipeline-traps п.3): FBX_SCALE_UNITS + import_uniform_scale=100 — другой профиль (без патча UnitScaleFactor). Конфликтует с измеренным ART004/T4; не применять, проверить на UE-этапе. Ручной Scale при импорте — дефект (04 §1)",
+    "animation_import_options_verified": "только то, что задаёт import_medusa_candidate.py import_clip; animation_length и прочие опции не проверялись",
+    "clip_import": {
+      "status": "предложено (v2); реализация — import_clips.py и CLI ue-import (волна 4, W4-B), проверка — rig_rules.ue_clip_import_problems по измеренным свойствам AnimSequence",
+      "factory": "FbxFactory",
+      "factory_note": "явная task.factory = unreal.FbxFactory() с FbxImportUI (legacy FBX), без глобального переключения Interchange.FeatureFlags.Import.FBX в живом редакторе",
+      "by_root_policy": {
+        "in_place": {"force_root_lock": true, "enable_root_motion": false},
+        "root_motion": {"force_root_lock": false, "enable_root_motion": true}
+      },
+      "why": "bForceRootLock (AnimSequence.h:328) страхует in-place клип: случайный ключ на кости 0 не сдвинет фигуру с клетки и её ClickCapsule. Root motion включается только для отдельного клипа по решению (флаг клипа + ConsumeRootMotion в акторе)",
+      "import_uniform_scale": "для клипов не задавать (значение по умолчанию), как import_clip в import_medusa_candidate.py"
+    },
+    "sockets_v2": [
+      {"name": "Weapon", "bone_by_character": {"Medusa": "weapon_L", "Arthur": "weapon_R", "Merlin": "weapon_R", "Harpy": "профиль (точка удара когтей на hand_L/hand_R)", "Achilles": "weapon_R", "Angel": "weapon_R", "AncientLeshen": "профиль (точка удара на hand_L/hand_R)", "Beowulf": "weapon_R", "Patroclus": "weapon_R", "BruceLee": "профиль (точка удара на hand_R)", "SherlockHolmes": "weapon_R", "Watson": "weapon_R", "Sinbad": "weapon_R", "ThePorter": "weapon_R", "MuhammadAli": "профиль (точка удара на hand_R)", "Loki": "weapon_R"}, "offset": [0, 0, 0], "note": "сокет на меше (USkeletalMesh::AddSocket, bAddToSkeleton=false), общий скелет ему не мешает"},
+      {"name": "Head", "bone": "head", "offset": "по правилу socket_offset_rule или профилю героя", "note": "без изменений против v1"}
+    ],
+    "skeleton_asset": "общий Skeleton на персонажа; общий на гуманоидов — не доказано (бриф §9 п.3). v2 снимает два препятствия (кость 0 и родитель оружия), решение об общем скелете / CompatibleSkeletons — после первого принятого клипа, по прототипу",
+    "sockets": [
+      {"name": "Weapon", "bone": "weapon", "offset": [0, 0, 0], "note": "ART004 кандидат; в S05 сокет стоял на hand_L (0,2,0)"},
+      {"name": "Head", "bone": "head", "offset": [0, 0, 4], "note": "ART004 кандидат; в S05 (0,0,8)"}
+    ],
+    "socket_offset_rule": {"status": "предложено", "rule": "offset in UE bone space = (x, -y, z) of the offset in the Blender bone space (uu)", "why": "UM_FBX_v1: no bone axis correction (primary Y, secondary X), rest pose rotated rigidly by the export (EditBone.transform roll=True); the UE FBX import mirrors Y of every local transform", "consistent_with": "live Medusa: UE (0, 0, 4) on the vertical head bone lands 4 uu in front", "not_measured": "the sign along the bone (y); verify with a live get_socket_location against target_ue_component_uu", "producer": "tools/tripo-pipeline 0.5.0 build: build-report sockets[].offset_ue_bone_local_uu_predicted; ue-import uses it when the profile socket has location_uu null", "head_predictions_t33": {"ASSET-KING-ARTHUR-001": {"bone": "head", "offset_blender_bone_local_uu": [-0.151, 4.127, 0.048], "offset_ue_bone_local_uu_predicted": [-0.151, -4.127, 0.048], "target_ue_component_uu": [-0.169, 0.151, 49.921], "source": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260928-cli-um-fbx-v1/reports/build-report.json"}, "ASSET-MERLIN-001": {"bone": "head", "offset_blender_bone_local_uu": [0.019, 2.026, 0.255], "offset_ue_bone_local_uu_predicted": [0.019, -2.026, 0.255], "target_ue_component_uu": [0.195, -0.019, 37.893], "source": "art/pipeline-candidates/ASSET-MERLIN-001/20260928-cli-um-fbx-v1/reports/build-report.json"}, "ASSET-HARPY-001": {"bone": "head", "offset_blender_bone_local_uu": [-0.406, 4.028, 2.226], "offset_ue_bone_local_uu_predicted": [-0.406, -4.028, 2.226], "target_ue_component_uu": [5.232, 0.485, 33.063], "source": "art/pipeline-candidates/ASSET-HARPY-001/20260928-cli-um-fbx-v1/reports/build-report.json"}}},
+    "socket_proposals": [
+      {"name": "Head", "bone": "head", "status": "предложено",
+       "source": "T1.2 этапа 3, 2026-09-28: docs/game-design/evidence/ART-004/head-tilt-v31-self-acceptance-2026-09-28.md, head-tilt-v31-probe-2026-09-28/blender-measurements.json#head_socket",
+       "applies_to": "blender/ASSET-MEDUSA-001/variants/head-tilt-v31-a/SK_Medusa_HeadTilt_v31a.fbx: наклон головы -16 deg записан в геометрию полем (опора (0; 0; 38,5) uu, smoothstep 38,5 -> 42 uu); поза покоя кости head и черновые клипы не меняются",
+       "offset_blender_bone_local_uu": [0, 1.103, 3.845],
+       "target_ue_component_uu": [0, 3.845, 39.603],
+       "target_frame": "игровой кадр v2/v3 (лицо +Y в UE); для двойника UM_FBX_v1 (лицо +X) цель (3,845; 0; 39,603)",
+       "offset_ue_bone_local": "не измерено: подобрать и проверить в T4.1 (MCP get_socket_location Head должен дать target_ue_component_uu с точностью 0,05 uu); сейчас (0, 0, 4) в UE даёт (0; 4; 38,5)",
+       "rule": "сокет следует за головой как при жёстком повороте на полный угол поля: расстояние до центра черт лица 7,639 uu, как у v2; без правки сокет остаётся в (0; 4; 38,5) и отстоит от центра черт на 8,565 uu",
+       "per_variant_offset_blender_bone_local_uu": {"v31a": [0, 1.103, 3.845], "v31b": [0, 0.954, 4.006], "v31c": [0, 0.984, 4.002]},
+       "alternative_not_taken": "перенести наклон в позу покоя кости head (у каждого персонажа свой Skeleton, RIG-CONTRACT §8): меняет bind и требует перепроверки клипов; выбор «кость или сокет» — вопрос 9 этапа 3 к пользователю"}
+    ]
+  },
+  "clips": {
+    "fps": 24,
+    "fps_note": "измерено S05/ART004; в брифе FPS — PROPOSAL (AD-OPEN-46)",
+    "duration_tolerance_s": 0.05,
+    "min_visible_pose_change_of_height": 0.02,
+    "visible_pose_change_mode": "warn",
+    "visible_pose_change_note": "порог 2 % роста — предложение, не откалиброван; ниже порога validate_clip.py даёт WARN до калибровки по визуальному просмотру (K2/K3) или порогов по типу клипа (Idle — лёгкое дыхание)",
+    "loop_seam_tolerance_of_height": 0.005
+  },
+  "retarget_maps": {
+    "tripo_ue5_mannequin_to_um17": {
+      "status": "составлено по именам; на Medusa не проверено — авториг Tripo дал неверный скелет",
+      "root": "root", "pelvis": "hips", "spine_03": "spine", "head": "head",
+      "upperarm_l": "arm_upper.L", "lowerarm_l": "arm_lower.L", "hand_l": "hand.L",
+      "upperarm_r": "arm_upper.R", "lowerarm_r": "arm_lower.R", "hand_r": "hand.R",
+      "thigh_l": "leg_upper.L", "calf_l": "leg_lower.L", "foot_l": "foot.L",
+      "thigh_r": "leg_upper.R", "calf_r": "leg_lower.R", "foot_r": "foot.R",
+      "collapse_to_parent": ["spine_01", "spine_02", "neck_01", "clavicle_l", "clavicle_r", "*_twist_*", "ball_l", "ball_r", "fingers"]
+    },
+    "mixamo_to_um17": {
+      "status": "предложено, не проверено",
+      "mixamorig:Hips": "hips", "mixamorig:Spine2": "spine", "mixamorig:Head": "head",
+      "mixamorig:LeftArm": "arm_upper.L", "mixamorig:LeftForeArm": "arm_lower.L", "mixamorig:LeftHand": "hand.L",
+      "mixamorig:RightArm": "arm_upper.R", "mixamorig:RightForeArm": "arm_lower.R", "mixamorig:RightHand": "hand.R",
+      "mixamorig:LeftUpLeg": "leg_upper.L", "mixamorig:LeftLeg": "leg_lower.L", "mixamorig:LeftFoot": "foot.L",
+      "mixamorig:RightUpLeg": "leg_upper.R", "mixamorig:RightLeg": "leg_lower.R", "mixamorig:RightFoot": "foot.R"
+    },
+    "smpl_to_um17": {
+      "status": "предложено, не проверено",
+      "pelvis": "hips", "spine3": "spine", "head": "head", "collapse_to_parent": ["spine1", "spine2", "neck", "left_collar", "right_collar", "jaw", "hands/fingers"],
+      "left_shoulder": "arm_upper.L", "left_elbow": "arm_lower.L", "left_wrist": "hand.L",
+      "right_shoulder": "arm_upper.R", "right_elbow": "arm_lower.R", "right_wrist": "hand.R",
+      "left_hip": "leg_upper.L", "left_knee": "leg_lower.L", "left_ankle": "foot.L",
+      "right_hip": "leg_upper.R", "right_knee": "leg_lower.R", "right_ankle": "foot.R",
+      "note": "SMPL: сторона left = левая сторона персонажа; y-up; 30 fps у большинства экспортов; root translation из pelvis переносить в объект арматуры или обнулять (in_place)"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+      "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+      "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+      "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-yennenga-archer-codex-r2",
+    "files": [
+      "sheet-yennenga-archer.png",
+      "yennenga-archer-front.png",
+      "yennenga-archer-side.png",
+      "yennenga-archer-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+    "art/imagegen/concept-yennenga-archer-codex-r2/generation-records.json",
+    "art/imagegen/concept-yennenga-archer-codex-r2/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+      "note": "checks-report.json#summary: 36 PASS, 1 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На yennenga-archer-front.png и yennenga-archer-back.png видны просветы у обеих рук, контур лука, тетива и опора обеих сандалий. На yennenga-archer-side.png верхнее плечо лука частично перекрывает повязку, тетива проходит по проекции корпуса, а пустая правая кисть видна у края туники. Такое перекрытие есть в левом орто черновика. Поза естественная, лук и профиль лица читаются.",
+      "frames": [
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На sheet-yennenga-archer.png совпадают стойка, пропорции, стороны лука и колчана, асимметрия накидки и привязка к подставке. yennenga-archer-side.png соответствует левому орто, yennenga-archer-back.png показывает строгий задний ракурс. Мелкие складки и рисунок нижней каймы расходятся в отдельных местах. Верхний отступ сзади 3,936% при цели 4,0%, единственный WARN в checks-report.json.",
+      "frames": [
+        "sheet-yennenga-archer.png",
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png",
+        "checks-report.json"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "Кудри, швы, намотка рукояти и рельеф геометрической каймы дают детализацию коллекционной миниатюры на yennenga-archer-front.png, yennenga-archer-side.png и yennenga-archer-back.png. По сравнению с эталоном Медузы отдельные зоны проще по глубине и чёткости проработки, особенно оперение и верхний обод колчана на заднем виде.",
+      "frames": [
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро со свотчем #B7B6B3 на sheet-yennenga-archer.png согласуется с полутонами всех трёх видов. Лук вертикально в собственной левой руке, колчан на правом бедре, правая кисть пуста. Короткая повязка, геометрическая накидка и обе сандалии на подставке присутствуют там, где их открывает ракурс.",
+      "frames": [
+        "sheet-yennenga-archer.png",
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "yennenga-archer-side.png",
+      "note": "В строгом левом профиле лук частично перекрывает повязку, а дальняя пустая кисть видна лишь по краю туники."
+    },
+    {
+      "item": "C",
+      "frame": "yennenga-archer-back.png",
+      "note": "Верхний отступ 3,936% при цели 4,0%. Мелкие отличия складок и орнамента нижней каймы видны при сравнении с боковым видом."
+    },
+    {
+      "item": "Q",
+      "frame": "yennenga-archer-back.png",
+      "note": "Рельеф оперения и кромка колчана проработаны проще, чем соответствующая оснастка эталона."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/yennenga_sheet_b"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md)"
+}

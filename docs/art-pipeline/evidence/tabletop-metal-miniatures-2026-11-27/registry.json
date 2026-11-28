@@ -3990,9 +3990,15 @@
         "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/design/yennenga-archer-front.png",
         "art/imagegen/concept-yennenga-archer-codex/design/yennenga-archer-front.png",
         "art/imagegen/concept-yennenga-archer-codex/yennenga-archer-side.png",
-        "art/imagegen/concept-yennenga-archer-codex/yennenga-archer-back.png"
+        "art/imagegen/concept-yennenga-archer-codex/yennenga-archer-back.png",
+        "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+        "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+        "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+        "art/imagegen/concept-yennenga-archer-codex-r2/sheet-yennenga-archer.png"
       ],
-      "source_meshes": [],
+      "source_meshes": [
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb"
+      ],
       "reports": [
         "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/generation-records.json",
         "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/verification.json",
@@ -4017,14 +4023,27 @@
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/reports/archer-draft-geometry.json",
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261127-draft-tripo/reports/bowstring-forearm-sections.png",
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/reports/repair-readback.json",
-        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho-framing.json"
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/orthos/ortho-framing.json",
+        "art/imagegen/concept-yennenga-archer-codex-r2/verification.json",
+        "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+        "art/imagegen/concept-yennenga-archer-codex-r2/generation-records.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/reports/draft-lineage.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/source-specs/tripo-4afc71d0-h2.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/parts-readback.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/orthos/ortho-framing.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/README.md",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/reports/bowstring-proof.json",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/reports/structure-check.json"
       ],
       "historical_tripo_jobs": [],
-      "tripo_job_id": null,
+      "tripo_job_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
       "Marmoreal": null,
       "Sarpedon": null,
       "figure_id": "Yennenga/sidekick/yennenga-archer",
-      "current_stage": "1b bowstring repair verified in the exported draft. Stage 1c inputs are frozen for front, left and back from that draft. All three Gemini views and sheet review are pending.",
+      "current_stage": "H3.1 production geometry is exported. The corrected H2 candidate has verified static bowstring clearance and keeps both feet and bow attachments. Retopology, rigging and board readback remain pending.",
       "front_approval_score": 8.1,
       "visual_card_id": "AN-170",
       "source_only_tripo_job_id": "30ac6aaf-6e79-412a-b674-741944b22245",
@@ -4034,7 +4053,18 @@
       "tripo_draft_cost_studio_credits": 30,
       "draft_repair_report": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-draft-bowstring-repair/reports/repair-readback.json",
       "draft_repair_1c_inputs": "art/imagegen/concept-yennenga-archer-codex/prompts/bowstring-repair-1c/inputs.json",
-      "note": "One original sculpt for the two matching DB Archers. Added to the Art Hub registry at stage 0 under AN-170."
+      "note": "One original sculpt for the two matching DB Archers. Added to the Art Hub registry at stage 0 under AN-170.",
+      "acceptance_score": 8.1,
+      "tripo_production_request": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+      "tripo_production_path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb",
+      "tripo_production_sha256": "c3d70e619ad939d88b3fc98df657460d6611fb4956f847c6b72b4e059f25fabc",
+      "tripo_production_cost_studio_credits": 60,
+      "h2_bowstring_correction": {
+        "mesh": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/work/yennenga-archer-h2-bowstring-proof.glb",
+        "sha256": "73b127d095ef8f0e5da9b7eb51e4575d6d86ad673d76c762cfb25ff1c06cd738",
+        "report": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bowstring-clearance/reports/bowstring-proof.json",
+        "stage": "H2 candidate, static neutral only"
+      }
     },
     {
       "hero": "Oda Nobunaga",

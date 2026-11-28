@@ -1,0 +1,3023 @@
+{
+  "schema": "unmatched.rig-v3-archived-readback/1",
+  "normalized": {
+    "schema": "unmatched.tabletop-creature-export-probe/1",
+    "productionEligible": false,
+    "blender": "5.2.2 LTS",
+    "profile": "UM_FBX_v1",
+    "cellRadiusUU": 42.0,
+    "footprintRadiusUU": 33.6,
+    "cases": [
+      {
+        "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+        "character": "TheJackalope",
+        "source": {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/SK_TheJackalope_1bRigProbe.fbx",
+          "sha256": "8b7f0a301beb4cbb2ff01261190dcf50b264297ca8f74b43ef3319dc52f6add9"
+        },
+        "output": {
+          "file": "SK_TheJackalope_DraftExportProbe.fbx",
+          "sha256": "e587c7683171f00007730eaa3412bb8d185f76144b2ea55ccd94d8c1aeb4d5f2"
+        },
+        "sourceRadius": 37.324002361911056,
+        "rootLoweredUU": 8.41755575610563,
+        "sourceCoordinateToCentimetres": 0.900198206885969,
+        "readback": {
+          "meshes": [
+            [
+              29776,
+              52295
+            ],
+            [
+              194599,
+              366998
+            ]
+          ],
+          "unweighted": 0,
+          "maximumInfluences": 4,
+          "weightError": 4.563480615615845e-08,
+          "radiusUU": 33.59899744330835,
+          "heightUU": 94.35960300746186,
+          "extentErrorUU": 1.7786237975769836e-06,
+          "rootErrorUU": 1.4265713017677495e-10
+        }
+      },
+      {
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "character": "Kakodaemon",
+        "source": {
+          "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+          "sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45"
+        },
+        "output": {
+          "file": "SK_Kakodaemon_DraftExportProbe.fbx",
+          "sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab"
+        },
+        "sourceRadius": 0.3573211001408384,
+        "rootLoweredUU": -8.984029188220345e-06,
+        "sourceCoordinateToCentimetres": 94.03027133510149,
+        "readback": {
+          "meshes": [
+            [
+              944665,
+              1889326
+            ]
+          ],
+          "unweighted": 0,
+          "maximumInfluences": 4,
+          "weightError": 0.0,
+          "radiusUU": 33.59903633932077,
+          "heightUU": 94.03025619143146,
+          "extentErrorUU": 0.00044378043542660873,
+          "rootErrorUU": 8.881784084814881e-16
+        }
+      }
+    ]
+  },
+  "validationReports": {
+    "TheJackalope": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "normalized/SK_TheJackalope_DraftExportProbe.fbx",
+        "clip_bytes": 11521756,
+        "clip_sha256": "e587c7683171f00007730eaa3412bb8d185f76144b2ea55ccd94d8c1aeb4d5f2",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "quadruped-draft-overlay-2026-11-28",
+        "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1",
+        "character": "TheJackalope",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Quadruped"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_TABLETOP_QUADRUPED_18_DRAFT_v1"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Quadruped"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": -0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 18,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Kakodaemon": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "normalized/SK_Kakodaemon_DraftExportProbe.fbx",
+        "clip_bytes": 44273036,
+        "clip_sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "anchored-spirit-v1-2026-11-28",
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "character": "Kakodaemon",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_ANCHORED_SPIRIT_10_v1"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 9.683,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 9.683
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 10,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Medusa": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+        "clip_bytes": 2189324,
+        "clip_sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Medusa",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.L"
+            ],
+            "legacy_present": [],
+            "character": "Medusa",
+            "expected": "weapon.L"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -0.358,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -0.358
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+        "clip_bytes": 2189324,
+        "clip_sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Medusa",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.L"
+            ],
+            "legacy_present": [],
+            "character": "Medusa",
+            "expected": "weapon.L"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -0.358,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -0.358
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Arthur": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+        "clip_bytes": 2076876,
+        "clip_sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Arthur",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.R"
+            ],
+            "legacy_present": [],
+            "character": "Arthur",
+            "expected": "weapon.R"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -2.132,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -2.132
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+        "clip_bytes": 2076876,
+        "clip_sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Arthur",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.R"
+            ],
+            "legacy_present": [],
+            "character": "Arthur",
+            "expected": "weapon.R"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -2.132,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -2.132
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Merlin": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2-lookdev/export/SK_Merlin_H2LD.fbx",
+        "clip_bytes": 1757132,
+        "clip_sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Merlin",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.R"
+            ],
+            "legacy_present": [],
+            "character": "Merlin",
+            "expected": "weapon.R"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -7.441,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -7.441
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-MERLIN-001/20260929-h2-lookdev/export/SK_Merlin_H2LD.fbx",
+        "clip_bytes": 1757132,
+        "clip_sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Merlin",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.R"
+            ],
+            "legacy_present": [],
+            "character": "Merlin",
+            "expected": "weapon.R"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -7.441,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -7.441
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 17,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Harpy": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h3-lookdev/export/SK_Harpy_H3LD.fbx",
+        "clip_bytes": 2067948,
+        "clip_sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Harpy",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [],
+            "legacy_present": [],
+            "character": "Harpy",
+            "expected": null
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.123,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.123
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 16,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h3-lookdev/export/SK_Harpy_H3LD.fbx",
+        "clip_bytes": 2067948,
+        "clip_sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Harpy",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [],
+            "legacy_present": [],
+            "character": "Harpy",
+            "expected": null
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.123,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.123
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 16,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "TheGenie": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+        "clip_bytes": 1290780,
+        "clip_sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "anchored-spirit-v1-2026-11-28",
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "character": "TheGenie",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_ANCHORED_SPIRIT_10_v1"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -0.924,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -0.924
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 10,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "art/pipeline-candidates/ASSET-THE-GENIE-001/20261128-cast-rig-probe/SK_TheGenie_TabletopMetalRigProbe.fbx",
+        "clip_bytes": 1290780,
+        "clip_sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "anchored-spirit-v1-2026-11-28",
+        "skeleton": "UM_ANCHORED_SPIRIT_10_v1",
+        "character": "TheGenie",
+        "kind": "skeletal-mesh",
+        "clip_role": null,
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_ANCHORED_SPIRIT_10_v1"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "Armature"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": -0.924,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -0.924
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          }
+        ],
+        "bones": {},
+        "bone_count": 10,
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Medusa-v2-Lunge": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "docs/art-pipeline/animation-library/fixtures/rig-contract-v2/AM_RigV2_LungeAttack_weaponL.fbx",
+        "clip_bytes": 1249068,
+        "clip_sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Medusa",
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.L"
+            ],
+            "legacy_present": [],
+            "character": "Medusa",
+            "expected": "weapon.L"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.5833,
+            "expected": 0.5833,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.11621,
+            "peak_mean_joint_shift_of_height": 0.03243,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 13,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 3.0,
+        "frame_end": 17.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "docs/art-pipeline/animation-library/fixtures/rig-contract-v2/AM_RigV2_LungeAttack_weaponL.fbx",
+        "clip_bytes": 1249068,
+        "clip_sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": "Medusa",
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "pass",
+            "present": [
+              "weapon.L"
+            ],
+            "legacy_present": [],
+            "character": "Medusa",
+            "expected": "weapon.L"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "pass",
+            "facing_yaw_deg": 0.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "pass",
+            "root_x_axis_yaw_deg": 90.0,
+            "expected": 90,
+            "delta_deg": 0.0
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_UM_Humanoid|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.5833,
+            "expected": 0.5833,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.11621,
+            "peak_mean_joint_shift_of_height": 0.03243,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 13,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 3.0,
+        "frame_end": 17.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": []
+      }
+    },
+    "Medusa-legacy-Lunge": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "clip_bytes": 1251100,
+        "clip_sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v1",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "warn",
+            "skeleton": "UM_HUMANOID_17_v1",
+            "grandfathered": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+            "note": "старый тестовый файл, допущен по sha256; новые клипы — только UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "warn",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: warn"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "info",
+            "note": "в скелете нет ref_pose (контракт v1)"
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.5833,
+            "expected": 0.5833,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.10859,
+            "peak_mean_joint_shift_of_height": 0.01962,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 8,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 16.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ]
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "clip_bytes": 1251100,
+        "clip_sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v1",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "warn",
+            "skeleton": "UM_HUMANOID_17_v1",
+            "grandfathered": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+            "note": "старый тестовый файл, допущен по sha256; новые клипы — только UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "warn",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: warn"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "info",
+            "note": "в скелете нет ref_pose (контракт v1)"
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.5833,
+            "expected": 0.5833,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.10859,
+            "peak_mean_joint_shift_of_height": 0.01962,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 8,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 16.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ]
+      }
+    },
+    "Medusa-legacy-DeathSettle": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx",
+        "clip_bytes": 1250780,
+        "clip_sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v1",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "terminal",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "warn",
+            "skeleton": "UM_HUMANOID_17_v1",
+            "grandfathered": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx",
+            "note": "старый тестовый файл, допущен по sha256; новые клипы — только UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "warn",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: warn"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "info",
+            "note": "в скелете нет ref_pose (контракт v1)"
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.875,
+            "expected": 0.875,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 2,
+            "top": [
+              [
+                "spine",
+                48.0
+              ],
+              [
+                "head",
+                25.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "terminal",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.51203,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.51203,
+            "peak_mean_joint_shift_of_height": 0.07503,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 23,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.07503
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 48.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 25.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 23.0,
+        "frames": 22,
+        "duration_s": 0.875,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ]
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx",
+        "clip_bytes": 1250780,
+        "clip_sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v1",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "terminal",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "warn",
+            "skeleton": "UM_HUMANOID_17_v1",
+            "grandfathered": "blender/ASSET-MEDUSA-001/export/AM_Medusa_DeathSettle.fbx",
+            "note": "старый тестовый файл, допущен по sha256; новые клипы — только UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "warn",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: warn"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "pass",
+            "missing": [],
+            "extra": [],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "info",
+            "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "info",
+            "note": "в скелете нет ref_pose (контракт v1)"
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "pass",
+            "value": 0.875,
+            "expected": 0.875,
+            "tol": 0.05
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 2,
+            "top": [
+              [
+                "spine",
+                48.0
+              ],
+              [
+                "head",
+                25.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "terminal",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.51203,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.51203,
+            "peak_mean_joint_shift_of_height": 0.07503,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 23,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.07503
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 48.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 25.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 23.0,
+        "frames": 22,
+        "duration_s": 0.875,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "pass",
+        "fails": [],
+        "warnings": [
+          "skeleton_version",
+          "armature_object_name"
+        ]
+      }
+    },
+    "Medusa-legacy-Lunge-as-new-v2": {
+      "overlay": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "clip_bytes": 1251100,
+        "clip_sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json",
+        "contract_revision": "scratch-release-regression-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "fail",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: fail"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "warn",
+            "missing": [],
+            "extra": [
+              "weapon"
+            ],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "fail",
+            "present": [],
+            "legacy_present": [
+              "weapon"
+            ],
+            "problems": [
+              "старое имя кости оружия ['weapon']: в v2 только weapon.L/weapon.R"
+            ]
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "fail",
+            "facing_yaw_deg": -90.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -90.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "warn",
+            "root_x_axis_yaw_deg": 0.0,
+            "expected": 90,
+            "delta_deg": -90.0
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "info",
+            "value": 0.5833,
+            "note": "ожидание не задано"
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.10859,
+            "peak_mean_joint_shift_of_height": 0.01962,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 8,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 16.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "fail",
+        "fails": [
+          "armature_object_name",
+          "weapon_side",
+          "ref_pose_facing"
+        ],
+        "warnings": [
+          "skeleton_contract",
+          "ref_pose_root_axis"
+        ]
+      },
+      "current": {
+        "schema": "unmatched.clip-validation/2",
+        "clip": "blender/ASSET-MEDUSA-001/export/AM_Medusa_LungeAttack.fbx",
+        "clip_bytes": 1251100,
+        "clip_sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+        "contract": "docs/art-pipeline/rig/tabletop-creature-contract-r3-review/baseline-rig-contract.json",
+        "contract_revision": "v2-2026-11-28",
+        "skeleton": "UM_HUMANOID_17_v2",
+        "character": null,
+        "kind": "clip",
+        "clip_role": "oneshot",
+        "blender": "5.2.2 LTS",
+        "checks": [
+          {
+            "check": "import",
+            "status": "pass"
+          },
+          {
+            "check": "single_armature",
+            "status": "pass",
+            "value": "SKEL_Medusa"
+          },
+          {
+            "check": "skeleton_version",
+            "status": "pass",
+            "skeleton": "UM_HUMANOID_17_v2"
+          },
+          {
+            "check": "armature_object_name",
+            "status": "fail",
+            "value": "SKEL_Medusa",
+            "expected": "SKEL_UM_Humanoid",
+            "note": "старое имя (кость 0 не совпадёт с общим скелетом); политика контракта: fail"
+          },
+          {
+            "check": "skeleton_contract",
+            "status": "warn",
+            "missing": [],
+            "extra": [
+              "weapon"
+            ],
+            "parent_mismatch": []
+          },
+          {
+            "check": "weapon_side",
+            "status": "fail",
+            "present": [],
+            "legacy_present": [
+              "weapon"
+            ],
+            "problems": [
+              "старое имя кости оружия ['weapon']: в v2 только weapon.L/weapon.R"
+            ]
+          },
+          {
+            "check": "ref_pose_facing",
+            "status": "fail",
+            "facing_yaw_deg": -90.0,
+            "expected": 0.0,
+            "tol_deg": 10.0,
+            "delta_deg": -90.0
+          },
+          {
+            "check": "ref_pose_root_axis",
+            "status": "warn",
+            "root_x_axis_yaw_deg": 0.0,
+            "expected": 90,
+            "delta_deg": -90.0
+          },
+          {
+            "check": "action",
+            "status": "pass",
+            "value": "SKEL_Medusa|Scene",
+            "actions_in_file": 1
+          },
+          {
+            "check": "fps",
+            "status": "pass",
+            "value": 24.0,
+            "expected": 24.0
+          },
+          {
+            "check": "duration",
+            "status": "info",
+            "value": 0.5833,
+            "note": "ожидание не задано"
+          },
+          {
+            "check": "bone_length_plausible",
+            "status": "pass",
+            "max_bone_length_of_height": 0.3516,
+            "max": 1.0
+          },
+          {
+            "check": "bones_move",
+            "status": "pass",
+            "moving_bones": 3,
+            "top": [
+              [
+                "arm_upper.R",
+                35.0
+              ],
+              [
+                "arm_upper.L",
+                16.989
+              ],
+              [
+                "spine",
+                12.0
+              ]
+            ]
+          },
+          {
+            "check": "bone_scale_unit",
+            "status": "pass",
+            "max_deviation": 0.0
+          },
+          {
+            "check": "clip_boundary_rest",
+            "status": "pass",
+            "role": "oneshot",
+            "first_vs_rest_of_height": 0.0,
+            "last_vs_rest_of_height": 0.0,
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "root_in_place",
+            "status": "pass",
+            "object": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "root_bone": {
+              "end_delta": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_delta_of_height": 0.0,
+              "max_excursion_of_height": 0.0
+            },
+            "tol_of_height": 0.005
+          },
+          {
+            "check": "visible_pose_change",
+            "status": "pass",
+            "peak_max_joint_shift_of_height": 0.10859,
+            "peak_mean_joint_shift_of_height": 0.01962,
+            "min": 0.02,
+            "mode": "warn",
+            "peak_frame": 8,
+            "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+          },
+          {
+            "check": "loop_seam",
+            "status": "info",
+            "first_last_shift_of_height": 0.0
+          }
+        ],
+        "bones": {
+          "root": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hips": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "spine": {
+            "max_rot_deg": 12.0,
+            "max_loc": 0.0
+          },
+          "head": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.L": {
+            "max_rot_deg": 16.989,
+            "max_loc": 0.0
+          },
+          "arm_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "weapon": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "arm_upper.R": {
+            "max_rot_deg": 35.0,
+            "max_loc": 0.0
+          },
+          "arm_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "hand.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.L": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_upper.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "leg_lower.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          },
+          "foot.R": {
+            "max_rot_deg": 0.0,
+            "max_loc": 0.0
+          }
+        },
+        "bone_count": 17,
+        "fps": 24.0,
+        "frame_start": 2.0,
+        "frame_end": 16.0,
+        "frames": 15,
+        "duration_s": 0.5833,
+        "reference_meshes": [
+          "SK_Medusa_Body",
+          "SK_Medusa_Bow"
+        ],
+        "reference_height": 0.51193,
+        "reference_height_source": "skinned_mesh_bbox",
+        "root_object": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "root_bone": {
+          "end_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_delta_of_height": 0.0,
+          "max_excursion_of_height": 0.0
+        },
+        "result": "fail",
+        "fails": [
+          "armature_object_name",
+          "weapon_side",
+          "ref_pose_facing"
+        ],
+        "warnings": [
+          "skeleton_contract",
+          "ref_pose_root_axis"
+        ]
+      }
+    }
+  }
+}

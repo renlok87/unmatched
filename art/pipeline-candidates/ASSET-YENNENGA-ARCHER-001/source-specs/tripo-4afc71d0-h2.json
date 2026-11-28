@@ -1,0 +1,123 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-4afc71d0-h2",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "service": "tripo-studio",
+  "task_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/segmentation/4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+  "date": "2026-11-28",
+  "iteration": "Stage 2 H2 from the accepted three-view silver tabletop sculpture",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null,
+    "note": "Studio UI label"
+  },
+  "generation": {
+    "mode": "multi-view",
+    "views": {
+      "front": {
+        "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+        "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+      },
+      "left": {
+        "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+        "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+      },
+      "right": null,
+      "back": {
+        "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+        "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+      }
+    },
+    "input_manifest": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+    "concept_prompts": "art/imagegen/concept-yennenga-archer-codex-r2/prompts/concept-prompts.json",
+    "slot_note": "FRONT=front, LEFT=side, BACK=back; RIGHT is empty.",
+    "settings": {
+      "model": "H3.1 – Refined & Reliable",
+      "mode": "HD Model / Multi-view",
+      "slots": {
+        "FRONT": {
+          "bytes": 1650251,
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+          "pixels": [
+            1086,
+            1448
+          ],
+          "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+        },
+        "LEFT": {
+          "bytes": 1457881,
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+          "pixels": [
+            1086,
+            1448
+          ],
+          "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+        },
+        "RIGHT": null,
+        "BACK": {
+          "bytes": 1649039,
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+          "pixels": [
+            1086,
+            1448
+          ],
+          "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+        }
+      },
+      "privacy": "Private",
+      "generate_in_parts": true,
+      "part_detail": "Balanced",
+      "ultra_mesh_quality": true,
+      "polycount": 2000000,
+      "topology": "Triangle",
+      "texture": false,
+      "8k_texture": false
+    }
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model multi-view H3.1, Balanced parts, Ultra triangle 2M",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+      "credits": {
+        "unit": "studio-credits",
+        "quoted": 60,
+        "observed_debit": 60,
+        "balance_before": 19260,
+        "balance_after": 19200
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "h2-parts-glb",
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb",
+      "expected_sha256": "c3d70e619ad939d88b3fc98df657460d6611fb4956f847c6b72b4e059f25fabc",
+      "expected_bytes": 45187704,
+      "produced_by": "generate",
+      "origin": "Raw Studio segmented geometry GLB",
+      "in_git": false
+    }
+  ],
+  "expectations": {
+    "h2-parts-glb": {
+      "glb_mesh_count": 14,
+      "glb_triangles": 1877384,
+      "glb_materials": 1,
+      "glb_images": 0,
+      "glb_skins": 0,
+      "armatures": 0
+    }
+  },
+  "git_policy": "The raw Studio GLB is stored locally and pinned by byte count and SHA-256.",
+  "evidence": [
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/parts-readback.json",
+    "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/orthos/ortho-framing.json"
+  ]
+}

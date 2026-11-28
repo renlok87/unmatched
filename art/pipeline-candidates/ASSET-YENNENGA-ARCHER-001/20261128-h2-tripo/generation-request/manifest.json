@@ -1,0 +1,302 @@
+{
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "claims": {
+    "art_accepted": false,
+    "budgets_declared": false,
+    "game_ready": false,
+    "note": "technical pipeline evidence only"
+  },
+  "config": {
+    "export_basename": "ASSET-YENNENGA-ARCHER-001_tabletop-metal",
+    "primary_role": "production-glb",
+    "primary_source": "tripo-pending",
+    "triangle_loss_tolerance": 0.001
+  },
+  "created_at": "2026-11-28T02:31:34+00:00",
+  "exports": [],
+  "generation_requests": [
+    {
+      "dry_run": true,
+      "path": "generation-requests/782fb2c160c2e36b.json",
+      "request_key": "782fb2c160c2e36b51128b5cb17b2bdbd4e292cc0394269999d2bb34af14b5e6",
+      "sha256": "db607118a705ce50373fe28a40c72683976b22bc54d970a5dea996adafced181",
+      "submitted": false
+    }
+  ],
+  "network": {
+    "paid_tasks_created": 0,
+    "policy": "no network code; Tripo results are registered from existing local files",
+    "tripo_calls": 0
+  },
+  "run_id": "production-preview",
+  "schema": "unmatched.tripo-pipeline.run/1",
+  "sources": {
+    "tripo-4afc71d0-h2": {
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+          "sha256": "08259f2579831b16feda3593ff942a5ded22fc73edd9b523969dde3c86049a80"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+          "sha256": "c0bf38949f6a68e0570813e9797a4050545b76713f12095acb4193a170609848"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+          "sha256": "db607118a705ce50373fe28a40c72683976b22bc54d970a5dea996adafced181"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/parts-readback.json",
+          "sha256": "0cc2e856b37cb4fdfe3d0d87958f2226e4e4c652552ce67283d04c029b381ca8"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/orthos/ortho-framing.json",
+          "sha256": "6bf7e1f686e72d5d7d173a623469adf654ba2bbaa7638a4eadc10d3f20c43a6c"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 45187704,
+          "hash_check": "matches_evidence",
+          "origin": "Raw Studio segmented geometry GLB",
+          "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb",
+          "produced_by": "generate",
+          "role": "h2-parts-glb",
+          "sha256": "c3d70e619ad939d88b3fc98df657460d6611fb4956f847c6b72b4e059f25fabc",
+          "structure": {
+            "animations": 0,
+            "format": "glb",
+            "generator": "Tripo",
+            "gltf_version": 2,
+            "images": 0,
+            "materials": 1,
+            "mesh_count": 14,
+            "meshes": [
+              {
+                "name": "meshes[0]",
+                "triangles": 538315
+              },
+              {
+                "name": "meshes[10]",
+                "triangles": 47646
+              },
+              {
+                "name": "meshes[11]",
+                "triangles": 47442
+              },
+              {
+                "name": "meshes[12]",
+                "triangles": 44734
+              },
+              {
+                "name": "meshes[13]",
+                "triangles": 7421
+              },
+              {
+                "name": "meshes[1]",
+                "triangles": 402187
+              },
+              {
+                "name": "meshes[2]",
+                "triangles": 131980
+              },
+              {
+                "name": "meshes[3]",
+                "triangles": 122081
+              },
+              {
+                "name": "meshes[4]",
+                "triangles": 59732
+              },
+              {
+                "name": "meshes[5]",
+                "triangles": 158702
+              },
+              {
+                "name": "meshes[6]",
+                "triangles": 91166
+              },
+              {
+                "name": "meshes[7]",
+                "triangles": 89577
+              },
+              {
+                "name": "meshes[8]",
+                "triangles": 67902
+              },
+              {
+                "name": "meshes[9]",
+                "triangles": 68499
+              }
+            ],
+            "primitive_modes": [
+              4
+            ],
+            "skins": 0,
+            "triangles": 1877384
+          }
+        }
+      ],
+      "generation_inputs": [
+        {
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+          "present": true,
+          "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296",
+          "view": "back"
+        },
+        {
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+          "present": true,
+          "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db",
+          "view": "front"
+        },
+        {
+          "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+          "present": true,
+          "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174",
+          "view": "left"
+        }
+      ],
+      "historical_credits_observed": {
+        "studio-credits": 60
+      },
+      "registered_at": "2026-11-28T02:35:57+00:00",
+      "registered_by": "tripo-pipeline 0.8.0",
+      "spec": {
+        "asset_id": "ASSET-YENNENGA-ARCHER-001",
+        "date": "2026-11-28",
+        "evidence": [
+          "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+          "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/evidence/acceptance-concept/20261128-sheet-r1/final.json",
+          "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+          "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/parts-readback.json",
+          "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/orthos/ortho-framing.json"
+        ],
+        "expectations": {
+          "h2-parts-glb": {
+            "armatures": 0,
+            "glb_images": 0,
+            "glb_materials": 1,
+            "glb_mesh_count": 14,
+            "glb_skins": 0,
+            "glb_triangles": 1877384
+          }
+        },
+        "files": [
+          {
+            "expected_bytes": 45187704,
+            "expected_sha256": "c3d70e619ad939d88b3fc98df657460d6611fb4956f847c6b72b4e059f25fabc",
+            "in_git": false,
+            "origin": "Raw Studio segmented geometry GLB",
+            "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb",
+            "produced_by": "generate",
+            "role": "h2-parts-glb"
+          }
+        ],
+        "generation": {
+          "concept_prompts": "art/imagegen/concept-yennenga-archer-codex-r2/prompts/concept-prompts.json",
+          "input_manifest": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/generation-request/generation-requests/782fb2c160c2e36b.json",
+          "mode": "multi-view",
+          "settings": {
+            "8k_texture": false,
+            "generate_in_parts": true,
+            "mode": "HD Model / Multi-view",
+            "model": "H3.1 – Refined & Reliable",
+            "part_detail": "Balanced",
+            "polycount": 2000000,
+            "privacy": "Private",
+            "slots": {
+              "BACK": {
+                "bytes": 1649039,
+                "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+                "pixels": [
+                  1086,
+                  1448
+                ],
+                "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+              },
+              "FRONT": {
+                "bytes": 1650251,
+                "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+                "pixels": [
+                  1086,
+                  1448
+                ],
+                "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+              },
+              "LEFT": {
+                "bytes": 1457881,
+                "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+                "pixels": [
+                  1086,
+                  1448
+                ],
+                "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+              },
+              "RIGHT": null
+            },
+            "texture": false,
+            "topology": "Triangle",
+            "ultra_mesh_quality": true
+          },
+          "slot_note": "FRONT=front, LEFT=side, BACK=back; RIGHT is empty.",
+          "views": {
+            "back": {
+              "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+              "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+            },
+            "front": {
+              "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+              "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+            },
+            "left": {
+              "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+              "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+            },
+            "right": null
+          }
+        },
+        "git_policy": "The raw Studio GLB is stored locally and pinned by byte count and SHA-256.",
+        "iteration": "Stage 2 H2 from the accepted three-view silver tabletop sculpture",
+        "model_version": {
+          "backend": null,
+          "note": "Studio UI label",
+          "ui_label": "H3.1 – Refined & Reliable"
+        },
+        "operations": [
+          {
+            "credits": {
+              "balance_after": 19200,
+              "balance_before": 19260,
+              "observed_debit": 60,
+              "quoted": 60,
+              "unit": "studio-credits"
+            },
+            "evidence": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/reports/tripo-run.json",
+            "history_time": null,
+            "mode": "HD Model multi-view H3.1, Balanced parts, Ultra triangle 2M",
+            "op": "generate"
+          }
+        ],
+        "parent_task_id": null,
+        "schema": "unmatched.tripo-pipeline.source-spec/1",
+        "service": "tripo-studio",
+        "source_id": "tripo-4afc71d0-h2",
+        "task_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
+        "task_url": "https://studio.tripo3d.ai/workspace/segmentation/4afc71d0-ab7d-4ae0-b911-7e21eaacf253"
+      },
+      "spec_sha256": "68ce47a638105fff318b9cb1625a6ee31fbc68c50c8690b9815e69d27fb57f9b"
+    }
+  },
+  "stages": {},
+  "status_legend": {
+    "art_accepted": "художественно принято — только решением арт-трека; этот инструмент его не ставит",
+    "measured": "измерено — число получено инструментом из файла",
+    "proposed": "предложено — план или норматив без проверки",
+    "technically_imported": "технически импортировано — файл прочитан/записан без ошибок, контракты проверены"
+  },
+  "tool": {
+    "name": "tripo-pipeline",
+    "version": "0.8.0"
+  }
+}

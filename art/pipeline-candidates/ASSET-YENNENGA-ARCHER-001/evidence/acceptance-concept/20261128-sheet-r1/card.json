@@ -1,0 +1,114 @@
+{
+  "schema": "unmatched.concept-acceptance/1",
+  "kind": "concept",
+  "asset_id": "ASSET-YENNENGA-ARCHER-001",
+  "cycle": "r1",
+  "date": "2026-11-28",
+  "accepted_object": [
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-front.png",
+      "sha256": "a1865cc7cbe45dac8f6b569c14f3a367f7e3cb6c5e64abfecd77fc91315a61db"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-side.png",
+      "sha256": "b35ce5171896d5f640ddbb94e46fda47e61653f61a527b9c90fd4b42e767f174"
+    },
+    {
+      "path": "art/imagegen/concept-yennenga-archer-codex-r2/yennenga-archer-back.png",
+      "sha256": "a428533079003f4afc02d78a850a8970d8fb11e7af3dae0894ca9b919374f296"
+    }
+  ],
+  "frames": {
+    "dir": "art/imagegen/concept-yennenga-archer-codex-r2",
+    "files": [
+      "sheet-yennenga-archer.png",
+      "yennenga-archer-front.png",
+      "yennenga-archer-side.png",
+      "yennenga-archer-back.png",
+      "checks-report.json"
+    ]
+  },
+  "reports": [
+    "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+    "art/imagegen/concept-yennenga-archer-codex-r2/generation-records.json",
+    "art/imagegen/concept-yennenga-archer-codex-r2/verification.json"
+  ],
+  "gates": {
+    "G-CHECKS": {
+      "status": "PASS",
+      "source": "art/imagegen/concept-yennenga-archer-codex-r2/checks-report.json",
+      "note": "checks-report.json#summary: 36 PASS, 1 WARN, 0 FAIL."
+    }
+  },
+  "scores": {
+    "S": {
+      "value": 1.5,
+      "rationale": "На yennenga-archer-front.png и yennenga-archer-back.png свободная кисть отделена от колчана, лук образует ясный внешний контур, обе стопы опираются на подставку. На yennenga-archer-side.png верхнее плечо лука проходит перед щекой, а тетива накладывается на предплечье. Такой ракурс задан левой ортопроекцией, при этом хват и линия тетивы читаются.",
+      "frames": [
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    },
+    "C": {
+      "value": 1.5,
+      "rationale": "На sheet-yennenga-archer.png совпадают поза, высота, линия подставки, основные пропорции и стороны лука и колчана. Левый профиль и задний вид следуют ортопроекциям. На yennenga-archer-side.png просвет у нижней складки на уровне икры меньше, чем на левой ортопроекции. На yennenga-archer-back.png верхний отступ 3,936% при ориентире 4%, без обрезки.",
+      "frames": [
+        "sheet-yennenga-archer.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    },
+    "Q": {
+      "value": 1.5,
+      "rationale": "На yennenga-archer-front.png и yennenga-archer-side.png в серебре хорошо читаются скулы и веки, локоны, тиснёный геометрический край накидки и пересечения ремней. Детализация близка к эталону Medusa со скульптурной точки зрения. На yennenga-archer-back.png задняя часть туники и широкие поверхности наручей беднее по мелкому рельефу, чем сопоставимые участки эталона.",
+      "frames": [
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    },
+    "P": {
+      "value": 2,
+      "rationale": "Сатиновое серебро соответствует образцу #B7B6B3 на sheet-yennenga-archer.png. В видимых проекциях сохраняются один вертикальный лук обратного изгиба в собственной левой руке, колчан на правом бедре, короткая повязка, геометрическая накидка, пустая правая рука и обе сандалии на подставке. В левом профиле колчан закрыт фигурой, как в левой ортопроекции.",
+      "frames": [
+        "sheet-yennenga-archer.png",
+        "yennenga-archer-front.png",
+        "yennenga-archer-side.png",
+        "yennenga-archer-back.png"
+      ]
+    }
+  },
+  "score": 8.1,
+  "verdict": "pass",
+  "rework_fix_list": [],
+  "known_issues": [
+    {
+      "item": "S",
+      "frame": "yennenga-archer-side.png",
+      "note": "В левом профиле плечо лука перекрывает часть лица, а тетива накладывается на предплечье. В трёх ракурсах линия тетивы прослеживается между креплениями."
+    },
+    {
+      "item": "C",
+      "frame": "yennenga-archer-side.png",
+      "note": "Меньший просвет у нижней складки накидки рядом с икрой по сравнению с левой ортопроекцией."
+    },
+    {
+      "item": "C",
+      "frame": "yennenga-archer-back.png",
+      "note": "Верхний отступ 3,936% при ориентире 4%. В отчёте одно предупреждение о рамке."
+    },
+    {
+      "item": "Q",
+      "frame": "yennenga-archer-back.png",
+      "note": "Задняя часть туники и наручи местами теряют мелкий рельеф относительно эталона."
+    }
+  ],
+  "acceptor": {
+    "profile": "Codex independent",
+    "session_id": "codex:/root/yennenga_sheet_a"
+  },
+  "executor_session_id": "codex:01a21c5d-86ad-71c3-9d7b-43311bb6adb4",
+  "decided_by": "delegated (ВР-реестр 2026-10-06)",
+  "status_note": "художественно принято, по делегированию (docs/game-design/decisions/2026-10-06-visual-delegated-decisions.md). Для полосы 8,0–8,4 требуется вторая независимая карточка."
+}
