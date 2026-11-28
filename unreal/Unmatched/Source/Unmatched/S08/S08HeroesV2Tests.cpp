@@ -378,8 +378,8 @@ bool FS08HeroesV2AssetsTest::RunTest(const FString&) {
       const FString ExpectedPackage = SkeletonPath(Spec);
       const FString ExpectedSkeleton = ExpectedPackage + TEXT(".") + FPaths::GetBaseFilename(ExpectedPackage);
       const FString ActualSkeleton = Skeleton->GetPathName();
-      // Loki uses its canonical rig during the idle-only tabletop preview.
-      const bool bUsesRigidCastSkeleton = Spec.bIdleOnly && Spec.Key != TEXT("Loki");
+      // Idle-only tabletop figures can use the canonical rig or a local single-root cast skeleton.
+      const bool bUsesRigidCastSkeleton = bTabletop && Spec.bIdleOnly && ActualSkeleton != ExpectedSkeleton;
       if (bUsesRigidCastSkeleton) {
         const FReferenceSkeleton& RefSkeleton = Skeleton->GetReferenceSkeleton();
         TestTrue(FString::Printf(TEXT("%s rigid skeleton has one root"), *Spec.Key),

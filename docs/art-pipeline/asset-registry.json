@@ -6662,15 +6662,15 @@
       "backlog": [],
       "parent": null,
       "instances": 2,
-      "status": "измерено",
-      "stage": "blender-candidate",
+      "status": "технически импортировано",
+      "stage": "ue-editor-frames",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": [{"path": "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/design/yennenga-archer-front.png", "root": "repo", "kind": "file", "expect": "exists", "role": "original project Archer design, producer-reviewed proposal", "sha256": "31fb347614db6949768c85736a9b0c90790515b606966952d61746a67b07feca"}]},
-      "source3d": [],
+      "source3d": [{"path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "primary silver cast for both Archers"}],
       "layers": [],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Verify the baked H2 FBX and seam gates, import the common metal cast, then capture Yennenga and both Archers on both boards.",
-      "blocker": "Unreal import and group readback pending. The 1c concept, Tripo geometry, 4K UV and isolated rig probes have measured evidence.",
+      "nextStep": "Confirm the same cast and scale in Win64 Development Bench on both boards.",
+      "blocker": "Win64 Development Bench is pending. Both grouped editor runs and all HeroesV2 tests passed.",
       "doneCriteria": "One original sidekick sculpt serves both DB Archers. Record independent concept acceptance, Unreal import and checks on both boards.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -6683,7 +6683,11 @@
         {"path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-bake/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "stage 3 H2 assembly measurements"},
         {"path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/README.md", "root": "repo", "kind": "file", "expect": "exists", "role": "corrected shoulder and bow contact measurements"},
         {"path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/build-profiles/yennenga-archer-h2-bake-h2.json", "root": "repo", "kind": "file", "expect": "exists", "role": "measured production UV and rig layout"},
-        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/validation.json", "root": "repo", "kind": "file", "expect": "exists", "role": "group fixture checks for both Archers"}
+        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/validation.json", "root": "repo", "kind": "file", "expect": "exists", "role": "group fixture checks for both Archers"},
+        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/ue-cast-verify.json", "root": "repo", "kind": "file", "expect": "exists", "role": "saved Unreal cast readback"},
+        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/scale-proof.json", "root": "repo", "kind": "file", "expect": "exists", "role": "measured tabletop footprint"},
+        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K2-YennengaArcher-1.png", "root": "repo", "kind": "file", "expect": "exists", "role": "primary game preview"},
+        {"path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/K2-YennengaArcher-2.png", "root": "repo", "kind": "file", "expect": "exists", "role": "game camera second board"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-yennenga-archer-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "canonical concept package"},

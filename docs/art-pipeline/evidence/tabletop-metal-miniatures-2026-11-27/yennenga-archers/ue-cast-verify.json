@@ -1,0 +1,137 @@
+{
+  "mode": "verify",
+  "previewOnly": true,
+  "sources": {
+    "body": {
+      "file": "C:/tmp/wt-tabletop-creature-fronts/art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/export/SK_YennengaArcher_H2.fbx",
+      "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777"
+    },
+    "base": {
+      "file": "C:/tmp/wt-tabletop-creature-fronts/art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/export/SM_YennengaArcher_H2_Base.fbx",
+      "sha256": "7f9b8733f1347558d9bd864ea7b1b440d788b142fb032b2c4414297d244b3733",
+      "usage": "H2 support planes for a procedural tabletop pedestal"
+    },
+    "normal": {
+      "file": "C:/tmp/wt-tabletop-creature-fronts/art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/textures/T_YennengaArcher_H2_2K_N.png",
+      "sha256": "01346a07beeff9ecbaea5b86a4835621b5dfbe89127ae0c67162bcee8153f0da"
+    },
+    "idle": {
+      "file": "C:/tmp/wt-tabletop-creature-fronts/art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-tabletop-idle/export/AM_YennengaArcher_Idle.fbx",
+      "sha256": "bb68e76b8ce422dccf7427be91938e743ec8897ce3c32772686aa15df2afd7c4"
+    }
+  },
+  "body": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal.SK_YennengaArcher_TabletopMetal",
+  "skeleton": "/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton",
+  "pedestal": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base.SM_YennengaArcher_TabletopMetal_Base",
+  "idleOnly": {
+    "path": "/Game/PipelineCandidates/YennengaArcher/H2Anim/AM_YennengaArcher_Idle.AM_YennengaArcher_Idle",
+    "durationSeconds": 1.0,
+    "frames": 24,
+    "bones": [
+      "SKEL_UM_Humanoid",
+      "root",
+      "hips",
+      "spine",
+      "head",
+      "arm_upper_L",
+      "arm_lower_L",
+      "hand_L",
+      "weapon_L",
+      "arm_upper_R",
+      "arm_lower_R",
+      "hand_R",
+      "leg_upper_L",
+      "leg_lower_L",
+      "foot_L",
+      "leg_upper_R",
+      "leg_lower_R",
+      "foot_R"
+    ]
+  },
+  "rim": {
+    "radiusUU": 20.8,
+    "mesh": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base.SM_YennengaArcher_TabletopMetal_Base",
+    "teams": {
+      "P1": {
+        "material": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P1.MI_YennengaArcher_TabletopMetal_Base_P1",
+        "linearTint": [
+          0.807,
+          0.5271,
+          0.1441
+        ],
+        "seams": 0
+      },
+      "P2": {
+        "material": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2.MI_YennengaArcher_TabletopMetal_Base_P2",
+        "linearTint": [
+          0.1022,
+          0.2122,
+          0.3467
+        ],
+        "seams": 1
+      }
+    }
+  },
+  "materials": {
+    "MI_YennengaArcher_TabletopMetal_P1": {
+      "path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P1.MI_YennengaArcher_TabletopMetal_P1",
+      "normal": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Textures/T_YennengaArcher_TabletopMetal_N.T_YennengaArcher_TabletopMetal_N"
+    },
+    "MI_YennengaArcher_TabletopMetal_P2": {
+      "path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2.MI_YennengaArcher_TabletopMetal_P2",
+      "normal": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Textures/T_YennengaArcher_TabletopMetal_N.T_YennengaArcher_TabletopMetal_N"
+    },
+    "MI_YennengaArcher_TabletopMetal_Base_P1": {
+      "path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P1.MI_YennengaArcher_TabletopMetal_Base_P1",
+      "paintedTeamRim": true
+    },
+    "MI_YennengaArcher_TabletopMetal_Base_P2": {
+      "path": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2.MI_YennengaArcher_TabletopMetal_Base_P2",
+      "paintedTeamRim": true
+    }
+  },
+  "bodyBoundsUU": {
+    "center": [
+      -0.279,
+      -1.379,
+      25.406
+    ],
+    "halfSize": [
+      4.6969,
+      11.5379,
+      19.5991
+    ]
+  },
+  "pedestalBoundsUU": {
+    "minimum": [
+      -20.8,
+      -20.8,
+      0.0
+    ],
+    "maximum": [
+      20.8,
+      20.8,
+      6.005
+    ],
+    "size": [
+      41.6,
+      41.6,
+      6.005
+    ]
+  },
+  "contactsUU": {
+    "left": [
+      2.5597,
+      -7.6248,
+      5.8183
+    ],
+    "right": [
+      4.2163,
+      5.293,
+      5.8069
+    ]
+  },
+  "figureTopUU": 45.0051,
+  "bodyLod0Triangles": 42904,
+  "pedestalLod0Triangles": 512
+}

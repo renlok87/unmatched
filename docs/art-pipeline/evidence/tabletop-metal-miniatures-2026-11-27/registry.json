@@ -3983,7 +3983,7 @@
       "asset_id": "ASSET-YENNENGA-ARCHER-001",
       "art_hub": "registered",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/asset-card.yaml",
       "concepts": [
@@ -3998,7 +3998,8 @@
       ],
       "source_meshes": [
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0.glb",
-        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr.glb"
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-tripo/source/yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr.glb",
+        "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/export/SK_YennengaArcher_H2.fbx"
       ],
       "reports": [
         "art/imagegen/limit-burst-20261015/heroes-wave2/yennenga-archer/generation-records.json",
@@ -4057,14 +4058,53 @@
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/reports/seams-report.json",
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-tabletop-idle/reports/contact-Idle.json",
         "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/build-profiles/yennenga-archer-h2-bake-shoulder-repair.json",
-        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/validation.json"
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/validation.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/ue-cast-verify.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/scale-proof.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/checks.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/capture.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/capture.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/S08BenchMarmoreal-TabletopMetalYennengaArchers.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "M19",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K2-YennengaArcher-1.png",
+        "other_instances": [
+          {
+            "fighter_id": "f-1-sk1",
+            "spaceId": "M10",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K2-YennengaArcher-2.png"
+          }
+        ]
+      },
+      "Sarpedon": {
+        "result": "pass",
+        "mode": "uncooked_artview",
+        "scale": 1.6,
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures/S08BenchSarpedon-TabletopMetalYennengaArchers.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "S25",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/K2-YennengaArcher-1.png",
+        "other_instances": [
+          {
+            "fighter_id": "f-1-sk1",
+            "spaceId": "S36",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/K2-YennengaArcher-2.png"
+          }
+        ]
+      },
       "figure_id": "Yennenga/sidekick/yennenga-archer",
-      "current_stage": "Production FBX, 4K bake, 2K maps, rig and seam gates passed. Unreal saved and re-read the canonically rigged cast in the worktree. Measured pedestal diameter is 66.56 UU (79.24% of the cell); neutral pose contact checks passed. Group board and package evidence pending.",
+      "current_stage": "The validated 17-bone H2 cast uses the neutral Idle. Both Archers use the same mesh on separate cells on Marmoreal and Sarpedon with a 79.24% pedestal footprint. All 17 HeroesV2 tests and both grouped ArtView captures passed. Win64 Development bench evidence pending.",
       "front_approval_score": 8.1,
       "visual_card_id": "AN-170",
       "source_only_tripo_job_id": "30ac6aaf-6e79-412a-b674-741944b22245",
