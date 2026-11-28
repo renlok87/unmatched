@@ -1,0 +1,520 @@
+{
+  "sourceSha256": "9700dafeb3c0c010d6997a1aacfe91d176e35a8fbe2aea453244faa1c4412d28",
+  "candidateSha256": "4f9d927150afeb66742b38e0d4c7cd07ac19bdfcd400455d31682f3e36c5091d",
+  "definition": "Triangle overlap uses Blender BVH. Plane straddle is the smaller of the signed-distance depths across the two triangle planes; it is a local diagnostic, not a manifold penetration estimate.",
+  "all": {
+    "count": 1147,
+    "regions": {
+      "fore.R/hind.R": 504,
+      "hind.R/hind.R": 416,
+      "fore.R/fore.R": 167,
+      "hind.L/hind.L": 56,
+      "root/root": 4
+    },
+    "boundsCm": [
+      [
+        -0.7543741681939446,
+        -9.589903603874445,
+        12.90708022551173
+      ],
+      [
+        4.779226182517121,
+        6.7292289227669775,
+        21.613266350641606
+      ]
+    ],
+    "p50StraddleUU": 0.016909974517616385,
+    "p90StraddleUU": 0.06138660698958111,
+    "maxStraddleUU": 0.14476215305476342
+  },
+  "new": {
+    "count": 472,
+    "regions": {
+      "hind.R/hind.R": 272,
+      "fore.R/hind.R": 138,
+      "hind.L/hind.L": 56,
+      "root/root": 4,
+      "fore.R/fore.R": 2
+    },
+    "boundsCm": [
+      [
+        -0.7543741681939446,
+        -9.403231435895902,
+        12.90708022551173
+      ],
+      [
+        4.163860282892416,
+        6.7292289227669775,
+        21.417668071313756
+      ]
+    ],
+    "p50StraddleUU": 0.011039175037309739,
+    "p90StraddleUU": 0.03557698906845076,
+    "maxStraddleUU": 0.11573221537491583
+  },
+  "existing": {
+    "count": 675,
+    "regions": {
+      "fore.R/hind.R": 366,
+      "fore.R/fore.R": 165,
+      "hind.R/hind.R": 144
+    },
+    "boundsCm": [
+      [
+        0.4690097380430581,
+        -9.589903603874445,
+        16.07711392926822
+      ],
+      [
+        4.779226182517121,
+        -8.741277976212281,
+        21.613266350641606
+      ]
+    ],
+    "p50StraddleUU": 0.023644219357784595,
+    "p90StraddleUU": 0.07006938502160404,
+    "maxStraddleUU": 0.14476215305476342
+  },
+  "worstNew": [
+    {
+      "frame": 16,
+      "pair": [
+        129037,
+        151900
+      ],
+      "new": true,
+      "restCenterCm": [
+        3.829469662481651,
+        -9.041198612131108,
+        20.594689750834196
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.11573221537491583
+    },
+    {
+      "frame": 15,
+      "pair": [
+        129037,
+        151900
+      ],
+      "new": true,
+      "restCenterCm": [
+        3.829469662481651,
+        -9.041198612131108,
+        20.594689750834196
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.11573185853171586
+    },
+    {
+      "frame": 14,
+      "pair": [
+        174377,
+        180157
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.777861696638993,
+        -8.763003800065269,
+        18.46062797694038
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.0974951792943658
+    },
+    {
+      "frame": 15,
+      "pair": [
+        129037,
+        151906
+      ],
+      "new": true,
+      "restCenterCm": [
+        3.890766534509418,
+        -9.10087540936471,
+        20.819642761688854
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.09399334658789828
+    },
+    {
+      "frame": 16,
+      "pair": [
+        129037,
+        151906
+      ],
+      "new": true,
+      "restCenterCm": [
+        3.890766534509418,
+        -9.10087540936471,
+        20.819642761688854
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.09399276546637812
+    },
+    {
+      "frame": 14.5,
+      "pair": [
+        129037,
+        151906
+      ],
+      "new": true,
+      "restCenterCm": [
+        3.890766534509418,
+        -9.10087540936471,
+        20.819642761688854
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.09246748809066656
+    },
+    {
+      "frame": 11,
+      "pair": [
+        128875,
+        151926
+      ],
+      "new": true,
+      "restCenterCm": [
+        4.062972075314029,
+        -9.167653879719987,
+        20.299346041964387
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "fore_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.08827857383542344
+    },
+    {
+      "frame": 16,
+      "pair": [
+        174396,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.3891641208980987,
+        -8.750023052757026,
+        18.207205241935746
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.08223212030510875
+    },
+    {
+      "frame": 15,
+      "pair": [
+        174396,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.3891641208980987,
+        -8.750023052757026,
+        18.207205241935746
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.08223174047135416
+    },
+    {
+      "frame": 14.5,
+      "pair": [
+        174396,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.3891641208980987,
+        -8.750023052757026,
+        18.207205241935746
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.0776422534328782
+    },
+    {
+      "frame": 14,
+      "pair": [
+        174396,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.3891641208980987,
+        -8.750023052757026,
+        18.207205241935746
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.07236186588294434
+    },
+    {
+      "frame": 14.5,
+      "pair": [
+        174397,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.4279408398315243,
+        -8.747260256525573,
+        18.296734277786776
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.07134875510676086
+    },
+    {
+      "frame": 16,
+      "pair": [
+        174397,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.4279408398315243,
+        -8.747260256525573,
+        18.296734277786776
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.06957147728157229
+    },
+    {
+      "frame": 15,
+      "pair": [
+        174397,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.4279408398315243,
+        -8.747260256525573,
+        18.296734277786776
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.0695714311577235
+    },
+    {
+      "frame": 14,
+      "pair": [
+        174397,
+        182513
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.4279408398315243,
+        -8.747260256525573,
+        18.296734277786776
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.06614442281277517
+    },
+    {
+      "frame": 14.5,
+      "pair": [
+        174397,
+        182515
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.383351675599407,
+        -8.759535795418921,
+        18.267059112154026
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.060188304330509215
+    },
+    {
+      "frame": 11,
+      "pair": [
+        151872,
+        174420
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.861365789181497,
+        -8.793310292611089,
+        18.80531670326311
+      ],
+      "regions": [
+        "fore.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "fore_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.05827907943136739
+    },
+    {
+      "frame": 11,
+      "pair": [
+        174418,
+        182501
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.54893915878061,
+        -8.80085467421217,
+        18.576324879054297
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.05586743455235844
+    },
+    {
+      "frame": 16,
+      "pair": [
+        174397,
+        182515
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.383351675599407,
+        -8.759535795418921,
+        18.267059112154026
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.055120366035889774
+    },
+    {
+      "frame": 15,
+      "pair": [
+        174397,
+        182515
+      ],
+      "new": true,
+      "restCenterCm": [
+        2.383351675599407,
+        -8.759535795418921,
+        18.267059112154026
+      ],
+      "regions": [
+        "hind.R",
+        "hind.R"
+      ],
+      "dominantBones": [
+        "hind_upper.R",
+        "hind_upper.R"
+      ],
+      "minimumPlaneStraddleUU": 0.05512013245640689
+    }
+  ]
+}

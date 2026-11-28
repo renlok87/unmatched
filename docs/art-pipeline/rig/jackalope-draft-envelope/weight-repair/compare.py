@@ -28,7 +28,10 @@ def main():
     after = folder / verified["candidate"]
     assert digest(before) == verified["sourceSha256"]
     assert digest(after) == verified["candidateSha256"]
-    edited = np.load(folder / "choice.npz")["ids"]
+    with np.load(folder / "choice.npz") as choice:
+        changed = choice["ids"]
+        edited = choice["region_ids"] if "region_ids" in choice else changed
+    assert np.isin(changed, edited).all()
     names = {"body_name": "JackalopeBody", "base_name": "JackalopeBase"}
     topology, active, original = read_pose_intersections(
         before, edited, FRAMES, **names
@@ -52,7 +55,7 @@ def main():
         "source_sha256": verified["sourceSha256"],
         "candidate_sha256": verified["candidateSha256"],
         "region_triangle_count": len(active),
-        "scope": "Blender BVH triangle intersections where one triangle touches an edited vertex, excluding pairs that share a vertex. Persistent pairs are counted in each sampled pose.",
+        "scope": "Blender BVH triangle intersections where one triangle touches a vertex in the comparison region, excluding pairs that share a vertex. Persistent pairs are counted in each sampled pose.",
         "counts": {
             name: sum(row[name] for row in samples)
             for name in ("before", "after", "added", "removed")
