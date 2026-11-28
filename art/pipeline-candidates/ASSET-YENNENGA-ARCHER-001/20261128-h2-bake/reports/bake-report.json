@@ -1,0 +1,902 @@
+{
+  "ao_distance_m": 0.044,
+  "checks": {
+    "cage_miss_share": {
+      "expected": "<= 0.01 per part",
+      "measured": {
+        "tripo_part_0": 0.001807,
+        "tripo_part_1": 0.002303,
+        "tripo_part_10": 0.000345,
+        "tripo_part_11": 0.000296,
+        "tripo_part_12": 0.000168,
+        "tripo_part_13": 0.000128,
+        "tripo_part_2": 0.000287,
+        "tripo_part_3": 0.000438,
+        "tripo_part_4": 0.000606,
+        "tripo_part_5": 0.000239,
+        "tripo_part_6": 0.005229,
+        "tripo_part_7": 0.001048,
+        "tripo_part_8": 0.003245,
+        "tripo_part_9": 0.003774
+      },
+      "note": "non-cap UV texels whose cage ray found no high-poly (filled by dilation from neighbours); cap texels (parts.<part>.HIT.cap_texels) are filled from their rim by the textures stage",
+      "passed": true
+    },
+    "texels_outside_own_islands_share": {
+      "expected": "<= 0.1 % of the part's baked texels",
+      "measured": {
+        "tripo_part_0": 23,
+        "tripo_part_1": 26,
+        "tripo_part_10": 3,
+        "tripo_part_11": 5,
+        "tripo_part_12": 7,
+        "tripo_part_13": 30,
+        "tripo_part_2": 36,
+        "tripo_part_3": 19,
+        "tripo_part_4": 14,
+        "tripo_part_5": 13,
+        "tripo_part_6": 34,
+        "tripo_part_7": 12,
+        "tripo_part_8": 2,
+        "tripo_part_9": 8
+      },
+      "note": "edge texels Cycles covered but the UV raster (pixel centres) did not; dropped from the composite, refilled by the textures stage dilation",
+      "passed": true
+    }
+  },
+  "device": "GPU:OPTIX:NVIDIA GeForce RTX 4090",
+  "normal": {
+    "includes_tripo_normal_map": true,
+    "space": "TANGENT",
+    "swizzle": "POS_X POS_Y POS_Z (OpenGL)"
+  },
+  "note": "per-part bakes, margin 0; high-poly = the textured Tripo twin (identical geometry, prepare stage)",
+  "parts": {
+    "tripo_part_0": {
+      "AO": {
+        "baked_texels": 1203859,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "BC": {
+        "baked_texels": 1203859,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "HIT": {
+        "baked_texels": 1203859,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 1203859,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001807,
+        "outside_own_islands": 23,
+        "uv_texels": 1206038
+      },
+      "NORMAL": {
+        "baked_texels": 1203859,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      },
+      "RM": {
+        "baked_texels": 1203859,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 23
+      }
+    },
+    "tripo_part_1": {
+      "AO": {
+        "baked_texels": 1146495,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 26
+      },
+      "BC": {
+        "baked_texels": 1146495,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 26
+      },
+      "HIT": {
+        "baked_texels": 1146495,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 1146495,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.002303,
+        "outside_own_islands": 26,
+        "uv_texels": 1149141
+      },
+      "NORMAL": {
+        "baked_texels": 1146495,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 26
+      },
+      "RM": {
+        "baked_texels": 1146495,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 26
+      }
+    },
+    "tripo_part_10": {
+      "AO": {
+        "baked_texels": 260996,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "BC": {
+        "baked_texels": 260996,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "HIT": {
+        "baked_texels": 260996,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 260996,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000345,
+        "outside_own_islands": 3,
+        "uv_texels": 261086
+      },
+      "NORMAL": {
+        "baked_texels": 260996,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      },
+      "RM": {
+        "baked_texels": 260996,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 3
+      }
+    },
+    "tripo_part_11": {
+      "AO": {
+        "baked_texels": 259908,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 5
+      },
+      "BC": {
+        "baked_texels": 259908,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 5
+      },
+      "HIT": {
+        "baked_texels": 259908,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 259908,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000296,
+        "outside_own_islands": 5,
+        "uv_texels": 259985
+      },
+      "NORMAL": {
+        "baked_texels": 259908,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 5
+      },
+      "RM": {
+        "baked_texels": 259908,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 5
+      }
+    },
+    "tripo_part_12": {
+      "AO": {
+        "baked_texels": 356973,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "BC": {
+        "baked_texels": 356973,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "HIT": {
+        "baked_texels": 356973,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 356973,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000168,
+        "outside_own_islands": 7,
+        "uv_texels": 357033
+      },
+      "NORMAL": {
+        "baked_texels": 356973,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      },
+      "RM": {
+        "baked_texels": 356973,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 7
+      }
+    },
+    "tripo_part_13": {
+      "AO": {
+        "baked_texels": 226961,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 30
+      },
+      "BC": {
+        "baked_texels": 226961,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 30
+      },
+      "HIT": {
+        "baked_texels": 226961,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 3385,
+        "hit_texels": 226813,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000128,
+        "outside_own_islands": 30,
+        "uv_texels": 226842
+      },
+      "NORMAL": {
+        "baked_texels": 226961,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 30
+      },
+      "RM": {
+        "baked_texels": 226961,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 30
+      }
+    },
+    "tripo_part_2": {
+      "AO": {
+        "baked_texels": 1782823,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 36
+      },
+      "BC": {
+        "baked_texels": 1782823,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 36
+      },
+      "HIT": {
+        "baked_texels": 1782823,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 101589,
+        "hit_texels": 1782677,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000287,
+        "outside_own_islands": 36,
+        "uv_texels": 1783188
+      },
+      "NORMAL": {
+        "baked_texels": 1782823,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 36
+      },
+      "RM": {
+        "baked_texels": 1782823,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 36
+      }
+    },
+    "tripo_part_3": {
+      "AO": {
+        "baked_texels": 581379,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "BC": {
+        "baked_texels": 581379,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "HIT": {
+        "baked_texels": 581379,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 581379,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000438,
+        "outside_own_islands": 19,
+        "uv_texels": 581634
+      },
+      "NORMAL": {
+        "baked_texels": 581379,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      },
+      "RM": {
+        "baked_texels": 581379,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 19
+      }
+    },
+    "tripo_part_4": {
+      "AO": {
+        "baked_texels": 417214,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 14
+      },
+      "BC": {
+        "baked_texels": 417214,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 14
+      },
+      "HIT": {
+        "baked_texels": 417214,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 417214,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000606,
+        "outside_own_islands": 14,
+        "uv_texels": 417467
+      },
+      "NORMAL": {
+        "baked_texels": 417214,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 14
+      },
+      "RM": {
+        "baked_texels": 417214,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 14
+      }
+    },
+    "tripo_part_5": {
+      "AO": {
+        "baked_texels": 622484,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 13
+      },
+      "BC": {
+        "baked_texels": 622484,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 13
+      },
+      "HIT": {
+        "baked_texels": 622484,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 622484,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.000239,
+        "outside_own_islands": 13,
+        "uv_texels": 622633
+      },
+      "NORMAL": {
+        "baked_texels": 622484,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 13
+      },
+      "RM": {
+        "baked_texels": 622484,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 13
+      }
+    },
+    "tripo_part_6": {
+      "AO": {
+        "baked_texels": 222012,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 34
+      },
+      "BC": {
+        "baked_texels": 222012,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 34
+      },
+      "HIT": {
+        "baked_texels": 222012,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 0,
+        "hit_texels": 222012,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.005229,
+        "outside_own_islands": 34,
+        "uv_texels": 223179
+      },
+      "NORMAL": {
+        "baked_texels": 222012,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 34
+      },
+      "RM": {
+        "baked_texels": 222012,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 34
+      }
+    },
+    "tripo_part_7": {
+      "AO": {
+        "baked_texels": 409969,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "BC": {
+        "baked_texels": 409969,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "HIT": {
+        "baked_texels": 409969,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 1540,
+        "hit_texels": 409828,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.001048,
+        "outside_own_islands": 12,
+        "uv_texels": 410258
+      },
+      "NORMAL": {
+        "baked_texels": 409969,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      },
+      "RM": {
+        "baked_texels": 409969,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 12
+      }
+    },
+    "tripo_part_8": {
+      "AO": {
+        "baked_texels": 177416,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 2
+      },
+      "BC": {
+        "baked_texels": 177416,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 2
+      },
+      "HIT": {
+        "baked_texels": 177416,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 54490,
+        "hit_texels": 175718,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.003245,
+        "outside_own_islands": 2,
+        "uv_texels": 176290
+      },
+      "NORMAL": {
+        "baked_texels": 177416,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 2
+      },
+      "RM": {
+        "baked_texels": 177416,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 2
+      }
+    },
+    "tripo_part_9": {
+      "AO": {
+        "baked_texels": 177571,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 8
+      },
+      "BC": {
+        "baked_texels": 177571,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 8
+      },
+      "HIT": {
+        "baked_texels": 177571,
+        "cage_extrusion_m": 0.0006,
+        "cap_texels": 54229,
+        "hit_texels": 176053,
+        "max_ray_distance_m": 0.0015,
+        "miss_share_of_uv_texels": 0.003774,
+        "outside_own_islands": 8,
+        "uv_texels": 176720
+      },
+      "NORMAL": {
+        "baked_texels": 177571,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 8
+      },
+      "RM": {
+        "baked_texels": 177571,
+        "cage_extrusion_m": 0.0006,
+        "max_ray_distance_m": 0.0015,
+        "outside_own_islands": 8
+      }
+    }
+  },
+  "passed": true,
+  "passes": [
+    "NORMAL",
+    "AO",
+    "BC",
+    "RM",
+    "HIT"
+  ],
+  "resolution": 4096,
+  "samples": {
+    "AO": 128,
+    "BC": 1,
+    "HIT": 1,
+    "NORMAL": 1,
+    "RM": 1
+  },
+  "source_images": {
+    "tripo_part_0": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_0_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_0_normal.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_0_rm.png",
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "tripo_part_1": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_1_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_1_normal.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_1_rm.png",
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "tripo_part_10": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_10_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_10_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_10_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_11": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_11_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_11_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_11_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_12": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_12_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_12_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_12_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_13": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_13_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_13_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_13_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_2": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_2_basecolor.jpg",
+        [
+          4096,
+          4096
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_2_normal.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_2_rm.png",
+        [
+          1024,
+          1024
+        ]
+      ]
+    },
+    "tripo_part_3": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_3_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_3_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_3_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_4": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_4_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_4_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_4_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_5": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_5_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_5_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_5_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_6": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_6_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_6_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_6_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_7": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_7_basecolor.jpg",
+        [
+          2048,
+          2048
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_7_normal.jpg",
+        [
+          512,
+          512
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_7_rm.png",
+        [
+          512,
+          512
+        ]
+      ]
+    },
+    "tripo_part_8": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_8_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_8_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_8_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    },
+    "tripo_part_9": {
+      "BC": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_9_basecolor.jpg",
+        [
+          1024,
+          1024
+        ]
+      ],
+      "N": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_9_normal.jpg",
+        [
+          256,
+          256
+        ]
+      ],
+      "RM": [
+        "yennenga-archer-h2-tripo-4afc71d0-tex8k-pbr_tripo_part_9_rm.png",
+        [
+          256,
+          256
+        ]
+      ]
+    }
+  },
+  "stage": "bake",
+  "status": "измерено"
+}

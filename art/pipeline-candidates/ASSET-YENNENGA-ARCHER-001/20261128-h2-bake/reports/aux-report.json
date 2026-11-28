@@ -1,0 +1,80 @@
+{
+  "ao_exclusions": [],
+  "checks": {
+    "position_covers_uv_raster": {
+      "expected": "every UV-raster texel has a position (the same triangles and pixel-centre rule as the uv stage)",
+      "measured": {
+        "position_outside_uv_raster": 0,
+        "uv_texels": 8066727,
+        "uv_texels_without_position": 0
+      },
+      "passed": true
+    }
+  },
+  "device": "GPU:OPTIX:NVIDIA GeForce RTX 4090",
+  "passed": true,
+  "position": {
+    "frame": "final (authored) frame, metres, rest pose",
+    "per_part": {
+      "tripo_part_0": {
+        "texels_written": 1206038,
+        "triangles": 6299
+      },
+      "tripo_part_1": {
+        "texels_written": 1149141,
+        "triangles": 6800
+      },
+      "tripo_part_10": {
+        "texels_written": 261086,
+        "triangles": 1549
+      },
+      "tripo_part_11": {
+        "texels_written": 259985,
+        "triangles": 1549
+      },
+      "tripo_part_12": {
+        "texels_written": 357033,
+        "triangles": 1849
+      },
+      "tripo_part_13": {
+        "texels_written": 230227,
+        "triangles": 1090
+      },
+      "tripo_part_2": {
+        "texels_written": 1884777,
+        "triangles": 2472
+      },
+      "tripo_part_3": {
+        "texels_written": 581634,
+        "triangles": 3599
+      },
+      "tripo_part_4": {
+        "texels_written": 417467,
+        "triangles": 2199
+      },
+      "tripo_part_5": {
+        "texels_written": 622633,
+        "triangles": 6100
+      },
+      "tripo_part_6": {
+        "texels_written": 223179,
+        "triangles": 1800
+      },
+      "tripo_part_7": {
+        "texels_written": 411798,
+        "triangles": 3762
+      },
+      "tripo_part_8": {
+        "texels_written": 230780,
+        "triangles": 1526
+      },
+      "tripo_part_9": {
+        "texels_written": 230949,
+        "triangles": 1485
+      }
+    }
+  },
+  "resolution": 4096,
+  "stage": "aux",
+  "status": "измерено"
+}
