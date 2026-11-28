@@ -1,7 +1,7 @@
 {
   "provider": "Google Gemini",
   "browser": "Google Chrome",
-  "updatedAt": "2026-11-28T19:47:18+05:00",
+  "updatedAt": "2026-11-29T00:28:34+05:00",
   "pilotOrder": [
     "TheJabberwock",
     "Wolf"
@@ -14,16 +14,12 @@
   "verifiedPairs": 6,
   "lastCompletePair": "TheJabberwock-H2-LungeAttack-R2",
   "nextVariant": "TheJabberwock-H2-HitReact-B",
-  "blockers": [
-    {
-      "id": "TheJabberwock-H2-HitReact-B",
-      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
-    },
-    {
-      "id": "Wolf-H2-Idle-R2-A",
-      "message": "I'm sorry, I'm experiencing unusually high traffic right now generating videos and am at full capacity. Please try again later."
-    }
+  "nextGenerationVariant": "TheJabberwock-H2-DeathSettle-A",
+  "awaitingDownload": [
+    "TheJabberwock-H2-HitReact-B",
+    "Wolf-H2-Idle-R2-A"
   ],
+  "blockers": [],
   "attempts": [
     {
       "id": "TheJabberwock-H2-Idle-A",
@@ -104,14 +100,17 @@
     },
     {
       "id": "TheJabberwock-H2-HitReact-B",
-      "status": "blocked",
+      "status": "submitted",
       "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact/B/run.json",
-      "client": "Google Chrome"
+      "client": "Gemini desktop app",
+      "generationReadyAt": "2026-11-29T00:25:06+05:00",
+      "conversationUrl": "https://gemini.google.com/u/1/app/0bd8910ce8724baf"
     },
     {
       "id": "TheJabberwock-H2-DeathSettle-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/A/run.json"
+      "status": "submitted",
+      "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle/A/run.json",
+      "client": "Gemini desktop app"
     },
     {
       "id": "TheJabberwock-H2-DeathSettle-B",
@@ -154,9 +153,11 @@
     },
     {
       "id": "Wolf-H2-Idle-R2-A",
-      "status": "blocked",
+      "status": "submitted",
       "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-R2/A/run.json",
-      "client": "Google Chrome"
+      "client": "Gemini desktop app",
+      "generationReadyAt": "2026-11-29T00:27:35+05:00",
+      "conversationUrl": "https://gemini.google.com/u/1/app/808bed607c4642b4"
     },
     {
       "id": "Wolf-H2-Idle-R2-B",
