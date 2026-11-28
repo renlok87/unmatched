@@ -77,7 +77,7 @@ def authored_mesh(obj, inverse_rotation):
     obj.matrix_world = Matrix.Identity(4)
 
 
-def make_skin(scene, body, key, landmarks=None):
+def make_skin(scene, body, key, landmarks=None, root_lock=None):
     waist, neck, right, left = landmarks or LANDMARKS[key]
     upright = [
         ("root", None, (0, 0, 0), (0, 0, 1)),
@@ -95,6 +95,8 @@ def make_skin(scene, body, key, landmarks=None):
     for v in body.data.vertices:
         p = v.co * 100
         upper = smoothstep(waist - 15, waist + 9, p.z)
+        if root_lock:
+            upper *= 1 - root_lock(p)
         head = smoothstep(neck - 4, neck + 3.7, p.z)
         # Dracula's tall collar belongs to the cape. Taper the head movement
         # at the sides of the neck, leaving the crown fully attached.
@@ -209,7 +211,7 @@ def export_motion(scene, arm, body, preset, path):
     core.patch_fbx_units(path, preset["patch_fbx_unit_scale_to"])
 
 
-def build(key, out, render, source=None, landmarks=None, clips=None):
+def build(key, out, render, source=None, landmarks=None, clips=None, root_lock=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps = FPS
@@ -224,7 +226,7 @@ def build(key, out, render, source=None, landmarks=None, clips=None):
     bpy.data.objects.remove(old_arm, do_unlink=True)
     body.modifiers.clear()
     body.vertex_groups.clear()
-    arm = make_skin(scene, body, key, landmarks)
+    arm = make_skin(scene, body, key, landmarks, root_lock)
     rest = np.asarray(mesh_points(body))
     support = rest[:, 2] < contract["base"]["top_uu"] + .25
     edges = np.array([tuple(edge.vertices) for edge in body.data.edges], dtype=int)

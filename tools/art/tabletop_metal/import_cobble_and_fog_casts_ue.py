@@ -81,7 +81,7 @@ def validate_clip(clip, skeleton, bones, duration, name):
             "tracks": tracks, "maxTrackRotationDegrees": round(max_rotation, 3)}
 
 
-def import_cast(directory, name, replace_mesh=True):
+def import_cast(directory, name, replace_mesh=True, preserve_skeleton=False, bounds_tolerance=0):
     report = json.loads((directory / "motion-report.json").read_text(encoding="utf-8"))
     root = f"/Game/PipelineCandidates/{name}"
     stage = "TabletopMetal"
@@ -89,7 +89,7 @@ def import_cast(directory, name, replace_mesh=True):
     existing_body = RECIPE["required_asset"](body_path, u.SkeletalMesh)
     skeleton = existing_body.get_editor_property("skeleton")
     canonical_path = f"{root}/Rig/SK_{name}_Skeleton"
-    if skeleton.get_path_name().partition(".")[0] != canonical_path:
+    if not preserve_skeleton and skeleton.get_path_name().partition(".")[0] != canonical_path:
         if ASSETS.does_asset_exist(canonical_path) or not ASSETS.rename_loaded_asset(skeleton, canonical_path):
             raise RuntimeError(f"{name} could not move its skeleton to {canonical_path}")
     bounds = RECIPE["skeletal_bounds"](existing_body)
@@ -98,7 +98,10 @@ def import_cast(directory, name, replace_mesh=True):
         mesh_name = body_path.rsplit("/", 1)[1]
         mesh_file = checked_source(directory / f"{mesh_name}.fbx", report["meshExportSha256"])
         mesh = import_asset(mesh_file, body_path, IMPORT_OPTIONS("body", skeleton))
-    if mesh.get_editor_property("skeleton") != skeleton or RECIPE["skeletal_bounds"](mesh) != bounds:
+    actual_bounds = RECIPE["skeletal_bounds"](mesh)
+    if mesh.get_editor_property("skeleton") != skeleton or any(
+        abs(a - b) > bounds_tolerance for field in bounds for a, b in zip(bounds[field], actual_bounds[field])
+    ):
         raise RuntimeError(f"{name} import changed its skeleton asset or neutral bounds")
     bones = [str(bone) for bone in u.AnimPoseExtensions.get_bone_names(u.AnimPoseExtensions.get_reference_pose(skeleton))]
     expected_bones = report.get("unrealBones", report["bones"])
@@ -136,13 +139,15 @@ def import_cast(directory, name, replace_mesh=True):
                      "bounds": bounds, "pedestal": pedestal.get_path_name(), "materials": materials, "clips": clips}
 
 
-def run(path, expected_project, keys=KEYS, keep_mesh=()):
+def run(path, expected_project, keys=KEYS, keep_mesh=(), shared_skeleton=(), bounds_tolerance=0):
     RECIPE["checked_project"](expected_project)
     changed = []
     figures = {}
     audio = {}
     for name in keys:
-        assets, figures[name] = import_cast(path / name, name, name not in keep_mesh)
+        assets, figures[name] = import_cast(
+            path / name, name, name not in keep_mesh, name in shared_skeleton, bounds_tolerance,
+        )
         changed.extend(assets)
     for item in json.loads((path / "audio/import-manifest.json").read_text(encoding="utf-8")):
         source = Path(item["src"])

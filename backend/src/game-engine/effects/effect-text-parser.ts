@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 18;
+export const PARSER_VERSION = 19;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -108,6 +108,13 @@ export function parseCardEffectTexts(texts: CardEffectTexts, cardId: string): Pa
     const seq = effects.length;
     if (timing === null) {
       const text = clean(raw);
+      if (field === 'boost') {
+        const draft = boostedWith(text);
+        if (draft) {
+          effects.push(finalize(draft, EffectTiming.ON_BOOST, text, cardId, field, seq));
+          continue;
+        }
+      }
       effects.push(finalize({ type: EffectType.UNSUPPORTED }, EffectTiming.AFTER_COMBAT, text, cardId, field, seq));
       unsupported.push(text);
       continue;
@@ -123,8 +130,8 @@ export function parseCardEffectTexts(texts: CardEffectTexts, cardId: string): Pa
   // S05 (GD-019): SCHEME fullText-fallback — только если ВСЕ effect*-слоты
   // пусты (никаких эффектов не собрано). Тайминг AFTER_COMBAT = «после
   // розыгрыша», его исполняет executeOnPlayEffects при playScheme.
-  if (effects.length === 0 && texts.fullText && texts.fullText.trim()) {
-    const seq = 0;
+  if (effects.every(effect => effect.timing === EffectTiming.ON_BOOST) && texts.fullText && texts.fullText.trim()) {
+    const seq = effects.length;
     const parsed = parseFieldText(texts.fullText, EffectTiming.AFTER_COMBAT);
     parsed.drafts.forEach((d, i) =>
       effects.push(finalize(d.draft, EffectTiming.AFTER_COMBAT, d.text, cardId, 'fullText', seq + i)),
@@ -316,6 +323,86 @@ function matchCobbleAndFog(text: string): Draft[] | null {
 }
 
 function matchCompound(text: string): Draft[] | null {
+  if (/^Draw 3 cards\. Then, put a card in your hand on top of your deck\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, value: 3 }, { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'STACK_FROM_HAND' }];
+  }
+  if (/^Houdini and Bess may swap spaces\. If they do, your other fighter is now in the combat\.?$/i.test(text)) {
+    return [{ type: EffectType.SWAP_HOUDINI_COMBATANTS, optional: true }];
+  }
+  if (/^If your fighter was defeated, set their health to 4 instead and place them in any space\.?$/i.test(text)) {
+    return [{ type: EffectType.HOUDINI_DEFEAT_RECOVERY, value: 4, uncancellable: true }];
+  }
+  if (/^You may return this card to your hand and choose a different card to play\. Resolve all effects on that card as normal\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'REPLACE_OWN_ATTACK', optional: true }];
+  }
+  if (/^You may BOOST this card twice\.?$/i.test(text)) {
+    return Array.from({ length: 2 }, () => ({ type: EffectType.BOOST, boostSource: 'PLAYER_CHOICE_HAND', optional: true }));
+  }
+  if (/^Return one card you boosted with to your hand\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'RECOVER_COMBAT_BOOST' }];
+  }
+  if (/^Look at your opponent's hand and choose a card for them to discard\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'DISCARD_FROM_OPPONENT_HAND' }];
+  }
+  if (/^The value of your opponent's card is equal to its BOOST value\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_OPPONENT_CARD_VALUE, opposingCardValue: 'boost' }];
+  }
+  if (/^You may deal 1 damage to an adjacent fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, target: EffectTarget.ANY_ADJACENT_FIGHTER, value: 1, optional: true }];
+  }
+  if (/^Draw cards equal to the amount of combat damage you took\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, count: { source: 'DAMAGE_TAKEN' } }];
+  }
+  if (/^Choose one of the fighters in the combat and move them up to 3 spaces\. They may move through their opposing fighters\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE, target: EffectTarget.COMBAT_FIGHTER, value: 3, canPassThroughEnemies: true }];
+  }
+  if (/^If you won the combat, you may discard 2 cards to gain 1 action\.?$/i.test(text)) {
+    return [{ type: EffectType.DISCARD_FOR_BENEFIT, value: 2, when: { kind: 'WON_COMBAT' } }];
+  }
+  if (/^You may discard 2 cards to deal 2 damage to an adjacent opposing fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.DISCARD_FOR_BENEFIT, value: 2, damageAdjacentAfterPlace: 2 }];
+  }
+  if (/^Place the Genie in any empty space\. Then, deal 1 damage to each adjacent fighter\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.SELF, damageAdjacentAfterPlace: 1 }];
+  }
+  if (/^Gain 1 action and choose one effect:.*draw 5 cards.*your cards' values are 4 and cannot be changed.*each opponent discards 2 cards\.?$/i.test(text)) {
+    return [
+      { type: EffectType.GAIN_ACTION, value: 1 },
+      { type: EffectType.CHOOSE_ONE, optionDrafts: [
+        { label: 'Draw 5 cards', drafts: [{ type: EffectType.DRAW_CARD, value: 5 }] },
+        { label: 'Your cards’ combat values are 4 this turn', drafts: [{ type: EffectType.FIX_TURN_CARD_VALUE, value: 4 }] },
+        { label: 'Each opponent discards 2 cards', drafts: [{ type: EffectType.OPPONENTS_CHOOSE_DISCARD, value: 2 }] },
+      ] },
+    ];
+  }
+  if (/^If Sun Wukong played this card, summon a Clone in Sun Wukong's space, then place Sun Wukong in a space in his zone\.?$/i.test(text)) {
+    return [{ type: EffectType.WUKONG_CLONE_SWAP }];
+  }
+  if (/^If your opponent played a defense card, TRICKED YOU\. TRICKED YOU: 4 ATK\.?$/i.test(text)) {
+    return [{ type: EffectType.BONUS_ATTACK, value: 4, bonusAttackName: 'Tricked You',
+      when: { kind: 'OPPONENT_PLAYED_DEFENSE' } }];
+  }
+  if (/^Any combat damage you would take is dealt to the opposing fighter instead\.?$/i.test(text)) {
+    return [{ type: EffectType.REFLECT_COMBAT_DAMAGE }];
+  }
+  if (/^Your opponent may discard 1 card from their hand\. If they don't, ignore their card's value\.?$/i.test(text)) {
+    return [{ type: EffectType.OFFER_DISCARD_TO_KEEP_DEFENSE }];
+  }
+  if (/^(?:If your opponent played a card, they may BOOST it|Your opponent may BOOST their (?:attack|card))\.?$/i.test(text)) {
+    return [{ type: EffectType.BOOST, boostSource: 'OPPONENT_CHOICE_HAND', optional: true }];
+  }
+  if (/^Sun Wukong recovers 1 health for each Clone on the board\.?$/i.test(text)) {
+    return [{ type: EffectType.HEAL, target: EffectTarget.SELF, count: { source: 'LIVING_CLONES' } }];
+  }
+  if (/^Take an OX FORM, TORTOISE FORM, or PHOENIX FORM from your discard pile and return it to your hand\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'RECOVER_WUKONG_FORM' }];
+  }
+  if (/^For each other friendly fighter adjacent to the opposing fighter, increase the value of this card by \+1\.?$/i.test(text)) {
+    return [{ type: EffectType.VALUE_PER_COUNT, count: { source: 'FRIENDLY_ADJACENT_TO_OPPONENT' } }];
+  }
+  if (/^Look at an opponent's hand and choose a card\. Put that card on the bottom of their deck\. You each draw 1 card\.?$/i.test(text)) {
+    return [{ type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'BOTTOM_FROM_OPPONENT_HAND' }];
+  }
   const cobbleAndFog = matchCobbleAndFog(text);
   if (cobbleAndFog) return cobbleAndFog;
   const roster = matchJekyllAndYennenga(text);
@@ -703,6 +790,24 @@ function matchCompound(text: string): Draft[] | null {
   return null;
 }
 
+function boostedWith(text: string): Draft | undefined {
+  if (/^BOOSTED WITH: If it's your turn, gain 1 action\.?$/i.test(text)) {
+    return { type: EffectType.GAIN_ACTION, value: 1, when: { kind: 'IS_OWN_TURN' } };
+  }
+  if (/^BOOSTED WITH: Look at an opponent's hand and choose a card for them to discard\.?$/i.test(text)) {
+    return { type: EffectType.REVEALED_CARD_CHOICE, cardChoice: 'DISCARD_FROM_OPPONENT_HAND' };
+  }
+  if (/^BOOSTED WITH: Houdini recovers 2 health\.?$/i.test(text)) {
+    return { type: EffectType.HEAL, value: 2, target: EffectTarget.NAMED_FIGHTER, fighterName: 'Houdini' };
+  }
+  if (/^BOOSTED WITH: Deal 2 damage to any fighter\.?$/i.test(text)) {
+    return { type: EffectType.DAMAGE, value: 2, target: EffectTarget.ANY_FIGHTER };
+  }
+  if (/^BOOSTED WITH: Draw 1 card\.?$/i.test(text)) {
+    return { type: EffectType.DRAW_CARD, value: 1 };
+  }
+}
+
 function matchJekyllAndYennenga(text: string): Draft[] | null {
   const form = /^(?:Transform (?:to|into)) (Dr\. Jekyll|Mr\. Hyde)\.?$/i.exec(text);
   if (form) return [{ type: EffectType.TRANSFORM_JEKYLL, value: /^Mr/i.test(form[1]) ? 1 : 0 }];
@@ -844,6 +949,9 @@ function matchDoBoth(
 
 /** null — не распознано */
 function parseSentence(sentence: string): Draft[] | null {
+  if (/^If an effect would let an opponent look at your hand, you may reveal this card and cancel that effect\.?$/i.test(sentence)) {
+    return [{ type: EffectType.HOUDINI_HAND_SHIELD }];
+  }
   const roster = matchJekyllAndYennenga(sentence);
   if (roster) return roster;
   const cobbleAndFog = matchCobbleAndFog(sentence);

@@ -299,7 +299,7 @@ bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
   // The three legacy sidekick rigs retain their authored 0.78 proportion (+-0.06).
   const FHeroSpec* Medusa = Find(true, true, TEXT("Medusa"));
   for (const FHeroSpec& Side : Specs()) {
-    if (!Medusa || Side.bHero || Side.bIdleOnly) continue;
+    if (!Medusa || Side.bHero || Side.bIdleOnly || Side.Stage == TEXT("TabletopMetal")) continue;
     const TCHAR* Name = *Side.FighterName;
     const float Ratio = Side.FigureTopUU / Medusa->FigureTopUU;
     AddInfo(FString::Printf(TEXT("%s / hero = %.3f (legacy sidekick scale 0.78)"), Name, Ratio));

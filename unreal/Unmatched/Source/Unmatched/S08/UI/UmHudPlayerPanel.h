@@ -58,9 +58,10 @@ struct UNMATCHED_API FUmSidekickView {
   int32 Hp = 0;
   int32 MaxHp = 0;
   bool bFallen = false;
+  bool bInReserve = false;
   bool operator==(const FUmSidekickView& O) const {
     return Id == O.Id && Name == O.Name && Key == O.Key && Number == O.Number && Hp == O.Hp && MaxHp == O.MaxHp &&
-           bFallen == O.bFallen;
+           bFallen == O.bFallen && bInReserve == O.bInReserve;
   }
 };
 

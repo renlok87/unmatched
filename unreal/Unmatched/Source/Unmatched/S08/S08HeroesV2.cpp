@@ -153,6 +153,7 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
       {TEXT("showcaseMeshPath"), &FHeroSpec::ShowcaseMeshPath, false},
       {TEXT("gameplayAlias"), &FHeroSpec::GameplayAlias, false},
       {TEXT("ownerHeroSlug"), &FHeroSpec::OwnerHeroSlug, false},
+      {TEXT("rigOwnerKey"), &FHeroSpec::RigOwnerKey, false},
   };
   for (const auto& Item : Strings) {
     if (!Item.bRequired && !Json.HasField(Item.Field)) continue;
@@ -165,6 +166,10 @@ bool ParseFighter(const FJsonObject& Json, FHeroSpec& Spec, FString& Error) {
   }
   if (!IsPathToken(Spec.Key) || !IsPathToken(Spec.Stage) || !IsPathToken(Spec.AudioKey)) {
     Error = TEXT("key, stage and audioKey may only use ASCII letters, digits and underscores");
+    return false;
+  }
+  if (!Spec.RigOwnerKey.IsEmpty() && !IsPathToken(Spec.RigOwnerKey)) {
+    Error = TEXT("rigOwnerKey must be an asset key");
     return false;
   }
   if (Spec.HitType != TEXT("BLADE") && Spec.HitType != TEXT("CLAW") && Spec.HitType != TEXT("ARROW") &&
@@ -270,6 +275,12 @@ bool TryParseRegistry(const FString& Text, TArray<FHeroSpec>& Out, FString& OutE
     OutError = FString::Printf(TEXT("fighters[%d]: %s"), Index, *Error);
     return false;
   }
+  for (const FHeroSpec& Spec : Parsed) {
+    if (!Spec.RigOwnerKey.IsEmpty() && !Keys.Contains(Spec.RigOwnerKey)) {
+      OutError = FString::Printf(TEXT("%s references an unknown rigOwnerKey"), *Spec.Key);
+      return false;
+    }
+  }
   Out = MoveTemp(Parsed);
   return true;
 }
@@ -333,7 +344,8 @@ FString PedestalMaterialPath(const FHeroSpec& Spec, ES08TeamSlot Look) {
 }
 
 FString SkeletonPath(const FHeroSpec& Spec) {
-  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/Rig/SK_%s_Skeleton"), *Spec.Key, *Spec.Key);
+  const FString& RigKey = Spec.RigOwnerKey.IsEmpty() ? Spec.Key : Spec.RigOwnerKey;
+  return FString::Printf(TEXT("/Game/PipelineCandidates/%s/Rig/SK_%s_Skeleton"), *RigKey, *RigKey);
 }
 
 FString ClipPath(const FHeroSpec& Spec, EClip Clip) {

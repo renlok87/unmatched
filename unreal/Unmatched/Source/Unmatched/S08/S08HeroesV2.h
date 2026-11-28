@@ -123,6 +123,7 @@ struct FHeroSpec {
   FString GameplayAlias;     // optional exact server name for a figure with a distinct ArtView name
   FString OwnerHeroSlug;     // optional roster owner, used when a snapshot supplies heroSlug
   bool bIdleOnly = false;    // tabletop rigid casts keep the neutral Idle and use normal cue fallbacks
+  FString RigOwnerKey;       // optional registered cast whose canonical skeleton is shared
 };
 
 /** The stored fighter registry. References are stable for the life of the process. */

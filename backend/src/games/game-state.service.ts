@@ -81,6 +81,8 @@ export interface SerializedGameState {
     ar?: number; // actionsRemaining — оставшиеся действия в ходу (легаси-сейвы без поля → дефолт в getActionsRemaining)
     act?: number; // actionsTakenThisTurn
     sf?: boolean; // startedOnFog
+    ftv?: GameState['metadata']['fixedTurnCardValue'];
+    lhs?: GameState['metadata']['lastHandShield'];
     // Раньше ТЕРЯЛИСЬ при save/load — бой выживал только в Redis-кеше (TTL!):
     ci?: SerializedCombatInfo; // combatInfo — текущий бой
     cc?: GameStateMetadata['combatEffectContinuation'];
@@ -147,6 +149,10 @@ export interface SerializedCombatInfo {
   av: number; // attackValue — ТОЛЬКО печатное значение атакующей карты
   bv?: number; // boostValue — сумма boost (face-down до reveal; см. filterPrivateData)
   cbc?: string; // cardBoostCardId — instance id карты-BOOST (Second Shot)
+  rab?: number;
+  rdb?: number;
+  sbi?: CombatState['spentBoostCardIds'];
+  rai?: CombatState['replacedOwnAttackIds'];
   abc?: string; // abilityBoostCardId — instance id ability-boost карты (Arthur)
   dv: number; // defenseValue
   pv?: number; // predictedAttackValue
@@ -267,6 +273,8 @@ export function serializeGameState(state: GameState): SerializedGameState {
       ar: state.metadata.actionsRemaining,
       act: state.metadata.actionsTakenThisTurn,
       sf: state.metadata.startedOnFog,
+      ftv: state.metadata.fixedTurnCardValue,
+      lhs: state.metadata.lastHandShield,
       ci: state.metadata.combatInfo
         ? {
             aid: state.metadata.combatInfo.attackerId,
@@ -277,6 +285,10 @@ export function serializeGameState(state: GameState): SerializedGameState {
             av: state.metadata.combatInfo.attackValue,
             bv: state.metadata.combatInfo.boostValue,
             cbc: state.metadata.combatInfo.cardBoostCardId,
+            rab: state.metadata.combatInfo.revealedAttackBoost,
+            rdb: state.metadata.combatInfo.revealedDefenseBoost,
+            sbi: state.metadata.combatInfo.spentBoostCardIds,
+            rai: state.metadata.combatInfo.replacedOwnAttackIds,
             abc: state.metadata.combatInfo.abilityBoostCardId,
             dv: state.metadata.combatInfo.defenseValue,
             pv: state.metadata.combatInfo.predictedAttackValue,
@@ -419,6 +431,8 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       actionsRemaining: data.m.ar,
       actionsTakenThisTurn: data.m.act,
       startedOnFog: data.m.sf,
+      fixedTurnCardValue: data.m.ftv,
+      lastHandShield: data.m.lhs,
       combatInfo: data.m.ci
         ? {
             attackerId: data.m.ci.aid,
@@ -429,6 +443,10 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
             attackValue: data.m.ci.av,
             boostValue: data.m.ci.bv,
             cardBoostCardId: data.m.ci.cbc,
+            revealedAttackBoost: data.m.ci.rab,
+            revealedDefenseBoost: data.m.ci.rdb,
+            spentBoostCardIds: data.m.ci.sbi,
+            replacedOwnAttackIds: data.m.ci.rai,
             abilityBoostCardId: data.m.ci.abc,
             defenseValue: data.m.ci.dv,
             predictedAttackValue: data.m.ci.pv,
@@ -1047,7 +1065,7 @@ export class GameStateService {
     // Второму игроку отправляем лишь счётчик.
     if (publicMetadata.pendingEffects) {
       publicMetadata.pendingEffects = publicMetadata.pendingEffects.map((effect) => {
-        const { optionEffects, effectContext, card, ...choice } = effect;
+        const { optionEffects, effectContext, card, declineChoice, damageChoiceAfterDiscard, ...choice } = effect;
         if (choice.playerId === playerId) return choice;
         return {
           ...choice,

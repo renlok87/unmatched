@@ -115,6 +115,7 @@ export class DeckManagementService {
     state: GameState,
     userId: string,
     cardInstanceId: string,
+    causedBy?: string,
   ): Promise<GameState> {
     this.logger.debug(`Discarding card ${cardInstanceId} for user ${userId}`);
 
@@ -139,7 +140,7 @@ export class DeckManagementService {
       { ...card, isVisible: false },
     ];
 
-    return {
+    const discarded: GameState = {
       ...state,
       handZones: {
         ...state.handZones,
@@ -153,6 +154,8 @@ export class DeckManagementService {
         [userId]: newDiscard,
       },
     };
+    return causedBy && causedBy !== userId && /^And the Beautiful Bess!$/i.test(card.nameEn ?? card.name)
+      ? this.drawCards(discarded, userId, 1) : discarded;
   }
 
   /**
@@ -164,6 +167,7 @@ export class DeckManagementService {
   async discardRandomCard(
     state: GameState,
     userId: string,
+    causedBy?: string,
   ): Promise<{ gameState: GameState; discardedCard: Card }> {
     this.logger.debug(`Discarding random card for user ${userId}`);
 
@@ -176,7 +180,7 @@ export class DeckManagementService {
     const drawn = stateRandomInt(state, handZone.cards.length);
     const card = handZone.cards[drawn.value];
 
-    const newState = await this.discardCard(drawn.state, userId, card.id);
+    const newState = await this.discardCard(drawn.state, userId, card.id, causedBy);
 
     return {
       gameState: newState,

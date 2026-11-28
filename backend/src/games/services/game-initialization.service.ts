@@ -42,6 +42,8 @@ import { distancesFrom, hasTopology, posKey } from '../../game-engine/engine/boa
 import { randomRngState, rngShuffle, type RngState } from '../../game-engine/engine/rng';
 import { fogPending, isInvisibleMan } from '../../game-engine/engine/invisible-man';
 import { JEKYLL, openJekyllTurnChoice } from '../../game-engine/engine/jekyll-hyde';
+import { openWukongTurnChoice, WUKONG_SLUG } from '../../game-engine/engine/wukong';
+import { openGenieTurnChoice } from '../../game-engine/engine/genie';
 import type { Board } from '@prisma/client';
 
 const STARTING_HAND_SIZE = 5;
@@ -168,24 +170,26 @@ export class GameInitializationService {
         : null;
 
       const sidekickFighters: Fighter[] = sidekicks.map((sk, i) => {
+        const startsInReserve = heroSlug === WUKONG_SLUG;
         // GD-016: легальная серверная расстановка — сайдкик на отдельной
         // свободной клетке, разделяющей хотя бы одну зону с героем
-        const position = reservedStarts
+        const position = startsInReserve ? { x: -1, y: -1 } : reservedStarts
           ? this.findTopologySidekickSpace(
               boardState,
               new Set([...occupied, ...reservedStarts]),
               basePos,
             )
           : this.findSidekickCell(boardState, occupied, basePos);
-        occupied.add(`${position.x}:${position.y}`);
+        if (!startsInReserve) occupied.add(posKey(position));
         return {
           id: `f-${seat}-sk${i}`,
           ownerId: player.userId,
           heroId: hero.id,
           name: sk.name || `${hero.name} Sidekick ${i + 1}`,
           type: FighterType.MINION,
-          health: sk.health ?? 1,
+          health: startsInReserve ? 0 : sk.health ?? 1,
           maxHealth: sk.health ?? 1,
+          ...(startsInReserve && { isDefeated: true }),
           position,
           effects: [],
           hasSidekick: false,
@@ -308,7 +312,8 @@ export class GameInitializationService {
       return pending ? [pending] : [];
     });
     if (fogSetup.length) state = { ...state, metadata: { ...state.metadata, pendingEffects: fogSetup } };
-    state = openJekyllTurnChoice(state);
+    state = openWukongTurnChoice(openJekyllTurnChoice(state));
+    state = openGenieTurnChoice(state);
     if (fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId && fighter.heroSlug === 'dracula') && this.abilityRegistry) {
       state = await this.abilityRegistry.triggerOnTurnStartExtended('dracula', state, state.currentTurnPlayerId);
     }

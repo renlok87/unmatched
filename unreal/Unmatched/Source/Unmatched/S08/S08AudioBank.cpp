@@ -12,6 +12,7 @@ const TArray<FBankRow>& Rows() {
 #define S08_AUDIO_BANK(Id, Paths) {Id, Paths},
   static const TArray<FBankRow> Table = {
 #include "S08AudioBankData.inl"
+#include "S08StageMagicAudioBankData.inl"
   };
 #undef S08_AUDIO_BANK
   return Table;
