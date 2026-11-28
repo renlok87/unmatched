@@ -1,0 +1,213 @@
+{
+  "schema": "unmatched.yennenga-archer-current-roster-readback/1",
+  "worktree_commit": "856d7c704ed44f48f0fa95d21b7f04dd04c70bc9",
+  "package_stamp": {
+    "schema": "unmatched.staged-build-stamp/1",
+    "commit": "f42127c589b3338fbc02d2acbd8271b60db7f110",
+    "sourceHash": "e018a2d0f675bafe8fdf0eaf58660791d980e68b170c21c66c370fd4ea67e029",
+    "sourceFiles": 516,
+    "builtAt": "2026-11-28T09:01:45.8852208+05:00",
+    "skipBuild": true
+  },
+  "editor_automation": [
+    "Unmatched.S08.HeroesV2.HarpyNumber the harpy digit 1..3 - the last label digit, 1 without one (AN-31, VR-07/72)",
+    "Unmatched.S08.HeroesV2.Actor fighter actor shows v2 figures by default, legacy figures with -S08HeroesLegacy, and plays the clips",
+    "Unmatched.S08.HeroesV2.Assets look-dev C meshes, MIs, canonical skeletons and H2Anim clips load and match",
+    "Unmatched.S08.HeroesV2.BaseDigitPlacement flat upright digit on the camera side inside the pedestal top (AN-31, VR-Z1R-03)",
+    "Unmatched.S08.HeroesV2.BaseDigitStates the digit hides for a Place transfer and from the death dissolve (AN-31, VR-Z1R-03)",
+    "Unmatched.S08.HeroesV2.BenchClipPose -BenchClipPose list parser and q resolution (AN-17, VR-17)",
+    "Unmatched.S08.HeroesV2.Clips chosen per combat event, Idle phase per fighter",
+    "Unmatched.S08.HeroesV2.Contact LungeAttack carries the Contact notify at the profile frame (DE-010)",
+    "Unmatched.S08.HeroesV2.Dissolve Masked dissolve MICs over the Opaque master, ash by default (DE-011, VR-13)",
+    "Unmatched.S08.HeroesV2.DissolveStyle ash by default, -S08DissolveFade and reduced motion fade (VR-13, AN-29 / FX-27)",
+    "Unmatched.S08.HeroesV2.Facing rig v2 (+X) turned to the legacy +Y / -Y facing on both board sides",
+    "Unmatched.S08.HeroesV2.FxChannels CPD 5-10 slots, neutral 0, cream RimColor, the flash / rim curves (FX-05)",
+    "Unmatched.S08.HeroesV2.FxChannelTiming the hit / defense / hover channels at the card time stamps, ms not s (FX-06/17/19)",
+    "Unmatched.S08.HeroesV2.HitTint M_UM_Figure_v2 has the CPD hit tint slot, neutral by default (DE-010)",
+    "Unmatched.S08.HeroesV2.Mapping fighter name to v2 assets on an art board by default, none with -S08HeroesLegacy or on the grey board",
+    "Unmatched.S08.HeroesV2.Registry loads data, and rejects an invalid registry without partial registration",
+    "Unmatched.S08.HeroesV2.Scale visible figure height normalised to the per-hero budget"
+  ],
+  "maps": [
+    {
+      "map": "marmoreal",
+      "fixture_sha256": "27e2fd2c90ea00a7c3cc12083b36b05ab29781b0b7dd04048cd720d1066b929a",
+      "bench_scene": "scene fixture=S08BenchMarmoreal-TabletopMetalYennengaArchers.json board=7x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-1-sk0 art=1 profile=marmoreal-original views=K1+K2x2.5 warmup=18 settle=6 measure=3 fps=60 profileGpu=0 csv=0",
+      "bench_assignments": {
+        "f-1-sk0": "heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Archers hero=0 look=P2 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4 boundsTop=72.01 figureTop=72.01 budget=72.0",
+        "f-1-sk1": "heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Archers hero=0 look=P2 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4 boundsTop=72.01 figureTop=72.01 budget=72.0"
+      },
+      "bench_screenshots": [
+        {
+          "name": "bench-K1-1920x1080.png",
+          "sha256": "70870b44f8658647b034c83253f5e3dd3f686fe0b7e8ac28f82ddb990d5801c3",
+          "bytes": 4091641,
+          "pixels": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "name": "bench-K2x2p5-1920x1080.png",
+          "sha256": "fa65f354da82d3546552a5c161e26c5d71b0bf140ae7599b9c0cc3f0d999f430",
+          "bytes": 3922217,
+          "pixels": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "artview_targets": [
+        {
+          "id": "f-1-sk0",
+          "key": "YennengaArcher",
+          "spaceId": "M19",
+          "look": "P2",
+          "observedScale": 1.6
+        },
+        {
+          "id": "f-1-sk1",
+          "key": "YennengaArcher",
+          "spaceId": "M10",
+          "look": "P2",
+          "observedScale": 1.6
+        }
+      ],
+      "artview_screenshots": [
+        {
+          "name": "K1.png",
+          "sha256": "b6c075e764bdf7a7e64af3d7a54f470c7b4b23a72a14a8e6b871bdda15572cfc",
+          "bytes": 4110740,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/marmoreal/K1.png"
+        },
+        {
+          "name": "K2-YennengaArcher-1.png",
+          "sha256": "337c85c775eb40a5fe29655031d22bc5a31269216dda06f215b702e42e95f147",
+          "bytes": 3898174,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/marmoreal/K2-YennengaArcher-1.png"
+        },
+        {
+          "name": "K2-YennengaArcher-2.png",
+          "sha256": "60b0b9a4fc16078a2ebb51b84f8eafd83ed3e986f79fe1b8ad2886d409a1fdee",
+          "bytes": 3769228,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/marmoreal/K2-YennengaArcher-2.png"
+        }
+      ]
+    },
+    {
+      "map": "sarpedon",
+      "fixture_sha256": "7005a195f1462c5a93bc2c89bfca9cdc35aba10099ef60ecebd3422cbf3c6b21",
+      "bench_scene": "scene fixture=S08BenchSarpedon-TabletopMetalYennengaArchers.json board=9x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-1-sk0 art=1 profile=sarpedon-original views=K1+K2x2.5 warmup=18 settle=6 measure=3 fps=60 profileGpu=0 csv=0",
+      "bench_assignments": {
+        "f-1-sk0": "heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Archers hero=0 look=P2 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4 boundsTop=72.01 figureTop=72.01 budget=72.0",
+        "f-1-sk1": "heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal mi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Archers hero=0 look=P2 base=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base baseMi=/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Materials/MI_YennengaArcher_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/YennengaArcher/Rig/SK_YennengaArcher_Skeleton.SK_YennengaArcher_Skeleton clips=1/4 boundsTop=72.01 figureTop=72.01 budget=72.0"
+      },
+      "bench_screenshots": [
+        {
+          "name": "bench-K1-1920x1080.png",
+          "sha256": "c1e4cd92083b44b3a5706ad4c268428bb53fef55aa15670a18f9e83c10890820",
+          "bytes": 4144980,
+          "pixels": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "name": "bench-K2x2p5-1920x1080.png",
+          "sha256": "128f7a44bb78951263c1d202f8afdd449118cb86fc4654aa2bd9c54e89f25602",
+          "bytes": 4032916,
+          "pixels": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "artview_targets": [
+        {
+          "id": "f-1-sk0",
+          "key": "YennengaArcher",
+          "spaceId": "S25",
+          "look": "P2",
+          "observedScale": 1.6
+        },
+        {
+          "id": "f-1-sk1",
+          "key": "YennengaArcher",
+          "spaceId": "S36",
+          "look": "P2",
+          "observedScale": 1.6
+        }
+      ],
+      "artview_screenshots": [
+        {
+          "name": "K1.png",
+          "sha256": "42f981c9226fc0d20fd81a33c883870dbf9c9c61cd3357ce34c047bcfd983653",
+          "bytes": 4165362,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/sarpedon/K1.png"
+        },
+        {
+          "name": "K2-YennengaArcher-1.png",
+          "sha256": "ae2c34f560823160faaaa46806cfc6d247829f7305153b58ecec6aef7993acbd",
+          "bytes": 4009469,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/sarpedon/K2-YennengaArcher-1.png"
+        },
+        {
+          "name": "K2-YennengaArcher-2.png",
+          "sha256": "a6fb1905273d8c12d43e8a4c3430f20d693733d02dc288a438eb4fd8f9e3afcb",
+          "bytes": 3620232,
+          "pixels": [
+            1920,
+            1080
+          ],
+          "archived_path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/sarpedon/K2-YennengaArcher-2.png"
+        }
+      ]
+    }
+  ],
+  "art_hub_assignment": {
+    "figureKey": "yennenga-archer",
+    "heroLink": {
+      "hero": "Yennenga",
+      "role": "sidekick",
+      "note": "Два одинаковых Archers из Hero.sidekicks, один оригинальный скульпт проекта"
+    },
+    "assignment": {
+      "key": "YennengaArcher",
+      "stage": "TabletopMetal",
+      "fighterName": "Archers",
+      "scale": 1.5999778509140015,
+      "preview": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K2-YennengaArcher-1.png",
+        "root": "repo",
+        "kind": "image",
+        "exists": true,
+        "servable": true,
+        "role": "кадр на доске K2",
+        "bytes": 3905011,
+        "mtime": "2026-11-28T03:15:57.393Z",
+        "shaCheck": "not-declared"
+      }
+    }
+  },
+  "fixtures": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/fixtures"
+}

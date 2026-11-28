@@ -4,7 +4,14 @@
   "database_verification": {
     "database": "unmatched",
     "filter": "Hero linked to at least one Card with count > 0",
-    "hero_count": 70
+    "hero_count": 70,
+    "recheck": {
+      "date": "2026-11-28",
+      "after_roster_commit": "902cd34c1",
+      "matching_hero_names_and_card_counts": 70,
+      "positive_card_rows": 880,
+      "positive_card_copies": 2094
+    }
   },
   "art_hub_snapshot": "docs/art-pipeline/art-hub-snapshot.json",
   "art_hub_links": "docs/art-pipeline/hero-links.json",
@@ -4072,7 +4079,8 @@
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/scale-proof.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/checks.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/capture.json",
-        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/capture.json"
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/sarpedon/capture.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/roster-recheck/readback.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "4afc71d0-ab7d-4ae0-b911-7e21eaacf253",
@@ -4113,7 +4121,7 @@
         ]
       },
       "figure_id": "Yennenga/sidekick/yennenga-archer",
-      "current_stage": "Both fighter instances passed grouped ArtView and Win64 Development Bench on Marmoreal and Sarpedon in the isolated worktree. The shared H2 cast uses neutral Idle and occupies 79.24% of a cell by pedestal diameter. All 17 HeroesV2 tests passed. Art Hub resolved the primary assignment in the worktree. Runtime assets, primary Art Hub assignment and staged build in fix/admin-panel await safe integration.",
+      "current_stage": "One H2 cast is assigned to both Archers by the game registry and Art Hub. It uses a neutral Idle and occupies 79.24% of a cell by pedestal diameter. After the roster update, both instances passed grouped ArtView and Win64 Development Bench on Marmoreal and Sarpedon. All 17 HeroesV2 tests passed.",
       "front_approval_score": 8.1,
       "visual_card_id": "AN-170",
       "source_only_tripo_job_id": "30ac6aaf-6e79-412a-b674-741944b22245",
