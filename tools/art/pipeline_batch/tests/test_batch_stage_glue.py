@@ -455,6 +455,125 @@ def test_post_1b_dry_run(tmp_path, capsys):
     assert spec["source_id"] == "tripo-2f8580c9-draft" and spec["operations"][0]["credits"]["observed_debit"] == 30
 
 
+def test_post_1b_uses_prepared_versioned_front(tmp_path, capsys, monkeypatch):
+    from subprocess import CompletedProcess
+
+    repo = hero_repo(tmp_path)
+    asset = repo / "art/pipeline-candidates/ASSET-TEST-HERO-001"
+    run = asset / "20261014-draft-tripo"
+    old_front = "art/imagegen/concept-test-hero-codex/design/test-hero-front.png"
+    front_path = "art/imagegen/concept-test-hero-codex/checks/design-front-g3/test-hero-front.png"
+    front = png(repo / front_path, color=(25, 35, 45))
+    prompt = front.with_name("prompt.txt")
+    prompt.write_text("Accepted versioned front", encoding="utf-8")
+    prepared_front = {"path": front_path, "sha256": b.sha256(front)}
+    request = wj(run / "generation-request/generation-requests/front.json", {
+        "asset_id": asset.name, "service": "tripo-studio", "mode": "single-image", "model_label": "H3.1",
+        "request_key": "prepared", "inputs": {"front": prepared_front},
+    })
+    manifest = wj(run / "generation-request/manifest.json", {
+        "asset_id": asset.name, "generation_requests": [{"request_key": "prepared",
+        "path": "generation-requests/front.json", "sha256": b.sha256(request)}],
+    })
+    dl = tmp_path / "model.glb"
+    dl.write_bytes(make_glb({"p": [[0, 0, 0], [1, 1, 1], [0, 1, 0]]}))
+    task = "2f8580c9-aaaa"
+    args = ["test-hero", task, str(dl), "100", "70", "--date", "20261014", "--repo", str(repo)]
+
+    assert post_1b.main(args + ["--front", old_front]) == 2
+    assert not (run / "source").exists() and not (asset / "source-specs").exists() and dl.is_file()
+    original_front = front.read_bytes()
+    png(front, color=(80, 100, 120))
+    assert post_1b.main(args) == 2
+    assert not (run / "source").exists() and not (run / "reports").exists() and dl.is_file()
+    front.write_bytes(original_front)
+
+    assert post_1b.main(args + ["--dry-run"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["front_input"] == prepared_front
+    assert plan["generation_request"] == b.rel(request, repo)
+    assert plan["visual_card_id"] == "AN-200"
+    assert dl.is_file()
+
+    monkeypatch.setattr(b, "run", lambda args, cwd: CompletedProcess(args, 0, "", ""))
+    assert post_1b.main(args + ["--front", front_path]) == 0
+    spec = json.loads((asset / "source-specs/tripo-2f8580c9-draft.json").read_text(encoding="utf-8"))
+    report = json.loads((run / "reports/tripo-run.json").read_text(encoding="utf-8"))
+    assert spec["generation"]["views"] == {"front": prepared_front, "left": None, "right": None, "back": None}
+    assert spec["generation"]["input_manifest"] == b.rel(request, repo)
+    assert spec["generation"]["concept_prompts"] == b.rel(prompt, repo)
+    assert report["front_input"] == prepared_front and report["visual_card_id"] == "AN-200"
+    assert report.get("studio_settings_after") is None
+    assert manifest.is_file() and not dl.exists()
+
+
+def test_post_1b_reuses_registered_draft_without_rewriting_spec(tmp_path, monkeypatch):
+    repo = hero_repo(tmp_path)
+    asset = repo / "art/pipeline-candidates/ASSET-TEST-HERO-001"
+    run = asset / "20261014-draft-tripo"
+    tripo = run / "generation-request"
+    task = "2f8580c9-aaaa"
+    sid = "tripo-2f8580c9-draft"
+    glb = run / "source/test-hero-draft-tripo-2f8580c9.glb"
+    glb.parent.mkdir(parents=True)
+    glb.write_bytes(make_glb({"p": [[0, 0, 0], [1, 1, 1], [0, 1, 0]]}))
+    front = repo / "art/imagegen/concept-test-hero-codex/design/test-hero-front.png"
+    original_front = {"path": b.rel(front, repo), "sha256": b.sha256(front)}
+    replacement = png(front.parent / "replacement.png", color=(30, 60, 60))
+    replacement_front = {"path": b.rel(replacement, repo), "sha256": b.sha256(replacement)}
+    requests = []
+    for item in (original_front, replacement_front):
+        name = item["sha256"][:16]
+        path = f"generation-requests/{name}.json"
+        request = wj(tripo / path, {"asset_id": asset.name, "service": "tripo-studio", "mode": "single-image",
+                                  "model_label": "H3.1", "request_key": name, "inputs": {"front": item}})
+        requests.append({"request_key": name, "path": path, "sha256": b.sha256(request)})
+    draft = {"role": "draft-glb", "path": b.rel(glb, repo), "expected_sha256": b.sha256(glb),
+             "expected_bytes": glb.stat().st_size}
+    spec = {"source_id": sid, "asset_id": asset.name, "task_id": task,
+            "task_url": f"https://studio.tripo3d.ai/workspace/generate/{task}",
+            "generation": {"views": {"front": original_front}, "input_manifest": None}, "files": [draft],
+            "operations": [{"op": "generate", "credits": {"quoted": 30, "balance_before": 100, "balance_after": 70}}]}
+    spec_path = wj(asset / f"source-specs/{sid}.json", spec)
+    manifest = wj(tripo / "manifest.json", {"asset_id": asset.name, "generation_requests": requests,
+                                          "sources": {sid: {"spec": spec, "files": [{"role": "draft-glb",
+                                              "path": draft["path"], "sha256": draft["expected_sha256"],
+                                              "bytes": draft["expected_bytes"]}]}}})
+    report = wj(run / "reports/tripo-run.json", {"task_id": task, "orthos": {"exit": 0}, "findings": ["reviewed"]})
+    wj(run / "orthos/ortho-framing.json", {})
+    for view in ("front", "left", "back", "right"):
+        png(run / f"orthos/ortho_{view}.png")
+    output_before = {path: path.read_bytes() for path in (glb, spec_path, report, manifest)}
+    download = tmp_path / "new.glb"
+    args = ["test-hero", task, str(download), "98", "68", "--date", "20261014", "--repo", str(repo), "--front"]
+
+    def unexpected_subprocess(*_):
+        raise AssertionError("completed registration must be reused")
+
+    monkeypatch.setattr(b, "run", unexpected_subprocess)
+    assert post_1b.main(args[:-1]) == 0
+    assert post_1b.main(args + [original_front["path"]]) == 0
+    assert post_1b.main(args + [replacement_front["path"]]) == 2
+    download.write_bytes(make_glb({"p": [[0, 0, 0], [1, 1, 1], [0, 3, 0]]}))
+    assert post_1b.main(args + [original_front["path"]]) == 2
+    assert download.is_file()
+    assert {path: path.read_bytes() for path in output_before} == output_before
+
+    from subprocess import CompletedProcess
+
+    def render_only(command, cwd):
+        assert command[1] == "tools/art/concept/draft_orthos.py"
+        return CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(b, "run", render_only)
+    wj(report, {"task_id": task, "orthos": {"exit": 1}, "findings": ["reviewed"]})
+    assert post_1b.main(args[:-1]) == 2  # отличающийся новый GLB сохраняется, даже при незавершённом отчёте
+    assert post_1b.main([*args[:2], str(glb), *args[3:-1]]) == 0
+    resumed = json.loads(report.read_bytes())
+    assert (resumed["orthos"]["exit"], resumed["findings"], resumed["balance_before"]) == (0, ["reviewed"], 100)
+    assert spec_path.read_bytes() == output_before[spec_path] and manifest.read_bytes() == output_before[manifest]
+
+
 def test_post_h2_dry_run_part_boxes(tmp_path, capsys):
     repo = hero_repo(tmp_path)
     src = repo / "art/pipeline-candidates/ASSET-TEST-HERO-001/20261014-h2-tripo/source"
