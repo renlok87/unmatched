@@ -2434,14 +2434,16 @@
       "asset_id": "ASSET-THE-JABBERWOCK-001",
       "art_hub": "lookdev_only",
       "route": "imagegen_tripo_studio",
-      "status": "ожидает приёмки",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/missing-sidekick-briefs.md",
       "concepts": [
         "art/imagegen/concept-the-jabberwock-codex/design/the-jabberwock-front.png",
         "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png"
       ],
-      "source_meshes": [],
+      "source_meshes": [
+        "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/source/the-jabberwock-draft-tripo-7281b69a.glb"
+      ],
       "reports": [
         "docs/backend-api/08-heroes-abilities.md",
         "docs/art-pipeline/ROSTER-SETS-PLAN-2026-10-21.md",
@@ -2458,16 +2460,62 @@
         "docs/art-pipeline/rig/jabberwock-proxy/probe-results.json",
         "docs/art-pipeline/rig/jabberwock-proxy/um-fbx/verification.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/jabberwock-request.json",
-        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+        "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/source-specs/tripo-7281b69a-draft.json",
+        "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/reports/tripo-run.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/README.md",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/the-jabberwock/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/ue-import-readback.json"
       ],
       "historical_tripo_jobs": [],
-      "tripo_job_id": null,
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "tripo_job_id": "7281b69a-de04-46c8-ae13-fb73d739f679",
+      "Marmoreal": {
+        "result": "pass_1b_neutral_preview",
+        "mode": "uncooked_artview",
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/fixtures/S08BenchMarmoreal-WolfJabberwock.json",
+        "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/capture.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/trace.txt",
+        "fighter_id": "f-0-sk0",
+        "spaceId": "M14",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K2-TheJabberwock-f-0-sk0.png",
+        "instances": [
+          {
+            "fighter_id": "f-0-sk0",
+            "spaceId": "M14",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K2-TheJabberwock-f-0-sk0.png"
+          }
+        ],
+        "scale": 1.77566,
+        "cell_coverage": 0.7999965949590773,
+        "production_eligible": false
+      },
+      "Sarpedon": {
+        "result": "pass_1b_neutral_preview",
+        "mode": "uncooked_artview",
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/fixtures/S08BenchSarpedon-WolfJabberwock.json",
+        "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/capture.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/trace.txt",
+        "fighter_id": "f-0-sk0",
+        "spaceId": "S24",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K2-TheJabberwock-f-0-sk0.png",
+        "instances": [
+          {
+            "fighter_id": "f-0-sk0",
+            "spaceId": "S24",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K2-TheJabberwock-f-0-sk0.png"
+          }
+        ],
+        "scale": 1.77566,
+        "cell_coverage": 0.7999965949590773,
+        "production_eligible": false
+      },
       "figure_id": "Alice/sidekick/the-jabberwock",
-      "current_stage": "Owner approved the winged rig family. Accepted 1a front G4 and weighted 24-bone proxy preserved. Offline Tripo draft preflight passed; the draft is queued after Kakodaemon and The Jackalope.",
+      "current_stage": "Tripo 1b geometry, satin finish and neutral seated fit verified in isolated UE ArtView on both boards. First Jabberwock draft; 1c and deforming clips remain pending.",
       "front_review_score": 8.1,
-      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+      "draft_stage_history": "Owner approved the winged rig family. Accepted 1a front G4 and weighted 24-bone proxy preserved. Offline Tripo draft preflight passed; the draft is queued after Kakodaemon and The Jackalope."
     },
     {
       "hero": "Sinbad",
@@ -9109,7 +9157,7 @@
       "asset_id": "ASSET-WOLF-001",
       "art_hub": "proposed",
       "route": "imagegen_tripo_studio",
-      "status": "GLB получен",
+      "status": "проверен в Unreal",
       "source_gate": "source_identified",
       "brief": "art/pipeline-candidates/ASSET-WOLF-001/asset-card.yaml",
       "concepts": [
@@ -9162,19 +9210,73 @@
         "docs/art-pipeline/rig/wolf-draft-envelope/motion-readback.json",
         "docs/art-pipeline/rig/wolf-draft-envelope/discrete-geometry-readback.json",
         "docs/art-pipeline/rig/wolf-draft-envelope/stock-contact/summary.json",
-        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
+        "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/README.md",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf/build-report.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/ue-import-readback.json"
       ],
       "historical_tripo_jobs": [],
       "tripo_job_id": "eb78f70c-3089-4472-9ac1-80c9a55b5161",
-      "Marmoreal": null,
-      "Sarpedon": null,
+      "Marmoreal": {
+        "result": "pass_1b_neutral_preview",
+        "mode": "uncooked_artview",
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/fixtures/S08BenchMarmoreal-WolfJabberwock.json",
+        "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/capture.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "M19",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K2-Wolf-f-1-sk0.png",
+        "instances": [
+          {
+            "fighter_id": "f-1-sk0",
+            "spaceId": "M19",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K2-Wolf-f-1-sk0.png"
+          },
+          {
+            "fighter_id": "f-1-sk1",
+            "spaceId": "M22",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/marmoreal/K2-Wolf-f-1-sk1.png"
+          }
+        ],
+        "scale": 1.46287,
+        "cell_coverage": 0.7999966012050992,
+        "production_eligible": false
+      },
+      "Sarpedon": {
+        "result": "pass_1b_neutral_preview",
+        "mode": "uncooked_artview",
+        "fixture": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/fixtures/S08BenchSarpedon-WolfJabberwock.json",
+        "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/capture.json",
+        "k1": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K1.png",
+        "trace": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/trace.txt",
+        "fighter_id": "f-1-sk0",
+        "spaceId": "S22",
+        "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K2-Wolf-f-1-sk0.png",
+        "instances": [
+          {
+            "fighter_id": "f-1-sk0",
+            "spaceId": "S22",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K2-Wolf-f-1-sk0.png"
+          },
+          {
+            "fighter_id": "f-1-sk1",
+            "spaceId": "S35",
+            "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/sarpedon/K2-Wolf-f-1-sk1.png"
+          }
+        ],
+        "scale": 1.46287,
+        "cell_coverage": 0.7999966012050992,
+        "production_eligible": false
+      },
       "note": "One verified original woodland-wolf design covers two interchangeable instances. Front G3 shows four paws sharing the pedestal edge. The visual source and rights for Ancient Leshen remain a separate row.",
       "figure_id": "Ancient Leshen/sidekick/wolf",
-      "current_stage": "1c r2 regenerated after local tail repair. Front generation limit reached. G3 differs in native image size. G4 matches the dimensions and fails relative height and pedestal alignment. No saved G3 or G4 triplet passed. Reimported draft rig passed nine kinematics checks with four distinct source supports. The refined FBX passes the four support checks and preserves keyframes and the 33.599 UU radius. No skin-stretch warning was found in 237 samples. In 14 poses, intersecting triangle pair occurrences fell from 1,113 to 354 over the common region, with 54 new occurrences against the original motion. Working H2 topology and production acceptance are pending.",
+      "current_stage": "Tripo 1b geometry, satin finish and neutral seated fit verified in isolated UE ArtView on both boards. Corrected Wolf draft; 1c remains in rework.",
       "draft_skin_candidate": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/fold-repair/AM_Wolf_DraftMotionProbe_smoothed.fbx",
       "front_review_score": 8.1,
       "sheet_review_score": 7.5,
-      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md"
+      "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
+      "draft_stage_history": "1c r2 regenerated after local tail repair. Front generation limit reached. G3 differs in native image size. G4 matches the dimensions and fails relative height and pedestal alignment. No saved G3 or G4 triplet passed. Reimported draft rig passed nine kinematics checks with four distinct source supports. The refined FBX passes the four support checks and preserves keyframes and the 33.599 UU radius. No skin-stretch warning was found in 237 samples. In 14 poses, intersecting triangle pair occurrences fell from 1,113 to 354 over the common region, with 54 new occurrences against the original motion. Working H2 topology and production acceptance are pending."
     },
     {
       "hero": "Ciri",

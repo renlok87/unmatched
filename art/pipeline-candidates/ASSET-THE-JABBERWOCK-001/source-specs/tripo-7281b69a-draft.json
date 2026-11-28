@@ -1,0 +1,56 @@
+{
+  "schema": "unmatched.tripo-pipeline.source-spec/1",
+  "source_id": "tripo-7281b69a-draft",
+  "asset_id": "ASSET-THE-JABBERWOCK-001",
+  "service": "tripo-studio",
+  "task_id": "7281b69a-de04-46c8-ae13-fb73d739f679",
+  "parent_task_id": null,
+  "task_url": "https://studio.tripo3d.ai/workspace/generate/7281b69a-de04-46c8-ae13-fb73d739f679",
+  "date": "2026-11-28",
+  "iteration": "Stage 1b single-front draft",
+  "model_version": {
+    "ui_label": "H3.1 – Refined & Reliable",
+    "backend": null
+  },
+  "generation": {
+    "mode": "single-image",
+    "views": {
+      "front": {
+        "bytes": 1940914,
+        "path": "art/imagegen/concept-the-jabberwock-codex/checks/design-front-g4/the-jabberwock-front.png",
+        "pixels": [
+          1086,
+          1448
+        ],
+        "sha256": "5102cfbc30b0f201565e72f282b62c448b8b064bdb2ba3189e0bcac8b4414692"
+      }
+    },
+    "input_manifest": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/draft-preflight/jabberwock-request.json"
+  },
+  "operations": [
+    {
+      "op": "generate",
+      "mode": "HD Model / Single image",
+      "history_time": null,
+      "evidence": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/reports/tripo-run.json",
+      "credits": {
+        "quoted": 30,
+        "observed_debit": 30,
+        "balance_before": 19045,
+        "balance_after": 19015,
+        "unit": "studio-credits"
+      }
+    }
+  ],
+  "files": [
+    {
+      "role": "draft-glb",
+      "path": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/source/the-jabberwock-draft-tripo-7281b69a.glb",
+      "expected_sha256": "b56b835d42309e5753c4655b5376d77e92c8d82faf60450c1d2b2f39141bd324",
+      "expected_bytes": 47838528,
+      "produced_by": "generate",
+      "origin": "Tripo Studio geometry-only GLB download",
+      "in_git": false
+    }
+  ]
+}
