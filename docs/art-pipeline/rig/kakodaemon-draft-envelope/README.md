@@ -26,6 +26,14 @@ if (-not (Get-Content "$out/motion-readback.json" -Raw | ConvertFrom-Json).measu
 & $blender --background --factory-startup --threads 4 --python tools/tripo-pipeline/anim/validate_clip.py -- "$out/SK_Kakodaemon_1bAnchoredGesture30fps.fbx" --skeleton=UM_ANCHORED_SPIRIT_10_v1 --character=Kakodaemon --expect-fps=30 --expect-duration=2.8 --clip-role=oneshot --root-policy=in_place '--contract=docs/art-pipeline/rig/tabletop-creature-contract-r3-review/overlay-rig-contract.json' "--out=$out/validate-clip.json"
 ```
 
+После повторного импорта отдельно проверили переходы весов у двух плеч и двух локтей. В выборку вошли треугольники, у которых хотя бы одна вершина имеет 10% веса или больше по обе стороны суставного перехода. С ними сравнили окружающую сетку. За **169 отсчётов** с шагом в полкадра BVH не нашёл пересечений несмежных треугольников ни в одном из четырёх участков. Проверка охватывает эти участки чернового клипа. [Выборка и замеры](joint-clearance.json).
+
+Повтор использует FBX, созданный командой выше.
+
+```powershell
+& $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/check_joint_clearance.py" -- --source "$out/SK_Kakodaemon_1bAnchoredGesture30fps.fbx" --out "$out/joint-clearance.json"
+```
+
 ## Исходные позы
 
 В первой пробе тот же FBX просчитали в 85 замерах. Между пятью парами контрольных поз повороты костей интерполировали с шагом 1/16. Радиус измеряли от оси подставки. Сохранённые радиусы крайних поз воспроизвелись с отклонением менее 0,000002 м. [Использованный FBX и позы](../../../../art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/README.md) · [Исходные измерения](report.json).

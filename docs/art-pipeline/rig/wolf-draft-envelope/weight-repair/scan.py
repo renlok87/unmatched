@@ -9,19 +9,23 @@ import bpy
 import numpy as np
 
 
-parser = argparse.ArgumentParser(description='Locate stretched edges and snapshot the Wolf draft armature.')
+parser = argparse.ArgumentParser(description='Locate stretched edges and snapshot the draft armature.')
 parser.add_argument('--source', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
 args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
 root, source = args.out.resolve(), args.source.resolve()
 root.mkdir(parents=True, exist_ok=True)
+body_names = {
+    '50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf': 'WolfBody',
+    '9700dafeb3c0c010d6997a1aacfe91d176e35a8fbe2aea453244faa1c4412d28': 'JackalopeBody',
+}
 with source.open('rb') as stream:
-    assert file_digest(stream, 'sha256').hexdigest() == '50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf'
+    body_name = body_names[file_digest(stream, 'sha256').hexdigest()]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=str(source), use_anim=True, anim_offset=0.0)
 scene = bpy.context.scene
-body = scene.objects['WolfBody']
+body = scene.objects[body_name]
 arm = next(obj for obj in scene.objects if obj.type == 'ARMATURE')
 first, last = map(lambda item: int(round(item)), arm.animation_data.action.frame_range)
 assert last - first == 59

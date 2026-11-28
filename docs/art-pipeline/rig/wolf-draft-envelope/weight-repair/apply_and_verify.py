@@ -8,7 +8,14 @@ import bpy
 import numpy as np
 
 
-SOURCE_SHA = '50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf'
+SOURCES = {
+    '50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf': (
+        'WolfBody', 'WolfBase', 'AM_Wolf_DraftMotionProbe_smoothed.fbx', 134, 278,
+    ),
+    '9700dafeb3c0c010d6997a1aacfe91d176e35a8fbe2aea453244faa1c4412d28': (
+        'JackalopeBody', 'JackalopeBase', 'AM_TheJackalope_DraftMotionProbe_refined.fbx', 80, 97,
+    ),
+}
 REUSE = Path('docs/art-pipeline/rig/jackalope-draft-envelope/stock-contact')
 
 
@@ -17,7 +24,7 @@ def digest(path):
         return file_digest(stream, 'sha256').hexdigest()
 
 
-def load(path):
+def load(path, body_name='WolfBody', base_name='WolfBase'):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.fbx(filepath=str(path), use_anim=True, anim_offset=0.0)
     scene = bpy.context.scene
@@ -25,7 +32,7 @@ def load(path):
     assert len(arm.pose.bones) == 18
     assert tuple(arm.animation_data.action.frame_range) == (1, 60)
     scene.frame_set(1)
-    return scene, arm, scene.objects['WolfBody'], scene.objects['WolfBase']
+    return scene, arm, scene.objects[body_name], scene.objects[base_name]
 
 
 def coords(obj, graph=None):
@@ -84,7 +91,7 @@ def motion(scene, arm, body, base, tracked, edges, *, subframes):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Apply a local Wolf skin weight repair and verify the FBX after reimport.')
+    parser = argparse.ArgumentParser(description='Apply a local skin weight repair and verify the FBX after reimport.')
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
@@ -94,12 +101,12 @@ def main():
     from skin_cluster_patch import rewrite
 
     source, folder = args.source.resolve(), args.out.resolve()
-    assert digest(source) == SOURCE_SHA
+    body_name, base_name, output_name, peak_warn, unique_warn = SOURCES[digest(source)]
     choice = np.load(folder / 'choice.npz')
     names = choice['names'].tolist()
     changed = choice['ids']
     weights = choice['weights']
-    scene, arm, body, base = load(source)
+    scene, arm, body, base = load(source, body_name, base_name)
     initial = influences(body, names)
     paws = [i for i, name in enumerate(names) if 'paw' in name]
     assert not initial[changed][:, paws].any() and not weights[:, paws].any()
@@ -112,12 +119,12 @@ def main():
     foot_points = np.flatnonzero(np.any(initial[:, paws] > 0, axis=1))
     tracked = np.hstack((foot_points, changed))
     before, tracks, bones, neutral, pedestal = motion(scene, arm, body, base, tracked, edges, subframes=1)
-    assert before['peakWarnEdges'] == 134 and before['uniqueWarnEdges'] == 278
+    assert before['peakWarnEdges'] == peak_warn and before['uniqueWarnEdges'] == unique_warn
 
-    out = folder / 'AM_Wolf_DraftMotionProbe_smoothed.fbx'
+    out = folder / output_name
     assert not out.exists()
-    modified_arrays = rewrite(source, out, changed, [names[i] for i in columns], initial[:, columns], weights[:, columns], geo_name=b'WolfBody')
-    scene, arm, body, base = load(out)
+    modified_arrays = rewrite(source, out, changed, [names[i] for i in columns], initial[:, columns], weights[:, columns], geo_name=body_name.encode('ascii'))
+    scene, arm, body, base = load(out, body_name, base_name)
     read_back = influences(body, names)
     read_back_edges = np.empty_like(edges)
     body.data.edges.foreach_get('vertices', read_back_edges.ravel())

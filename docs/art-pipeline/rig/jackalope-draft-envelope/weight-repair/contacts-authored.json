@@ -1,0 +1,2762 @@
+{
+ "schema": "unmatched.h2anim-contact/1",
+ "clip": "C:/tmp/tabletop-jackalope-warn-repair-20261128/verified/AM_TheJackalope_DraftMotionProbe_refined.fbx",
+ "clip_name": "DraftMotionProbe",
+ "hero": "The Jackalope",
+ "spec": "C:/tmp/tabletop-jackalope-warn-repair-20261128/verified/spec-authored.json",
+ "base": "C:/tmp/tabletop-stock-support-input/SM_TheJackalope_DraftMotionBase.fbx",
+ "height_m": 0.85942,
+ "frames": 60,
+ "role": "oneshot",
+ "tool": "tools/tripo-pipeline/anim/clip_contact_check.py",
+ "base_top": {
+  "top_cm": 8.379,
+  "max_vertex_cm": 8.418,
+  "up_faces": 14099,
+  "up_area_share": 0.3462,
+  "fallback": null,
+  "rule": "верх подставки — 90-й перцентиль по площади высот центров граней, смотрящих вверх (нормаль ≤ 30° от +Z), не выше максимума вершин; не максимум вершин (C40: бугорок 3 мм на 6,00 см при видимой поверхности 5,68 см у Beowulf заставлял острие висеть)"
+ },
+ "blender": "5.2.2 LTS",
+ "checks": [
+  {
+   "check": "support_slide_fore_paw.L",
+   "status": "pass",
+   "bone": "fore_paw.L",
+   "frame": 19,
+   "max_of_height": 3.6338784300692935e-07,
+   "pinned_frames": 43,
+   "tol": 0.005,
+   "support_vertices": 776
+  },
+  {
+   "check": "support_slide_fore_paw.R",
+   "status": "pass",
+   "bone": "fore_paw.R",
+   "frame": 33,
+   "max_of_height": 3.530016833719032e-07,
+   "pinned_frames": 43,
+   "tol": 0.005,
+   "support_vertices": 730
+  },
+  {
+   "check": "support_slide_hind_paw.L",
+   "status": "pass",
+   "bone": "hind_paw.L",
+   "frame": 19,
+   "max_of_height": 3.9002259488065627e-07,
+   "pinned_frames": 60,
+   "tol": 0.005,
+   "support_vertices": 264
+  },
+  {
+   "check": "support_slide_hind_paw.R",
+   "status": "pass",
+   "bone": "hind_paw.R",
+   "frame": 31,
+   "max_of_height": 3.9156115152449814e-07,
+   "pinned_frames": 60,
+   "tol": 0.005,
+   "support_vertices": 291
+  },
+  {
+   "check": "weapon_body",
+   "status": "info",
+   "note": "у героя нет меша оружия"
+  },
+  {
+   "check": "limb_body_L",
+   "status": "info",
+   "measured": false,
+   "note": "нет цепи руки для этой проверки"
+  },
+  {
+   "check": "limb_body_R",
+   "status": "info",
+   "measured": false,
+   "note": "нет цепи руки для этой проверки"
+  },
+  {
+   "check": "skin_weight_bleed",
+   "status": "info",
+   "frames": [],
+   "frame": 0,
+   "max_bleed_fail_edges": 0,
+   "bleed_vertices": 0,
+   "bleed_regions": {},
+   "radius_of_height": 0.1,
+   "note": "справочно: сколько FAIL-рёбер skin_stretch касаются вершин корпуса с весом на кости руки дальше 10 % H от неё (дефект весов меша, исправляется в скине H2/H2LD); из вердикта skin_stretch не исключаются"
+  },
+  {
+   "check": "skin_stretch",
+   "status": "pass",
+   "fail_frames": [],
+   "torn_frames": [],
+   "warn_frames": [],
+   "frame": 14,
+   "visible_torn_edges": 0,
+   "visible_regions": {},
+   "visible_xyz_cm": [],
+   "fail_edges": 0,
+   "fail_regions": {},
+   "fail_z_of_height": null,
+   "warn_edges": 0,
+   "warn_regions": {},
+   "warn_z_of_height": null,
+   "max_ratio": 15.644,
+   "max_growth_of_height": 0.01331,
+   "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+   "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+   "warn_rule": "ребро > 3× rest и > 1.0 % H"
+  },
+  {
+   "check": "weapon_tip",
+   "status": "info",
+   "note": "клип без опоры на оружие (contact.weapon_tip_frames не задан)"
+  },
+  {
+   "check": "below_base_top",
+   "status": "pass",
+   "rest_penetration_of_height": 0.0,
+   "max_penetration_of_height": 0.0,
+   "frame": 0,
+   "worst_bone": null,
+   "tol": 0.002,
+   "base_top_cm": 8.379,
+   "base_radius_cm": 29.643,
+   "base_top_max_vertex_cm": 8.418
+  },
+  {
+   "check": "hem_below_base_top",
+   "status": "pass",
+   "rest_penetration_of_height": 0.0,
+   "max_penetration_of_height": 0.0,
+   "frame": 0,
+   "warn_above": 0.002,
+   "fail_above": 0.015,
+   "note": "подол (доминирующая кость hips/leg_upper/leg_lower) скинен жёстко, симуляции ткани нет"
+  },
+  {
+   "check": "below_ground",
+   "status": "pass",
+   "max_of_height": 0.0,
+   "frame": 0
+  },
+  {
+   "check": "loop_seam",
+   "status": "info",
+   "note": "не петля (oneshot)"
+  }
+ ],
+ "fails": [],
+ "result": "pass",
+ "per_frame": [
+  {
+   "f": 0,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.0,
+    "max_growth_of_height": 0.0
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 1,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.067,
+    "max_growth_of_height": 9e-05
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 2,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.309,
+    "max_growth_of_height": 0.00036
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 3,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.779,
+    "max_growth_of_height": 0.00084
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 4,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 2.455,
+    "max_growth_of_height": 0.00149
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 5,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 3.89,
+    "max_growth_of_height": 0.00235
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 6,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 5.583,
+    "max_growth_of_height": 0.00365
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 7,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 7.355,
+    "max_growth_of_height": 0.00515
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 8,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 9.118,
+    "max_growth_of_height": 0.00675
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 9,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 10.793,
+    "max_growth_of_height": 0.00834
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 10,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 12.304,
+    "max_growth_of_height": 0.00984
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 11,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 13.589,
+    "max_growth_of_height": 0.01114
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 12,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 14.598,
+    "max_growth_of_height": 0.01219
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 13,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 15.291,
+    "max_growth_of_height": 0.01293
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 14,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 15.644,
+    "max_growth_of_height": 0.01331
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 15,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 15.644,
+    "max_growth_of_height": 0.01331
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 16,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 15.291,
+    "max_growth_of_height": 0.01293
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 17,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 14.598,
+    "max_growth_of_height": 0.01219
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 18,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 13.589,
+    "max_growth_of_height": 0.01114
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 19,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 12.304,
+    "max_growth_of_height": 0.00984
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 20,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 10.793,
+    "max_growth_of_height": 0.00834
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 21,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 9.118,
+    "max_growth_of_height": 0.00675
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 22,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 7.355,
+    "max_growth_of_height": 0.00515
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 23,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 5.583,
+    "max_growth_of_height": 0.00365
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 24,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 3.89,
+    "max_growth_of_height": 0.00235
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 25,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 2.455,
+    "max_growth_of_height": 0.00149
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 26,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.779,
+    "max_growth_of_height": 0.00084
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 27,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.309,
+    "max_growth_of_height": 0.00036
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 28,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.067,
+    "max_growth_of_height": 9e-05
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 29,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.0,
+    "max_growth_of_height": 0.0
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 30,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.0,
+    "max_growth_of_height": 0.0
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 31,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.034,
+    "max_growth_of_height": 2e-05
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 32,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.329,
+    "max_growth_of_height": 0.00032
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 33,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 2.522,
+    "max_growth_of_height": 0.00131
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 34,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 4.284,
+    "max_growth_of_height": 0.00283
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 35,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 6.197,
+    "max_growth_of_height": 0.00448
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 36,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 8.102,
+    "max_growth_of_height": 0.00605
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 37,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 9.688,
+    "max_growth_of_height": 0.00763
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 38,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 10.844,
+    "max_growth_of_height": 0.00914
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 39,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 11.52,
+    "max_growth_of_height": 0.01013
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 40,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 11.703,
+    "max_growth_of_height": 0.01048
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 41,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 11.436,
+    "max_growth_of_height": 0.01013
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 42,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 10.753,
+    "max_growth_of_height": 0.00914
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 43,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 9.645,
+    "max_growth_of_height": 0.00763
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 44,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 8.136,
+    "max_growth_of_height": 0.0061
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 45,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 9.465,
+    "max_growth_of_height": 0.00605
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 46,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 11.062,
+    "max_growth_of_height": 0.00725
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 47,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 12.226,
+    "max_growth_of_height": 0.00864
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 48,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 12.9,
+    "max_growth_of_height": 0.0096
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 49,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 13.052,
+    "max_growth_of_height": 0.00994
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 50,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 12.669,
+    "max_growth_of_height": 0.0096
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 51,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 11.757,
+    "max_growth_of_height": 0.00864
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 52,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 10.349,
+    "max_growth_of_height": 0.00725
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 53,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 8.511,
+    "max_growth_of_height": 0.00558
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 54,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 6.368,
+    "max_growth_of_height": 0.00414
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 55,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 4.126,
+    "max_growth_of_height": 0.00265
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 56,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 2.223,
+    "max_growth_of_height": 0.00131
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 57,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.279,
+    "max_growth_of_height": 0.00036
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 58,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.034,
+    "max_growth_of_height": 2e-05
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  },
+  {
+   "f": 59,
+   "foot_slide": {},
+   "weapon_body_pairs": 0,
+   "weapon_body_bones": {},
+   "limb_body_pairs": {
+    "L": {},
+    "R": {}
+   },
+   "skin_stretch": {
+    "fail": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "warn": {
+     "edges": 0,
+     "bleed_edges": 0,
+     "visible_edges": 0,
+     "visible_regions": {},
+     "visible_xyz_cm": [],
+     "regions": {},
+     "z_of_height": null
+    },
+    "max_ratio": 1.0,
+    "max_growth_of_height": 0.0
+   },
+   "weapon_tip": null,
+   "weapon_below_base_top_outside": 0.0,
+   "base_penetration": 0.0,
+   "base_penetration_bone": null,
+   "hem_penetration": 0.0,
+   "below_ground": 0.0,
+   "support_slide": {
+    "fore_paw.L": 0.0,
+    "fore_paw.R": 0.0,
+    "hind_paw.L": 0.0,
+    "hind_paw.R": 0.0
+   }
+  }
+ ],
+ "note": "техническая проверка контактов; не художественная приёмка"
+}

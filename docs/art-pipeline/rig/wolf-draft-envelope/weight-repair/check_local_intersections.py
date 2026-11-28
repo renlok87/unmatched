@@ -33,8 +33,8 @@ def nearby_crossings(skin, triangles, edited_triangles, edge_bound):
     return pairs
 
 
-def read_pose_intersections(clip, changed, frames, reference=None):
-    scene, _, body, _ = load(clip)
+def read_pose_intersections(clip, changed, frames, reference=None, *, body_name='WolfBody', base_name='WolfBase'):
+    scene, _, body, _ = load(clip, body_name, base_name)
     body.data.calc_loop_triangles()
     triangles = np.empty((len(body.data.loop_triangles), 3), dtype=np.int32)
     body.data.loop_triangles.foreach_get('vertices', triangles.ravel())

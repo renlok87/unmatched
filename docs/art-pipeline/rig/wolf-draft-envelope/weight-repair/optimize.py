@@ -7,12 +7,17 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
 
-parser = argparse.ArgumentParser(description='Compare local weight-smoothing candidates against the measured Wolf draft.')
+parser = argparse.ArgumentParser(description='Compare local weight-smoothing candidates against the measured draft.')
 parser.add_argument('--scan', type=Path, default=Path(__file__).with_name('scan.npz'))
 parser.add_argument('--out', type=Path, default=Path(__file__).parent)
 parser.add_argument('--soft-cut', type=float, default=0.)
 parser.add_argument('--export-passing-trials', action='store_true')
+parser.add_argument('--radii-cm', type=float, nargs='+', default=(1.6, 2.4, 3.2, 4.1, 5.3))
+parser.add_argument('--iterations', type=int, nargs='+', default=(12, 32))
+parser.add_argument('--lock-paw-influences', action='store_true')
 args = parser.parse_args()
+if not all(0 < radius <= 5.3 for radius in args.radii_cm) or not all(n > 0 for n in args.iterations):
+    parser.error('Specify radii in (0, 5.3] cm and positive iteration counts.')
 root = args.out.resolve()
 root.mkdir(parents=True, exist_ok=True)
 src = np.load(args.scan)
@@ -69,14 +74,17 @@ assert set(adj_edges[base_mask.any(axis=0)]) == set(warned), base
 print('BASE', base, 'mutable', len(ids), 'adjacent', len(adj_edges), flush=True)
 results = []
 lowest = None
-for radius in (.016,.024,.032,.041,.053):
-    for iterations in (12,32):
+for radius_cm in args.radii_cm:
+    radius = radius_cm / 100
+    for iterations in args.iterations:
         t = np.minimum(closest[ids] / radius, 1)
         feather = ((1-t)**2*(1+2*t)).astype(np.float32)[:, None]
         candidate = original.copy()
         for _ in range(iterations):
             avg = (neighbors @ candidate) / totals[:,None]
             candidate[local_ids] = avg*feather + original[local_ids]*(1-feather)
+        if args.lock_paw_influences:
+            candidate[local_ids[:, None], paws] = 0
         for influences in (4,):
             smooth = candidate.copy()
             small = np.argsort(smooth[local_ids],axis=1)[:, :-influences]
