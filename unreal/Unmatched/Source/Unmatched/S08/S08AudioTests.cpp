@@ -136,14 +136,22 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
             FString(TEXT("STG-WIN-INVISIBLEMAN")));
   TestEqual("Invisible Man defeat motif", N.Result(ES08MatchOutcome::Lose, TEXT("INVISIBLEMAN"), 0, Lines),
             FString(TEXT("STG-LOSE-INVISIBLEMAN")));
+  TestEqual("Jekyll and Hyde share the roster selection motif", S08AudioBank::CharacterKey(TEXT("Jekyll & Hyde")),
+            FString(TEXT("DRJEKYLL")));
+  TestEqual("Jekyll and Hyde victory motif", N.Result(ES08MatchOutcome::Win, TEXT("DRJEKYLL"), 0, Lines),
+            FString(TEXT("STG-WIN-DRJEKYLL")));
+  TestEqual("Yennenga defeat motif", N.Result(ES08MatchOutcome::Lose, TEXT("YENNENGA"), 0, Lines),
+            FString(TEXT("STG-LOSE-YENNENGA")));
   TestEqual("fallback sting", N.Result(ES08MatchOutcome::Win, TEXT("ROBIN"), 0, Lines), FString(TEXT("STG-WIN")));
   TestEqual("aborted", N.Result(ES08MatchOutcome::Aborted, TEXT("ARTHUR"), 0, Lines), FString(TEXT("STG-ABORTED")));
   FS08MusicDirector Sidekicks;
   Sidekicks.SidekickDown(TEXT("ARTHUR"), 1000, Lines);
   Sidekicks.SidekickDown(TEXT("DRACULA"), 2000, Lines);
   Sidekicks.SidekickDown(FString(), 3000, Lines);
+  Sidekicks.SidekickDown(TEXT("YENNENGA"), 4000, Lines);
   TestTrue("own motif when present, shared accent otherwise", Sidekicks.TakeStings() == TArray<FString>{
-      TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"), TEXT("STG-SIDEKICK-DOWN-ENEMY")});
+      TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"), TEXT("STG-SIDEKICK-DOWN-ENEMY"),
+      TEXT("STG-SIDEKICK-DOWN-YENNENGA")});
   return true;
 }
 

@@ -15,6 +15,7 @@ import { beowulfRage, damageFighter } from '../engine/fighter-damage';
 import { basketSymbol } from '../engine/little-red-basket';
 import { MovementService } from '../engine/movement.service';
 import { fogPending, fogChoiceCells } from '../engine/invisible-man';
+import { HYDE, JEKYLL, openJekyllTurnChoice } from '../engine/jekyll-hyde';
 import { canonicalPath, computeReach } from '../movement/canonical-path';
 import { ValueModifierService } from '../engine/value-modifier.service';
 import { Card, CardType, EffectTiming, EffectType, Fighter, FighterType, GamePhase, GameState } from '../models';
@@ -172,6 +173,60 @@ async function resolve(state: GameState): Promise<GameState> {
   expect(result.success).toBe(true);
   return result.gameState!;
 }
+
+describe('Jekyll and Yennenga roster choices', () => {
+  it('persists one fighter across forms, rejects stale or foreign answers and charges Hyde for a maneuver', async () => {
+    const aCard = card('named', 'Named card', { bannerName: HYDE });
+    const base = game('jekyll-hyde', 'medusa', [aCard]);
+    const start = openJekyllTurnChoice({ ...base, fighters: [{ ...base.fighters[0], name: JEKYLL }, base.fighters[1]] });
+    const pending = start.metadata.pendingEffects![0];
+    const dto = { gameId: 'roster', effectId: pending.id, optionIndex: 1, expectedSequenceNumber: start.sequenceNumber };
+    expect((await executor.executeResolvePendingEffect(dto, ctx(start, 'b'))).success).toBe(false);
+    const chosen = await executor.executeResolvePendingEffect(dto, ctx(start, 'a'));
+    expect(chosen.success).toBe(true);
+    const saved = deserializeGameState(serializeGameState(chosen.gameState!));
+    expect(saved.fighters[0]).toEqual({ ...start.fighters[0], name: HYDE });
+    expect((await executor.executeResolvePendingEffect(dto, ctx(saved, 'a'))).success).toBe(false);
+    const result = await executor.executeBeginManeuver({ gameId: 'roster', expectedSequenceNumber: saved.sequenceNumber }, ctx({
+      ...saved, decks: { ...saved.decks, a: { cards: [aCard], drawPile: [aCard] } },
+    }, 'a'));
+    expect(result.success).toBe(true);
+    const moved = await executor.executeManeuver({ gameId: 'roster', maneuverId: result.gameState!.metadata.pendingManeuver!.id }, ctx(result.gameState!, 'a'));
+    expect(moved.success).toBe(true);
+    expect(moved.gameState!.fighters[0].health).toBe(11);
+    expect(moved.gameState!.fighters[0].name).toBe(HYDE);
+  });
+
+  it('resumes split damage once, respects each archer’s remaining health and kills only the selected archer', async () => {
+    const base = game('jekyll-hyde', 'yennenga', [card('blow', 'Blow', { attackValue: 4 })]);
+    const archer = (id: string, x: number, health: number): Fighter => ({
+      ...base.fighters[1], id, type: FighterType.MINION, name: 'Archers', health, maxHealth: 2,
+      position: { x, y: 0 },
+    });
+    const start: GameState = {
+      ...base,
+      fighters: [base.fighters[0], { ...base.fighters[1], sidekickIds: ['b-archer-1', 'b-archer-2'] },
+        archer('b-archer-1', 2, 1), archer('b-archer-2', 3, 2)],
+      boardState: { ...base.boardState, width: 4, cells: [[0, 1, 2, 3].map(x => ({ x, y: 0, type: 'normal', zones: ['blue'] }))] },
+    };
+    const waiting = await resolve(await attack(start, 'blow'));
+    const first = waiting.metadata.pendingEffects![0];
+    const input = { gameId: 'roster', effectId: first.id, optionIndex: 1 };
+    expect(first.options).toHaveLength(2);
+    expect((await executor.executeResolvePendingEffect({ ...input, optionIndex: 2 }, ctx(waiting, 'b'))).success).toBe(false);
+    expect((await executor.executeResolvePendingEffect(input, ctx(waiting, 'a'))).success).toBe(false);
+    const part = await executor.executeResolvePendingEffect(input, ctx(waiting, 'b'));
+    expect(part.success).toBe(true);
+    const resumed = deserializeGameState(serializeGameState(part.gameState!));
+    expect(resumed.fighters.map(f => f.health)).toEqual([12, 12, 1, 2]);
+    expect((await executor.executeResolvePendingEffect(input, ctx(resumed, 'b'))).success).toBe(false);
+    const second = resumed.metadata.pendingEffects![0];
+    const committed = await executor.executeResolvePendingEffect({ ...input, effectId: second.id }, ctx(resumed, 'b'));
+    expect(committed.success).toBe(true);
+    expect(committed.gameState!.fighters.map(f => [f.health, !!f.isDefeated])).toEqual([[12, false], [10, false], [0, true], [1, false]]);
+    expect(committed.gameState!.metadata.lastCombat?.targetFighterId).toBe('b-hero');
+  });
+});
 
 describe('Dracula and Invisible Man', () => {
   const board = (state: GameState): GameState => ({ ...state, boardState: {

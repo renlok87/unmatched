@@ -24,7 +24,10 @@ import { MetricsService } from '../../metrics/metrics.service';
 import type { GameState, Card, CombatContext, EffectContext, CombatEffectContinuation, PendingEffect } from '../models';
 import { CardType, FighterType, GamePhase } from '../models';
 import { applyTerminalState } from '../engine/terminal-state';
-import { beowulfRage, changeRage, damageFighter, playerBeowulf } from '../engine/fighter-damage';
+import { beowulfRage, changeRage, damageOrOfferArchers, playerBeowulf } from '../engine/fighter-damage';
+import { HYDE, JEKYLL, setJekyllForm } from '../engine/jekyll-hyde';
+import { getCellZones } from '../models/board.model';
+import { isCellPassable, isFreeEndpoint } from '../movement/traversal';
 import { basketSymbol, topBasketCard } from '../engine/little-red-basket';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 import {
@@ -565,11 +568,14 @@ export class CardEffectExecutorService {
       }
 
       case EffectType.DISCARD_FOR_VALUE: {
-        const hand = state.handZones[context.playerId]?.cards ?? [];
+        const hand = (state.handZones[context.playerId]?.cards ?? []).filter(card => !effect.discardBanner ||
+          card.bannerName?.toLowerCase() === effect.discardBanner.toLowerCase());
         if (!context.combat || !hand.length) return noTargets();
         const queue = state.metadata.pendingEffects ?? [];
         const pending: PendingEffect = { id: `${effect.id}-p${queue.length}`, playerId: context.playerId,
-          type: 'DISCARD_CARDS', optional: true, discardForValue: true, value: hand.length, text: effect.text };
+          type: 'DISCARD_CARDS', optional: true, discardForValue: true, value: hand.length, text: effect.text,
+          discardValuePerCard: value || 1,
+          ...(effect.discardBanner && { selectableCardIds: hand.map(card => card.id) }) };
         return { state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } }, result: ok({}) };
       }
 
@@ -639,6 +645,12 @@ export class CardEffectExecutorService {
         };
 
       // RULE-03 (Alice, «Change size.»): герой игрока — в другую стойку
+      case EffectType.TRANSFORM_JEKYLL: {
+        if (!context.fighterId) return noTargets();
+        const form = value === 1 ? HYDE : JEKYLL;
+        return { state: setJekyllForm(state, context.fighterId, form), result: ok({ targetIds: [context.fighterId], message: form }) };
+      }
+
       case EffectType.CHANGE_SIZE: {
         const next = toggleHeroStance(state, context.playerId);
         const stance = next.metadata.heroStances?.[context.playerId];
@@ -681,7 +693,9 @@ export class CardEffectExecutorService {
         return { state: resolved, result: ok({ targetIds: targets }) };
       }
       case EffectType.DAMAGE: {
-        const value = effect.opposingCardValue === 'printed' ? context.opposingPrintedValue ?? 0 : effect.value ?? 0;
+        const top = effect.damageFromTopBoost ? state.decks[context.playerId]?.drawPile[0] : undefined;
+        if (effect.damageFromTopBoost && !top) return noTargets();
+        const value = top ? top.boostValue ?? 0 : effect.opposingCardValue === 'printed' ? context.opposingPrintedValue ?? 0 : effect.value ?? 0;
         if (effect.target === EffectTarget.ANY_ADJACENT_FIGHTER) {
           const anchor = state.fighters.find(fighter => fighter.id === context.fighterId && !fighter.isDefeated && fighter.health > 0);
           if (!anchor) return noTargets();
@@ -692,13 +706,17 @@ export class CardEffectExecutorService {
               targets.push(fighter.id);
             }
           }
-          if (targets.length === 0) return noTargets();
+          if (targets.length === 0) {
+            if (!top) return noTargets();
+            return { state: await this.deckManagement.drawCards(state, context.playerId, 1), result: ok({ valueApplied: 1 }) };
+          }
           const queue = state.metadata.pendingEffects ?? [];
           const pending: PendingEffect = {
             id: `${effect.id}-s${state.sequenceNumber}-p${queue.length}`,
             type: 'TARGET_FIGHTER', playerId: context.playerId, targetFighterIds: targets, damage: value,
             recoverCardOnDefeatId: effect.recoverSourceOnDefeat ? context.card.id : undefined,
-            text: effect.text,
+            drawAfterDamage: top ? 1 : undefined,
+            text: top ? `${top.nameRu ?? top.name}: выберите соседнюю цель (${value} урона)` : effect.text,
           };
           return {
             state: { ...state, metadata: { ...state.metadata, pendingEffects: [...queue, pending] } },
@@ -749,7 +767,7 @@ export class CardEffectExecutorService {
           };
         }
         let next = state;
-        for (const t of targets) next = this.applyDamage(next, t, value);
+        for (const t of targets) next = damageOrOfferArchers(next, t, value);
         if (effect.healPerDamage && context.fighterId) {
           const dealt = targets.reduce((sum, id) => sum + Math.max(0,
             (state.fighters.find(fighter => fighter.id === id)?.health ?? 0) -
@@ -830,7 +848,15 @@ export class CardEffectExecutorService {
         // Случайный сброс разрешается напрямую через DISCARD или BOOST.
         const count = value || 1;
         const hand = state.handZones[opponentId]?.cards ?? [];
+        const revival = effect.returnArcherOnDecline ? await this.applyOneEffect(state, {
+          ...effect, type: EffectType.RETURN_DEFEATED, fighterName: 'Archer', zoneFighterName: 'Yennenga',
+          optional: false, text: 'Верните лучника в зону Йенненги',
+        }, context) : undefined;
+        const declineChoice = revival?.state.metadata.pendingEffects?.find(choice =>
+          !(state.metadata.pendingEffects ?? []).some(old => old.id === choice.id));
+        if (effect.returnArcherOnDecline && !declineChoice) return noTargets();
         if (hand.length === 0) {
+          if (revival) return revival;
           if (effect.moveFogOnDecline) {
             return this.applyOneEffectRaw(state, { ...effect, type: EffectType.MOVE_FOG, fogMove: { all: true }, optional: true }, context);
           }
@@ -852,6 +878,7 @@ export class CardEffectExecutorService {
           ...(effect.optional && { optional: true }),
           ...(effect.drawOnDecline && { declineDraw: { playerId: context.playerId, count: effect.drawOnDecline } }),
           ...(effect.moveFogOnDecline && { declineFogPlayerId: context.playerId, effectContext: context }),
+          ...(declineChoice && { declineChoice }),
           text: effect.text,
         };
         const next: GameState = {
@@ -1190,13 +1217,16 @@ export class CardEffectExecutorService {
           id: `${effect.id}-p${(state.metadata.pendingEffects?.length ?? 0)}`,
           type: effect.type === EffectType.MOVE ? ('MOVE' as const) : ('PLACE' as const),
           playerId: context.playerId,
-          fighterIds: (context.combat || anchor) && fighterIds.length ? fighterIds : undefined,
+          fighterIds: (context.combat || anchor || effect.zoneFighterName) && fighterIds.length ? fighterIds : undefined,
           value: value || undefined,
           fighterName: effect.fighterName,
+          zoneFighterName: effect.zoneFighterName,
           targetsOpponent: opposingZone || effect.target === EffectTarget.OPPOSING_FIGHTER,
           anchor: anchor?.position,
           optional: effect.optional,
           canPassThroughEnemies: effect.canPassThroughEnemies === true,
+          damagePassed: effect.damagePassed,
+          damageAdjacentAfterPlace: effect.damageAdjacentAfterPlace,
           text,
         };
         const next: GameState = {
@@ -1224,6 +1254,13 @@ export class CardEffectExecutorService {
             f.isDefeated === true &&
             this.nameMatches(f.name, effect.fighterName ?? ''),
         );
+        const opponent = effect.reviveAsAttacker ? state.fighters.find(fighter => fighter.id === context.opposingFighterId) : undefined;
+        const allowedCells = opponent && state.boardState.cells.flat().filter(cell =>
+          isCellPassable(cell) && isFreeEndpoint(state, '', cell) &&
+          this.adjacencyService.isInSameZone(state, opponent.position, cell)).map(({ x, y }) => ({ x, y }));
+        if (effect.reviveAsAttacker && (!candidates.length || !allowedCells?.length)) {
+          return this.applyOneEffectRaw(state, { ...effect, type: EffectType.GAIN_ACTION, value: 1 }, context);
+        }
         if (candidates.length === 0) {
           return { state, result: ok({ message: 'Нет поверженных бойцов для возврата' }) };
         }
@@ -1234,6 +1271,8 @@ export class CardEffectExecutorService {
           playerId: context.playerId,
           fighterIds: candidates.map((f) => f.id),
           zoneFighterName: effect.zoneFighterName,
+          allowedCells,
+          reviveAsAttacker: effect.reviveAsAttacker,
           restoreFullHealth: true,
           optional: effect.optional ?? true,
           text,
@@ -1349,6 +1388,7 @@ export class CardEffectExecutorService {
           playerId,
           value: Math.min(effect.pickCount ?? 2, view),
           revealedCards: revealed,
+          deckRemainderToBottom: effect.deckRemainderToBottom,
           text: effect.text ?? `Look at the top ${view} cards of your deck`,
         };
         const next: GameState = {
@@ -1527,9 +1567,9 @@ export class CardEffectExecutorService {
         return context.playerId === state.currentTurnPlayerId &&
           (state.metadata.combatDamageThisTurn ?? 0) + (context.damageDealt ?? 0) >= (when.value ?? 0);
       case 'IS_ATTACKING':
-        return context.combat?.attackerPlayerId === context.playerId;
+        return context.combat?.attackerPlayerId === context.playerId && (!when.fighterName || conditionFighter()?.id === context.fighterId);
       case 'IS_DEFENDING':
-        return context.combat?.defenderPlayerId === context.playerId;
+        return context.combat?.defenderPlayerId === context.playerId && (!when.fighterName || conditionFighter()?.id === context.fighterId);
       case 'DECK_EMPTY': {
         const deck = state.decks[context.playerId];
         return !deck || deck.drawPile.length === 0;
@@ -1577,6 +1617,13 @@ export class CardEffectExecutorService {
         if (!self || self.isDefeated || self.health <= 0 || !opp) return when.kind === 'NOT_SHARES_ZONE_WITH_OPPONENT';
         const shares = this.adjacencyService.isInSameZone(state, self.position, opp.position);
         return when.kind === 'SHARES_ZONE_WITH_OPPONENT' ? shares : !shares;
+      }
+      case 'SHARES_ZONE_WITH_ALLY': {
+        const fighter = state.fighters.find(f => f.id === context.fighterId);
+        const ally = conditionFighter();
+        if (!ally || !fighter) return false;
+        const shares = this.adjacencyService.isInSameZone(state, fighter.position, ally.position);
+        return when.negate ? !shares : shares;
       }
       case 'MOVED_THIS_TURN': {
         // снапшот позиций пишет advanceTurn → metadata.turnStartPositions
@@ -1653,6 +1700,10 @@ export class CardEffectExecutorService {
       }
       case 'DAMAGE_DEALT':
         return context.damageDealt ?? 0;
+      case 'OPPONENT_ZONES': {
+        const fighter = state.fighters.find(f => f.id === context.opposingFighterId);
+        return fighter ? getCellZones(state.boardState.cells[fighter.position.y]?.[fighter.position.x]).length : 0;
+      }
       case 'DAMAGE_TAKEN':
         return context.damageTaken ?? 0;
       default:
@@ -1849,15 +1900,6 @@ export class CardEffectExecutorService {
       next = gameState;
     }
     return next;
-  }
-
-  private applyDamage(state: GameState, fighterId: string, damage: number): GameState {
-    return {
-      ...state,
-      fighters: state.fighters.map((f) =>
-        f.id === fighterId ? damageFighter(f, damage) : f,
-      ),
-    };
   }
 
   private applyHeal(state: GameState, fighterId: string, amount: number): GameState {

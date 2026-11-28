@@ -102,7 +102,7 @@ double UmRmNowMs() { return FPlatformTime::Seconds() * 1000.0; }
 const TCHAR* const UmRmRoster[] = {
     TEXT("King Arthur"), TEXT("Medusa"), TEXT("Bruce Lee"), TEXT("Sherlock Holmes"), TEXT("Sinbad"), TEXT("Muhammad Ali"),
     TEXT("Achilles"), TEXT("Beowulf"), TEXT("Little Red"), TEXT("Robin Hood"), TEXT("Bloody Mary"),
-    TEXT("Dracula"), TEXT("Invisible Man"),
+    TEXT("Dracula"), TEXT("Invisible Man"), TEXT("Jekyll & Hyde"), TEXT("Yennenga"),
 };
 
 FString UmRmBoardName(const TMap<FString, FString>& Names, const FString& Id) {

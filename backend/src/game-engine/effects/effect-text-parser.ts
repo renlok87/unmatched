@@ -26,7 +26,7 @@ import {
 
 // v11 recognizes the value bonus for each matching card in the discard pile.
 // v12 adds healing for two adjacent allies and returning other matching cards.
-export const PARSER_VERSION = 17;
+export const PARSER_VERSION = 18;
 
 export interface CardEffectTexts {
   readonly immediately?: string | null;
@@ -318,6 +318,8 @@ function matchCobbleAndFog(text: string): Draft[] | null {
 function matchCompound(text: string): Draft[] | null {
   const cobbleAndFog = matchCobbleAndFog(text);
   if (cobbleAndFog) return cobbleAndFog;
+  const roster = matchJekyllAndYennenga(text);
+  if (roster) return roster;
   const third: EffectCondition = { kind: 'THIRD_ACTION' };
   if (/^BLOODY REPRISE: 0 ATK\s*\|\s*If your opponent played a card against BLOODY REQUIEM, this attack's value is that card's printed value\.?$/i.test(text)) {
     return [{ type: EffectType.BONUS_ATTACK, value: 0, opposingCardValue: 'printed', bonusAttackName: 'Bloody Reprise' }];
@@ -701,6 +703,62 @@ function matchCompound(text: string): Draft[] | null {
   return null;
 }
 
+function matchJekyllAndYennenga(text: string): Draft[] | null {
+  const form = /^(?:Transform (?:to|into)) (Dr\. Jekyll|Mr\. Hyde)\.?$/i.exec(text);
+  if (form) return [{ type: EffectType.TRANSFORM_JEKYLL, value: /^Mr/i.test(form[1]) ? 1 : 0 }];
+  const duality = /^If you are (Dr\. Jekyll|Mr\. Hyde) and playing this card to (defend|attack), this card's value is (\d+) instead\.?$/i.exec(text);
+  if (duality) return [{ type: EffectType.SET_VALUE, value: Number(duality[3]), when: {
+    kind: duality[2].toLowerCase() === 'attack' ? 'IS_ATTACKING' : 'IS_DEFENDING', fighterName: duality[1],
+  } }];
+  if (/^You may discard Dr\. Jekyll cards\. Add 2 to this card's value for each card discarded\.?$/i.test(text)) {
+    return [{ type: EffectType.DISCARD_FOR_VALUE, discardBanner: 'Dr. Jekyll', value: 2 }];
+  }
+  if (/^Place Mr\. Hyde in any space in his zone\. Mr\. Hyde deals 2 damage to all adjacent fighters\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.SELF, zoneFighterName: 'Mr. Hyde', damageAdjacentAfterPlace: 2 }];
+  }
+  if (/^Place Mr\. Hyde in any space in his zone\.?$/i.test(text)) {
+    return [{ type: EffectType.PLACE, target: EffectTarget.SELF, fighterName: 'Mr. Hyde', zoneFighterName: 'Mr. Hyde' }];
+  }
+  if (/^Mr\. Hyde deals 2 damage to all adjacent fighters\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, target: EffectTarget.FIGHTERS_ADJACENT_TO_SELF, value: 2 }];
+  }
+  if (/^Draw a number of cards equal to the damage you were dealt\.?$/i.test(text)) {
+    return [{ type: EffectType.DRAW_CARD, count: { source: 'DAMAGE_TAKEN' } }];
+  }
+  if (/^If your fighter is not in Yennenga's zone, the value of this card is a 4 instead\.?$/i.test(text)) {
+    return [{ type: EffectType.SET_VALUE, value: 4, when: { kind: 'SHARES_ZONE_WITH_ALLY', fighterName: 'Yennenga', negate: true } }];
+  }
+  if (/^For each zone the opposing fighter is in, increase the value of this card by \+1\.?$/i.test(text)) {
+    return [{ type: EffectType.VALUE_PER_COUNT, count: { source: 'OPPONENT_ZONES' } }];
+  }
+  if (/^If the opposing fighter is adjacent to Yennenga, deal them 2 damage\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, value: 2, target: EffectTarget.OPPOSING_FIGHTER,
+      when: { kind: 'ADJACENT_TO_OPPONENT', fighterName: 'Yennenga' } }];
+  }
+  if (/^Each of your fighters recovers 1 health\.?$/i.test(text)) {
+    return [{ type: EffectType.HEAL, value: 1, target: EffectTarget.ALL_ALLIES }];
+  }
+  if (/^VOLLEY: 3 ATK\.?$/i.test(text)) return [{ type: EffectType.BONUS_ATTACK, value: 3, bonusAttackName: 'Volley' }];
+  if (/^Move Yennenga up to 5 spaces\. She may move through opposing fighters\. Then, deal 1 damage to each opposing fighter she moved through\.?$/i.test(text)) {
+    return [{ type: EffectType.MOVE, target: EffectTarget.SELF, value: 5, optional: true, canPassThroughEnemies: true, damagePassed: 1 }];
+  }
+  if (/^Recover 2 health\. Draw up to 3 cards\. Keep one and put any others on the bottom of your deck in any order\.?$/i.test(text)) {
+    return [{ type: EffectType.HEAL, value: 2 }, { type: EffectType.CHOOSE_ONE, optional: true, optionDrafts: [1, 2, 3].map(count => ({
+      label: `Посмотреть карт: ${count}`, drafts: [{ type: EffectType.DECK_TOP_PICK, viewCount: count, pickCount: 1, deckRemainderToBottom: true }],
+    })) }];
+  }
+  if (/^Reveal the top card of your deck\. Deal damage equal to its BOOST value to one adjacent fighter\. Put the card in your hand\.?$/i.test(text)) {
+    return [{ type: EffectType.DAMAGE, target: EffectTarget.ANY_ADJACENT_FIGHTER, damageFromTopBoost: true }];
+  }
+  if (/^Your opponent may discard a card\. If they don't, return a defeated Archer to a space in Yennenga's zone\.?$/i.test(text)) {
+    return [{ type: EffectType.OPPONENT_DISCARD, value: 1, optional: true, returnArcherOnDecline: true }];
+  }
+  if (/^You may return a defeated Archer to a space in the opposing fighter's zone\. If you do, that Archer is now the attacker\. If not, gain 1 action\.?$/i.test(text)) {
+    return [{ type: EffectType.RETURN_DEFEATED, fighterName: 'Archer', optional: true, reviveAsAttacker: true }];
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------------------
 // CHOOSE_ONE — «Choose one[ effect][:|.] - опция - опция …»
 // ---------------------------------------------------------------------------
@@ -786,6 +844,8 @@ function matchDoBoth(
 
 /** null — не распознано */
 function parseSentence(sentence: string): Draft[] | null {
+  const roster = matchJekyllAndYennenga(sentence);
+  if (roster) return roster;
   const cobbleAndFog = matchCobbleAndFog(sentence);
   if (cobbleAndFog) return cobbleAndFog;
   const s = sentence.trim().replace(/\.+$/, '');

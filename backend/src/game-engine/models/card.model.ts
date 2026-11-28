@@ -90,6 +90,13 @@ export interface CardEffect {
   readonly zoneFighterName?: string;
   readonly placeAdjacentTo?: string;
   readonly placeAdjacentToOpponent?: boolean;
+  readonly discardBanner?: string;
+  readonly damagePassed?: number;
+  readonly damageAdjacentAfterPlace?: number;
+  readonly damageFromTopBoost?: boolean;
+  readonly returnArcherOnDecline?: boolean;
+  readonly reviveAsAttacker?: boolean;
+  readonly deckRemainderToBottom?: boolean;
   /** Варианты выбора для type CHOOSE_ONE («Choose one: …») */
   readonly options?: ChooseOption[];
   /** Сколько опций выбирает игрок для CHOOSE_ONE (default 1; «choose 2 different effects» = 2) */
@@ -154,6 +161,7 @@ export type EffectConditionKind =
   | 'ON_FOG'
   | 'STARTED_ON_FOG'
   | 'OPPONENT_IS_HERO'
+  | 'SHARES_ZONE_WITH_ALLY'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
   | 'SHARES_ZONE_WITH_OPPONENT'
   | 'NOT_SHARES_ZONE_WITH_OPPONENT';
@@ -192,6 +200,7 @@ export type CountSource =
   | 'DISCARD_NAME_PREFIX'
   | 'RAGE'
   | 'DAMAGE_DEALT'
+  | 'OPPONENT_ZONES'
   | 'DAMAGE_TAKEN';
 
 export interface CountSpec {
@@ -266,6 +275,7 @@ export enum EffectType {
   VANISH_FIGHTER = 'VANISH_FIGHTER',
   TURN_ATTACK_BONUS = 'TURN_ATTACK_BONUS',
   SWAP_SPACES = 'SWAP_SPACES',
+  TRANSFORM_JEKYLL = 'TRANSFORM_JEKYLL',
   SET_OPPONENT_CARD_VALUE = 'SET_OPPONENT_CARD_VALUE',
   CALL_OPPONENT_CARD_VALUE = 'CALL_OPPONENT_CARD_VALUE',
   // «cannot leave their space this turn»

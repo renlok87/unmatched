@@ -2,6 +2,7 @@
 #include "UmPortrait.h"
 
 #include "UmCardMedia.h"
+#include "UmCardWidget.h"
 #include "UmHudTheme.h"
 #include "../S08HudTokens.generated.h"
 #include "../../S09/S09TurnHud.h"
@@ -18,15 +19,7 @@
 
 namespace UmPortrait {
 FString SlugOf(const FString& Name) {
-  FString Out;
-  for (const TCHAR C : Name.ToLower()) {
-    if ((C >= TEXT('a') && C <= TEXT('z')) || (C >= TEXT('0') && C <= TEXT('9')) || C == TEXT('-')) {
-      Out.AppendChar(C);
-    } else if (C == TEXT(' ') || C == TEXT('_')) {
-      Out.AppendChar(TEXT('-'));
-    }
-  }
-  return Out;
+  return UmCardWidget::Slug(Name);
 }
 
 bool IsSidekickKey(FName Key) { return Key.ToString().Contains(TEXT("/")); }

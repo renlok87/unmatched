@@ -77,8 +77,8 @@ def authored_mesh(obj, inverse_rotation):
     obj.matrix_world = Matrix.Identity(4)
 
 
-def make_skin(scene, body, key):
-    waist, neck, right, left = LANDMARKS[key]
+def make_skin(scene, body, key, landmarks=None):
+    waist, neck, right, left = landmarks or LANDMARKS[key]
     upright = [
         ("root", None, (0, 0, 0), (0, 0, 1)),
         ("chest", "root", (0, 1, waist), (0, 1, neck)),
@@ -138,12 +138,12 @@ def set_pose(arm, angles):
         bone.rotation_quaternion = (basis.inverted() @ rotation @ basis).to_quaternion()
 
 
-def author(scene, arm, name, keys):
+def author(scene, arm, name, keys, pose_for=rotations):
     arm.animation_data_clear()
     scene.frame_start = 1
     scene.frame_end = max(keys) + 1
     for frame, angles in {0: IDENTITY, **keys}.items():
-        set_pose(arm, rotations(angles))
+        set_pose(arm, pose_for(angles))
         for bone in arm.pose.bones:
             bone.rotation_mode = "QUATERNION"
             bone.keyframe_insert(data_path="rotation_quaternion", frame=frame + 1, group=bone.name)
@@ -165,12 +165,13 @@ def sample(scene, body, rest, support, radius, edge_indices):
         points = np.asarray(mesh_points(body))
         max_radius = max(max_radius, np.linalg.norm(points[:, :2], axis=1).max())
         drift = np.linalg.norm(points - rest, axis=1)
-        max_support_drift = max(max_support_drift, drift[support].max())
+        if support.any():
+            max_support_drift = max(max_support_drift, drift[support].max())
         max_displacement = max(max_displacement, drift.max())
         min_height = min(min_height, points[:, 2].min())
         scale = np.linalg.norm(points[a[valid]] - points[b[valid]], axis=1) / lengths[valid]
         max_scale_p99 = max(max_scale_p99, np.quantile(np.maximum(scale, 1 / scale), .99))
-    if max_radius > radius or max_support_drift > .05 or min_height < rest[:, 2].min() - .05:
+    if max_radius > radius or max_support_drift > .05 or (support.any() and min_height < rest[:, 2].min() - .05):
         raise ValueError(f"Cast motion escaped the support envelope: radius={max_radius:.3f}/{radius}, "
                          f"support drift={max_support_drift:.3f}, minimum Z={min_height:.3f}")
     if max_displacement < .5 or max_scale_p99 > 1.38:
@@ -208,13 +209,13 @@ def export_motion(scene, arm, body, preset, path):
     core.patch_fbx_units(path, preset["patch_fbx_unit_scale_to"])
 
 
-def build(key, out, render):
+def build(key, out, render, source=None, landmarks=None, clips=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps = FPS
     preset = core.load_preset(ROOT / "blender/_tools/presets/UM_FBX_v1.json")
     rotation = core.export_rotation(preset)
-    source = SOURCE / key
+    source = source or SOURCE / key
     contract = json.loads((source / "build-report.json").read_text(encoding="utf-8"))["ue_import_contract"]
     body, old_arm = import_geometry(checked_file(source, contract["body"]))
     base, _ = import_geometry(checked_file(source, contract["base"]))
@@ -223,13 +224,13 @@ def build(key, out, render):
     bpy.data.objects.remove(old_arm, do_unlink=True)
     body.modifiers.clear()
     body.vertex_groups.clear()
-    arm = make_skin(scene, body, key)
+    arm = make_skin(scene, body, key, landmarks)
     rest = np.asarray(mesh_points(body))
     support = rest[:, 2] < contract["base"]["top_uu"] + .25
     edges = np.array([tuple(edge.vertices) for edge in body.data.edges], dtype=int)
 
     reports = {}
-    clips = MOTIONS[key]
+    clips = clips or MOTIONS[key]
     for clip, keys in clips.items():
         author(scene, arm, clip, keys)
         print(f"Measuring {key} {clip}", flush=True)

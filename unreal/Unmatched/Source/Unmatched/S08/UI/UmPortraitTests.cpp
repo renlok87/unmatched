@@ -78,6 +78,8 @@ bool FUmPortraitFallbackTest::RunTest(const FString&) {
   using namespace UmPortraitTest;
   // the keys of the registry (CP-02) and the slug of a server name
   TestEqual(TEXT("slug of King Arthur"), UmPortrait::SlugOf(TEXT("King Arthur")), FString(TEXT("king-arthur")));
+  TestEqual(TEXT("combined form name matches the deck and portrait registry"), UmPortrait::SlugOf(TEXT("Jekyll & Hyde")),
+            FString(TEXT("jekyll-hyde")));
   TestNotNull(TEXT("registry: king-arthur"), UmPortrait::Find(TEXT("king-arthur")));
   TestNotNull(TEXT("registry: medusa"), UmPortrait::Find(TEXT("medusa")));
   TestNotNull(TEXT("registry: king-arthur/merlin"), UmPortrait::Find(TEXT("king-arthur/merlin")));

@@ -95,6 +95,7 @@ bool PlateV2() { return !S08ArtLook::SlateHudBlocks().IsSlate(FName(TEXT("plate"
 
 FText DisplayName(const FS08BoardFighter& Fighter) {
   const FString Fallback = Fighter.Label.IsEmpty() ? Fighter.Name : Fighter.Label;
+  if (Fighter.bIsHero && Fighter.HeroSlug == TEXT("jekyll-hyde")) return FText::FromString(DisplayNameOf(Fallback));
   const TSharedPtr<FJsonObject>& Root = UmWlNames();
   const TSharedPtr<FJsonObject>* Heroes = nullptr;
   const TSharedPtr<FJsonObject>* Hero = nullptr;
