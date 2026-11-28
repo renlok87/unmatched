@@ -8,7 +8,7 @@
       "[2026.11.28-01.14.25:056][299]LogAutomationController: Error: Expected 'Loki rigid skeleton is packaged with the tabletop meshes' to be true. [C:\\tmp\\wt-tabletop-metal-miniatures\\unreal\\Unmatched\\Source\\Unmatched\\S08\\S08HeroesV2Tests.cpp(382)]"
     ]
   },
-  "change": "Validate an idle-only figure against its canonical skeleton when it uses that skeleton. Keep the single-root checks for rigid casts.",
+  "change": "Require the canonical skeleton for idle-only Loki. Keep the single-root checks for the remaining idle-only figures.",
   "after": {
     "status": "blocked_by_live_coding",
     "buildExitCode": 6,
@@ -28,5 +28,21 @@
     "buildExitCode": 0,
     "durationActionsSeconds": 162.56
   },
-  "assertion": "Loki must use the canonical skeleton even in idle-only mode. The remaining idle-only rows are held to the single-root tabletop skeleton condition."
+  "assertion": "Loki must use the canonical skeleton even in idle-only mode. The remaining idle-only rows are held to the single-root tabletop skeleton condition.",
+  "latestStandaloneGameBuild": {
+    "commit": "c03c5deca6e10a9e44a02143ca2de122737be001",
+    "target": "Unmatched Win64 Development",
+    "buildExitCode": 0,
+    "durationActionsSeconds": 17.85
+  },
+  "packagedCurrentRoster": {
+    "commit": "c03c5deca6e10a9e44a02143ca2de122737be001",
+    "sourceHash": "927260065184f3bd8fd9b2d0887810fba0b5220ad6a6eeaaf6665925ca183445",
+    "uatExitCode": 0,
+    "benchRuns": {
+      "marmoreal": "exit=0 seconds=48",
+      "sarpedon": "exit=0 seconds=48"
+    },
+    "receipt": "packaged-current-roster/readback.json"
+  }
 }
