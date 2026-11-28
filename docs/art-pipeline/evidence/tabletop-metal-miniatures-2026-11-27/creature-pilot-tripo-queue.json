@@ -144,7 +144,21 @@
         "score": 8.1,
         "observation": "The selected left profile keeps the tail inside the rim and shows clearance above the base behind the rear paw. Measure the muzzle projection in 3D.",
         "production_generation_request": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/generation-requests/dd80b77a67a5ba3e.json",
-        "production_generation_status": "dry_run_prepared"
+        "production_generation_status": "dry_run_prepared",
+        "rig_pilot": {
+          "rig_family": "UM_QUADRUPED_18_v1",
+          "bone_count": 18,
+          "status": "kinematics_pass_geometry_rework",
+          "report": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-rig-probe/rig-probe.json",
+          "files": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-rig-probe/manifest-sha256.json",
+          "local_fbx": {
+            "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-rig-probe/SK_TheJackalope_1bRigProbe.fbx",
+            "sha256": "4d895e6f63cfd099890ca1f47f722a43997a345c9cc0dd6b209d5b55d99863fb"
+          },
+          "production_eligible": false,
+          "limitation": "The original pedestal-plane section has a fused posterior contour between the hind feet."
+        },
+        "production_gate": "rig_contract_v3_pending"
       }
     },
     {
@@ -188,7 +202,21 @@
         "score": 8.1,
         "observation": "Three WARNs indicate top clearance between 3.729% and 3.936% against 4%; all figures remain fully visible.",
         "production_generation_request": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/generation-requests/ac32bd53572a292a.json",
-        "production_generation_status": "dry_run_prepared"
+        "production_generation_status": "dry_run_prepared",
+        "rig_pilot": {
+          "rig_family": "UM_ANCHORED_SPIRIT_10_v1",
+          "bone_count": 10,
+          "status": "static_poses_pass",
+          "report": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/rig-probe.json",
+          "files": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/manifest-sha256.json",
+          "local_fbx": {
+            "path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-draft-rig-probe/local/SK_Kakodaemon_AnchoredSpiritDraftProbe.fbx",
+            "sha256": "df37dc23d09288eb34a3021601df2a98bbb463b1855c4940c6ecb748e59e9e45"
+          },
+          "production_eligible": false,
+          "limitation": "Static pose gating passed. Production rig contract and final animated clip board footprint remain pending."
+        },
+        "production_gate": "rig_contract_v3_pending"
       }
     }
   ]
