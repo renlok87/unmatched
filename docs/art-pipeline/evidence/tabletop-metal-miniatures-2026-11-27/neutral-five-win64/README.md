@@ -8,3 +8,5 @@
 - [Sarpedon](sarpedon-comparison.jpg) · [Фикстура](fixtures/S08BenchSarpedon-FiveNeutral.json) · [Bench](sarpedon-bench-trace.txt) · [ArtView](sarpedon-artview-trace.txt).
 
 Групповая расстановка показывает по одному экземпляру каждого меша. У пары использован нейтральный клип с одной корневой костью. Игровое назначение фигур зависит от приёмки анимаций, а проверка независимых движений Розенкранца и Гильденстерна записана в отдельном протоколе. [Отчёт парного рига](../../../../../art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/README.md).
+
+Карточки Look Dev в ArtHub показывают по одному кадру K2 с каждой доски. [Бармаглот](../../the-jabberwock-tabletop-win64-2026-11-28/board-sheet.jpg) · [Волк](../../wolf-tabletop-win64-2026-11-28/board-sheet.jpg) · [Джекалоп](../../the-jackalope-tabletop-win64-2026-11-28/board-sheet.jpg) · [Какодемон](../../kakodaemon-tabletop-win64-2026-11-28/board-sheet.jpg) · [Розенкранц и Гильденстерн](../../rosencrantz-tabletop-win64-2026-11-28/board-sheet.jpg).
