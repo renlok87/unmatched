@@ -33,18 +33,19 @@ def fingerprint(path):
 def pending_frame(path):
     return path.with_suffix(".pending.png")
 
-def receipt_matches(data, key, route, ready_frames):
+def receipt_matches(data, key, route, ready_frames, camera_override):
     return (data.get("key") == key
             and data.get("bodySha256") == route["body"]["sha256"]
             and data.get("baseSha256") == route["base"]["sha256"]
+            and (camera_override is None or data.get("viewDirections", {}).get("neutral") == list(camera_override))
             and data.get("renderedFrames") == {target.name: fingerprint(source)
                                                 for target, source in ready_frames.items()})
 
-def finish_inputs(key, route, frames, receipt):
+def finish_inputs(key, route, frames, receipt, camera_override):
     pending = receipt.with_suffix(".pending.json")
     ready_frames = {path: path if path.is_file() else pending_frame(path) for path in frames}
     data = json.loads(pending.read_text(encoding="utf-8"))
-    if not all(source.is_file() for source in ready_frames.values()) or not receipt_matches(data, key, route, ready_frames):
+    if not all(source.is_file() for source in ready_frames.values()) or not receipt_matches(data, key, route, ready_frames, camera_override):
         raise RuntimeError(f"Incomplete or modified render checkpoint for {key}: {receipt.parent}")
     for target, source in ready_frames.items():
         if source != target:
@@ -114,6 +115,8 @@ def render(scene, camera, points, direction, destination):
 for key in options.keys:
     figure = figures[key]
     route = figure["figure"]["offlineGeometry"]
+    landscape_side = figure["input"].get("landscapeCameraSide") if options.landscape else None
+    camera_override = Vector((0.25, 1.0, 0.20)).normalized() if landscape_side == "right_profile" else None
     anchor = repo / figure["input"]["image"]
     side = repo / figure["input"]["sideCheck"]
     receipt = anchor.with_name("geometry.json")
@@ -123,12 +126,12 @@ for key in options.keys:
     frames = [anchor] if options.landscape else [anchor, side]
     pending = receipt.with_suffix(".pending.json")
     if pending.is_file() and not receipt.is_file():
-        finish_inputs(key, route, frames, receipt)
+        finish_inputs(key, route, frames, receipt, camera_override)
         continue
     if receipt.is_file() or any(path.is_file() for path in frames):
         if receipt.is_file() and all(path.is_file() for path in frames):
             previous = json.loads(receipt.read_text(encoding="utf-8"))
-            if receipt_matches(previous, key, route, {path: path for path in frames}):
+            if receipt_matches(previous, key, route, {path: path for path in frames}, camera_override):
                 print("TABLETOP_STILL_REUSE", key, flush=True)
                 continue
         raise RuntimeError(f"Incomplete or modified input for {key}: {receipt.parent}")
@@ -174,10 +177,8 @@ for key in options.keys:
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     side_sign = 1 if key in camera_on_right else -1
-    front_sign = side_sign
-    if options.landscape and figure["input"].get("landscapeCameraSide") == "right":
-        front_sign = 1
-    front_axis = Vector((1.0, front_sign * 0.54, 0.26)).normalized()
+    front_sign = 1 if landscape_side == "right" else side_sign
+    front_axis = camera_override if camera_override is not None else Vector((1.0, front_sign * 0.54, 0.26)).normalized()
     profile_axis = Vector((0.016, float(side_sign), 0.12)).normalized()
     render(scene, camera, points, front_axis, anchor)
     if not options.landscape:
@@ -193,4 +194,4 @@ for key in options.keys:
     writing = pending.with_suffix(".writing")
     writing.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
     writing.replace(pending)
-    finish_inputs(key, route, frames, receipt)
+    finish_inputs(key, route, frames, receipt, camera_override)

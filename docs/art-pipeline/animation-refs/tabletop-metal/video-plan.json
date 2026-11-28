@@ -4,24 +4,24 @@
   "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
   "registryCommit": "47286ef6d66bfff0d9699b73bb50ea771fc7f802",
   "geometryRoots": {
-    "main": "Основная копия проекта на fix/admin-panel",
+    "main": "Project checkout containing the verified source FBX and runtime pedestal exports",
     "metalWorktree": "C:/tmp/wt-tabletop-metal-miniatures"
   },
   "counts": {
-    "figures": 50,
-    "gamePrimary": 47,
+    "figures": 53,
+    "gamePrimary": 50,
     "gameVariants": 3,
-    "owners": 30,
-    "clips": 200,
-    "candidateVideos": 400,
+    "owners": 32,
+    "clips": 212,
+    "candidateVideos": 424,
     "pilotVideos": 40,
-    "existingFullRig": 7,
-    "rigRequired": 43
+    "existingFullRig": 21,
+    "rigRequired": 32,
+    "currentFullClipSets": 20
   },
   "generation": {
     "provider": "Google Gemini",
-    "browser": "Google Chrome",
-    "entryPoint": "existing_tab",
+    "entryPoint": "desktop_app",
     "mode": "image_to_video",
     "videoSource": "download_from_gemini_response",
     "pilotSettings": {
@@ -29,7 +29,8 @@
       "durationSeconds": 10,
       "aspectRatio": "16:9",
       "format": "Video"
-    }
+    },
+    "client": "Gemini desktop app"
   },
   "videoBrief": {
     "targetSeconds": 10,
@@ -105,10 +106,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "25367a6eabd5f43d667d29576b4f53ccc6fecf29a28e65ccde5733c82a3c45c1",
+        "status": "ready",
         "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
-        "appearanceAnchors": "Меч в правой руке, меч и плащ читаются отдельно"
+        "appearanceAnchors": "Меч в правой руке, меч и плащ читаются отдельно",
+        "landscapeSha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -273,11 +275,12 @@
       "input": {
         "image": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "531b71190350c30f659aba898ab9360f392e659f7cd1276a411f357e11c7e621",
+        "status": "ready",
         "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
         "appearanceAnchors": "Посох в правой руке, обе стопы и наконечник на подставке в стойке",
-        "supersededForProductionBy": "docs/art-pipeline/animation-refs/tabletop-metal/merlin-cast-preview-r2/video-plan.json"
+        "supersededForProductionBy": "docs/art-pipeline/animation-refs/tabletop-metal/merlin-cast-preview-r2/video-plan.json",
+        "landscapeSha256": "cd621b67c2b385490faeefa0a342e98311b7c74cc9ad45ab9955eae143e09d99"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -439,10 +442,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "780f55238d3d587e684121c647d191396b352d50493d60796f7ed891fa8c6416",
+        "status": "ready",
         "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
-        "appearanceAnchors": "Лук в левой руке, змеиная корона остаётся той же формы и состава"
+        "appearanceAnchors": "Лук в левой руке, змеиная корона остаётся той же формы и состава",
+        "landscapeSha256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -592,7 +596,7 @@
         "scale": 1.5,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-Harpy.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Harpy",
           "body": {
@@ -608,10 +612,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "2cdfffe555ff56e75e6b44bad09fea5467f88e6be3e8ac4f5e55d97f8f22db87",
+        "status": "ready",
         "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
-        "appearanceAnchors": "Два крыла вместо рук, когти и стопы остаются различимы"
+        "appearanceAnchors": "Два крыла вместо рук, когти и стопы остаются различимы",
+        "landscapeSha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -773,10 +778,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "2474086dc971c4c8ae8812a6600d5cf894ef401edb4b524ac6fb9ef046cb329d",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Копьё справа, круглый щит слева"
+        "appearanceAnchors": "Копьё справа, круглый щит слева",
+        "landscapeSha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -938,10 +944,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "2b5df2f64b89ca03c47987e3c2bdf4c12ef0064bf41aec27504be1dd0ea85a07",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Меч справа, щит слева, тяжёлая посадка"
+        "appearanceAnchors": "Меч справа, щит слева, тяжёлая посадка",
+        "landscapeSha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -1103,10 +1110,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "6786af41b8f6f31c943acd38ba632458c5985c679c73aa180e71cc1ae865feda",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Револьвер справа, медицинская сумка слева"
+        "appearanceAnchors": "Револьвер справа, медицинская сумка слева",
+        "landscapeSha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
       },
       "ueHandoff": {
         "currentClips": "full_set",
@@ -1252,7 +1260,7 @@
         "scale": 1.482364,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-Sinbad.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Sinbad",
           "body": {
@@ -1269,10 +1277,11 @@
         "image": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/side.png",
         "landscapeCameraSide": "right",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "f2de1948b9177234cd7339b866143a769ad5b72d73194c5fe64bb446a147a7b1",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Сабля справа, ножны и широкий пояс остаются на месте"
+        "appearanceAnchors": "Сабля справа, ножны и широкий пояс остаются на месте",
+        "landscapeSha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -1418,7 +1427,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-ThePorter.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "ThePorter",
           "body": {
@@ -1435,10 +1444,11 @@
         "image": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png",
         "geminiConstraints": "Keep the one stout club in his own right hand, at its original angle while at rest. It is partly foreshortened in the first frame and becomes visible only as that same wrist or arm moves. Keep one wicker load strapped to his upper back. It moves with the torso as a single unit.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "9873ec61547ba6c58f85e92a7170154846ed31446f989e0934a7fb99d4ee0d77",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Короткая дубина в правой руке, груз на спине"
+        "appearanceAnchors": "Короткая дубина в правой руке, груз на спине",
+        "landscapeSha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -1584,7 +1594,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-SherlockHolmes.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "SherlockHolmes",
           "body": {
@@ -1601,10 +1611,11 @@
         "image": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
         "geminiConstraints": "Keep the original magnifying glass and lens in his own right hand, and the original pipe fixed at his mouth. Preserve his hat and cape. The left hand is empty and leads the indicated reach or gesture. No smoke.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "482e923ed395be3ab311cd0cabfabc1fd9164855e961aff0a0231adb4832c5b0",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Лупа остаётся в правой руке, пальто сохраняет силуэт"
+        "appearanceAnchors": "Лупа остаётся в правой руке, пальто сохраняет силуэт",
+        "landscapeSha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -1750,7 +1761,7 @@
         "scale": 1.599977,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-Patroclus.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Patroclus",
           "body": {
@@ -1767,10 +1778,11 @@
         "image": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
         "geminiConstraints": "Keep one rigid short sword in his own right hand and the original round shield on his left arm. At rest the sword overlaps the body outline and the shield is almost edge-on. Let their original shapes emerge with the matching arm movement. Preserve the tall helmet crest and keep his cape clear of the sword and feet.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "807240d55797856573c8d9c37d3febf5dae9ec17aa460e159886659305c192ff",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Короткий меч справа, круглый щит слева"
+        "appearanceAnchors": "Короткий меч справа, круглый щит слева",
+        "landscapeSha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -1916,7 +1928,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-Alice.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Alice",
           "body": {
@@ -1933,10 +1945,11 @@
         "image": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/side.png",
         "geminiConstraints": "Keep one sword in her own right hand and her empty left hand separate from her broad layered skirt. The sword starts pointing down outside the skirt and stays outside the skirt during the movement and final pose. Keep the shape and volume of the dress and blade.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "1fa2d91cf10181977be9a5658e0c7893641d01106d01d2f31f6480367317b083",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Клинок справа, кисть и юбка читаются раздельно"
+        "appearanceAnchors": "Клинок справа, кисть и юбка читаются раздельно",
+        "landscapeSha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -2082,7 +2095,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-Huntsman.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Huntsman",
           "body": {
@@ -2099,10 +2112,11 @@
         "image": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png",
         "geminiConstraints": "Keep one rigid long axe with its head beside his own right shoulder in the starting pose. His right hand keeps the grip and his left hand stays empty. The axe butt touches the pedestal beside his right boot at rest. During lifts and recoveries use that same support point when the butt returns. Keep the axe head in frame.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "5624e91947494471851fdaab8f8cb0263d202a2dab26b305d067d8848a0460da",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинное древко топора справа, торец служит третьей опорой"
+        "appearanceAnchors": "Длинное древко топора справа, торец служит третьей опорой",
+        "landscapeSha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -2248,7 +2262,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-TheGenie.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "TheGenie",
           "body": {
@@ -2264,14 +2278,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "443b4b0b5dda7683a339141d8cb69e57f9838a33e7402deac6219091830fb54e",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Лампа неподвижна, дымовая опора цельная, стоп у фигуры нет"
+        "appearanceAnchors": "Лампа неподвижна, дымовая опора цельная, стоп у фигуры нет",
+        "landscapeSha256": "2c02acf0c122ea48ab20368632e9f56305b1fc4ded7dd7c2d37e309cd32e6bb6"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": "Закрепить дым и лампу в основании, добавить контролы торса и перехода в дым."
       },
       "clips": [
@@ -2415,7 +2430,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-05/marmoreal/K2-Bigfoot.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Bigfoot",
           "body": {
@@ -2432,10 +2447,11 @@
         "image": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
         "geminiConstraints": "Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run.",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "22250dc47213cacfc6cb8e3f0171b6e49538f00cd2dffb4e1de681428ece1698",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Крупные стопы, длинные руки, тяжёлый меховой силуэт"
+        "appearanceAnchors": "Крупные стопы, длинные руки, тяжёлый меховой силуэт",
+        "landscapeSha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -2581,7 +2597,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-13/marmoreal/K2-RobinHood.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "RobinHood",
           "body": {
@@ -2597,10 +2613,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "ade4d4ed6e355a4b1020efc8dc4c00938a5b8ac47a4fb19797f70664bb64c1b3",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинный лук слева, колчан за правым плечом"
+        "appearanceAnchors": "Длинный лук слева, колчан за правым плечом",
+        "landscapeSha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -2746,7 +2763,7 @@
         "scale": 1.402073,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-05/marmoreal/K2-Chupacabra.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Chupacabra",
           "body": {
@@ -2762,10 +2779,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "1ce666e4eef99293f3f3cb99f0c12505f506adde7da03d4efd9f2707f96ab145",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинные когти, хвост и спинные шипы, две опорные ноги"
+        "appearanceAnchors": "Длинные когти, хвост и спинные шипы, две опорные ноги",
+        "landscapeSha256": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -2911,7 +2929,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-05/marmoreal/K2-BloodyMary.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "BloodyMary",
           "body": {
@@ -2927,10 +2945,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "ad68bd75a083f9ecf65863995d3960e5965aa78859a0488c66548ff9754a72de",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Овальное зеркало удерживается обеими руками"
+        "appearanceAnchors": "Овальное зеркало удерживается обеими руками",
+        "landscapeSha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -3076,7 +3095,7 @@
         "scale": 1.5366,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-LittleRed.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "LittleRed",
           "body": {
@@ -3092,10 +3111,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "8ed6e753019758b2bf108929c4e62f4c8be4736aaf51304fc546ba6751b0c0cc",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Ручной топор справа, корзина на левом предплечье"
+        "appearanceAnchors": "Ручной топор справа, корзина на левом предплечье",
+        "landscapeSha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -3241,7 +3261,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-13/marmoreal/K2-SunWukong.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "SunWukong",
           "body": {
@@ -3257,14 +3277,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "89a0953fc576c73b8b59e68022202dade4849b7f1c327e7845c4fb51707e7332",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Посох справа, хвост и обруч остаются частью силуэта"
+        "appearanceAnchors": "Посох справа, хвост и обруч остаются частью силуэта",
+        "landscapeSha256": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": "Проверить контроль хвоста и крепление посоха."
       },
       "clips": [
@@ -3274,7 +3295,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -3406,7 +3427,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-06/marmoreal/K2-Yennenga.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Yennenga",
           "body": {
@@ -3422,14 +3443,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "55a31f451e74ecca59a1b0438309ac6b7355ae42fae9d17c774d1bb9ae306b4f",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Короткое копьё справа, щит слева, обе кисти видны"
+        "appearanceAnchors": "Короткое копьё справа, щит слева, обе кисти видны",
+        "landscapeSha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -3439,7 +3461,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -3571,7 +3593,7 @@
         "scale": 1.303,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-07/marmoreal/K2-OdaNobunaga.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "OdaNobunaga",
           "body": {
@@ -3587,10 +3609,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "530838c14caf52b82d638e5a714c2bdffacb6af1a628ea8b4e216efbf00191ba",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинная катана справа, ножны слева, плащ и гребень стабильны"
+        "appearanceAnchors": "Длинная катана справа, ножны слева, плащ и гребень стабильны",
+        "landscapeSha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -3736,7 +3759,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-07/marmoreal/K2-Ashigaru-2.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Ashigaru",
           "body": {
@@ -3752,10 +3775,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "8643e4c9581de3819685b9757a9423ea1e14a1e9db680c5d6fee5116c4c7bc9f",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинная яри справа, спинное знамя закреплено"
+        "appearanceAnchors": "Длинная яри справа, спинное знамя закреплено",
+        "landscapeSha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -3901,7 +3925,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-07/marmoreal/K2-TomoeGozen.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "TomoeGozen",
           "body": {
@@ -3917,10 +3941,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "0ef65153e990feca80929345927e9cbe4c6ed05715c50a736f5e45e6503a42c7",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Нагината справа, торец может служить опорой"
+        "appearanceAnchors": "Нагината справа, торец может служить опорой",
+        "landscapeSha256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -4066,7 +4091,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-08/marmoreal/K2-Blackbeard.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Blackbeard",
           "body": {
@@ -4082,10 +4107,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "da98880401d422c746de8dda477a79effe9c14586186ff94365de90fe6c76162",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Сабля справа, три рукоятки на перевязи остаются частью фигуры"
+        "appearanceAnchors": "Сабля справа, три рукоятки на перевязи остаются частью фигуры",
+        "landscapeSha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -4231,7 +4257,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-08/marmoreal/K2-HarryHoudini.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "HarryHoudini",
           "body": {
@@ -4247,14 +4273,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "5cee3a5360a51084230565c6d326a25ce0683b870abe823683dda50d1ffb8424",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Цепи и замок остаются на корпусе"
+        "appearanceAnchors": "Цепи и замок остаются на корпусе",
+        "landscapeSha256": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -4264,7 +4291,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -4396,7 +4423,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-08/marmoreal/K2-BessHoudini.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "BessHoudini",
           "body": {
@@ -4412,14 +4439,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "190d0925ef2eb4552a83819a777fd934b070189565b87cd71368d16e94f9c48a",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Связка ключей остаётся в правой руке"
+        "appearanceAnchors": "Связка ключей остаётся в правой руке",
+        "landscapeSha256": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -4429,7 +4457,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -4561,7 +4589,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-08/marmoreal/K2-PirateCrewman-2.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "PirateCrewman",
           "body": {
@@ -4577,10 +4605,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "51a8a00dcf4d991d03b6ed801ff6d1612c600cc34cc748ec20ff25260079cd9d",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Абордажный топор справа, устойчивая морская стойка"
+        "appearanceAnchors": "Абордажный топор справа, устойчивая морская стойка",
+        "landscapeSha256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -4726,7 +4755,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-Dracula.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Dracula",
           "body": {
@@ -4742,14 +4771,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "ff1a1f0d5d91888aa86819899dbc0c901785dc2d7d542f44abf22fa6242765cf",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Высокий воротник и цельный плащ, пустые руки"
+        "appearanceAnchors": "Высокий воротник и цельный плащ, пустые руки",
+        "landscapeSha256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -4759,7 +4789,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -4891,7 +4921,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-SisterWife-3.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "SisterWife",
           "body": {
@@ -4907,14 +4937,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "58cb353a5e142c3ea5b0ea77bb47d45d3493589110b8e23d0ebce2c6b11043cb",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Когтистые кисти, подол и длинные волосы"
+        "appearanceAnchors": "Когтистые кисти, подол и длинные волосы",
+        "landscapeSha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -4924,7 +4955,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -5056,7 +5087,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-InvisibleMan.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "InvisibleMan",
           "body": {
@@ -5072,14 +5103,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "ceec0cbfdb8e0b3c8b15f687748fbf3ce328be4acccf84e984c2253e35459e35",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Бинты, очки, шляпа и воротник остаются видимы"
+        "appearanceAnchors": "Бинты, очки, шляпа и воротник остаются видимы",
+        "landscapeSha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -5089,7 +5121,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -5221,7 +5253,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-09/marmoreal/K2-DrJekyll.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "DrJekyll",
           "body": {
@@ -5237,14 +5269,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "f7627ce128c050d82ab7fc27a3371ff32d04d78352592fb4de17eb2a2f5c406f",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Флакон и врачебная сумка в исходных руках"
+        "appearanceAnchors": "Флакон и врачебная сумка в исходных руках",
+        "landscapeSha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -5254,7 +5287,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -5386,7 +5419,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-10/marmoreal/K2-MrHyde.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "MrHyde",
           "body": {
@@ -5402,14 +5435,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "97e801aafd4dbf636250ee8c46ff55aaed4f50700ac6c8ea7d605995c9c7e700",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Крупные кулаки, согнутая спина, отдельная форма Jekyll & Hyde"
+        "appearanceAnchors": "Крупные кулаки, согнутая спина, отдельная форма Jekyll & Hyde",
+        "landscapeSha256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": null
       },
       "clips": [
@@ -5419,7 +5453,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -5551,7 +5585,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-12/marmoreal/K2-LittleJohn-2.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "LittleJohn",
           "body": {
@@ -5567,10 +5601,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "7f5d4d954b31385f98cf3b6b30a1c0918240d41f51ef972a21ccb58df24a15a4",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинный посох справа, опорная стойка"
+        "appearanceAnchors": "Длинный посох справа, опорная стойка",
+        "landscapeSha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -5716,7 +5751,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-10/marmoreal/K2-Wiglaf.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Wiglaf",
           "body": {
@@ -5732,10 +5767,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "64beefbca5202f95a3afc1d834071d7dde1a7158b999814de45ac7519b6ae8c8",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Ручной топор справа, щит с вепрем слева"
+        "appearanceAnchors": "Ручной топор справа, щит с вепрем слева",
+        "landscapeSha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -5881,7 +5917,7 @@
         "scale": 1.544345,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-10/marmoreal/K2-Hamlet.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Hamlet",
           "body": {
@@ -5897,10 +5933,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "cb6a0a6c9be4c053e6966e6a957dc5fe515c4df3cf118e6845710b9424637d23",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Рапира справа, череп слева, хват виден с профильной стороны"
+        "appearanceAnchors": "Рапира справа, череп слева, хват виден с профильной стороны",
+        "landscapeSha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6046,7 +6083,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-WilliamShakespeare.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "WilliamShakespeare",
           "body": {
@@ -6062,10 +6099,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "a5928eed68e9d943f7f9b96f88196ed26f4e819166988618fd04e10869c42df8",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Перо справа, раскрытая книга на левой руке"
+        "appearanceAnchors": "Перо справа, раскрытая книга на левой руке",
+        "landscapeSha256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6211,7 +6249,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K2-Pandora.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Pandora",
           "body": {
@@ -6227,10 +6265,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "e9b3994eaa8d5d68f0045d7a3b27201f6da44b3d4e498c3b57041636e383d92b",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Один ларец в двух руках, текущий зазор крышки сохраняется"
+        "appearanceAnchors": "Один ларец в двух руках, текущий зазор крышки сохраняется",
+        "landscapeSha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6376,7 +6415,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K2-WaywardSister.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "WaywardSister",
           "body": {
@@ -6392,10 +6431,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "73d96c3ef0efbe838454b9cfb16efecd4c8b4e00393a306ffef5e6000c71320a",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Кривой посох в правой руке, ведущая сестра"
+        "appearanceAnchors": "Кривой посох в правой руке, ведущая сестра",
+        "landscapeSha256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6541,7 +6581,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K2-WaywardSister2.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "WaywardSister2",
           "body": {
@@ -6557,10 +6597,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-2-001/tabletop-metal/WaywardSister2/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "cc1c979a5f69917525e6a2f18cd18da929670c665d320338c96f21fed70c6abd",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Палочка слева, травы у пояса сохраняют форму"
+        "appearanceAnchors": "Палочка слева, травы у пояса сохраняют форму",
+        "landscapeSha256": "6ba10fadef4f877e276f871c07736981411f47cdfd734bea894c5f6dbd907641"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6706,7 +6747,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-11/marmoreal/K2-WaywardSister3.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "WaywardSister3",
           "body": {
@@ -6722,10 +6763,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-3-001/tabletop-metal/WaywardSister3/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "2f14514ee785aa957d3bab502fbfa3b74b3038483e3f5044551cf68708eae32b",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Один котелок в двух руках, литой дым сохраняет форму"
+        "appearanceAnchors": "Один котелок в двух руках, литой дым сохраняет форму",
+        "landscapeSha256": "7273f1a99959c4fae44bb3adaebf1b5eb86b00721ce71bd9c2a01636e6d758af"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -6871,7 +6913,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-12/marmoreal/K2-AnnieChristmas.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "AnnieChristmas",
           "body": {
@@ -6887,10 +6929,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-ANNIE-CHRISTMAS-001/tabletop-metal/AnnieChristmas/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "1fc4c02b5c23bcb2d9cf94c3d06af1aa04abd29ba485ec0190d00e9e1d92d8b8",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Длинный лодочный шест справа, широкий жест корпуса"
+        "appearanceAnchors": "Длинный лодочный шест справа, широкий жест корпуса",
+        "landscapeSha256": "a66f34e215407e34d1be516a7b8acc874e0b1db4bff66d9859536bce1272e3ad"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -7036,7 +7079,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-12/marmoreal/K2-NikolaTesla.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "NikolaTesla",
           "body": {
@@ -7052,10 +7095,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-NIKOLA-TESLA-001/tabletop-metal/NikolaTesla/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "9c43e19b6774dd31660fa9782c85bb603d3bfdc4a8d64baae28a42b522b3c44c",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Катушка в правой руке, проводник и пальцы раздельны"
+        "appearanceAnchors": "Катушка в правой руке, проводник и пальцы раздельны",
+        "landscapeSha256": "d92d341768652b1059086e09dabb73b6128e85d9944a865c46eabffeb9b4ca64"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -7201,7 +7245,7 @@
         "scale": 1.599982,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-12/marmoreal/K2-DrJillTrent.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "DrJillTrent",
           "body": {
@@ -7217,10 +7261,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-DR-JILL-TRENT-001/tabletop-metal/DrJillTrent/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "83d781648cd8f6f28a248b500f6a94b0b40abe16e8d91d4165ec33e12676b746",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Прибор в правой руке, очки и халат сохраняют силуэт"
+        "appearanceAnchors": "Прибор в правой руке, очки и халат сохраняют силуэт",
+        "landscapeSha256": "b7d5bdc13576837ae6f7f9c6783768bba0d0cdc8c4a0acd1c6a3eaf9d8fe4d6c"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -7366,7 +7411,7 @@
         "scale": 1.309073,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-13/marmoreal/K2-SunWukongClone-3.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "shared_cast",
           "sourceKey": "SunWukong",
           "body": {
@@ -7382,14 +7427,15 @@
       "input": {
         "image": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukongClone/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "eaa24571d81510c7752770ae16bd1777e2bb72f048f59be0839ad46718d12df1",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Скульптура Wukong в масштабе помощника, посох справа"
+        "appearanceAnchors": "Скульптура Wukong в масштабе помощника, посох справа",
+        "landscapeSha256": "5a50ebe2c6b61d86a64a1e7a194dfae13889e8cdfc31d9f05b531feb8cc75be3"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": "Переиспользовать карту рига Wukong, сверить масштаб и веса помощника."
       },
       "clips": [
@@ -7399,7 +7445,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -7531,7 +7577,7 @@
         "scale": 1.558964,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Titania.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Titania",
           "body": {
@@ -7547,10 +7593,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-TITANIA-001/tabletop-metal/Titania/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "c313df10c2845d3c170c7a43a3346c9b6822aa90c94ecd6021516d3947622e69",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Четыре панели крыльев, веточка в правой руке, корона и платье"
+        "appearanceAnchors": "Четыре панели крыльев, веточка в правой руке, корона и платье",
+        "landscapeSha256": "7a531c3c5e392f50319deb9f9c780d26be9f9078aae8207e2d95bf58242490af"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -7696,7 +7743,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Oberon.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Oberon",
           "body": {
@@ -7712,10 +7759,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-OBERON-001/tabletop-metal/Oberon/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "003e9c5583a4062f8f36e03314ea8b1193a7e1b3cf3cf93d1d894d323466c0e0",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Единый посох справа, ветвистая корона и опора обеих стоп"
+        "appearanceAnchors": "Единый посох справа, ветвистая корона и опора обеих стоп",
+        "landscapeSha256": "b300fca3bbe2eacf7c43cb7f42e2f4b0133bc7ba79e14670db56142da54dff60"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -7861,7 +7909,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-ShakespeareActor.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "ShakespeareActor",
           "body": {
@@ -7877,10 +7925,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-SHAKESPEARE-ACTOR-001/tabletop-metal/ShakespeareActor/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "7e421bc95265e43ee655018414711a761bc46c49c52bc2f0cae8936ea55f2eef",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Половинная маска в левой руке, свободная правая"
+        "appearanceAnchors": "Половинная маска в левой руке, свободная правая",
+        "landscapeSha256": "211e08029e43a0e0ff105d41285267cbfd9323aa8c73e1d095001dad8ddc0a6b"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -8026,7 +8075,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Charlie.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Charlie",
           "body": {
@@ -8042,10 +8091,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-CHARLIE-001/tabletop-metal/Charlie/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "589791f41baadedc7d537f0604aee0a730cf5ec54b7b412b6112bcc7fece7681",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Компактный пистолет справа, левая ладонь пустая"
+        "appearanceAnchors": "Компактный пистолет справа, левая ладонь пустая",
+        "landscapeSha256": "da110e730e079b3c30d2629a1f29f63273e5b5cfb8ac2368b04c1bb5f00c2377"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -8191,7 +8241,7 @@
         "scale": 1.599978,
         "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-14/marmoreal/K2-Daisy.png",
         "offlineGeometry": {
-          "root": "metalWorktree",
+          "root": "main",
           "kind": "metal_export",
           "sourceKey": "Daisy",
           "body": {
@@ -8207,10 +8257,11 @@
       "input": {
         "image": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/metal-still.png",
         "sideCheck": "art/animation-refs/ASSET-DAISY-001/tabletop-metal/Daisy/input/side.png",
-        "sha256": null,
-        "status": "awaiting_neutral_still",
+        "sha256": "5324e4e169f755e6db8d6791e9b92005f8049744ee3686b97967188ba15b3c2f",
+        "status": "ready",
         "historicalManifest": null,
-        "appearanceAnchors": "Гаечный ключ справа, зазор между ключом и бедром видим"
+        "appearanceAnchors": "Гаечный ключ справа, зазор между ключом и бедром видим",
+        "landscapeSha256": "8aec68d9ad60c29a246d847cc8ad1a6e644d0b130597592d11f3c390619d1369"
       },
       "ueHandoff": {
         "currentClips": "idle_only",
@@ -8339,6 +8390,554 @@
           "winner": null
         }
       ]
+    },
+    {
+      "key": "MuhammadAli",
+      "assetId": "ASSET-MUHAMMAD-ALI-001",
+      "ownerHeroSlug": "muhammad-ali",
+      "fighterName": "Muhammad Ali",
+      "displayName": "Muhammad Ali",
+      "role": "hero",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "roster",
+      "figure": {
+        "body": "/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SK_MuhammadAli_TabletopMetal",
+        "base": "/Game/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SM_MuhammadAli_TabletopMetal_Base",
+        "scale": 1.599982,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-15/marmoreal/K2-MuhammadAli.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "MuhammadAli",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261021-h2-lookdev/export/SK_MuhammadAli_H2LD.fbx",
+            "sha256": "74c887d95d272056dfb322b9a482513e6e06fa3127aeb94ae1aa0e8cdb24926c"
+          },
+          "base": {
+            "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/SM_MuhammadAli_TabletopMetal_Base.fbx",
+            "sha256": "c30de861002d5edcf705f17daa8991a1371241a6ff3707aefa5b1e92c09bf89c",
+            "sourcePackage": "unreal/Unmatched/Content/PipelineCandidates/MuhammadAli/TabletopMetal/Meshes/SM_MuhammadAli_TabletopMetal_Base.uasset",
+            "sourcePackageSha256": "6d85dd69bffe162c562787bec59c0ef4908529d567bb7fe6f49d4ab64070ea14",
+            "boundsUU": [
+              [
+                -20.799999237060547,
+                -20.799999237060547,
+                -0.0005805073888041079
+              ],
+              [
+                20.799999237060547,
+                20.799999237060547,
+                5.991908550262451
+              ]
+            ]
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/side.png",
+        "sha256": "b5f11577bb26f1be99658523cdf472a753bb8252863ec49c13cd7d31ef1cbf58",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "Боксёрские перчатки в исходной защитной стойке, обе стопы на диске",
+        "geminiConstraints": "Use only the same two boxing gloves. Keep the guard recognizable and keep foot travel on the pedestal. Use no opponent or impact effects.",
+        "landscapeSha256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4"
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
+        "notes": null
+      },
+      "clips": [
+        {
+          "id": "MuhammadAli-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "MuhammadAli-Idle-A",
+              "letter": "A",
+              "direction": "Малое пружинящее движение в коленях, перчатки остаются у лица",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/run.json"
+            },
+            {
+              "id": "MuhammadAli-Idle-B",
+              "letter": "B",
+              "direction": "Коротко переносит вес вперёд и возвращается в защитную стойку",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "MuhammadAli-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "MuhammadAli-LungeAttack-A",
+              "letter": "A",
+              "direction": "Один лёгкий джеб передней перчаткой с быстрым возвратом",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/LungeAttack/A/run.json"
+            },
+            {
+              "id": "MuhammadAli-LungeAttack-B",
+              "letter": "B",
+              "direction": "Короткий прямой дальней перчаткой с поворотом корпуса и возвратом в защиту",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "MuhammadAli-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "MuhammadAli-HitReact-A",
+              "letter": "A",
+              "direction": "Уступает плечом и на мгновение сближает перчатки перед лицом",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/HitReact/A/run.json"
+            },
+            {
+              "id": "MuhammadAli-HitReact-B",
+              "letter": "B",
+              "direction": "Коротко отводит верх корпуса назад, сохраняя опору, и выпрямляется",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "MuhammadAli-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "MuhammadAli-DeathSettle-A",
+              "letter": "A",
+              "direction": "Подгибает ближнее колено, держит перчатки у корпуса и замирает",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/A/run.json"
+            },
+            {
+              "id": "MuhammadAli-DeathSettle-B",
+              "letter": "B",
+              "direction": "Медленно садится в низкую асимметричную стойку, обе стопы остаются на диске",
+              "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    },
+    {
+      "key": "Loki",
+      "assetId": "ASSET-LOKI-001",
+      "ownerHeroSlug": "loki",
+      "fighterName": "Loki",
+      "displayName": "Loki",
+      "role": "hero",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "roster",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SK_Loki_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base",
+        "scale": 1.599989,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-16/marmoreal/K2-Loki.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Loki",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-LOKI-001/20261128-h2-bake-r2/export/SK_Loki_H2.fbx",
+            "sha256": "3f3df4ee9c36a88aa6677cbdf78603565c9b702ee4a91781fe0d082cec698d6a"
+          },
+          "base": {
+            "path": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/SM_Loki_TabletopMetal_Base.fbx",
+            "sha256": "ee889d6f7e1434cb000371665a4d276f5a3900c1892a98a1f79b814f2655b8d5",
+            "sourcePackage": "unreal/Unmatched/Content/PipelineCandidates/Loki/TabletopMetal/Meshes/SM_Loki_TabletopMetal_Base.uasset",
+            "sourcePackageSha256": "8942f6f7ea368df1b387b86552539e837131bbf3eb657e72d3cf4ef4fe46b9d1",
+            "boundsUU": [
+              [
+                -20.799999237060547,
+                -20.799999237060547,
+                0.003000000026077032
+              ],
+              [
+                20.799999237060547,
+                20.799999237060547,
+                5.0
+              ]
+            ]
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/input/side.png",
+        "sha256": "b0de5aa8949937da9ff8bc3d8e5b6bac824f259c90938ee6ab470abc0272ff32",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "Кинжал в правой руке, свободная левая ладонь, плащ и силуэт головы из стартового кадра",
+        "geminiConstraints": "Keep the same rigid dagger in the right hand and the left palm empty. Keep the existing cloak and head silhouette. Do not add horns, replicas, or magical effects.",
+        "landscapeSha256": "de5cdaa158121432386d4aa0e9e2085bb0883cedb171e4a598aa5fce67c802b9"
+      },
+      "ueHandoff": {
+        "currentClips": "idle_only",
+        "rigAction": "reuse_current_rig",
+        "notes": "Текущий нейтральный Idle длится 24 интервала. Для нового движения запланировано 60 интервалов."
+      },
+      "clips": [
+        {
+          "id": "Loki-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Loki-Idle-A",
+              "letter": "A",
+              "direction": "Рассматривает раскрытую левую ладонь, низкий кинжал едва меняет угол",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/A/run.json"
+            },
+            {
+              "id": "Loki-Idle-B",
+              "letter": "B",
+              "direction": "Поднимает подбородок и переносит вес назад, плащ следует за плечами",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "Loki-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "Loki-LungeAttack-A",
+              "letter": "A",
+              "direction": "Отвлекает движением свободной ладони и делает один короткий выпад кинжалом",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/A/run.json"
+            },
+            {
+              "id": "Loki-LungeAttack-B",
+              "letter": "B",
+              "direction": "Подаёт плечо вперёд и выполняет один компактный боковой срез, затем убирает кинжал к бедру",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "Loki-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Loki-HitReact-A",
+              "letter": "A",
+              "direction": "Резко убирает левое плечо от удара, клинок остаётся низко",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/A/run.json"
+            },
+            {
+              "id": "Loki-HitReact-B",
+              "letter": "B",
+              "direction": "Пригибается и прикрывает корпус пустой ладонью, затем возвращается в стойку",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "Loki-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Loki-DeathSettle-A",
+              "letter": "A",
+              "direction": "Опускается на одно колено, кинжал удерживает сбоку от плаща",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/A/run.json"
+            },
+            {
+              "id": "Loki-DeathSettle-B",
+              "letter": "B",
+              "direction": "Оседает на согнутых ногах, открытая ладонь опускается к колену и замирает",
+              "video": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-LOKI-001/tabletop-metal/Loki/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
+    },
+    {
+      "key": "YennengaArcher",
+      "assetId": "ASSET-YENNENGA-ARCHER-001",
+      "ownerHeroSlug": "yennenga",
+      "fighterName": "Archers",
+      "displayName": "Archers (Yennenga)",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "roster",
+      "figure": {
+        "body": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SK_YennengaArcher_TabletopMetal",
+        "base": "/Game/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base",
+        "scale": 1.599978,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/yennenga-archers/marmoreal/K2-YennengaArcher-1.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "YennengaArcher",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-h2-shoulder-repair/export/SK_YennengaArcher_H2.fbx",
+            "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777"
+          },
+          "base": {
+            "path": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/SM_YennengaArcher_TabletopMetal_Base.fbx",
+            "sha256": "c6f4d4c34c472925951fbbbc45b1dbd52d4700429b88d472449afba3d4212e0b",
+            "sourcePackage": "unreal/Unmatched/Content/PipelineCandidates/YennengaArcher/TabletopMetal/Meshes/SM_YennengaArcher_TabletopMetal_Base.uasset",
+            "sourcePackageSha256": "c47f62c9a3e6df46bf410395fde204b4ca8430a654cbe8318e039fd941c85bf0",
+            "boundsUU": [
+              [
+                -20.799999237060547,
+                -20.799999237060547,
+                0.0
+              ],
+              [
+                20.799999237060547,
+                20.799999237060547,
+                6.005000114440918
+              ]
+            ]
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/input/side.png",
+        "sha256": "f0b73a3d9a3bb4b4d065838d5e7f7aa1ea48c4624fdf60ec6c60bc12edbfea2e",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "Один лучник на подставке, лук в левой руке, правая рука свободна для натяжения",
+        "geminiConstraints": "Show one archer only. Preserve the thin bow and string and keep the left hand attached to the original grip. The right hand performs the draw and release. Do not add an arrow or a visible projectile.",
+        "landscapeCameraSide": "right_profile",
+        "landscapeSha256": "c87370a9c1f82fb5e1a632d861bd234301139b17ac725337a0980f0148e3b738"
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
+        "notes": null
+      },
+      "clips": [
+        {
+          "id": "YennengaArcher-Idle",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 56,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "YennengaArcher-Idle-A",
+              "letter": "A",
+              "direction": "Коротко переводит взгляд вдоль опущенного лука, хват остаётся на месте",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/A/run.json"
+            },
+            {
+              "id": "YennengaArcher-Idle-B",
+              "letter": "B",
+              "direction": "Слегка меняет наклон лука на вдохе и возвращается в ту же стойку",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/Idle/review.json",
+          "winner": null
+        },
+        {
+          "id": "YennengaArcher-LungeAttack",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "YennengaArcher-LungeAttack-A",
+              "letter": "A",
+              "direction": "Поднимает лук, один раз натягивает и отпускает тетиву, затем опускает его",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/A/run.json"
+            },
+            {
+              "id": "YennengaArcher-LungeAttack-B",
+              "letter": "B",
+              "direction": "Из собранной стойки делает короткое натяжение с быстрым отпуском, затем возвращает руки",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/LungeAttack/review.json",
+          "winner": null
+        },
+        {
+          "id": "YennengaArcher-HitReact",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "YennengaArcher-HitReact-A",
+              "letter": "A",
+              "direction": "Уступает плечом и подтягивает лук к корпусу, не выпуская рукоять",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/A/run.json"
+            },
+            {
+              "id": "YennengaArcher-HitReact-B",
+              "letter": "B",
+              "direction": "Сгибает колени и наклоняется от толчка, лук остаётся в левой руке",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/HitReact/review.json",
+          "winner": null
+        },
+        {
+          "id": "YennengaArcher-DeathSettle",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "YennengaArcher-DeathSettle-A",
+              "letter": "A",
+              "direction": "Опускается на одно колено, удерживает лук у внешнего бедра и замирает",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/A/run.json"
+            },
+            {
+              "id": "YennengaArcher-DeathSettle-B",
+              "letter": "B",
+              "direction": "Снижает корпус в устойчивую стойку, дуга лука остаётся видна отдельно от предплечья",
+              "video": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-YENNENGA-ARCHER-001/tabletop-metal/YennengaArcher/DeathSettle/review.json",
+          "winner": null
+        }
+      ]
     }
-  ]
+  ],
+  "currentRegistry": {
+    "commit": "1d73fd5007a8d9ab21b3cfe53d17d9b8cc15709a",
+    "sha256": "e8c69527834b46adeb822404585ddceced07c3913991f9ea05a38be42fad7768"
+  }
 }
