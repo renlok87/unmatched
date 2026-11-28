@@ -1,14 +1,14 @@
 {
   "figureId": "Pandora/sidekick/kakodaemon",
   "stage": "1a",
-  "status": "ожидает приёмки",
+  "status": "анфас 1a принят, контракт рига ожидает согласования",
   "selected": {
-    "id": "design-front-g3",
-    "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
-    "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
+    "id": "design-front-g4",
+    "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/kakodaemon-front.png",
+    "sha256": "b61772a30ee16203c0e6be3c1ceca8329bc0fe98bee7c73539633999a87e495f"
   },
   "checks": {
-    "path": "art/imagegen/concept-kakodaemon-codex/design/checks-report.json",
+    "path": "art/imagegen/concept-kakodaemon-codex/checks/design-front-g4/checks-report.json",
     "summary": {
       "PASS": 13,
       "WARN": 0,
@@ -16,11 +16,18 @@
     }
   },
   "visibleWatermark": false,
-  "visualObservation": "Прямая линия опоры, цельный литой завиток и два рога читаются в анфас. Обе руки внутри кадра, открытая кисть выступает сбоку относительно подставки. Габарит этой кисти предстоит проверить в игровом ракурсе после создания меша.",
+  "visualObservation": "Маска, два рога, локтевые просветы и цельный завиток читаются в миниатюре. Крайний палец кисти слева частично перекрывает завиток.",
   "acceptance": {
-    "visualScore": null,
-    "verdict": null,
-    "reason": "Штатная приёмка пока недоступна. Сохранён кандидат для визуальной оценки."
+    "visualScore": 8.1,
+    "verdict": "pass",
+    "reason": "Две независимые оценки Codex. Использован один профиль по указанию продолжать без Opus.",
+    "final": "art/pipeline-candidates/ASSET-KAKODAEMON-001/evidence/acceptance-concept/20261128-tabletop-front-r2/final.json"
   },
-  "tripoJobId": null
+  "tripoJobId": null,
+  "previousSelected": {
+    "id": "design-front-g3",
+    "path": "art/imagegen/concept-kakodaemon-codex/design/kakodaemon-front.png",
+    "sha256": "f9f5924b7a9b72c2f3d823555a55655c07e80f39ede096f032cc19203fc38462"
+  },
+  "nextCorrection": "Требуется утверждённый контактный риг духа. Габарит раскрытой кисти и контакт завитка с подставкой проверяются на меше."
 }

@@ -1,15 +1,19 @@
 {
   "figureId": "Ancient Leshen/sidekick/wolf",
   "stage": "1a",
-  "status": "требуется пересъёмка анфаса",
-  "selected": null,
+  "status": "анфас 1a принят, контракт рига ожидает согласования",
+  "selected": {
+    "id": "design-front-g3",
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/wolf-front.png",
+    "sha256": "ee3b37863e689c31f2f23021638c5b31fb20041a7d3492d434eaf27e68c2dccb"
+  },
   "bestDraft": {
     "id": "design-front-g2",
     "path": "art/imagegen/concept-wolf-codex/checks/design-front-g2/wolf-front.png",
     "sha256": "cdee30823c3f4cb258fa4e3107446ffc5bc78b2a3fe871904981af1442f141bb"
   },
   "checks": {
-    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g2/checks-report.json",
+    "path": "art/imagegen/concept-wolf-codex/checks/design-front-g3/checks-report.json",
     "summary": {
       "PASS": 13,
       "WARN": 0,
@@ -17,12 +21,13 @@
     }
   },
   "visibleWatermark": false,
-  "visualObservation": "Фон нейтральный. Вся фигура в кадре, заметны четыре лапы и просвет между передними. Верхняя плоскость подставки всё ещё видна, а проекции задних лап выше передних.",
-  "nextCorrection": "Камера на высоте опоры с горизонтальной оптической осью. Покажите подставку ребром и выведите четыре лапы на одну линию контакта.",
+  "visualObservation": "Все четыре подошвы видны на одной горизонтальной кромке. В миниатюре пальцы передней и задней лап частично перекрываются попарно.",
+  "nextCorrection": "Требуется четырёхопорный контракт рига. В боковом виде предстоит проверить вынос хвоста и глубину постановки лап.",
   "acceptance": {
-    "visualScore": null,
-    "verdict": null,
-    "reason": "Штатная визуальная приёмка не проводилась. Автоматические проверки кадра не оценивают плоскость проекции контактов."
+    "visualScore": 8.1,
+    "verdict": "pass",
+    "reason": "Две независимые оценки Codex. Использован один профиль по указанию продолжать без Opus.",
+    "final": "art/pipeline-candidates/ASSET-WOLF-001/evidence/acceptance-concept/20261128-tabletop-front-r1/final.json"
   },
   "tripoJobId": null
 }
