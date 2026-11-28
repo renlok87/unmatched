@@ -8,6 +8,8 @@
 
 Отдельный план для одной парной миниатюры Rosencrantz & Guildenstern содержит четыре действия и восемь вариантов Gemini. Кадр и промпты готовы. Очерёдность действующих пилотов сохраняется. [Парная очередь](rosencrantz-pair-h2/README.md).
 
+Шесть пересъёмок Медузы и Артура перенесены из протоколов слепого отбора в отдельную очередь Gemini. В ней готовы все 12 запросов. [План пересъёмок](pilot-retakes/README.md).
+
 ## Подготовка видео
 
 1. **Пилот из 20 пар.** Начать с Medusa, Merlin и King Arthur. У них есть прежние ролики, с которыми можно сверить читаемость действия и ошибки генерации. Добавить The Genie и Chupacabra, чтобы проверить неподвижную лампу, дымовую опору и хвост. [Прежние видеореференсы](../manifest.json).
@@ -78,7 +80,7 @@
 
 В отдельной копии Unmatched завершены прогоны HitReact B на Marmoreal и Sarpedon. По одному запуску на доску, 1920×1080, High, 30 FPS. На каждой доске сохранены кадры обоих ракурсов для пяти поз. Кадры 3 и 4 показывают откат, к кадру 10 фигура возвращается в исходную стойку. Во всех отсчётах игровая трасса зафиксировала нулевое смещение корня. После прогонов штатный пакет в тестовой копии восстановлен и совпадает с основным по SHA-256. [Marmoreal](medusa-hit-react-b-probe/marmoreal-hit-react-b.jpg) · [Sarpedon](medusa-hit-react-b-probe/sarpedon-hit-react-b.jpg) · [Трассы и контрольные хэши](medusa-hit-react-b-probe/boards.json).
 
-HitReact B проверен в отдельном пакете Win64 Development. По одному запуску на Marmoreal и Sarpedon дали 20 кадров. IoStore подтвердил замену только HitReact среди четырёх клипов Медузы. Штатный тест Unmatched.S08.HeroesV2.Actor прошёл в той же тестовой копии. Реакцию на несмертельный урон в матче и игровой допуск ещё предстоит проверить. [Marmoreal](medusa-hit-react-b-probe/win64-marmoreal-hit-react-b.jpg) · [Sarpedon](medusa-hit-react-b-probe/win64-sarpedon-hit-react-b.jpg) · [Пакет, трассы и хэши](medusa-hit-react-b-probe/win64.json).
+HitReact B проверен в отдельном пакете Win64 Development. По одному запуску на Marmoreal и Sarpedon дали 20 кадров. IoStore подтвердил замену только HitReact среди четырёх клипов Медузы. Штатный тест Unmatched.S08.HeroesV2.Actor прошёл в той же тестовой копии. В двух тестовых матчах проигрался HitReact B при несмертельном уроне. На Marmoreal у Медузы осталось 11 ОЗ из 16, на Sarpedon — 12 из 16. Оба клиента показали урон и вернули фигурку в Idle. Игровой допуск и проверка звука остаются впереди. [Трассы боёв и ОЗ](medusa-hit-react-b-probe/live-match.json). [Marmoreal](medusa-hit-react-b-probe/win64-marmoreal-hit-react-b.jpg) · [Sarpedon](medusa-hit-react-b-probe/win64-sarpedon-hit-react-b.jpg) · [Пакет, трассы и хэши](medusa-hit-react-b-probe/win64.json).
 
 Для изолированной пробы покоя Джинна выбран вариант A. Независимое описание подтвердило раскрытие рук на акценте. Сверка крупных планов уточнила различие по лампе. В UE 5.9 сохранён и повторно открыт целевой `AM_TheGenie_Idle` с нейтральной позой на 60 интервалов. В отдельной панели Unreal Assistant настроен провайдер Antigravity. При первом запуске команда требует подтверждения в окне GenieMotionPreview. Запрос на анимацию подготовлен и ждёт подтверждения. [Решение и проверка цели](genie-idle-technical-decision.json).
 

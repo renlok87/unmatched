@@ -46,6 +46,7 @@
   },
   "comparison": {
     "mode": "blind_pair_per_clip",
+    "retakePlan": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/video-plan.json",
     "pilotKeys": [
       "Medusa",
       "Merlin",
@@ -118,7 +119,7 @@
         {
           "id": "KingArthur-Idle",
           "type": "Idle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 60,
@@ -143,7 +144,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "KingArthur-Idle-R2"
         },
         {
           "id": "KingArthur-LungeAttack",
@@ -178,7 +180,7 @@
         {
           "id": "KingArthur-HitReact",
           "type": "HitReact",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 10,
@@ -203,12 +205,13 @@
             }
           ],
           "review": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "KingArthur-HitReact-R2"
         },
         {
           "id": "KingArthur-DeathSettle",
           "type": "DeathSettle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 21,
@@ -233,7 +236,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "KingArthur-DeathSettle-R2"
         }
       ]
     },
@@ -449,7 +453,7 @@
         {
           "id": "Medusa-Idle",
           "type": "Idle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 56,
@@ -474,12 +478,13 @@
             }
           ],
           "review": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "Medusa-Idle-R2"
         },
         {
           "id": "Medusa-LungeAttack",
           "type": "LungeAttack",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 14,
@@ -504,12 +509,13 @@
             }
           ],
           "review": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "Medusa-LungeAttack-R2"
         },
         {
           "id": "Medusa-HitReact",
           "type": "HitReact",
-          "status": "planned",
+          "status": "reviewed",
           "gameTiming": {
             "fps": 24,
             "intervals": 10,
@@ -534,12 +540,13 @@
             }
           ],
           "review": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/HitReact/review.json",
-          "winner": null
+          "winner": "B",
+          "productionAcceptance": "pending"
         },
         {
           "id": "Medusa-DeathSettle",
           "type": "DeathSettle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 21,
@@ -564,7 +571,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "Medusa-DeathSettle-R2"
         }
       ]
     },
@@ -2270,7 +2278,7 @@
         {
           "id": "TheGenie-Idle",
           "type": "Idle",
-          "status": "planned",
+          "status": "reviewed",
           "gameTiming": {
             "fps": 24,
             "intervals": 60,
@@ -2295,7 +2303,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/review.json",
-          "winner": null
+          "winner": "A",
+          "productionAcceptance": "pending"
         },
         {
           "id": "TheGenie-LungeAttack",

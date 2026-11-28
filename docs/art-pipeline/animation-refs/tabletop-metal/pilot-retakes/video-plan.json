@@ -1,0 +1,363 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "sourcePlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+  "registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+  "registryCommit": "47286ef6d66bfff0d9699b73bb50ea771fc7f802",
+  "geometryRoots": {
+    "main": "Основная копия проекта на fix/admin-panel",
+    "metalWorktree": "C:/tmp/wt-tabletop-metal-miniatures"
+  },
+  "counts": {
+    "figures": 2,
+    "gamePrimary": 2,
+    "gameVariants": 0,
+    "owners": 2,
+    "clips": 6,
+    "candidateVideos": 12,
+    "pilotVideos": 12,
+    "existingFullRig": 2,
+    "rigRequired": 0
+  },
+  "generation": {
+    "provider": "Google Gemini",
+    "mode": "image_to_video",
+    "videoSource": "download_from_gemini_response",
+    "client": "Gemini desktop app",
+    "pilotSettings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    }
+  },
+  "videoBrief": {
+    "targetSeconds": 10,
+    "audio": false,
+    "camera": "locked_profile_or_three_quarter",
+    "renderInput": "one current satin silver miniature and base on a neutral studio background",
+    "timing": "one clean cycle for Idle. For other clips, show the initial pose, the acting beat and the return or terminal pose.",
+    "invariants": [
+      "same silhouette, pedestal, props and grip",
+      "fixed pedestal and camera",
+      "all moving parts in frame",
+      "no added effects"
+    ]
+  },
+  "comparison": {
+    "mode": "blind_pair_per_clip",
+    "pilotKeys": [
+      "Medusa",
+      "KingArthur"
+    ],
+    "criteria": [
+      "identity",
+      "intent_and_timing",
+      "readable_silhouette",
+      "stable_contact",
+      "transfer_to_rig"
+    ],
+    "veto": [
+      "changed figure or props",
+      "broken anatomy, grip or support",
+      "occluded decisive pose or camera movement"
+    ],
+    "outcomes": [
+      "A",
+      "B",
+      "retake"
+    ]
+  },
+  "figures": [
+    {
+      "key": "Medusa",
+      "assetId": "ASSET-MEDUSA-001",
+      "ownerHeroSlug": "medusa",
+      "fighterName": "Medusa",
+      "displayName": "Medusa",
+      "role": "hero",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SK_Medusa_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Medusa/TabletopMetal/Meshes/SM_Medusa_TabletopMetal_Base",
+        "scale": 1.59972,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/pilot/marmoreal/K2-Medusa.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "Medusa",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SK_Medusa_H2LD.fbx",
+            "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-lookdev/export/SM_Medusa_H2LD_Base.fbx",
+            "sha256": "9c776780ae1b9df1cd5ee025cb3b6f309367cc557301053bd0b38fe98667a133"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png",
+        "sha256": "780f55238d3d587e684121c647d191396b352d50493d60796f7ed891fa8c6416",
+        "status": "ready",
+        "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
+        "appearanceAnchors": "Лук в левой руке, змеиная корона остаётся той же формы и состава",
+        "landscapeSha256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103"
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
+        "notes": null
+      },
+      "clips": [
+        {
+          "id": "Medusa-Idle-R2",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 56,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/Idle-R2/review.json",
+          "winner": null,
+          "retakeOf": "Medusa-Idle",
+          "sourceReview": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/review.json",
+          "sourceReviewSHA256": "234d25a7b836704f18ceb1123bf429c0bcbff2713c19628a5f22cb78f7a48391",
+          "variants": [
+            {
+              "id": "Medusa-Idle-R2-A",
+              "letter": "A",
+              "direction": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. One subtle head turn toward the bow and back. Her left fist maintains the exact original position, grip and angle of the rigid bow; the feet, hips and outfit stay fixed.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/Idle-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/Idle-R2/A/run.json"
+            },
+            {
+              "id": "Medusa-Idle-R2-B",
+              "letter": "B",
+              "direction": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. A small inhale lifts the shoulders, then the chest and shoulders settle. The head and left hand with its rigid bow return exactly to their original angles and coordinates, with a still bow silhouette.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/Idle-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/Idle-R2/B/run.json"
+            }
+          ]
+        },
+        {
+          "id": "Medusa-LungeAttack-R2",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 8
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/LungeAttack-R2/review.json",
+          "winner": null,
+          "retakeOf": "Medusa-LungeAttack",
+          "sourceReview": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/LungeAttack/review.json",
+          "sourceReviewSHA256": "826696e4d17d928f2cd6530f9a90fcd60ebb510359e660cd633b0ee574e3ba63",
+          "variants": [
+            {
+              "id": "Medusa-LungeAttack-R2-A",
+              "letter": "A",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. Make one restrained bow gesture with both feet planted. Bring the right hand to the cheek and let it visibly peel away from the face as a distinct, short silhouette beat. After a brief accent, return both hands and bow to the exact starting angles. No visible projectile.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/LungeAttack-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/LungeAttack-R2/A/run.json"
+            },
+            {
+              "id": "Medusa-LungeAttack-R2-B",
+              "letter": "B",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. Use a compact forward upper-body pulse, then show the right hand separate sideways from the cheek before the left hand begins to lower the rigid bow. Keep the feet planted and hold the exact initial pose from second 6. No visible projectile.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/LungeAttack-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/LungeAttack-R2/B/run.json"
+            }
+          ]
+        },
+        {
+          "id": "Medusa-DeathSettle-R2",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/DeathSettle-R2/review.json",
+          "winner": null,
+          "retakeOf": "Medusa-DeathSettle",
+          "sourceReview": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/DeathSettle/review.json",
+          "sourceReviewSHA256": "54656f792f0c4fc84ba578ea60a5b31c51a7b9baa6918ef05446aac30ad00968",
+          "variants": [
+            {
+              "id": "Medusa-DeathSettle-R2-A",
+              "letter": "A",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A single deliberate lowering of the hips into a visibly low supported pose. The left hand holds the same rigid bow nearly upright beside her and close to the body. No arrows in frame. Hold the final pose from second 6.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/DeathSettle-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/DeathSettle-R2/A/run.json"
+            },
+            {
+              "id": "Medusa-DeathSettle-R2-B",
+              "letter": "B",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A controlled deeper knee bend with the bow angled along her original side, never across the front of the pedestal. Preserve both feet and the left grip. No new arrow, no new hand contact, and a stable low hold from second 6.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/DeathSettle-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/Medusa/DeathSettle-R2/B/run.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "KingArthur",
+      "assetId": "ASSET-KING-ARTHUR-001",
+      "ownerHeroSlug": "king-arthur",
+      "fighterName": "King Arthur",
+      "displayName": "King Arthur",
+      "role": "hero",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SK_KingArthur_TabletopMetal",
+        "base": "/Game/PipelineCandidates/KingArthur/TabletopMetal/Meshes/SM_KingArthur_TabletopMetal_Base",
+        "scale": 1.599982,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-KingArthur.png",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "KingArthur",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SK_KingArthur_H2LD.fbx",
+            "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-KING-ARTHUR-001/20260929-h2-lookdev/export/SM_KingArthur_H2LD_Base.fbx",
+            "sha256": "cc1e7bd0696d7c30b53cc2b4e8dc036c05ba6f7ae13e6a7eadd008dfd95387a9"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png",
+        "sha256": "25367a6eabd5f43d667d29576b4f53ccc6fecf29a28e65ccde5733c82a3c45c1",
+        "status": "ready",
+        "historicalManifest": "docs/art-pipeline/animation-refs/manifest.json",
+        "appearanceAnchors": "Меч в правой руке, меч и плащ читаются отдельно",
+        "landscapeSha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc"
+      },
+      "ueHandoff": {
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
+        "notes": null
+      },
+      "clips": [
+        {
+          "id": "KingArthur-Idle-R2",
+          "type": "Idle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 60,
+            "loop": true,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/Idle-R2/review.json",
+          "winner": null,
+          "retakeOf": "KingArthur-Idle",
+          "sourceReview": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/review.json",
+          "sourceReviewSHA256": "d25def9ba3314e657a580913c06ea51e01c0b1a2b56774435d0d7c996a286318",
+          "variants": [
+            {
+              "id": "KingArthur-Idle-R2-A",
+              "letter": "A",
+              "direction": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. One slight lift of the chin. Both boots and the source sword pose stay fixed. Arthur's right fist maintains the identical grip and the sword stays upright in its original position and angle.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/Idle-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/Idle-R2/A/run.json"
+            },
+            {
+              "id": "KingArthur-Idle-R2-B",
+              "letter": "B",
+              "direction": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. A restrained breath opens then relaxes the shoulders. Keep the right sword hand and upright blade anchored in their original part of frame. No sword swing or second weight shift.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/Idle-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/Idle-R2/B/run.json"
+            }
+          ]
+        },
+        {
+          "id": "KingArthur-HitReact-R2",
+          "type": "HitReact",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/HitReact-R2/review.json",
+          "winner": null,
+          "retakeOf": "KingArthur-HitReact",
+          "sourceReview": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/HitReact/review.json",
+          "sourceReviewSHA256": "44e0fdd476b97c1cba7b7c5695e056fddf718a9fe949b2e90826592cf5b9a81d",
+          "variants": [
+            {
+              "id": "KingArthur-HitReact-R2-A",
+              "letter": "A",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One brief shoulder recoil while both boots and the right sword grip stay on their exact starting contacts. Keep sword and grip readable separately from the chest. Recover to the exact first pose by second 5 and hold.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/HitReact-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/HitReact-R2/A/run.json"
+            },
+            {
+              "id": "KingArthur-HitReact-R2-B",
+              "letter": "B",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One short shift through the upper torso, with a restrained lift of the free forearm. Keep both boots in the same position and the sword upright next to the body. Restore the exact input pose by second 5 and hold.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/HitReact-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/HitReact-R2/B/run.json"
+            }
+          ]
+        },
+        {
+          "id": "KingArthur-DeathSettle-R2",
+          "type": "DeathSettle",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "review": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/DeathSettle-R2/review.json",
+          "winner": null,
+          "retakeOf": "KingArthur-DeathSettle",
+          "sourceReview": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/DeathSettle/review.json",
+          "sourceReviewSHA256": "5d2227750ce0c18b687f31feafd7a9a578cc0611173ec7a7ed3e7873e5c11dd3",
+          "variants": [
+            {
+              "id": "KingArthur-DeathSettle-R2-A",
+              "letter": "A",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. One controlled kneel. Keep the right hand attached to the original grip and show the blade rotate continuously in a visible arc close to the body, then reach a single point on the deck. Hold both the support and the final low pose from second 6.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/DeathSettle-R2/A/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/DeathSettle-R2/A/run.json"
+            },
+            {
+              "id": "KingArthur-DeathSettle-R2-B",
+              "letter": "B",
+              "direction": "Keep the exact silver tabletop figure from the input as the first frame, with the same anatomy, armor, cloth, props, grip, and round pedestal. One silent 10-second 16:9 full-figure shot with a locked camera and the same light. Keep the movement compact so the figure stays within its board space. Keep all props rigid and visible. Do not add, replace or drop props. No camera cuts, effects, or second gesture. A centered deep crouch with both boots in their starting places. Keep the sword as one rigid shape in the right hand in an upright close hold. The free hand settles on the thigh. Hold the exact final low pose from second 6.",
+              "video": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/DeathSettle-R2/B/ref.mp4",
+              "meta": "docs/art-pipeline/animation-refs/tabletop-metal/pilot-retakes/runs/KingArthur/DeathSettle-R2/B/run.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
