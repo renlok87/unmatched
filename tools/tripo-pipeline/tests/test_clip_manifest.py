@@ -15,6 +15,7 @@ sys.path.insert(0, str(TESTS.parent / "anim"))
 import clip_manifest as cm  # noqa: E402
 
 ACH_SPEC = "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json"
+MED_B_SPEC = "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-hitreact-b.json"
 COMMITTED = cm.MANIFEST  # read only; build in the tests writes a temporary file
 
 
@@ -54,7 +55,8 @@ def test_every_h2anim_hero_has_four_h2anim_records():
         for clip in cm.TARGETS:
             rec = ids[f"{pre}-{clip}"]
             assert rec["source"]["reference"] == cm.spec_for(char, clip)
-            assert rec["validation"]["report"].endswith(f"_{clip}.validation.json")
+            spec = cm.load_json(rec["source"]["reference"])
+            assert rec["validation"]["report"] == cm.h2anim_paths(spec, clip)[1]
 
 
 def test_spec_typo_fails_check_with_the_hero_name(monkeypatch, capsys):
@@ -96,7 +98,7 @@ def test_missing_fbx_and_report(monkeypatch, tmp_path):
 def test_clip_override_moves_one_clip(monkeypatch, tmp_path, tmp_manifest, capsys):
     """F103: доработка одного клипа новым прогоном — одна строка H2ANIM_CLIP, остальные клипы не трогаются."""
     spec = spec_copy(tmp_path)
-    monkeypatch.setattr(cm, "H2ANIM_CLIP", {("Achilles", "HitReact"): spec})
+    monkeypatch.setitem(cm.H2ANIM_CLIP, ("Achilles", "HitReact"), spec)
     assert cm.spec_for("Achilles", "HitReact") == spec
     assert cm.spec_for("Achilles", "Idle") == ACH_SPEC
     # the committed manifest is stale for the moved clip only
@@ -111,8 +113,60 @@ def test_clip_override_moves_one_clip(monkeypatch, tmp_path, tmp_manifest, capsy
     assert "MANIFEST_CHECK PASS" in capsys.readouterr().out
 
 
+def test_medusa_b_manifest_requires_matching_gameplay_readback(monkeypatch, tmp_manifest):
+    # Stand in for the production receipt so this also runs before deployment.
+    monkeypatch.delitem(cm.H2ANIM_CLIP, ("Medusa", "HitReact"), raising=False)
+    cm.build()
+    baseline = json.loads(tmp_manifest.read_text(encoding="utf-8"))
+    spec = cm.load_json(MED_B_SPEC)
+    source = spec["clips"]["HitReact"]["manifest"]
+    fbx_sha = cm.sha(source["fbx"])
+    report_path = source["gameplay_readback"]
+    receipt = {
+        "status": "pass",
+        "clip_sha256": fbx_sha,
+        "contact": {"result": "pass"},
+        "import": {
+            "legacy_fbx_import": True,
+            "force_root_lock_ok": True,
+            "skeleton": spec["ue"]["skeleton"],
+            "target_path": spec["ue"]["clips_folder"] + "/AM_Medusa_HitReact",
+        },
+    }
+    load = cm.load_json
+    monkeypatch.setattr(cm, "load_json", lambda path: receipt if path == report_path else load(path))
+    monkeypatch.setitem(cm.H2ANIM_CLIP, ("Medusa", "HitReact"), MED_B_SPEC)
+    cm.build()
+    built = json.loads(tmp_manifest.read_text(encoding="utf-8"))
+    assert len(built["clips"]) == len(baseline["clips"])
+    assert [new["id"] for old, new in zip(baseline["clips"], built["clips"]) if old != new] == ["MED-HitReact"]
+    entry = next(c for c in built["clips"] if c["id"] == "MED-HitReact")
+    assert entry["source"]["files"] == [{"path": source["fbx"], "exists": True, "format": "fbx", "sha256": fbx_sha}]
+    assert entry["source"]["tool"] == source["source_tool"]
+    assert source["provenance"] in entry["notes"]
+    assert entry["validation"]["report"] == source["validation"]
+    assert entry["ue"]["evidence"] == report_path
+    assert entry["status"] == "technically_imported"
+    assert cm.check() == 0
+
+    receipt["status"] = "fail"
+    assert cm.h2anim("Medusa", "HitReact")["status"] == "measured"
+    assert cm.check() == 1
+
+    receipt["status"] = "pass"
+    receipt["clip_sha256"] = "0" * 64
+    assert cm.h2anim("Medusa", "HitReact")["status"] == "measured"
+    assert cm.check() == 1
+
+    receipt["clip_sha256"] = fbx_sha
+    receipt["import"]["target_path"] += "_Different"
+    assert cm.h2anim("Medusa", "HitReact")["status"] == "measured"
+    assert cm.check() == 1
+
+
 def test_override_of_an_unknown_hero_or_clip(monkeypatch):
-    monkeypatch.setattr(cm, "H2ANIM_CLIP", {("Nobody", "Idle"): ACH_SPEC, ("Achilles", "Dance"): ACH_SPEC})
+    monkeypatch.setitem(cm.H2ANIM_CLIP, ("Nobody", "Idle"), ACH_SPEC)
+    monkeypatch.setitem(cm.H2ANIM_CLIP, ("Achilles", "Dance"), ACH_SPEC)
     errs = cm.registration_errors(committed())
     assert sum("H2ANIM_CLIP" in e for e in errs) == 2
 

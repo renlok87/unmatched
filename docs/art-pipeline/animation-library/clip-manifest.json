@@ -138,14 +138,14 @@
    ],
    "source": {
     "type": "blender_keyframed",
-    "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
-    "reference": "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-h2anim.json",
+    "tool": "Blender 5.2.2, авторские ключи корпуса и головы (author_medusa_b.py)",
+    "reference": "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-hitreact-b.json",
     "files": [
      {
-      "path": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2anim/export/AM_Medusa_HitReact.fbx",
+      "path": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/AM_Medusa_HitReact_B_TimingProbe.fbx",
       "exists": true,
       "format": "fbx",
-      "sha256": "9e2adbfb17b6eb404732e9574a7f2d4f5fceb73947a89e67aa2ab3190207f613"
+      "sha256": "345b2eddf8abeb7e29a47644ea0754f009f9d82e6a963b0462a8f01e26c9363e"
      }
     ]
    },
@@ -167,22 +167,22 @@
    "root_motion": "in_place",
    "skeleton": {
     "contract_key": "UM_HUMANOID_17_v2",
-    "version": "v2-2026-10-20"
+    "version": "v2-2026-11-28b-yennenga-archer"
    },
    "ue": {
     "target_path": "/Game/PipelineCandidates/Medusa/H2Anim/AM_Medusa_HitReact",
     "status": "technically_imported",
-    "evidence": "art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2anim/reports/ue-import-clips.json"
+    "evidence": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/gameplay-readback.json"
    },
    "status": "technically_imported",
    "validation": {
     "result": "pass",
-    "report": "docs/art-pipeline/animation-library/validation-h2anim/AM_Medusa_HitReact.validation.json",
+    "report": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/validate-clip.json",
     "fails": [],
     "warnings": [],
-    "date": "2026-09-29"
+    "date": "2026-11-28"
    },
-   "notes": "кандидат H2Anim волны 5c на rest H2 (art/pipeline-candidates/ASSET-MEDUSA-001/20260929-h2-bake/export/SK_Medusa_H2.fbx): шаблон дельт blender/ASSET-MEDUSA-001/export/AM_Medusa_HitReact.fbx + авторский слой по видео-референсу art/animation-refs/ASSET-MEDUSA-001/MED-HitReact; контакты (clip_contact_check): PASS; UE: импортирован на канонический скелет /Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton; художественно не принят"
+   "notes": "Авторская реакция на удар по выбранному видео Gemini B с неподвижными стопами, фиксированным хватом лука и возвратом в исходную стойку. Контакты по игровому отчёту PASS. UE импортирован на канонический скелет /Game/PipelineCandidates/Medusa/Rig/SK_Medusa_Skeleton."
   },
   {
    "id": "MED-DeathSettle",

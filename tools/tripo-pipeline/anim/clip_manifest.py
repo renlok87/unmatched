@@ -15,6 +15,8 @@ anim/clip_author.py), отчёт validate_clip v2 (validation-h2anim/), конт
 UE-импорт (reports/ue-import-clips.json). Статус technically_imported ставится только кодом h2anim() и только если
 все три свидетельства есть и сходятся (validate PASS, контакты PASS, импорт legacy FbxFactory + bForceRootLock с тем же
 sha256 FBX); иначе measured (validate PASS) или draft_test. artistically_accepted сборка не пишет никогда.
+Для уже готового клипа `clips.<Clip>.manifest` может ссылаться на версионные FBX, валидацию и игровой отчёт.
+Контакты и импорт в таком отчёте принимаются при совпадении `clip_sha256` с версионным FBX.
 v1-черновики AM_Medusa_* остаются тестовыми записями.
 
 Происхождение движения в notes (C53, 2026-10-14): у спеки с паттерном библиотеки — ключ `pattern` (путь спеки образца
@@ -75,7 +77,7 @@ H2ANIM["MuhammadAli"] = "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/build-pr
 # Переопределение спеки на клип (F103): доработка одного клипа новым прогоном — одна строка
 #   H2ANIM_CLIP["<Character>", "<Clip>"] = "art/pipeline-candidates/<ASSET_ID>/build-profiles/<content-key>-h2anim-rN.json"
 # остальные клипы героя берут спеку из H2ANIM. Пусто — у всех героев одна спека на 4 клипа (как раньше).
-H2ANIM_CLIP = {}
+H2ANIM_CLIP = {("Medusa", "HitReact"): "art/pipeline-candidates/ASSET-MEDUSA-001/build-profiles/medusa-hitreact-b.json"}
 VAL2 = os.path.join(LIB, "validation-h2anim")
 V2_KEY = "UM_HUMANOID_17_v2"
 NO_LICENSE = {"terms": "нет файла", "commercial_use": "n/a"}
@@ -189,8 +191,21 @@ def provenance(spec, spec_rel, clip):
 def h2anim_paths(spec, clip):
     """(FBX клипа, отчёт validate_clip v2) по спеке — пути от корня репозитория."""
     hero = spec["ue_hero"]
-    return ("%s/export/AM_%s_%s.fbx" % (spec["run_dir"], hero, clip),
-            "docs/art-pipeline/animation-library/validation-h2anim/AM_%s_%s.validation.json" % (hero, clip))
+    paths = spec["clips"][clip].get("manifest", {})
+    return (paths.get("fbx") or "%s/export/AM_%s_%s.fbx" % (spec["run_dir"], hero, clip),
+            paths.get("validation") or "docs/art-pipeline/animation-library/validation-h2anim/AM_%s_%s.validation.json" % (hero, clip))
+
+
+def readback_gates(path, fbx_sha, skeleton, target_path):
+    report = load_json(path)
+    if not isinstance(report, dict) or report.get("status") != "pass" or report.get("clip_sha256") != fbx_sha:
+        return None, False
+    imported = report.get("import")
+    import_ok = isinstance(imported, dict) and imported.get("legacy_fbx_import") is True and \
+        imported.get("force_root_lock_ok") is True and imported.get("skeleton") == skeleton and \
+        imported.get("target_path") == target_path
+    contact = report.get("contact")
+    return contact if isinstance(contact, dict) else None, import_ok
 
 
 def h2anim(char, clip):
@@ -202,6 +217,7 @@ def h2anim(char, clip):
     pre, asset = CHARS[char]
     t = TARGETS[clip]
     hero = spec["ue_hero"]
+    manifest = spec["clips"][clip].get("manifest", {})
     fbx, vrel = h2anim_paths(spec, clip)
     if not os.path.exists(os.path.join(REPO, fbx)):
         return None
@@ -212,30 +228,41 @@ def h2anim(char, clip):
         v = {"result": "not_run"}
     else:
         v = {"result": rep_v["result"], "report": vrel, "fails": rep_v["fails"],
-             "warnings": rep_v.get("warnings", []), "date": "2026-09-29"}
+             "warnings": rep_v.get("warnings", []), "date": manifest.get("validation_date", "2026-09-29")}
         if rep_v.get("clip_sha256") != fbx_sha:
             v = {"result": "not_run"}  # отчёт от другой версии файла
-    contact = load_json("%s/reports/contact-%s.json" % (spec["run_dir"], clip))
+    name = "AM_%s_%s" % (hero, clip)
+    target_path = "%s/%s" % (spec["ue"]["clips_folder"], name)
+    gameplay = manifest.get("gameplay_readback")
+    if gameplay:
+        ue_evidence = gameplay
+        contact, imported = readback_gates(gameplay, fbx_sha, spec["ue"]["skeleton"], target_path)
+    else:
+        ue_evidence = "%s/reports/ue-import-clips.json" % spec["run_dir"]
+        contact = load_json("%s/reports/contact-%s.json" % (spec["run_dir"], clip))
+        imp = load_json(ue_evidence) or {}
+        rec = next((x for x in imp.get("clips", []) if x.get("name") == name), None)
+        imported = bool(rec) and rec.get("legacy_fbx_import") and rec.get("force_root_lock_ok") and \
+            (imp.get("fbx_sha256") or {}).get(name) == fbx_sha and rec.get("skeleton") == spec["ue"]["skeleton"]
     contact_ok = bool(contact) and contact.get("result") == "pass"
     contact_warn = sorted(k["check"] for k in (contact or {}).get("checks", []) if k["status"] == "warn")
-    imp = load_json("%s/reports/ue-import-clips.json" % spec["run_dir"]) or {}
-    name = "AM_%s_%s" % (hero, clip)
-    rec = next((x for x in imp.get("clips", []) if x.get("name") == name), None)
-    imported = bool(rec) and rec.get("legacy_fbx_import") and rec.get("force_root_lock_ok") and \
-        (imp.get("fbx_sha256") or {}).get(name) == fbx_sha and rec.get("skeleton") == spec["ue"]["skeleton"]
     if v["result"] == "pass" and contact_ok and imported:
         status = "technically_imported"
     elif v["result"] == "pass":
         status = "measured"
     else:
         status = "draft_test"
-    target_path = "%s/%s" % (spec["ue"]["clips_folder"], name)
-    note = ("кандидат H2Anim волны 5c на rest %s (%s): %s; "
-            "контакты (clip_contact_check): %s%s; UE: %s на канонический скелет %s; художественно не принят"
-            % (spec["target"].get("rest_generation"), spec["target"]["sk_fbx"], provenance(spec, spec_rel, clip)[0],
-               "PASS" if contact_ok else ("FAIL" if contact else "не проверены"),
-               (" (WARN: %s)" % ", ".join(contact_warn)) if contact_warn else "",
-               "импортирован" if imported else "не импортирован", spec["ue"]["skeleton"]))
+    contact_result = "PASS" if contact_ok else ("FAIL" if contact else "не проверены")
+    contact_warnings = (" (WARN: %s)" % ", ".join(contact_warn)) if contact_warn else ""
+    ue_result = "импортирован" if imported else "не импортирован"
+    if "provenance" in manifest:
+        note = (f"{manifest['provenance']}. Контакты по игровому отчёту {contact_result}{contact_warnings}. "
+                f"UE {ue_result} на канонический скелет {spec['ue']['skeleton']}.")
+    else:
+        note = ("кандидат H2Anim волны 5c на rest %s (%s): %s; "
+                "контакты (clip_contact_check): %s%s; UE: %s на канонический скелет %s; художественно не принят"
+                % (spec["target"].get("rest_generation"), spec["target"]["sk_fbx"], provenance(spec, spec_rel, clip)[0],
+                   contact_result, contact_warnings, ue_result, spec["ue"]["skeleton"]))
     if spec["target"].get("rebake_on"):
         note += "; ПЕРЕЗАПЕЧЬ НА %s" % spec["target"]["rebake_on"]
     if cid in CONDITIONAL:
@@ -249,7 +276,7 @@ def h2anim(char, clip):
         "id": cid, "character": char, "asset_id": asset, "clip": clip, "role": "production",
         "required_mvp": cid not in CONDITIONAL, "cue": t["cue"],
         "source": {"type": "blender_keyframed",
-                   "tool": "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)",
+                   "tool": manifest.get("source_tool", "Blender 5.2.2, tools/tripo-pipeline/anim/clip_author.py (дельты в осях арматуры, IK стоп)"),
                    "reference": spec_rel, "files": [file_entry(fbx, "fbx")]},
         "license": OWN,
         "fps": {"target": 24, "measured": rep_v and rep_v.get("fps")},
@@ -257,7 +284,7 @@ def h2anim(char, clip):
         "loop": t["loop"], "root_motion": "in_place",
         "skeleton": {"contract_key": V2_KEY, "version": contract_revision()},
         "ue": {"target_path": target_path, "status": "technically_imported" if imported else "proposed",
-               "evidence": "%s/reports/ue-import-clips.json" % spec["run_dir"]},
+               "evidence": ue_evidence},
         "status": status, "validation": v, "notes": note,
     }
 
@@ -410,10 +437,11 @@ def registration_errors(m):
             if not os.path.exists(os.path.join(REPO, fbx)):
                 errors.append(f"{where}: нет FBX {fbx} (спека {spec_rel})")
                 continue
+            fbx_sha = sha(fbx)
             rep_v = load_json(vrel)
             if rep_v is None:
                 errors.append(f"{where}: нет отчёта validate_clip {vrel}")
-            elif rep_v.get("clip_sha256") != sha(fbx):
+            elif rep_v.get("clip_sha256") != fbx_sha:
                 errors.append(f"{where}: отчёт {vrel} снят с другого FBX (clip_sha256 != sha256 {fbx})")
             rec = by_id.get(f"{pre}-{clip}")
             if rec is None:
@@ -424,6 +452,15 @@ def registration_errors(m):
                     or files[0].get("path") != fbx or rec["validation"].get("report") != vrel):
                 errors.append(f"{where}: запись {pre}-{clip} собрана не из {spec_rel} (источник "
                               f"{rec['source'].get('reference') or rec['source'].get('type')}) — clip_manifest.py build")
+            gameplay = spec["clips"][clip].get("manifest", {}).get("gameplay_readback")
+            if gameplay:
+                target_path = f"{spec['ue']['clips_folder']}/AM_{spec['ue_hero']}_{clip}"
+                contact, imported = readback_gates(gameplay, fbx_sha, spec["ue"]["skeleton"], target_path)
+                if not contact or contact.get("result") != "pass" or not imported:
+                    errors.append(f"{where}: {gameplay} не подтверждает контакты и канонический импорт для SHA-256 {fbx_sha}")
+                ue = rec.get("ue", {})
+                if ue.get("evidence") != gameplay or ue.get("target_path") != target_path:
+                    errors.append(f"{where}: запись UE указывает на другой отчёт или объект — clip_manifest.py build")
     return errors
 
 
