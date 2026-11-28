@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "KingArthur-Idle",
+  "packetId": "d3ccf62d1408d99f7ae53b16e035d54d110dd54de90fe500e86447cfaa7986b9",
+  "packet": {
+    "packetId": "d3ccf62d1408d99f7ae53b16e035d54d110dd54de90fe500e86447cfaa7986b9",
+    "clipId": "KingArthur-Idle",
+    "variantMapSha256": "8f9de59d1459773dfb2c4a769502c9050f0db608ada8d04c1a6593ce714c9039",
+    "payloadSha256": {
+      "X.mp4": "c5ae83efc1992f080e31afdb324bd8fb15fc55e9476a656d4cb9a541b71cb014",
+      "Y.mp4": "cc04247d6d8c1f895fd4a458f3c87218cb4e9f1bf142e9fe97eeedc2a491c003",
+      "figure.png": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profile.png": "03c4b8fd5bf7bbb8865834c2730a43a97a1aeeb835a04e3d095b025d2ecef1da",
+      "X-frames.jpg": "a17601b77fd3e7248a0c4654626eb3d17d49e7fb6e9b4858fd27586af8bb121d",
+      "Y-frames.jpg": "72e0f31d0070e4df5bc58f3394e3706dc173194a8dfcaf3ec8aa43c51bbe7fb2",
+      "brief.md": "f72fa2c5457a65336f5940596a0eb169cae4122fe0cd683d5d3799fd5129b923"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "d3ccf62d1408d99f7ae53b16e035d54d110dd54de90fe500e86447cfaa7986b9",
+      "choice": "retake",
+      "accentSeconds": 3.5,
+      "evidence": [
+        "Оба ролика сохраняют правую кисть на высоком почти вертикальном мече. Кадр целиком включает клинок, фигуру и подставку.",
+        "У X меч смещается влево на 2,75–3,5 с. После частичного возврата на 6,75 с клинок снова смещается до последних кадров.",
+        "У Y наиболее широкий отвод меча в районе 3,58 с. После частичного возврата удерживается другая по сравнению с началом стойка."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "d3ccf62d1408d99f7ae53b16e035d54d110dd54de90fe500e86447cfaa7986b9",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "В X около 3,25 с рисунок носков смещается примерно на 26 и 17 px влево относительно ободка. В Y около 3,5 с смещения порядка 30 и 26 px. Контур обуви меняется, поэтому значения приблизительны.",
+        "X в конце оставляет острие на 40,5 px левее начального положения. Y оставляет его на 38,5 px левее и удерживает новую позу примерно с 8,25 до 9,958 с. Края подставки меняются на 0–4 px.",
+        "При заметном скольжении носков отдельного подъёма и шага не видно. Отвод меча без возврата нельзя использовать как полный цикл игрового покоя."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/B/ref.mp4",
+      "sha256": "d2ce1ec86023a859c445bc4d2895b4605317fe3bc706159bae38b1f79434eeb7"
+    },
+    "Y": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/Idle/A/ref.mp4",
+      "sha256": "f8034c75ee9c2b0d541115272f5d77d6569ad10af869c252750f4a5d9c40c1d0"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "rigNotes": [
+    "Зафиксировать сапоги, исходный хват и положение острия в первом и заключительных кадрах.",
+    "Для нового A/B оставить исходный высокий клинок, отдельно менять наклон головы или работу плеч. Снять возврат в ту же стойку без второго движения."
+  ],
+  "productionAcceptance": "pending",
+  "retake": "KingArthur-Idle-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/gemini-landscape.png",
+      "sha256": "b71a4f2f1ad202e984e06512843d235f0025a2c2150423c0cf6396c173bd78bc",
+      "profileCheck": "art/animation-refs/ASSET-KING-ARTHUR-001/tabletop-metal/KingArthur/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "KingArthur-Idle-R2-A",
+        "prompt": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. One slight lift of the chin. Both boots and the source sword pose stay fixed. Arthur's right fist maintains the identical grip and the sword stays upright in its original position and angle."
+      },
+      {
+        "id": "KingArthur-Idle-R2-B",
+        "prompt": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. A restrained breath opens then relaxes the shoulders. Keep the right sword hand and upright blade anchored in their original part of frame. No sword swing or second weight shift."
+      }
+    ]
+  }
+}

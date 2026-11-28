@@ -1,0 +1,66 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheGenie-Idle",
+  "packetId": "feb46ca0376119d6b5e552d29ead28bec67e50eb028c84941aa9987f6581e33f",
+  "packet": {
+    "packetId": "feb46ca0376119d6b5e552d29ead28bec67e50eb028c84941aa9987f6581e33f",
+    "clipId": "TheGenie-Idle",
+    "variantMapSha256": "d1b739c67a8e4a2cbdcc52169ae328e0a73f352722b1a1c5f8ceae966cdfe665",
+    "payloadSha256": {
+      "X.mp4": "d9b385347820352387054d32f72765b164cac1db0a43a74c38aa0d800320612d",
+      "Y.mp4": "57f7c40fae953c0edadc69ac241baf24a73ac29c500a264de09fbd8a3d68e76e",
+      "figure.png": "2c02acf0c122ea48ab20368632e9f56305b1fc4ded7dd7c2d37e309cd32e6bb6",
+      "profile.png": "0cf7f14342dab660273daeb7c515f442f1a39ce067a78f1cde51f5737b366f84",
+      "X-frames.jpg": "348c1b67dfccb3f6865e01da88280cf3df77538432cdfaa6fe70477fe031de3f",
+      "Y-frames.jpg": "7a6c2f2c0d8d4c8d3c56cb5a76babd77222a55b99e0d19e1859779c3cc0da15b",
+      "brief.md": "36ff6ee076607b4cae9b43ccce6da943f6dc142c9d93a7dbf827e98aaea02c00"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "feb46ca0376119d6b5e552d29ead28bec67e50eb028c84941aa9987f6581e33f",
+      "choice": "X",
+      "accentSeconds": 3.25,
+      "evidence": [
+        "У X раскрытие кистей читается с 0,75 с, акцент занимает 2,25–4,5 с. Лампа сохраняет форму лучше, нижний изгиб дыма остаётся соединён с носиком. К 6 с движение затихает.",
+        "Y даёт меньший жест. Момент движения верха совпадает с заметным изменением лампы и нижнего дыма. В середине клипа ручка шире, чем в начале."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "feb46ca0376119d6b5e552d29ead28bec67e50eb028c84941aa9987f6581e33f",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "У X ножка лампы остаётся в исходных координатах при сопоставлении локальных участков. Остаточное различие нижнего дыма у носика порядка 1–2 px. После 6 с есть выдержка, в финале остаются небольшие различия контура рук и дыма.",
+        "Y в финале ближе к первой позе, однако около 3 с крышка лампы смещается примерно на 6 px, носик ниже примерно на 6–7 px, ручка расширяется, а изгиб нижнего дыма следует за носиком. Видимого разрыва нет.",
+        "При совпадающем узнаваемом силуэте X даёт более пригодный жест поверх стабильной опоры. Точную финальную нейтраль нужно поставить на риге."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/A/ref.mp4",
+      "sha256": "16e6e0eb2edc78c5e53657ab2d473b82bffe18393d5724f2474c08725a9d8651"
+    },
+    "Y": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-THE-GENIE-001/tabletop-metal/TheGenie/Idle/B/ref.mp4",
+      "sha256": "f4632f145fdb0294d9ac99a00cbd8677c1fda44e9a9e5c7a74dda96bf558e584"
+    }
+  },
+  "decision": "A",
+  "winner": "A",
+  "rigNotes": [
+    "Изолированная проба использует тайминг жеста, жёстко фиксирует лампу и нижний дым. Умерить раскрытие рук под игровой габарит.",
+    "Взять начальную нейтраль как точный ключ возврата. Проверить все позы, корень, целостность дыма и клетку, затем подтвердить движение на обеих досках."
+  ],
+  "productionAcceptance": "pending",
+  "scope": "isolated_unreal_prototype",
+  "handoff": "docs/art-pipeline/animation-refs/tabletop-metal/genie-idle-technical-decision.json"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Medusa-Idle",
+  "packetId": "4784e2a43caeb2ce8c0d02e4b23940690ece0e09fe40aa4d4913843b6e752105",
+  "packet": {
+    "packetId": "4784e2a43caeb2ce8c0d02e4b23940690ece0e09fe40aa4d4913843b6e752105",
+    "clipId": "Medusa-Idle",
+    "variantMapSha256": "99582fe2dd21f56f97a3dd35b67e8b32b3c554ff95fb018b4095e1facb2036a7",
+    "payloadSha256": {
+      "X.mp4": "481a64b962f9cb7e138bf8c95a4d2e6895a5d39bd8c0879029984eb0ff0d4eab",
+      "Y.mp4": "9017ab7f72465e26096778e80115cc67c39340997d2b8cdb08e6c850e52ee3f4",
+      "figure.png": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profile.png": "50bac5c9dca7f0cb8badc512d7b88e7cd2e192eb7568791105fe8d833d9e5d86",
+      "X-frames.jpg": "b56e7f5b1326ed9eaa2a8ae0e38ca7c4bafaaab9d86a4ef495d9e17da603213c",
+      "Y-frames.jpg": "918527f8356cb5c59b22f367550f7c0c4ee7e3e198291deaf225a41f3f089eb0",
+      "brief.md": "e864e0827bb7c7a2ca776744f6334b00da32250417478796138be25f9b218e5f"
+    }
+  },
+  "checks": [
+    {
+      "profile": "local blind motion review",
+      "packetId": "4784e2a43caeb2ce8c0d02e4b23940690ece0e09fe40aa4d4913843b6e752105",
+      "choice": "retake",
+      "accentSeconds": 3.0,
+      "evidence": [
+        "X делает небольшой разворот головы и корпуса с 1,5–2,25 с. Акцент на 3,0 с. На 3,75 с хват сохраняется, центр визуального рисунка рукояти смещён на 21 px вправо и 3 px вверх при корреляции 0,919.",
+        "Y разворачивает плечи и голову сильнее. На 2,25–4,75 с рука далеко выносит лук в сторону. На 6,0 с поза ближе к исходной. В последнем кадре положение рукояти отличается от начального на 22 px вправо и 3 px вверх при корреляции 0,898.",
+        "Силуэт подставки сохраняет положение. На финальном кадре X смещение относительно первого составляет 30 px вправо и 5 px вверх у рисунка рукояти при корреляции 0,849. Форма лука и видимый хват остаются узнаваемыми."
+      ]
+    },
+    {
+      "profile": "independent frame description and adversarial check",
+      "packetId": "4784e2a43caeb2ce8c0d02e4b23940690ece0e09fe40aa4d4913843b6e752105",
+      "role": "timed evidence without acceptance scoring",
+      "evidence": [
+        "X ближе всего к исходной позе на 5,625 с. Потом лук и стойка снова смещаются. Иная финальная поза удерживается примерно с 8 до 9,958 с.",
+        "Y ближе всего к исходной позе на 6,667 с. После второго смещения держит новую позу с 8,5 до 9,958 с.",
+        "В обоих клипах подошвы кажутся прижатыми к подставке. Правый в кадре носок меняет направление и местоположение относительно ободка, а точный возврат отсутствует. Кисть визуально не отпускает лук."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sourceVideos": {
+    "X": {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/B/ref.mp4",
+      "sha256": "389da8eaefe90e608136a744b56581eef7f4e49ad83236f36b8ebc1255844333"
+    },
+    "Y": {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/Idle/A/ref.mp4",
+      "sha256": "7796881694bccf95b1977b6098d1edb78ab749a24d4877fc9111e4c79c085dc4"
+    }
+  },
+  "decision": "retake",
+  "winner": null,
+  "rigNotes": [
+    "В следующей паре удержать обе стопы в исходных координатах. Движение сосредоточить на шее и небольшой работе плеч.",
+    "Лук жёсткий, закреплён в одной кисти. В последней трети удерживать исходную позу и исходный угол лука."
+  ],
+  "productionAcceptance": "pending",
+  "measurementReceipt": {
+    "method": "full-frame sequence relative to initial image, localized normalized luma correlation",
+    "framesPerVariant": 240,
+    "fps": 24,
+    "pedestalSideMaxPixelDrift": {
+      "X": 2.0,
+      "Y": 0.0
+    },
+    "firstToLastGripShiftPxAndCorrelation": {
+      "X": [
+        30,
+        -5,
+        0.8489
+      ],
+      "Y": [
+        22,
+        -3,
+        0.8975
+      ]
+    }
+  },
+  "retake": "Medusa-Idle-R2",
+  "retakeStatus": "input_and_prompts_prepared",
+  "retakeBrief": {
+    "input": {
+      "path": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/gemini-landscape.png",
+      "sha256": "1a03868827d33b2653597b79781ef7d4648294f45528618763af6285e96a8103",
+      "profileCheck": "art/animation-refs/ASSET-MEDUSA-001/tabletop-metal/Medusa/input/side.png"
+    },
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "variants": [
+      {
+        "id": "Medusa-Idle-R2-A",
+        "prompt": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. One subtle head turn toward the bow and back. Her left fist maintains the exact original position, grip and angle of the rigid bow; the feet, hips and outfit stay fixed."
+      },
+      {
+        "id": "Medusa-Idle-R2-B",
+        "prompt": "Use the attached image as the exact first frame. Preserve the cast silver sculpture, the shape and finish of its equipment, the fixed camera, studio lighting, and round pedestal. Full figure and pedestal visible throughout a silent 10-second 16:9 shot. Both boots stay welded to their exact initial positions on the pedestal. Hold the source stance from 0 to 1 second, show one restrained gesture from 1 to 4 seconds, return to the exact source stance by 6 seconds, and hold that exact pose from 6 to 10 seconds. No second gesture, camera motion, new objects, morphing equipment, or added effects. A small inhale lifts the shoulders, then the chest and shoulders settle. The head and left hand with its rigid bow return exactly to their original angles and coordinates, with a still bow silhouette."
+      }
+    ]
+  }
+}
