@@ -1,0 +1,72 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-LungeAttack",
+  "packetId": "880841c88084277fb7b7ea9bce0174e9f0572683b250edd88bbd119296985863",
+  "packet": {
+    "packetId": "880841c88084277fb7b7ea9bce0174e9f0572683b250edd88bbd119296985863",
+    "clipId": "TheJabberwock-H2-LungeAttack",
+    "variantMapSha256": "bb92fa7deb6b50d385a012b325e47e9e711337d8fac56c9b1bc7327bc4da5141",
+    "payloadSha256": {
+      "X.mp4": "6bef32172b86f6f3e1ba2f3ee72d144805f65c24d55bdc404bd5294d4e1ef833",
+      "Y.mp4": "f4e8345f3bd6747b70e32f854e7f9c3f19a66fbbb7a79d393e60827f6aaa153b",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "e7ef0d7c9791c05ca5d21e0b6fb7d75a5634b1fdafeac95d08626cd8161f64a6",
+      "Y-frames.jpg": "c0990a21bc12c40aeaf4fc492bcc13bdb5f3e7c2445b6317f46f3841c0ae7c6e",
+      "brief.md": "abd3b09ba4df5ded15bd8e8eebbb96ce93c1ff4d6e3e99caa865700c4326e741"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "880841c88084277fb7b7ea9bce0174e9f0572683b250edd88bbd119296985863",
+      "choice": "retake",
+      "candidateAccentSeconds": {
+        "X": 2.833333,
+        "Y": 3.291667
+      },
+      "evidence": [
+        "X на 2,583 с отводит лапу, на 2,833 с вытягивает голову, челюсть и лапу. После возврата повторно поднимает лапу с 8,792 с и держит её на финале.",
+        "Y касается области основания рядом с дальней задней стопой на 3,292 с. Держит низкий упор до 4,0 с. После восстановления вновь меняет положение головы и челюсти с 8,458 с."
+      ],
+      "rigNotes": [
+        "Для пересъёмки взять подготовку X на кадре 62, акцент на кадре 68, удерживать обе задние опоры и сложенные крылья."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "880841c88084277fb7b7ea9bce0174e9f0572683b250edd88bbd119296985863",
+      "choice": "retake",
+      "candidateAccentSeconds": {
+        "X": 2.916667,
+        "Y": 3.333333
+      },
+      "evidence": [
+        "У X хорошо читается короткий выпад шеи на кадре 70. На кадре 239 одна лапа всё ещё вытянута после повтора.",
+        "Y держит глубокий наклон до 4,17 с. Передняя лапа перекрывает дальнюю заднюю опору, затрудняя проверку. На финале положение головы, челюсти и груди отличается от старта."
+      ]
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "packetId": "880841c88084277fb7b7ea9bce0174e9f0572683b250edd88bbd119296985863",
+      "choice": "retake",
+      "evidence": [
+        "У X кадр 204 близок к нейтрали, на 211 начинается второе движение лапы, на 239 она остаётся выдвинутой. Кадры 62, 68 и 70 подтверждают полезную подготовку и один компактный выпад.",
+        "У Y кадры 79, 96 и 102 подтверждают длительный низкий упор. На 144 стойка близка к исходной, на 203, 228 и 239 голова и челюсть вновь смещаются. Отрыв задней опоры или раскрытие крыла по этому ракурсу не доказаны."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "retake": "TheJabberwock-H2-LungeAttack-R2",
+  "reason": "Оба варианта нарушают удержание исходной стойки после одного выпада. Сохранить подготовку и акцент X только как отсчёты для пересъёмки.",
+  "retakeTimingSeconds": {
+    "windup": 2.583333,
+    "accent": 2.833333,
+    "optionalPeak": 2.916667
+  }
+}

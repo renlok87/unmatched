@@ -12,9 +12,9 @@
     "gamePrimary": 0,
     "gameVariants": 0,
     "owners": 2,
-    "clips": 9,
-    "candidateVideos": 18,
-    "pilotVideos": 18,
+    "clips": 10,
+    "candidateVideos": 20,
+    "pilotVideos": 20,
     "existingFullRig": 0,
     "rigRequired": 2
   },
@@ -170,7 +170,7 @@
         {
           "id": "TheJabberwock-H2-LungeAttack",
           "type": "LungeAttack",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 14,
@@ -195,7 +195,8 @@
             }
           ],
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack/review.json",
-          "winner": null
+          "winner": null,
+          "retakeId": "TheJabberwock-H2-LungeAttack-R2"
         },
         {
           "id": "TheJabberwock-H2-Idle-R2",
@@ -227,6 +228,37 @@
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-R2/review.json",
           "winner": null,
           "supersedes": "TheJabberwock-H2-Idle"
+        },
+        {
+          "id": "TheJabberwock-H2-LungeAttack-R2",
+          "type": "LungeAttack",
+          "status": "planned",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-LungeAttack-R2-A",
+              "letter": "A",
+              "direction": "This is exactly one quick action followed by a held still image. Keep the opening figure still until 2.4 seconds. Wind up one foreclaw by 2.58 seconds, drive its chest and head forward with one short claw and jaw snap around 2.83 seconds, then return every moving part to the original pose before 4.2 seconds. The two hind feet and both tightly folded wings remain in the same visual positions. From 4.2 seconds to the end use the original uploaded image as a frozen held frame, with no gesture or animation",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-LungeAttack-R2-B",
+              "letter": "B",
+              "direction": "Hold the statue in its exact starting pose. Around 2.6 seconds wind the neck and one foreclaw back slightly, then make a single short forward claw strike around 2.9 seconds without lowering the chest into a brace or touching the pedestal. Both rear feet stay on their starting marks, both wings folded, and the other foreclaw steady. Restore the initial silhouette and head direction by 4.2 seconds, then freeze the original uploaded still until the shot ends",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/review.json",
+          "winner": null,
+          "supersedes": "TheJabberwock-H2-LungeAttack"
         },
         {
           "id": "TheJabberwock-H2-HitReact",
