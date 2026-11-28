@@ -1,9 +1,9 @@
 """Pick and finish VO takes (cards AUC-V05..V08, 02 §3, 04 §0): one WAV per script line.
 
     python tools/audio/vo_process.py --takes C:/tmp/audio-src/vo/takes --out C:/tmp/audio-src/final/vo
-           [--harpy C:/tmp/audio-src/vo/harpy] [--fx C:/tmp/audio-src/vo/fx]
+           [--harpy C:/tmp/audio-src/vo/harpy] [--fx C:/tmp/audio-src/vo/fx] [--fighter DRACULA]
 
-For every line of 04-vo-script.md the takes (VO_<ID>_t<k>.mp3) are scored: speech within its limit (2 s; 3 s for
+For each selected line of 04-vo-script.md the takes (VO_<ID>_t<k>.mp3 or .wav) are scored: speech within its limit (2 s; 3 s for
 select / match start / matchup / low HP / ally down / victory / defeat), no inner pause over 0.6 s, no clipping;
 the best one is trimmed (-45 dB by 10 ms RMS windows), inner pauses longer than 350 ms are shortened to 350 ms, a high-pass at 80 Hz and a
 gentle compressor are applied, a line still over its limit is sped up (pitch kept,
@@ -24,7 +24,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import sfx_build as sb  # noqa: E402
 from loop import lufs  # noqa: E402
-from vo_batch import lines as script_lines  # noqa: E402
+from vo_batch import MVP_FIGHTERS, lines as script_lines  # noqa: E402
 
 SR = sb.SR
 LONG_EVENTS = ("SELECT", "MATCH-START", "MATCHUP", "LOW-HP", "ALLY-DOWN", "ALLY-LOW", "VICTORY", "DEFEAT")
@@ -148,13 +148,19 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--harpy")
     ap.add_argument("--fx")
+    ap.add_argument("--fighter", help="process this fighter only; defaults to the MVP voices")
     args = ap.parse_args(argv)
+    fighters = {args.fighter} if args.fighter else MVP_FIGHTERS
+    selected = [ln for ln in script_lines() if ln["fighter"] in fighters]
+    if not selected:
+        ap.error(f"no lines for fighter {args.fighter}")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     report, missing = [], []
-    for ln in script_lines():
+    for ln in selected:
         stem = "VO_" + ln["id"].replace("-", "_")
-        takes = sorted(Path(args.takes).glob(f"{ln['fighter']}/{stem}_t*/{stem}_t*.mp3"))
+        candidates = Path(args.takes).glob(f"{ln['fighter']}/{stem}_t*/{stem}_t*.*")
+        takes = sorted(take for take in candidates if take.suffix.lower() in {".mp3", ".wav"})
         if not takes:
             missing.append(ln["id"])
             continue

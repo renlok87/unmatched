@@ -33,7 +33,8 @@ EFFORT_SOUND = {
     "MEDUSA-HURT-01": "Hsss-ah!", "MEDUSA-HURT-02": "Hah!", "MEDUSA-HURT-03": "Grrah!",
     "MEDUSA-DEATH-01": "Hsssssss... ahh...",
 }
-ROW = re.compile(r"^\| ((?:ARTHUR|MERLIN|MEDUSA)-[A-Z-]+-\d\d) \| (.*?) \| (.*?) \| (.*?) \|$")
+MVP_FIGHTERS = {"ARTHUR", "MERLIN", "MEDUSA"}
+ROW = re.compile(r"^\| ((?:ARTHUR|MERLIN|MEDUSA|DRACULA|INVISIBLEMAN)-[A-Z-]+-\d\d) \| (.*?) \| (.*?) \| (.*?) \|$")
 
 
 def lines() -> list[dict]:
@@ -86,8 +87,10 @@ def main(argv: list[str]) -> int:
                 print(json.dumps(ln, ensure_ascii=False))
         return 0
 
+    if args.fighter and args.fighter not in MVP_FIGHTERS:
+        rn.error("this generator handles the MVP voices; use the recorded takes for other fighters")
     voices = json.loads(Path(args.voices).read_text(encoding="utf-8"))
-    sel = [ln for ln in all_lines if (not args.ids or ln["id"] in args.ids)
+    sel = [ln for ln in all_lines if ln["fighter"] in MVP_FIGHTERS and (not args.ids or ln["id"] in args.ids)
            and (not args.fighter or ln["fighter"] == args.fighter)]
     jobs = []
     for ln in sel:

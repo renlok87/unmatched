@@ -183,3 +183,123 @@
 | **Всего** | **42** | **17** | **42** | **12 × 3** |
 
 Ожидаемая плотность: партия ~15 минут, 20–35 реплик с учётом вероятностей и бюджета «≤ 1 на 20 с» (02 §3.2).
+
+## 7. Dracula — 42 реплики
+
+Низкий резонансный бас-баритон, точная дикция, сдержанная угроза. Говорит близко и негромко. В атаке голос становится резче, а при ранении слышно дыхание. Без подражания актёру, эха или наложенного рычания.
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| DRACULA-SELECT-01 | The house is awake. | Дом пробудился. | [quiet authority] |
+| DRACULA-SELECT-02 | The night receives me. | Ночь встречает меня. | [formal, pleased] |
+| DRACULA-MATCH-START-01 | Come closer. I insist. | Подойди ближе. Настаиваю. | [courteous threat] |
+| DRACULA-MATCH-START-02 | The gates are shut. | Ворота закрыты. | [matter of fact] |
+| DRACULA-MATCH-START-03 | You have my attention. | Ты привлёк моё внимание. | [quiet interest] |
+| DRACULA-MATCHUP-INVISIBLEMAN-01 | Even unseen, you have a pulse. | Этого не видно, но пульс у тебя есть. | [observant, low] |
+| DRACULA-MATCHUP-INVISIBLEMAN-02 | I can hear you breathe. | Я слышу, как ты дышишь. | [close, unhurried] |
+| DRACULA-TURN-START-01 | My turn, then. | Что ж, мой ход. | [composed] |
+| DRACULA-TURN-START-02 | Let us proceed. | Продолжим. | [formal] |
+| DRACULA-TURN-START-03 | The hour is mine. | Пробил мой час. | [quiet resolve] |
+| DRACULA-ATTACK-01 | Hold still. | Не двигайся. | [sharp command] |
+| DRACULA-ATTACK-02 | Come to me! | Ко мне! | [forceful] |
+| DRACULA-ATTACK-03 | Too close. | Слишком близко. | [instant threat] |
+| DRACULA-ATTACK-04 | I take what is due. | Беру то, что мне причитается. | [hard stress on due] |
+| DRACULA-DEFEND-01 | You presume. | Ты слишком дерзок. | [cool rebuke] |
+| DRACULA-DEFEND-02 | Try harder. | Постарайся получше. | [unmoved] |
+| DRACULA-HURT-01 | — | — | [short pressed grunt] |
+| DRACULA-HURT-02 | — | — | [quick ragged inhale] |
+| DRACULA-HURT-03 | — | — | [low pained exhale] |
+| DRACULA-HURT-BIG-01 | That was well aimed. | Хорошо целился. | [tight breath] |
+| DRACULA-HURT-BIG-02 | You will answer for that. | Ты за это ответишь. | [controlled anger] |
+| DRACULA-LOW-HP-01 | Such a costly dusk. | Дорогой ценой дался этот закат. | [strained, bitter] |
+| DRACULA-LOW-HP-02 | I can endure this. | Я выдержу. | [breathless resolve] |
+| DRACULA-ALLY-DOWN-01 | Rest now, sister. | Отдохни, сестра. | [private grief] |
+| DRACULA-ALLY-DOWN-02 | I shall remember this. | Я это запомню. | [restrained grief] |
+| DRACULA-ENEMY-DOWN-01 | One heartbeat fewer. | Одним сердцебиением меньше. | [quiet satisfaction] |
+| DRACULA-ENEMY-DOWN-02 | Your watch is ended. | Твой дозор окончен. | [formal dismissal] |
+| DRACULA-CARD-BEASTFORM-01 | Let it out! | Выпущу зверя! | [rough, explosive] |
+| DRACULA-CARD-BEASTFORM-02 | The beast is awake. | Зверь пробудился. | [barely contained] |
+| DRACULA-CARD-BIDDING-01 | Consider it my invitation. | Считай это приглашением. | [deliberate emphasis] |
+| DRACULA-CARD-PREY-UPON-01 | I can smell fear. | Я чую страх. | [quiet hunger] |
+| DRACULA-CARD-MISTFORM-01 | Watch the ground. | Смотри под ноги. | [close, almost whispered] |
+| DRACULA-CARD-MISTFORM-02 | The air grows colder. | Воздух стынет. | [low and languid] |
+| DRACULA-SCHEME-01 | A small arrangement. | Небольшая договорённость. | [matter of fact] |
+| DRACULA-SCHEME-02 | Everything in its time. | Всему своё время. | [patient] |
+| DRACULA-IDLE-01 | I have time. | У меня есть время. | [dry] |
+| DRACULA-IDLE-02 | Shall I wait until dawn? | Мне ждать до рассвета? | [quiet impatience] |
+| DRACULA-DEATH-01 | — | — | [pained cry fading to breath] |
+| DRACULA-VICTORY-01 | Draw the curtains. | Задёрните шторы. | [satisfied, subdued] |
+| DRACULA-VICTORY-02 | The night holds. | Ночь ещё держится. | [quiet relief] |
+| DRACULA-DEFEAT-01 | Let the house sleep. | Пусть дом уснёт. | [soft resignation] |
+| DRACULA-DEFEAT-02 | I had hoped for darkness. | Я надеялся на темноту. | [fading, lucid] |
+
+## 8. Invisible Man — 42 реплики
+
+Сухой тенор, быстрые и чёткие согласные, лёгкий английский акцент. Предпочитает короткие замечания и говорит про себя чуть тише. Боль и поражение вытесняют сарказм. Без подражания актёру, эффекта радиосвязи или шороха повязок.
+
+| ID | EN (текст озвучки) | RU (субтитр) | Направление |
+|---|---|---|---|
+| INVISIBLEMAN-SELECT-01 | Present, if you insist. | Здесь, раз уж настаиваете. | [dry, audible smile] |
+| INVISIBLEMAN-SELECT-02 | Set aside the good coat. | Прибереги приличное пальто. | [businesslike] |
+| INVISIBLEMAN-MATCH-START-01 | Let us test a hypothesis. | Проверим одну гипотезу. | [keen, analytical] |
+| INVISIBLEMAN-MATCH-START-02 | Keep looking straight ahead. | Продолжай смотреть прямо. | [false helpfulness] |
+| INVISIBLEMAN-MATCH-START-03 | Mind where you stand. | Смотри, где стоишь. | [clipped warning] |
+| INVISIBLEMAN-MATCHUP-DRACULA-01 | Count. I expected more mirrors. | Граф. Я ожидал больше зеркал. | [light, pointed] |
+| INVISIBLEMAN-MATCHUP-DRACULA-02 | A terrible night for a census. | Скверная ночь для переписи. | [dry, amused] |
+| INVISIBLEMAN-TURN-START-01 | Right. My move. | Так. Мой ход. | [brisk] |
+| INVISIBLEMAN-TURN-START-02 | A change of angles. | Сменим угол. | [focused] |
+| INVISIBLEMAN-TURN-START-03 | Time to improvise. | Пора импровизировать. | [decisive] |
+| INVISIBLEMAN-ATTACK-01 | Over here! | Сюда! | [quick bark] |
+| INVISIBLEMAN-ATTACK-02 | A little closer. | Чуть ближе. | [tight timing] |
+| INVISIBLEMAN-ATTACK-03 | Terrible reflexes. | Ужасная реакция. | [short and cutting] |
+| INVISIBLEMAN-ATTACK-04 | Open wide! | Открой рот! | [forceful] |
+| INVISIBLEMAN-ATTACK-05 | There is the gap. | Вот и брешь. | [quick discovery] |
+| INVISIBLEMAN-DEFEND-01 | Careful with that. | Осторожнее с этим. | [light annoyance] |
+| INVISIBLEMAN-DEFEND-02 | Well, go on. | Ну, давай. | [steady invitation] |
+| INVISIBLEMAN-HURT-01 | — | — | [short breath knocked loose] |
+| INVISIBLEMAN-HURT-02 | — | — | [clipped pained grunt] |
+| INVISIBLEMAN-HURT-03 | — | — | [sharp breath through teeth] |
+| INVISIBLEMAN-HURT-BIG-01 | That was inconvenient. | Как некстати. | [pained understatement] |
+| INVISIBLEMAN-HURT-BIG-02 | Yes. That one hurt. | Да. Вот это больно. | [breath catches between phrases] |
+| INVISIBLEMAN-LOW-HP-01 | Hold together. Almost done. | Соберись. Почти закончили. | [strained, to himself] |
+| INVISIBLEMAN-LOW-HP-02 | Think. You can still think. | Думай. Думать ты ещё можешь. | [uneven breath] |
+| INVISIBLEMAN-ENEMY-DOWN-01 | One witness fewer. | Одним свидетелем меньше. | [dry relief] |
+| INVISIBLEMAN-ENEMY-DOWN-02 | Sit this one out. | Этот раунд пропусти. | [curt] |
+| INVISIBLEMAN-CARD-VANISH-01 | Pardon the interruption. | Прошу простить, что перебил. | [casual, receding] |
+| INVISIBLEMAN-CARD-VANISH-02 | I shall be elsewhere. | Найдёшь меня в другом месте. | [quiet finality] |
+| INVISIBLEMAN-CARD-STEP-LIGHTLY-01 | Just a little tap. | Лишь лёгкое касание. | [precise, quick] |
+| INVISIBLEMAN-CARD-INTO-THIN-AIR-01 | Follow the sound. | Иди на звук. | [mischievous] |
+| INVISIBLEMAN-CARD-EMERGE-FROM-MIST-01 | You missed a spot! | Пропустил одно место! | [sudden, sharp] |
+| INVISIBLEMAN-CARD-EMERGE-FROM-MIST-02 | Right behind the fog. | Прямо за туманом. | [quick delight] |
+| INVISIBLEMAN-SCHEME-01 | A minor adjustment. | Небольшая поправка. | [thoughtful] |
+| INVISIBLEMAN-SCHEME-02 | Let me check something. | Дай кое-что проверить. | [absorbed] |
+| INVISIBLEMAN-SCHEME-03 | Conditions look favorable. | Условия благоприятные. | [clinical approval] |
+| INVISIBLEMAN-IDLE-01 | I can hear the clock. | Я слышу, как тикают часы. | [restless] |
+| INVISIBLEMAN-IDLE-02 | Any time now. | Можно уже начинать. | [dry impatience] |
+| INVISIBLEMAN-DEATH-01 | — | — | [choked groan tapering to air] |
+| INVISIBLEMAN-VICTORY-01 | Record that as conclusive. | Запиши, что опыт удался. | [satisfied, precise] |
+| INVISIBLEMAN-VICTORY-02 | Fetch my scarf, please. | Принеси мой шарф, будь добр. | [warm relief] |
+| INVISIBLEMAN-DEFEAT-01 | I misjudged the distance. | Я неверно оценил расстояние. | [faint disbelief] |
+| INVISIBLEMAN-DEFEAT-02 | Leave the notes behind. | Оставь записи здесь. | [quiet, exhausted] |
+
+## 9. Проба голосов в Gemini Desktop
+
+### Dracula
+
+```text
+Create a downloadable voice-only recording for an original video game character. Use one fictional adult voice: a resonant bass-baritone speaking clear English with measured diction. He is controlled and quietly threatening, close to the microphone. Read the three lines verbatim in order, separately, with about one second of silence between them. Do not speak the performance directions. Studio-dry speech only, no music, environmental sound, voice processing, or sound effects.
+
+Quiet authority: “The house is awake.”
+Sudden firm command: “Hold still.”
+Subdued satisfaction: “Draw the curtains.”
+```
+
+### Invisible Man
+
+```text
+Create a downloadable voice-only recording for an original video game character. Use one fictional adult voice: a dry upper-middle tenor with crisp consonants, rapid but intelligible diction, and a light English accent. He is a sardonic, restless chemist. Read the three lines verbatim in order, separately, with about one second of silence between them. Do not speak the performance directions. Studio-dry speech only, no music, environmental sound, voice processing, or sound effects.
+
+Dry wit: “Present, if you insist.”
+Quick bark: “Over here!”
+Precise, satisfied: “Record that as conclusive.”
+```
