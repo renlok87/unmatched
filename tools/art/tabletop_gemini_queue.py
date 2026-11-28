@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 cli = argparse.ArgumentParser()
-cli.add_argument("action", choices=("queue", "prepare", "prepare-all", "submitted", "block", "ingest"), help="Use from the project root")
+cli.add_argument("action", choices=("queue", "prepare", "prepare-all", "submitted", "ready", "block", "ingest"), help="Use from the project root")
 cli.add_argument("variant", nargs="?")
 cli.add_argument("--plan", type=Path, default=Path("docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json"),
                  help="Plan relative to the project root or absolute. Progress is stored alongside it.")
@@ -145,6 +145,9 @@ def refresh():
                 row["client"] = metadata["client"]
             if metadata["status"] in ("downloaded", "verified"):
                 row["video"] = v["video"]
+            elif metadata.get("generationReadyAt"):
+                row["generationReadyAt"] = metadata["generationReadyAt"]
+                row["conversationUrl"] = metadata["conversationUrl"]
             states.append(row)
             by_pair.setdefault(clip["id"], []).append((v["letter"], metadata))
     prepared_inputs = [f["key"] for f in figures if inputs_exist(input_files(f))]
@@ -153,6 +156,9 @@ def refresh():
     status_by_id = {x["id"]: x["status"] for x in states}
     next_item = next(((f,c,v) for f,c,v in items if status_by_id.get(v["id"]) != "verified"), None)
     next_variant = next_item[2]["id"] if next_item else None
+    awaiting_download = [row["id"] for row in states if "generationReadyAt" in row]
+    generated_ids = {row["id"] for row in states if "video" in row} | set(awaiting_download)
+    next_generation = next((v["id"] for _, _, v in items if v["id"] not in generated_ids), None)
     blocked = [(v["id"], read(Path(v["meta"])).get("blocker"))
                for f,c,v in items if status_by_id.get(v["id"]) == "blocked"]
     progress = {
@@ -160,7 +166,9 @@ def refresh():
         "updatedAt": now, "pilotOrder": pilot, "preparedInputs": prepared_inputs,
         "verifiedVariants": sum(s["status"] == "verified" for s in states),
         "verifiedPairs": len(complete), "lastCompletePair": max(complete, key=lambda x: x[1])[0] if complete else None,
-        "nextVariant": next_variant, "blockers": [{"id": k, "message": reason} for k, reason in blocked],
+        "nextVariant": next_variant, "nextGenerationVariant": next_generation,
+        "awaitingDownload": awaiting_download,
+        "blockers": [{"id": k, "message": reason} for k, reason in blocked],
         "attempts": states,
     }
     write(opts.plan.with_name(progress_name), progress)
@@ -194,6 +202,7 @@ if opts.action == "submitted":
     if data.get("status") not in ("prepared", "submitted", "blocked"):
         raise RuntimeError(opts.variant)
     if opts.retry:
+        generation_ready = data.pop("generationReadyAt", None)
         history = data.setdefault("previousAttempts", [])
         history.append({
             "submittedAt": data.pop("submittedAt", None),
@@ -204,6 +213,19 @@ if opts.action == "submitted":
             "status": data["status"],
             "blocker": data.get("blocker"),
         })
+        if generation_ready:
+            history[-1]["generationReadyAt"] = generation_ready
+    else:
+        url = data.get("conversationUrl")
+        if data.get("submittedAt") and url and opts.url and opts.url != url:
+            raise RuntimeError("Changing the submitted conversation requires --retry")
+        if data.get("generationReadyAt"):
+            requested_client = {"desktop": "Gemini desktop app", "chrome": "Google Chrome"}.get(opts.client)
+            if (requested_client not in (None, data.get("client"))
+                    or opts.mode_label not in (None, data["settings"].get("modeLabel"))):
+                raise RuntimeError("Changing ready video settings requires --retry")
+            refresh()
+            raise SystemExit
     data.pop("blockedAt", None)
     data.pop("blocker", None)
     if opts.client == "desktop":
@@ -214,14 +236,27 @@ if opts.action == "submitted":
         data["settings"] = {**data["settings"], "modeLabel": opts.mode_label.strip()}
     write(meta, {**data, "status": "submitted", "submittedAt": data.get("submittedAt", now),
                  "conversationUrl": opts.url or data.get("conversationUrl")})
+elif opts.action == "ready":
+    if data.get("status") not in ("submitted", "blocked") or not data.get("submittedAt"):
+        raise RuntimeError(f"Expected a submitted variant: {opts.variant}")
+    url = data.get("conversationUrl")
+    if not url or (opts.url is not None and opts.url != url):
+        raise RuntimeError(f"The ready video must match the recorded conversation: {opts.variant}")
+    write(meta, {**data, "generationReadyAt": data.get("generationReadyAt", now)})
 elif opts.action == "block":
     if data.get("status") not in ("prepared", "submitted", "blocked") or not opts.reason:
         raise RuntimeError(opts.variant)
+    url = data.get("conversationUrl")
+    if data.get("submittedAt") and url and opts.url and opts.url != url:
+        raise RuntimeError(f"Block must refer to the submitted conversation: {opts.variant}")
     write(meta, {**data, "status": "blocked", "blockedAt": now, "blocker": opts.reason,
                  "conversationUrl": opts.url or data.get("conversationUrl")})
 elif opts.action == "ingest":
-    if not data or data["status"] not in ("submitted", "prepared", "downloaded", "verified"):
+    can_ingest = data.get("status") in ("submitted", "prepared", "downloaded", "verified")
+    if not can_ingest and not (data.get("status") == "blocked" and data.get("generationReadyAt")):
         raise RuntimeError(opts.variant)
+    if data.get("generationReadyAt") and opts.url and opts.url != data["conversationUrl"]:
+        raise RuntimeError(f"Download URL does not match the ready video: {opts.variant}")
     source = (opts.file or video).resolve()
     if not source.is_file():
         raise RuntimeError(f"Missing downloaded MP4 for {opts.variant}: {source}")
