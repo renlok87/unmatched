@@ -8,6 +8,12 @@
 
 Оба прогона также выявили один общий дефект `skin_stretch`. Видимое ребро у левого бедра превысило одновременно пороги относительного и абсолютного растяжения на четырёх отсчётах с индексами 13–16. Эта находка относится к черновому мешу. Проверка опор лучников Йенненги без новой настройки повторила исходный JSON-отчёт без изменений. [Исходный отчёт лучников](../../../../../art/pipeline-candidates/ASSET-YENNENGA-ARCHER-001/20261128-tabletop-idle/reports/contact-Idle.json).
 
+## Правка весов чернового меша
+
+У ребра `337003` резко менялось распределение влияния между `fore_lower.L` и `hind_lower.L`. Сгладили переход на 40 вершинах подбрюшья. Максимальная длина ребра в движении снизилась с **2,158 до 0,526 см**. Траектории всех 44 037 вершин с весами на костях лап совпали с исходными. Сетка в исходной позе, ключи костей и подставка сохранились. Радиус в 60 отсчётах составил **33,598997 UU**. [Замеры и SHA-256 исправленного FBX](weight-repair-readback.json).
+
+Исправленный FBX прошёл полный контактный прогон и проверку 18-костного клипа. Контрольный прогон вернул только ошибку ложной фиксации левой передней лапы. В контактном отчёте осталось предупреждение о растяжении до 80 рёбер на кадр. На этапе H2 потребуется измерить деформации рабочего меша. [Контакты после правки](contacts-repaired.json) · [Валидатор клипа](validation-repaired.json) · [Контроль ложной фиксации](contacts-repaired-overpinned.json).
+
 ## Воспроизведение
 
 Сначала создайте `AM_TheJackalope_DraftMotionProbe.fbx` по инструкции [экспорта чернового движения](../../tabletop-creature-contract-r3-review/animated-draft/README.md). Укажите его путь в `$source`. Команды ниже запускаются из корня репозитория.
@@ -30,4 +36,17 @@ $negative = Get-Content "$scratch/contacts-overpinned.json" -Raw | ConvertFrom-J
 if ($negative.fails.Count -ne 2 -or $negative.fails -notcontains 'skin_stretch' -or $negative.fails -notcontains 'support_slide_fore_paw.L') {
     throw 'Ожидались дефект растяжения и ошибка левой передней опоры'
 }
+```
+
+Чтобы повторить правку весов, выполните команду с тем же `$source`. Скрипт повторно импортирует FBX и проверяет 60 поз до и после правки.
+
+```powershell
+& $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/repair-draft-weights.py" -- --source $source --out $scratch
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$fixed = "$scratch/AM_TheJackalope_DraftMotionProbe_ventral-skin-r1_aligned.fbx"
+$spec = Get-Content "$scratch/clip-contact-spec.json" -Raw | ConvertFrom-Json
+$spec.target.sk_fbx = $fixed
+$spec.target.sha256 = (Get-FileHash -LiteralPath $fixed).Hash.ToLowerInvariant()
+[System.IO.File]::WriteAllText("$scratch/clip-contact-repaired.json", ($spec | ConvertTo-Json -Depth 16))
+& $blender --background --factory-startup --threads 4 --python $validator -- $fixed "--spec=$scratch/clip-contact-repaired.json" --clip=DraftMotionProbe "--out=$scratch/contacts-repaired.json"
 ```
