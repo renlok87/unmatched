@@ -1,0 +1,74 @@
+{
+  "hero": "Wolf",
+  "target": {
+    "base_fbx": "C:/tmp/tabletop-wolf-stock-contact-audit/SM_Wolf_DraftMotionBase.fbx",
+    "sk_fbx": "C:/tmp/tabletop-motion-fbx-probe/verified/AM_Wolf_DraftMotionProbe.fbx",
+    "sha256": "50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf"
+  },
+  "meshes": {
+    "body": "WolfBody"
+  },
+  "fps": 30.0,
+  "clips": {
+    "DraftMotionProbe": {
+      "frames": 59,
+      "role": "oneshot",
+      "contact": {
+        "supports": {
+          "fore_paw.L": {
+            "pin_frames": [
+              [
+                0,
+                31
+              ],
+              [
+                40,
+                40
+              ],
+              [
+                49,
+                59
+              ]
+            ],
+            "minimum_weight": 0.999,
+            "floor_band_of_height": 0.0008027359191716272
+          },
+          "fore_paw.R": {
+            "pin_frames": [
+              [
+                0,
+                40
+              ],
+              [
+                58,
+                59
+              ]
+            ],
+            "minimum_weight": 0.999,
+            "floor_band_of_height": 0.0008027359191716272
+          },
+          "hind_paw.L": {
+            "pin_frames": [
+              [
+                0,
+                59
+              ]
+            ],
+            "minimum_weight": 0.999,
+            "floor_band_of_height": 0.0008027359191716272
+          },
+          "hind_paw.R": {
+            "pin_frames": [
+              [
+                0,
+                59
+              ]
+            ],
+            "minimum_weight": 0.999,
+            "floor_band_of_height": 0.0008027359191716272
+          }
+        }
+      }
+    }
+  }
+}

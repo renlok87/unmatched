@@ -31,3 +31,5 @@ $out = 'C:/tmp/tabletop-wolf-motion-recheck'
 ```powershell
 & $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/check_clearance.py" -- --repo . --out $out
 ```
+
+[Штатная проверка опор и контроль ложной фиксации](stock-contact/README.md).

@@ -1,0 +1,170 @@
+{
+  "schema": "unmatched.wolf-draft-stock-contact-audit/1",
+  "source_fbx": "AM_Wolf_DraftMotionProbe.fbx",
+  "source_fbx_sha256": "50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf",
+  "pedestal_fbx_sha256": "5585af5af2dc5a3d9ee348515a6f4b7dec1a611cfd01e3d70539ad2c937d7ad5",
+  "pedestal_max_readback_displacement_m": 4.095961451585354e-08,
+  "blender": "5.2.2 LTS",
+  "frames": 60,
+  "exits": {
+    "overpinned": 1,
+    "authored": 0
+  },
+  "passes": [
+    "support_slide_fore_paw.L",
+    "support_slide_fore_paw.R",
+    "support_slide_hind_paw.L",
+    "support_slide_hind_paw.R",
+    "below_base_top",
+    "hem_below_base_top",
+    "below_ground"
+  ],
+  "warnings": [
+    "skin_stretch"
+  ],
+  "authored_failures": [],
+  "overpinned_failures": [
+    "support_slide_fore_paw.L"
+  ],
+  "supports": {
+    "fore_paw.L": {
+      "status": "pass",
+      "max_drift_uu": 4.494224451373496e-05,
+      "threshold_uu": 0.3212,
+      "peak_frame_zero_indexed": 3,
+      "pinned_native_frames": [
+        [
+          1,
+          32
+        ],
+        [
+          50,
+          60
+        ]
+      ],
+      "pinned_frame_count": 43,
+      "vertices": 476
+    },
+    "fore_paw.R": {
+      "status": "pass",
+      "max_drift_uu": 3.826407493540953e-05,
+      "threshold_uu": 0.3212,
+      "peak_frame_zero_indexed": 35,
+      "pinned_native_frames": [
+        [
+          1,
+          41
+        ],
+        [
+          59,
+          60
+        ]
+      ],
+      "pinned_frame_count": 43,
+      "vertices": 514
+    },
+    "hind_paw.L": {
+      "status": "pass",
+      "max_drift_uu": 3.248752227882517e-05,
+      "threshold_uu": 0.3212,
+      "peak_frame_zero_indexed": 5,
+      "pinned_native_frames": [
+        [
+          1,
+          60
+        ]
+      ],
+      "pinned_frame_count": 60,
+      "vertices": 403
+    },
+    "hind_paw.R": {
+      "status": "pass",
+      "max_drift_uu": 3.104810138220783e-05,
+      "threshold_uu": 0.3212,
+      "peak_frame_zero_indexed": 50,
+      "pinned_native_frames": [
+        [
+          1,
+          60
+        ]
+      ],
+      "pinned_frame_count": 60,
+      "vertices": 432
+    }
+  },
+  "control": {
+    "bone": "fore_paw.L",
+    "native_frame": 41,
+    "max_drift_uu": 2.173759675451584,
+    "threshold_uu": 0.3212,
+    "all_other_measurements_identical": true
+  },
+  "authored_skin_stretch": {
+    "check": "skin_stretch",
+    "status": "warn",
+    "fail_frames": [],
+    "torn_frames": [],
+    "warn_frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "frame": 41,
+    "visible_torn_edges": 0,
+    "visible_regions": {},
+    "visible_xyz_cm": [],
+    "fail_edges": 0,
+    "fail_regions": {},
+    "fail_z_of_height": null,
+    "warn_edges": 134,
+    "warn_regions": {
+      "fore_upper.L|fore_upper.L": 79,
+      "chest|chest": 17,
+      "neck|neck": 17,
+      "pelvis|pelvis": 13
+    },
+    "warn_z_of_height": 0.352,
+    "max_ratio": 13.901,
+    "max_growth_of_height": 0.01882,
+    "fail_rule": "ребро > 5× rest и > 2.0 % H, видимое хотя бы с одного из 24 направлений обзора",
+    "hidden_note": "torn_frames без fail_frames — разрывы только в закрытых со всех сторон местах (WARN)",
+    "warn_rule": "ребро > 3× rest и > 1.0 % H"
+  },
+  "checksums_sha256": {
+    "prepare-inputs.py": "d1167b552b959898de9038ccd93c02c49ee2584ef7957ef02ac4b03458bccfe9",
+    "prep-readback.json": "55db6f9399bda46f51ca657ebdf11da0d1cac70dad47702582e0cc499a94c5a8",
+    "clip-contact-spec.json": "a98956c6374a537257d89cdfbc6b7f5e04160ab551d2f047be8d60e6142eed33",
+    "clip-contact-spec-negative.json": "459905c4c62a8aab554308d1f07a5d047c8198b7b4d208cabfe0ce916f3d5268",
+    "contacts-authored.json": "5bc530017de792599c77bbc628be812cbeb1d1f9bac24acbef67ce0447ccd310",
+    "contacts-overpinned.json": "690a20711cb3e787fb758a34ce039c34fba1aa4fcff63d0ccec0c075c5386153"
+  }
+}

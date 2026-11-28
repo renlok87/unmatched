@@ -1,0 +1,130 @@
+{
+  "schema": "unmatched.wolf-draft-stock-contact-input/1",
+  "blender": "5.2.2 LTS",
+  "source_fbx": "AM_Wolf_DraftMotionProbe.fbx",
+  "source_sha256": "50c83bf83d39e660ce57039eb0709d52c643ce902ae9354eed59e3b6734a4adf",
+  "source_mesh_names": [
+    "WolfBody",
+    "WolfBase"
+  ],
+  "source_root_neutral_m": [
+    -6.73926070504649e-09,
+    -8.036489784871191e-17,
+    0.0
+  ],
+  "source_frame_range": [
+    1.0,
+    60.0
+  ],
+  "spec_fps": 30.0,
+  "spec_frames": 59,
+  "base_fbx": "SM_Wolf_DraftMotionBase.fbx",
+  "base_sha256": "5585af5af2dc5a3d9ee348515a6f4b7dec1a611cfd01e3d70539ad2c937d7ad5",
+  "base_bytes": 553468,
+  "base_exact_same_triangle_indices": true,
+  "base_world_max_readback_vertex_delta_m": 4.095961451585354e-08,
+  "base_vertices": 11577,
+  "base_triangles": 23126,
+  "body_height_m": 0.6424001203922839,
+  "minimum_weight": 0.999,
+  "floor_band_m": 0.000515677651119064,
+  "floor_band_of_height": 0.0008027359191716272,
+  "supports": {
+    "fore_paw.L": {
+      "weights_matching": 2562,
+      "selected_sole_vertices": 476,
+      "group_minimum_z_m": 0.030285390807003845,
+      "sole_z_bounds_m": [
+        0.030285390807003845,
+        0.030791268610246718
+      ],
+      "sole_centroid_m": [
+        0.15689686815983128,
+        0.07405914314632138,
+        0.030316582789412645
+      ],
+      "pin_frames": [
+        [
+          0,
+          31
+        ],
+        [
+          49,
+          59
+        ]
+      ]
+    },
+    "fore_paw.R": {
+      "weights_matching": 2622,
+      "selected_sole_vertices": 514,
+      "group_minimum_z_m": 0.030285386455953772,
+      "sole_z_bounds_m": [
+        0.030285386455953772,
+        0.030800483307933387
+      ],
+      "sole_centroid_m": [
+        0.1550694654586957,
+        -0.07137831005393193,
+        0.03032127819449247
+      ],
+      "pin_frames": [
+        [
+          0,
+          40
+        ],
+        [
+          58,
+          59
+        ]
+      ]
+    },
+    "hind_paw.L": {
+      "weights_matching": 2925,
+      "selected_sole_vertices": 403,
+      "group_minimum_z_m": 0.030285315765357045,
+      "sole_z_bounds_m": [
+        0.030285315765357045,
+        0.03078007964066752
+      ],
+      "sole_centroid_m": [
+        -0.06786654433659622,
+        0.12122633097034329,
+        0.03031420870908083
+      ],
+      "pin_frames": [
+        [
+          0,
+          59
+        ]
+      ]
+    },
+    "hind_paw.R": {
+      "weights_matching": 2949,
+      "selected_sole_vertices": 432,
+      "group_minimum_z_m": 0.030285309889952313,
+      "sole_z_bounds_m": [
+        0.030285309889952313,
+        0.030790767819954604
+      ],
+      "sole_centroid_m": [
+        -0.06821507939755221,
+        -0.11894339289139913,
+        0.030318819395316044
+      ],
+      "pin_frames": [
+        [
+          0,
+          59
+        ]
+      ]
+    }
+  },
+  "negative_fixture": {
+    "bone": "fore_paw.L",
+    "added_pin_frames": [
+      40,
+      40
+    ],
+    "native_frame": 41
+  }
+}
