@@ -4,10 +4,15 @@
 
 Скрипт сдвигает грудь по Y на 1,20 и 1,65 UU в двух фазах и таз на −0,65 UU во время переноса веса в исходных координатах FBX. Затем он пересчитывает четыре цепи лап на прежние цели с прежней длиной сегментов. Сетка в исходной позе совпадает с исходником. Проверка охватывает габарит и опоры. Самопересечения и игровой импорт предстоит проверить отдельно.
 
-Проверенный `SK_TheJackalope_1bInCellProbe.fbx` хранится в `art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/` основной локальной копии. Воспроизведение создаёт новый анимированный FBX и отчёт в `--out`.
+В отдельной проверке на том же FBX все 11 пар выбранных участков имели положительный зазор на 237 отсчётах. Минимальные нижние границы зазора между передней и задней лапой с одной стороны составили 0,718 UU слева и 0,588 UU справа. Между хвостом и нижними участками задних лап осталось 1,732 и 1,659 UU, между верхом головы и корпусом 28,614 UU, между задней областью живота и подставкой 2,797 UU. Замер использует полные треугольники раздельных участков. Проверка швов и остальной поверхности нужна на рабочем меше. [Протокол зазоров](clearance-readback.json).
+
+Проверенный `SK_TheJackalope_1bInCellProbe.fbx` хранится в `art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-draft-hind-clearance/rig/` основной локальной копии. Первый скрипт создаёт новый анимированный FBX и отчёт в `--out`. Второй скрипт берёт архивный FBX с SHA-256 из протокола движения. При запуске из чистого worktree укажите в `--repo` корень основной копии.
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe' --background --factory-startup --threads 4 --python-exit-code 2 --python docs/art-pipeline/rig/jackalope-draft-envelope/retarget_in_cell.py -- --repo . --out C:/tmp/tabletop-jackalope-in-cell-recheck
+$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
+$probe = 'docs/art-pipeline/rig/jackalope-draft-envelope'
+& $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/retarget_in_cell.py" -- --repo . --out C:/tmp/tabletop-jackalope-in-cell-recheck
+& $blender --background --factory-startup --threads 4 --python-exit-code 2 --python "$probe/check_clearance.py" -- --repo . --out C:/tmp/tabletop-jackalope-clearance-recheck
 ```
 
 ## Исходное движение
