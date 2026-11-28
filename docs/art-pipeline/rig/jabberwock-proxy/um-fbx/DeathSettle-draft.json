@@ -1,0 +1,298 @@
+{
+ "schema": "unmatched.clip-validation/2",
+ "clip": "C:/tmp/tabletop-jabberwock-um-fbx-20261128/verification-final/roundtrip/AM_TheJabberwock_DeathSettle_DraftProxy.fbx",
+ "clip_bytes": 261756,
+ "clip_sha256": "4c619f11b940d8e5f6a4e8e0fe6b996a1b8e27fd512eb47a5218cf3140ef38f7",
+ "contract": "../tabletop-jabberwock-um-fbx-20261128/verification-final/overlay-with-jabberwock.json",
+ "contract_revision": "winged-quadruped-proxy-2026-11-28",
+ "skeleton": "UM_TABLETOP_WINGED_QUADRUPED_24_DRAFT_v1",
+ "character": "TheJabberwock",
+ "kind": "clip",
+ "clip_role": "terminal",
+ "blender": "5.2.2 LTS",
+ "checks": [
+  {
+   "check": "import",
+   "status": "pass"
+  },
+  {
+   "check": "single_armature",
+   "status": "pass",
+   "value": "SKEL_UM_TabletopWingedQuadruped"
+  },
+  {
+   "check": "skeleton_version",
+   "status": "pass",
+   "skeleton": "UM_TABLETOP_WINGED_QUADRUPED_24_DRAFT_v1"
+  },
+  {
+   "check": "armature_object_name",
+   "status": "pass",
+   "value": "SKEL_UM_TabletopWingedQuadruped"
+  },
+  {
+   "check": "skeleton_contract",
+   "status": "pass",
+   "missing": [],
+   "extra": [],
+   "parent_mismatch": []
+  },
+  {
+   "check": "weapon_side",
+   "status": "info",
+   "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+  },
+  {
+   "check": "ref_pose_facing",
+   "status": "pass",
+   "facing_yaw_deg": 0.0,
+   "expected": 0.0,
+   "tol_deg": 10.0,
+   "delta_deg": 0.0
+  },
+  {
+   "check": "ref_pose_root_axis",
+   "status": "pass",
+   "root_x_axis_yaw_deg": 90.0,
+   "expected": 90,
+   "delta_deg": -0.0
+  },
+  {
+   "check": "action",
+   "status": "pass",
+   "value": "SKEL_UM_TabletopWingedQuadruped|Scene",
+   "actions_in_file": 1
+  },
+  {
+   "check": "fps",
+   "status": "pass",
+   "value": 30.0,
+   "expected": 30.0
+  },
+  {
+   "check": "duration",
+   "status": "pass",
+   "value": 1.0333,
+   "expected": 1.0333333333333334,
+   "tol": 0.05
+  },
+  {
+   "check": "bone_length_plausible",
+   "status": "pass",
+   "max_bone_length_of_height": 0.3748,
+   "max": 1.0
+  },
+  {
+   "check": "bones_move",
+   "status": "pass",
+   "moving_bones": 6,
+   "top": [
+    [
+     "hind_lower.L",
+     20.001
+    ],
+    [
+     "hind_lower.R",
+     20.001
+    ],
+    [
+     "hind_paw.L",
+     13.341
+    ],
+    [
+     "hind_paw.R",
+     13.341
+    ],
+    [
+     "hind_upper.L",
+     8.65
+    ],
+    [
+     "hind_upper.R",
+     8.65
+    ]
+   ]
+  },
+  {
+   "check": "bone_scale_unit",
+   "status": "pass",
+   "max_deviation": 0.0
+  },
+  {
+   "check": "clip_boundary_rest",
+   "status": "pass",
+   "role": "terminal",
+   "first_vs_rest_of_height": 0.0,
+   "last_vs_rest_of_height": 0.07273,
+   "tol_of_height": 0.005
+  },
+  {
+   "check": "root_in_place",
+   "status": "pass",
+   "object": {
+    "end_delta": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end_delta_of_height": 0.0,
+    "max_excursion_of_height": 0.0
+   },
+   "root_bone": {
+    "end_delta": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "end_delta_of_height": 0.0,
+    "max_excursion_of_height": 0.0
+   },
+   "tol_of_height": 0.005
+  },
+  {
+   "check": "visible_pose_change",
+   "status": "pass",
+   "peak_max_joint_shift_of_height": 0.07273,
+   "peak_mean_joint_shift_of_height": 0.05485,
+   "min": 0.02,
+   "mode": "warn",
+   "peak_frame": 20,
+   "note": "макс. сдвиг головы/хвоста кости относительно первого кадра, доля высоты фигуры; порог — предложение, до калибровки по визуальному просмотру ниже порога = WARN"
+  },
+  {
+   "check": "loop_seam",
+   "status": "info",
+   "first_last_shift_of_height": 0.05485
+  }
+ ],
+ "bones": {
+  "root": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "pelvis": {
+   "max_rot_deg": 0.0,
+   "max_loc": 3.0
+  },
+  "chest": {
+   "max_rot_deg": 0.0,
+   "max_loc": 1.0
+  },
+  "neck_lower": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "neck_upper": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "head": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "fore_upper.L": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "fore_lower.L": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "fore_paw.L": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "wing_upper.L": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "wing_tip.L": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "fore_upper.R": {
+   "max_rot_deg": 0.0,
+   "max_loc": 1e-05
+  },
+  "fore_lower.R": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "fore_paw.R": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "wing_upper.R": {
+   "max_rot_deg": 0.0,
+   "max_loc": 1e-05
+  },
+  "wing_tip.R": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "tail_base": {
+   "max_rot_deg": 0.0,
+   "max_loc": 1e-05
+  },
+  "tail_tip": {
+   "max_rot_deg": 0.0,
+   "max_loc": 0.0
+  },
+  "hind_upper.L": {
+   "max_rot_deg": 8.65,
+   "max_loc": 1e-05
+  },
+  "hind_lower.L": {
+   "max_rot_deg": 20.001,
+   "max_loc": 0.0
+  },
+  "hind_paw.L": {
+   "max_rot_deg": 13.341,
+   "max_loc": 0.0
+  },
+  "hind_upper.R": {
+   "max_rot_deg": 8.65,
+   "max_loc": 1e-05
+  },
+  "hind_lower.R": {
+   "max_rot_deg": 20.001,
+   "max_loc": 0.0
+  },
+  "hind_paw.R": {
+   "max_rot_deg": 13.341,
+   "max_loc": 0.0
+  }
+ },
+ "bone_count": 24,
+ "fps": 30.0,
+ "frame_start": 2.0,
+ "frame_end": 33.0,
+ "frames": 32,
+ "duration_s": 1.0333,
+ "reference_meshes": [
+  "JabberwockWeightedProxy"
+ ],
+ "reference_height": 0.55,
+ "reference_height_source": "skinned_mesh_bbox",
+ "root_object": {
+  "end_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "end_delta_of_height": 0.0,
+  "max_excursion_of_height": 0.0
+ },
+ "root_bone": {
+  "end_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "end_delta_of_height": 0.0,
+  "max_excursion_of_height": 0.0
+ },
+ "result": "pass",
+ "fails": [],
+ "warnings": []
+}

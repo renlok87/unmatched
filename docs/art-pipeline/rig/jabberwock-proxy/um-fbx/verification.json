@@ -1,0 +1,371 @@
+{
+  "schema": "unmatched.jabberwock-proxy-contract-regression/1",
+  "scope": "Technical verification on a weighted proxy; no production approval or registration.",
+  "productionEligible": false,
+  "productionContractSha256": "f8fdfd8a4a4882ac6d4bed2bf47582f2046aa0ec6c2a9cfa8489086032f7dc7c",
+  "overlaySha256": "fed44ad63c78e89739ade10ec457d1ab4c4d7969fbc9729ce94910415425a7bb",
+  "validatorSha256": "145218f2ea8d51b9db8edfb2645eda1ab8b3c243f0ab490eb86b65f23042efa0",
+  "exportReceipt": {
+    "schema": "unmatched.jabberwock-proxy-um-fbx/1",
+    "productionEligible": false,
+    "family": "UM_TABLETOP_WINGED_QUADRUPED_24_DRAFT_v1",
+    "source": "docs/art-pipeline/rig/jabberwock-proxy/weighted-proxy.fbx",
+    "sourceSha256": "316bdd07f6b231c4bf2fa547a8db8ddcf94f58fc6262bb56c593eb33f5b7f774",
+    "preset": "blender/_tools/presets/UM_FBX_v1.json",
+    "presetSha256": "d6166938c5d73185d607135b18af1d2ab7a154e0ea7cc8cd02fa9f86802d6bb9",
+    "blender": "5.2.2 LTS",
+    "mesh": {
+      "file": "SK_TheJabberwock_DraftProxy.fbx",
+      "sha256": "6c07caf86fb61d30fac3ff720cda4928802bfb6f1854b3671baa1ae2effbf3eb",
+      "vertices": 192,
+      "maxBoneInfluences": 2,
+      "maxWeightSumError": 0.0,
+      "maxRestVertexDeltaUU": 3.134788820270796e-05
+    },
+    "negative": {
+      "file": "SK_TheJabberwock_WrongWingParent.fbx",
+      "sha256": "a1ef283be7017ceeb6fc931f50c6b6d17eb04a95215a4a0ed2a6caae80853058"
+    },
+    "clips": {
+      "Idle": {
+        "file": "AM_TheJabberwock_Idle_DraftProxy.fbx",
+        "sha256": "057d11ba60f1ef9c719dfd3acf1b5039484b42baa2e25207207298b8f6224919",
+        "frames": 24,
+        "fps": 30,
+        "role": "idle",
+        "duration": 0.7666666666666667,
+        "subframeSamples": 93,
+        "radiusUU": 30.689425417357718,
+        "maxRootDriftUU": 0.0,
+        "maxHindSoleDriftUU": {
+          "L": 3.1815389420811596e-05,
+          "R": 3.149539005476347e-05
+        },
+        "maxVertexDeltaVersusSourceUU": 2.515488981408716e-05,
+        "terminalHoldDriftUU": null,
+        "maxBindMatrixElementDelta": 0.0
+      },
+      "LungeAttack": {
+        "file": "AM_TheJabberwock_LungeAttack_DraftProxy.fbx",
+        "sha256": "90105ddcfe001405c22147c8820f2cee89c953aebb5ca6309b3e141aae1bb6f7",
+        "frames": 40,
+        "fps": 30,
+        "role": "oneshot",
+        "duration": 1.3,
+        "subframeSamples": 157,
+        "radiusUU": 30.68942409356137,
+        "maxRootDriftUU": 0.0,
+        "maxHindSoleDriftUU": {
+          "L": 0.0002683233797393579,
+          "R": 0.0002653681697631974
+        },
+        "maxVertexDeltaVersusSourceUU": 2.3890280577372262e-05,
+        "terminalHoldDriftUU": null,
+        "maxBindMatrixElementDelta": 0.0
+      },
+      "HitReact": {
+        "file": "AM_TheJabberwock_HitReact_DraftProxy.fbx",
+        "sha256": "2767536b14565cd8e6ce93f25f0a01b89325d00c7b8bf4d5367d2927ecd0aab9",
+        "frames": 24,
+        "fps": 30,
+        "role": "oneshot",
+        "duration": 0.7666666666666667,
+        "subframeSamples": 93,
+        "radiusUU": 30.95788972631723,
+        "maxRootDriftUU": 0.0,
+        "maxHindSoleDriftUU": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "maxVertexDeltaVersusSourceUU": 2.4584438728397945e-05,
+        "terminalHoldDriftUU": null,
+        "maxBindMatrixElementDelta": 0.0
+      },
+      "DeathSettle": {
+        "file": "AM_TheJabberwock_DeathSettle_DraftProxy.fbx",
+        "sha256": "4c619f11b940d8e5f6a4e8e0fe6b996a1b8e27fd512eb47a5218cf3140ef38f7",
+        "frames": 32,
+        "fps": 30,
+        "role": "terminal",
+        "duration": 1.0333333333333334,
+        "subframeSamples": 125,
+        "radiusUU": 30.689425013382508,
+        "maxRootDriftUU": 0.0,
+        "maxHindSoleDriftUU": {
+          "L": 0.000575679253959448,
+          "R": 0.0005731339909982075
+        },
+        "maxVertexDeltaVersusSourceUU": 2.713820968114328e-05,
+        "terminalHoldDriftUU": 5.8788431769070455e-06,
+        "maxBindMatrixElementDelta": 0.0
+      }
+    }
+  },
+  "proxy": {
+    "mesh": {
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "6c07caf86fb61d30fac3ff720cda4928802bfb6f1854b3671baa1ae2effbf3eb",
+      "blender": "5.2.2 LTS",
+      "report": "mesh-draft.json",
+      "expectationMet": true
+    },
+    "Idle": {
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [
+        "visible_pose_change"
+      ],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "057d11ba60f1ef9c719dfd3acf1b5039484b42baa2e25207207298b8f6224919",
+      "blender": "5.2.2 LTS",
+      "report": "Idle-draft.json",
+      "expectationMet": true
+    },
+    "LungeAttack": {
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "90105ddcfe001405c22147c8820f2cee89c953aebb5ca6309b3e141aae1bb6f7",
+      "blender": "5.2.2 LTS",
+      "report": "LungeAttack-draft.json",
+      "expectationMet": true
+    },
+    "HitReact": {
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "2767536b14565cd8e6ce93f25f0a01b89325d00c7b8bf4d5367d2927ecd0aab9",
+      "blender": "5.2.2 LTS",
+      "report": "HitReact-draft.json",
+      "expectationMet": true
+    },
+    "DeathSettle": {
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "4c619f11b940d8e5f6a4e8e0fe6b996a1b8e27fd512eb47a5218cf3140ef38f7",
+      "blender": "5.2.2 LTS",
+      "report": "DeathSettle-draft.json",
+      "expectationMet": true
+    },
+    "wrong-wing-parent": {
+      "status": "fail",
+      "exit": 1,
+      "fails": [
+        "skeleton_contract"
+      ],
+      "warnings": [],
+      "bones": 24,
+      "skeletonRevision": "winged-quadruped-proxy-2026-11-28",
+      "sha256": "a1ef283be7017ceeb6fc931f50c6b6d17eb04a95215a4a0ed2a6caae80853058",
+      "blender": "5.2.2 LTS",
+      "report": "wrong-wing-parent-draft.json",
+      "expectationMet": true
+    }
+  },
+  "controls": [
+    {
+      "name": "TheJackalope",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 18,
+      "skeletonRevision": "quadruped-draft-overlay-2026-11-28",
+      "sha256": "e587c7683171f00007730eaa3412bb8d185f76144b2ea55ccd94d8c1aeb4d5f2",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": null,
+      "expected": true
+    },
+    {
+      "name": "Kakodaemon",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 10,
+      "skeletonRevision": "anchored-spirit-v1-2026-11-28",
+      "sha256": "0b63c7223175f38527081a074b5646dd79c813b5e7401f9bd48b4697c57c32ab",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": null,
+      "expected": true
+    },
+    {
+      "name": "Medusa",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "f5a49a34610d0d872fe77b2c24e4039e15efc89c54f0a68ea39cf4846fcddcc3",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Arthur",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "2844846e5bbdbe95e34d16aa1c6f2788ba91dabcc66347a1bf606710c830bced",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Merlin",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "a7a51d01bb58fcc2bcd7f46a3975dcae19654bfbbc52d087b503119b3c59c9c2",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Harpy",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 16,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "9998ba1066206c96ee88d4f6e0013eab6660fdf973e542195545e79e7c859300",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "YennengaArcher",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "87a2b4e1a190a882dac1e8068bfdfd39076d84ef502140becddbc2ad0702f777",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "YennengaArcher-NeutralHold-as-Idle",
+      "status": "fail",
+      "exit": 1,
+      "fails": [
+        "bones_move"
+      ],
+      "warnings": [
+        "visible_pose_change"
+      ],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "bb68e76b8ce422dccf7427be91938e743ec8897ce3c32772686aa15df2afd7c4",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "TheGenie",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 10,
+      "skeletonRevision": "anchored-spirit-v1-2026-11-28",
+      "sha256": "a53b64ba46b533c081a7f7a3b2c8ba79b80f194c4f6082ce0e61ff01f4a9be4a",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Medusa-v2-Lunge",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "1945533acb3dc228f182b3750ca4fd1fe53c37590fc03680a34b9045d919646b",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Medusa-legacy-Lunge",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [
+        "skeleton_version",
+        "armature_object_name"
+      ],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Medusa-legacy-DeathSettle",
+      "status": "pass",
+      "exit": 0,
+      "fails": [],
+      "warnings": [
+        "skeleton_version",
+        "armature_object_name"
+      ],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "278052b4f48dab53df574646d902ab04259985b1aafffca02bd171f8c544e00f",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    },
+    {
+      "name": "Medusa-legacy-Lunge-as-new-v2",
+      "status": "fail",
+      "exit": 1,
+      "fails": [
+        "armature_object_name",
+        "weapon_side",
+        "ref_pose_facing"
+      ],
+      "warnings": [
+        "skeleton_contract",
+        "ref_pose_root_axis"
+      ],
+      "bones": 17,
+      "skeletonRevision": "winged-quadruped-proxy-regression-2026-11-28",
+      "sha256": "b985af983166f62d320c95bdc88cbcfba1f897a6c0abcaf87bcf748f994338a8",
+      "blender": "5.2.2 LTS",
+      "sameAsCurrent": true,
+      "expected": true
+    }
+  ],
+  "result": "pass"
+}

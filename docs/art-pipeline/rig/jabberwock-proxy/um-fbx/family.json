@@ -1,0 +1,130 @@
+{
+  "status": "draft compatibility proposal; proxy only",
+  "revision": "winged-quadruped-proxy-2026-11-28",
+  "strict_bones": true,
+  "armature_object": {
+    "name": "SKEL_UM_TabletopWingedQuadruped"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "parent": null
+    },
+    {
+      "name": "pelvis",
+      "parent": "root"
+    },
+    {
+      "name": "chest",
+      "parent": "pelvis"
+    },
+    {
+      "name": "neck_lower",
+      "parent": "chest"
+    },
+    {
+      "name": "neck_upper",
+      "parent": "neck_lower"
+    },
+    {
+      "name": "head",
+      "parent": "neck_upper"
+    },
+    {
+      "name": "tail_base",
+      "parent": "pelvis"
+    },
+    {
+      "name": "tail_tip",
+      "parent": "tail_base"
+    },
+    {
+      "name": "fore_upper.L",
+      "parent": "chest"
+    },
+    {
+      "name": "fore_lower.L",
+      "parent": "fore_upper.L"
+    },
+    {
+      "name": "fore_paw.L",
+      "parent": "fore_lower.L"
+    },
+    {
+      "name": "hind_upper.L",
+      "parent": "pelvis"
+    },
+    {
+      "name": "hind_lower.L",
+      "parent": "hind_upper.L"
+    },
+    {
+      "name": "hind_paw.L",
+      "parent": "hind_lower.L"
+    },
+    {
+      "name": "wing_upper.L",
+      "parent": "chest"
+    },
+    {
+      "name": "wing_tip.L",
+      "parent": "wing_upper.L"
+    },
+    {
+      "name": "fore_upper.R",
+      "parent": "chest"
+    },
+    {
+      "name": "fore_lower.R",
+      "parent": "fore_upper.R"
+    },
+    {
+      "name": "fore_paw.R",
+      "parent": "fore_lower.R"
+    },
+    {
+      "name": "hind_upper.R",
+      "parent": "pelvis"
+    },
+    {
+      "name": "hind_lower.R",
+      "parent": "hind_upper.R"
+    },
+    {
+      "name": "hind_paw.R",
+      "parent": "hind_lower.R"
+    },
+    {
+      "name": "wing_upper.R",
+      "parent": "chest"
+    },
+    {
+      "name": "wing_tip.R",
+      "parent": "wing_upper.R"
+    }
+  ],
+  "characters": {
+    "TheJabberwock": {
+      "asset_id": "ASSET-THE-JABBERWOCK-001",
+      "weapon_bone": null
+    }
+  },
+  "ref_pose": {
+    "expected_facing_yaw_deg": 0,
+    "facing_tolerance_deg": 10,
+    "root_bone_x_axis_yaw_deg": 90,
+    "facing_joint_pairs": [
+      [
+        "fore_upper.L",
+        "fore_upper.R"
+      ],
+      [
+        "hind_upper.L",
+        "hind_upper.R"
+      ]
+    ]
+  },
+  "clip_boundaries": {
+    "tolerance_of_height": 0.005
+  }
+}

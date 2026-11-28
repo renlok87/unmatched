@@ -1,0 +1,70 @@
+{
+ "schema": "unmatched.clip-validation/2",
+ "clip": "C:/tmp/tabletop-jabberwock-um-fbx-20261128/verification-final/roundtrip/SK_TheJabberwock_WrongWingParent.fbx",
+ "clip_bytes": 68700,
+ "clip_sha256": "a1ef283be7017ceeb6fc931f50c6b6d17eb04a95215a4a0ed2a6caae80853058",
+ "contract": "../tabletop-jabberwock-um-fbx-20261128/verification-final/overlay-with-jabberwock.json",
+ "contract_revision": "winged-quadruped-proxy-2026-11-28",
+ "skeleton": "UM_TABLETOP_WINGED_QUADRUPED_24_DRAFT_v1",
+ "character": "TheJabberwock",
+ "kind": "skeletal-mesh",
+ "clip_role": null,
+ "blender": "5.2.2 LTS",
+ "checks": [
+  {
+   "check": "import",
+   "status": "pass"
+  },
+  {
+   "check": "single_armature",
+   "status": "pass",
+   "value": "SKEL_UM_TabletopWingedQuadruped"
+  },
+  {
+   "check": "skeleton_version",
+   "status": "pass",
+   "skeleton": "UM_TABLETOP_WINGED_QUADRUPED_24_DRAFT_v1"
+  },
+  {
+   "check": "armature_object_name",
+   "status": "pass",
+   "value": "SKEL_UM_TabletopWingedQuadruped"
+  },
+  {
+   "check": "skeleton_contract",
+   "status": "fail",
+   "missing": [],
+   "extra": [],
+   "parent_mismatch": [
+    "wing_upper.L"
+   ]
+  },
+  {
+   "check": "weapon_side",
+   "status": "info",
+   "note": "в скелете нет weapon_bones: сторона оружия не проверяется"
+  },
+  {
+   "check": "ref_pose_facing",
+   "status": "pass",
+   "facing_yaw_deg": 0.0,
+   "expected": 0.0,
+   "tol_deg": 10.0,
+   "delta_deg": 0.0
+  },
+  {
+   "check": "ref_pose_root_axis",
+   "status": "pass",
+   "root_x_axis_yaw_deg": 90.0,
+   "expected": 90,
+   "delta_deg": -0.0
+  }
+ ],
+ "bones": {},
+ "bone_count": 24,
+ "result": "fail",
+ "fails": [
+  "skeleton_contract"
+ ],
+ "warnings": []
+}
