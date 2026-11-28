@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "status": "pass_impact_audio_and_vfx",
+  "scope": "Same private Win64 Development package, two live two-seat combat tests with automated screenshots disabled",
+  "audio": "Unreal main submix recorded internally with the recording client output muted.",
+  "audioMetric": "Unreal CUE-011 execution timing is validated by check-trace. The separate VFX delta compares sound execution with the authored contact schedule, which can precede the current presentation tick on a 30 FPS client. The Sarpedon result was applied through presentation catch-up; the spawned hit star identifies the same fighter and sequence, while this route logs no separate scheduled contact timestamp.",
+  "captureMetric": "The WAV level covers the complete mix around the impact cue. The trace identifies the impact sound and the spawned VFX.",
+  "productionInstallation": "pending",
+  "voiceApproval": "out_of_scope_for_impact_sync",
+  "package": {
+    "benchReport": "docs/art-pipeline/animation-refs/tabletop-metal/medusa-hit-react-b-probe/win64.json",
+    "benchReportSHA256": "be846910192fe1b28ed28c5eb91d32352c0ca02ffd403827080ee5ebc36f443c",
+    "gameExeSHA256": "05e1b7a57ab81cebc1a27c908ce09c0f5085847fdcecde998727e72a7801c23c",
+    "containerSHA256": {
+      "global.ucas": "ae86912e5cc38e17852a9fbe02a2a9a034887cf32449f04dec5cb95d150810d7",
+      "global.utoc": "c40775141e8620170af4add279805c4099e588ca80424fb7dbead80973810a3f",
+      "Unmatched-Windows.pak": "5e8d4a3bd04d7970183b95ea9e6576013838031266879f82a84b6da3fe07703d",
+      "Unmatched-Windows.ucas": "c6110f70859e29506e9ce3657b8b3646fcb29bc9920f67d6a9d520332f8af8ab",
+      "Unmatched-Windows.utoc": "ae696ef3f68929c64632b5747343d80325477e3d527f5f7532c9ac962edcf73f"
+    }
+  },
+  "captureDiagnostic": {
+    "scope": "First Marmoreal attempt with automated combat screenshots",
+    "impactDelayRelativeToScheduledContactMs": 319,
+    "competingFrameCaptureHitch": [
+      "2026.11.28-14.18.56 SHOT hitch file=s09-combat-defense-open.png t0=25494 t1=25894 ms=400"
+    ],
+    "candidateCue": "2026.11.28-14.18.56 CUE sound id=CUE-011 point=hit subject=f-0-hero seq=9 t=25894 event_t=25894 dt=0 class=SFX sound=SW_CMB_HIT_MAGIC_02 gain=0.80 result=played bank=CMB-HIT-MAGIC due=25575",
+    "candidateVFX": "2026.11.28-14.18.56 CUE fx id=CUE-011 subject=f-0-hero seq=9 t=25575 vfx=NS_FX_HitStar sfx=SW_CMB_HIT_BLADE_01 clip=AM_Medusa_HitReact mat=FxFlash socket=- reduced=0 result=spawned",
+    "resolvedInVerificationBy": "Removed automated screenshot capture and tested the same cooked package on both boards."
+  },
+  "boards": {
+    "Marmoreal": {
+      "board": "marmoreal",
+      "boardId": "c121b47f8d6eb28daccb76d05",
+      "healthBefore": 16,
+      "healthAfter": 11,
+      "sequence": 10,
+      "cleanup": {
+        "seat-2": 0,
+        "seat-1": 0,
+        "ownRoomStatus": "ABORTED"
+      },
+      "seats": [
+        {
+          "seat": 1,
+          "hitAnimation": "2026.11.28-14.20.01 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=10 asset=AM_Medusa_HitReact rate=1.00",
+          "impactCue": "2026.11.28-14.20.01 CUE sound id=CUE-011 point=hit subject=f-0-hero seq=10 t=35486 event_t=35486 dt=0 class=SFX sound=SW_CMB_HIT_MAGIC_03 gain=0.80 result=played bank=CMB-HIT-MAGIC due=35480",
+          "impactVFX": "2026.11.28-14.20.01 CUE fx id=CUE-011 subject=f-0-hero seq=10 t=35480 vfx=NS_FX_HitStar sfx=SW_CMB_HIT_BLADE_01 clip=AM_Medusa_HitReact mat=FxFlash socket=- reduced=0 result=spawned",
+          "spawnedHitStar": "2026.11.28-14.20.01 FX star fighter=f-0-hero seq=10 at=(-97,132,53) side=88 diameter=70 result=spawned",
+          "medusaVoAtImpact": [
+            "2026.11.28-14.20.01 VO event=HURT-BIG speaker=MEDUSA t=35486 result=skipped line=- prio=2 reason=gap"
+          ],
+          "audioStart": "2026.11.28-14.19.50 AUDIO-REC start t=24690 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-marmoreal/seat-1/match.wav master=1.00",
+          "audioStop": "2026.11.28-14.20.03 AUDIO-REC stop why=end ok=1 t=37626 seconds=12.7 channels=2 rate=48000 master=1.00 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-marmoreal/seat-1/match.wav",
+          "offsetAfterRecordingStartS": 10.796,
+          "impactVsFxMs": 6,
+          "adjacentFrameCaptureHitches": [],
+          "cueWindowPeakDBFS": -9.86,
+          "cueWindowRMSDBFS": -25.55,
+          "preCueWindowRMSDBFS": -17.0,
+          "sampleRate": 48000,
+          "channels": 2,
+          "seconds": 12.651,
+          "wavSHA256": "718c86fe3537b6fce09b35477ee6db5cb35c5a7891113fd8e8ac82d740ae58b7",
+          "wav": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-marmoreal\\seat-1\\match.wav",
+          "trace": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-marmoreal\\seat-1-redacted.trace.txt",
+          "traceSHA256": "289700751b81ff007385907fa2a4c4bea8df01233f5df54f38d2f3151b1f8309",
+          "cueContract": {
+            "status": "pass",
+            "actualSoundToDispatchMaxMs": 0,
+            "spawnedVFX": 16,
+            "soundPlayed": 24,
+            "fallbackSounds": 0,
+            "shotHitchCues": 0
+          }
+        },
+        {
+          "seat": 2,
+          "hitAnimation": "2026.11.28-14.20.01 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=10 asset=AM_Medusa_HitReact rate=1.00",
+          "impactCue": "2026.11.28-14.20.01 CUE sound id=CUE-011 point=hit subject=f-0-hero seq=10 t=24733 event_t=24733 dt=0 class=SFX sound=SW_CMB_HIT_MAGIC_01 gain=0.80 result=played bank=CMB-HIT-MAGIC due=24702",
+          "impactVFX": "2026.11.28-14.20.01 CUE fx id=CUE-011 subject=f-0-hero seq=10 t=24702 vfx=NS_FX_HitStar sfx=SW_CMB_HIT_BLADE_01 clip=AM_Medusa_HitReact mat=FxFlash socket=- reduced=0 result=spawned",
+          "spawnedHitStar": "2026.11.28-14.20.01 FX star fighter=f-0-hero seq=10 at=(-97,132,53) side=88 diameter=70 result=spawned",
+          "medusaVoAtImpact": [
+            "2026.11.28-14.20.01 VO event=HURT-BIG speaker=MEDUSA t=24733 result=skipped line=- prio=2 reason=gap"
+          ],
+          "audioStart": "2026.11.28-14.19.51 AUDIO-REC start t=15144 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-marmoreal/seat-2/match.wav master=1.00",
+          "audioStop": "2026.11.28-14.20.03 AUDIO-REC stop why=end ok=1 t=26872 seconds=11.4 channels=2 rate=48000 master=1.00 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-marmoreal/seat-2/match.wav",
+          "offsetAfterRecordingStartS": 9.589,
+          "impactVsFxMs": 31,
+          "adjacentFrameCaptureHitches": [],
+          "cueWindowPeakDBFS": -7.32,
+          "cueWindowRMSDBFS": -24.52,
+          "preCueWindowRMSDBFS": -15.52,
+          "sampleRate": 48000,
+          "channels": 2,
+          "seconds": 11.435,
+          "wavSHA256": "46c7114ef01e676dc361332f38d0a39c2149bbece7d76bd71e6b352f83ad5516",
+          "wav": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-marmoreal\\seat-2\\match.wav",
+          "trace": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-marmoreal\\seat-2-redacted.trace.txt",
+          "traceSHA256": "ab33c99ff7eb27f130665fedff3d286ad3ab186a930f1a5c45c08ee72cadeb20",
+          "cueContract": {
+            "status": "pass",
+            "actualSoundToDispatchMaxMs": 0,
+            "spawnedVFX": 13,
+            "soundPlayed": 19,
+            "fallbackSounds": 0,
+            "shotHitchCues": 0
+          }
+        }
+      ],
+      "localEvidenceSHA256": "147c101bef171d6708240838b7de6c55b36b7048a1ef37dd701728cc92f9bc37"
+    },
+    "Sarpedon": {
+      "board": "sarpedon",
+      "boardId": "c7fa64a26c29a0835f2383e63",
+      "healthBefore": 16,
+      "healthAfter": 11,
+      "sequence": 7,
+      "cleanup": {
+        "seat-2": 0,
+        "seat-1": 0,
+        "ownRoomStatus": "ABORTED"
+      },
+      "seats": [
+        {
+          "seat": 1,
+          "hitAnimation": "2026.11.28-14.20.38 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=7 asset=AM_Medusa_HitReact rate=1.00",
+          "impactCue": "2026.11.28-14.20.38 CUE sound id=CUE-011 point=hit subject=f-0-hero seq=7 t=24556 event_t=24556 dt=0 class=SFX sound=SW_CMB_HIT_MAGIC_01 gain=0.80 result=played bank=CMB-HIT-MAGIC",
+          "impactVFX": "2026.11.28-14.20.38 FX star fighter=f-0-hero seq=7 at=(104,237,53) side=88 diameter=70 result=spawned",
+          "spawnedHitStar": "2026.11.28-14.20.38 FX star fighter=f-0-hero seq=7 at=(104,237,53) side=88 diameter=70 result=spawned",
+          "medusaVoAtImpact": [
+            "2026.11.28-14.20.38 VO event=HURT speaker=MEDUSA t=24556 result=skipped line=- prio=3 reason=busy"
+          ],
+          "audioStart": "2026.11.28-14.20.34 AUDIO-REC start t=21199 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-sarpedon/seat-1/match.wav master=1.00",
+          "audioStop": "2026.11.28-14.20.40 AUDIO-REC stop why=end ok=1 t=26640 seconds=5.1 channels=2 rate=48000 master=1.00 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-sarpedon/seat-1/match.wav",
+          "offsetAfterRecordingStartS": 3.357,
+          "impactVsFxMs": null,
+          "adjacentFrameCaptureHitches": [],
+          "cueWindowPeakDBFS": -3.56,
+          "cueWindowRMSDBFS": -14.93,
+          "preCueWindowRMSDBFS": -13.6,
+          "sampleRate": 48000,
+          "channels": 2,
+          "seconds": 5.077,
+          "wavSHA256": "9d8ee1adfb59cabf47950fe99045c79316359155bf11ae9e0dc7074b3f7aedd3",
+          "wav": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-sarpedon\\seat-1\\match.wav",
+          "trace": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-sarpedon\\seat-1-redacted.trace.txt",
+          "traceSHA256": "657c88e537d2b68f8a0cb45b1cd3d370202b2bef90ca9558065a7a9104302cc5",
+          "cueContract": {
+            "status": "pass",
+            "actualSoundToDispatchMaxMs": 0,
+            "spawnedVFX": 9,
+            "soundPlayed": 20,
+            "fallbackSounds": 0,
+            "shotHitchCues": 0
+          }
+        },
+        {
+          "seat": 2,
+          "hitAnimation": "2026.11.28-14.20.38 ARTPREVIEW anim fighter=f-0-hero clip=HitReact len=0.417 event=damaged loop=0 phase=0.0000 seq=7 asset=AM_Medusa_HitReact rate=1.00",
+          "impactCue": "2026.11.28-14.20.38 CUE sound id=CUE-011 point=hit subject=f-0-hero seq=7 t=18166 event_t=18166 dt=0 class=SFX sound=SW_CMB_HIT_MAGIC_01 gain=0.80 result=played bank=CMB-HIT-MAGIC",
+          "impactVFX": "2026.11.28-14.20.38 FX star fighter=f-0-hero seq=7 at=(104,237,53) side=88 diameter=70 result=spawned",
+          "spawnedHitStar": "2026.11.28-14.20.38 FX star fighter=f-0-hero seq=7 at=(104,237,53) side=88 diameter=70 result=spawned",
+          "medusaVoAtImpact": [
+            "2026.11.28-14.20.38 VO event=HURT speaker=MEDUSA t=18166 result=skipped line=- prio=3 reason=busy"
+          ],
+          "audioStart": "2026.11.28-14.20.35 AUDIO-REC start t=15098 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-sarpedon/seat-2/match.wav master=1.00",
+          "audioStop": "2026.11.28-14.20.40 AUDIO-REC stop why=end ok=1 t=20308 seconds=4.8 channels=2 rate=48000 master=1.00 file=D:/CodexScratch/unmatched/medusa-hit-react-20261128/win64/audio-noshot-sarpedon/seat-2/match.wav",
+          "offsetAfterRecordingStartS": 3.068,
+          "impactVsFxMs": null,
+          "adjacentFrameCaptureHitches": [],
+          "cueWindowPeakDBFS": -3.19,
+          "cueWindowRMSDBFS": -17.13,
+          "preCueWindowRMSDBFS": -14.03,
+          "sampleRate": 48000,
+          "channels": 2,
+          "seconds": 4.8,
+          "wavSHA256": "5b54e55724b0d25798a900d8271b5190df353c966c27f35b5ee240fbf843a0fe",
+          "wav": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-sarpedon\\seat-2\\match.wav",
+          "trace": "D:\\CodexScratch\\unmatched\\medusa-hit-react-20261128\\win64\\audio-noshot-sarpedon\\seat-2-redacted.trace.txt",
+          "traceSHA256": "5b3e83692d41021ff91442ac4cdefd5f7cade356595f2653474cde6c2d20078d",
+          "cueContract": {
+            "status": "pass",
+            "actualSoundToDispatchMaxMs": 0,
+            "spawnedVFX": 11,
+            "soundPlayed": 19,
+            "fallbackSounds": 0,
+            "shotHitchCues": 0
+          }
+        }
+      ],
+      "localEvidenceSHA256": "d0bb079db2bf702f50879ccb6bc99df6370f06cddec59047dc1cc928720f55a9"
+    }
+  }
+}
