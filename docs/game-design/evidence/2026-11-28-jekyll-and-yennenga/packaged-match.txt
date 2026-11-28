@@ -1,0 +1,88 @@
+ROOM packaged-postfix 48FV7N
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Jekyll & Hyde', True], ['Yennenga', True]]}
+INITIAL [('f-0-hero', 'Dr. Jekyll', 16)]
+48FV7N seq=4 turn=1 seat=0 Mr. Hyde: scheme Pure Evil
+CHOICE 5 seat=0 kind=PLACE id=cmq7d7b0g00mywi74uq8cwzk7-fullText-0-p0 optional=None options=[]
+48FV7N seq=5 turn=1 seat=0 PLACE
+48FV7N seq=6 turn=2 seat=1 begin maneuver
+48FV7N seq=7 turn=2 seat=1 Archers moves to M17
+48FV7N seq=8 turn=2 seat=1 begin maneuver
+48FV7N seq=9 turn=2 seat=1 Archers moves to M08
+CHOICE 10 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:3:10 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 10 0 Mr. Hyde
+48FV7N seq=10 turn=3 seat=0 CHOOSE_ONE
+48FV7N seq=11 turn=3 seat=0 begin maneuver
+48FV7N seq=12 turn=3 seat=0 Mr. Hyde moves to M07
+48FV7N seq=13 turn=3 seat=0 Mr. Hyde: Duality of Man vs Archers
+DEFENSE WINDOW 14 Duality of Man 3 Archers
+48FV7N seq=14 turn=3 seat=1 no defense
+PACKAGED CAPTURE COMBAT 14 Duality of Man C:/tmp/devexec-jh-yennenga-p2/shots/packaged-postfix-combat-reveal-jekyll.png
+COMBAT 15 6 0 6 False [('SET_VALUE', 6, 'APPLIED', 'Duality of Man')] [('Mr. Hyde', 14), ('Yennenga', 15), ('Archers', 2), ('Archers', 0)]
+48FV7N seq=15 turn=4 seat=1 begin maneuver
+48FV7N seq=16 turn=4 seat=1 Archers moves to M26
+48FV7N seq=17 turn=4 seat=1 Archers: Skirmish vs Mr. Hyde
+DEFENSE WINDOW 18 Skirmish 4 Mr. Hyde
+48FV7N seq=18 turn=4 seat=0 Mr. Hyde defends with Skirmish
+CHOICE 20 seat=0 kind=MOVE id=cmq7d7b0f00mwwi74s5fz5ksq-after-0-p0 optional=False options=[]
+48FV7N seq=20 turn=4 seat=0 MOVE
+COMBAT 21 4 4 0 False [('MOVE', None, 'CHOICE', 'Skirmish')] [('Mr. Hyde', 14), ('Yennenga', 15), ('Archers', 2), ('Archers', 0)]
+CHOICE 21 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:5:21 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 21 1 Dr. Jekyll
+48FV7N seq=21 turn=5 seat=0 CHOOSE_ONE
+48FV7N seq=22 turn=5 seat=0 begin maneuver
+48FV7N seq=23 turn=5 seat=0 Dr. Jekyll moves to M09
+48FV7N seq=24 turn=5 seat=0 begin maneuver
+48FV7N seq=25 turn=5 seat=0 Dr. Jekyll moves to M22
+48FV7N seq=26 turn=6 seat=1 begin maneuver
+48FV7N seq=27 turn=6 seat=1 Archers moves to M26
+48FV7N seq=28 turn=6 seat=1 Yennenga: scheme One With The Land
+CHOICE 29 seat=1 kind=MOVE id=cmq7d7bjg01bawi74epk256mn-fullText-0-p0 optional=True options=[]
+48FV7N seq=29 turn=6 seat=1 MOVE
+CHOICE 30 seat=1 kind=MOVE id=cmq7d7bjg01bawi74epk256mn-fullText-0-p1 optional=True options=[]
+48FV7N seq=30 turn=6 seat=1 MOVE
+48FV7N seq=31 turn=6 seat=1 hand limit
+CHOICE 32 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:7:32 optional=None options=[{'index': 0, 'label': 'Dr. Jekyll'}, {'index': 1, 'label': 'Mr. Hyde'}]
+OPTIONS_PICK 32 1 Mr. Hyde
+48FV7N seq=32 turn=7 seat=0 CHOOSE_ONE
+48FV7N seq=33 turn=7 seat=0 begin maneuver
+48FV7N seq=34 turn=7 seat=0 Mr. Hyde moves to M31
+48FV7N seq=35 turn=7 seat=0 Mr. Hyde: Forever Hyde vs Yennenga
+DEFENSE WINDOW 36 Forever Hyde 5 Yennenga
+48FV7N seq=36 turn=7 seat=1 no defense
+CHOICE 37 seat=0 kind=DISCARD_CARDS id=cmq7d7b0d00muwi74i7bd4ruy-during-0-p0 optional=True options=[]
+48FV7N seq=37 turn=7 seat=0 DISCARD_CARDS
+COMBAT 38 9 0 9 False [('DISCARD_FOR_VALUE', None, 'CHOICE', 'Forever Hyde')] [('Mr. Hyde', 13), ('Yennenga', 6), ('Archers', 2), ('Archers', 0)]
+48FV7N seq=38 turn=8 seat=1 begin maneuver
+48FV7N seq=39 turn=8 seat=1 draw without moving
+48FV7N seq=40 turn=8 seat=1 begin maneuver
+48FV7N seq=41 turn=8 seat=1 draw without moving
+48FV7N seq=42 turn=8 seat=1 hand limit
+CHOICE 43 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:9:43 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 43 0 Mr. Hyde
+48FV7N seq=43 turn=9 seat=0 CHOOSE_ONE
+48FV7N seq=44 turn=9 seat=0 Mr. Hyde: Feint vs Yennenga
+DEFENSE WINDOW 45 Feint 2 Yennenga
+48FV7N seq=45 turn=9 seat=1 no defense
+COMBAT 46 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Mr. Hyde', 13), ('Yennenga', 4), ('Archers', 2), ('Archers', 0)]
+48FV7N seq=46 turn=9 seat=0 begin maneuver
+48FV7N seq=47 turn=9 seat=0 draw without moving
+48FV7N seq=48 turn=10 seat=1 begin maneuver
+48FV7N seq=49 turn=10 seat=1 draw without moving
+48FV7N seq=50 turn=10 seat=1 begin maneuver
+48FV7N seq=51 turn=10 seat=1 draw without moving
+48FV7N seq=52 turn=10 seat=1 hand limit
+CHOICE 53 seat=0 kind=CHOOSE_ONE id=jekyll-form:f-0-hero:11:53 optional=None options=[{'index': 0, 'label': 'Mr. Hyde'}, {'index': 1, 'label': 'Dr. Jekyll'}]
+OPTIONS_PICK 53 1 Dr. Jekyll
+48FV7N seq=53 turn=11 seat=0 CHOOSE_ONE
+48FV7N seq=54 turn=11 seat=0 Dr. Jekyll: Distracted Triage vs Yennenga
+DEFENSE WINDOW 55 Distracted Triage 3 Yennenga
+48FV7N seq=55 turn=11 seat=1 no defense
+COMBAT 56 3 0 3 False [('HEAL', 2, 'APPLIED', 'Distracted Triage')] [('Dr. Jekyll', 14), ('Yennenga', 1), ('Archers', 2), ('Archers', 0)]
+48FV7N seq=56 turn=11 seat=0 Dr. Jekyll: Succumb to Compulsion vs Yennenga
+DEFENSE WINDOW 57 Succumb to Compulsion 2 Yennenga
+48FV7N seq=57 turn=11 seat=1 no defense
+FINAL code=48FV7N status=FINISHED game=cmx0ez7gb0067l44mx5r4rbuy turn=11 seq=58 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Dr. Jekyll 14
+FINAL FIGHTER Yennenga 0
+FINAL FIGHTER Archers 2
+FINAL FIGHTER Archers 0
