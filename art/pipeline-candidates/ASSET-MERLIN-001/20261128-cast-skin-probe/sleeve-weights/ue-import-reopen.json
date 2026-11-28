@@ -1,0 +1,114 @@
+{
+  "mode": "disposable_project_nullrhi",
+  "phases": {
+    "import": {
+      "nativeExitCode": 1,
+      "pythonVerification": "pass",
+      "nullRhiRendererStartupDiagnostics": [
+        "RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+        "RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+      ]
+    },
+    "reopen": {
+      "nativeExitCode": 1,
+      "pythonVerification": "pass",
+      "nullRhiRendererStartupDiagnostics": [
+        "RendererSettings failed to find console variable fx.GPUSimulationTextureSizeX for GPUSimulationTextureSizeX",
+        "RendererSettings failed to find console variable fx.GPUSimulationTextureSizeY for GPUSimulationTextureSizeY"
+      ]
+    }
+  },
+  "importEqualsReopen": true,
+  "readback": {
+    "engineVersion": "5.9.0-60738873+++UE5+Release-5.9",
+    "project": "TabletopRigImportProbe",
+    "merlinCanonicalSkeletonSHA256": "7a920115670aa039403c8e4af0276c6b8e43be2ec9d0674a79197f832e0f9c2f",
+    "merlinCanonicalSkeletonRestUnchanged": true,
+    "figures": {
+      "Merlin": {
+        "bodyPath": "/Game/RigImportProbe/Merlin/Merlin_body.Merlin_body",
+        "basePath": "/Game/RigImportProbe/Merlin/Merlin_base.Merlin_base",
+        "sourceSHA256": {
+          "body": "a07cc2a2629df0f98e1aa594038658534924159e341af38b21497733f4a3857d",
+          "base": "fca8a8bf9e1513251d07bfb27b6b636bf638716024281cd1e57ae1371e5f3cf0"
+        },
+        "skeletonPath": "/Game/PipelineCandidates/Merlin/Rig/SK_Merlin_Skeleton.SK_Merlin_Skeleton",
+        "boneParents": {
+          "SKEL_UM_Humanoid": null,
+          "root": "SKEL_UM_Humanoid",
+          "hips": "root",
+          "spine": "hips",
+          "head": "spine",
+          "arm_upper_L": "spine",
+          "arm_lower_L": "arm_upper_L",
+          "hand_L": "arm_lower_L",
+          "arm_upper_R": "spine",
+          "arm_lower_R": "arm_upper_R",
+          "hand_R": "arm_lower_R",
+          "weapon_R": "hand_R",
+          "leg_upper_L": "hips",
+          "leg_lower_L": "leg_upper_L",
+          "foot_L": "leg_lower_L",
+          "leg_upper_R": "hips",
+          "leg_lower_R": "leg_upper_R",
+          "foot_R": "leg_lower_R"
+        },
+        "lod0Triangles": 44972,
+        "pedestalTriangles": 508,
+        "bodyBoundsUU": {
+          "minimum": [
+            -9.76978,
+            -11.05497,
+            5.00053
+          ],
+          "maximum": [
+            9.71048,
+            12.79767,
+            46.48129
+          ]
+        },
+        "pedestalBoundsUU": {
+          "minimum": [
+            -16.224,
+            -16.224,
+            0.0
+          ],
+          "maximum": [
+            16.224,
+            16.224,
+            5.0
+          ]
+        },
+        "contacts": {
+          "left_foot": {
+            "positionUU": [
+              1.6190921068191528,
+              -7.568253517150879,
+              5.00546932220459
+            ],
+            "distanceUU": 5.6E-05
+          },
+          "right_foot": {
+            "positionUU": [
+              -0.20639191567897797,
+              3.441560983657837,
+              5.007657051086426
+            ],
+            "distanceUU": 5.9E-05
+          },
+          "staff": {
+            "positionUU": [
+              5.4876203536987305,
+              8.365860939025879,
+              5.002708911895752
+            ],
+            "distanceUU": 4.5E-05
+          }
+        },
+        "materialSlots": [
+          "TabletopCast"
+        ]
+      }
+    }
+  }
+}
