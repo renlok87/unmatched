@@ -471,7 +471,8 @@ int32 HarpyNumber(const FS08BoardFighter& Fighter) {
       break;
     }
   }
-  return FMath::Clamp(Number, 1, 3);
+  const bool bOutlaw = Fighter.Label.StartsWith(TEXT("Outlaws "), ESearchCase::IgnoreCase);
+  return FMath::Clamp(Number, 1, bOutlaw ? 4 : 3);
 }
 
 FString BaseDigitMaterialPath() { return TEXT("/Game/UM/Materials/v2/M_UM_BaseDigit"); }

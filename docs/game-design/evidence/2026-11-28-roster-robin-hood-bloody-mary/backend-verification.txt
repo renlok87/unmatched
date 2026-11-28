@@ -1,0 +1,25 @@
+Local backend build
+> backend@0.0.1 build
+> tsc --noEmit && nest build
+
+Targeted Jest suites
+PASS src/game-engine/services/roster-expansion.spec.ts (11.906 s)
+PASS src/games/replay/replay.spec.ts (6.182 s)
+PASS src/games/services/s06-full-games.spec.ts
+PASS src/games/resolvers/s04-pending-transport.spec.ts
+PASS src/game-engine/services/s04-pending-queue.spec.ts
+PASS src/games/services/commit-decision.spec.ts
+PASS src/games/services/s07-combat-timeout.spec.ts
+PASS src/game-engine/services/s05-boost-timing.spec.ts
+PASS src/games/services/game-initialization-card-effects.spec.ts
+PASS src/games/services/game-initialization-sidekicks.spec.ts
+PASS src/game-engine/abilities/ability-configs.e2e.spec.ts
+PASS src/games/services/s04-start-selection.spec.ts
+PASS src/game-engine/effects/card-effect-executor.service.spec.ts
+PASS src/games/services/s06-registry.spec.ts
+PASS src/game-engine/abilities/ability-configs.integration.spec.ts
+PASS src/games/services/replay-compressor.service.spec.ts
+PASS src/game-engine/effects/effect-text-parser.spec.ts
+Test Suites: 17 passed, 17 total
+Tests:       390 passed, 390 total
+Ran all test suites matching roster-expansion|effect-text-parser|card-effect-executor.service.spec|game-initialization-card-effects|game-initialization-sidekicks|ability-configs.integration|ability-configs.e2e|combat-timeout|replay|commit-decision|s04-pending|s05-boost-timing|s04-start-selection|s06-full-games|s06-registry.

@@ -103,14 +103,19 @@ FText DisplayName(const FS08BoardFighter& Fighter) {
       !(*Hero)->TryGetObjectField(Fighter.bIsHero ? TEXT("hero") : TEXT("sidekick"), Entry)) {
     return FText::FromString(Fallback);
   }
+  const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
   bool bNumbered = false;
   if ((*Entry)->TryGetBoolField(TEXT("numbered"), bNumbered) && bNumbered) {
+    const int32 Number = S08HeroesV2::HarpyNumber(Fighter);
+    FString Singular;
+    if ((*Entry)->TryGetStringField(bRu ? TEXT("ruSingle") : TEXT("enSingle"), Singular) && !Singular.IsEmpty()) {
+      return FText::Format(INVTEXT("{0} {1}"), FText::FromString(Singular), FText::AsNumber(Number));
+    }
     FFormatNamedArguments Args;
-    Args.Add(TEXT("number"), FText::AsNumber(S08HeroesV2::HarpyNumber(Fighter)));
+    Args.Add(TEXT("number"), FText::AsNumber(Number));
     return UmText::Format(EUmTable::Hud, TEXT("hud.plate.harpy_name"), Args);
   }
   FString Name;
-  const bool bRu = UmCardMedia::PreferredLang() != TEXT("en");
   if ((*Entry)->TryGetStringField(bRu ? TEXT("ru") : TEXT("en"), Name) && !Name.IsEmpty()) return FText::FromString(Name);
   return FText::FromString(Fallback);
 }
@@ -137,6 +142,12 @@ FString DisplayNameOf(const FString& ServerName) {
       if ((*Entry)->TryGetStringField(TEXT("en"), En) && En.Equals(ServerName, ESearchCase::IgnoreCase)) {
         FString Name;
         return (*Entry)->TryGetStringField(bRu ? TEXT("ru") : TEXT("en"), Name) && !Name.IsEmpty() ? Name : ServerName;
+      }
+      FString EnSingle, Singular;
+      if ((*Entry)->TryGetStringField(TEXT("enSingle"), EnSingle) &&
+          (*Entry)->TryGetStringField(bRu ? TEXT("ruSingle") : TEXT("enSingle"), Singular) &&
+          (Base.Equals(En, ESearchCase::IgnoreCase) || Base.Equals(EnSingle, ESearchCase::IgnoreCase))) {
+        return Digits.IsEmpty() ? Singular : Singular + TEXT(" ") + Digits;
       }
       bool bNumbered = false;
       // 2026-10-15 playtest: the card banner «Harpy» (no number) - the sidekick group's name («Гарпии»)

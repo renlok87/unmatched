@@ -894,7 +894,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
    * никогда не двигают seq).
    *
    * Разрешение бойца (fighterName) по target:
-   *  - 'attacker' — имя бойца из ctx.attackerFighterId (валидно лишь при наличии
+   *  - 'attacker' — конкретный боец из ctx.attackerFighterId (валидно лишь при наличии
    *                 after-combat ctx). Без ctx/бойца → no-op (тот же state).
    *  - 'own-hero' — имя HERO-бойца игрока. Без героя → no-op.
    *  - 'any-own'  — fighterName опускается (игрок выберет любого своего бойца).
@@ -906,6 +906,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
     ctx?: AfterCombatContext,
   ): GameState {
     let fighterName: string | undefined;
+    let fighterIds: string[] | undefined;
 
     switch (effect.target) {
       case 'attacker': {
@@ -914,6 +915,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
         const attacker = state.fighters.find((f) => f.id === ctx.attackerFighterId);
         if (!attacker) return state;
         fighterName = attacker.name;
+        fighterIds = [attacker.id];
         break;
       }
       case 'own-hero': {
@@ -942,6 +944,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
       value: effect.maxSpaces,
       optional: true,
       ...(fighterName !== undefined ? { fighterName } : {}),
+      ...(fighterIds !== undefined ? { fighterIds } : {}),
       targetsOpponent: false,
       text: `${this.abilityName} — move`,
     };

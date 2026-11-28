@@ -12,6 +12,12 @@ validate_clip.py (контракт v2) не проверяет скольжен�
   foot_slide      макс. сдвиг вершин подошвы (вес foot.X ≥ 0,95) от кадра 0 в кадрах, где IK стопы этой стороны = 1
                   (ik_feet.weight[_L|_R] спеки), ≤ 0,5 % H (FAIL). 0 вершин подошвы (фигура без стоп — ствол Leshen,
                   F113) — WARN с measured=false и причиной, а не PASS: скольжение не измерено;
+  support_slide   если в клипе задан contact.supports, вместо foot_slide проверяются указанные опоры.
+                  Ключ — имя кости, pin_frames — непустой список включительных интервалов от 0 до N.
+                  minimum_weight по умолчанию 0,95. Опциональный floor_band_of_height ограничивает выбор
+                  по высоте от самой низкой выбранной вершины в bind-позе. Опоры должны существовать,
+                  иметь непустые непересекающиеся области и сохранять положение относительно кадра 0.
+                  tolerance_of_height может задать более строгий порог в пределах 0,5 % H.
   weapon_body     BVH-пересечение треугольников оружия с телом; треугольники хвата (кость — кисть и
                   предплечье руки оружия) исключены. rest-контакт миниатюры (кадр 0) не считается: FAIL — пересечение
                   с областью тела (доминирующая кость), которой в rest не было, или рост в rest-области > 3× + 20 пар;
@@ -207,6 +213,54 @@ def foot_slide_verdict(vals, foot_vertices, side, tol):
             "pinned_frames": len(vals), "tol": tol, "foot_vertices": foot_vertices}
 
 
+def support_patches(definitions, bones, weights, rest, height, last_frame):
+    if not isinstance(definitions, dict) or not definitions:
+        raise ValueError("contact.supports must name at least one support bone")
+    if height <= 0:
+        raise ValueError("contact.supports requires a body with nonzero height")
+
+    patches = {}
+    assigned = set()
+    allowed = {"pin_frames", "minimum_weight", "floor_band_of_height", "tolerance_of_height"}
+    for bone, rule in definitions.items():
+        label = f"contact.supports.{bone}"
+        if bone not in bones:
+            raise ValueError(f"{label}: missing bone")
+        if not isinstance(rule, dict) or rule.keys() - allowed:
+            raise ValueError(f"{label}: invalid support settings")
+        ranges = rule.get("pin_frames")
+        if not isinstance(ranges, list) or not ranges:
+            raise ValueError(f"{label}: pin_frames must contain at least one frame range")
+        frames = set()
+        for interval in ranges:
+            if (not isinstance(interval, list) or len(interval) != 2 or
+                    any(type(frame) is not int for frame in interval) or
+                    not 0 <= interval[0] <= interval[1] <= last_frame):
+                raise ValueError(f"{label}: pin_frames must lie between 0 and {last_frame}")
+            frames.update(range(interval[0], interval[1] + 1))
+
+        minimum = rule.get("minimum_weight", HARD_W)
+        if type(minimum) not in (int, float) or not 0 < minimum <= 1:
+            raise ValueError(f"{label}: minimum_weight must be greater than 0 and at most 1")
+        tolerance = rule.get("tolerance_of_height", FOOT_SLIDE_MAX)
+        if type(tolerance) not in (int, float) or not 0 < tolerance <= FOOT_SLIDE_MAX:
+            raise ValueError(f"{label}: tolerance_of_height must be greater than 0 and at most {FOOT_SLIDE_MAX}")
+        indices = [i for i, vertex in enumerate(weights) if vertex.get(bone, 0.0) >= minimum]
+        if not indices:
+            raise ValueError(f"{label}: no vertices meet minimum_weight")
+        if "floor_band_of_height" in rule:
+            band = rule["floor_band_of_height"]
+            if type(band) not in (int, float) or not 0 <= band <= 1:
+                raise ValueError(f"{label}: floor_band_of_height must lie between 0 and 1")
+            ceiling = min(rest[i].z for i in indices) + band * height
+            indices = [i for i in indices if rest[i].z <= ceiling]
+        if assigned.intersection(indices):
+            raise ValueError(f"{label}: support vertices overlap another support")
+        assigned.update(indices)
+        patches[bone] = {"vertices": indices, "frames": frames, "tolerance": tolerance}
+    return patches
+
+
 def weapon_tip_verdict(rows, tip_frames, tol, smoke=False):
     """Вердикт weapon_tip: (статус, поля проверки). rows — строки кадров с "f" и "weapon_tip" ({r_of_base,
     dz_of_height, …} или None). Нарушение — острие вне круга подставки или |dz| > tol в кадре опоры. Спека дыма
@@ -262,6 +316,7 @@ def main():
     src = argv[0]
     opts = dict(a[2:].split("=", 1) for a in argv[1:] if a.startswith("--") and "=" in a)
     spec = json.loads(Path(opts["spec"]).read_text(encoding="utf-8"))
+    hero = spec["hero"]
     clip_name = opts["clip"]
     clip = spec["clips"][clip_name]
     N = int(clip["frames"])
@@ -313,6 +368,13 @@ def main():
     # утечка веса: вершины с весом на кости руки, лежащие в rest дальше BLEED_R роста от отрезка этой кости
     rz = [p.z for p in rest_co]
     h_rest = max(rz) - min(rz)
+    clip_contact = clip.get("contact") or {}
+    supports = {}
+    if "supports" in clip_contact:
+        actual_range = tuple(act.frame_range)
+        if actual_range != (f0, f0 + N):
+            raise ValueError(f"contact.supports: expected {N + 1} frames, got action range {actual_range}")
+        supports = support_patches(clip_contact["supports"], arm.data.bones, vw, rest_co, h_rest, N)
     bleed = {}
     for bn in ARM["L"] + ARM["R"]:
         bb = arm.data.bones.get(bn)
@@ -350,7 +412,9 @@ def main():
     trunk_i = {sd: [i for i in core_i + legs_i if i not in near[sd]] for sd in ("L", "R")}
     # подошва: вершины, скиненные на стопу почти целиком (вес foot >= 0,95); вершины смешанного веса у щиколотки
     # законно следуют за голенью и в скольжение не входят
-    foot_v = {s: [i for i, w in enumerate(vw) if w.get("foot." + s, 0.0) >= HARD_W] for s in ("L", "R")}
+    foot_v = {} if supports else {
+        s: [i for i, w in enumerate(vw) if w.get("foot." + s, 0.0) >= HARD_W] for s in ("L", "R")
+    }
     # подол (одежда до подставки): вершины тела с доминирующей костью hips/leg_upper/leg_lower. Жёстко скиненный
     # подол при сгибе колен уходит вниз вместе с голенью/тазом (симуляции ткани нет), поэтому он проверяется
     # отдельно: WARN до HEM_MAX роста, FAIL сверх; стопы, оружие, руки, корпус — FAIL сверх rest + BASE_TOL
@@ -387,7 +451,8 @@ def main():
             return sorted({f for a, b in rng for f in range(int(a), int(b) + 1) if 0 <= f <= N})
         return [f for f in range(N + 1) if ik.get("enabled", True)
                 and cc.weight_curve(ik.get("weight_" + s, ik.get("weight")), f) >= 0.999]
-    pinned = {s: pin_frames(s) for s in ("L", "R")}
+    pinned = {} if supports else {s: pin_frames(s) for s in ("L", "R")}
+    support_samples = {bone: [] for bone in supports}
     dg = bpy.context.evaluated_depsgraph_get()
     rows = []
     rest_touch = {}
@@ -404,12 +469,22 @@ def main():
         if f == 0:
             zs = [p.z for p in figure]
             height = max(zs) - min(zs)
+            if supports and height <= 0:
+                raise ValueError("contact.supports requires a reference pose with nonzero height")
             first = {"body": co, "weapon": wco}
-        # стопы
+        # Опоры из спеки или прежняя проверка двух стоп по IK.
         slide = {}
-        for s in ("L", "R"):
-            if foot_v[s]:
-                slide[s] = max((co[i] - first["body"][i]).length for i in foot_v[s]) / height
+        support_slide = {}
+        if supports:
+            for bone, patch in supports.items():
+                if f in patch["frames"]:
+                    drift = max((co[i] - first["body"][i]).length for i in patch["vertices"]) / height
+                    support_samples[bone].append((f, drift))
+                    support_slide[bone] = r(drift)
+        else:
+            for s in ("L", "R"):
+                if foot_v[s]:
+                    slide[s] = max((co[i] - first["body"][i]).length for i in foot_v[s]) / height
         # разрыв скина: удлинение рёбер тела против rest (кадр 0)
         arr = np.array([tuple(p) for p in co])
         ln = np.linalg.norm(arr[edges[:, 0]] - arr[edges[:, 1]], axis=1)
@@ -541,6 +616,8 @@ def main():
                "below_ground": r(outside_low / height)}
         if extra:
             row["weapon_parts_bones"] = wp_bones  # только при weapon.extra_parts: строки без них — прежние
+        if supports:
+            row["support_slide"] = support_slide
         rows.append(row)
         if f in (0, 1, N - 1, N):
             seam_pts[f] = figure[::5]
@@ -553,10 +630,19 @@ def main():
         if status == "fail":
             fails.append(name)
 
-    for s in ("L", "R"):
-        vals = [(row["f"], row["foot_slide"].get(s, 0.0)) for row in rows if row["f"] in pinned[s]]
-        v = foot_slide_verdict(vals, len(foot_v[s]), s, FOOT_SLIDE_MAX)
-        check("foot_slide_" + s, v.pop("status"), **v)
+    if supports:
+        for bone, patch in supports.items():
+            samples = support_samples[bone]
+            frame, drift = max(samples, key=lambda sample: sample[1])
+            tolerance = patch["tolerance"]
+            check("support_slide_" + bone, "pass" if drift <= tolerance else "fail", bone=bone,
+                  frame=frame, max_of_height=drift, pinned_frames=len(samples), tol=tolerance,
+                  support_vertices=len(patch["vertices"]))
+    else:
+        for s in ("L", "R"):
+            vals = [(row["f"], row["foot_slide"].get(s, 0.0)) for row in rows if row["f"] in pinned[s]]
+            v = foot_slide_verdict(vals, len(foot_v[s]), s, FOOT_SLIDE_MAX)
+            check("foot_slide_" + s, v.pop("status"), **v)
     if weapon or extra:
         # rest-контакт миниатюры (посох Merlin касается мантии и стопы) не считается: FAIL — пересечение с областью
         # тела (доминирующая кость), которой в rest не было, или рост пересечений в rest-области > 25 % + 10 пар;
@@ -581,6 +667,9 @@ def main():
     else:
         check("weapon_body", "info", note="у героя нет меша оружия")
     for s in ("L", "R"):
+        if supports and arm.data.bones.get(ARM[s][0]) is None:
+            check("limb_body_" + s, "info", measured=False, note="нет цепи руки для этой проверки")
+            continue
         # как weapon_body: rest-контакт (стык плеча/крыла с корпусом, рукава у мантии) не считается; новая область
         # тела или рост > 3× + 20 пар — нарушение (FAIL для крыльев-рук, WARN для остальных), рост > 25 % + 10 — WARN
         base_r = {g: max(n, rest_touch.get(s, {}).get(g, 0)) for g, n in
@@ -661,7 +750,7 @@ def main():
               position_of_height=r(pos), velocity_of_height=r(vel), tol=SEAM_MAX)
     else:
         check("loop_seam", "info", note="не петля (%s)" % role)
-    report = {"schema": SCHEMA, "clip": rel(src), "clip_name": clip_name, "hero": spec["hero"],
+    report = {"schema": SCHEMA, "clip": rel(src), "clip_name": clip_name, "hero": hero,
               "spec": rel(opts["spec"]), "base": spec["target"]["base_fbx"], "height_m": r(height, 5),
               "frames": N + 1, "role": role, "tool": "tools/tripo-pipeline/anim/clip_contact_check.py",
               "base_top": {"top_cm": r(base_top * 100, 3), "max_vertex_cm": r(top_info["max_vertex"] * 100, 3),

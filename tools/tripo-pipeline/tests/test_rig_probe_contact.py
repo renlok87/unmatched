@@ -19,6 +19,7 @@ import random
 import re
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 ANIM = Path(__file__).resolve().parents[1] / "anim"
 PROBE = ANIM / "rig_deform_probe.py"
@@ -189,7 +190,7 @@ class ClipContactTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.c = load_parts(CONTACT, {"extra_part_specs", "island_labels", "part_polys", "foot_slide_verdict",
-                                     "weapon_verdict"})
+                                     "support_patches", "weapon_verdict"})
 
     def test_extra_parts_spec(self):
         f = self.c["extra_part_specs"]
@@ -228,6 +229,37 @@ class ClipContactTests(unittest.TestCase):
         self.assertEqual(self.c["foot_slide_verdict"]([], 120, "R", 0.005),
                          {"status": "pass", "max_of_height": 0.0, "frame": None, "pinned_frames": 0, "tol": 0.005,
                           "foot_vertices": 120})
+
+    def test_named_support_uses_only_weighted_vertices_near_the_floor(self):
+        patches = self.c["support_patches"]
+        fore = "fore_paw.L"
+        hind = "hind_paw.R"
+        weights = [{fore: 1}, {fore: 1}, {fore: 0.9}, {hind: 1}]
+        rest = [SimpleNamespace(z=z) for z in (1, 1.3, 1, 1)]
+        rules = {fore: {"pin_frames": [[0, 1], [4, 4]], "floor_band_of_height": 0.02},
+                 hind: {"pin_frames": [[0, 4]], "tolerance_of_height": 0.001}}
+        result = patches(rules, {fore, hind}, weights, rest, 10, 4)
+        self.assertEqual(result[fore], {"vertices": [0], "frames": {0, 1, 4}, "tolerance": 0.005})
+        self.assertEqual(result[hind], {"vertices": [3], "frames": set(range(5)), "tolerance": 0.001})
+
+    def test_named_support_cannot_pass_with_an_unmeasured_or_ambiguous_patch(self):
+        patches = self.c["support_patches"]
+        bones = {"fore", "hind", "empty"}
+        weights = [{"fore": 0.5, "hind": 0.5}]
+        rest = [SimpleNamespace(z=0)]
+        valid = {"pin_frames": [[0, 2]], "minimum_weight": 0.5}
+        for definitions, message in (
+            ({}, "at least one"),
+            ({"missing": valid}, "missing bone"),
+            ({"empty": valid}, "no vertices"),
+            ({"fore": valid, "hind": valid}, "overlap"),
+            ({"fore": {**valid, "pin_frames": []}}, "at least one frame range"),
+            ({"fore": {**valid, "pin_frames": [[0, 3]]}}, "lie between 0 and 2"),
+            ({"fore": {**valid, "tolerance_of_height": 0.006}}, "at most 0.005"),
+        ):
+            with self.subTest(definitions=definitions):
+                with self.assertRaisesRegex(ValueError, message):
+                    patches(definitions, bones, weights, rest, 10, 2)
 
     def test_weapon_verdict_without_parts_equals_the_old_rule(self):
         def legacy(rows):  # the inline rule of the old main()

@@ -34,6 +34,12 @@ abilities.registerExtended(new GenericHeroAbilityHandler(
   ABILITY_CONFIGS.find(config => config.heroId === 'achilles')!,
   { deck: decks, zone: adjacency },
 ));
+for (const heroId of ['robin-hood', 'bloody-mary']) {
+  abilities.registerExtended(new GenericHeroAbilityHandler(
+    ABILITY_CONFIGS.find(config => config.heroId === heroId)!,
+    { deck: decks, zone: adjacency },
+  ));
+}
 const values = new ValueModifierService();
 const effects = new CardEffectExecutorService(values, metrics, adjacency, decks, abilities);
 const rules = new GameRulesValidator(adjacency);
@@ -164,6 +170,175 @@ async function resolve(state: GameState): Promise<GameState> {
   expect(result.success).toBe(true);
   return result.gameState!;
 }
+
+describe('Robin Hood and Bloody Mary', () => {
+  async function scheme(state: GameState, cardId: string): Promise<GameState> {
+    const action = await executor.executePlayScheme({ gameId: 'roster', cardId }, ctx(state, 'a'));
+    expect(action.success).toBe(true);
+    return action.gameState!;
+  }
+
+  it('counts two spent schemes before Speak Three Times even when one refunded an action', async () => {
+    const bonus = card('bonus', 'Bonus', { cardType: CardType.SCHEME }, { fullText: 'Gain 1 action.' });
+    const quiet = card('quiet', 'Quiet', { cardType: CardType.SCHEME });
+    const speak = card('speak', 'Speak Three Times', { attackValue: 3 }, {
+      during: "If this is your third action this turn, this card's value is 7 instead.",
+    });
+    const base = game('bloody-mary', 'medusa', [bonus, quiet, speak]);
+    const first = await scheme({ ...base, metadata: { ...base.metadata, actionsRemaining: 2 } }, 'bonus');
+    expect(first.metadata).toMatchObject({ actionsRemaining: 2, actionsTakenThisTurn: 1 });
+    const second = await scheme(first, 'quiet');
+    const saved = deserializeGameState(serializeGameState(second));
+    expect(saved.metadata).toMatchObject({ actionsRemaining: 1, actionsTakenThisTurn: 2 });
+    const end = await resolve(await attack(saved, 'speak'));
+    expect(end.metadata.lastCombat).toMatchObject({ finalAttack: 7, defenderDamage: 7 });
+    expect(end.metadata.actionsTakenThisTurn).toBeUndefined();
+  });
+
+  it('opens Bloody Reprise at the printed defense value with a new defense window', async () => {
+    const requiem = card('requiem', 'Bloody Requiem', {}, {
+      after: "BLOODY REPRISE: 0 ATK | If your opponent played a card against BLOODY REQUIEM, this attack's value is that card's printed value.",
+    });
+    const guard = card('guard', 'Guard', { cardType: CardType.DEFENSE, defenseValue: 4 }, {
+      during: "The value of this card is 1 instead.",
+    });
+    const base = game('bloody-mary', 'medusa', [requiem], [guard]);
+    const second = await resolve(await defend(await attack(base, 'requiem'), 'guard'));
+    expect(second.metadata.lastCombat).toMatchObject({ finalAttack: 3, finalDefense: 1 });
+    expect(second.metadata.combatInfo).toMatchObject({ bonusAttackName: 'Bloody Reprise', attackValue: 4 });
+    expect(second.metadata.combatInfo?.defenderCardId).toBeUndefined();
+    const end = await resolve(second);
+    expect(end.metadata.lastCombat).toMatchObject({ finalAttack: 4, defenderDamage: 4 });
+    expect(end.discardPiles.a.map(c => c.id)).toEqual(['requiem']);
+  });
+
+  it('uses the final values after the Broken Glass choice to trigger its aftermath', async () => {
+    const glass = card('glass', 'Broken Glass', { cardType: CardType.VERSATILE, attackValue: 4 }, {
+      during: 'You may increase or decrease the value of this card by 1.',
+      after: "If the value of this card matches your opponent's card, draw 1 card and the opposing fighter takes 2 damage.",
+    });
+    const guard = card('guard', 'Guard', { cardType: CardType.DEFENSE, defenseValue: 3 });
+    const draw = card('draw', 'Drawn card', {});
+    const base = game('bloody-mary', 'medusa', [glass], [guard]);
+    const waiting = await resolve(await defend(await attack({
+      ...base, decks: { ...base.decks, a: { cards: [draw], drawPile: [draw] } },
+    }, 'glass'), 'guard'));
+    const pick = waiting.metadata.pendingEffects![0];
+    expect(pick).toMatchObject({ playerId: 'a', type: 'CHOOSE_ONE', optional: true });
+    const result = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: pick.id, optionIndex: 1,
+    }, ctx(waiting, 'a'));
+    expect(result.success).toBe(true);
+    expect(result.gameState!.metadata.lastCombat).toMatchObject({ finalAttack: 3, finalDefense: 3, defenderDamage: 0 });
+    expect(result.gameState!.fighters[1].health).toBe(10);
+    expect(result.gameState!.handZones.a.cards.map(c => c.id)).toEqual(['draw']);
+  });
+
+  it('takes the attack card’s printed value for Mirror Image before combat modifiers', async () => {
+    const mirror = card('mirror', 'Mirror Image', { cardType: CardType.DEFENSE, defenseValue: 0 }, {
+      during: "The value of this card is equal to the printed value of your opponent's card.",
+    });
+    const strike = card('strike', 'Strike', { attackValue: 4 }, {
+      during: "The value of this card is 1 instead.",
+    });
+    const end = await resolve(await defend(await attack(game('medusa', 'bloody-mary', [strike], [mirror]),
+      'strike'), 'mirror'));
+    expect(end.metadata.lastCombat).toMatchObject({ finalAttack: 1, finalDefense: 4, defenderDamage: 0 });
+  });
+
+  it('gives Highway Robbery to an Outlaw and ignores a committed defense value', async () => {
+    const robbery = card('robbery', 'Highway Robbery', { bannerName: 'Outlaw', attackValue: 2 }, {
+      immediately: "Cancel all effects on your opponent's card and ignore its defense value.",
+    });
+    const guard = card('guard', 'Guard', { cardType: CardType.DEFENSE, defenseValue: 4 }, {
+      after: 'Draw 1 card.',
+    });
+    const base = game('robin-hood', 'medusa', [robbery], [guard]);
+    const state: GameState = {
+      ...base,
+      fighters: [
+        { ...base.fighters[0], position: { x: 1, y: 1 } },
+        base.fighters[1],
+        { ...base.fighters[0], id: 'outlaw', type: FighterType.MINION, name: 'Outlaws', health: 1, maxHealth: 1 },
+      ],
+      boardState: { ...base.boardState, height: 2, cells: [...base.boardState.cells, [
+        { x: 0, y: 1, type: 'normal' },
+        { x: 1, y: 1, type: 'normal' },
+      ]] },
+    };
+    const dto = { gameId: 'roster', attackerId: 'a-hero', targetId: 'b-hero', cardId: robbery.id };
+    expect((await executor.executeAttack(dto, ctx(state, 'a'))).success).toBe(false);
+    const open = await executor.executeAttack({ ...dto, attackerId: 'outlaw' }, ctx(state, 'a'));
+    expect(open.success).toBe(true);
+    const pending = await resolve(await defend(open.gameState!, guard.id));
+    const choice = pending.metadata.pendingEffects![0];
+    expect(choice).toMatchObject({ type: 'MOVE', playerId: 'a', optional: true, fighterIds: ['outlaw'] });
+    const end = await executor.executeDeclinePendingEffect({ gameId: 'roster', effectId: choice.id }, ctx(pending, 'a'));
+    expect(end.gameState!.metadata.lastCombat).toMatchObject({ finalAttack: 2, finalDefense: 0, defenderDamage: 2,
+      defenderCardCancelled: true });
+  });
+
+  it('draws for Snark when its actual combat fighter is adjacent', async () => {
+    const snark = card('snark', 'Snark', { cardType: CardType.VERSATILE }, {
+      after: 'If your fighter is adjacent to the opposing fighter, draw 1 card.',
+    });
+    const guard = card('guard', 'Guard', { cardType: CardType.DEFENSE, defenseValue: 3 });
+    const drawn = card('drawn', 'Deck top', {});
+    const base = game('robin-hood', 'medusa', [snark], [guard]);
+    const state = { ...base, decks: { ...base.decks, a: { cards: [], drawPile: [drawn] } } };
+    const end = await resolve(await defend(await attack(state, snark.id), guard.id));
+    expect(end.handZones.a.cards.map(candidate => candidate.id)).toEqual([drawn.id]);
+  });
+
+  it.each([true, false])('lets the opposing player discard exactly the selected card (%s)', async (discard) => {
+    const stolen = card('stolen', 'Stolen Memories', { cardType: CardType.SCHEME }, {
+      fullText: "Look at an opponent's hand and choose a card. Your opponent may discard it. If they don't, their hero takes damage equal to its BOOST value.",
+    });
+    const keep = card('keep', 'Other card', { boostValue: 2 });
+    const chosen = card('chosen', 'Chosen card', { boostValue: 3 });
+    const waiting = await scheme(game('bloody-mary', 'medusa', [stolen], [keep, chosen]), 'stolen');
+    const pick = waiting.metadata.pendingEffects![0];
+    const result = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: pick.id, cardIds: ['chosen'],
+    }, ctx(waiting, 'a'));
+    expect(result.success).toBe(true);
+    const saved = deserializeGameState(serializeGameState(result.gameState!));
+    const reply = saved.metadata.pendingEffects![0];
+    expect(reply).toMatchObject({ playerId: 'b', optional: true, revealedCards: [{ id: 'chosen' }] });
+    const bad = await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: reply.id, cardIds: ['keep'],
+    }, ctx(saved, 'b'));
+    expect(bad.success).toBe(false);
+    const end = discard ? await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: reply.id, cardIds: ['chosen'],
+    }, ctx(saved, 'b')) : await executor.executeDeclinePendingEffect({
+      gameId: 'roster', effectId: reply.id,
+    }, ctx(saved, 'b'));
+    expect(end.success).toBe(true);
+    expect(end.gameState!.fighters[1].health).toBe(discard ? 12 : 9);
+    expect(end.gameState!.discardPiles.b.map(c => c.id)).toEqual(discard ? ['chosen'] : []);
+    expect(end.gameState!.currentTurnPlayerId).toBe('b');
+  });
+
+  it.each([true, false])('draws the extra Steal From the Rich card only if the opponent declines (%s)', async (discard) => {
+    const steal = card('steal', 'Steal From the Rich', { cardType: CardType.SCHEME }, {
+      fullText: 'Draw 1 card, then choose an opponent. They may choose to discard 1 card. If they do not, draw 1 more card.',
+    });
+    const base = game('robin-hood', 'medusa', [steal], [card('guard', 'Guard', {})]);
+    const known = [card('one', 'One', {}), card('two', 'Two', {})];
+    const waiting = await scheme({ ...base, decks: { ...base.decks, a: { cards: known, drawPile: known } } }, 'steal');
+    const pending = waiting.metadata.pendingEffects![0];
+    expect(pending).toMatchObject({ playerId: 'b', type: 'DISCARD_CARDS', optional: true });
+    const end = discard ? await executor.executeResolvePendingEffect({
+      gameId: 'roster', effectId: pending.id, cardIds: ['guard'],
+    }, ctx(waiting, 'b')) : await executor.executeDeclinePendingEffect({
+      gameId: 'roster', effectId: pending.id,
+    }, ctx(waiting, 'b'));
+    expect(end.success).toBe(true);
+    expect(end.gameState!.handZones.a.cards.map(c => c.id)).toEqual(discard ? ['one'] : ['one', 'two']);
+    expect(end.gameState!.handZones.b.cards.map(c => c.id)).toEqual(discard ? [] : ['guard']);
+  });
+});
 
 describe('expansion roster combat rules', () => {
   const testForWeakness = () =>

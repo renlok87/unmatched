@@ -188,7 +188,7 @@ public:
    *  fills a spent slot with the icon of its type). Returns the 'MS-TRACK ...' trace line when anything visible
    *  changed ('' otherwise). */
   FString OnApplied(int32 Seq, const FString& TurnPlayerId, int32 TurnCount, int32 ActionsRemaining,
-                    const FString& ViewerId, double NowMs, FName SpentAs = NAME_None);
+                    const FString& ViewerId, double NowMs, FName SpentAs = NAME_None, int32 ActionsSpent = -1);
   /** The type of spent slot Index of the active turn ('attack' / 'maneuver' / 'scheme'; NAME_None unknown). */
   FName SpentType(int32 Index) const { return SpentTypes.IsValidIndex(Index) ? SpentTypes[Index] : NAME_None; }
   FSlots Own() const { return bOwnTurn ? TurnSlots : FSlots(); }

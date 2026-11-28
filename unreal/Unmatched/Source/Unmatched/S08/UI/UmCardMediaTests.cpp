@@ -21,6 +21,9 @@
 #include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Paths.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
 #if WITH_EDITOR
 #include "TextureCompiler.h"
 #endif
@@ -74,9 +77,16 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
              E.Pad.X == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.X))) && E.Pad.Y == int32(FMath::RoundUpToPowerOfTwo(uint32(E.Src.Y))));
     TestEqual(E.Key + TEXT(": sha256 hex"), E.Sha256.Len(), 64);
   }
-  TestEqual(TEXT("232 card entries"), Cards, 232);
-  TestEqual(TEXT("9 backs"), Backs, 9);
-  TestEqual(TEXT("17 portraits"), Portraits, 17);
+  TSharedPtr<FJsonObject> Manifest;
+  const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Text);
+  const TSharedPtr<FJsonObject>* DeclaredCounts = nullptr;
+  if (TestTrue(TEXT("registry declares the counts of all media kinds"),
+               FJsonSerializer::Deserialize(Reader, Manifest) && Manifest.IsValid() &&
+                   Manifest->TryGetObjectField(TEXT("counts"), DeclaredCounts))) {
+    TestEqual(TEXT("declared card count"), Cards, (*DeclaredCounts)->GetIntegerField(TEXT("card")));
+    TestEqual(TEXT("declared back count"), Backs, (*DeclaredCounts)->GetIntegerField(TEXT("back")));
+    TestEqual(TEXT("declared portrait count"), Portraits, (*DeclaredCounts)->GetIntegerField(TEXT("portrait")));
+  }
   TestNotNull(TEXT("portrait:t-rex (VC C4, ВР-VC-20)"), UmCardMedia::FindPortrait(TEXT("t-rex"), FString()));
 
   UmCardMedia::ResetForTest();
@@ -115,6 +125,9 @@ bool FUmCardMediaRegistryTest::RunTest(const FString&) {
   TestNull(TEXT("unknown key -> none (INT-018 fallback)"), UmCardMedia::FindCard(TEXT("medusa"), TEXT("nope"), TEXT("ru")));
   TestNotNull(TEXT("Watson portrait"), UmCardMedia::FindPortrait(TEXT("sherlock-holmes"), TEXT("dr-watson")));
   TestNotNull(TEXT("Porter portrait"), UmCardMedia::FindPortrait(TEXT("sinbad"), TEXT("the-porter")));
+  TestNotNull(TEXT("Outlaws portrait"), UmCardMedia::FindPortrait(TEXT("robin-hood"), TEXT("outlaws")));
+  TestNotNull(TEXT("Robin Hood deck back"), UmCardMedia::FindBack(TEXT("robin-hood")));
+  TestNotNull(TEXT("Bloody Mary deck back"), UmCardMedia::FindBack(TEXT("bloody-mary")));
   const FUmCardMediaEntry* AliEnglish = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("ali-shuffle"), TEXT("ru"));
   const FUmCardMediaEntry* AliRussian = UmCardMedia::FindCard(TEXT("muhammad-ali"), TEXT("jab"), TEXT("ru"));
   if (TestNotNull(TEXT("Ali Shuffle uses the EN scan"), AliEnglish)) TestEqual(TEXT("fallback lang"), AliEnglish->Lang, FString(TEXT("en")));

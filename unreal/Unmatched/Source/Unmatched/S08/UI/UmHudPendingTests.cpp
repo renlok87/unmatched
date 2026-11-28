@@ -571,6 +571,22 @@ bool FUmPendingFormsTest::RunTest(const FString&) {
   Long.Title = TEXT("An Extraordinarily Long Card Name That Never Fits One Row Of The Compact Plate At All");
   const FUmPendingPlan LongPlan = UmHudPending::Plan(Long, Frame(Canvases[0]), TMap<FName, FString>(), &Measure);
   TestTrue(TEXT("long name: more rows, a taller plate"), LongPlan.TitleRows > 1 && LongPlan.Panel.GetSize().Y > 60.0);
+  FS09CommandUi Revive = Ui;
+  Revive.PendingChoice.Type = TEXT("PLACE");
+  Revive.PendingChoice.bRestoreFullHealth = true;
+  UmHudPending::FUmPendingInput ReviveIn = In;
+  ReviveIn.Ui = &Revive;
+  ReviveIn.ReviveLabels = {TEXT("Outlaw 3"), TEXT("Outlaw 4")};
+  const FUmPendingModel Picker = UmHudPending::Gather(ReviveIn);
+  TestTrue(TEXT("revival lists both fighters before asking for a board cell"),
+           Picker.View == EUmPendingView::Modal && Picker.Body == EUmPendingBody::Options &&
+               Picker.Options == ReviveIn.ReviveLabels && !Picker.bConfirm);
+  Revive.PendingFighterId = TEXT("f-0-sk3");
+  const FUmPendingModel Destination = UmHudPending::Gather(ReviveIn);
+  TestTrue(TEXT("a picked Outlaw exposes the board step and a way back"),
+           Destination.View == EUmPendingView::Compact && Destination.bConfirm && Destination.bBack);
+  ReviveIn.ReviveLabels.SetNum(1);
+  TestFalse(TEXT("one candidate does not expose a redundant selection step"), UmHudPending::Gather(ReviveIn).bBack);
   // ---- the hand-limit discard: «Сбросьте {n}: выбрано {h}/{n}», no cancel ----
   FS09CommandUi Limit;
   Limit.Mode = ES09CommandMode::DiscardDraft;

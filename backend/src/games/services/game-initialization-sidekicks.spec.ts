@@ -17,6 +17,12 @@ describe('GameInitializationService.parseSidekicks', () => {
     expect(parse(raw, { hasSidekick: false, sidekickCount: 1 })).toEqual([]);
   });
 
+  it('ignores a named stale sidekick on a solo hero (Bloody Mary)', () => {
+    const raw = [{ name: 'Patroclus', health: '6', movement: 2, attackType: 'melee' }];
+    expect(parse(raw, { hasSidekick: false, sidekickCount: 1 })).toEqual([]);
+    expect(parse(raw, {}).map((fighter: { name: string }) => fighter.name)).toEqual(['Patroclus']);
+  });
+
   it('настоящий помощник остаётся (Medusa: Harpy x3)', () => {
     const raw = [{ name: 'Harpy', health: 1, movement: 3, count: 3, attackType: 'melee' }];
     expect(parse(raw, { hasSidekick: true }).map((s: any) => s.name)).toEqual(['Harpy 1', 'Harpy 2', 'Harpy 3']);

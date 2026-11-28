@@ -289,6 +289,9 @@ export class GameInitializationService {
         lastActionBy: 'system',
         version: 1,
         actionsRemaining: ACTIONS_PER_TURN,
+        ...(fighters.some(fighter => fighter.heroSlug === 'bloody-mary') && {
+          turnStartPositions: Object.fromEntries(fighters.map(fighter => [fighter.id, fighter.position])),
+        }),
         // GD-016: явный первый игрок матча — seatOrder 0, виден клиентам
         firstPlayerId: players[0].userId,
         rng,
@@ -730,18 +733,12 @@ export class GameInitializationService {
     raw: unknown,
     properties?: unknown,
   ): { name?: string; health?: number; movement?: number; attackType: AttackType }[] {
-    if (!raw) return [];
+    // An explicit solo roster overrides stale scraped entries, including named fighters from other decks.
+    if (!raw || (properties as { hasSidekick?: unknown } | null)?.hasSidekick === false) return [];
     const value = typeof raw === 'string' ? this.tryParse(raw) : raw;
     if (!Array.isArray(value)) return [];
-    // Скрейп заполнил героям без помощника заглушку {name: "Unknown", health: 1}
-    // (T. Rex, Deadpool, Bruce Lee…); с properties.hasSidekick === false такая
-    // запись — не боец, иначе на поле появляется лишняя фигура «Unknown».
-    const noSidekick = (properties as { hasSidekick?: unknown } | null)?.hasSidekick === false;
-    const entries = noSidekick
-      ? value.filter((sk: any) => sk?.name && String(sk.name).trim().toLowerCase() !== 'unknown')
-      : value;
     // Разворачиваем записи с count/quantity в отдельных бойцов
-    return entries.flatMap((sk: any) => {
+    return value.flatMap((sk: any) => {
       const count = Math.min(4, Math.max(1, Number(sk?.count ?? sk?.quantity ?? 1) || 1));
       return Array.from({ length: count }, (_, i) => ({
         name: count > 1 && sk?.name ? `${sk.name} ${i + 1}` : sk?.name,
