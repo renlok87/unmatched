@@ -1,0 +1,102 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Chupacabra-Idle",
+  "packetId": "3a717a00b9f640f3c113688364728c004097bb323370a3609f4f9051632b9f96",
+  "reviewProtocol": "Two independent blind reviews of the same packet. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/Idle/B/ref.mp4",
+      "sha256": "4c32b01599aa688305d50cffb49a730acb71f82c30d2e80cde36c6a32f4debdd"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/Idle/A/ref.mp4",
+      "sha256": "1f2709326ea9e51f91978dbeae25ecbf946892d459d17c816e7bc1bb97a608ca"
+    }
+  },
+  "packet": {
+    "packetId": "3a717a00b9f640f3c113688364728c004097bb323370a3609f4f9051632b9f96",
+    "clipId": "Chupacabra-Idle",
+    "variantMapSha256": "6e074d6d52f556435999cd7a00a28512c5640f38b717ddd033f257632bdfc025",
+    "payloadSha256": {
+      "X.mp4": "3a38648424ec684e5c2533ba4ffe222fde906e5ca0c951cb8b288c1c306ff71f",
+      "Y.mp4": "aeb3fdba23d199be736b1fac4f5d3134e7afd523a61ebfc9e9e0a5b0be4c8eec",
+      "figure.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+      "profile.png": "e34ae3f874013353d4f6492a9b3dd0b548cc8fb6db7f299c14cf51501460fb88",
+      "X-frames.jpg": "c4cb25fbddd2dc0e52cdfc4b70dc6e925795afc39cd4a38172a5789bc7b69c30",
+      "Y-frames.jpg": "0ee9f5c91c283dadc346a078e85806b85483dc902064b55ef45da644cf272bed",
+      "brief.md": "f1bbc8d1429a44e5e336e34d9cf70f09d20c588162a5386234e9fed770a815eb",
+      "end.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb"
+    }
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sharedObservation": "Камера и подставка визуально стабильны. Явного отрыва стоп не видно. Оба варианта поздно возвращаются к силуэту исходной позы.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "3a717a00b9f640f3c113688364728c004097bb323370a3609f4f9051632b9f96",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Кадры 24–34, широкая стойка с поднятыми руками и открытым хвостом. Кисть перекрывает грудь. Поза держится до кадра 62, нейтраль близка к исходной с кадра 87.",
+        "Y": "Начиная с кадра 20 вытягивается шея и меняется пасть. На кадрах 24–28 отделяются шипы над головой. Повторный подъём головы на кадрах 46–54. Нейтраль близка к исходной с кадра 84."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          13,
+          22
+        ],
+        "seconds": [
+          0.542,
+          0.917
+        ],
+        "observation": "Начало движения плеча и небольшой наклон головы."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "3a717a00b9f640f3c113688364728c004097bb323370a3609f4f9051632b9f96",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Кадры 20–30, когти меняют силуэт, хвост уходит в сторону. Широкий жест держится на кадрах 32–62. Исходная стойка читается примерно с кадра 86.",
+        "Y": "На кадрах 21–28 видны отделившиеся шипы. Два акцента на кадрах 34–42 и 58–64. Меняются морда и шея, хвост широко выгибается."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          10,
+          14
+        ],
+        "seconds": [
+          0.417,
+          0.583
+        ],
+        "observation": "Малое начало движения груди и плеч."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "isolated_timing_cue_only",
+    "variant": "B",
+    "frames": [
+      13,
+      14
+    ],
+    "seconds": [
+      0.542,
+      0.583
+    ],
+    "cue": "Начало одного слабого дыхательного импульса грудью и плечом.",
+    "rigNotes": "Сохранить исходные когти, челюсть, шипы, хвост, положение корня и обе опоры. После импульса вернуть корпус в каноническую нейтраль.",
+    "fullReferenceEligible": false
+  }
+}
