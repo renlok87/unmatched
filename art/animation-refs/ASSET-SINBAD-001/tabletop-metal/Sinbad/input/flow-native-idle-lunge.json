@@ -1,0 +1,661 @@
+{
+  "schema": "unmatched.tabletop.current-native-stills/1",
+  "status": "pass",
+  "clipScope": "Supplemental stills from source FBXs matched to committed Unreal and cooked asset receipts.",
+  "studioStartEnd": {
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
+    "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326"
+  },
+  "studioReceipt": {
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.json",
+    "sha256": "1dcae612b04e9142be51e317c2c2cd7f623337ebfb6216cdb9993dbf0cf9aed3"
+  },
+  "studioRecipe": {
+    "path": "tools/art/render_tabletop_gemini_input.py",
+    "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+  },
+  "sourceAuthor": {
+    "path": "tools/art/tabletop_metal/author_sinbad_combat.py",
+    "sha256": "5f7a904ef4dd064a7e2b783e4cffa41ba1d62a20294ce2199759d5e48a056575"
+  },
+  "rigFBX": {
+    "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261128-cast-rig-probe/SK_Sinbad_TabletopMetalRigProbe.fbx",
+    "sha256": "4d15abd21efeb26f1b7bbc7e07b9e59bfab5261e2f1cf40ea19f37cee9721a6a"
+  },
+  "rigReceipt": {
+    "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261128-cast-rig-probe/rig-probe.json",
+    "sha256": "054e065f40ef601a58ea1b6f1a9537ab2f3430c4c6136350eb91b861e9381af4"
+  },
+  "rigNativeCopy": {
+    "inputLocator": "C:/tmp/roster-content-20261129/Sinbad/SK_Sinbad_TabletopMetal.fbx",
+    "filename": "SK_Sinbad_TabletopMetal.fbx",
+    "sha256": "4d15abd21efeb26f1b7bbc7e07b9e59bfab5261e2f1cf40ea19f37cee9721a6a"
+  },
+  "authoringReport": {
+    "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261129-combat-motion-source/motion-report.json",
+    "sha256": "3794992784a9fafc0a219022ee02fa4ba416f348e6fedf7fa23b9cdb027beaf6"
+  },
+  "bindGeometry": {
+    "root": "main",
+    "kind": "metal_export",
+    "sourceKey": "Sinbad",
+    "body": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/SK_Sinbad_TabletopMetal.fbx",
+      "sha256": "395fcb73435e5fa78219fc45317a15c8bffd2aa5958c612934c79166095755f4"
+    },
+    "base": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/SM_Sinbad_TabletopMetal_Base.fbx",
+      "sha256": "9fb2ca65c08f3f4ec00e8cb5fb67cade1fcd6f81ba1509707cd2c34cc170c98f"
+    }
+  },
+  "clips": {
+    "Idle": {
+      "motion": {
+        "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261129-combat-motion-source/AM_Sinbad_Idle.fbx",
+        "sha256": "bfb76bf97dca5a3f53c0f90e1593684cf6b67d0ef26ae31059cdb84247fa1acf"
+      },
+      "package": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.uasset",
+        "sha256": "55fd60d3a8b98a90643a40f08ec498265aa81c0d17f7f971a2f71b0d6839cc80"
+      },
+      "trackCount": 17,
+      "fps": 24,
+      "intervals": 56,
+      "keys": 57,
+      "samples": 225,
+      "fbxRange": [
+        1.0,
+        57.0
+      ],
+      "f0VsStockStudioMeshRUU": 1.4805135853354309e-05,
+      "f0VsRigBindUU": 1.63643762342585e-05,
+      "rigBindVsStockStudioMeshUU": 1.6260273582165342e-05,
+      "maxBoneBindMatrixDelta": 8.940696716308594e-08,
+      "supportMaskVertices": {
+        "L": 139,
+        "R": 132
+      },
+      "rigidSabreVertices": 1341,
+      "envelope": {
+        "maxBoardRadiusUU": 33.59997303975978,
+        "pedestalBoardRadiusUU": 30.83316480720785,
+        "maxSabreRadiusUU": 33.59997303975978,
+        "maxMovementUU": 1.2488662469621858,
+        "maxMovementFrame": 16.0,
+        "maxEnvelopeFrame": 0.0,
+        "maxSoleDriftUU": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "maxRootMatrixDrift": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRightGripMatrixDrift": 1.1563301086425781e-05,
+        "maxRigidSabreVsRightHandDriftUU": 1.9418541160602877e-05,
+        "minimumBodyZUU": 5.999996061920887,
+        "neutralSeamUU": 0.0
+      },
+      "frames": {
+        "0": {
+          "frame": 0.0,
+          "bodyBoardRadiusUU": 33.59997303975978,
+          "sabreBoardRadiusUU": 33.59997303975978,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 0.0,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 0.0,
+          "rigidRightHandSabrePointDriftUU": 3.071970632762628e-06,
+          "sabreOuterRestPointDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "headDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "16": {
+          "frame": 16.0,
+          "bodyBoardRadiusUU": 33.417311509776034,
+          "sabreBoardRadiusUU": 33.417311509776034,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 1.2488662469621858,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 4.5299530029296875e-06,
+          "rigidRightHandSabrePointDriftUU": 1.4699950462571033e-05,
+          "sabreOuterRestPointDeltaUU": [
+            0.76477951894638,
+            0.7924556725573915,
+            0.5357397553898906
+          ],
+          "headDeltaUU": [
+            -0.0004093647003173828,
+            0.0156375914812088,
+            0.0
+          ]
+        },
+        "37": {
+          "frame": 37.0,
+          "bodyBoardRadiusUU": 33.59997303975978,
+          "sabreBoardRadiusUU": 33.59997303975978,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 1.1574865291056948,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 0.0,
+          "rigidRightHandSabrePointDriftUU": 3.071970632762628e-06,
+          "sabreOuterRestPointDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "headDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "56": {
+          "frame": 56.0,
+          "bodyBoardRadiusUU": 33.59997303975978,
+          "sabreBoardRadiusUU": 33.59997303975978,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 0.0,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 0.0,
+          "rigidRightHandSabrePointDriftUU": 3.071970632762628e-06,
+          "sabreOuterRestPointDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "headDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "renders": {
+        "16": {
+          "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e",
+          "pedestalRegistration": {
+            "left": {
+              "rectangle": [
+                530,
+                663,
+                566,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.15637759864330292,
+              "zeroOffsetRmse8Bit": 0.15637759864330292
+            },
+            "front": {
+              "rectangle": [
+                682,
+                733,
+                840,
+                780
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.1362108737230301,
+              "zeroOffsetRmse8Bit": 0.1362108737230301
+            },
+            "right": {
+              "rectangle": [
+                973,
+                661,
+                1007,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.11872724443674088,
+              "zeroOffsetRmse8Bit": 0.11872724443674088
+            }
+          },
+          "outsideLightingMeanAbsRGB8Bit": {
+            "left": 0.01633336767554283,
+            "right": 0.01979033835232258
+          },
+          "figureRegionLumaDeltaOver10Fraction": 0.0881824975226213,
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f16.png"
+        },
+        "37": {
+          "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2",
+          "pedestalRegistration": {
+            "left": {
+              "rectangle": [
+                530,
+                663,
+                566,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.04076659679412842,
+              "zeroOffsetRmse8Bit": 0.04076659679412842
+            },
+            "front": {
+              "rectangle": [
+                682,
+                733,
+                840,
+                780
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.12164641916751862,
+              "zeroOffsetRmse8Bit": 0.12164641916751862
+            },
+            "right": {
+              "rectangle": [
+                973,
+                661,
+                1007,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.10728956758975983,
+              "zeroOffsetRmse8Bit": 0.10728956758975983
+            }
+          },
+          "outsideLightingMeanAbsRGB8Bit": {
+            "left": 0.006464393809437752,
+            "right": 0.012080849148333073
+          },
+          "figureRegionLumaDeltaOver10Fraction": 0.04274899686469451,
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f37.png"
+        }
+      }
+    },
+    "LungeAttack": {
+      "motion": {
+        "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261129-combat-motion-source/AM_Sinbad_LungeAttack.fbx",
+        "sha256": "c29dc4940b95b8122b428712332288372883796b7bb0f7cf649feb4524351cf0"
+      },
+      "package": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_LungeAttack.uasset",
+        "sha256": "fff566f25c708b1d6b7b8737ca8297e120d50ae8899e1acda2fea8896f8e26f2"
+      },
+      "trackCount": 17,
+      "fps": 24,
+      "intervals": 14,
+      "keys": 15,
+      "samples": 57,
+      "fbxRange": [
+        1.0,
+        15.0
+      ],
+      "f0VsStockStudioMeshRUU": 1.4805135853354309e-05,
+      "f0VsRigBindUU": 1.63643762342585e-05,
+      "rigBindVsStockStudioMeshUU": 1.6260273582165342e-05,
+      "maxBoneBindMatrixDelta": 8.940696716308594e-08,
+      "supportMaskVertices": {
+        "L": 139,
+        "R": 132
+      },
+      "rigidSabreVertices": 1341,
+      "envelope": {
+        "maxBoardRadiusUU": 33.59997303975978,
+        "pedestalBoardRadiusUU": 30.83316480720785,
+        "maxSabreRadiusUU": 33.59997303975978,
+        "maxMovementUU": 6.078559988116711,
+        "maxMovementFrame": 7.0,
+        "maxEnvelopeFrame": 0.0,
+        "maxSoleDriftUU": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "maxRootMatrixDrift": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRightGripMatrixDrift": 7.867813110351562e-06,
+        "maxRigidSabreVsRightHandDriftUU": 1.6310475318243486e-05,
+        "minimumBodyZUU": 5.999996061920887,
+        "neutralSeamUU": 0.0
+      },
+      "frames": {
+        "0": {
+          "frame": 0.0,
+          "bodyBoardRadiusUU": 33.59997303975978,
+          "sabreBoardRadiusUU": 33.59997303975978,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 0.0,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 0.0,
+          "rigidRightHandSabrePointDriftUU": 3.071970632762628e-06,
+          "sabreOuterRestPointDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "headDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "7": {
+          "frame": 7.0,
+          "bodyBoardRadiusUU": 31.45876185911421,
+          "sabreBoardRadiusUU": 31.45876185911421,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 6.078559988116711,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 3.5762786865234375e-06,
+          "rigidRightHandSabrePointDriftUU": 1.1853438616674273e-05,
+          "sabreOuterRestPointDeltaUU": [
+            1.8525797379005997,
+            4.0123846259686875,
+            4.170455129022599
+          ],
+          "headDeltaUU": [
+            -0.003678441047668457,
+            0.0467415526509285,
+            -3.814697265625e-06
+          ]
+        },
+        "14": {
+          "frame": 14.0,
+          "bodyBoardRadiusUU": 33.59997303975978,
+          "sabreBoardRadiusUU": 33.59997303975978,
+          "minZUU": 5.999996061920887,
+          "maxBodyAndPropDisplacementUU": 0.0,
+          "soleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "weaponRelativeRightHandMaxMatrixDelta": 0.0,
+          "rigidRightHandSabrePointDriftUU": 3.071970632762628e-06,
+          "sabreOuterRestPointDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "headDeltaUU": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "renders": {
+        "7": {
+          "sha256": "8a15f88446ad1bc5c7edd307f3a1b4b83ae54b5876a306b69f37af1e3e449119",
+          "pedestalRegistration": {
+            "left": {
+              "rectangle": [
+                530,
+                663,
+                566,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.20406609773635864,
+              "zeroOffsetRmse8Bit": 0.20406609773635864
+            },
+            "front": {
+              "rectangle": [
+                682,
+                733,
+                840,
+                780
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.20581205189228058,
+              "zeroOffsetRmse8Bit": 0.20581205189228058
+            },
+            "right": {
+              "rectangle": [
+                973,
+                661,
+                1007,
+                728
+              ],
+              "offsetPx": [
+                0,
+                0
+              ],
+              "rmse8Bit": 0.13667885959148407,
+              "zeroOffsetRmse8Bit": 0.13667885959148407
+            }
+          },
+          "outsideLightingMeanAbsRGB8Bit": {
+            "left": 0.023606853559613228,
+            "right": 0.036098662763834
+          },
+          "figureRegionLumaDeltaOver10Fraction": 0.16239826502266191,
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-lungeattack-f07.png"
+        }
+      }
+    }
+  },
+  "currentUeMesh": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal.uasset",
+    "sha256": "e03cad5681b3c709f1c35c3d2e4c5f8dc234b35c38678e49a164f78559fa847a"
+  },
+  "currentUeBase": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base.uasset",
+    "sha256": "3b73bad5ea6057ea73c4dd46ffb4daa8923e25e4d334e0bafca35eb7ead0a7a6"
+  },
+  "currentUeSkeleton": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.uasset",
+    "sha256": "03f0c767ef06d761e3311082b8983de0629580bdfd3657bc38f284bb4923bb06"
+  },
+  "ueImportReport": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+    "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+  },
+  "cookedReport": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+    "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+  },
+  "boardReport": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+    "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+  },
+  "boardScale": 1.4823636363636363,
+  "boardRadiusLimitUU": 33.6,
+  "cameraDirection": [
+    0.8577452898025513,
+    0.4631824791431427,
+    0.223013773560524
+  ],
+  "resolution": [
+    1536,
+    864
+  ],
+  "rebuiltNeutral": {
+    "file": "neutral-rebuilt.png",
+    "sha256": "db765e8c0243a5de5d0c72c11a48c53b564665b81b2a4861b049b15e05b6696e"
+  },
+  "camera": {
+    "location": [
+      4.657644748687744,
+      2.5151281356811523,
+      1.4701021909713745
+    ],
+    "rotationRadians": [
+      1.3458915948867798,
+      -4.517491802857876e-08,
+      2.065929889678955
+    ],
+    "orthoScale": 1.3677854537963867
+  },
+  "lights": {
+    "Key": {
+      "location": [
+        0.9900000095367432,
+        0.7149999737739563,
+        1.5950000286102295
+      ],
+      "size": 1.100000023841858,
+      "energy": 60.98400115966797
+    },
+    "Fill": {
+      "location": [
+        0.7149999737739563,
+        -1.100000023841858,
+        0.9900000095367432
+      ],
+      "size": 0.9625000357627869,
+      "energy": 37.75200271606445
+    },
+    "Rim": {
+      "location": [
+        -0.7425000071525574,
+        -0.16500000655651093,
+        1.2649999856948853
+      ],
+      "size": 0.8250000476837158,
+      "energy": 43.560001373291016
+    },
+    "Front reflection": {
+      "location": [
+        1.0449999570846558,
+        0.055000003427267075,
+        0.6324999928474426
+      ],
+      "size": 0.9900000095367432,
+      "energy": 15.972001075744629
+    }
+  },
+  "neutralImageComparison": {
+    "meanAbsRGB8Bit": 0.0,
+    "maxAbsRGB8Bit": 0.0,
+    "fractionChannelsAbsErrorAbove1": 0.0
+  },
+  "boards": {
+    "Marmoreal": {
+      "sheet": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+        "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+      },
+      "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+      "Idle": {
+        "present": true,
+        "posedRosterFigures": 10,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+          "filename": "bench-K1-Idle-f16-1920x1080.png",
+          "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
+        },
+        "frame": 16,
+        "sampleTrace": [
+          "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+        ]
+      },
+      "LungeAttack": {
+        "present": true,
+        "posedRosterFigures": 10,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+          "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+          "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+        },
+        "frame": 7,
+        "sampleTrace": [
+          "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+        ]
+      }
+    },
+    "Sarpedon": {
+      "sheet": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+        "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+      },
+      "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+      "Idle": {
+        "present": true,
+        "posedRosterFigures": 10,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+          "filename": "bench-K1-Idle-f16-1920x1080.png",
+          "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
+        },
+        "frame": 16,
+        "sampleTrace": [
+          "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+        ]
+      },
+      "LungeAttack": {
+        "present": true,
+        "posedRosterFigures": 10,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+          "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+          "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+        },
+        "frame": 7,
+        "sampleTrace": [
+          "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+        ]
+      }
+    }
+  },
+  "rebuildScope": "The regenerated neutral was pixel-identical to the repository Start/End. Packaged actor and pose trace excerpts and raw frame hashes identify the observed runs; stable contact sheets are linked."
+}

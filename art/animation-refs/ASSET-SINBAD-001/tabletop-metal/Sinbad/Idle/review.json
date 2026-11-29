@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Sinbad-Idle",
+  "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the stock neutral and installed accent frames f16 and f37. Both decisions were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "runtimeFrames": {
+      "16": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f16.png",
+        "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e"
+      },
+      "37": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f37.png",
+        "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+    "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+    "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
+  },
+  "sharedObservation": {
+    "X": "Starts near f12 and peaks at f51–54. The boot silhouettes shift against a stationary rim. The sabre moves inward and changes outline. Still displaced at f66, closest to neutral near f88, then sways again.",
+    "Y": "Starts by f5 and peaks near f46. Both support silhouettes and the sabre outline change. Still displaced at f66, closest to neutral near f88, then sways again."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "Crest toe-patch shifts approximately (−9,+4)/(+12,−5) px in X and (−8,+4)/(+12,−4) px in Y against ≤1 px rim drift. Blade outline area drops about 20%. X starts f12–13 and crests f51–53; Y starts f1–4 and crests f45–48. Both miss f66 and sustained end hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "The neutral blade tip is (454,182) px. Native f16 is (457,179) and native f37 is (454,182). Crests reach (484,188) in X f53 and (480,187) in Y f46. Near boot rolls and drifts, far ankle silhouette warps, and scabbard and free hand shift. Both pass their closest neutral around f88–89."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          12,
+          15
+        ],
+        "seconds": [
+          0.5,
+          0.625
+        ],
+        "motion": "Onset of a restrained head-and-upper-chest turn. The installed f16 defines shape and amplitude."
+      }
+    ],
+    "rigNotes": "Use the installed f16 and f37 poses for motion geometry. No generated pose sequence qualified for transfer."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4",
+      "sha256": "75e0192b2e159b5810a26e648e81aabb9b9fd2fb0c113dedb44276dd4484daf7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/ref.mp4",
+      "sha256": "f3386647d81f3e2863671607c9129bd656ea5ace9d3716e36ec1ed0cd39189c8"
+    }
+  ],
+  "packet": {
+    "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+    "clipId": "Sinbad-Idle",
+    "variantMapSha256": "d384def1a14973c5c2212f09b2c98937e61b2cda604fdd451994e0ef8e18fec6",
+    "payloadSha256": {
+      "brief.md": "6faab427d6ef38f926207d497a82016005f1be22019d193c902bee5fad65246a",
+      "figure.png": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+      "native-f16.png": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e",
+      "native-f37.png": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2",
+      "profile.png": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+      "X-frames.jpg": "1cdf398c6de33d773e7cd137068508a94014dc1f878bdc163d2a78982e661d35",
+      "X.mp4": "3013f792b2ae35dd310110f81242d702ae1c91c728bd5af7b8455dea39d7925f",
+      "Y-frames.jpg": "92af5796187f2ee496fcd0f97313a3c8805ffe1991b0fa5d767e22e09f402e4c",
+      "Y.mp4": "a43ae79ee6d739ae84a0dc4ff3b13b2c89ffacd4a352d0165783b0d8a84e79ea"
+    }
+  }
+}

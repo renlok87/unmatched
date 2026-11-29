@@ -2,20 +2,147 @@
   "id": "Sinbad-Idle-A",
   "clip": "Sinbad-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:32:49+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
     "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
-    "profileCheck": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/side.png"
+    "endPath": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
+    "endSHA256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+    "profileCheck": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/side.png",
+    "profileCheckSHA256": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.json",
+      "sha256": "1dcae612b04e9142be51e317c2c2cd7f623337ebfb6216cdb9993dbf0cf9aed3"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "viewDirection": [
+      0.8577452898025513,
+      0.4631824791431427,
+      0.223013773560524
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Sinbad tabletop miniature with a wrapped headpiece and broad sash. The existing single rigid curved sabre stays in his right hand. The curve of the blade is already clear on the viewer's left in the first frame. Keep its original shape and right-hand grip as the arm moves, with only the original one sabre throughout. Keep the original belt and its fittings in place, including the scabbard. Right and left are the character's own. No opponent appears. Begin in the attached pose. Take one quiet breath with a small transfer of weight between the planted feet and a brief look toward the horizon. Keep the right sabre arm quiet. Ease back into the exact starting pose and hold it."
+  "prompt": "Create one silent four-second locked-camera tabletop miniature idle reference, 16:9. Use the supplied Start and End frames as exact image endpoints. Preserve the same full-frame silver Sinbad sculpt, wrapped headpiece, broad sash, belt fittings, empty scabbard and curved boots. Keep the whole charcoal pedestal fixed in place with its rim, contact shadows and original studio perspective. Keep both boot soles planted on their original marks, with hips anchored. Keep the single original curved sabre rigidly attached to his right-hand grip on the viewer's left. The belt and the same scabbard remain attached at their original points. Preserve the sabre profile, hilt, length, fingers and hand count. All textiles are sculpted metal. No independent cloth flutter, added props, effects, audio, camera motion, light changes, foot glide, turn or second gesture. Hold the exact Start from 0.00 to 0.55 seconds. Make one tiny connected upper-body gesture, with its only accent near 1.35 seconds. Ease all the way to exact Start by 2.75 seconds, then hold that pose through the End. After the opening hold, give the head and upper chest one very small horizonward turn, with only a trace of chin lift and shoulder movement. Keep the hips and sabre still. Let the same breath settle directly back into the starting sculpture without looking side to side.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6",
+  "peakControl": {
+    "status": "control_prepared",
+    "runtimeFrames": {
+      "16": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f16.png",
+        "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e"
+      },
+      "37": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f37.png",
+        "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+    "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+    "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
+  },
+  "motion": "One quiet breath with a tiny horizonward lift of the gaze. The upper chest rises and relaxes while both boots remain planted and the belt, scabbard and sword arm stay at the original marks.",
+  "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4",
+    "sha256": "75e0192b2e159b5810a26e648e81aabb9b9fd2fb0c113dedb44276dd4484daf7"
+  },
+  "nativeFrameForComparison": 16,
+  "comparisonScope": "Exact installed pose for visual comparison. Flow concept remains independently qualitative.",
+  "submissionConfirmedAt": "2026-11-29T09:12:42.291Z",
+  "mediaUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6/edit/59fd1e56-31fd-43ba-8659-ea970d5048a4",
+  "downloadRequestedAt": "2026-11-29T09:13:33.747Z",
+  "downloadedFileSuffix": "8ab796e0",
+  "generationReadyAt": "2026-11-29T09:13:26.739Z",
+  "downloadedAt": "2026-11-29T09:13:33.888612+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4",
+    "sha256": "75e0192b2e159b5810a26e648e81aabb9b9fd2fb0c113dedb44276dd4484daf7",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "364842"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 65,
+        "seconds": 2.708
+      },
+      {
+        "frame": 86,
+        "seconds": 3.583
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_statue_upper-body_gesture_8ab796e0.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -70.5,
+      "max_volume": -55.3
+    }
+  },
+  "verifiedAt": "2026-11-29T09:15:10.778Z",
+  "plannedDirection": "Небольшой поворот головы и груди с лёгким подъёмом взгляда",
+  "review": {
+    "status": "retake",
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Sinbad tabletop miniature with a wrapped headpiece and broad sash. The existing single rigid curved sabre stays in his right hand. The curve of the blade is already clear on the viewer's left in the first frame. Keep its original shape and right-hand grip as the arm moves, with only the original one sabre throughout. Keep the original belt and its fittings in place, including the scabbard. Right and left are the character's own. No opponent appears. Begin in the attached pose. Take one quiet breath with a small transfer of weight between the planted feet and a brief look toward the horizon. Keep the right sabre arm quiet. Ease back into the exact starting pose and hold it.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6",
+  "comparisonBaseline": "Installed 17-bone Idle at 24 fps, 56 intervals. See peakControl for exact f16 and f37."
 }

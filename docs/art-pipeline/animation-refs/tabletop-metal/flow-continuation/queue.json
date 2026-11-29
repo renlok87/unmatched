@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T09:06:41+00:00",
+  "updatedAt": "2026-11-29T09:17:41+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -3844,9 +3844,505 @@
         "packetId": "f38640145c643fc628cc9407d528394dae9f6934b3bd35d2b7a3ff9161c6b059",
         "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Sinbad-Idle",
+      "projectTitle": "Unmatched — Sinbad Idle A-B",
+      "input": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
+        "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+        "endPath": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
+        "endSHA256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+        "profileCheck": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/side.png",
+        "profileCheckSHA256": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.json",
+          "sha256": "1dcae612b04e9142be51e317c2c2cd7f623337ebfb6216cdb9993dbf0cf9aed3"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "viewDirection": [
+          0.8577452898025513,
+          0.4631824791431427,
+          0.223013773560524
+        ]
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 2.75,
+        "holdEndUntil": 4.0
+      },
+      "variants": [
+        {
+          "id": "Sinbad-Idle-A",
+          "variant": "A",
+          "motion": "One quiet breath with a tiny horizonward lift of the gaze. The upper chest rises and relaxes while both boots remain planted and the belt, scabbard and sword arm stay at the original marks.",
+          "prompt": "Create one silent four-second locked-camera tabletop miniature idle reference, 16:9. Use the supplied Start and End frames as exact image endpoints. Preserve the same full-frame silver Sinbad sculpt, wrapped headpiece, broad sash, belt fittings, empty scabbard and curved boots. Keep the whole charcoal pedestal fixed in place with its rim, contact shadows and original studio perspective. Keep both boot soles planted on their original marks, with hips anchored. Keep the single original curved sabre rigidly attached to his right-hand grip on the viewer's left. The belt and the same scabbard remain attached at their original points. Preserve the sabre profile, hilt, length, fingers and hand count. All textiles are sculpted metal. No independent cloth flutter, added props, effects, audio, camera motion, light changes, foot glide, turn or second gesture. Hold the exact Start from 0.00 to 0.55 seconds. Make one tiny connected upper-body gesture, with its only accent near 1.35 seconds. Ease all the way to exact Start by 2.75 seconds, then hold that pose through the End. After the opening hold, give the head and upper chest one very small horizonward turn, with only a trace of chin lift and shoulder movement. Keep the hips and sabre still. Let the same breath settle directly back into the starting sculpture without looking side to side.",
+          "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4",
+            "sha256": "75e0192b2e159b5810a26e648e81aabb9b9fd2fb0c113dedb44276dd4484daf7"
+          },
+          "status": "verified",
+          "nativeFrameForComparison": 16,
+          "comparisonScope": "Exact installed pose for visual comparison. Flow concept remains independently qualitative.",
+          "submissionConfirmedAt": "2026-11-29T09:12:42.291Z",
+          "mediaUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6/edit/59fd1e56-31fd-43ba-8659-ea970d5048a4",
+          "downloadRequestedAt": "2026-11-29T09:13:33.747Z",
+          "downloadedFileSuffix": "8ab796e0",
+          "generationReadyAt": "2026-11-29T09:13:26.739Z",
+          "downloadedAt": "2026-11-29T09:13:33.888612+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4",
+            "sha256": "75e0192b2e159b5810a26e648e81aabb9b9fd2fb0c113dedb44276dd4484daf7",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "364842"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_statue_upper-body_gesture_8ab796e0.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -70.5,
+              "max_volume": -55.3
+            }
+          },
+          "verifiedAt": "2026-11-29T09:15:10.778Z",
+          "plannedDirection": "Небольшой поворот головы и груди с лёгким подъёмом взгляда",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/review.json"
+          }
+        },
+        {
+          "id": "Sinbad-Idle-B",
+          "variant": "B",
+          "motion": "Single small lateral gaze turn and slight left-shoulder lift based on installed f37. Keep arms and curved cast accessory still.",
+          "prompt": "Four-second locked studio idle study of the same small silver fantasy tabletop statuette shown in both attached frames. Keep the sculpt, fixed pedestal, planted boots and all cast details precisely as supplied. Stationary camera and light, silence. Hold the start for the first 0.55 seconds. Give the head a small sideways glance with a slight lift of the left shoulder, both in one restrained motion around 1.35 seconds. Keep the torso, hands and curved accessory perfectly still. Ease back to the exact starting pose by 2.75 seconds and hold through the end. No other movement, effects or cuts.",
+          "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/ref.mp4",
+            "sha256": "f3386647d81f3e2863671607c9129bd656ea5ace9d3716e36ec1ed0cd39189c8"
+          },
+          "status": "verified",
+          "nativeFrameForComparison": 37,
+          "comparisonScope": "Exact installed f37 head and left-shoulder accent with the sabre at stock.",
+          "nativeAlternativeFrame": 37,
+          "submissionConfirmedAt": "2026-11-29T09:14:08.895Z",
+          "priorAttempts": [
+            {
+              "submissionConfirmedAt": "2026-11-29T09:12:56.857Z",
+              "status": "provider_rejected",
+              "prompt": "Create one silent four-second locked-camera tabletop miniature idle reference, 16:9. Use the supplied Start and End frames as exact image endpoints. Preserve the same full-frame silver Sinbad sculpt, wrapped headpiece, broad sash, belt fittings, empty scabbard and curved boots. Keep the whole charcoal pedestal fixed in place with its rim, contact shadows and original studio perspective. Keep both boot soles planted on their original marks, with hips anchored. Keep the single original curved sabre rigidly attached to his right-hand grip on the viewer's left. The belt and the same scabbard remain attached at their original points. Preserve the sabre profile, hilt, length, fingers and hand count. All textiles are sculpted metal. No independent cloth flutter, added props, effects, audio, camera motion, light changes, foot glide, turn or second gesture. Hold the exact Start from 0.00 to 0.55 seconds. Make one tiny connected upper-body gesture, with its only accent near 1.35 seconds. Ease all the way to exact Start by 2.75 seconds, then hold that pose through the End. After the opening hold, let the right shoulder yield slightly and bring the existing sabre a fraction inward toward the body, with its edge profile and original grip rigid. Keep the motion within the stock outer silhouette; never sweep the tip farther outward, toward the deck or across the body. Return the same shoulder, forearm and blade directly to the stock angle. Keep the gaze steady.",
+              "firstObservedAt": "2026-11-29T09:13:44.808Z",
+              "providerMessage": "This prompt might violate our policies about generating prominent people. Please try a different prompt or send feedback.",
+              "refundStatus": "Provider displayed refund notice; posting was not independently verified."
+            }
+          ],
+          "plannedDirection": "Короткий боковой взгляд и небольшой подъём левого плеча",
+          "generationReadyAt": "2026-11-29T09:14:54.814Z",
+          "mediaUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6/edit/d4e16590-5d42-4757-a51a-3dc350fa76a8",
+          "downloadRequestedAt": "2026-11-29T09:15:01.095Z",
+          "downloadedAt": "2026-11-29T09:15:02.170809+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/ref.mp4",
+            "sha256": "f3386647d81f3e2863671607c9129bd656ea5ace9d3716e36ec1ed0cd39189c8",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "355991"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Statuette_performing_head_glance…_78bb7960.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -69.3,
+              "max_volume": -54.3
+            }
+          },
+          "verifiedAt": "2026-11-29T09:15:10.778Z",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/review.json"
+          }
+        }
+      ],
+      "status": "verified",
+      "projectUrl": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6",
+      "runtimeBaseline": {
+        "sourceGate": "source_identified",
+        "registeredArticulated": true,
+        "boneCount": 17,
+        "fps": 24,
+        "intervals": 56,
+        "keys": 57,
+        "seconds": 2.3333333333333335,
+        "contactFrame": null,
+        "intent": "f16 upper torso, head and right forearm accent; f37 head turn and left shoulder accent.",
+        "nativeFBX": {
+          "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261129-combat-motion-source/AM_Sinbad_Idle.fbx",
+          "sha256": "bfb76bf97dca5a3f53c0f90e1593684cf6b67d0ef26ae31059cdb84247fa1acf"
+        },
+        "installedUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.uasset",
+          "sha256": "55fd60d3a8b98a90643a40f08ec498265aa81c0d17f7f971a2f71b0d6839cc80"
+        },
+        "rigFBX": {
+          "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261128-cast-rig-probe/SK_Sinbad_TabletopMetalRigProbe.fbx",
+          "sha256": "4d15abd21efeb26f1b7bbc7e07b9e59bfab5261e2f1cf40ea19f37cee9721a6a"
+        },
+        "currentUeMesh": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal.uasset",
+          "sha256": "e03cad5681b3c709f1c35c3d2e4c5f8dc234b35c38678e49a164f78559fa847a"
+        },
+        "currentUeSkeleton": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.uasset",
+          "sha256": "03f0c767ef06d761e3311082b8983de0629580bdfd3657bc38f284bb4923bb06"
+        },
+        "currentUeBase": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base.uasset",
+          "sha256": "3b73bad5ea6057ea73c4dd46ffb4daa8923e25e4d334e0bafca35eb7ead0a7a6"
+        },
+        "runtimeClip": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.AM_Sinbad_Idle",
+        "archivedCookedRecord": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.uasset",
+          "bytes": 1855,
+          "hash": "0xf0b2fb092cb50ee966dc6d347208012af0be6f2a"
+        },
+        "boardEnvelope": {
+          "maxBoardRadiusUU": 33.59997303975978,
+          "pedestalBoardRadiusUU": 30.83316480720785,
+          "maxSabreRadiusUU": 33.59997303975978,
+          "maxMovementUU": 1.2488662469621858,
+          "maxMovementFrame": 16.0,
+          "maxEnvelopeFrame": 0.0,
+          "maxSoleDriftUU": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "maxRootMatrixDrift": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRightGripMatrixDrift": 1.1563301086425781e-05,
+          "maxRigidSabreVsRightHandDriftUU": 1.9418541160602877e-05,
+          "minimumBodyZUU": 5.999996061920887,
+          "neutralSeamUU": 0.0
+        },
+        "boardScale": 1.4823636363636363,
+        "ueImportReport": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "boards": {
+          "Marmoreal": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+            "Idle": {
+              "present": true,
+              "posedRosterFigures": 10,
+              "runtimeK1": {
+                "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+                "filename": "bench-K1-Idle-f16-1920x1080.png",
+                "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
+              },
+              "frame": 16,
+              "sampleTrace": [
+                "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+              ]
+            },
+            "LungeAttack": {
+              "present": true,
+              "posedRosterFigures": 10,
+              "runtimeK1": {
+                "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+                "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+                "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+              },
+              "frame": 7,
+              "sampleTrace": [
+                "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+              ]
+            }
+          },
+          "Sarpedon": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+            "Idle": {
+              "present": true,
+              "posedRosterFigures": 10,
+              "runtimeK1": {
+                "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+                "filename": "bench-K1-Idle-f16-1920x1080.png",
+                "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
+              },
+              "frame": 16,
+              "sampleTrace": [
+                "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+              ]
+            },
+            "LungeAttack": {
+              "present": true,
+              "posedRosterFigures": 10,
+              "runtimeK1": {
+                "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+                "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+                "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+              },
+              "frame": 7,
+              "sampleTrace": [
+                "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+              ]
+            }
+          }
+        },
+        "cookedReport": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "boardReport": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "sourceAuthor": {
+          "path": "tools/art/tabletop_metal/author_sinbad_combat.py",
+          "sha256": "5f7a904ef4dd064a7e2b783e4cffa41ba1d62a20294ce2199759d5e48a056575"
+        },
+        "stockStudioImageStillCompatible": true,
+        "authoredIdleKeys": {
+          "axesAndOrder": "Blender world X, Y, Z, degrees. Each world axis is converted to the bone's rest basis, then rotations are composed in X, Y, Z order.",
+          "unlistedBonesAtKey": "Stock neutral rotation.",
+          "neutralFrames": [
+            0,
+            56
+          ],
+          "keys": {
+            "16": {
+              "timeSeconds": 0.6666666666666666,
+              "signedWorldXYZDegrees": {
+                "head": [
+                  0,
+                  -4,
+                  6
+                ],
+                "spine": [
+                  0,
+                  0,
+                  3
+                ],
+                "arm_lower.R": [
+                  0,
+                  -2,
+                  0
+                ]
+              },
+              "intent": "First accent. Mild torso turn and a small gaze change, with the right forearm following. The sabre moves just upward and inward, both soles stay fixed.",
+              "maxPointDisplacementUU": 1.2488662469621858,
+              "sabreBoardRadiusUU": 33.417311509776034,
+              "furthestStockSabreVertexDeltaXYZUU": [
+                0.76477951894638,
+                0.7924556725573915,
+                0.5357397553898906
+              ],
+              "supplementalPng": {
+                "file": "sinbad-idle-f16.png",
+                "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e"
+              }
+            },
+            "37": {
+              "timeSeconds": 1.5416666666666667,
+              "signedWorldXYZDegrees": {
+                "head": [
+                  0,
+                  3,
+                  -6
+                ],
+                "arm_upper.L": [
+                  0,
+                  4,
+                  0
+                ]
+              },
+              "intent": "Second accent. The head turns in the other direction and the left upper arm moves a little. The right forearm and sabre return to their stock positions.",
+              "maxPointDisplacementUU": 1.1574865291056948,
+              "sabreBoardRadiusUU": 33.59997303975978,
+              "furthestStockSabreVertexDeltaXYZUU": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supplementalPng": {
+                "file": "sinbad-idle-f37.png",
+                "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2"
+              }
+            }
+          }
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        }
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "runtimeFrames": {
+          "16": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f16.png",
+            "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e"
+          },
+          "37": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f37.png",
+            "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2"
+          }
+        },
+        "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+        "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+        "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
+      },
+      "promptAlignment": {
+        "A": "A single tiny gaze-and-torso gesture fits the scale of f16. Phrase horizonward as a small gaze shift, with no large head lift.",
+        "B": "The submitted replacement uses the f37 head/left-shoulder accent with right prop held still.",
+        "creativeScope": "Flow compares one gesture at a time in four seconds. The current 56-interval gameplay Idle contains both accents."
+      },
+      "neutralUploadRequestedAt": "2026-11-29T09:10:36.265Z",
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "ae073622049183ac02cb81ac4b1882c4db3dc6723de11115f635af2e52b2868e",
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Sinbad-Idle-A",
+  "nextGenerationVariant": "Sinbad-LungeAttack-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -3862,10 +4358,8 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Sinbad-Idle",
-    "projectTitle": "Unmatched — Sinbad Idle A-B",
-    "projectUrl": null,
-    "status": "prepared",
+    "clip": "Sinbad-LungeAttack",
+    "projectTitle": "Unmatched — Sinbad LungeAttack A-B",
     "input": {
       "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
       "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
@@ -3887,203 +4381,217 @@
         0.8577452898025513,
         0.4631824791431427,
         0.223013773560524
-      ]
-    },
-    "runtimeBaseline": {
-      "videoPlan": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "18445542b8c2cc9c979a28e38c68a9a05ef7437681bc827e405b8df8386103db"
-      },
-      "registry": {
-        "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
-        "sha256": "f70e8985544b9a3ed595352c20895cad9f2d43026c66e00a21530131c78eedee"
-      },
-      "roster": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
-        "sha256": "a06585bde6091b3b85481b96516ee30cb27bece81e7f87c7a5332aa7a66eba87"
-      },
-      "sourceGate": "source_identified",
-      "rightsScope": "Source-identified project miniature and registered cast. No separate public distribution clearance is asserted.",
-      "artHubAssetId": "ASSET-SINBAD-001",
-      "role": "hero",
-      "previewOnly": false,
-      "rosterReadback": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/current-readback.json",
-        "sha256": "190ad8af8cc7ffb45b5ebe2f2f49a2dd7d325dd0f311ad25370ede225048f837"
-      },
-      "officialPackagedRegistry": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/win64-current/readback.json",
-        "sha256": "df94e7045a6a5dc8e0e1787644d136a1c6e2e523792e60b4ac3a8391260a0c92"
-      },
-      "castSourceReceipt": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/build-report.json",
-        "sha256": "4ae83c48515c49f0ab454f53ea17f613e550181a78f2e97fb063602184e96f06"
-      },
-      "importReadback": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/ue-source-cast-verify.json",
-        "sha256": "71729de02f0f133d1ccda55edf365ffb5f5115ac340f618287c92aa94ccdd39a"
-      },
-      "castAuthoringRecipe": {
-        "path": "tools/art/tabletop_metal/build_source_cast_batch.py",
-        "sha256": "259ae6290429891efe815ed1cdbcf7f636cc4327c1ca423296e0152760503b16"
-      },
-      "sourceGeometry": {
-        "root": "main",
-        "kind": "metal_export",
-        "sourceKey": "Sinbad",
-        "body": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/SK_Sinbad_TabletopMetal.fbx",
-          "sha256": "395fcb73435e5fa78219fc45317a15c8bffd2aa5958c612934c79166095755f4"
-        },
-        "base": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/SM_Sinbad_TabletopMetal_Base.fbx",
-          "sha256": "9fb2ca65c08f3f4ec00e8cb5fb67cade1fcd6f81ba1509707cd2c34cc170c98f"
-        }
-      },
-      "sourceGameRigAndMesh": {
-        "body": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal.uasset",
-          "sha256": "958f6eb00c2ff221c8ce80e431357f41053bf1c125202edd0028068598abe67d"
-        },
-        "base": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base.uasset",
-          "sha256": "3b73bad5ea6057ea73c4dd46ffb4daa8923e25e4d334e0bafca35eb7ead0a7a6"
-        },
-        "skeleton": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal_Skeleton.uasset",
-          "sha256": "3037c3b4cb2b283c695df2c473b9d3b28a14a3c116076427a350318a22230748"
-        }
-      },
-      "runtimeAsset": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.AM_Sinbad_Idle",
-      "animationFBX": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Sinbad/AM_Sinbad_Idle.fbx",
-        "sha256": "a07f1fe99bf322110dfb1c09481d6123b265d6ff55a44badc53289640e201438"
-      },
-      "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_Idle.uasset",
-        "sha256": "327cf03cda8cc2dd8113c12cbf4bb94bb151af44f0a4294523f836f9484f841c"
-      },
-      "fps": 24,
-      "intervals": 24,
-      "lengthSeconds": 1.0,
-      "importReadbackFrameRange": [
-        2.0,
-        26.0
       ],
-      "boneNames": [
-        "root"
-      ],
-      "installedMotion": "Rigid root-only stock-neutral hold.",
-      "plannedArticulatedIdle": {
-        "fps": 24,
-        "intervals": 60,
-        "loop": true,
-        "lastPose": "rest",
-        "contactFrame": null
-      },
-      "boardScale": 1.4823635816574097,
-      "bodyAndPropsBoardRadiusUU": 33.59998814791804,
-      "baseBoardRadiusUU": 30.83316419490461,
-      "maxBoardRadiusUU": 33.59998814791804,
-      "boardRadiusLimitUU": 33.6,
-      "scaleEnvelopeEvidence": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/scale-proof.json",
-        "sha256": "660abef32ca40e61fb7e44f0a3967b4d95c71460ae2c9e7aed8bb90971750e48"
-      },
-      "supportAnchorsUnscaledUU": {
-        "left_foot": [
-          -0.8718,
-          -8.0988,
-          6.0
-        ],
-        "right_foot": [
-          1.9213,
-          10.2793,
-          6.0
-        ]
-      },
-      "boards": {
-        "Marmoreal": {
-          "result": "pass",
-          "k2": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/K2-Sinbad.png",
-            "sha256": "b8d9ee7896123f54d4d65343b26cd4b41653b6a146c5006891a2e3437e08b73f"
-          },
-          "trace": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/marmoreal/trace.txt",
-            "sha256": "1296a17097bf8e3d8e1d1cd3735a5480da4716ae5ae1699488f8bcedf51ed3d5"
-          },
-          "observedScale": 1.4824,
-          "teamLook": "P1",
-          "clipsLoaded": "1/4"
-        },
-        "Sarpedon": {
-          "result": "pass",
-          "k2": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/sarpedon/K2-Sinbad.png",
-            "sha256": "0906604d1e68032ccd0ef541daaf51323a3422faa0694d545245e7fc01e053b4"
-          },
-          "trace": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-03/sarpedon/trace.txt",
-            "sha256": "e21550df11f254aabc91eb5a33951466844ec642e5d78b5e15ea65515c698f5d"
-          },
-          "observedScale": 1.4824,
-          "teamLook": "P1",
-          "clipsLoaded": "1/4"
-        }
-      },
-      "boardEvidenceScope": "Existing board K2 captures and footprint measurement for the stock cast in its one available Idle. New A/B are prospective articulated concepts and need their own skin, sampled radius, sole and grip proof.",
-      "independentOfflineReadback": {
-        "samples": 97,
-        "bodyAndSabreBoardRadiusUU": 33.59999573941802,
-        "boardRadiusLimitUU": 33.6,
-        "stanceAndBaseMaxDriftUU": 0.0,
-        "radiusHeadroomUU": 4.260581981441192e-06,
-        "futureBRule": "The A/B Flow checks are qualitative. Any animated sabre trajectory needs an independent full-mesh radius test; allow no outward excursion beyond the stock maximum."
-      }
+      "flowAssetProject": "https://flow.google.com/project/191dee3b-3190-410d-a1be-3b164a55ffd6"
     },
     "referenceTimingSeconds": {
       "holdStartUntil": 0.55,
       "oneAccentAround": 1.35,
-      "exactEndFrom": 2.75,
+      "exactEndFrom": 2.65,
       "holdEndUntil": 4.0
     },
     "variants": [
       {
-        "id": "Sinbad-Idle-A",
+        "id": "Sinbad-LungeAttack-A",
         "variant": "A",
+        "motion": "Forearm-led upward flourish beside the right shoulder line, with quiet chest and hips.",
+        "prompt": "Four-second silent 16:9 studio video of the exact silver Sinbad tabletop miniature from the supplied identical Start and End frames. Use one locked camera with the same studio light and framing. The charcoal pedestal, rim and feet stay in place. Keep both boot soles on their original marks and hips anchored, with no slide, stride, hop, or turn of the full figure. The single original rigid curved sabre remains in the same right-hand grip throughout, on the viewer's left at rest. Preserve its exact curvature, length and hilt, plus the fingers, head wrap, sash, belt and scabbard. The cast-metal clothing has no independent flutter. At every moment the blade stays within the stock horizontal radius measured from the center of the pedestal. Use only the empty air beside the figure. No opponent, impact, effects, extra objects, cuts, camera movement, or sound. Hold the exact input pose through 0.55 seconds, make one compact accent around 1.35 seconds, then return exactly by 2.65 seconds. Hold that pose through 4.00 seconds. During the single action, bend the right elbow a little and guide the sabre up its own side in one short arc in empty air. Keep the upper chest almost still and the left hand quiet. Let the blade tip rise slightly while moving nearer the pedestal center in horizontal projection. Undo the very same arc smoothly with no second flourish.",
+        "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/A/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/A/ref.mp4",
+          "sha256": null
+        },
         "status": "prepared",
-        "plannedDirection": "Дышит с лёгким переносом веса, взгляд на горизонт",
-        "motion": "One quiet breath with a tiny horizonward lift of the gaze. The upper chest rises and relaxes while both boots remain planted and the belt, scabbard and sword arm stay at the original marks.",
-        "prompt": "Create one silent four-second locked-camera tabletop miniature idle reference, 16:9. Use the supplied Start and End frames as exact image endpoints. Preserve the same full-frame silver Sinbad sculpt, wrapped headpiece, broad sash, belt fittings, empty scabbard and curved boots. Keep the whole charcoal pedestal fixed in place with its rim, contact shadows and original studio perspective. Keep both boot soles planted on their original marks, with hips anchored. Keep the single original curved sabre rigidly attached to his right-hand grip on the viewer's left. The belt and the same scabbard remain attached at their original points. Preserve the sabre profile, hilt, length, fingers and hand count. All textiles are sculpted metal. No independent cloth flutter, added props, effects, audio, camera motion, light changes, foot glide, turn or second gesture. Hold the exact Start from 0.00 to 0.55 seconds. Make one tiny connected upper-body gesture, with its only accent near 1.35 seconds. Ease all the way to exact Start by 2.75 seconds, then hold that pose through the End. After the opening hold, lift the chest and chin together by a trace as if sighting the horizon, with only the suggestion of a weight bias in the shoulders. Keep the hips and sabre still. Let the same breath settle directly back into the starting sculpture without looking side to side.",
-        "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/run.json",
-        "export": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/A/ref.mp4"
+        "nativeFrameForComparison": 7,
+        "comparisonScope": "Exact installed pose for visual comparison. Flow concept remains independently qualitative."
       },
       {
-        "id": "Sinbad-Idle-B",
+        "id": "Sinbad-LungeAttack-B",
         "variant": "B",
+        "motion": "Chest-led inward diagonal flourish over anchored hips, with the elbow near its starting bend.",
+        "prompt": "Four-second silent 16:9 studio video of the exact silver Sinbad tabletop miniature from the supplied identical Start and End frames. Use one locked camera with the same studio light and framing. The charcoal pedestal, rim and feet stay in place. Keep both boot soles on their original marks and hips anchored, with no slide, stride, hop, or turn of the full figure. The single original rigid curved sabre remains in the same right-hand grip throughout, on the viewer's left at rest. Preserve its exact curvature, length and hilt, plus the fingers, head wrap, sash, belt and scabbard. The cast-metal clothing has no independent flutter. At every moment the blade stays within the stock horizontal radius measured from the center of the pedestal. Use only the empty air beside the figure. No opponent, impact, effects, extra objects, cuts, camera movement, or sound. Hold the exact input pose through 0.55 seconds, make one compact accent around 1.35 seconds, then return exactly by 2.65 seconds. Hold that pose through 4.00 seconds. During the single action, turn the ribcage slightly over fixed hips and carry the existing sabre a very short diagonal inward through empty air on its own side. Keep the elbow close, the gaze steady, and the blade clear of the chest, left hand, wrap and scabbard. Never cross the centerline or move the tip farther outward than stock. Unwind to the exact starting angle in a single recovery.",
+        "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/B/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/B/ref.mp4",
+          "sha256": null
+        },
         "status": "prepared",
-        "plannedDirection": "Коротко отклоняет плечи и возвращает саблю в исходный угол",
-        "motion": "One small right shoulder and forearm release guides the existing sabre slightly inward, then restores the exact stock angle. Keep head, scabbard and both feet registered.",
-        "prompt": "Create one silent four-second locked-camera tabletop miniature idle reference, 16:9. Use the supplied Start and End frames as exact image endpoints. Preserve the same full-frame silver Sinbad sculpt, wrapped headpiece, broad sash, belt fittings, empty scabbard and curved boots. Keep the whole charcoal pedestal fixed in place with its rim, contact shadows and original studio perspective. Keep both boot soles planted on their original marks, with hips anchored. Keep the single original curved sabre rigidly attached to his right-hand grip on the viewer's left. The belt and the same scabbard remain attached at their original points. Preserve the sabre profile, hilt, length, fingers and hand count. All textiles are sculpted metal. No independent cloth flutter, added props, effects, audio, camera motion, light changes, foot glide, turn or second gesture. Hold the exact Start from 0.00 to 0.55 seconds. Make one tiny connected upper-body gesture, with its only accent near 1.35 seconds. Ease all the way to exact Start by 2.75 seconds, then hold that pose through the End. After the opening hold, let the right shoulder yield slightly and bring the existing sabre a fraction inward toward the body, with its edge profile and original grip rigid. Keep the motion within the stock outer silhouette; never sweep the tip farther outward, toward the deck or across the body. Return the same shoulder, forearm and blade directly to the stock angle. Keep the gaze steady.",
-        "resultReceipt": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/run.json",
-        "export": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/Idle/B/ref.mp4"
+        "nativeFrameForComparison": 7,
+        "comparisonScope": "Exact installed pose for visual comparison. Flow concept remains independently qualitative."
       }
     ],
-    "peakControl": {
-      "status": "stock_neutral_verified_for_all_runtime_frames",
-      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
-      "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
-      "use": "Canonical Start and End also represent the exact installed rigid hold. Use no separate accent pose attachment.",
-      "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-rigid-idle.json",
-      "proofSHA256": "6ac78e5f9ef537ebe4652851ef9672f8f19f6affc93a21223356f9f1c9dffed5",
-      "verifier": "verify-rigid-idle.py",
-      "verifierSHA256": "6dbaa8bee305171fa75144313281d9b4417423558120f132dbe7644a048a5d22",
-      "distinctPeakFrame": null,
-      "exactRepresentativeFrame": 12,
+    "status": "prepared",
+    "projectUrl": "https://flow.google.com/project/479f4bf7-c316-45ad-9a83-748e1f6fa404",
+    "runtimeBaseline": {
+      "sourceGate": "source_identified",
+      "registeredArticulated": true,
+      "boneCount": 17,
       "fps": 24,
-      "durationSeconds": 1,
-      "measuredMotionUU": 0.0
+      "intervals": 14,
+      "keys": 15,
+      "seconds": 0.5833333333333334,
+      "contactFrame": 7,
+      "intent": "f7 single native contact, including spine, right arm, hand and counterbalance. It is the common native amplitude control for both Flow ideas.",
+      "nativeFBX": {
+        "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261129-combat-motion-source/AM_Sinbad_LungeAttack.fbx",
+        "sha256": "c29dc4940b95b8122b428712332288372883796b7bb0f7cf649feb4524351cf0"
+      },
+      "installedUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_LungeAttack.uasset",
+        "sha256": "fff566f25c708b1d6b7b8737ca8297e120d50ae8899e1acda2fea8896f8e26f2"
+      },
+      "rigFBX": {
+        "path": "art/pipeline-candidates/ASSET-SINBAD-001/20261128-cast-rig-probe/SK_Sinbad_TabletopMetalRigProbe.fbx",
+        "sha256": "4d15abd21efeb26f1b7bbc7e07b9e59bfab5261e2f1cf40ea19f37cee9721a6a"
+      },
+      "currentUeMesh": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal.uasset",
+        "sha256": "e03cad5681b3c709f1c35c3d2e4c5f8dc234b35c38678e49a164f78559fa847a"
+      },
+      "currentUeSkeleton": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.uasset",
+        "sha256": "03f0c767ef06d761e3311082b8983de0629580bdfd3657bc38f284bb4923bb06"
+      },
+      "currentUeBase": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base.uasset",
+        "sha256": "3b73bad5ea6057ea73c4dd46ffb4daa8923e25e4d334e0bafca35eb7ead0a7a6"
+      },
+      "runtimeClip": "/Game/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_LungeAttack.AM_Sinbad_LungeAttack",
+      "archivedCookedRecord": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/Sinbad/H2Anim/AM_Sinbad_LungeAttack.uasset",
+        "bytes": 1884,
+        "hash": "0xb5dba233fc99299243d559ac867e7eb69ea3dfa3"
+      },
+      "boardEnvelope": {
+        "maxBoardRadiusUU": 33.59997303975978,
+        "pedestalBoardRadiusUU": 30.83316480720785,
+        "maxSabreRadiusUU": 33.59997303975978,
+        "maxMovementUU": 6.078559988116711,
+        "maxMovementFrame": 7.0,
+        "maxEnvelopeFrame": 0.0,
+        "maxSoleDriftUU": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "maxRootMatrixDrift": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRightGripMatrixDrift": 7.867813110351562e-06,
+        "maxRigidSabreVsRightHandDriftUU": 1.6310475318243486e-05,
+        "minimumBodyZUU": 5.999996061920887,
+        "neutralSeamUU": 0.0
+      },
+      "boardScale": 1.4823636363636363,
+      "ueImportReport": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+      },
+      "boards": {
+        "Marmoreal": {
+          "sheet": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+          },
+          "trace": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+            "filename": "bench.trace.log",
+            "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+          },
+          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+          "Idle": {
+            "present": true,
+            "posedRosterFigures": 10,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+              "filename": "bench-K1-Idle-f16-1920x1080.png",
+              "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
+            },
+            "frame": 16,
+            "sampleTrace": [
+              "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+            ]
+          },
+          "LungeAttack": {
+            "present": true,
+            "posedRosterFigures": 10,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+            },
+            "frame": 7,
+            "sampleTrace": [
+              "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+            ]
+          }
+        },
+        "Sarpedon": {
+          "sheet": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+          },
+          "trace": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+            "filename": "bench.trace.log",
+            "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+          },
+          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Sinbad mesh=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SK_Sinbad_TabletopMetal mi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_P2 yaw=90.0 scale=1.4824 name=Sinbad hero=1 look=P2 base=/Game/PipelineCandidates/Sinbad/TabletopMetal/Meshes/SM_Sinbad_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Sinbad/TabletopMetal/Materials/MI_Sinbad_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Sinbad/Rig/SK_Sinbad_Skeleton.SK_Sinbad_Skeleton clips=4/4 boundsTop=81.53 figureTop=81.53 budget=81.5",
+          "Idle": {
+            "present": true,
+            "posedRosterFigures": 10,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+              "filename": "bench-K1-Idle-f16-1920x1080.png",
+              "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
+            },
+            "frame": 16,
+            "sampleTrace": [
+              "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-Sinbad clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00"
+            ]
+          },
+          "LungeAttack": {
+            "present": true,
+            "posedRosterFigures": 10,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+            },
+            "frame": 7,
+            "sampleTrace": [
+              "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-Sinbad clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00"
+            ]
+          }
+        }
+      },
+      "cookedReport": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+        "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+      },
+      "boardReport": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+        "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+      },
+      "sourceAuthor": {
+        "path": "tools/art/tabletop_metal/author_sinbad_combat.py",
+        "sha256": "5f7a904ef4dd064a7e2b783e4cffa41ba1d62a20294ce2199759d5e48a056575"
+      },
+      "stockStudioImageStillCompatible": true,
+      "roster": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+        "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+      }
+    },
+    "peakControl": {
+      "status": "control_prepared",
+      "runtimeFrames": {
+        "7": {
+          "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-lungeattack-f07.png",
+          "sha256": "8a15f88446ad1bc5c7edd307f3a1b4b83ae54b5876a306b69f37af1e3e449119"
+        }
+      },
+      "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+      "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+      "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
     }
   },
   "retainedGeminiDownloads": [
@@ -4165,7 +4673,7 @@
         "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
         "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326"
       },
-      "installedMotion": {
+      "supersededRigidIdle": {
         "status": "stock_neutral_verified_for_all_runtime_frames",
         "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
         "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
@@ -4179,6 +4687,41 @@
         "fps": 24,
         "durationSeconds": 1,
         "measuredMotionUU": 0.0
+      },
+      "currentArticulatedIdle": {
+        "status": "control_prepared",
+        "runtimeFrames": {
+          "16": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f16.png",
+            "sha256": "fee15075e71484de9a47e1142336ac931e2f97505035c1fa332c60d37157f84e"
+          },
+          "37": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-idle-f37.png",
+            "sha256": "7aca9dc4caef5d3c74364b3f8150a79ec03969ace77257f2d01b0497ad7675b2"
+          }
+        },
+        "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+        "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+        "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
+      }
+    },
+    "Sinbad-LungeAttack": {
+      "status": "control_prepared",
+      "neutralFrame": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/gemini-landscape.png",
+        "sha256": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326"
+      },
+      "currentArticulatedLunge": {
+        "status": "control_prepared",
+        "runtimeFrames": {
+          "7": {
+            "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-lungeattack-f07.png",
+            "sha256": "8a15f88446ad1bc5c7edd307f3a1b4b83ae54b5876a306b69f37af1e3e449119"
+          }
+        },
+        "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+        "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+        "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
       }
     }
   },
