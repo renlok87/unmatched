@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-HitReact-Flow",
+  "packetId": "57bdece1f161035bd42b0a799ae1cc949e3d9397bb271b2c46498696694e3af3",
+  "packet": {
+    "packetId": "57bdece1f161035bd42b0a799ae1cc949e3d9397bb271b2c46498696694e3af3",
+    "clipId": "TheJabberwock-H2-HitReact-Flow",
+    "variantMapSha256": "a3fe28511449a2d565850df56a376af9150561b4678c91393f10c55aa615835a",
+    "payloadSha256": {
+      "X.mp4": "0a4b7e51634d09fa8f74c2cd66440ba0f97ef69b85622afc07c145e5ac1b7e09",
+      "Y.mp4": "ec7812ff5f03497d2bb1555d9c222736e6a4c339140429f4b5b29e6c0fdb409f",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "e85297f700f8ec1c3ccf1efde2fe9a685692bf27d6dcea23a4dba6223287cd29",
+      "Y-frames.jpg": "b7adb26850db3e6ac911763c0dadd3cabd5c3c87e3cc7ed7e174aeccf794d302",
+      "brief.md": "16d11c1dfafc5eed4204fe9f91a41e750bcb0b6245bb931cb38b5e3705cc7c8b",
+      "end.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X onset f15/0.625 s, first useful head/wing cues f14–35 and folded recovery f71–87. Maximum spread f35/1.458 s, recovery begins about f59/2.458 s. Near-neutral f89–92; f93 adds a small twitch.",
+        "X holds chest anatomy better but opens the wing across the jaw silhouette and changes the tail from a hook to a broad tip. Y starts down/forward with a crest at f27–28 and rears again, with visibly swollen/smoothed thorax and spaded tail.",
+        "Hind paw patches in both stay within 1 px per axis; pedestal controls within 3 px X and 2 px Y horizontally and 0–1 px vertically. Neither visibly steps."
+      ],
+      "choice": "retake",
+      "packetId": "57bdece1f161035bd42b0a799ae1cc949e3d9397bb271b2c46498696694e3af3",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X f20/0.833 s has the fastest early upper-silhouette change, f34–35 widest head and wing, prolonged pose through f58, then slow closure through f87. X reads as a display during that span and the tail projects about 190–220 px beyond the base on the left in f47–60.",
+        "Y goes down/forward around f26–27 and rears visibly from f36–43, changing chest, forelimb and tail contour. The tail extends by roughly 210–250 px left of the base. No 3D collision can be inferred solely from the projection.",
+        "Both keep camera, pedestal and planted toe patches effectively fixed and return close to the common endpoints near f87. Terminal hold is roughly a quarter second and X drifts at the end."
+      ],
+      "choice": "retake",
+      "packetId": "57bdece1f161035bd42b0a799ae1cc949e3d9397bb271b2c46498696694e3af3",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "evidence": [
+        "X f14–18 supplies an early hinge cue and f20–24 shows the small head dip/yaw with rib seams readable. The chest stays almost in place; actual recoil must be authored. F28–35 opens the profile and crosses the snout with the wing silhouette. F74–82 is a useful direction for folding and f87 is a neutral landmark.",
+        "Splicing X f35 to f71 would skip roughly 120 native pixels at the near-wing tip in one game frame, re-expose the far wing and jump the tail. Y f16–20 offers a stronger downward head cue but immediately extends forward and adds a second beat. The better bounded study is X."
+      ],
+      "choice": "retake",
+      "packetId": "57bdece1f161035bd42b0a799ae1cc949e3d9397bb271b2c46498696694e3af3",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "B",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/B/ref.mp4",
+    "sha256": "b5287d9430cad2e7941ab85595ff64a84f831cc3396e8fe4bca768adb2014cad",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          14,
+          18
+        ],
+        "scope": "Initial near-wing hinge only"
+      },
+      {
+        "frames": [
+          20,
+          24
+        ],
+        "scope": "Small early head angle and first near-wing lag"
+      },
+      {
+        "frames": [
+          74,
+          82
+        ],
+        "scope": "Direction of folding back into the neutral silhouette"
+      },
+      {
+        "frames": [
+          87,
+          87
+        ],
+        "scope": "Neutral pose landmark; exact neutral from supplied endpoint PNG"
+      }
+    ],
+    "rigTiming": "11 samples in 10 intervals at 24 fps. Preserve assigned origin and fixed hind soles. Peak at game f3, fold and recover f4–7, exact neutral f8–10. Author the thorax recoil independently, preserve original jaw and tail, and restrain near-wing motion."
+  },
+  "retakeBrief": "A single short upper-body compression and return. Folded wings remain close to torso. No shoulder display, profile turn, tail whip or silhouette substitution.",
+  "audioObservation": "The original exports include unintended audio; peaks are −0.2 dB (A) and −8.1 dB (B)."
+}

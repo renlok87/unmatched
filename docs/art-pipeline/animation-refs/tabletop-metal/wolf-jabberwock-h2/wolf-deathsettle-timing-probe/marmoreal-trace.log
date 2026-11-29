@@ -1,0 +1,718 @@
+2026.11.29-02.25.30 --- S08 trace open 2026.11.29-02.25.30 ---
+2026.11.29-02.25.30 MS-ANIM settings reduced=0 speed=normal shake=1 saved=1 hop=0.000 lean=10.0 leanIn=60 turn=120 settle=150 ease=1 easeMs=80
+2026.11.29-02.25.31 SETTINGS saved speed=normal reduced=0 shake=1 ruleHints=1 master=100 masterMute=0 ambience=60 ambienceMute=0 music=60 sfx=80 ui=80 vo=80 subtitles=1 describeSounds=0 combatSpeed=1.00 audioApplied=1
+2026.11.29-02.25.31 CUE audio master=100 master_mute=0 ambience=60 ambience_mute=0 gain_master=1.00 gain_ambience=0.60 music=60 sfx=80 ui=80 vo=80 subtitles=1 t=0 applied=start
+2026.11.29-02.25.31 AUDIO-MIX limiter ceiling=-1.5 lookahead=5 makeup=5.0
+2026.11.29-02.25.31 CATCHUP config queued=3 lagMs=1500
+2026.11.29-02.25.31 HUD team chips ready=1 chips=v3 su=12 px=18 mode=absolute tagNames=rule
+2026.11.29-02.25.31 HUD icon texture size=32 ready=1 path=/Game/ArtTests/ARTMarkers/Textures/T_UI_Action_AttackToken_32 texture=32x32 probe=0 plate=1
+2026.11.29-02.25.31 HUD art widget tag impl=umg source=/Game/S08/UI/ArtHud/WBP_S08ArtTag class=/Game/S08/UI/ArtHud/WBP_S08ArtTag.WBP_S08ArtTag_C count=8 missing=- codeDefaultTree=0
+2026.11.29-02.25.31 HUD art widget plate impl=umg source=/Game/S08/UI/ArtHud/WBP_S08ArtPlate class=/Game/S08/UI/ArtHud/WBP_S08ArtPlate.WBP_S08ArtPlate_C parts=1 missing=- codeDefaultTree=0
+2026.11.29-02.25.31 HUD art widget icon impl=umg source=icon-motion-v3 class=/Script/Unmatched.S08AnimatedIconWidget parts=1 missing=- codeDefaultTree=1
+2026.11.29-02.25.31 HUD art widget damage impl=umg source=/Game/S08/UI/ArtHud/WBP_S08ArtDamage class=/Game/S08/UI/ArtHud/WBP_S08ArtDamage.WBP_S08ArtDamage_C parts=1 missing=- codeDefaultTree=0
+2026.11.29-02.25.31 HUD-HINT config ruleHints=1 saved=1 limitDefault=7
+2026.11.29-02.25.31 HUD-SLOT config fly=200 oppHold=1500 own=500 min=1000 fade=250 cap=30000 lowerSu=60 slide=120
+2026.11.29-02.25.31 HUD-ROOT impl=umg created=1 root=/Game/S08/UI/Root/WBP_UmHudRoot game=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C parts=1/1 missing=- layer=1 input=GameAndUI slate=- unknown=- cache=1
+2026.11.29-02.25.31 HUD-CURSOR installed=1 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.25.31 HUD-TOPSTRIP top=umg topSource=/Game/S08/UI/Hud/WBP_UI_HUD_TOP.WBP_UI_HUD_TOP_C conn=/Game/S08/UI/Common/WBP_UmConnectionBadge.WBP_UmConnectionBadge_C status=umg statusSource=/Game/S08/UI/Hud/WBP_UI_HUD_STATUS.WBP_UI_HUD_STATUS_C banner=umg bannerSource=/Game/S08/UI/Hud/WBP_UI_HUD_BANNER.WBP_UI_HUD_BANNER_C turnstrip=umg
+2026.11.29-02.25.31 HUD-PANELS loc=umg locSource=/Game/S08/UI/Hud/WBP_UI_HUD_PANEL_LOC.WBP_UI_HUD_PANEL_LOC_C opp=umg oppSource=/Game/S08/UI/Hud/WBP_UI_HUD_PANEL_OPP.WBP_UI_HUD_PANEL_OPP_C portrait=/Game/S08/UI/Common/WBP_UmPortrait.WBP_UmPortrait_C opphand=umg opphandSource=/Game/S08/UI/Hud/WBP_UI_HUD_OPP_HAND.WBP_UI_HUD_OPP_HAND_C
+2026.11.29-02.25.31 HUD-TURN config portraits=1 ring=marker-turn-ring heartGlow=1 tracker=de cross=1 ringIcon=1 banner=600 panels=umg
+2026.11.29-02.25.31 HUD-HAND-UMG impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-DECKS-UMG impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-DECKPANEL-UMG impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-COMBAT-UMG edge=own created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_COMBAT_EDGE.WBP_UI_HUD_COMBAT_EDGE_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-COMBAT-UMG edge=opp created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_COMBAT_EDGE.WBP_UI_HUD_COMBAT_EDGE_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-COMBAT-UMG center=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_COMBAT.WBP_UI_HUD_COMBAT_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-PENDING-UMG impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_PENDING.WBP_UI_HUD_PENDING_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-SLOT-UMG impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_SLOT.WBP_UI_HUD_SLOT_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-FEED-UMG log=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-FEED-UMG toast=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_TOAST.WBP_UI_HUD_TOAST_C parts=1 missing=- toastSource=/Game/S08/UI/Common/WBP_UmToast.WBP_UmToast_C
+2026.11.29-02.25.31 HUD-FEED-UMG sub=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_SUB.WBP_UI_HUD_SUB_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-ACTIONS impl=umg created=1 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C parts=1 missing=-
+2026.11.29-02.25.31 HUD-INSPECT-UMG impl=umg created=1 source=/Game/S08/UI/Screens/WBP_UI_SCR_INSPECT.WBP_UI_SCR_INSPECT_C parts=1 missing=-
+2026.11.29-02.25.31 RENDER preset applied=High flag=S08RenderPreset
+2026.11.29-02.25.31 BENCH start (W4-A backend-less render bench)
+2026.11.29-02.27.00 HUD-SCALE dpi=1.000 app=1.000 canvas=1920x1080 window=1920x1080 ui=100 uiSet=100 class=L legacy=0
+2026.11.29-02.27.00 HUD-KEYHINTS mode=auto shown=1 completedMatches=0
+2026.11.29-02.27.00 HUD-TURNSTRIP hidden mode=compact
+2026.11.29-02.27.00 HUD-PENDING view=hidden kind=- head=- body=- queue=0 pick=0/0 sel=-1 seq=0
+2026.11.29-02.27.01 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=none overlapField=0 window=1920x1080 hand=376..1324 handVisible=208 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.01 FX postprocess volume=spawned priority=200 unbound=1
+2026.11.29-02.27.02 HUD-SCREENS end reconnect=/Game/S08/UI/Screens/WBP_UI_SCR_RECONNECT.WBP_UI_SCR_RECONNECT_C gameover=/Game/S08/UI/Screens/WBP_UI_SCR_GAMEOVER.WBP_UI_SCR_GAMEOVER_C aborted=/Game/S08/UI/Screens/WBP_UI_SCR_ABORTED.WBP_UI_SCR_ABORTED_C parts=111 missing=-
+2026.11.29-02.27.02 HUD-COMBAT center=hidden seq=-1 lines=0 current=-1
+2026.11.29-02.27.02 HUD-LOG shown=0 total=0 hidden=1 open=0 class=L
+2026.11.29-02.27.02 ARTLOOK art=1 source=default heroes=v2 tray=on env=on review=1 legacyRender=0 markers=0 aliases=-ArtPreviewHeroesV2,-ArtPreviewDiorama hud=ring:marker-turn-ring,glow:on,tracker:de,cross:on dpi=project portraits=avatar cards=art chips=v3 hudImpl=umg move=ease80 facing=v1 faceCap=medusa10 baseDigit=on heroMat=on fx=on hitFx=flash fieldFx=on combatFx=on figureCue=overlay damage=v2 death=ash abilityFx=on
+2026.11.29-02.27.02 ARTPREVIEW diorama requested mesh=/Game/PipelineCandidates/TableBase/20260928-table-base-tripo-h31/Meshes/SM_TableBase.SM_TableBase mi=MI_TableBase_Candidate
+2026.11.29-02.27.02 ARTPREVIEW envlayout enabled dir=Config/ArtBoards/EnvLayouts source=pak files=5 names=baskervillemanor.layout.json+marmoreal.layout.json+sarpedon.layout.json+sherwoodforest.layout.json+soho.layout.json overlays=baskervillemanor.concept.layout.json+baskervillemanor.scene.layout.json+marmoreal.concept.layout.json+marmoreal.user.layout.json+sarpedon.concept.layout.json+sarpedon.scene.layout.json+sarpedon.user.layout.json+sherwoodforest.concept.layout.json+sherwoodforest.scene.layout.json+soho.concept.layout.json
+2026.11.29-02.27.02 ARTPREVIEW board profiles loaded=1 revision=28 boards=5 zoneStyles=11 lightProfiles=5 errors=0 path=Config/ArtBoards/S08ArtBoardProfiles.json
+2026.11.29-02.27.02 ARTPREVIEW board profiles source=pak sha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd
+2026.11.29-02.27.03 ARTPREVIEW zone content instances=12/12 glyphMeshes=11/11
+2026.11.29-02.27.04 ARTPREVIEW zone keyline content mi=MI_ART005_Zone_Keyline glyphKeyMeshes=11/11 color=#111317
+2026.11.29-02.27.04 ARTPREVIEW game layer material=M_S08_GameLayerUnlit unlitEyeAdaptInv=1 legacyRender=0
+2026.11.29-02.27.04 ARTPREVIEW board assets ready tiles=1 zoneMaterials=2
+2026.11.29-02.27.04 ARTPREVIEW medusa candidate variant=face-neck-v2 mesh=SK_Medusa_FaceNeck_v2Candidate requested=(default)
+2026.11.29-02.27.05 FX prewarm systems=7 ms=1239
+2026.11.29-02.27.05 FX grade scale=(1.000,1.000,1.000) pow=(1.000,1.000,1.000) source=neutral
+2026.11.29-02.27.06 ARTPREVIEW texture-preload what=map profile=Marmoreal textures=2 resident=T_Marmoreal_Map_BC_4K=1/1,T_Marmoreal_Map_GameMask_4K=1/1 ms=1
+2026.11.29-02.27.06 ARTPREVIEW map-image assets map=Marmoreal mi=MI_Marmoreal_MapBoard material=M_MapBoard bc=T_Marmoreal_Map_BC_4K mask=T_Marmoreal_Map_GameMask_4K boundBc=1 boundMask=1 sdf=1 id=1
+2026.11.29-02.27.06 ARTPREVIEW board profile=marmoreal-original match=boardId board=7x6 boardId=c121b47f8d6eb28daccb76d05 surface=map-image light=marmoreal-night artFixture=0 map=Marmoreal
+2026.11.29-02.27.06 ARTPREVIEW light profile=marmoreal-night name=key role=key kind=directional at=(-350,-150,600) intensity=3.5 units=lux radius=0 color=(0.62,0.72,0.95) shadow=1
+2026.11.29-02.27.06 ARTPREVIEW light profile=marmoreal-night name=moon-pool role=cool kind=point at=(0,0,750) intensity=260 units=candelas radius=1250 color=(0.82,0.88,1.00) shadow=0
+2026.11.29-02.27.06 ARTPREVIEW sky profile=marmoreal-night cubemap=/Game/S08/Render/TC_S08_AmbientDome loaded=1 spawned=1 intensity=3 color=(0.60,0.70,1.00) lowerBlack=0
+2026.11.29-02.27.06 ARTPREVIEW fog profile=marmoreal-night spawned=1 color=(0.2000,0.2550,0.4600) density=0.32 falloff=0.2 heightZ=-400 start=2900 end=6000 maxOpacity=1.00 volumetric=0
+2026.11.29-02.27.06 ARTPREVIEW exposure profile=marmoreal-night method=histogram-fixed min=4.14106 max=4.14106 bias=0.000 ev100=2.05 volume=1
+2026.11.29-02.27.06 ARTPREVIEW lights applied profile=marmoreal-night directional=1 shadow=1 points=1 pointShadows=0 budgetOk=1
+2026.11.29-02.27.06 ARTPREVIEW render profile=marmoreal-night units=candelas sky=1 exposure=1 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 legacyRender=0
+2026.11.29-02.27.06 ARTPREVIEW map grade profile=marmoreal-night source=profile nightEV=-0.35 nightSaturation=0.75 lift=1.75 nightTint=(0.9700,1.0000,1.0500) maskSaturation=1.44 liftSaturation=1.30 maskInverseTint=(0.9830,1.0100,0.9470) graph=v2 maskTerms=1
+2026.11.29-02.27.06 ARTPREVIEW map frame wood=frame-wood material=M_MapFrameWood valueScaleSrgb=0.70 valueScaleLinear=0.4563 saturation=0.75
+2026.11.29-02.27.06 ARTPREVIEW map frame kit=frame-002 parts=20 corner=4 a=4 b=8 mid=4 segments=5x3 stretch=1.000000x1.000000 exactFit=1 woodSlots=20/20 ironSlots=8 wood=MID_M_MapFrameWood_0 iron=MI_MapFrame002_Iron ironProudUU=2.0 replaces=bars+corners
+2026.11.29-02.27.06 ARTPREVIEW board active profile=marmoreal-original 7x6 surface=map-image map=Marmoreal spaces=31 links=42 starts=4 zoneKeys=8 multizone=21 triple=7 obstacles=11 size=891.3x577.3 src=1337x866 uuPerPx=0.6666667 frameUU=24 surfaceParts=0 corners=0 zoneMarks=0 lattice=0 pick=445.7x288.7 mi=MI_Marmoreal_MapBoard wood=1 expectOk=1
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=blue spaces=14 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=brown spaces=7 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=gray spaces=6 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=green spaces=14 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=purple spaces=5 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=red spaces=4 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=violet spaces=4 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW board map zone key=yellow spaces=5 (painted, no zone marks)
+2026.11.29-02.27.06 ARTPREVIEW envlayout variant=concept map=marmoreal status=ok file=marmoreal.concept.layout.json sha256=1bf8a0ace3504708023bce2561430a2d82a26cd31cd02d7efc642bdc5d8752a5 propsRemoved=64 propsReplaced=0 propsAdded=0 fxRemoved=2 fxRemovedWithAnchor=8 fxReplaced=0 fxAdded=4 errors=0
+2026.11.29-02.27.06 ARTPREVIEW envlayout light id=lamp-nw kind=point at=(-520.0,-365.0,105.0) intensity=80 units=candelas radius=480 color=#FF9A45 shadow=0
+2026.11.29-02.27.06 ARTPREVIEW envlayout light id=lamp-ne kind=point at=(520.0,-365.0,105.0) intensity=80 units=candelas radius=480 color=#FF9A45 shadow=0
+2026.11.29-02.27.06 ARTPREVIEW envlayout light id=lamp-w kind=point at=(-520.0,130.0,105.0) intensity=75 units=candelas radius=460 color=#FF9A45 shadow=0
+2026.11.29-02.27.06 ARTPREVIEW envlayout light id=lamp-e kind=point at=(520.0,130.0,105.0) intensity=75 units=candelas radius=460 color=#FF9A45 shadow=0
+2026.11.29-02.27.06 ARTPREVIEW envlayout light id=portal-glow kind=point at=(0.0,-380.0,120.0) intensity=65 units=candelas radius=380 color=#FFB066 shadow=0
+2026.11.29-02.27.07 ARTPREVIEW envlayout ground map=marmoreal mode=runtime strips=4 material=MI_EnvGround_Marmoreal z=-1.0 outer=(-780.0,-515.0)..(780.0,425.0) hole=(-467.7,-310.7)..(467.7,310.7) splatRect=(-820.0,-560.0)..(820.0,470.0) splatCovers=1 areaUU2=885246 falls=0/0 fallCards=0 status=ok
+2026.11.29-02.27.08 ARTPREVIEW envlayout fx id=petals-sakura-w system=NS_Env_CherryPetals anchor=- at=(-565.3,-49.5,235.9) yaw=0.0 scale=1.000 seed=506619806 warmup=6.00s ticks=180 mode=frozen particles=0 emitters=1 gpuEmitters=0 deterministic=1 nearBand=0 user=Color:(24,9,40)+Drag:1+Gravity:(-2,0,-16)+Lifetime Max:9+Lifetime Min:6+Maximum_Noise Strength:8+Minimum_Noise Strength:4+SpawnRate:4+Sphere Radius:50+Sprite Size Max:(7,7)+Sprite Size Min:(5,5) reason=bench
+2026.11.29-02.27.08 ARTPREVIEW envlayout fx id=petals-sakura-e system=NS_Env_CherryPetals anchor=- at=(565.3,-49.5,235.9) yaw=0.0 scale=1.000 seed=1837831894 warmup=6.00s ticks=180 mode=frozen particles=0 emitters=1 gpuEmitters=0 deterministic=1 nearBand=0 user=Color:(24,9,40)+Drag:1+Gravity:(2,0,-16)+Lifetime Max:9+Lifetime Min:6+Maximum_Noise Strength:8+Minimum_Noise Strength:4+SpawnRate:4+Sphere Radius:50+Sprite Size Max:(7,7)+Sprite Size Min:(5,5) reason=bench
+2026.11.29-02.27.08 ARTPREVIEW envlayout fx id=fireflies-garden-w system=NS_Env_FirefliesDot anchor=- at=(-580.8,135.5,37.0) yaw=0.0 scale=1.000 seed=1378048304 warmup=3.50s ticks=105 mode=frozen particles=0 emitters=1 gpuEmitters=0 deterministic=1 nearBand=0 user=Color:(3.55,2.13,0.3)+Lifetime Max:6+Lifetime Min:4+Noise Strength:6+SpawnRate:3+Sphere Radius:22+Uniform Sprite Size Max:4.6+Uniform Sprite Size Min:3.5 reason=bench
+2026.11.29-02.27.08 ARTPREVIEW envlayout fx id=fireflies-garden-e system=NS_Env_FirefliesDot anchor=- at=(580.8,135.5,37.0) yaw=0.0 scale=1.000 seed=563751032 warmup=3.50s ticks=105 mode=frozen particles=0 emitters=1 gpuEmitters=0 deterministic=1 nearBand=0 user=Color:(3.55,2.13,0.3)+Lifetime Max:6+Lifetime Min:4+Noise Strength:6+SpawnRate:3+Sphere Radius:22+Uniform Sprite Size Max:4.6+Uniform Sprite Size Min:3.5 reason=bench
+2026.11.29-02.27.08 ARTPREVIEW envlayout fx map=marmoreal fx=4 layoutFx=4 missingSystems=0 skippedMissing=0 skippedDisabled=0 skippedAnchor=0 skippedInsideMap=0 skippedLightRenderer=0 nearBand=0 gpuEmitters=0 nonDeterministic=0 particles=0 userSet=38 userMissing=0 mode=frozen still=4 reducedOff=0 reason=bench
+2026.11.29-02.27.08 ARTPREVIEW envlayout map=marmoreal props=0 lights=5 missingMeshes=0 layoutProps=0 layoutLights=5 skippedMissing=0 skippedInsideMap=0 intrusions=0 outsideTray=0 outsideKit=0 shadowCasters=0 profilePoints=1 combinedPoints=6 combinedBudgetOk=1 tray=layout trayApronMismatch=0 profile=marmoreal-original boardId=c121b47f8d6eb28daccb76d05 file=Config/ArtBoards/EnvLayouts/marmoreal.layout.json sha256=86ab7a052e7fb6daa9d643044f077c28ae4f934293d48dfc7c2af18666eeae3a source=pak status=ok
+2026.11.29-02.27.08 ARTPREVIEW concept-paste mode=on profile=marmoreal-original map=marmoreal reason=default default=on flag=- cmdVariant=- envVariant=concept:ok overlay=marmoreal.concept.layout.json overlaySha256=1bf8a0ace3504708023bce2561430a2d82a26cd31cd02d7efc642bdc5d8752a5 spec=tools/art/concept_paste/marmoreal.paste.json manifest=tools/art/concept_paste/manifest.marmoreal.json hide=tray+ground+waterfalls+backdrop+fog+baseProps+baseFx+layoutLights kind=paste
+2026.11.29-02.27.08 ARTPREVIEW texture-preload what=paste profile=marmoreal-original textures=3 resident=T_Marmoreal_ConceptPlateA=1/1,T_Marmoreal_ConceptPlateB=1/1,T_Marmoreal_ConceptAnim=1/1 ms=1
+2026.11.29-02.27.08 ARTPREVIEW concept-paste sheet profile=marmoreal-original mesh=SM_Marmoreal_ConceptSheet triangles=7486 bounds=(-1452.4,-999.5,-175.1)..(1452.4,699.8,510.0) slots=1 plateA=T_Marmoreal_ConceptPlateA plateB=T_Marmoreal_ConceptPlateB mask=- cut=(467.67,310.67) minZ=-60.0 outside=clip
+2026.11.29-02.27.08 ARTPREVIEW concept-paste light id=lantern-nw kind=point at=(-448.5,-435.0,97.0) intensity=80 units=candelas radius=480 color=#FF9A45 shadow=0 flicker=0.09@4.0Hz
+2026.11.29-02.27.08 ARTPREVIEW concept-paste light id=lantern-ne kind=point at=(445.7,-433.2,97.0) intensity=80 units=candelas radius=480 color=#FF9A45 shadow=0 flicker=0.10@4.5Hz
+2026.11.29-02.27.08 ARTPREVIEW concept-paste light id=lantern-w kind=point at=(-659.7,108.4,97.0) intensity=75 units=candelas radius=460 color=#FF9A45 shadow=0 flicker=0.12@5.0Hz
+2026.11.29-02.27.08 ARTPREVIEW concept-paste light id=lantern-e kind=point at=(668.8,110.4,97.0) intensity=75 units=candelas radius=460 color=#FF9A45 shadow=0 flicker=0.11@5.5Hz
+2026.11.29-02.27.08 ARTPREVIEW concept-paste light id=portal-glow kind=point at=(-4.1,-410.5,260.7) intensity=65 units=candelas radius=380 color=#FFB066 shadow=0 flicker=0.00@0.0Hz
+2026.11.29-02.27.08 ARTPREVIEW concept-paste status=ok profile=marmoreal-original sheet=1 sea=0 lights=5 blobs=0 flows=0 seaFlow=0 flowFrozen=1 water=0 grade=aces-inverse gainLinear=1.0000 emissiveScale=1.0000(block) devignette=0.400 fit=(3.0302,2.8923,3.1758)^(1.0578,1.0701,1.0398) calib=0 camera=(-0.0,1557.0,2223.7) pitch=-55 yaw=-90 hfov=35 size=1920x1080 homography=identity rectA=(0.0,0.0,1920.0,1080.0) rectB=(-384.0,-216.0,2688.0,1512.0) cut=(467.67,310.67) lit=0 lumenGI=0 shadow=0
+2026.11.29-02.27.08 ARTPREVIEW concept-paste hide profile=marmoreal-original props=0 fx=0 layoutLights=5 ground=4 sea=0 waterfalls=0 fog=1 backdrop=1 overlayProps=0 overlayFx=4
+2026.11.29-02.27.08 ARTPREVIEW concept-paste budget profile=marmoreal-original profilePoints=1 conceptLights=5 layoutLightsVisible=0 combinedPoints=6 combinedBudgetOk=1
+2026.11.29-02.27.08 ARTPREVIEW concept-paste anim profile=marmoreal-original mode=frozen flickers=0 sways=0 winds=0/0 missingProps=0
+2026.11.29-02.27.08 ARTPREVIEW concept-paste anim profile=marmoreal-original mask=T_Marmoreal_ConceptAnim lanterns=6 synced=4 wind=0.40@0.25 mist=0.22 frozen=1 reason=bench use=1 status=ok
+2026.11.29-02.27.08 ARTLOOK board=marmoreal-original backdrop=paste(default)
+2026.11.29-02.27.08 ARTPREVIEW envlayout tray map=marmoreal source=layout outerHalf=780.0x470.0 offsetY=-45.0 frameHalf=469.7x312.7 mesh=T2 t2Top=780.0x470.0 mismatchUU=0.0
+2026.11.29-02.27.09 ARTPREVIEW diorama tray-t2 loaded mesh=/Game/PipelineCandidates/TableBase/T2b/SM_TableBase_T2b mi=MI_TableBase_T2b_Marmoreal kind=T2b
+2026.11.29-02.27.09 ARTPREVIEW diorama tray=/Game/PipelineCandidates/TableBase/T2b/SM_TableBase_T2b.SM_TableBase_T2b mi=MI_TableBase_T2b_Marmoreal surface=map-image yaw=0.0 scale=1.000x1.000x1.000 bounds=(-815.7,-546.3,-215.7)..(815.7,456.3,1.7) size=1631.4x1002.6x217.5 topZ=-3.0 boardHalf=469.7x312.7 rimUU=112.3 collision=none kind=T2b topHalf=780.0x470.0 layoutHalf=780.0x470.0 offset=(0.0,-45.0) source=layout mismatchUU=0.0 match=1 anisotropy=1.000 lipTopZ=1.7 lipBandUU=20.0
+2026.11.29-02.27.09 ARTPREVIEW concept-paste tray hidden profile=marmoreal-original mesh=SM_TableBase_T2b (the painted island replaces it)
+2026.11.29-02.27.09 MS-HL assets plate=M_UM_MovePlate path=- ghost=- plane=Plane ready=1
+2026.11.29-02.27.09 MS-HL build n=1 spaces=31 channels=4 isms=1 instances=153 shape=circle style=board plate=#FFC857 path=#FFC857 ready=1
+2026.11.29-02.27.09 MS-HL geom style=board ring=32.75..39.25 inBand=1 outline=39.60..41.00 outlineOk=1 occupiedClear=30.00 clearOk=1 pipCut=15.0 pipHalf=9.2 pipClear=1 ok=1
+2026.11.29-02.27.09 CAMERA extents source=map-image half=445.7x288.7 dist=2340.2 fit=1872.2 k1Mul=1.250
+2026.11.29-02.27.09 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.09 CAMERA dist=2340 loc=(0,1342,1917) pitch=-55 yaw=-90
+2026.11.29-02.27.09 CAMERA config overview=2340.2 nearest=300.0 farthest=2880.2 zoomRange=0.81-7.80 fit=1872.2 k1Mul=1.250 minDist=300.0 outRatio=0.650 step=1.250 animMs=200 returnMs=300 followFrom=1.20 source=defaults issues=0
+2026.11.29-02.27.09 BOARD 7x6 cells | control points: (0,0)=(-319,-228,0) (6,5)=(300,250,0) | neighbor pair (dist 89 uu)
+2026.11.29-02.27.09 BOARD topology spaces=31 links=42 starts=3:M03,4:M11,1:M13,2:M31 frame=1337x866px uuPerPx=0.6667 radius=42.0uu (default)
+2026.11.29-02.27.09 ARTPREVIEW team mapping mode=absolute source=fighter-prefix viewerTeam=- p1=f-0-hero,f-0-sk0 p2=f-1-hero,f-1-sk0,f-1-sk1
+2026.11.29-02.27.09 ARTPREVIEW field-marks ring=MI_FX_SelectionRing target=MI_FX_TargetArc outer=36.5
+2026.11.29-02.27.09 ARTLOOK world-labels off=1 reason=vr07
+2026.11.29-02.27.10 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0
+2026.11.29-02.27.10 ARTPREVIEW click capsule fighter=f-0-hero mesh=SK_Alice_TabletopMetal physicsAsset=0 radius=17.0 halfHeight=44.0 top=88.0 bodyCollision=0 source=meshBounds
+2026.11.29-02.27.10 ARTPREVIEW team ring fighter=f-0-hero team=P1 look=P1 mode=absolute shape=circle shown=1 mesh=SM_Marker_TeamRing_P1 fill=#E8C06A keyline=#111317 fillLinear=(0.8070,0.5271,0.1441) zMin=0.60 zMax=1.20 scale=1.00 base=hidden blockout=0 art=1 rim=#FFFFFF
+2026.11.29-02.27.10 ARTPREVIEW anim fighter=f-0-hero clip=Idle len=1.000 event=spawn loop=1 phase=0.8071 seq=-1 asset=AM_Alice_Idle rate=1.00
+2026.11.29-02.27.10 ARTPREVIEW readability contact shadow material=/Game/EnvMaps/M_MapContactShadow.M_MapContactShadow loaded=1
+2026.11.29-02.27.10 ARTPREVIEW readability fighter=f-0-hero hero=1 contactShadow=1 diameterUU=52.0 strength=0.25 leaderPip=1 look=P1 ringScale=1.00
+2026.11.29-02.27.10 ARTPREVIEW field-marks ring=MI_FX_SelectionRing target=MI_FX_TargetArc outer=36.5
+2026.11.29-02.27.10 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal mi=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Materials/MI_TheJabberwock_TabletopMetal_P1 yaw=90.0 scale=1.6745 name=The Jabberwock hero=0 look=P1 base=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SM_TheJabberwock_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Materials/MI_TheJabberwock_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal_Skeleton.SK_TheJabberwock_TabletopMetal_Skeleton clips=1/4 boundsTop=77.04 figureTop=77.04 budget=77.0
+2026.11.29-02.27.10 ARTPREVIEW click capsule fighter=f-0-sk0 mesh=SK_TheJabberwock_TabletopMetal physicsAsset=0 radius=26.3 halfHeight=38.5 top=77.0 bodyCollision=0 source=meshBounds
+2026.11.29-02.27.10 ARTPREVIEW team ring fighter=f-0-sk0 team=P1 look=P1 mode=absolute shape=circle shown=1 mesh=SM_Marker_TeamRing_P1 fill=#E8C06A keyline=#111317 fillLinear=(0.8070,0.5271,0.1441) zMin=0.60 zMax=1.20 scale=0.78 base=hidden blockout=0 art=1 rim=#FFFFFF
+2026.11.29-02.27.10 ARTPREVIEW anim fighter=f-0-sk0 clip=Idle len=1.000 event=spawn loop=1 phase=0.6635 seq=-1 asset=AM_TheJabberwock_Idle rate=1.00
+2026.11.29-02.27.10 ARTPREVIEW readability fighter=f-0-sk0 hero=0 contactShadow=1 diameterUU=40.6 strength=0.25 leaderPip=0 look=P1 ringScale=0.78
+2026.11.29-02.27.10 ARTPREVIEW field-marks ring=MI_FX_SelectionRing target=MI_FX_TargetArc outer=36.5
+2026.11.29-02.27.11 ARTPREVIEW heroesV2 fighter=f-1-hero mesh=/Game/PipelineCandidates/AncientLeshen/H2LD/Meshes/SK_AncientLeshen_H2LD mi=/Game/PipelineCandidates/AncientLeshen/H2LD/Materials/MI_AncientLeshen_H2LD_P2 yaw=270.0 scale=0.9999 name=Ancient Leshen hero=1 look=P2 base=/Game/PipelineCandidates/AncientLeshen/H2LD/Meshes/SM_AncientLeshen_H2LD_Base baseMi=/Game/PipelineCandidates/AncientLeshen/H2LD/Materials/MI_AncientLeshen_H2LD_Base_P2 skeleton=/Game/PipelineCandidates/AncientLeshen/Rig/SK_AncientLeshen_Skeleton.SK_AncientLeshen_Skeleton clips=4/4 boundsTop=73.56 figureTop=55.00 budget=55.0
+2026.11.29-02.27.11 ARTPREVIEW click capsule fighter=f-1-hero mesh=SK_AncientLeshen_H2LD physicsAsset=0 radius=15.9 halfHeight=36.8 top=73.6 bodyCollision=0 source=meshBounds
+2026.11.29-02.27.11 ARTPREVIEW team ring fighter=f-1-hero team=P2 look=P2 mode=absolute shape=hexagon shown=1 mesh=SM_Marker_TeamRing_P2 fill=#5A7F9F keyline=#111317 fillLinear=(0.1022,0.2122,0.3467) zMin=0.60 zMax=1.20 scale=1.00 base=hidden blockout=0 art=1 rim=#FFFFFF
+2026.11.29-02.27.11 ARTPREVIEW anim fighter=f-1-hero clip=Idle len=2.333 event=spawn loop=1 phase=0.3470 seq=-1 asset=AM_AncientLeshen_Idle rate=1.00
+2026.11.29-02.27.11 ARTPREVIEW readability fighter=f-1-hero hero=1 contactShadow=1 diameterUU=52.0 strength=0.25 leaderPip=1 look=P2 ringScale=1.00
+2026.11.29-02.27.11 ARTPREVIEW field-marks ring=MI_FX_SelectionRing target=MI_FX_TargetArc outer=36.5
+2026.11.29-02.27.12 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=90.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6
+2026.11.29-02.27.12 ARTPREVIEW click capsule fighter=f-1-sk0 mesh=SK_Wolf_TabletopMetal physicsAsset=0 radius=21.5 halfHeight=32.8 top=65.6 bodyCollision=0 source=meshBounds
+2026.11.29-02.27.12 ARTPREVIEW team ring fighter=f-1-sk0 team=P2 look=P2 mode=absolute shape=hexagon shown=1 mesh=SM_Marker_TeamRing_P2 fill=#5A7F9F keyline=#111317 fillLinear=(0.1022,0.2122,0.3467) zMin=0.60 zMax=1.20 scale=0.78 base=hidden blockout=0 art=1 rim=#FFFFFF
+2026.11.29-02.27.12 ARTPREVIEW anim fighter=f-1-sk0 clip=Idle len=1.000 event=spawn loop=1 phase=0.8028 seq=-1 asset=AM_Wolf_Idle rate=1.00
+2026.11.29-02.27.12 ARTPREVIEW readability fighter=f-1-sk0 hero=0 contactShadow=1 diameterUU=40.6 strength=0.25 leaderPip=0 look=P2 ringScale=0.78
+2026.11.29-02.27.12 ARTPREVIEW field-marks ring=MI_FX_SelectionRing target=MI_FX_TargetArc outer=36.5
+2026.11.29-02.27.12 ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=270.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6
+2026.11.29-02.27.12 ARTPREVIEW click capsule fighter=f-1-sk1 mesh=SK_Wolf_TabletopMetal physicsAsset=0 radius=21.5 halfHeight=32.8 top=65.6 bodyCollision=0 source=meshBounds
+2026.11.29-02.27.12 ARTPREVIEW team ring fighter=f-1-sk1 team=P2 look=P2 mode=absolute shape=hexagon shown=1 mesh=SM_Marker_TeamRing_P2 fill=#5A7F9F keyline=#111317 fillLinear=(0.1022,0.2122,0.3467) zMin=0.60 zMax=1.20 scale=0.78 base=hidden blockout=0 art=1 rim=#FFFFFF
+2026.11.29-02.27.12 ARTPREVIEW anim fighter=f-1-sk1 clip=Idle len=1.000 event=spawn loop=1 phase=0.5647 seq=-1 asset=AM_Wolf_Idle rate=1.00
+2026.11.29-02.27.12 ARTPREVIEW readability fighter=f-1-sk1 hero=0 contactShadow=1 diameterUU=40.6 strength=0.25 leaderPip=0 look=P2 ringScale=0.78
+2026.11.29-02.27.12 FACING fighter=f-0-hero src=spawn from=270 rest=42 cam=87 off=45 enemy=f-1-sk1 cap=45
+2026.11.29-02.27.12 FACING fighter=f-0-sk0 src=spawn from=90 rest=37 cam=82 off=45 enemy=f-1-sk1 cap=45
+2026.11.29-02.27.12 FACING fighter=f-1-hero src=spawn from=270 rest=138 cam=93 off=45 enemy=f-0-hero cap=45
+2026.11.29-02.27.12 FACING fighter=f-1-sk0 src=spawn from=90 rest=143 cam=98 off=45 enemy=f-0-hero cap=45
+2026.11.29-02.27.12 FACING fighter=f-1-sk1 src=spawn from=270 rest=135 cam=90 off=45 enemy=f-0-hero cap=45
+2026.11.29-02.27.12 ARTPREVIEW hero-light rig fighter=f-0-hero layers=2 height=88.0 channel=1 shadowMaps=0 indirect=0 translucency=0 pedestal=0 key=5.50lux rim=2.75lux key=(-165,95,220)d256/36.177cd/r564/cone22-32/#FFF0E0/spec0.50/contact0.100 rim=(-25,-95,88)d106/3.073cd/r211/cone16-30/#C8D8FF/spec1.00/contact0.000
+2026.11.29-02.27.12 ARTPREVIEW hero-light fighter=f-0-hero state=idle layers=2 lightsOn=2 keyCd=36.177 rimCd=3.073 mul=1.000 pulse=none
+2026.11.29-02.27.12 ARTPREVIEW hero-light rig fighter=f-0-sk0 layers=2 height=77.0 channel=1 shadowMaps=0 indirect=0 translucency=0 pedestal=0 key=5.50lux rim=2.75lux key=(-144,83,193)d225/27.724cd/r494/cone22-32/#FFF0E0/spec0.50/contact0.100 rim=(-22,-83,77)d93/2.355cd/r185/cone16-30/#C8D8FF/spec1.00/contact0.000
+2026.11.29-02.27.12 ARTPREVIEW hero-light fighter=f-0-sk0 state=idle layers=2 lightsOn=2 keyCd=27.724 rimCd=2.355 mul=1.000 pulse=none
+2026.11.29-02.27.12 ARTPREVIEW hero-light rig fighter=f-1-hero layers=2 height=73.6 channel=1 shadowMaps=0 indirect=0 translucency=0 pedestal=0 key=5.50lux rim=2.75lux key=(-138,80,184)d214/25.272cd/r472/cone22-32/#FFF0E0/spec0.50/contact0.100 rim=(-21,-79,74)d88/2.147cd/r177/cone16-30/#C8D8FF/spec1.00/contact0.000
+2026.11.29-02.27.12 ARTPREVIEW hero-light fighter=f-1-hero state=idle layers=2 lightsOn=2 keyCd=25.272 rimCd=2.147 mul=1.000 pulse=none
+2026.11.29-02.27.12 ARTPREVIEW hero-light rig fighter=f-1-sk0 layers=2 height=65.6 channel=1 shadowMaps=0 indirect=0 translucency=0 pedestal=0 key=5.50lux rim=2.75lux key=(-123,71,164)d191/20.117cd/r421/cone22-32/#FFF0E0/spec0.50/contact0.100 rim=(-19,-71,66)d79/1.709cd/r158/cone16-30/#C8D8FF/spec1.00/contact0.000
+2026.11.29-02.27.12 ARTPREVIEW hero-light fighter=f-1-sk0 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.12 ARTPREVIEW hero-light rig fighter=f-1-sk1 layers=2 height=65.6 channel=1 shadowMaps=0 indirect=0 translucency=0 pedestal=0 key=5.50lux rim=2.75lux key=(-123,71,164)d191/20.117cd/r421/cone22-32/#FFF0E0/spec0.50/contact0.100 rim=(-19,-71,66)d79/1.709cd/r158/cone16-30/#C8D8FF/spec1.00/contact0.000
+2026.11.29-02.27.12 ARTPREVIEW hero-light fighter=f-1-sk1 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.12 ARTPREVIEW hero-light board profile=marmoreal-original light=marmoreal-night on=1 reason=profile fighters=5 litFigures=5 layers=2 lightsOn=10 budget=10/14 perFigure<=2 channel=1 frozen=1
+2026.11.29-02.27.12 ARTPREVIEW heroMat fighter=f-0-hero hero=Alice look=P1 A=none B=none
+2026.11.29-02.27.12 ARTPREVIEW heroMat fighter=f-0-sk0 hero=TheJabberwock look=P1 A=none B=none
+2026.11.29-02.27.12 ARTPREVIEW heroMat fighter=f-1-hero hero=AncientLeshen look=P2 A=none B=none
+2026.11.29-02.27.12 ARTPREVIEW heroMat fighter=f-1-sk0 hero=Wolf look=P2 A=none B=none
+2026.11.29-02.27.13 ARTPREVIEW heroMat fighter=f-1-sk1 hero=Wolf look=P2 A=none B=none
+2026.11.29-02.27.13 ARTPREVIEW heroMat board profile=marmoreal-night heroes=0 mids=0
+2026.11.29-02.27.13 ARTPREVIEW heroesV2 summary fighters=5 mapped=5 v2=5
+2026.11.29-02.27.13 FIGHTERS synced n=5 alive=5 own=2 enemy=3
+2026.11.29-02.27.13 MS-HL view source=none rev=2412994616 plates=0 fill=0 ring=0 outline=0 glyph=0 paths=0 updates=1 hover=-
+2026.11.29-02.27.13 BENCH clip-pose poses=5 views=2 fighter=f-1-sk0
+2026.11.29-02.27.13 BENCH scene fixture=S08BenchMarmoreal-WolfJabberwock.json board=7x6 fighters=5 viewer=cmukie55u0000wiao06h107t9 hero=f-1-sk0 art=1 profile=marmoreal-original views=K1+K2x1.6 warmup=5 settle=3 measure=0 fps=30 profileGpu=0 csv=0
+2026.11.29-02.27.13 BENCH shot-delay=0.00
+2026.11.29-02.27.13 HUD-ZONES created=1 layer=0 rollback=-S08SlateHud=zone
+2026.11.29-02.27.13 FX prewarm pass ended components=5
+2026.11.29-02.27.17 BENCH warmup done elapsed=5.2
+2026.11.29-02.27.17 FX grade scale=(3.030,2.892,3.176) pow=(0.945,0.934,0.962) source=profile
+2026.11.29-02.27.17 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_AncientLeshen_DeathSettle rate=1.00
+2026.11.29-02.27.17 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.17 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.17 ARTPREVIEW clippose fighter=f-1-sk0 clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.17 ARTPREVIEW anim fighter=f-1-sk1 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.17 ARTPREVIEW clippose fighter=f-1-sk1 clip=DeathSettle frame=0 t=0.000 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.17 BENCH clip-pose pose=1/5 clip=DeathSettle posed=3
+2026.11.29-02.27.17 BENCH view=K1 overview target=2340.2 fit=1872.2
+2026.11.29-02.27.18 BENCH view=K1 camera settled=1 dist=2340.2 target=2340.2 zoom=1.00
+2026.11.29-02.27.21 BENCH measure view=K1 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=2.10 p50=2.10 p95=2.10 gameMs avg=2.47 p95=2.47 renderMs avg=4.40 p95=4.40
+2026.11.29-02.27.21 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.21 BENCH view=K1 shot-camera dist=2340.2 target=2340.2 exact=1 focus=V(0)
+2026.11.29-02.27.21 ARTPREVIEW figrect fighter=f-0-hero view=K1 x=795 y=424 w=130 h=169
+2026.11.29-02.27.21 ARTPREVIEW figrect fighter=f-0-sk0 view=K1 x=657 y=398 w=128 h=153
+2026.11.29-02.27.21 ARTPREVIEW figrect fighter=f-1-hero view=K1 x=1036 y=461 w=62 h=105
+2026.11.29-02.27.21 ARTPREVIEW figrect fighter=f-1-sk0 view=K1 x=1145 y=412 w=120 h=139
+2026.11.29-02.27.21 ARTPREVIEW figrect fighter=f-1-sk1 view=K1 x=907 y=511 w=116 h=143
+2026.11.29-02.27.21 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(0,1342,1917) rot=(-55,-90,-0)
+2026.11.29-02.27.21 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.21 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(863,542) projected=1 alive=1
+2026.11.29-02.27.21 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(725,504) projected=1 alive=1
+2026.11.29-02.27.21 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(1066,542) projected=1 alive=1
+2026.11.29-02.27.21 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(1201,507) projected=1 alive=1
+2026.11.29-02.27.21 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(964,607) projected=1 alive=1
+2026.11.29-02.27.21 SHOT camera dist=2340.2 target=2340.2 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.00
+2026.11.29-02.27.21 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(731.2,460.8) top=(730.7,456.0) bottom=(731.7,465.5) headPx=9.5 projected=1
+2026.11.29-02.27.21 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(78.8,4.5,50.5) screen=(1064.5,506.5) top=(1064.7,501.9) bottom=(1064.2,511.1) headPx=9.3 projected=1
+2026.11.29-02.27.21 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(176.3,-23.5,51.5) screen=(1192.2,475.7) top=(1192.7,471.1) bottom=(1191.7,480.4) headPx=9.4 projected=1
+2026.11.29-02.27.21 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-5.9,70.8,51.5) screen=(952.0,578.4) top=(952.0,573.8) bottom=(952.0,582.9) headPx=9.1 projected=1
+2026.11.29-02.27.21 SHOT figure fighter=f-0-hero bbox=(820,444,900,573) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.21 SHOT figure fighter=f-0-sk0 bbox=(688,421,755,527) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.21 SHOT figure fighter=f-1-hero bbox=(1028,455,1108,573) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.21 SHOT figure fighter=f-1-sk0 bbox=(1171,433,1238,530) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.21 SHOT figure fighter=f-1-sk1 bbox=(934,533,995,631) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.21 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.21 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.21 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.21 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.21 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.21 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.21 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.21 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.21 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.21 SHOT request file=bench-K1-DeathSettle-f00-1920x1080.png frame=230
+2026.11.29-02.27.21 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f00-1920x1080.png
+2026.11.29-02.27.22 SHOT captured file=bench-K1-DeathSettle-f00-1920x1080.png frame=230 px=1920x1080 sha256=0b9b070fb774c15f216bf5bc80d5c904bc65c88955dd3d0ebbca81f6e9d426f4 order=BGRA saved=1
+2026.11.29-02.27.22 SHOT late begin file=bench-K1-DeathSettle-f00-1920x1080.png frame=230 requestFrame=230
+2026.11.29-02.27.22 SHOT iconstate visible=0 lastFighter=none frame=230
+2026.11.29-02.27.22 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=230
+2026.11.29-02.27.22 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=230
+2026.11.29-02.27.22 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=230
+2026.11.29-02.27.22 SHOT late end file=bench-K1-DeathSettle-f00-1920x1080.png frame=230
+2026.11.29-02.27.22 SHOT hitch file=bench-K1-DeathSettle-f00-1920x1080.png t0=8383 t1=8783 ms=400
+2026.11.29-02.27.22 BENCH shot view=K1 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f00-1920x1080.png
+2026.11.29-02.27.22 ARTPREVIEW selection ring shown fighter=Wolf mesh=Plane
+2026.11.29-02.27.22 ARTPREVIEW hero-light fighter=f-1-sk0 state=active layers=2 lightsOn=2 keyCd=23.134 rimCd=1.965 mul=1.150 pulse=frozen
+2026.11.29-02.27.22 ARTPREVIEW reachable rings cells=6 placed=1 radiusUU=36 segments=48 style=readability color=#FFC857 stroke=#14110C widthUU=3.50 strokeUU=1.50
+2026.11.29-02.27.22 BENCH view=K2x1.6 focus hero=f-1-sk0 zoom=1.60 target=1462.6 clamp=0
+2026.11.29-02.27.22 BENCH view=K2x1.6 camera settled=1 dist=1462.6 target=1462.6 zoom=1.60
+2026.11.29-02.27.25 BENCH measure view=K2x1.6 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=2.11 p50=2.11 p95=2.11 gameMs avg=2.06 p95=2.06 renderMs avg=6.22 p95=6.22
+2026.11.29-02.27.25 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.25 BENCH view=K2x1.6 shot-camera dist=1462.6 target=1462.6 exact=1 focus=V(X=186.73, Y=-31.47, Z=28.00)
+2026.11.29-02.27.25 ARTPREVIEW figrect fighter=f-0-hero view=K2x1.6 x=273 y=442 w=250 h=271
+2026.11.29-02.27.25 ARTPREVIEW figrect fighter=f-0-sk0 view=K2x1.6 x=61 y=400 w=247 h=245
+2026.11.29-02.27.25 ARTPREVIEW figrect fighter=f-1-hero view=K2x1.6 x=681 y=503 w=107 h=167
+2026.11.29-02.27.25 ARTPREVIEW figrect fighter=f-1-sk0 view=K2x1.6 x=869 y=423 w=182 h=222
+2026.11.29-02.27.25 ARTPREVIEW figrect fighter=f-1-sk1 view=K2x1.6 x=453 y=583 w=213 h=231
+2026.11.29-02.27.25 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(187,807,1226) rot=(-55,-90,-0)
+2026.11.29-02.27.25 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.25 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(417,630) projected=1 alive=1
+2026.11.29-02.27.25 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(205,568) projected=1 alive=1
+2026.11.29-02.27.25 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(741,631) projected=1 alive=1
+2026.11.29-02.27.25 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(960,573) projected=1 alive=1
+2026.11.29-02.27.25 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(570,736) projected=1 alive=1
+2026.11.29-02.27.25 SHOT camera dist=1462.6 target=1462.6 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.60
+2026.11.29-02.27.25 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(193.9,501.5) top=(191.3,494.0) bottom=(196.5,508.9) headPx=15.8 projected=1
+2026.11.29-02.27.25 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(78.8,4.5,50.5) screen=(729.1,575.4) top=(728.3,568.2) bottom=(729.9,582.7) headPx=14.6 projected=1
+2026.11.29-02.27.25 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(176.3,-23.5,51.5) screen=(937.9,525.3) top=(937.8,517.9) bottom=(937.9,532.6) headPx=14.7 projected=1
+2026.11.29-02.27.25 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-5.9,70.8,51.5) screen=(536.4,694.6) top=(534.9,687.5) bottom=(537.9,701.6) headPx=14.4 projected=1
+2026.11.29-02.27.25 SHOT selection fighter=f-1-sk0 ownCell=(5,2) legal=7 destinations=6 ownCellExcluded=1 plateFighter=none
+2026.11.29-02.27.25 SHOT reachable fighter=f-1-sk0 n=6 cells=(4,1)(5,1)(6,1)(3,2)(6,2)(6,3)
+2026.11.29-02.27.25 SHOT figure fighter=f-0-hero bbox=(319,474,482,680) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.25 SHOT figure fighter=f-0-sk0 bbox=(117,437,257,606) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.25 SHOT figure fighter=f-1-hero bbox=(667,493,802,681) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.25 SHOT figure fighter=f-1-sk0 bbox=(912,456,1008,611) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.25 SHOT figure fighter=f-1-sk1 bbox=(502,620,621,777) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.25 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.25 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.25 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.25 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.25 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.25 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.25 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.25 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.25 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.25 SHOT request file=bench-K2x1.6-DeathSettle-f00-1920x1080.png frame=327
+2026.11.29-02.27.25 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f00-1920x1080.png
+2026.11.29-02.27.26 SHOT captured file=bench-K2x1.6-DeathSettle-f00-1920x1080.png frame=327 px=1920x1080 sha256=e55ff5c245252757a41c0e0bd4a0b3fd1b829fe2b705b4e74cfcebb2f183bdae order=BGRA saved=1
+2026.11.29-02.27.26 SHOT late begin file=bench-K2x1.6-DeathSettle-f00-1920x1080.png frame=327 requestFrame=327
+2026.11.29-02.27.26 SHOT iconstate visible=0 lastFighter=none frame=327
+2026.11.29-02.27.26 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=327
+2026.11.29-02.27.26 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=327
+2026.11.29-02.27.26 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=327
+2026.11.29-02.27.26 SHOT late end file=bench-K2x1.6-DeathSettle-f00-1920x1080.png frame=327
+2026.11.29-02.27.26 SHOT hitch file=bench-K2x1.6-DeathSettle-f00-1920x1080.png t0=12124 t1=12524 ms=400
+2026.11.29-02.27.26 BENCH shot view=K2x1.6 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f00-1920x1080.png
+2026.11.29-02.27.26 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_AncientLeshen_DeathSettle rate=1.00
+2026.11.29-02.27.26 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=5 t=0.208 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.26 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.26 ARTPREVIEW clippose fighter=f-1-sk0 clip=DeathSettle frame=5 t=0.208 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.26 ARTPREVIEW anim fighter=f-1-sk1 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.26 ARTPREVIEW clippose fighter=f-1-sk1 clip=DeathSettle frame=5 t=0.208 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.26 BENCH clip-pose pose=2/5 clip=DeathSettle posed=3
+2026.11.29-02.27.26 ARTPREVIEW hero-light fighter=f-1-sk0 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.26 BENCH view=K1 overview target=2340.2 fit=1872.2
+2026.11.29-02.27.26 BENCH view=K1 camera settled=1 dist=2340.2 target=2340.2 zoom=1.00
+2026.11.29-02.27.29 BENCH measure view=K1 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=2.73 p50=2.73 p95=2.73 gameMs avg=2.03 p95=2.03 renderMs avg=4.23 p95=4.23
+2026.11.29-02.27.29 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.29 BENCH view=K1 shot-camera dist=2340.2 target=2340.2 exact=1 focus=V(0)
+2026.11.29-02.27.29 ARTPREVIEW figrect fighter=f-0-hero view=K1 x=795 y=424 w=130 h=169
+2026.11.29-02.27.29 ARTPREVIEW figrect fighter=f-0-sk0 view=K1 x=657 y=398 w=128 h=153
+2026.11.29-02.27.29 ARTPREVIEW figrect fighter=f-1-hero view=K1 x=1036 y=461 w=62 h=105
+2026.11.29-02.27.29 ARTPREVIEW figrect fighter=f-1-sk0 view=K1 x=1145 y=412 w=120 h=139
+2026.11.29-02.27.29 ARTPREVIEW figrect fighter=f-1-sk1 view=K1 x=907 y=511 w=116 h=143
+2026.11.29-02.27.29 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(0,1342,1917) rot=(-55,-90,-0)
+2026.11.29-02.27.29 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.29 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(863,542) projected=1 alive=1
+2026.11.29-02.27.29 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(725,504) projected=1 alive=1
+2026.11.29-02.27.29 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(1066,542) projected=1 alive=1
+2026.11.29-02.27.29 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(1201,507) projected=1 alive=1
+2026.11.29-02.27.29 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(964,607) projected=1 alive=1
+2026.11.29-02.27.29 SHOT camera dist=2340.2 target=2340.2 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.00
+2026.11.29-02.27.29 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(731.2,460.8) top=(730.7,456.0) bottom=(731.7,465.5) headPx=9.5 projected=1
+2026.11.29-02.27.29 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(78.7,3.0,50.7) screen=(1064.3,504.7) top=(1064.5,500.0) bottom=(1064.1,509.3) headPx=9.3 projected=1
+2026.11.29-02.27.29 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(176.2,-23.5,51.4) screen=(1192.1,475.8) top=(1192.6,471.1) bottom=(1191.7,480.5) headPx=9.4 projected=1
+2026.11.29-02.27.29 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-5.9,70.8,51.4) screen=(952.0,578.5) top=(952.0,573.9) bottom=(952.0,583.0) headPx=9.1 projected=1
+2026.11.29-02.27.29 SHOT figure fighter=f-0-hero bbox=(820,444,900,573) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.29 SHOT figure fighter=f-0-sk0 bbox=(688,421,755,527) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.29 SHOT figure fighter=f-1-hero bbox=(1028,455,1108,573) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.29 SHOT figure fighter=f-1-sk0 bbox=(1171,433,1238,530) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.29 SHOT figure fighter=f-1-sk1 bbox=(934,533,995,631) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.29 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.29 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.29 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.29 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.29 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.29 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.29 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.29 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.29 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.29 SHOT request file=bench-K1-DeathSettle-f05-1920x1080.png frame=426
+2026.11.29-02.27.29 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f05-1920x1080.png
+2026.11.29-02.27.30 SHOT captured file=bench-K1-DeathSettle-f05-1920x1080.png frame=426 px=1920x1080 sha256=5bdf60e3dc1f56bf874310948cf0909a89d6e5b7340ee5239a779759d9f64169 order=BGRA saved=1
+2026.11.29-02.27.30 SHOT late begin file=bench-K1-DeathSettle-f05-1920x1080.png frame=426 requestFrame=426
+2026.11.29-02.27.30 SHOT iconstate visible=0 lastFighter=none frame=426
+2026.11.29-02.27.30 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=426
+2026.11.29-02.27.30 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=426
+2026.11.29-02.27.30 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=426
+2026.11.29-02.27.30 SHOT late end file=bench-K1-DeathSettle-f05-1920x1080.png frame=426
+2026.11.29-02.27.30 SHOT hitch file=bench-K1-DeathSettle-f05-1920x1080.png t0=15985 t1=16385 ms=400
+2026.11.29-02.27.30 BENCH shot view=K1 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f05-1920x1080.png
+2026.11.29-02.27.30 ARTPREVIEW selection ring shown fighter=Wolf mesh=Plane
+2026.11.29-02.27.30 ARTPREVIEW hero-light fighter=f-1-sk0 state=active layers=2 lightsOn=2 keyCd=23.134 rimCd=1.965 mul=1.150 pulse=frozen
+2026.11.29-02.27.30 ARTPREVIEW reachable rings cells=6 placed=1 radiusUU=36 segments=48 style=readability color=#FFC857 stroke=#14110C widthUU=3.50 strokeUU=1.50
+2026.11.29-02.27.30 BENCH view=K2x1.6 focus hero=f-1-sk0 zoom=1.60 target=1462.6 clamp=0
+2026.11.29-02.27.31 BENCH view=K2x1.6 camera settled=1 dist=1462.6 target=1462.6 zoom=1.60
+2026.11.29-02.27.34 BENCH measure view=K2x1.6 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=9.78 p50=9.78 p95=9.78 gameMs avg=2.01 p95=2.01 renderMs avg=4.89 p95=4.89
+2026.11.29-02.27.34 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.34 BENCH view=K2x1.6 shot-camera dist=1462.6 target=1462.6 exact=1 focus=V(X=186.73, Y=-31.47, Z=28.00)
+2026.11.29-02.27.34 ARTPREVIEW figrect fighter=f-0-hero view=K2x1.6 x=273 y=442 w=250 h=271
+2026.11.29-02.27.34 ARTPREVIEW figrect fighter=f-0-sk0 view=K2x1.6 x=61 y=400 w=247 h=245
+2026.11.29-02.27.34 ARTPREVIEW figrect fighter=f-1-hero view=K2x1.6 x=681 y=503 w=107 h=167
+2026.11.29-02.27.34 ARTPREVIEW figrect fighter=f-1-sk0 view=K2x1.6 x=869 y=423 w=182 h=222
+2026.11.29-02.27.34 ARTPREVIEW figrect fighter=f-1-sk1 view=K2x1.6 x=453 y=583 w=213 h=231
+2026.11.29-02.27.34 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(187,807,1226) rot=(-55,-90,-0)
+2026.11.29-02.27.34 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.34 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(417,630) projected=1 alive=1
+2026.11.29-02.27.34 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(205,568) projected=1 alive=1
+2026.11.29-02.27.34 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(741,631) projected=1 alive=1
+2026.11.29-02.27.34 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(960,573) projected=1 alive=1
+2026.11.29-02.27.34 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(570,736) projected=1 alive=1
+2026.11.29-02.27.34 SHOT camera dist=1462.6 target=1462.6 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.60
+2026.11.29-02.27.34 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(193.9,501.5) top=(191.3,494.0) bottom=(196.5,508.9) headPx=15.8 projected=1
+2026.11.29-02.27.34 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(78.7,3.0,50.7) screen=(729.0,572.5) top=(728.2,565.2) bottom=(729.8,579.7) headPx=14.6 projected=1
+2026.11.29-02.27.34 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(176.2,-23.5,51.4) screen=(937.8,525.4) top=(937.7,518.1) bottom=(937.9,532.7) headPx=14.7 projected=1
+2026.11.29-02.27.34 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-5.9,70.8,51.4) screen=(536.4,694.7) top=(534.9,687.7) bottom=(537.9,701.7) headPx=14.4 projected=1
+2026.11.29-02.27.34 SHOT selection fighter=f-1-sk0 ownCell=(5,2) legal=7 destinations=6 ownCellExcluded=1 plateFighter=none
+2026.11.29-02.27.34 SHOT reachable fighter=f-1-sk0 n=6 cells=(4,1)(5,1)(6,1)(3,2)(6,2)(6,3)
+2026.11.29-02.27.34 SHOT figure fighter=f-0-hero bbox=(319,474,482,680) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.34 SHOT figure fighter=f-0-sk0 bbox=(117,437,257,606) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.34 SHOT figure fighter=f-1-hero bbox=(667,493,802,681) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.34 SHOT figure fighter=f-1-sk0 bbox=(912,456,1008,611) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.34 SHOT figure fighter=f-1-sk1 bbox=(502,620,621,777) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.34 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.34 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.34 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.34 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.34 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.34 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.34 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.34 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.34 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.34 SHOT request file=bench-K2x1.6-DeathSettle-f05-1920x1080.png frame=519
+2026.11.29-02.27.34 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f05-1920x1080.png
+2026.11.29-02.27.35 SHOT captured file=bench-K2x1.6-DeathSettle-f05-1920x1080.png frame=519 px=1920x1080 sha256=af766507fbb73e769280dc9a6e6c1dab058c850fffcb9645aa5ed7a19fc43d7f order=BGRA saved=1
+2026.11.29-02.27.35 SHOT late begin file=bench-K2x1.6-DeathSettle-f05-1920x1080.png frame=519 requestFrame=519
+2026.11.29-02.27.35 SHOT iconstate visible=0 lastFighter=none frame=519
+2026.11.29-02.27.35 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=519
+2026.11.29-02.27.35 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=519
+2026.11.29-02.27.35 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=519
+2026.11.29-02.27.35 SHOT late end file=bench-K2x1.6-DeathSettle-f05-1920x1080.png frame=519
+2026.11.29-02.27.35 SHOT hitch file=bench-K2x1.6-DeathSettle-f05-1920x1080.png t0=20253 t1=20653 ms=400
+2026.11.29-02.27.35 BENCH shot view=K2x1.6 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f05-1920x1080.png
+2026.11.29-02.27.35 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_AncientLeshen_DeathSettle rate=1.00
+2026.11.29-02.27.35 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=10 t=0.417 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.35 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.35 ARTPREVIEW clippose fighter=f-1-sk0 clip=DeathSettle frame=10 t=0.417 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.35 ARTPREVIEW anim fighter=f-1-sk1 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.35 ARTPREVIEW clippose fighter=f-1-sk1 clip=DeathSettle frame=10 t=0.417 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.35 BENCH clip-pose pose=3/5 clip=DeathSettle posed=3
+2026.11.29-02.27.35 ARTPREVIEW hero-light fighter=f-1-sk0 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.35 BENCH view=K1 overview target=2340.2 fit=1872.2
+2026.11.29-02.27.35 BENCH view=K1 camera settled=1 dist=2340.2 target=2340.2 zoom=1.00
+2026.11.29-02.27.38 BENCH measure view=K1 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=7.89 p50=7.89 p95=7.89 gameMs avg=2.14 p95=2.14 renderMs avg=3.28 p95=3.28
+2026.11.29-02.27.38 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.38 BENCH view=K1 shot-camera dist=2340.2 target=2340.2 exact=1 focus=V(0)
+2026.11.29-02.27.38 ARTPREVIEW figrect fighter=f-0-hero view=K1 x=795 y=424 w=130 h=169
+2026.11.29-02.27.38 ARTPREVIEW figrect fighter=f-0-sk0 view=K1 x=657 y=398 w=128 h=153
+2026.11.29-02.27.38 ARTPREVIEW figrect fighter=f-1-hero view=K1 x=1036 y=461 w=62 h=105
+2026.11.29-02.27.38 ARTPREVIEW figrect fighter=f-1-sk0 view=K1 x=1145 y=412 w=120 h=139
+2026.11.29-02.27.38 ARTPREVIEW figrect fighter=f-1-sk1 view=K1 x=907 y=511 w=116 h=143
+2026.11.29-02.27.38 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(0,1342,1917) rot=(-55,-90,-0)
+2026.11.29-02.27.38 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.38 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(863,542) projected=1 alive=1
+2026.11.29-02.27.38 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(725,504) projected=1 alive=1
+2026.11.29-02.27.38 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(1066,542) projected=1 alive=1
+2026.11.29-02.27.38 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(1201,507) projected=1 alive=1
+2026.11.29-02.27.38 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(964,607) projected=1 alive=1
+2026.11.29-02.27.38 SHOT camera dist=2340.2 target=2340.2 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.00
+2026.11.29-02.27.38 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(731.2,460.8) top=(730.7,456.0) bottom=(731.7,465.5) headPx=9.5 projected=1
+2026.11.29-02.27.38 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(69.1,7.9,45.0) screen=(1051.5,514.4) top=(1051.7,509.8) bottom=(1051.3,519.0) headPx=9.2 projected=1
+2026.11.29-02.27.38 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(175.8,-23.2,49.0) screen=(1191.4,478.0) top=(1191.9,473.4) bottom=(1190.9,482.7) headPx=9.4 projected=1
+2026.11.29-02.27.38 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-6.3,71.2,49.0) screen=(951.5,580.7) top=(951.5,576.2) bottom=(951.5,585.3) headPx=9.1 projected=1
+2026.11.29-02.27.38 SHOT figure fighter=f-0-hero bbox=(820,444,900,573) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.38 SHOT figure fighter=f-0-sk0 bbox=(688,421,755,527) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.38 SHOT figure fighter=f-1-hero bbox=(1028,455,1108,573) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.38 SHOT figure fighter=f-1-sk0 bbox=(1171,433,1238,530) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.38 SHOT figure fighter=f-1-sk1 bbox=(934,533,995,631) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.38 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.38 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.38 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.38 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.38 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.38 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.38 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.38 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.38 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.38 SHOT request file=bench-K1-DeathSettle-f10-1920x1080.png frame=613
+2026.11.29-02.27.38 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f10-1920x1080.png
+2026.11.29-02.27.39 SHOT captured file=bench-K1-DeathSettle-f10-1920x1080.png frame=613 px=1920x1080 sha256=ad2f6f90b707d0aeb7d6e04ba297fc3b02f84c01ac2db85fc9a948f4e729cc56 order=BGRA saved=1
+2026.11.29-02.27.39 SHOT late begin file=bench-K1-DeathSettle-f10-1920x1080.png frame=613 requestFrame=613
+2026.11.29-02.27.39 SHOT iconstate visible=0 lastFighter=none frame=613
+2026.11.29-02.27.39 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=613
+2026.11.29-02.27.39 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=613
+2026.11.29-02.27.39 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=613
+2026.11.29-02.27.39 SHOT late end file=bench-K1-DeathSettle-f10-1920x1080.png frame=613
+2026.11.29-02.27.39 SHOT hitch file=bench-K1-DeathSettle-f10-1920x1080.png t0=24222 t1=24622 ms=400
+2026.11.29-02.27.39 BENCH shot view=K1 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f10-1920x1080.png
+2026.11.29-02.27.39 ARTPREVIEW selection ring shown fighter=Wolf mesh=Plane
+2026.11.29-02.27.39 ARTPREVIEW hero-light fighter=f-1-sk0 state=active layers=2 lightsOn=2 keyCd=23.134 rimCd=1.965 mul=1.150 pulse=frozen
+2026.11.29-02.27.39 ARTPREVIEW reachable rings cells=6 placed=1 radiusUU=36 segments=48 style=readability color=#FFC857 stroke=#14110C widthUU=3.50 strokeUU=1.50
+2026.11.29-02.27.39 BENCH view=K2x1.6 focus hero=f-1-sk0 zoom=1.60 target=1462.6 clamp=0
+2026.11.29-02.27.39 BENCH view=K2x1.6 camera settled=1 dist=1462.6 target=1462.6 zoom=1.60
+2026.11.29-02.27.42 BENCH measure view=K2x1.6 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=10.11 p50=10.11 p95=10.11 gameMs avg=2.72 p95=2.72 renderMs avg=6.19 p95=6.19
+2026.11.29-02.27.42 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.42 BENCH view=K2x1.6 shot-camera dist=1462.6 target=1462.6 exact=1 focus=V(X=186.73, Y=-31.47, Z=28.00)
+2026.11.29-02.27.42 ARTPREVIEW figrect fighter=f-0-hero view=K2x1.6 x=273 y=442 w=250 h=271
+2026.11.29-02.27.42 ARTPREVIEW figrect fighter=f-0-sk0 view=K2x1.6 x=61 y=400 w=247 h=245
+2026.11.29-02.27.42 ARTPREVIEW figrect fighter=f-1-hero view=K2x1.6 x=681 y=503 w=107 h=167
+2026.11.29-02.27.42 ARTPREVIEW figrect fighter=f-1-sk0 view=K2x1.6 x=869 y=423 w=182 h=222
+2026.11.29-02.27.42 ARTPREVIEW figrect fighter=f-1-sk1 view=K2x1.6 x=453 y=583 w=213 h=231
+2026.11.29-02.27.42 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(187,807,1226) rot=(-55,-90,-0)
+2026.11.29-02.27.42 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.42 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(417,630) projected=1 alive=1
+2026.11.29-02.27.42 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(205,568) projected=1 alive=1
+2026.11.29-02.27.42 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(741,631) projected=1 alive=1
+2026.11.29-02.27.42 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(960,573) projected=1 alive=1
+2026.11.29-02.27.42 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(570,736) projected=1 alive=1
+2026.11.29-02.27.42 SHOT camera dist=1462.6 target=1462.6 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.60
+2026.11.29-02.27.42 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(193.9,501.5) top=(191.3,494.0) bottom=(196.5,508.9) headPx=15.8 projected=1
+2026.11.29-02.27.42 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(69.1,7.9,45.0) screen=(708.8,588.0) top=(708.0,580.8) bottom=(709.7,595.2) headPx=14.5 projected=1
+2026.11.29-02.27.42 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(175.8,-23.2,49.0) screen=(937.0,528.9) top=(936.9,521.6) bottom=(937.0,536.2) headPx=14.6 projected=1
+2026.11.29-02.27.42 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-6.3,71.2,49.0) screen=(536.1,698.2) top=(534.6,691.2) bottom=(537.6,705.2) headPx=14.3 projected=1
+2026.11.29-02.27.42 SHOT selection fighter=f-1-sk0 ownCell=(5,2) legal=7 destinations=6 ownCellExcluded=1 plateFighter=none
+2026.11.29-02.27.42 SHOT reachable fighter=f-1-sk0 n=6 cells=(4,1)(5,1)(6,1)(3,2)(6,2)(6,3)
+2026.11.29-02.27.42 SHOT figure fighter=f-0-hero bbox=(319,474,482,680) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.42 SHOT figure fighter=f-0-sk0 bbox=(117,437,257,606) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.42 SHOT figure fighter=f-1-hero bbox=(667,493,802,681) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.42 SHOT figure fighter=f-1-sk0 bbox=(912,456,1008,611) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.42 SHOT figure fighter=f-1-sk1 bbox=(502,620,621,777) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.42 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.42 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.42 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.42 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.42 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.42 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.42 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.42 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.42 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.42 SHOT request file=bench-K2x1.6-DeathSettle-f10-1920x1080.png frame=713
+2026.11.29-02.27.42 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f10-1920x1080.png
+2026.11.29-02.27.43 SHOT captured file=bench-K2x1.6-DeathSettle-f10-1920x1080.png frame=713 px=1920x1080 sha256=b80e5318aa664d23d05995394f0fa677a80a91abd5d35af8e82fcc63856f3d03 order=BGRA saved=1
+2026.11.29-02.27.43 SHOT late begin file=bench-K2x1.6-DeathSettle-f10-1920x1080.png frame=713 requestFrame=713
+2026.11.29-02.27.43 SHOT iconstate visible=0 lastFighter=none frame=713
+2026.11.29-02.27.43 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=713
+2026.11.29-02.27.43 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=713
+2026.11.29-02.27.43 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=713
+2026.11.29-02.27.43 SHOT late end file=bench-K2x1.6-DeathSettle-f10-1920x1080.png frame=713
+2026.11.29-02.27.43 SHOT hitch file=bench-K2x1.6-DeathSettle-f10-1920x1080.png t0=27984 t1=28384 ms=400
+2026.11.29-02.27.43 BENCH shot view=K2x1.6 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f10-1920x1080.png
+2026.11.29-02.27.43 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_AncientLeshen_DeathSettle rate=1.00
+2026.11.29-02.27.43 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=16 t=0.667 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.43 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.43 ARTPREVIEW clippose fighter=f-1-sk0 clip=DeathSettle frame=16 t=0.667 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.43 ARTPREVIEW anim fighter=f-1-sk1 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.43 ARTPREVIEW clippose fighter=f-1-sk1 clip=DeathSettle frame=16 t=0.667 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.43 BENCH clip-pose pose=4/5 clip=DeathSettle posed=3
+2026.11.29-02.27.43 ARTPREVIEW hero-light fighter=f-1-sk0 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.43 BENCH view=K1 overview target=2340.2 fit=1872.2
+2026.11.29-02.27.43 BENCH view=K1 camera settled=1 dist=2337.6 target=2340.2 zoom=1.00
+2026.11.29-02.27.46 BENCH measure view=K1 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=4.23 p50=4.23 p95=4.23 gameMs avg=2.61 p95=2.61 renderMs avg=5.80 p95=5.80
+2026.11.29-02.27.46 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.46 BENCH view=K1 shot-camera dist=2340.2 target=2340.2 exact=1 focus=V(0)
+2026.11.29-02.27.46 ARTPREVIEW figrect fighter=f-0-hero view=K1 x=795 y=424 w=130 h=169
+2026.11.29-02.27.46 ARTPREVIEW figrect fighter=f-0-sk0 view=K1 x=657 y=398 w=128 h=153
+2026.11.29-02.27.46 ARTPREVIEW figrect fighter=f-1-hero view=K1 x=1036 y=461 w=62 h=105
+2026.11.29-02.27.46 ARTPREVIEW figrect fighter=f-1-sk0 view=K1 x=1145 y=412 w=120 h=139
+2026.11.29-02.27.46 ARTPREVIEW figrect fighter=f-1-sk1 view=K1 x=907 y=511 w=116 h=143
+2026.11.29-02.27.46 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(0,1342,1917) rot=(-55,-90,-0)
+2026.11.29-02.27.46 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.46 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(863,542) projected=1 alive=1
+2026.11.29-02.27.46 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(725,504) projected=1 alive=1
+2026.11.29-02.27.46 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(1066,542) projected=1 alive=1
+2026.11.29-02.27.46 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(1201,507) projected=1 alive=1
+2026.11.29-02.27.46 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(964,607) projected=1 alive=1
+2026.11.29-02.27.46 SHOT camera dist=2340.2 target=2340.2 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.00
+2026.11.29-02.27.46 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(731.2,460.8) top=(730.7,456.0) bottom=(731.7,465.5) headPx=9.5 projected=1
+2026.11.29-02.27.46 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(64.7,9.2,38.5) screen=(1045.5,520.8) top=(1045.7,516.2) bottom=(1045.4,525.3) headPx=9.2 projected=1
+2026.11.29-02.27.46 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(174.5,-22.2,45.3) screen=(1189.5,481.9) top=(1190.0,477.3) bottom=(1189.0,486.5) headPx=9.3 projected=1
+2026.11.29-02.27.46 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-7.5,72.3,45.3) screen=(950.0,584.8) top=(949.9,580.2) bottom=(950.0,589.3) headPx=9.1 projected=1
+2026.11.29-02.27.46 SHOT figure fighter=f-0-hero bbox=(820,444,900,573) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.46 SHOT figure fighter=f-0-sk0 bbox=(688,421,755,527) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.46 SHOT figure fighter=f-1-hero bbox=(1028,455,1108,573) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.46 SHOT figure fighter=f-1-sk0 bbox=(1171,433,1238,530) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.46 SHOT figure fighter=f-1-sk1 bbox=(934,533,995,631) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.46 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.46 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.46 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.46 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.46 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.46 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.46 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.46 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.46 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.46 SHOT request file=bench-K1-DeathSettle-f16-1920x1080.png frame=813
+2026.11.29-02.27.46 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f16-1920x1080.png
+2026.11.29-02.27.47 SHOT captured file=bench-K1-DeathSettle-f16-1920x1080.png frame=813 px=1920x1080 sha256=c135afd8106af7bfbabe92c4a16a75e0242106fbf281c957a60be9183077b1e4 order=BGRA saved=1
+2026.11.29-02.27.47 SHOT late begin file=bench-K1-DeathSettle-f16-1920x1080.png frame=813 requestFrame=813
+2026.11.29-02.27.47 SHOT iconstate visible=0 lastFighter=none frame=813
+2026.11.29-02.27.47 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=813
+2026.11.29-02.27.47 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=813
+2026.11.29-02.27.47 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=813
+2026.11.29-02.27.47 SHOT late end file=bench-K1-DeathSettle-f16-1920x1080.png frame=813
+2026.11.29-02.27.47 SHOT hitch file=bench-K1-DeathSettle-f16-1920x1080.png t0=31855 t1=32255 ms=400
+2026.11.29-02.27.47 BENCH shot view=K1 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f16-1920x1080.png
+2026.11.29-02.27.47 ARTPREVIEW selection ring shown fighter=Wolf mesh=Plane
+2026.11.29-02.27.47 ARTPREVIEW hero-light fighter=f-1-sk0 state=active layers=2 lightsOn=2 keyCd=23.134 rimCd=1.965 mul=1.150 pulse=frozen
+2026.11.29-02.27.47 ARTPREVIEW reachable rings cells=6 placed=1 radiusUU=36 segments=48 style=readability color=#FFC857 stroke=#14110C widthUU=3.50 strokeUU=1.50
+2026.11.29-02.27.47 BENCH view=K2x1.6 focus hero=f-1-sk0 zoom=1.60 target=1462.6 clamp=0
+2026.11.29-02.27.47 BENCH view=K2x1.6 camera settled=1 dist=1462.6 target=1462.6 zoom=1.60
+2026.11.29-02.27.51 BENCH measure view=K2x1.6 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=2.22 p50=2.22 p95=2.22 gameMs avg=2.40 p95=2.40 renderMs avg=7.67 p95=7.67
+2026.11.29-02.27.51 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.51 BENCH view=K2x1.6 shot-camera dist=1462.6 target=1462.6 exact=1 focus=V(X=186.73, Y=-31.47, Z=28.00)
+2026.11.29-02.27.51 ARTPREVIEW figrect fighter=f-0-hero view=K2x1.6 x=273 y=442 w=250 h=271
+2026.11.29-02.27.51 ARTPREVIEW figrect fighter=f-0-sk0 view=K2x1.6 x=61 y=400 w=247 h=245
+2026.11.29-02.27.51 ARTPREVIEW figrect fighter=f-1-hero view=K2x1.6 x=681 y=503 w=107 h=167
+2026.11.29-02.27.51 ARTPREVIEW figrect fighter=f-1-sk0 view=K2x1.6 x=869 y=423 w=182 h=222
+2026.11.29-02.27.51 ARTPREVIEW figrect fighter=f-1-sk1 view=K2x1.6 x=453 y=583 w=213 h=231
+2026.11.29-02.27.51 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(187,807,1226) rot=(-55,-90,-0)
+2026.11.29-02.27.51 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.51 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(417,630) projected=1 alive=1
+2026.11.29-02.27.51 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(205,568) projected=1 alive=1
+2026.11.29-02.27.51 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(741,631) projected=1 alive=1
+2026.11.29-02.27.51 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(960,573) projected=1 alive=1
+2026.11.29-02.27.51 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(570,736) projected=1 alive=1
+2026.11.29-02.27.51 SHOT camera dist=1462.6 target=1462.6 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.60
+2026.11.29-02.27.51 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(193.9,501.5) top=(191.3,494.0) bottom=(196.5,508.9) headPx=15.8 projected=1
+2026.11.29-02.27.51 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(64.7,9.2,38.5) screen=(700.3,598.0) top=(699.4,590.9) bottom=(701.2,605.1) headPx=14.4 projected=1
+2026.11.29-02.27.51 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(174.5,-22.2,45.3) screen=(934.3,535.1) top=(934.2,527.7) bottom=(934.4,542.3) headPx=14.6 projected=1
+2026.11.29-02.27.51 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-7.5,72.3,45.3) screen=(534.3,704.6) top=(532.8,697.6) bottom=(535.8,711.5) headPx=14.2 projected=1
+2026.11.29-02.27.51 SHOT selection fighter=f-1-sk0 ownCell=(5,2) legal=7 destinations=6 ownCellExcluded=1 plateFighter=none
+2026.11.29-02.27.51 SHOT reachable fighter=f-1-sk0 n=6 cells=(4,1)(5,1)(6,1)(3,2)(6,2)(6,3)
+2026.11.29-02.27.51 SHOT figure fighter=f-0-hero bbox=(319,474,482,680) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.51 SHOT figure fighter=f-0-sk0 bbox=(117,437,257,606) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.51 SHOT figure fighter=f-1-hero bbox=(667,493,802,681) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.51 SHOT figure fighter=f-1-sk0 bbox=(912,456,1008,611) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.51 SHOT figure fighter=f-1-sk1 bbox=(502,620,621,777) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.51 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.51 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.51 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.51 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.51 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.51 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.51 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.51 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.51 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.51 SHOT request file=bench-K2x1.6-DeathSettle-f16-1920x1080.png frame=913
+2026.11.29-02.27.51 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f16-1920x1080.png
+2026.11.29-02.27.51 SHOT captured file=bench-K2x1.6-DeathSettle-f16-1920x1080.png frame=913 px=1920x1080 sha256=b18cd356bd268b38c12b30d737db2bc53d9c06acd280f43a7b3358bf7e724f57 order=BGRA saved=1
+2026.11.29-02.27.51 SHOT late begin file=bench-K2x1.6-DeathSettle-f16-1920x1080.png frame=913 requestFrame=913
+2026.11.29-02.27.51 SHOT iconstate visible=0 lastFighter=none frame=913
+2026.11.29-02.27.51 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=913
+2026.11.29-02.27.51 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=913
+2026.11.29-02.27.51 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=913
+2026.11.29-02.27.51 SHOT late end file=bench-K2x1.6-DeathSettle-f16-1920x1080.png frame=913
+2026.11.29-02.27.51 SHOT hitch file=bench-K2x1.6-DeathSettle-f16-1920x1080.png t0=35559 t1=35959 ms=400
+2026.11.29-02.27.51 BENCH shot view=K2x1.6 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f16-1920x1080.png
+2026.11.29-02.27.51 ARTPREVIEW anim fighter=f-1-hero clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_AncientLeshen_DeathSettle rate=1.00
+2026.11.29-02.27.51 ARTPREVIEW clippose fighter=f-1-hero clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.51 ARTPREVIEW anim fighter=f-1-sk0 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.51 ARTPREVIEW clippose fighter=f-1-sk0 clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.51 ARTPREVIEW anim fighter=f-1-sk1 clip=DeathSettle len=0.875 event=spawn loop=0 phase=0.0000 seq=-1 asset=AM_Wolf_DeathSettle rate=1.00
+2026.11.29-02.27.51 ARTPREVIEW clippose fighter=f-1-sk1 clip=DeathSettle frame=21 t=0.875 len=0.875 rootDeltaUU=0.00
+2026.11.29-02.27.51 BENCH clip-pose pose=5/5 clip=DeathSettle posed=3
+2026.11.29-02.27.51 ARTPREVIEW hero-light fighter=f-1-sk0 state=idle layers=2 lightsOn=2 keyCd=20.117 rimCd=1.709 mul=1.000 pulse=none
+2026.11.29-02.27.51 BENCH view=K1 overview target=2340.2 fit=1872.2
+2026.11.29-02.27.52 BENCH view=K1 camera settled=1 dist=2340.2 target=2340.2 zoom=1.00
+2026.11.29-02.27.55 BENCH measure view=K1 window=0.0 frames=1 fps=30.00 frameMs avg=33.33 p50=33.33 p95=33.33 p99=33.33 max=33.33 hitches50=0 gpuMs avg=2.13 p50=2.13 p95=2.13 gameMs avg=2.15 p95=2.15 renderMs avg=4.79 p95=4.79
+2026.11.29-02.27.55 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.55 BENCH view=K1 shot-camera dist=2340.2 target=2340.2 exact=1 focus=V(0)
+2026.11.29-02.27.55 ARTPREVIEW figrect fighter=f-0-hero view=K1 x=795 y=424 w=130 h=169
+2026.11.29-02.27.55 ARTPREVIEW figrect fighter=f-0-sk0 view=K1 x=657 y=398 w=128 h=153
+2026.11.29-02.27.55 ARTPREVIEW figrect fighter=f-1-hero view=K1 x=1036 y=461 w=62 h=105
+2026.11.29-02.27.55 ARTPREVIEW figrect fighter=f-1-sk0 view=K1 x=1145 y=412 w=120 h=139
+2026.11.29-02.27.55 ARTPREVIEW figrect fighter=f-1-sk1 view=K1 x=907 y=511 w=116 h=143
+2026.11.29-02.27.55 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(0,1342,1917) rot=(-55,-90,-0)
+2026.11.29-02.27.55 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.55 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(863,542) projected=1 alive=1
+2026.11.29-02.27.55 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(725,504) projected=1 alive=1
+2026.11.29-02.27.55 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(1066,542) projected=1 alive=1
+2026.11.29-02.27.55 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(1201,507) projected=1 alive=1
+2026.11.29-02.27.55 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(964,607) projected=1 alive=1
+2026.11.29-02.27.55 SHOT camera dist=2340.2 target=2340.2 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.00
+2026.11.29-02.27.55 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(731.2,460.8) top=(730.7,456.0) bottom=(731.7,465.5) headPx=9.5 projected=1
+2026.11.29-02.27.55 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(64.5,9.4,37.9) screen=(1045.2,521.4) top=(1045.4,516.8) bottom=(1045.0,526.0) headPx=9.2 projected=1
+2026.11.29-02.27.55 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(174.4,-22.1,44.9) screen=(1189.3,482.3) top=(1189.8,477.7) bottom=(1188.8,487.0) headPx=9.3 projected=1
+2026.11.29-02.27.55 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-7.6,72.5,44.9) screen=(949.8,585.2) top=(949.8,580.7) bottom=(949.8,589.7) headPx=9.1 projected=1
+2026.11.29-02.27.55 SHOT figure fighter=f-0-hero bbox=(820,444,900,573) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.55 SHOT figure fighter=f-0-sk0 bbox=(688,421,755,527) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.55 SHOT figure fighter=f-1-hero bbox=(1028,455,1108,573) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.55 SHOT figure fighter=f-1-sk0 bbox=(1171,433,1238,530) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.55 SHOT figure fighter=f-1-sk1 bbox=(934,533,995,631) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.55 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.55 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.55 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.55 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.55 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.55 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.55 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.55 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.55 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.55 SHOT request file=bench-K1-DeathSettle-f21-1920x1080.png frame=1014
+2026.11.29-02.27.55 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f21-1920x1080.png
+2026.11.29-02.27.55 SHOT captured file=bench-K1-DeathSettle-f21-1920x1080.png frame=1014 px=1920x1080 sha256=4cf454d5f378dba487772fd429a198ed367f3fb7a176f36a3b271b204382fafb order=BGRA saved=1
+2026.11.29-02.27.55 SHOT late begin file=bench-K1-DeathSettle-f21-1920x1080.png frame=1014 requestFrame=1014
+2026.11.29-02.27.55 SHOT iconstate visible=0 lastFighter=none frame=1014
+2026.11.29-02.27.55 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=1014
+2026.11.29-02.27.55 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=1014
+2026.11.29-02.27.55 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=1014
+2026.11.29-02.27.55 SHOT late end file=bench-K1-DeathSettle-f21-1920x1080.png frame=1014
+2026.11.29-02.27.55 SHOT hitch file=bench-K1-DeathSettle-f21-1920x1080.png t0=39423 t1=39823 ms=400
+2026.11.29-02.27.55 BENCH shot view=K1 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K1-DeathSettle-f21-1920x1080.png
+2026.11.29-02.27.55 ARTPREVIEW selection ring shown fighter=Wolf mesh=Plane
+2026.11.29-02.27.55 ARTPREVIEW hero-light fighter=f-1-sk0 state=active layers=2 lightsOn=2 keyCd=23.134 rimCd=1.965 mul=1.150 pulse=frozen
+2026.11.29-02.27.55 ARTPREVIEW reachable rings cells=6 placed=1 radiusUU=36 segments=48 style=readability color=#FFC857 stroke=#14110C widthUU=3.50 strokeUU=1.50
+2026.11.29-02.27.55 BENCH view=K2x1.6 focus hero=f-1-sk0 zoom=1.60 target=1462.6 clamp=0
+2026.11.29-02.27.55 BENCH view=K2x1.6 camera settled=1 dist=1462.6 target=1462.6 zoom=1.60
+2026.11.29-02.27.58 BENCH measure view=K2x1.6 window=0.0 frames=1 fps=29.99 frameMs avg=33.34 p50=33.34 p95=33.34 p99=33.34 max=33.34 hitches50=0 gpuMs avg=2.36 p50=2.36 p95=2.36 gameMs avg=2.42 p95=2.42 renderMs avg=6.73 p95=6.73
+2026.11.29-02.27.58 RENDER tag=BENCH rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.58 BENCH view=K2x1.6 shot-camera dist=1462.6 target=1462.6 exact=1 focus=V(X=186.73, Y=-31.47, Z=28.00)
+2026.11.29-02.27.59 ARTPREVIEW figrect fighter=f-0-hero view=K2x1.6 x=273 y=442 w=250 h=271
+2026.11.29-02.27.59 ARTPREVIEW figrect fighter=f-0-sk0 view=K2x1.6 x=61 y=400 w=247 h=245
+2026.11.29-02.27.59 ARTPREVIEW figrect fighter=f-1-hero view=K2x1.6 x=681 y=503 w=107 h=167
+2026.11.29-02.27.59 ARTPREVIEW figrect fighter=f-1-sk0 view=K2x1.6 x=869 y=423 w=182 h=222
+2026.11.29-02.27.59 ARTPREVIEW figrect fighter=f-1-sk1 view=K2x1.6 x=453 y=583 w=213 h=231
+2026.11.29-02.27.59 SHOT ctx viewport=1920x1080 viewTarget=CameraActor_0 cam=(187,807,1226) rot=(-55,-90,-0)
+2026.11.29-02.27.59 RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1
+2026.11.29-02.27.59 SHOT fighter f-0-hero pos=(2,3) world=(-75,2,0) screen=(417,630) projected=1 alive=1
+2026.11.29-02.27.59 SHOT fighter f-0-sk0 pos=(1,2) world=(-182,-34,0) screen=(205,568) projected=1 alive=1
+2026.11.29-02.27.59 SHOT fighter f-1-hero pos=(4,3) world=(81,2,0) screen=(741,631) projected=1 alive=1
+2026.11.29-02.27.59 SHOT fighter f-1-sk0 pos=(5,2) world=(187,-31,0) screen=(960,573) projected=1 alive=1
+2026.11.29-02.27.59 SHOT fighter f-1-sk1 pos=(3,3) world=(3,62,0) screen=(570,736) projected=1 alive=1
+2026.11.29-02.27.59 SHOT camera dist=1462.6 target=1462.6 overview=2340.2 errPct=0.000 focusErr=0.00 settled=1 zoom=1.60
+2026.11.29-02.27.59 SHOT head fighter=f-0-sk0 socket=Head mesh=SK_TheJabberwock_TabletopMetal world=(-173.1,-27.5,65.1) screen=(193.9,501.5) top=(191.3,494.0) bottom=(196.5,508.9) headPx=15.8 projected=1
+2026.11.29-02.27.59 SHOT head fighter=f-1-hero socket=Head mesh=SK_AncientLeshen_H2LD world=(64.5,9.4,37.9) screen=(699.9,599.1) top=(699.0,592.0) bottom=(700.8,606.2) headPx=14.3 projected=1
+2026.11.29-02.27.59 SHOT head fighter=f-1-sk0 socket=Head mesh=SK_Wolf_TabletopMetal world=(174.4,-22.1,44.9) screen=(934.0,535.7) top=(933.9,528.4) bottom=(934.1,543.0) headPx=14.5 projected=1
+2026.11.29-02.27.59 SHOT head fighter=f-1-sk1 socket=Head mesh=SK_Wolf_TabletopMetal world=(-7.6,72.5,44.9) screen=(534.1,705.3) top=(532.6,698.3) bottom=(535.6,712.2) headPx=14.2 projected=1
+2026.11.29-02.27.59 SHOT selection fighter=f-1-sk0 ownCell=(5,2) legal=7 destinations=6 ownCellExcluded=1 plateFighter=none
+2026.11.29-02.27.59 SHOT reachable fighter=f-1-sk0 n=6 cells=(4,1)(5,1)(6,1)(3,2)(6,2)(6,3)
+2026.11.29-02.27.59 SHOT figure fighter=f-0-hero bbox=(319,474,482,680) ringR=28.50 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.59 SHOT figure fighter=f-0-sk0 bbox=(117,437,257,606) ringR=22.23 art=1 blockout=0 team=P1 look=P1 ring=1
+2026.11.29-02.27.59 SHOT figure fighter=f-1-hero bbox=(667,493,802,681) ringR=28.50 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.59 SHOT figure fighter=f-1-sk0 bbox=(912,456,1008,611) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.59 SHOT figure fighter=f-1-sk1 bbox=(502,620,621,777) ringR=22.23 art=1 blockout=0 team=P2 look=P2 ring=1
+2026.11.29-02.27.59 HUD-LAYOUT class=L canvas=1920x1080 scale=1.000 field=(466,258,995,599) overlapField=0 window=1920x1080 hand=376..1324 handVisible=193 crossing=- deckpanel=(1516.0,248,380,652) deckpanelBlocks=0 deckpanelTransient=0
+2026.11.29-02.27.59 SHOT widget id=UI-SCR-GAME impl=umg state=opp fighter=none bbox=0,0,1920,1080 geom=painted visible=1 twin=0 source=/Game/S08/UI/Hud/WBP_UI_SCR_GAME.WBP_UI_SCR_GAME_C slots=19
+2026.11.29-02.27.59 SHOT widget id=UI-HUD-HAND impl=umg state=empty fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_HAND.WBP_UI_HUD_HAND_C n=0 max=7 mode=rest step=158.0 fan=0 below72=0 rowVisible=193 placed=0 selected=0 marked=0 hoverIdx=-1 scaleMax=0.000 fallback=0 pool=0 created=0 painted=(-42,-22,42,0) leaving=0
+2026.11.29-02.27.59 SHOT widget id=UI-HUD-DECKS impl=umg state=idle fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKS.WBP_UI_HUD_DECKS_C class=L deck=0 discard=0 deckStale=0 discardStale=0 top=none chips=88x56,88x56 lang=ru icon=24
+2026.11.29-02.27.59 SHOT widget id=UI-HUD-DECKPANEL impl=umg state=own fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_DECKPANEL.WBP_UI_HUD_DECKPANEL_C class=L filter=0 list=loading rows=0 shown=0 rowsVisible=0 first=0 capacity=0 copies=0 deck=0 discard=0 hand=0 sumHand=0 sumDiscard=0 sumLeft=0 titleSu=28 titleLines=0 header=0.0 viewport=0 scroll=0 skeleton=0 alpha=0.00 open=0 bottom=900 pool=0
+2026.11.29-02.27.59 SHOT widget id=zone impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=UUmZoneBadges space=none keys=- shown=0 more=0 px=16 tex=0 moved=0 overlap=0 hidden=off
+2026.11.29-02.27.59 SHOT widget id=UI-HUD-ACTIONS impl=umg state=opp fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_ACTIONS.WBP_UI_HUD_ACTIONS_C class=L actions=-1 primary=none keys=1 cells=78x72,78x72,78x72,86x72 buttons=maneuver:disabled:why.not.your.turn,attack:disabled:why.not.your.turn,scheme:disabled:why.not.your.turn,end:disabled:why.not.your.turn tip=none
+2026.11.29-02.27.59 SHOT widget id=UI-HUD-LOG impl=umg state=hidden fighter=none bbox=(0,0,0,0) geom=unpainted visible=0 twin=0 source=/Game/S08/UI/Hud/WBP_UI_HUD_LOG.WBP_UI_HUD_LOG_C total=0 class=L open=0 scroll=0 atEnd=1
+2026.11.29-02.27.59 HUD-CURSOR state=none base=none busy=0 px=32 hotspot=(2,2) frame=0 game=default painted=0 registered=3 impl=software source=/Game/S08/UI/Common/WBP_UmCursor
+2026.11.29-02.27.59 SHOT request file=bench-K2x1.6-DeathSettle-f21-1920x1080.png frame=1110
+2026.11.29-02.27.59 SHOT requested: FScreenshotRequest(bShowUI) -> D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f21-1920x1080.png
+2026.11.29-02.28.00 SHOT captured file=bench-K2x1.6-DeathSettle-f21-1920x1080.png frame=1110 px=1920x1080 sha256=5d9a3212775620bc59b894b7e79beb4804f53460e2c71ca5cb85bcde98c5b8f2 order=BGRA saved=1
+2026.11.29-02.28.00 SHOT late begin file=bench-K2x1.6-DeathSettle-f21-1920x1080.png frame=1110 requestFrame=1110
+2026.11.29-02.28.00 SHOT iconstate visible=0 lastFighter=none frame=1110
+2026.11.29-02.28.00 SHOT panel id=hud.command bbox=(0,0,20,20) geom=painted visible=1 frame=1110
+2026.11.29-02.28.00 SHOT panel id=hud.side bbox=(0,0,0,0) geom=unpainted visible=0 frame=1110
+2026.11.29-02.28.00 SHOT panel id=hud.hand bbox=(950,837,970,857) geom=painted visible=1 frame=1110
+2026.11.29-02.28.00 SHOT late end file=bench-K2x1.6-DeathSettle-f21-1920x1080.png frame=1110
+2026.11.29-02.28.00 SHOT hitch file=bench-K2x1.6-DeathSettle-f21-1920x1080.png t0=43264 t1=43664 ms=400
+2026.11.29-02.28.01 BENCH shot view=K2x1.6 saved=1 path=D:\CodexScratch\unmatched\wolf-flow-refs\wolf-death-boards\r1\marmoreal/bench-K2x1.6-DeathSettle-f21-1920x1080.png
+2026.11.29-02.28.01 BENCH done views=2 poses=5 elapsed=43.7
+2026.11.29-02.28.01 --- S08 trace close ---
