@@ -1,0 +1,67 @@
+{
+  "room": "DA3VMB",
+  "build": "Baseline Win64",
+  "comparison": "Cross-correlation of recorded output against all seven known source stings",
+  "results": [
+    {
+      "event": "sisters victory",
+      "recording": "mix-1795921596275343800.wav",
+      "recordingSha256": "676e6156ca38165dae023853aaa1eec8deff09d5e46ced59807fd63d4856b500",
+      "expectedSting": "SW_STG_WIN_WAYWARDSISTER",
+      "referenceSha256": "43e93bec9998c65b6cced95e9fc2d5d096cc3faf497e06ee3a2935d4cdc5bf3e",
+      "loggedOffsetSeconds": 223.865,
+      "match": {
+        "waveformCorrelation": 0.983,
+        "startInMixSeconds": 223.486,
+        "referenceRelativeAmplitude": 0.7423
+      },
+      "nextClosestSting": "SW_STG_SELECT_WAYWARDSISTER",
+      "nextClosestScore": 0.553
+    },
+    {
+      "event": "shakespeare defeat",
+      "recording": "mix-1795921313442288500.wav",
+      "recordingSha256": "12b8cd0b1e9540b4c27f3fab0dd927b25fa033b32e68399d0a8c52f2032becd5",
+      "expectedSting": "SW_STG_LOSE_WILLIAMSHAKESPEARE",
+      "referenceSha256": "7e5d4b7256966a23879a878c4219f17eeb4ad7f69dc643832150d497b7ac3160",
+      "loggedOffsetSeconds": 249.969,
+      "match": {
+        "waveformCorrelation": 0.9933,
+        "startInMixSeconds": 249.918,
+        "referenceRelativeAmplitude": 0.7513
+      },
+      "nextClosestSting": "SW_STG_WIN_WILLIAMSHAKESPEARE",
+      "nextClosestScore": 0.504
+    },
+    {
+      "event": "two actors fall",
+      "recording": "mix-1795921313442288500.wav",
+      "recordingSha256": "12b8cd0b1e9540b4c27f3fab0dd927b25fa033b32e68399d0a8c52f2032becd5",
+      "expectedSting": "SW_STG_SIDEKICK_DOWN_WILLIAMSHAKESPEARE",
+      "referenceSha256": "e5e89bc87cc8343dca90d2279fd70a1eed20330d87e32e7e75d52be63a54d3fd",
+      "loggedOffsetSeconds": 68.808,
+      "match": {
+        "waveformCorrelation": 0.781,
+        "startInMixSeconds": 68.692,
+        "referenceRelativeAmplitude": 1.1465
+      },
+      "nextClosestSting": "SW_STG_SELECT_WILLIAMSHAKESPEARE",
+      "nextClosestScore": 0.1967
+    },
+    {
+      "event": "one actor falls",
+      "recording": "mix-1795921313442288500.wav",
+      "recordingSha256": "12b8cd0b1e9540b4c27f3fab0dd927b25fa033b32e68399d0a8c52f2032becd5",
+      "expectedSting": "SW_STG_SIDEKICK_DOWN_WILLIAMSHAKESPEARE",
+      "referenceSha256": "e5e89bc87cc8343dca90d2279fd70a1eed20330d87e32e7e75d52be63a54d3fd",
+      "loggedOffsetSeconds": 86.284,
+      "match": {
+        "waveformCorrelation": 0.5403,
+        "startInMixSeconds": 86.064,
+        "referenceRelativeAmplitude": 0.7339
+      },
+      "nextClosestSting": "SW_STG_SELECT_WILLIAMSHAKESPEARE",
+      "nextClosestScore": 0.1553
+    }
+  ]
+}

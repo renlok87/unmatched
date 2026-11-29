@@ -45,6 +45,7 @@ void FS08MusicDirector::Menu(int64 TMs, bool bQuiet, TArray<FString>& OutLines) 
 }
 
 void FS08MusicDirector::StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines) {
+  SidekickStingSequences.Reset();
   SetTheme(FString::Printf(TEXT("MUS-MAP-%s"), *MapKey), TMs);
   State = ES08MusicState::Intro;
   bFinalStand = false;
@@ -123,9 +124,12 @@ void FS08MusicDirector::Sting(const FString& BankId, int32 StingMs, int64 TMs, T
   Trace(TEXT("sting"), TMs, OutLines, BankId);
 }
 
-void FS08MusicDirector::SidekickDown(const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines) {
+void FS08MusicDirector::SidekickDown(const FString& OwnHeroKey, int32 Sequence, int64 TMs, TArray<FString>& OutLines) {
   const FString Motif = TEXT("STG-SIDEKICK-DOWN-") + OwnHeroKey;
-  Sting(S08AudioBank::Find(Motif) ? Motif : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY")), 1500, TMs, OutLines);
+  const FString BankId = S08AudioBank::Find(Motif) ? Motif : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY"));
+  if (const int32* Last = SidekickStingSequences.Find(BankId); Last && *Last == Sequence) return;
+  SidekickStingSequences.Add(BankId, Sequence);
+  Sting(BankId, 1500, TMs, OutLines);
 }
 
 void FS08MusicDirector::SetVoActive(bool bActive, int64 TMs) { bVo = bActive; }

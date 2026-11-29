@@ -236,13 +236,25 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
   TestEqual("fallback sting", N.Result(ES08MatchOutcome::Win, TEXT("ROBIN"), 0, Lines), FString(TEXT("STG-WIN")));
   TestEqual("aborted", N.Result(ES08MatchOutcome::Aborted, TEXT("ARTHUR"), 0, Lines), FString(TEXT("STG-ABORTED")));
   FS08MusicDirector Sidekicks;
-  Sidekicks.SidekickDown(TEXT("ARTHUR"), 1000, Lines);
-  Sidekicks.SidekickDown(TEXT("DRACULA"), 2000, Lines);
-  Sidekicks.SidekickDown(FString(), 3000, Lines);
-  Sidekicks.SidekickDown(TEXT("YENNENGA"), 4000, Lines);
+  Sidekicks.SidekickDown(TEXT("ARTHUR"), 3, 1000, Lines);
+  Sidekicks.SidekickDown(TEXT("DRACULA"), 4, 2000, Lines);
+  Sidekicks.SidekickDown(FString(), 5, 3000, Lines);
+  Sidekicks.SidekickDown(TEXT("YENNENGA"), 6, 4000, Lines);
   TestTrue("own motif when present, shared accent otherwise", Sidekicks.TakeStings() == TArray<FString>{
       TEXT("STG-SIDEKICK-DOWN-ARTHUR"), TEXT("STG-SIDEKICK-DOWN-ENEMY"), TEXT("STG-SIDEKICK-DOWN-ENEMY"),
       TEXT("STG-SIDEKICK-DOWN-YENNENGA")});
+  Sidekicks.SidekickDown(TEXT("WILLIAMSHAKESPEARE"), 22, 5000, Lines);
+  Sidekicks.SidekickDown(FString(), 22, 5001, Lines);
+  Sidekicks.SidekickDown(TEXT("WILLIAMSHAKESPEARE"), 22, 5002, Lines);
+  Sidekicks.SidekickDown(TEXT("WILLIAMSHAKESPEARE"), 23, 6000, Lines);
+  TestTrue("simultaneous actor defeats play their motif once per snapshot", Sidekicks.TakeStings() == TArray<FString>{
+      TEXT("STG-SIDEKICK-DOWN-WILLIAMSHAKESPEARE"), TEXT("STG-SIDEKICK-DOWN-ENEMY"),
+      TEXT("STG-SIDEKICK-DOWN-WILLIAMSHAKESPEARE")});
+  Sidekicks.StartMatch(TEXT("MARMOREAL"), 7000, Lines);
+  Sidekicks.TakeStings();
+  Sidekicks.SidekickDown(TEXT("WILLIAMSHAKESPEARE"), 23, 8000, Lines);
+  TestTrue("the same sequence can play its motif in a new match", Sidekicks.TakeStings() == TArray<FString>{
+      TEXT("STG-SIDEKICK-DOWN-WILLIAMSHAKESPEARE")});
   return true;
 }
 

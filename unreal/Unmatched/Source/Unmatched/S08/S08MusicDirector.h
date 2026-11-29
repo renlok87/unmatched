@@ -54,7 +54,7 @@ public:
   FString Result(ES08MatchOutcome Outcome, const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines);
   /** A sting over the theme (sidekick down, hand limit): duck -6 dB for StingMs. */
   void Sting(const FString& BankId, int32 StingMs, int64 TMs, TArray<FString>& OutLines);
-  void SidekickDown(const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines);
+  void SidekickDown(const FString& OwnHeroKey, int32 Sequence, int64 TMs, TArray<FString>& OutLines);
   void SetVoActive(bool bActive, int64 TMs);
   void SetPaused(bool bPaused, int64 TMs);
   void SetDisconnected(bool bDisconnected, int64 TMs, TArray<FString>& OutLines);
@@ -92,6 +92,7 @@ private:
   bool bPaused = false;
   bool bDisconnected = false;
   TArray<FString> Stings;
+  TMap<FString, int32> SidekickStingSequences;
 
   static float Db(float Db) { return FMath::Pow(10.0f, Db / 20.0f); }
   float DuckGain(int64 TMs) const;
