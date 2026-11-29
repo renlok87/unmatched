@@ -1,0 +1,74 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TheJabberwock-H2-Idle-Flow",
+  "reviewProtocol": "Two independent blind reviews, reversed X/Y mapping",
+  "fullReferenceStatus": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-Flow/A/ref.mp4",
+      "sha256": "e580faf713cb0c6f488744cefe71a9cc21557dcc24238a6312c0b4f09c640786"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/Idle-Flow/B/ref.mp4",
+      "sha256": "9cba6a20523f7e4e86024b667c1cfda767c7183e369baea66087e92233361104"
+    }
+  },
+  "sharedObservation": "Камера и основание визуально неподвижны. Оба полных ролика требуют пересъёмки.",
+  "reviewers": [
+    {
+      "profile": "visual",
+      "aliases": {
+        "X": "A",
+        "Y": "B"
+      },
+      "preferred": "Y",
+      "findings": {
+        "X": "Грудь и живот увеличиваются на кадрах 24–56.",
+        "Y": "Крылья, хвост и видимые задние опоры сохранены. На кадре 67 морда ещё отклонена. На кадрах 40–72 меняется читаемость рогов и морды."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          16,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "motion",
+      "aliases": {
+        "X": "B",
+        "Y": "A"
+      },
+      "preferred": "X",
+      "findings": {
+        "X": "Небольшой подъём разворачивает голову. Есть повторный акцент на кадрах 56–64. Почти нейтраль около кадра 86.",
+        "Y": "На кадрах 20–73 рельефные пластины груди заменяются гладкой выпуклой формой."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          16,
+          28
+        ]
+      }
+    }
+  ],
+  "motionCue": {
+    "variant": "B",
+    "frames": [
+      16,
+      28
+    ],
+    "scope": "Взять небольшой начальный подъём груди и шеи. Крылья, хвост, опоры и объём груди удержать по H2. Форму головы сохранить, акцент сделать однократным.",
+    "productionSource": false
+  },
+  "runtime": {
+    "fps": 24,
+    "intervals": 56,
+    "contactFrame": null
+  }
+}

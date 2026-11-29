@@ -1,0 +1,74 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Wolf-H2-Idle-Flow",
+  "reviewProtocol": "Two independent blind reviews, reversed X/Y mapping",
+  "fullReferenceStatus": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-Flow/A/ref.mp4",
+      "sha256": "ab222d403bab9a7c19897aac41c2e42b62dbf41d4bcf4eff25df595c654ba543"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/Idle-Flow/B/ref.mp4",
+      "sha256": "2c9553c36a15a9e81afa0122503a9c140fb9135b43186053cce163067c38df12"
+    }
+  },
+  "sharedObservation": "Камера и основание визуально неподвижны. Оба полных ролика требуют пересъёмки.",
+  "reviewers": [
+    {
+      "profile": "visual",
+      "aliases": {
+        "X": "B",
+        "Y": "A"
+      },
+      "preferred": "X",
+      "findings": {
+        "X": "Начальный подъём сменяется глубоким поклоном на кадрах 48–67. На кадре 72 наклон сохраняется, исходная стойка читается примерно с кадра 80.",
+        "Y": "Два акцента примерно на кадрах 24–26 и 56–67. Возврат между ними создаёт лишний цикл."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          8,
+          24
+        ]
+      }
+    },
+    {
+      "profile": "motion",
+      "aliases": {
+        "X": "A",
+        "Y": "B"
+      },
+      "preferred": "Y",
+      "findings": {
+        "X": "Два глубоких кивка, максимумы на кадрах 26 и 62–64. Приближение к исходной стойке на кадре 78.",
+        "Y": "Лёгкий начальный подъём, затем глубокий поклон с максимумом на кадре 59. Почти нейтраль с кадра 82."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          14,
+          29
+        ]
+      }
+    }
+  ],
+  "motionCue": {
+    "variant": "B",
+    "frames": [
+      14,
+      24
+    ],
+    "scope": "Малый подъём верхней части шеи и груди. Сохранить закрытую челюсть, корень и четыре опоры. Полный цикл собрать по игровому ригу.",
+    "productionSource": false
+  },
+  "runtime": {
+    "fps": 24,
+    "intervals": 60,
+    "contactFrame": null
+  }
+}

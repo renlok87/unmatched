@@ -1,0 +1,75 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TheJabberwock-H2-LungeAttack-Flow",
+  "reviewProtocol": "Two independent blind reviews, reversed X/Y mapping",
+  "fullReferenceStatus": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-Flow/A/ref.mp4",
+      "sha256": "964687b8d20c7b563b793b434fcda9d0add58eb4d1a3284d20969b314c346980"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-Flow/B/ref.mp4",
+      "sha256": "1294bfe77020dda5f5932f50a466058e93a575f72392827160117f2ac6c46d60"
+    }
+  },
+  "sharedObservation": "Камера и основание визуально неподвижны. Оба полных ролика требуют пересъёмки.",
+  "reviewers": [
+    {
+      "profile": "visual",
+      "aliases": {
+        "X": "B",
+        "Y": "A"
+      },
+      "preferred": "X",
+      "findings": {
+        "X": "Ритм возврата яснее около кадра 64. Корпус разворачивается, крылья раскрываются, пасть открывается, хвост выходит за подставку. Есть выдержка передней лапы.",
+        "Y": "Вытянутая стойка с кадра 32 до 72, возврат около кадра 80. Хвост также выходит за диск."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          20,
+          24
+        ],
+        "scope": "Только факультативная подсказка направления ближнего когтя."
+      }
+    },
+    {
+      "profile": "motion",
+      "aliases": {
+        "X": "A",
+        "Y": "B"
+      },
+      "preferred": "Y",
+      "findings": {
+        "X": "Ближняя задняя лапа скользит с кадра 28 до 67. Второй акцент хвоста на кадрах 55–64. Почти нейтраль около кадра 83.",
+        "Y": "Движение начинается на кадрах 17–20. Размашистая поза удерживается на кадрах 28–50. Опоры читаются лучше, но крылья и хвост сильно выходят за силуэт. Почти нейтраль около кадра 67."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          17,
+          21
+        ]
+      }
+    }
+  ],
+  "motionCue": {
+    "variant": "B",
+    "frames": [
+      17,
+      21
+    ],
+    "scope": "Только порядок раннего движения, грудь ведёт шею и коготь. Игровой акцент оставить на кадре 7. Удержать крылья и хвост, сохранить челюсть, не переносить масштаб, размах или выдержку из видео.",
+    "productionSource": false
+  },
+  "runtime": {
+    "fps": 24,
+    "intervals": 14,
+    "contactFrame": 7
+  }
+}
