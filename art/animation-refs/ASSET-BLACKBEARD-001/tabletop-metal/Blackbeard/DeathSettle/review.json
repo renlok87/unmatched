@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Blackbeard-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "1aaa47b5a2a39c8ccf1656638949a64149735b1099ba0172c17074292788030e",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (max_volume -36.9 dBFS) and Y (-36.4 dBFS) fail silent audio (<= -60 dBFS), and both stand back up after f68 instead of holding lowered end pose through f95 (tailF72_end_maxUpE X=15.69, Y=15.28)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-36.9 / -36.4 dBFS > -60 dBFS), fail to hold lowered DeathSettle through f95 (both rise back up after f64-f72; tailF72_end_maxUpE 15.69 / 15.28), and show pedestal/background drift (ped_S 2.35 / 2.42, bg_S 3.0 / 2.91)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -36.9 dBFS). Holds Start through f16 (startHoldF0_16_maxUpS=2.54, up_S=2.41 at f16), breaks at f20-f24 (2.88->6.34) and settles to crouch peak at f64 (up_S=17.51, maxLoS=13.77), then reverses and stands back up across f68-f93 (tailF72_end_maxUpE=15.69, f93 up_S=11.60 / up_E=8.32, tailF85_end_maxLoS=5.86). maxPedS=2.35, maxBgS=3.00.",
+    "Y": "Non-silent audio (max -36.4 dBFS). Over-holds Start through f28 (up_S=2.51), breaks late at f32 (up_S=4.32) to crouch peak at f64 (up_S=16.63, maxLoS=5.13), then reverses and stands back up across f72-f93 (tailF72_end_maxUpE=15.28, f93 up_S=9.91 / up_E=8.13, tailF85_end_maxLoS=3.23). maxPedS=2.42, maxBgS=2.91."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Blackbeard_DeathSettle remains authority. Both X and Y fail silent audio (-36.9 / -36.4 dBFS) and both reverse/stand back up after f64-f72 instead of holding the lowered end.png pose through f95 (tailF72_end_maxUpE 15.69 / 15.28). Primary noted X f16-f56 settle timing and Y lower-body stability as potential cues, while adversarial rejected cues due to pedestal/bg drift, heavy lower-body motion on X, and failure to hold terminal pose."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/ref.mp4",
+      "sha256": "bcc54b84b5fb19598c8cac765ddc6c883538103ea1552ddcd7f7396ecf10419c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/ref.mp4",
+      "sha256": "c1d444f4c571ccf79d4486e56661ae130cbff2908d4849df3e79a185ecf8dadd"
+    }
+  ],
+  "packet": {
+    "packetId": "1aaa47b5a2a39c8ccf1656638949a64149735b1099ba0172c17074292788030e",
+    "clipId": "Blackbeard-DeathSettle",
+    "variantMapSha256": "869faa3c84d875a75559ac197cab0ba0368974c5fe85a279875bff123ba914a2",
+    "payloadSha256": {
+      "brief.md": "adaf78861615aabec879eb9b10c07f9073c2a698da89b061e00175ff33bbbfae",
+      "end.png": "f66a431e895b8473fbeee0dafd809907e7245021b2124e1556492d3c14f5c43f",
+      "figure.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "metrics.json": "3942402c3f9392d94c7c1406f1d174e7b9701af13a438f989a6c7c006964227a",
+      "profile.png": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+      "X-dense.jpg": "b70c592a256f0a969b796152a404960f9ab642865e0c8514333b28f9cbf7ea5b",
+      "X-frames.jpg": "6e485fad0419a49d82cf432d4a294b9025d49d7d1a70fdfadf4131f7a888813d",
+      "X.mp4": "c43c5336dcc5cdafa0a14b459c100b8730bdc2aab66a57e321a7be19e11018fc",
+      "Y-dense.jpg": "4f726ceb9c02471ddb079ad7f5f08aa97a831e6b3e015c573a7cc44003b16f2a",
+      "Y-frames.jpg": "2e8d7788ad774271cc8b532a02889d6c8c8bbaa2321dc1f159306a5e837b0ec6",
+      "Y.mp4": "7c636d2126b318b456d03e5a1105bdbd2f7e1d0c757c03579b87f4d98b329e47"
+    }
+  }
+}
