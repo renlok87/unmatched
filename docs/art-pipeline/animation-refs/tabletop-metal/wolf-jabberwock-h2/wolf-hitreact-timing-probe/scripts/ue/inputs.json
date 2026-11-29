@@ -1,0 +1,46 @@
+{
+  "inputs": {
+    "Wolf": {
+      "body": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal.SK_Wolf_TabletopMetal",
+      "pedestal": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base.SM_Wolf_TabletopMetal_Base",
+      "skeleton": "/Game/PipelineCandidates/Wolf/Rig/SK_Wolf_Skeleton",
+      "materials": [
+        "/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P1.MI_Wolf_TabletopMetal_P1",
+        "/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2.MI_Wolf_TabletopMetal_P2",
+        "/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P1.MI_Wolf_TabletopMetal_Base_P1",
+        "/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2.MI_Wolf_TabletopMetal_Base_P2"
+      ],
+      "bones": {
+        "SKEL_UM_Quadruped": null,
+        "root": "SKEL_UM_Quadruped",
+        "pelvis": "root",
+        "chest": "pelvis",
+        "neck": "chest",
+        "head": "neck",
+        "fore_upper_L": "chest",
+        "fore_lower_L": "fore_upper_L",
+        "fore_paw_L": "fore_lower_L",
+        "fore_upper_R": "chest",
+        "fore_lower_R": "fore_upper_R",
+        "fore_paw_R": "fore_lower_R",
+        "tail": "pelvis",
+        "hind_upper_L": "pelvis",
+        "hind_lower_L": "hind_upper_L",
+        "hind_paw_L": "hind_lower_L",
+        "hind_upper_R": "pelvis",
+        "hind_lower_R": "hind_upper_R",
+        "hind_paw_R": "hind_lower_R"
+      },
+      "authoredBoneCount": 18,
+      "authoredTriangles": 43928,
+      "scale": 1.426,
+      "bodyFbx": "inputs/SK_Wolf_TabletopMetal.fbx",
+      "bodyFbxSHA256": "e1347b7663dc163378e23a9aa2c090591bd27142e2807a93497a4185aefd2b23",
+      "pedestalFbxSHA256": "968d8485eb56725e4aca51c2ea300465fa2f7ed975681d20ea3133d0c0323fa8",
+      "neutralTarget": "/Game/PipelineCandidates/Wolf/H2Anim/AM_Wolf_Idle",
+      "idleTarget": "/Game/CreatureMotionPreview/Authored/AM_Wolf_Idle",
+      "fps": 24,
+      "intervals": 60
+    }
+  }
+}

@@ -10,4 +10,4 @@
 
     UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script=<script> -NullRHI -NoSharedDDC -Unattended -NoCompile -NoLiveCoding -NoSound
 
-Исходные прогоны досок имеют бюджет 73,6. Новый бюджет пока подтверждён замером ассета и расчётом масштаба.
+После замера бюджет 73,59 проверен на Marmoreal и Sarpedon. Оба клиента загрузили тот же комплект меша, скелета и четырёх клипов. Сняты нейтральные K1 и K2, а SHA реестра сверены при работающих клиентах. [Контрольный прогон](../board-check-scale-7359/README.md).
