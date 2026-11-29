@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T13:01:53+05:00",
+  "updatedAt": "2026-11-29T13:06:40+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -753,18 +753,143 @@
         "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
         "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Achilles-Idle",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Achilles Idle A-B",
+      "projectUrl": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+        "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+        "profileCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
+        "profileCheckSHA256": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+        "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+        "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png"
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "reference": "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json",
+        "ueMeasurement": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/ue-measure-clips.json",
+        "contactEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/contact-Idle.json",
+        "gripEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/grip-Idle.json",
+        "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_Idle.fbx",
+          "sha256": "606b0fb6197115111412589a6dc635ea0a279c4019b16f22543c6c817a4f7c44"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle.uasset",
+          "sha256": "7b783f7d8dca98bab4bd014050abea32b276b372db502830efadd3e2a078d5be"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle",
+        "fps": 24,
+        "intervals": 60,
+        "keys": 61,
+        "durationSeconds": 2.5,
+        "neutralReturnFrame": 60,
+        "neutralSeamShiftOfHeight": 0.0,
+        "bodyRootMotionUU": 0.0,
+        "pinnedSupportFrames": {
+          "L": 61,
+          "R": 61
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 0.000363,
+          "R": 0.00024
+        },
+        "spearHand": "character right",
+        "spearButtFirstLastCm": [
+          6.92,
+          -8.39,
+          5.75
+        ],
+        "maxAuthoredSpearTiltDegrees": 1,
+        "spearGripRelativeRotationDegrees": 0.0,
+        "shieldArm": "character left",
+        "shieldRelativeForearmDriftCm": 0.0,
+        "peakMeasuredBoneDisplacementUU": 0.9503,
+        "peakMeasuredBoneDisplacementOfFigureHeight": 0.01927,
+        "maxBoardRadiusUU": 33.27962246746846,
+        "boardRadiusLimitUU": 33.6,
+        "boardScale": 1.5999817848205566
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.6,
+        "accentAround": 1.35,
+        "exactEndFrom": 2.65,
+        "holdEndUntil": 4
+      },
+      "variants": [
+        {
+          "id": "Achilles-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Щит чуть поднимается на вдохе, копьё стабильно",
+          "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Give one small breath through the chest and let the left forearm lift the rigid shield a fraction, then lower it with the exhale. Keep its face angle and keep the spear steady.",
+          "resultReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/A/ref.mp4",
+            "sha256": "c0b37e2c422b898367663db36fc7bbee26e12fb1c2d7f1aed4e0f6abfee48520"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:03:33.163Z",
+          "mediaUrl": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3/edit/e9c1a33b-8f64-4d99-b9c2-7757f6887ea9"
+        },
+        {
+          "id": "Achilles-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Подтягивает локоть копья, щит остаётся перед грудью",
+          "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Keep the chest nearly still and draw the right elbow inward a fraction, then relax it back once. The anchored rigid spear may pivot by at most one degree around its grounded butt and returns to its exact start angle. Keep the left arm and shield steady.",
+          "resultReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/B/ref.mp4",
+            "sha256": "8d80e977c9448ec9ceedc479f5984ae24b7ee566734717508622e596ec97be28"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:03:44.040Z",
+          "mediaUrl": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3/edit/ec802647-23c2-409c-843b-d415276fc59e"
+        }
+      ],
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "886197f5a12301087fb0ecef1a69f5726bce86b0277cadf62d22d6757ba66429",
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Achilles-Idle-A",
+  "nextGenerationVariant": "Achilles-LungeAttack-A",
   "nextPair": {
-    "clip": "Achilles-Idle",
+    "clip": "Achilles-LungeAttack",
+    "projectUrl": "https://flow.google.com/project/5be7538a-d302-41db-95d9-c7b00df1e208",
+    "status": "submitted",
     "input": {
       "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
       "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
       "profileCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
       "profileCheckSHA256": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
       "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
-      "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
+      "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "flowAssetProject": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3",
+      "flowAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "gemini-landscape.png"
     },
     "settings": {
       "mode": "Video",
@@ -778,71 +903,83 @@
     },
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-      "reference": "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json",
-      "ueMeasurement": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/ue-measure-clips.json",
-      "contactEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/contact-Idle.json",
-      "gripEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/grip-Idle.json",
-      "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+      "boardAndRigEvidence": "docs/art-pipeline/animation-refs/tabletop-metal/achilles-lunge-fit-board-check.json",
+      "boardAndRigEvidenceSHA256": "8bc83a15c7f6a680380f7dc1664375ed461563b508f68cf3b5ce9c8022a29928",
+      "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.AM_Achilles_LungeAttack",
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_Idle.fbx",
-        "sha256": "606b0fb6197115111412589a6dc635ea0a279c4019b16f22543c6c817a4f7c44"
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-lunge-fit-proof/AM_Achilles_LungeAttack_CompactProbe.fbx",
+        "sha256": "a0f8848c632a1fd0a233297e3ae88f457b02eac96056d8d7bd351bc286b5c454"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle.uasset",
-        "sha256": "7b783f7d8dca98bab4bd014050abea32b276b372db502830efadd3e2a078d5be"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.uasset",
+        "sha256": "5436bb35e22bdeb4696fee6c7b89200834bf4538cb56d10585446f99b067faa4"
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle",
       "fps": 24,
-      "intervals": 60,
-      "keys": 61,
-      "durationSeconds": 2.5,
-      "neutralReturnFrame": 60,
-      "neutralSeamShiftOfHeight": 0.0,
-      "bodyRootMotionUU": 0.0,
-      "pinnedSupportFrames": {
-        "L": 61,
-        "R": 61
+      "intervals": 14,
+      "keys": 15,
+      "contactFrame": 7,
+      "contactSeconds": 0.2916666567325592,
+      "contactNotify": "Contact",
+      "neutralReturnFrame": 14,
+      "neutralEndpointMaxMatrixDelta": 1.9073486328125e-05,
+      "rootMotionEnabled": false,
+      "pinnedSupportSamples": {
+        "L": 57,
+        "R": 57
       },
       "supportDriftMaxOfFigureHeight": {
-        "L": 0.000363,
-        "R": 0.00024
+        "L": 0.002429,
+        "R": 0.002165
       },
       "spearHand": "character right",
-      "spearButtFirstLastCm": [
-        6.92,
-        -8.39,
-        5.75
-      ],
-      "maxAuthoredSpearTiltDegrees": 1,
-      "spearGripRelativeRotationDegrees": 0.0,
       "shieldArm": "character left",
-      "shieldRelativeForearmDriftCm": 0.0,
-      "peakMeasuredBoneDisplacementUU": 0.9503,
-      "peakMeasuredBoneDisplacementOfFigureHeight": 0.01927,
+      "contactGripMaxMatrixDelta": 1.2874603271484375e-05,
+      "spearTipAtContactUnscaledUU": [
+        20.305295944213867,
+        -2.8653502464294434,
+        43.329280853271484
+      ],
+      "spearButtAtContactUnscaledUU": [
+        -11.103188514709473,
+        -17.240493774414062,
+        10.068167686462402
+      ],
+      "minimumSpearHeightAtContactUU": 9.830841064453125,
       "maxBoardRadiusUU": 33.27962246746846,
       "boardRadiusLimitUU": 33.6,
       "boardScale": 1.5999817848205566
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.6,
-      "accentAround": 1.35,
-      "exactEndFrom": 2.65,
+      "holdStartUntil": 0.65,
+      "onePeakAround": 1.55,
+      "exactEndFrom": 2.5,
       "holdEndUntil": 4
+    },
+    "peakControl": {
+      "status": "control_prepared",
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.png",
+      "sha256": "ccd11ccb5413fd8c2b36f572eaad62e3f5a8614963ae3bc02b112b0ea559ab0e",
+      "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.json",
+      "frame": 7,
+      "fps": 24,
+      "use": "Supplemental game contact pose for blind review and exact endpoint for a segmented retake."
     },
     "variants": [
       {
-        "id": "Achilles-Idle-A",
-        "status": "prepared",
-        "motion": "Щит чуть поднимается на вдохе, копьё стабильно",
-        "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Give one small breath through the chest and let the left forearm lift the rigid shield a fraction, then lower it with the exhale. Keep its face angle and keep the spear steady.",
-        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/A/run.json"
+        "id": "Achilles-LungeAttack-A",
+        "status": "submitted",
+        "motion": "Прямой компактный укол из-за кромки щита",
+        "prompt": "Four-second locked-studio motion reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image for Start and End. Both sandals stay planted on the same two marks. Keep the base, camera, framing, gray studio and light fixed. Preserve the silhouette, straight spear and circular shield. Keep a rigid right-hand spear grip and the shield strapped to the left forearm. Hold neutral through 0.65 seconds. Make one short preparation, one compact point-first spear accent around 1.55 seconds, then one smooth return to the exact Start by 2.50 seconds. Hold that pose through 4 seconds. The spear butt leaves its mark during the thrust and returns to that same mark on the deck. Keep the spear angled and close to the figure's footprint. No step, hop, turn, second thrust, wide sweep, bending props, cuts, effects or sound. Make the single thrust as a short straight extension just outside the shield edge. The spear tracks forward on one line and the shield stays close to the torso.",
+        "submissionConfirmedAt": "2026-11-29T08:05:58.403Z",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/A/run.json"
       },
       {
-        "id": "Achilles-Idle-B",
-        "status": "prepared",
-        "motion": "Подтягивает локоть копья, щит остаётся перед грудью",
-        "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Keep the chest nearly still and draw the right elbow inward a fraction, then relax it back once. The anchored rigid spear may pivot by at most one degree around its grounded butt and returns to its exact start angle. Keep the left arm and shield steady.",
-        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/B/run.json"
+        "id": "Achilles-LungeAttack-B",
+        "status": "submitted",
+        "motion": "Укол по немного восходящей линии после короткого отвода кисти",
+        "prompt": "Four-second locked-studio motion reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image for Start and End. Both sandals stay planted on the same two marks. Keep the base, camera, framing, gray studio and light fixed. Preserve the silhouette, straight spear and circular shield. Keep a rigid right-hand spear grip and the shield strapped to the left forearm. Hold neutral through 0.65 seconds. Make one short preparation, one compact point-first spear accent around 1.55 seconds, then one smooth return to the exact Start by 2.50 seconds. Hold that pose through 4 seconds. The spear butt leaves its mark during the thrust and returns to that same mark on the deck. Keep the spear angled and close to the figure's footprint. No step, hop, turn, second thrust, wide sweep, bending props, cuts, effects or sound. Draw the right wrist back a fraction during preparation, then extend once on a slightly rising line with the same short reach. Keep the shield in its guard and stop at one clear accent.",
+        "submissionConfirmedAt": "2026-11-29T08:06:20.127Z",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/B/run.json"
       }
     ]
   },

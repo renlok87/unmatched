@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Achilles-Idle",
+  "packetId": "886197f5a12301087fb0ecef1a69f5726bce86b0277cadf62d22d6757ba66429",
+  "reviewProtocol": "Two independent blind reviews of all 94 frames. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "sharedObservation": "В обоих роликах пятка копья отрывается от подставки, а движение выходит за рамки короткого жеста покоя. Подставка и камера выглядят неподвижными; обе стопы визуально на диске большую часть роликов.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "886197f5a12301087fb0ecef1a69f5726bce86b0277cadf62d22d6757ba66429",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Сдвиг руки на f27–28, пятка отрывается на f30–32, древко разворачивается к f42 и держится поперёк груди на f48–66. Нейтраль с f83. Щит слегка меняет угол.",
+        "Y": "Начало f17–18, пятка отрывается на f18–21. Наконечник пересекает верх кадра на f30–65. Поза близка к нейтрали с f76, на f93 снова заметен сдвиг."
+      },
+      "cue": null
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "886197f5a12301087fb0ecef1a69f5726bce86b0277cadf62d22d6757ba66429",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Кисть сдвигается на f27–29, древко поперёк груди на f46–68. Вместе с корпусом меняются углы лица и щита. Пятка возвращается примерно f82–84.",
+        "Y": "Кисть сдвигается на f17–18, пятка отходит к f19–20. Наконечник обрезан на f30–65, нейтраль около f76. f90–93 показывают изменение стопы, пятки и края щита."
+      },
+      "cue": null
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [],
+    "rigNotes": "При повторе жёстко закрепить пятку копья и обе стопы. Сохранить амплитуду движения корпуса и щита из текущего игрового Idle."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/B/ref.mp4",
+      "sha256": "8d80e977c9448ec9ceedc479f5984ae24b7ee566734717508622e596ec97be28"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/A/ref.mp4",
+      "sha256": "c0b37e2c422b898367663db36fc7bbee26e12fb1c2d7f1aed4e0f6abfee48520"
+    }
+  },
+  "packet": {
+    "packetId": "886197f5a12301087fb0ecef1a69f5726bce86b0277cadf62d22d6757ba66429",
+    "clipId": "Achilles-Idle",
+    "variantMapSha256": "cea7d0bc7dcbf0dcecc9e58539736b2e9e4bd96a2cfe7e361ef88141e5306f12",
+    "payloadSha256": {
+      "X.mp4": "74b550f9a818a229c45e9395883abf0aec061f46f62a496526440e3049490af7",
+      "Y.mp4": "eebc5195732b8ee2bf2e67e68930fbc0775e84536f6a1bfb1f8f60bf5132f2eb",
+      "figure.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "profile.png": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+      "X-frames.jpg": "ebd999fec1337ef524c89f549a3ef9bc12495cda359b1cc416696e63f77d248f",
+      "Y-frames.jpg": "dc53ed877c960cef8a104c5b9d3b1303cb3a42fb045bcafbd9755d68ddd9dfdf",
+      "brief.md": "4d37a2b1fd20615066e99f5c0214a0dd8587c45ddea5340040011d26c641a5c9",
+      "end.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
+    }
+  }
+}
