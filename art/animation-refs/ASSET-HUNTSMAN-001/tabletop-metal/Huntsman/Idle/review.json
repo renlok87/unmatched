@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Huntsman-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed Idle apex f15, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "timeSeconds": 0.625,
+    "frames": {
+      "15": {
+        "inputLocator": "D:/CodexScratch/unmatched/huntsman-idle-current-20261129/huntsman-idle-f15.png",
+        "filename": "huntsman-idle-f15.png",
+        "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+        "file": "flow-idle-f15.png",
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-idle.json",
+    "proofSHA256": "bc6a7e5610cbfb6d5334ce4d7da9f156ecb4ddfd16bb41049b442280f0dadd93",
+    "use": "Use the f15 PNG only to compare the exact installed clip amplitude. Both Flow frame slots receive the original neutral.",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png",
+    "file": "flow-idle-f15.png",
+    "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+    "fps": 24
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "862b03720d8e1c56d8bb20f654d21db52bb9059dbad2d5dfb9af16a0bb1e51d0",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-figure yaw opens the axe blade silhouette and translates the boot and axe butt early. No stock hold after the requested accent.",
+    "Y": "Better prop outline and grip, but opposite body yaw translates both boots and the axe butt. The head and empty glove follow the rest of the figure."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X near boot ~−11 px at f30 with axe lower handle near search boundary; by f35–36 near/far boot roughly −12/+3 px. Y near boot +5 and axe butt +6 px by f22, boot +11px at f42. Rim remains registered. Both close to neutral only f88 and then drift. No discrete VFX/audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X near boot and butt −6 px around f8, Y already about +2px. By f36 Y boot patches +9,+2 / −3,−1. Both remain moving at f42. Native f15 has no boot/rim/butt motion and only ~2 px localized upper movement. No clean local cue."
+    }
+  ],
+  "transfer": {
+    "status": "native_reference_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use exact f15 for the original local movement with both soles and the axe butt pinned."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/ref.mp4",
+      "sha256": "37a6db560dd367b17cdb3275e6df4ca8a003aa43dcf9082b1a001b641e4ba103"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/ref.mp4",
+      "sha256": "632b54327da023b9642439c2436f20b49aba5cbeb4675b88ab95ef3fc0feaaf3"
+    }
+  ],
+  "packet": {
+    "packetId": "862b03720d8e1c56d8bb20f654d21db52bb9059dbad2d5dfb9af16a0bb1e51d0",
+    "clipId": "Huntsman-Idle",
+    "variantMapSha256": "cc75996d0afadbc0f55da28671c92791acbec4af89dee84024035f6b75b334b3",
+    "payloadSha256": {
+      "brief.md": "839e3d5dc8295bb36181e1e5dbbbc967c6ce5a270194728e04514db326ac075b",
+      "figure.png": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+      "peak.png": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+      "profile.png": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+      "X-frames.jpg": "449ef5867898acd5365fe809a875e9d8fb05bb9b0297651aee091826761f9afe",
+      "X.mp4": "82489101331bcfdced44c8b9f35e08b58c3b0398da24f2c5613e14d93adcaa84",
+      "Y-frames.jpg": "eb26507fe6939fccb8ddac13f4431b76e5eb0c90e8183cb1dd4a0ac0f95bfe67",
+      "Y.mp4": "162254aa78df7d105cc95e75fa4df0c528c3a259d2419f9270ec34c8d522eabf"
+    }
+  }
+}

@@ -2,20 +2,154 @@
   "id": "Huntsman-Idle-B",
   "clip": "Huntsman-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
     "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
-    "profileCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png"
+    "endPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+    "endSHA256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png",
+    "profileCheckSHA256": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.json",
+      "sha256": "5fb06323ee287d500a7444f3457ef8ccc87cb9d4ab5a8c8baf9592977fd8fcb9"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинное древко топора справа, торец служит третьей опорой. Keep one rigid long axe with its head beside his own right shoulder in the starting pose. His right hand keeps the grip and his left hand stays empty. The axe butt touches the pedestal beside his right boot at rest. During lifts and recoveries use that same support point when the butt returns. Keep the axe head in frame. Осматривает цель, удерживая торец на подставке. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact original silver Huntsman miniature. Use the supplied identical Start and End frames. Keep the same locked camera, framing, backdrop, scale, boots and entire pedestal rim. Both boot soles and the axe butt stay fixed on their original spots. His right hand keeps the exact grip; the single axe shaft and axe head stay still beside his right shoulder. Preserve the fur cap and coat. Hold exact Start to 1.25 s. Make just the tiny motion described next and return exactly by 1.75 s. Hold that pose to 4.00 s. Around 1.48 s, relax the original empty left wrist a trace and return. Keep his head and shoulders still. Keep the shot silent.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6",
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "timeSeconds": 0.625,
+    "frames": {
+      "15": {
+        "inputLocator": "D:/CodexScratch/unmatched/huntsman-idle-current-20261129/huntsman-idle-f15.png",
+        "filename": "huntsman-idle-f15.png",
+        "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+        "file": "flow-idle-f15.png",
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-idle.json",
+    "proofSHA256": "bc6a7e5610cbfb6d5334ce4d7da9f156ecb4ddfd16bb41049b442280f0dadd93",
+    "use": "Use the f15 PNG only to compare the exact installed clip amplitude. Both Flow frame slots receive the original neutral.",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png",
+    "file": "flow-idle-f15.png",
+    "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+    "fps": 24
+  },
+  "plannedDirection": "Осматривает цель, удерживая торец на подставке",
+  "boundedDirection": "Короткое расслабление свободной кисти.",
+  "motion": "One small release at the empty left wrist and immediate return.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/run.json",
+    "sha256": "cf5781d23fa68938d71e47c33c94b8c1c63fd7e796f804de52a0e270cc0e54b6"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/ref.mp4",
+    "sha256": "632b54327da023b9642439c2436f20b49aba5cbeb4675b88ab95ef3fc0feaaf3"
+  },
+  "submissionConfirmedAt": "2026-11-29T10:21:31.450Z",
+  "downloadedFileSuffix": "59422fb9",
+  "mediaUrl": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6/edit/1ba2ec73-7d46-443d-8e3c-a0dd1b249e27",
+  "downloadRequestedAt": "2026-11-29T10:23:09.986Z",
+  "downloadedAt": "2026-11-29T10:23:12.424174+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/ref.mp4",
+    "sha256": "632b54327da023b9642439c2436f20b49aba5cbeb4675b88ab95ef3fc0feaaf3",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "375953"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 36,
+        "seconds": 1.5
+      },
+      {
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Animating_miniature_figure_left_…_59422fb9.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -69.9,
+      "max_volume": -58.5
+    }
+  },
+  "verifiedAt": "2026-11-29T10:23:34.061Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "862b03720d8e1c56d8bb20f654d21db52bb9059dbad2d5dfb9af16a0bb1e51d0",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинное древко топора справа, торец служит третьей опорой. Keep one rigid long axe with its head beside his own right shoulder in the starting pose. His right hand keeps the grip and his left hand stays empty. The axe butt touches the pedestal beside his right boot at rest. During lifts and recoveries use that same support point when the butt returns. Keep the axe head in frame. Осматривает цель, удерживая торец на подставке. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6"
 }
