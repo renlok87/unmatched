@@ -42,8 +42,9 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("269 imported VO lines", VoiceLines.Num(), 269);
-  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN"), TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN")}) {
+  TestEqual("353 registered VO lines", VoiceLines.Num(), 353);
+  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN"), TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN"),
+                              TEXT("HAMLET"), TEXT("TITANIA")}) {
     int32 FighterLines = 0;
     int32 Efforts = 0;
     TSet<FString> Paths;
@@ -61,14 +62,18 @@ bool FS08AudioBankTest::RunTest(const FString&) {
     TestEqual(FString(Fighter) + TEXT(" one sound wave per line"), Paths.Num(), FighterLines);
     TestEqual(FString(Fighter) + TEXT(" recorded efforts without subtitles"), Efforts, 4);
   }
-  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN")}) {
+  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN"), TEXT("HAMLET"), TEXT("TITANIA")}) {
     for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
       const FString Key = FString::Printf(TEXT("STG-%s-%s"), Event, Hero);
       const TArray<FString>* Motif = S08AudioBank::Find(Key);
       TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1);
     }
   }
-  TestTrue("Oda's fallen-guard motif is registered", S08AudioBank::Find(TEXT("STG-SIDEKICK-DOWN-ODANOBUNAGA")) != nullptr);
+  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("HAMLET"), TEXT("TITANIA")}) {
+    const FString Key = FString::Printf(TEXT("STG-SIDEKICK-DOWN-%s"), Hero);
+    const TArray<FString>* Motif = S08AudioBank::Find(Key);
+    TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1);
+  }
   TSet<FString> ExpansionCues;
   const auto TestExpansionCue = [&](const FString& Key) {
     const TArray<FString>* Motif = S08AudioBank::Find(Key);

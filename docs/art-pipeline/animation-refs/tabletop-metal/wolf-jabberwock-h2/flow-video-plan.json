@@ -1,0 +1,176 @@
+{
+  "schema": "unmatched.tabletop-metal-video-plan/1",
+  "status": "planned",
+  "candidateRegistry": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+  "generation": {
+    "provider": "Google Flow",
+    "projectUrl": "https://flow.google.com/project/c1b5ea3d-bbd5-467a-8880-0a1fc843e4ac",
+    "pilotSettings": {
+      "mode": "Video",
+      "type": "Frames",
+      "model": "Omni 1.2 Flash",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "resolution": "720p",
+      "outputCount": 1,
+      "quotedCreditsPerGeneration": 30
+    }
+  },
+  "comparison": {
+    "pilotKeys": [
+      "Wolf"
+    ]
+  },
+  "figures": [
+    {
+      "key": "Wolf",
+      "assetId": "ASSET-WOLF-001",
+      "ownerHeroSlug": "ancient-leshen",
+      "fighterName": "Wolf",
+      "displayName": "Wolf",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal",
+        "base": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base",
+        "scale": 1.426,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/marmoreal/K2-Wolf-f-1-sk0.png",
+        "lookCheckK2Stage": "board_verified_h2_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Wolf",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/fbx/SK_Wolf_TabletopMetal.fbx",
+            "sha256": "e1347b7663dc163378e23a9aa2c090591bd27142e2807a93497a4185aefd2b23"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/fbx/SM_Wolf_TabletopMetal_Base.fbx",
+            "sha256": "968d8485eb56725e4aca51c2ea300465fa2f7ed975681d20ea3133d0c0323fa8"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/input/side.png",
+        "sha256": "59865e9f104acdcba0a8aee5adbab36be635e48b7a335911ebb0623e72eebda8",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "Keep the same four paws, long muzzle, carved neck ruff, two ears and single lowered bushy tail",
+        "geminiConstraints": "Retain exactly one wolf with the same four limbs and anatomy. Show no full steps or forward travel. Keep the tail clear of both hind legs and the deck and the movement over the same compact footprint."
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Утверждённый 18-костный риг и донор четырёх опор. Для референсов дождаться подтверждённых H2 FBX корпуса и подставки, затем вписать их пути, SHA-256 и игровой масштаб. Два одинаковых помощника используют один комплект.",
+        "rigDonor": {
+          "scope": "board_verified_repaired_draft",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/fbx/SK_Wolf_TabletopMetal.fbx",
+            "sha256": "35e39af5c124ff64b710d6cbd8a15869803ac4a97d9014301b10e702da2b191d"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/fbx/SM_Wolf_TabletopMetal_Base.fbx",
+            "sha256": "968d8485eb56725e4aca51c2ea300465fa2f7ed975681d20ea3133d0c0323fa8"
+          },
+          "scale": 1.46287,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/motion-repair/wolf/build.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "Wolf-H2-DeathSettle",
+          "type": "DeathSettle",
+          "status": "retake",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-DeathSettle-A",
+              "letter": "A",
+              "direction": "Gradually buckle both forelegs into a low chest crouch and bow the muzzle, with the hindquarters lowering in support. Keep the four paw pads in place, the tail clear and the muzzle just above the deck",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-DeathSettle-B",
+              "letter": "B",
+              "direction": "Lower the hindquarters first, then let the chest and lowered head follow into a compact, slightly asymmetric crouch. Keep the original paw contacts and hold the low pose with the tail clear of the deck",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/review.json",
+          "winner": null
+        },
+        {
+          "id": "Wolf-H2-DeathSettle-Flow-R2",
+          "type": "DeathSettle",
+          "status": "retake",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-DeathSettle-Flow-R2-A",
+              "letter": "A",
+              "direction": "A controlled defeat starts in the front. The elbows fold slightly while both front soles stay flat, then the chest lowers and the head droops. Follow with a small, vertical pelvis drop. Keep the torso centered and the tail silhouette compact. Finish in a visibly lowered, stable crouch by 4 seconds and hold it completely still to the end.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-DeathSettle-Flow-R2-B",
+              "letter": "B",
+              "direction": "A controlled defeat starts at the pelvis. Let the hocks flex gently as the pelvis lowers straight down, while every hind toe and heel stays flat. Let the chest and muzzle droop one beat later. Keep the body centered. Do not sit back or extend the tail. Finish in a visibly lowered, stable crouch by 4 seconds and hold it completely still to the end.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/review.json",
+          "winner": null
+        },
+        {
+          "id": "Wolf-H2-DeathSettle-Flow-R3",
+          "type": "DeathSettle",
+          "status": "retake",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-DeathSettle-Flow-R3-A",
+              "letter": "A",
+              "direction": "Lead with the neck and shoulders. The head bows and the chest folds down gently, then the pelvis follows on a small vertical path to the exact end pose.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-DeathSettle-Flow-R3-B",
+              "letter": "B",
+              "direction": "Lead with a small vertical pelvis drop. Let the shoulders and head follow just after it, then ease naturally into the exact end pose without sitting back.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/review.json",
+          "winner": null
+        }
+      ]
+    }
+  ]
+}

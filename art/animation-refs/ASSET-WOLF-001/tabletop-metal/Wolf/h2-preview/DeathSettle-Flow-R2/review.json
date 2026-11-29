@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-DeathSettle-Flow-R2",
+  "packetId": "31a759d1049abcf75a6ec5189e1e2a261dc8de7a35c5abbe77c0f9cddf1d869e",
+  "packet": {
+    "packetId": "31a759d1049abcf75a6ec5189e1e2a261dc8de7a35c5abbe77c0f9cddf1d869e",
+    "clipId": "Wolf-H2-DeathSettle-Flow-R2",
+    "variantMapSha256": "ce8c7eaeb88ca668409d8319201ee524146453f39b3582eb8338511ebd990113",
+    "payloadSha256": {
+      "X.mp4": "4cb926ad4f1301401802c274c58a90aaf7325136b6a87718fdccc0feaf8f95df",
+      "Y.mp4": "b1ed8b69c6b0551f14405ef430da36592d30a1aa2b2d36c823dcc9cea7d3b09f",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "cc7dce3e991b0f2f96578fc2d7cedc609245de2f110e62432eef5b82c96bcf2e",
+      "Y-frames.jpg": "b5f09985014ea252791901470e4af6dedb7e7f13110d9d41561c09752693fdb5",
+      "brief.md": "fc66ff48424d7a5f240959660be211d0e9b4bdcd5136c42fab830413c052581f"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "accentSeconds": null,
+      "evidence": [
+        "Both keep the silver figure and stationary pedestal/camera through the full timeline. The far rear sole is partly obscured in both.",
+        "X: visible tail clearance at 3.00–3.25 s disappears beside the near rear paw from about 4.00 s through the hold. Relative to stable deck-edge controls the front paw images move by roughly 3–6 px.",
+        "Y: the tail keeps a visible gap. The forepaws creep progressively to screen right while the base stays fixed: +11/+8 px at 2.0 s, +18/+13 px at 3.0 s, and +27/+18 px from 4.5 s to the end."
+      ],
+      "rigNotes": [
+        "Use the body drop and stable hold once rebuilt with four fixed sole transforms. Confirm tail and deck clearance and the full body radius in actual rig space."
+      ],
+      "packetId": "31a759d1049abcf75a6ec5189e1e2a261dc8de7a35c5abbe77c0f9cddf1d869e",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X: the tip is above the deck in projection at 3.00–3.17 s, then foreshortens and merges with the ankle/deck shadow by 3.67–3.83 s through the final frame. Both visible forepaws creep slightly.",
+        "Y: the head-led lowering at 1.25–2.25 s and easing into the 3.5–4.5 s hold remain useful. Both front toe patches move about 27/19 px by 4.5 s and the partly visible far rear patch moves about 8 px left. A discrete step is not required for the fixed-contact failure."
+      ],
+      "packetId": "31a759d1049abcf75a6ec5189e1e2a261dc8de7a35c5abbe77c0f9cddf1d869e",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "evidence": [
+        "X may show foreshortening or shadow instead of actual tail penetration. The single oblique view cannot establish 3D tail-to-deck or tail-to-leg clearance.",
+        "X still fails unchanged: native front toe patches move approximately 6 and 4 px from 0 to 4.5 s while the pedestal rim stays aligned within about 1 px. The alternate reading of the tail does not explain away the fixed-contact failure."
+      ],
+      "packetId": "31a759d1049abcf75a6ec5189e1e2a261dc8de7a35c5abbe77c0f9cddf1d869e",
+      "choice": "retake"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "retake": "Wolf-H2-DeathSettle-Flow-R3",
+  "movementExcerpt": {
+    "variant": "B",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R2/B/ref.mp4",
+    "sha256": "f73d87ac99c01926dd57c809b5e8899193b542ec3082f3752c8ebf041edb4a44",
+    "onset": 1.25,
+    "accent": 4.0,
+    "terminalHoldStart": 4.5,
+    "scope": "head-to-shoulders transition and easing into the hold only. Do not reuse paw or tail trajectories."
+  },
+  "retakeBrief": "Build the terminal pose on the measured H2 rig before requesting another video. Verify fixed sole anchors, tail/deck and tail/rear-leg clearances, and 33.60 UU static radius. Use the existing start image and the matching-camera terminal image as Flow anchors.",
+  "audioObservation": "Flow generated peak audio of -26.5 dB in B despite the silent prompt."
+}

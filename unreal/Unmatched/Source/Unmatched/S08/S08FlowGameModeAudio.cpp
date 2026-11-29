@@ -53,6 +53,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("INVISIBLEMAN")) return bRu ? TEXT("Человек-невидимка") : TEXT("Invisible Man");
   if (Key == TEXT("ODANOBUNAGA")) return bRu ? TEXT("Ода Нобунага") : TEXT("Oda Nobunaga");
   if (Key == TEXT("TOMOEGOZEN")) return bRu ? TEXT("Томоэ Годзэн") : TEXT("Tomoe Gozen");
+  if (Key == TEXT("HAMLET")) return bRu ? TEXT("Гамлет") : TEXT("Hamlet");
+  if (Key == TEXT("TITANIA")) return bRu ? TEXT("Титания") : TEXT("Titania");
   return Key;
 }
 
@@ -63,6 +65,7 @@ struct FSignatureCard {
   const TCHAR* Event;
   const TCHAR* Fx;
   bool bRequireSpeaker = false;
+  const TCHAR* AlternateFighter = nullptr;
 };
 const FSignatureCard* FindSignature(const FString& CardName, const FString& FighterKey) {
   static const FSignatureCard Cards[] = {
@@ -93,11 +96,17 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("A Worthy Opponent"), TEXT("TOMOEGOZEN"), TEXT("CARD-WORTHY-OPPONENT"), TEXT(""), true},
       {TEXT("Flash of Steel"), TEXT("TOMOEGOZEN"), TEXT("CARD-FLASH-OF-STEEL"), TEXT(""), true},
       {TEXT("Refuse to Retreat"), TEXT("TOMOEGOZEN"), TEXT("CARD-REFUSE-TO-RETREAT"), TEXT(""), true},
+      {TEXT("The Readiness Is All"), TEXT("HAMLET"), TEXT("CARD-READINESS"), TEXT(""), true, TEXT("ROSENCRANTZ")},
+      {TEXT("Blood Will Have Blood"), TEXT("HAMLET"), TEXT("CARD-BLOOD"), TEXT(""), true},
+      {TEXT("Queen of the Fairies"), TEXT("TITANIA"), TEXT("CARD-QUEEN"), TEXT(""), true},
+      {TEXT("The Moon Looks Down"), TEXT("TITANIA"), TEXT("CARD-MOON"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
   for (const FSignatureCard& C : Cards) {
-    if (!CardName.Equals(C.Name, ESearchCase::IgnoreCase) || (C.bRequireSpeaker && FighterKey != C.Speaker)) continue;
+    if (!CardName.Equals(C.Name, ESearchCase::IgnoreCase)) continue;
+    if (C.bRequireSpeaker && FighterKey != C.Speaker &&
+        (!C.AlternateFighter || FighterKey != C.AlternateFighter)) continue;
     if (!*C.Fx && !S08AudioBank::Find(FString::Printf(TEXT("VO-%s-%s"), C.Speaker, C.Event))) continue;
     return &C;
   }
@@ -386,6 +395,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
   // a new game in the same process (back to the lobby, another room): the per-match audio starts over
   const FString GameId = Flow.IsValid() ? Flow->GetRoom().GameId : FString();
   if (bAudioMatchStarted && !GameId.IsEmpty() && GameId != AudioMatchGameId) ResetAudioMatch();
+  const bool bContinuingMatch = bAudioMatchStarted;
   // match start: the first applied board with both heroes
   if (!bAudioMatchStarted && Fighters.Num() && !Viewer.IsEmpty()) {
     AudioOwnHeroKey = HeroKeyOfOwner(Viewer);
@@ -449,10 +459,32 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
     }
     AudioOppHand = Opp->HandCount;
   }
-  // heals (CUE-012): HP up; the Grail sets HP 8 from <= 4 (02 §4.7)
+  // Announce new public hero effects and heals. The starting snapshot is announced by the match intro.
   for (const FS08BoardFighter& After : Fighters) {
     const FS08BoardFighter* B =
         Before.FindByPredicate([&After](const FS08BoardFighter& E) { return E.Id == After.Id; });
+    if (bContinuingMatch && B && After.bIsHero && After.IsAliveBlocker() &&
+        After.OwnerId == Snapshot.CurrentTurnPlayerId) {
+      const auto GainedEffect = [&After, B](const TCHAR* Effect) {
+        return After.Effects.Contains(Effect) && !B->Effects.Contains(Effect);
+      };
+      if (After.HeroSlug == TEXT("hamlet")) {
+        bool bAnswered = GainedEffect(TEXT("hamletManeuverDraw"));
+        if (!bAnswered && GainedEffect(TEXT("turnAttackBonus"))) {
+          // Other cards can grant an attack bonus. The Question creates its own damage choice.
+          TArray<FS08PendingEffect> Pending;
+          FS08Contracts::PendingEffects(Snapshot, Pending);
+          bAnswered = Pending.ContainsByPredicate([&After](const FS08PendingEffect& Effect) {
+            return Effect.PlayerId == After.OwnerId && Effect.Id.StartsWith(TEXT("hamlet-question-damage:"));
+          });
+        }
+        if (bAnswered) OfferVoLine(TEXT("ABILITY"), TEXT("HAMLET"));
+      } else if (After.HeroSlug == TEXT("titania") && After.Effects.ContainsByPredicate([B](const FString& Effect) {
+                   return Effect.StartsWith(TEXT("glamour-")) && !B->Effects.Contains(Effect);
+                 })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("TITANIA"));
+      }
+    }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
       const bool bGrail = After.Health == 8 && B->Health <= 4 && AudioKeyOf(After.Id) == TEXT("ARTHUR");
       PlayCueBank(TEXT("CUE-012"), After.Id, Snapshot.SequenceNumber,
