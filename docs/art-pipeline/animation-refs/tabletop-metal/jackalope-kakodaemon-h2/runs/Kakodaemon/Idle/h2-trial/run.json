@@ -1,0 +1,203 @@
+{
+  "status": "pass",
+  "scope": "Technical Idle breathing cue on frozen approved Kakodaemon H2 in Blender and isolated CreatureMotionPreview",
+  "productionEligibility": false,
+  "sourceReference": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/A/ref.mp4",
+    "sha256": "fd0441d954d4a40b037bebd95f11a72aef065756cdd79f481c15855ed83b9c2c",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          8,
+          12
+        ],
+        "scope": "Small upper chest and shoulder opening with relaxed arms and fixed lower smoke."
+      }
+    ],
+    "rigTiming": "Author 60 intervals at 24 fps on the ten-bone H2 rig. Use exact neutral first and final keys with the original stationary root and lower smoke.",
+    "reviewSHA256": "fc760747ef1ce3d1ecab39af04d2b6bff67e6cab8d000d6e4ec3bf6937654678",
+    "fullDecision": "retake"
+  },
+  "settings": {
+    "fps": 24,
+    "keys": 61,
+    "intervals": 60,
+    "intendedLoop": true,
+    "neutralHoldFrames": [
+      47,
+      60
+    ],
+    "breathOnsetFrame": 4,
+    "breathPeakFrame": 24,
+    "durationSeconds": 2.5,
+    "displayScale": 1.56521737575531
+  },
+  "geometry": {
+    "poses": 241,
+    "body": {
+      "bodySha256": "c099d133cf26084488e9a00ce9c5d351b4251562d1c7d4a9ce6a7b71de8e7afe",
+      "pedestalSha256": "df2729809e26547fbde1339b54b77955aa2bc7076ff85b5840e75664665d1e51",
+      "bodyTriangles": 43964,
+      "fixedLowerSmokeVertices": 4482,
+      "soleVertices": 243
+    },
+    "baseRadiusUU": 32.86956533973135,
+    "extrema": {
+      "maxRoundtripDeltaUU": 3.680099416479519e-05,
+      "maxFixedGroupDriftUU": 3.7075901502722915e-05,
+      "soleDriftUU": 0.0,
+      "baseDriftUU": 0.0,
+      "maxBodyRadiusUU": 25.100167048037154,
+      "chestMedianRiseUU": 0.34134043295678396,
+      "headMaxMotionUU": 0.5249383290764483,
+      "spineWorldAngleDegrees": 0.9999980657511784,
+      "faceWorldAngleDegrees": 2.1666347516326028e-05,
+      "maxSurfaceDeltaUU": 0.7731030084383996,
+      "handMaxMotionUU": {
+        "R": 0.7731030084383996,
+        "L": 0.42857550108559944
+      },
+      "handMaxHeightMotionUU": {
+        "R": 0.7731001231163503,
+        "L": 0.40183986527434
+      },
+      "minimumHandDeckClearanceUU": 23.25614060277312,
+      "neutralBodyDeckClearanceUU": -0.0009012006632431735,
+      "minimumBodyDeckClearanceUU": -0.0009012006632431735,
+      "holdSurfaceDeltaUU": 1.5336616815418993e-05,
+      "neutralStartDeltaUU": 1.5336616815418993e-05,
+      "seamSurfaceDeltaUU": 0.0,
+      "fixedBoneMaxMatrixDelta": {
+        "root": 0.0,
+        "smoke": 0.0
+      }
+    },
+    "clearanceByWeightedRegion": {
+      "rightHand/lowerSmoke": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 10.428890228271484,
+        "nearestFrame": 0.0
+      },
+      "leftHand/lowerSmoke": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 1.9759613275527954,
+        "nearestFrame": 0.0
+      },
+      "rightDistal/trunk": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 9.888519287109375,
+        "nearestFrame": 30.25
+      },
+      "leftDistal/trunk": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 1.714604377746582,
+        "nearestFrame": 0.0
+      },
+      "rightDistal/leftDistal": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 28.24452018737793,
+        "nearestFrame": 0.0
+      }
+    }
+  },
+  "isolatedUnreal": {
+    "poses": 241,
+    "packageSHA256": "37ce8b4d14a3eadd78fca58fc727b4110490357aa38b421667a89b3e4ea69d64",
+    "neutralStart": [
+      5.896531370602577e-05,
+      5.793091693829313e-05,
+      2.2134102620788867e-06
+    ],
+    "rootAndSmokeMotion": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hold": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "loopSeam": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "boneDisplacementComparison": {
+      "units": "unscaled world bone UU; Blender y reflected to UE",
+      "maximumSourceErrorUU": {
+        "spine": 3.377789405009846e-06,
+        "head": 7.70543284135794e-06,
+        "hand_R": 1.4513237182708523e-05,
+        "hand_L": 1.0681429932993319e-05
+      },
+      "maximumMovementUU": {
+        "spine": 0.19166717918019738,
+        "head": 0.3050004495999898,
+        "hand_R": 0.3997084848370607,
+        "hand_L": 0.3195218886628168
+      },
+      "maximumHandVerticalMovementUU": {
+        "hand_R": 0.3446988215136795,
+        "hand_L": 0.23446765480806597
+      }
+    }
+  },
+  "combinedAssemblyStrictRadiusPass": true,
+  "animationPreservesBaselineDeckContact": true,
+  "boardRuns": 0,
+  "files": {
+    "AM_Kakodaemon_Idle_FlowCueTrial.blend": {
+      "sha256": "bd1e269b055b333eaf3f011334c4078073cd31b4815ad9d8374973693c6ecd52",
+      "bytes": 1633511
+    },
+    "AM_Kakodaemon_Idle_FlowCueTrial.fbx": {
+      "sha256": "45359779717072980f124c762ed98632beb4eda49debbe1ff0a7a87d38dc29b2",
+      "bytes": 115692
+    },
+    "preview-package/AM_Kakodaemon_Idle_FlowCueTrial.uasset": {
+      "sha256": "37ce8b4d14a3eadd78fca58fc727b4110490357aa38b421667a89b3e4ea69d64",
+      "bytes": 36306
+    },
+    "authoring.json": {
+      "sha256": "1e3464abde27d7be8ad5898529ff890926ce63d2c13d902d9ab3723078efd8de",
+      "bytes": 1716
+    },
+    "blender-roundtrip.json": {
+      "sha256": "77579a383303d39756f29b2967c3411c3132918d419d56c540b7cded1ca82868",
+      "bytes": 334915
+    },
+    "unreal-import.json": {
+      "sha256": "4ed3778360add59e8cf807d33e4f0faab662d7002b8f8d536277080a3deda11e",
+      "bytes": 217131,
+      "scratchOriginalSHA256": "e71bc95b0fb1a2d979d88cc17e8c5506690ab480100ccd8379801530f2785a3c"
+    },
+    "unreal-readback.json": {
+      "sha256": "9f920b2495b60ad6a620a2c70283a816fd763b486603c369e52cb794eb7eb05c",
+      "bytes": 217133,
+      "scratchOriginalSHA256": "f081aa5cb03386b0510a95cd776ba436f95e04c1e569768150a7189b40f5af7f"
+    },
+    "scripts/kakodaemon_idle_blender.py": {
+      "sha256": "787bd970bd6f80e7eb8182f6d680d49158cce2021a62c013e3c24e652f4cff22",
+      "bytes": 18730,
+      "scratchOriginalSHA256": "5daa60be36043eed0b9bd339cc6150b1a13a6dec829ddafee290a20b35db3697"
+    },
+    "scripts/kakodaemon_idle_ue.py": {
+      "sha256": "d2e2ccfb0083a58ddf1887dad2e5346f88435a45477fd523c7b811737917baa8",
+      "bytes": 12750,
+      "scratchOriginalSHA256": "948ca3fdb9d785062cbf15092037b5b7dca7644fcd7e30196790441efbcca4d6"
+    },
+    "scripts/run_trial.ps1": {
+      "sha256": "8e59b5602eb0265139a977c91267e0a97e82db5ba6efc2f0a58dd936289f0396",
+      "bytes": 1770,
+      "scratchOriginalSHA256": "1cb2445756a9b2ab151afeebfd28d6d03a8973779acc558abe1c9425ca10ff22"
+    },
+    "scripts/CreatureMotionPreview.uproject": {
+      "sha256": "eb0897f262e1cf1111181e050b7260545b55aa779c439a837d40032e43a87421",
+      "bytes": 714,
+      "scratchOriginalSHA256": "7d48aa6b685ca13e12326ca1fd82bbc2092da911d9fb8039fa8fab288eda0683"
+    }
+  }
+}

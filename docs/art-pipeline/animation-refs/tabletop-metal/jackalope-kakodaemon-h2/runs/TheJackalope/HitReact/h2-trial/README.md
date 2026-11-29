@@ -4,7 +4,7 @@
 
 В Blender и после отдельного повторного открытия пакета Unreal проверена 41 поза с шагом в четверть кадра. Измерения на кадре 2 показывают смещение морды на 0,554 UU назад и на 0,645 UU вверх. Начальная и конечная позы совпадают. [Проверка Blender](blender-roundtrip.json) · [Проверка Unreal](unreal-readback.json) · [Проверка геометрии из Unreal](unreal-skinned-readback.json).
 
-При масштабе ×1,60 радиус тела составил 26,61147 UU при лимите 33,60. Измерение исходной неподвижной подставки дало 33,60000046 UU. Строгий неокруглённый лимит для модели вместе с подставкой не подтверждён. Проверка на досках ещё предстоит. [Blender](AM_TheJackalope_HitReact_FlowCueTrial.blend) · [FBX анимации](AM_TheJackalope_HitReact_FlowCueTrial.fbx) · [Изолированный пакет Unreal](preview-package/AM_TheJackalope_HitReact_FlowCueTrial.uasset).
+При масштабе ×1,60 радиус тела составил 26,61146 UU при лимите 33,60. Измерение исходной неподвижной подставки дало 33,60000046 UU. Строгий неокруглённый лимит для модели вместе с подставкой не подтверждён. Проверка на досках ещё предстоит. [Blender](AM_TheJackalope_HitReact_FlowCueTrial.blend) · [FBX анимации](AM_TheJackalope_HitReact_FlowCueTrial.fbx) · [Изолированный пакет Unreal](preview-package/AM_TheJackalope_HitReact_FlowCueTrial.uasset).
 
 ## Воспроизведение проверки
 

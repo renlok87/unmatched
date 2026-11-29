@@ -34,15 +34,15 @@
   "geometry": {
     "samples": 57,
     "intervalsBetweenSamples": 0.25,
-    "neutralDeckClearanceUU": 0.024859632655806152,
+    "neutralDeckClearanceUU": 0.024867067912371255,
     "measuredStaticPedestalRadiusUU": 33.60000045884473,
     "certifiedDesignPedestalRadiusUU": 33.6,
     "staticPedestalMeasuredExcessOverDesignUU": 4.588447310993615e-07,
-    "maxBodyRadiusUU": 26.82355407708133,
+    "maxBodyRadiusUU": 26.82354418463507,
     "bodyRadiusLimitUU": 33.6,
     "maxSoleDriftUU": {
-      "fore_paw.L": 0.0002877333276716588,
-      "fore_paw.R": 0.00029756896406013793,
+      "fore_paw.L": 0.00028885803882020667,
+      "fore_paw.R": 0.00029632420874793397,
       "hind_paw.L": 0.0,
       "hind_paw.R": 0.0
     },
@@ -52,10 +52,10 @@
       "hind_paw.L": 154,
       "hind_paw.R": 152
     },
-    "worstDeckClearanceUU": 0.024607099761698947,
-    "maxFixedBoneDriftUU": 0.0002876787167348084,
-    "maxRigidHeadDeviationUU": 2.5636882748045024e-05,
-    "maxCrownDeviationUU": 2.5636882748045024e-05,
+    "worstDeckClearanceUU": 0.024615297898891164,
+    "maxFixedBoneDriftUU": 0.00028890519503801135,
+    "maxRigidHeadDeviationUU": 1.6560705036939316e-05,
+    "maxCrownDeviationUU": 1.6560705036939316e-05,
     "crownVertexCount": 2826,
     "crownMinimumHeadWeight": 1.0,
     "rigidHeadVertexCount": 6316,
@@ -67,27 +67,27 @@
     ],
     "accent": {
       "frame": 7.0,
-      "bodyRadiusUU": 26.82355407708133,
-      "deckClearanceUU": 0.024675001343946512,
-      "maxVertexDriftUU": 1.1924367185888185,
+      "bodyRadiusUU": 26.82354418463507,
+      "deckClearanceUU": 0.024681673630366774,
+      "maxVertexDriftUU": 1.1924388396390493,
       "soleDriftUU": {
-        "fore_paw.L": 0.00020294767643728103,
-        "fore_paw.R": 0.00021337217880923977,
+        "fore_paw.L": 0.0002035375967791515,
+        "fore_paw.R": 0.00021102689788233937,
         "hind_paw.L": 0.0,
         "hind_paw.R": 0.0
       },
-      "fixedBoneDriftUU": 0.00020556280138559876,
-      "rigidHeadDeviationUU": 2.049613810459262e-05,
-      "crownDeviationUU": 2.049613810459262e-05,
+      "fixedBoneDriftUU": 0.0002060476619726653,
+      "rigidHeadDeviationUU": 1.4865080562931852e-05,
+      "crownDeviationUU": 1.4865080562931852e-05,
       "chestOffsetUU": [
-        0.22000133991241455,
-        -4.276472509445739e-08,
-        -0.3900027275085449
+        0.2200019359588623,
+        3.980218821197923e-08,
+        -0.3899979591369629
       ],
       "muzzleMedianOffsetUU": [
-        0.42792817137068795,
-        -6.18646733840933e-08,
-        -0.645681562517936
+        0.42793268860166833,
+        4.571814926634943e-09,
+        -0.6456817534968806
       ]
     }
   },
@@ -102,7 +102,7 @@
     "method": "Transport the source world rotation and translation deltas, preserve scale, pin fixed bones, and convert each world pose to animation tracks against its parent."
   },
   "combinedAssemblyStrictRadiusPass": false,
-  "boardRuns": 0,
+  "boardRuns": 2,
   "files": {
     "AM_TheJackalope_LungeAttack_FlowCueTrial.blend": {
       "sha256": "9247bee237a9430a3b59c66cddaccfda24597e8fc4fd6aef6f9d30bfd72965ed",
@@ -133,9 +133,10 @@
       "scratchOriginalSHA256": "d823069748a5e697d3b07e616b2676a479f0419410e27f2711970902104f1273"
     },
     "unreal-skinned-readback.json": {
-      "sha256": "eadac2bac249092da0906fe3b4b0d918eb0542bf0cb00dee97db318d5426d429",
-      "bytes": 45625,
-      "scratchOriginalSHA256": "5ce960db383e16d30dc939cb0d28aefcae269cffdad0bc6898d2f319c7cf9d51"
+      "sha256": "ef3f7a9ff573d939a9065eaafce65f8c7fd5774c600be418f1061a6f4ca60a68",
+      "bytes": 45798,
+      "previousSHA256": "eadac2bac249092da0906fe3b4b0d918eb0542bf0cb00dee97db318d5426d429",
+      "scratchOriginalSHA256": "135aff480d7fb8b951aed7dca28877be6978170040fcff2f25a55ae0f14794a0"
     },
     "preview-package/AM_TheJackalope_LungeAttack_FlowCueTrial.uasset": {
       "sha256": "39ac894a1b3cd7c87e1a1e41d0f183bfe79a96d5c029064476944d9b227a830c",
@@ -147,9 +148,10 @@
       "scratchOriginalSHA256": "1e8a3c9d254f790369b15ccfe7a5fe12a32e1b0c7d91da072287127973cec31e"
     },
     "scripts/audit_jackalope_lunge_ue_skin.py": {
-      "sha256": "448af5e90c83c108c375749ca4fc4fe32e4e25f3a057a2fb8c8278c079750e7d",
-      "bytes": 6261,
-      "scratchOriginalSHA256": "704903724fd1067a602e53e751fc4645e71876cc1b2d4eb13861556f55a8e2e4"
+      "sha256": "892c8f34608129c96bb1857efc83070a0be7faa8258c393e3f96bf71d91c0ec3",
+      "bytes": 6526,
+      "scratchOriginalSHA256": "704903724fd1067a602e53e751fc4645e71876cc1b2d4eb13861556f55a8e2e4",
+      "previousSHA256": "448af5e90c83c108c375749ca4fc4fe32e4e25f3a057a2fb8c8278c079750e7d"
     },
     "scripts/jackalope_lunge_ue.py": {
       "sha256": "ec95eb1c69cd1853c62239bf52833da6fc8da64f030438095282cfa941d495f6",
@@ -166,5 +168,33 @@
     "replayedFbxSHA256": "92b283de6a9703cb27a26f0e51271aa36bf1a0a941fcddc404c58bc834960b0f",
     "bitIdenticalFbx": false,
     "maximumPositionProbeDifferenceUU": 0.0
+  },
+  "rootSkinCluster": {
+    "exactClipPreview": {
+      "fbxVersion": 7300,
+      "rootInfluenceCount": 3096,
+      "maximumWeightDifference": 0.0
+    },
+    "exactNeutralPreview": {
+      "fbxVersion": 7300,
+      "rootInfluenceCount": 3096,
+      "maximumWeightDifference": 0.0
+    }
+  },
+  "sealedRootAuditHelper": {
+    "path": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/scripts/ue_fbx_weighted_root.py",
+    "sha256": "e8c4a6ee817fe8a5838dd5f8442b21d12fcdbe62b5ea48df69c7e63ae7cb8aaf"
+  },
+  "boardVerification": {
+    "status": "pass",
+    "path": "../../board-check-idle-lunge/board-verification.json",
+    "sha256": "a7ed451a5ed256a37ea4321d80280b30d12654638ebb4a4a3f6aa61ef5c8393b",
+    "maps": [
+      "marmoreal",
+      "sarpedon"
+    ],
+    "capturedFrames": 20,
+    "isolatedRuntimePackageSHA256": "c4afb4665726e2ffd28a1635202db32801e1c3fd055cd3c21a71db0312c1b415",
+    "runtimeCombatPlayback": false
   }
 }

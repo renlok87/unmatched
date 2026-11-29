@@ -21,7 +21,15 @@
 
 Для Какодемона также проверена короткая реакция на попадание. Грудь начинает движение, голова запаздывает на один кадр, корень и нижний дым остаются неподвижными. [Реакция Какодемона](runs/Kakodaemon/HitReact/h2-trial/README.md).
 
-Для Джекалопа в изолированном Unreal повторно открыты и проверены покой, короткий выпад и реакция на попадание. Все три клипа используют скелет с исправленными весами лап. [Покой](runs/TheJackalope/Idle/h2-trial/README.md) · [Выпад](runs/TheJackalope/LungeAttack/h2-trial/README.md) · [Реакция](runs/TheJackalope/HitReact/h2-trial/README.md).
+Для Джекалопа в изолированном Unreal повторно открыты и проверены четыре клипа на скелете с исправленными весами лап. При проверке оседания обнаружилось, что импортёр Blender пропускает веса деформирующей кости Root из FBX Unreal. Повторный замер сохранил все 3096 весов и подтвердил положительный зазор между моделью и подставкой во всех четырёх клипах. [Покой](runs/TheJackalope/Idle/h2-trial/README.md) · [Выпад](runs/TheJackalope/LungeAttack/h2-trial/README.md) · [Реакция](runs/TheJackalope/HitReact/h2-trial/README.md) · [Оседание](runs/TheJackalope/DeathSettle/h2-trial/README.md).
+
+Покой Какодемона также повторно открыт в изолированном Unreal. На 241 позе подтверждены один спокойный вдох, неподвижный нижний дым и точный шов между первым и последним кадрами. [Покой Какодемона](runs/Kakodaemon/Idle/h2-trial/README.md).
+
+Короткий выпад Какодемона также повторно открыт в изолированном Unreal. Акцент приходится на кадр 7, а после кадра 13 фигура удерживает нейтраль. [Выпад Какодемона](runs/Kakodaemon/LungeAttack/h2-trial/README.md).
+
+Покой и выпад Джекалопа проверены на Marmoreal и Sarpedon. На каждую карту использован один запуск для двух клипов. [Кадры и отчёт](runs/TheJackalope/board-check-idle-lunge/README.md).
+
+Для пересъёмки оседания Джекалопа подготовлены кадры нейтрали и нижней позы при одной камере. Смещение вершин подставки в проекции равно 0 px, смещение подошв не превышает 0,020 px. Пара готова к отправке в Flow. [Start](runs/TheJackalope/DeathSettle/control-pair/Start.png) · [End](runs/TheJackalope/DeathSettle/control-pair/End.png) · [Проверка кадров](runs/TheJackalope/DeathSettle/control-pair/control-pair.json).
 
 | Действие | Вариант A | Вариант B |
 | --- | --- | --- |
