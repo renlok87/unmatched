@@ -1,0 +1,134 @@
+{
+  "status": "pass",
+  "scope": "Technical loop on the exact corrected H2 skeleton in a separate Unreal project",
+  "productionEligibility": false,
+  "sourceReference": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/A/ref.mp4",
+    "sha256": "0edbdece422169c67501c50b5d52d9eb736d1acf63636b6f25b308c188ff4806",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          24
+        ],
+        "scope": "Use only the small onset of muzzle/chest lift. Keep all paws pinned, keep the ear and antler silhouette readable, then author the exact return."
+      }
+    ]
+  },
+  "settings": {
+    "fps": 24,
+    "intervals": 60,
+    "keys": 61,
+    "loop": true,
+    "accentFrame": 18,
+    "neutralHoldFromFrame": 46
+  },
+  "geometry": {
+    "samples": 241,
+    "intervalsBetweenSamples": 0.25,
+    "neutralDeckClearanceUU": 0.024859632655806152,
+    "measuredStaticPedestalRadiusUU": 33.60000045884473,
+    "certifiedDesignPedestalRadiusUU": 33.6,
+    "staticPedestalMeasuredExcessOverDesignUU": 4.588447310993615e-07,
+    "maxBodyRadiusUU": 26.629004327083543,
+    "bodyRadiusLimitUU": 33.6,
+    "maxSoleDriftUU": {
+      "fore_paw.L": 0.0004229106806042957,
+      "fore_paw.R": 0.0004277368682594498,
+      "hind_paw.L": 0.0,
+      "hind_paw.R": 0.0
+    },
+    "soleVertexCounts": {
+      "fore_paw.L": 112,
+      "fore_paw.R": 107,
+      "hind_paw.L": 154,
+      "hind_paw.R": 152
+    },
+    "worstDeckClearanceUU": 0.024563612256214284,
+    "maxFixedBoneDriftUU": 0.00042261542614710387,
+    "maxRigidHeadDeviationUU": 2.402745140001667e-05,
+    "maxCrownDeviationUU": 2.402745140001667e-05,
+    "crownVertexCount": 2826,
+    "crownMinimumHeadWeight": 1.0,
+    "rigidHeadVertexCount": 6316,
+    "muzzleProxyVertexCount": 315,
+    "maxNeutralHoldVertexDriftUU": 0.0,
+    "endpointVertexDriftUU": [
+      0.0,
+      0.0
+    ],
+    "accent": {
+      "frame": 18.0,
+      "bodyRadiusUU": 26.629004327083543,
+      "deckClearanceUU": 0.02505341924062776,
+      "maxVertexDriftUU": 1.2601374578149653,
+      "soleDriftUU": {
+        "fore_paw.L": 0.00021541655269452083,
+        "fore_paw.R": 0.00018954858157999835,
+        "hind_paw.L": 0.0,
+        "hind_paw.R": 0.0
+      },
+      "fixedBoneDriftUU": 0.0001982488477002232,
+      "rigidHeadDeviationUU": 2.07696284780017e-05,
+      "crownDeviationUU": 2.07696284780017e-05,
+      "chestOffsetUU": [
+        0.0,
+        5.909640776735614e-08,
+        0.43999671936035156
+      ],
+      "muzzleMedianOffsetUU": [
+        -0.19283606699821476,
+        -3.341580416815759e-07,
+        0.7095792899550659
+      ]
+    }
+  },
+  "baselineRebase": {
+    "sourceRelativeToOwnFrame0": true,
+    "exactNeutralTarget": "/Game/PipelineCandidates/TheJackalope/H2Anim/AM_TheJackalope_Idle",
+    "maxUnrebasedNeutralDelta": [
+      0.06044636875925356,
+      0.2752581493116657,
+      1.3113020287391919e-06
+    ],
+    "method": "Transport the source world rotation and translation deltas, preserve scale, pin fixed bones, and convert each world pose to animation tracks against its parent."
+  },
+  "combinedAssemblyStrictRadiusPass": false,
+  "boardRuns": 0,
+  "files": {
+    "AM_TheJackalope_Idle_FlowCueTrial.blend": {
+      "sha256": "bac6c956d832f518dcf9bc604e6982faf4dafa57ca37c608cf8000051f812c72",
+      "bytes": 1775815
+    },
+    "AM_TheJackalope_Idle_FlowCueTrial.fbx": {
+      "sha256": "a75cc8d05a9efd8bab1619ebf82d56ee32290ad574e62c10e61feca06c547fb2",
+      "bytes": 189996
+    },
+    "blender-roundtrip.json": {
+      "sha256": "a270b13233e37a104b477ff6b6b004b05030b8664d050d10d6edac3eeff9feea",
+      "bytes": 195049,
+      "scratchOriginalSHA256": "7b4979847f24728166798f41ea960178bda59aae9044b6647444ad7a32ab7d8a"
+    },
+    "unreal-import.json": {
+      "sha256": "75e07111bb1dec6dc97cf417e6a3bd8f795780a0a49ad8b51fd9a79503e3f81e",
+      "bytes": 1741,
+      "scratchOriginalSHA256": "00e3d2ee194c717ec372862affab5819c15bd6b0534d5cd082f7513bd12c03db"
+    },
+    "unreal-readback.json": {
+      "sha256": "f5fd31891aff2964ab9297b8ac945017a0cd7cb4e658d4923dacc4dad5f09402",
+      "bytes": 1835,
+      "scratchOriginalSHA256": "865ac58191928e9709b58369f502ee31cc0d7b2b5efd64690230d4405225f75e"
+    },
+    "unreal-skinned-readback.json": {
+      "sha256": "2d3e90c149a2fda41d4d3a8e6d15461e89f3c67cdb5d6769e63777c91962429a",
+      "bytes": 166790,
+      "scratchOriginalSHA256": "485963569df400b01403ce18436167bba81e2afb6ee4082b53a44003902211ad"
+    },
+    "preview-package/AM_TheJackalope_Idle_FlowCueTrial.uasset": {
+      "sha256": "7646d90f088960f2a474d937c4cffcb150ce7073af8ea6d700812e45b90a0cf6",
+      "bytes": 100003
+    }
+  }
+}
