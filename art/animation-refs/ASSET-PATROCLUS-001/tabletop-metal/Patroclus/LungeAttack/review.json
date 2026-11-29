@@ -1,0 +1,76 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Patroclus-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed contact f7, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-lunge-f07.png",
+    "file": "flow-lunge-f07.png",
+    "sha256": "aad39909b92b570d03a4deaaa1fb24edd17e7c8e600a24501e325a7c2471b420",
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-lunge.json",
+    "proofSHA256": "f7497a595147b20dc8915a1c792dd2c2496c3497e3cdc05f5f1a8e2d32310da7",
+    "frame": 7,
+    "fps": 24,
+    "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "893dccb61cf904c851dbf4ef3fd1f83823ab4fce168ac6f2769abee581e0e108",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-body rotation towards profile begins in the stock hold. Shoe marks shift, the original low sword crosses the shin and there is no discrete accent at f35.",
+    "Y": "Whole-body rotation towards camera begins during the stock hold. Both soles drift and the low sword and shield sweep far beyond f7. Neither returns to stock at f63–64 or holds near stock after f88."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "Both already shift the near boot by ~2 px at f3. X shoe patches +7/−4 px x and Y −10/+4 at f13 against ≤1 px for the rim. X is in profile through f28–56 with sword across shin, Y turns frontal with sword far left. No discrete f35 contact or audible event above −42 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "At f13 X boots shift +8,+1/−4,−1 px and Y −8,−2/+4,+2. X remains turned across f29–68 and Y shows its shield face and overextended sword. Both closest stock at f88 and drift f91–93. X has a weak transient near 1.955 s; Y has quiet dispersed background."
+    }
+  ],
+  "transfer": {
+    "status": "native_reference_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "No isolated anticipation or contact cue survives independent of yaw and support drift. Use exact game f7 for the compact chest/arm accent with the low right sword and planted marks."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/ref.mp4",
+      "sha256": "3932189316b76e829f50aa678185765ef32e3cd89d1855e0b322ba4ce625516c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/ref.mp4",
+      "sha256": "116b039b7b422879135ce4009cbeeeddb2edd2fb9490eb2ae604500c4aef1e29"
+    }
+  ],
+  "packet": {
+    "packetId": "893dccb61cf904c851dbf4ef3fd1f83823ab4fce168ac6f2769abee581e0e108",
+    "clipId": "Patroclus-LungeAttack",
+    "variantMapSha256": "31a01adeaef70e9f56394012fd3666bb7aec5c8f81d966ccbb78fedb01a9758e",
+    "payloadSha256": {
+      "brief.md": "583dbe7dd17f74ebd9d8447b6fb6e06003a877d512107ff353b27b5437b7edb3",
+      "figure.png": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+      "peak.png": "aad39909b92b570d03a4deaaa1fb24edd17e7c8e600a24501e325a7c2471b420",
+      "profile.png": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+      "X-frames.jpg": "3a05ecff66762dc10ce40b44253bf5b57a6a3666b668113fc5eda8a99359cbe3",
+      "X.mp4": "b3a1a8726a11056c1334d16f6938cac19226bdaa69e9fc6641041a013faafdb4",
+      "Y-frames.jpg": "61506c06a834d25d18a9153abdf46b23fc70325d24ae5a972ce6ba24be2eae15",
+      "Y.mp4": "c347319892f244b1a2f78e99b8f7ae284446365537a72f32740c8e7ceefb13f8"
+    }
+  }
+}

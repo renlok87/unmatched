@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:06:24+00:00",
+  "updatedAt": "2026-11-29T10:08:17+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -10479,9 +10479,530 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "input": {
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+        "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+        "endPath": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+        "endSHA256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
+        "profileCheckSHA256": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.json",
+          "sha256": "ad6fe492f68c16db4ffb86a6c500add622b3a056bbd876af73e2296cacbefb0f"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
+      },
+      "clip": "Patroclus-LungeAttack",
+      "projectTitle": "Unmatched — Patroclus LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/ba6151b6-6396-4b39-b1d4-270377e6e3ef",
+      "status": "verified",
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 2.65,
+        "holdEndUntil": 4.0
+      },
+      "runtimeBaseline": {
+        "sourceGate": "source_identified",
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        },
+        "videoPlan": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+          "sha256": "07a4ca91c2628acd31417445a464858cc5622a601dbb258b76f58be29dae5d76"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Patroclus",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+            "sha256": "25122911eca594a07777da494266570eca9945891fad1fb3901473ee42324e7e"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SM_Patroclus_TabletopMetal_Base.fbx",
+            "sha256": "a7bd971f6b26f48c23b9f9158ad23e5cdfd35d38253f5a3cfcd2f69d1f339255"
+          }
+        },
+        "activeMeshSource": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+          "filename": "SK_Patroclus_TabletopMetal.fbx",
+          "sha256": "13aac5738539546108523684884366a345a18e4002883fe122d8824dec049ef6"
+        },
+        "animationFBX": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_LungeAttack.fbx",
+          "filename": "AM_Patroclus_LungeAttack.fbx",
+          "sha256": "8a8d51e0870a893febd8d13eaf788de1afa954b6e0c05a3af12e7633f0f8df5f",
+          "path": "art/pipeline-candidates/ASSET-PATROCLUS-001/20261129-combat-motion-source/AM_Patroclus_LungeAttack.fbx"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
+          "sha256": "f72a804f6c2caa29e0b75285042913c3193edef5a6a5b0131117f2aa18be210f"
+        },
+        "mirrorUasset": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
+          "filename": "AM_Patroclus_LungeAttack.uasset",
+          "sha256": "f72a804f6c2caa29e0b75285042913c3193edef5a6a5b0131117f2aa18be210f"
+        },
+        "meshUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal.uasset",
+          "sha256": "7e42d2703ae99092b4050cb38a97920d44b275d7d8783bfc9a613f3702636ce5"
+        },
+        "skeletonUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.uasset",
+          "sha256": "6cd9a2fd374a1f6b3dee987b3a7bca72a4f6750efb0f6889af016fa1db658d63"
+        },
+        "pedestalUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base.uasset",
+          "sha256": "ec776f6d43face76b6b74b4a3183305a99ec63053a5c416264e22dd36b36f16a"
+        },
+        "authoredKeys": {
+          "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+          "poseFrames": {
+            "0": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              -3.01,
+              -3.44,
+              0.86,
+              -0.0,
+              3.01,
+              -4.73,
+              -0.86
+            ],
+            "7": [
+              7,
+              8,
+              -2,
+              0,
+              -7,
+              11,
+              2
+            ],
+            "10": [
+              4.2,
+              4.8,
+              -1.2,
+              0.0,
+              -4.2,
+              6.6,
+              1.2
+            ],
+            "14": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "scope": "The exact f7 contact has the greatest motion. Both supports and root stay pinned with the original stock deck seating."
+        },
+        "installedTimingAndEnvelope": {
+          "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.AM_Patroclus_LungeAttack",
+          "fps": 24,
+          "intervals": 14,
+          "keys": 15,
+          "seconds": 0.5833333333333334,
+          "contactFrame": 7,
+          "contactTimeSeconds": 0.2916666666666667,
+          "quarterSamples": 57,
+          "fbxFrames": [
+            1,
+            15
+          ],
+          "boneHierarchy": {
+            "root": null,
+            "chest": "root",
+            "head": "chest",
+            "forearm_r": "chest",
+            "forearm_l": "chest"
+          },
+          "vertices": 22593,
+          "triangles": 45000,
+          "supportVertexCount": 274,
+          "bindVsStockMaxUU": 9.850043921640842e-06,
+          "f0VsStockMaxUU": 9.850043921640842e-06,
+          "maxAnimationBindMatrixDelta": 0.0,
+          "lastVsFirstUU": 0.0,
+          "maxMovementFrame": 7.0,
+          "maxMovementUU": 2.390492644116783,
+          "maxSupportDriftUU": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRootMatrixDrift": 0.0,
+          "minDeckHeightUU": 4.97609756270039,
+          "pedestalDeckHeightUU": 4.999999888241291,
+          "stockMinimumZUU": 4.9760955651977135,
+          "stockDepthBelowDeckUU": 0.02390432304357759,
+          "maxEdgeStretchP99": 1.1001529973128927,
+          "boardScale": 1.5999767441860466,
+          "maxMeshBoardRadiusUU": 27.959212735805227,
+          "pedestalBoardRadiusUU": 25.958023913101904,
+          "maxBoardRadiusUU": 27.959212735805227,
+          "boardRadiusLimitUU": 33.6,
+          "selectedFrames": {
+            "0": {
+              "frame": 0.0,
+              "meshBoardRadiusUU": 27.861291324510923,
+              "minDeckZUU": 4.97609756270039,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            },
+            "3": {
+              "frame": 3.0,
+              "meshBoardRadiusUU": 27.959212735805227,
+              "minDeckZUU": 4.97609756270039,
+              "pointDisplacementUU": 1.0241412795307687,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0390105586400622
+            },
+            "7": {
+              "frame": 7.0,
+              "meshBoardRadiusUU": 27.580539191093763,
+              "minDeckZUU": 4.97609756270039,
+              "pointDisplacementUU": 2.390492644116783,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1001529973128927
+            },
+            "10": {
+              "frame": 10.0,
+              "meshBoardRadiusUU": 27.700819346124913,
+              "minDeckZUU": 4.97609756270039,
+              "pointDisplacementUU": 1.4333402768510248,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0582164789374537
+            },
+            "14": {
+              "frame": 14.0,
+              "meshBoardRadiusUU": 27.861291324510923,
+              "minDeckZUU": 4.97609756270039,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            }
+          }
+        },
+        "accessoryScope": "The original short sword in the right hand, left-arm round shield, helmet crest and cape are visible in the installed united skinned mesh. This full-mesh audit covers loop, footprint, edge stretch and anchored supports. Check the accessory shapes and grip visually in Flow.",
+        "controlVisualScope": "Native f7 has a small chest pitch and turn and a dominant right-forearm pitch, while the left shield arm changes only modestly. In the locked studio the sword stays low and retains most of its projected overlap, while the shield stays close. Both Flow variants take this exact pose as the amplitude guide. No step occurs.",
+        "deckScope": "The lowest stock-cast vertices are already slightly below the pedestal top. The exact active skin matches the source, and Idle adds no below-deck motion or sole drift.",
+        "authorRecipe": {
+          "path": "tools/art/tabletop_metal/author_roster_casts.py",
+          "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+        },
+        "importReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "cookedReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "cookedLunge": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
+          "bytes": 1642,
+          "hash": "0x3132c352c3bfca5f23856cf446367d88f5f14bb2"
+        },
+        "boardReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "boards": {
+          "Marmoreal": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+            "poseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-Patroclus clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "poseFrame": 7,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+            }
+          },
+          "Sarpedon": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+            "poseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-Patroclus clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "poseFrame": 7,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+            }
+          }
+        }
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-lunge-f07.png",
+        "file": "flow-lunge-f07.png",
+        "sha256": "aad39909b92b570d03a4deaaa1fb24edd17e7c8e600a24501e325a7c2471b420",
+        "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-lunge.json",
+        "proofSHA256": "f7497a595147b20dc8915a1c792dd2c2496c3497e3cdc05f5f1a8e2d32310da7",
+        "frame": 7,
+        "fps": 24,
+        "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      },
+      "variants": [
+        {
+          "id": "Patroclus-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "originatingDirection": "Короткий боковой срез из-под щита",
+          "motion": "One narrow sideward sword-side flourish, led by the right forearm with a small chest follow.",
+          "prompt": "Make a silent four-second 16:9 tabletop miniature motion reference of this exact original silver Patroclus figure from the identical supplied Start and End frames. Use the same locked camera and gray studio, preserving the charcoal pedestal and full-body composition. Both boots stay planted on their exact marks. Retain the original high helmet crest, armor and cape. Keep one original rigid short sword in his exact right-hand grip on the viewer's left, and the original round shield attached to his left arm on the viewer's right. Keep the sword and shield close to the original figure and clear of each other, his cape, feet and pedestal. Preserve the original projected right blade overlap at rest and the mostly edge-on shield. Hold exact neutral until 0.55 seconds. One small isolated figure gesture has a single accent around 1.45 seconds and returns to the exact supplied neutral by 2.65 seconds. Hold that neutral through 4.00 seconds. No step, whole-figure turn, new prop, second accent, person, impact, audio, effects or cuts. Let the right forearm lead one short sideward movement. Keep the sword low near the same leg, revealing only a trace more of its existing outline if the motion allows. Keep all movement in the tiny open space on that same side. The shield stays close to its original guard and only follows the chest a fraction. Undo the exact short movement in one recovery.",
+          "nativeCommonContactFrame": 7,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/run.json",
+            "sha256": "6eb5cd61805cf57913cac86cfe204cabaa932d264293bd6fcbbdde53d2bbef02"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/ref.mp4",
+            "sha256": "3932189316b76e829f50aa678185765ef32e3cd89d1855e0b322ba4ce625516c"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:05:53.640Z",
+          "downloadedFileSuffix": "ee07c9ea",
+          "mediaUrl": "https://flow.google.com/project/ba6151b6-6396-4b39-b1d4-270377e6e3ef/edit/3d854eb5-a1d7-4c59-93c0-d79d50125349",
+          "downloadRequestedAt": "2026-11-29T10:07:05.676Z",
+          "downloadedAt": "2026-11-29T10:07:08.488308+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/ref.mp4",
+            "sha256": "3932189316b76e829f50aa678185765ef32e3cd89d1855e0b322ba4ce625516c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "401846"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 48,
+                "seconds": 2.0
+              },
+              {
+                "frame": 64,
+                "seconds": 2.667
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Figure_motion_reference_generation_ee07c9ea.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.6,
+              "max_volume": -46.2
+            }
+          },
+          "verifiedAt": "2026-11-29T10:07:17.551Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "893dccb61cf904c851dbf4ef3fd1f83823ab4fce168ac6f2769abee581e0e108",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "Patroclus-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "originatingDirection": "Компактный укол коротким мечом, щит сопровождает корпус",
+          "motion": "One chest-led forward check, carrying the left shield and small right forearm follow.",
+          "prompt": "Make a silent four-second 16:9 tabletop miniature motion reference of this exact original silver Patroclus figure from the identical supplied Start and End frames. Use the same locked camera and gray studio, preserving the charcoal pedestal and full-body composition. Both boots stay planted on their exact marks. Retain the original high helmet crest, armor and cape. Keep one original rigid short sword in his exact right-hand grip on the viewer's left, and the original round shield attached to his left arm on the viewer's right. Keep the sword and shield close to the original figure and clear of each other, his cape, feet and pedestal. Preserve the original projected right blade overlap at rest and the mostly edge-on shield. Hold exact neutral until 0.55 seconds. One small isolated figure gesture has a single accent around 1.45 seconds and returns to the exact supplied neutral by 2.65 seconds. Hold that neutral through 4.00 seconds. No step, whole-figure turn, new prop, second accent, person, impact, audio, effects or cuts. Let the upper chest move very slightly forward with the left shield arm held close. The right hand carries the same sword forward a trace at the same low height. Keep the path short and forward. Keep the sword on its original side and draw both arms back with the chest in one quiet recovery. Keep both feet fixed.",
+          "nativeCommonContactFrame": 7,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/run.json",
+            "sha256": "e9b1fa9a885d639df1903d573457a2f700752b687b2a77bdc1d0b6415975de6c"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/ref.mp4",
+            "sha256": "116b039b7b422879135ce4009cbeeeddb2edd2fb9490eb2ae604500c4aef1e29"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:05:56.834Z",
+          "downloadedFileSuffix": "f23ad546",
+          "mediaUrl": "https://flow.google.com/project/ba6151b6-6396-4b39-b1d4-270377e6e3ef/edit/c320ce96-e70f-4c69-a61f-c961425e9e21",
+          "downloadRequestedAt": "2026-11-29T10:06:51.623Z",
+          "downloadedAt": "2026-11-29T10:06:54.746009+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/ref.mp4",
+            "sha256": "116b039b7b422879135ce4009cbeeeddb2edd2fb9490eb2ae604500c4aef1e29",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "438600"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 48,
+                "seconds": 2.0
+              },
+              {
+                "frame": 64,
+                "seconds": 2.667
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Figure_making_motion_reference_f23ad546.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.7,
+              "max_volume": -52.5
+            }
+          },
+          "verifiedAt": "2026-11-29T10:07:17.551Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "893dccb61cf904c851dbf4ef3fd1f83823ab4fce168ac6f2769abee581e0e108",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/review.json"
+          }
+        }
+      ],
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "893dccb61cf904c851dbf4ef3fd1f83823ab4fce168ac6f2769abee581e0e108",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Patroclus-LungeAttack-A",
+  "nextGenerationVariant": "Patroclus-HitReact-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -10520,14 +11041,14 @@
       ],
       "flowAssetProject": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
     },
-    "clip": "Patroclus-LungeAttack",
-    "projectTitle": "Unmatched — Patroclus LungeAttack A-B",
-    "projectUrl": "https://flow.google.com/project/ba6151b6-6396-4b39-b1d4-270377e6e3ef",
+    "clip": "Patroclus-HitReact",
+    "projectTitle": "Unmatched — Patroclus HitReact A-B",
+    "projectUrl": "https://flow.google.com/project/ec14341f-70b1-4a7c-892b-5680e517668f",
     "status": "rendering",
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.55,
-      "oneAccentAround": 1.45,
-      "exactEndFrom": 2.65,
+      "holdStartUntil": 0.56,
+      "oneAccentAround": 1.15,
+      "exactEndFrom": 2.52,
       "holdEndUntil": 4.0
     },
     "runtimeBaseline": {
@@ -10542,7 +11063,7 @@
       },
       "videoPlan": {
         "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "07a4ca91c2628acd31417445a464858cc5622a601dbb258b76f58be29dae5d76"
+        "sha256": "15a7c731028b61a94e8dbaf92e724e8461a8d2836632ec24d84ab0b00244b4e7"
       },
       "sourceGeometry": {
         "root": "main",
@@ -10563,19 +11084,19 @@
         "sha256": "13aac5738539546108523684884366a345a18e4002883fe122d8824dec049ef6"
       },
       "animationFBX": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_LungeAttack.fbx",
-        "filename": "AM_Patroclus_LungeAttack.fbx",
-        "sha256": "8a8d51e0870a893febd8d13eaf788de1afa954b6e0c05a3af12e7633f0f8df5f",
-        "path": "art/pipeline-candidates/ASSET-PATROCLUS-001/20261129-combat-motion-source/AM_Patroclus_LungeAttack.fbx"
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_HitReact.fbx",
+        "filename": "AM_Patroclus_HitReact.fbx",
+        "sha256": "52ce60b4a30b445e308f64045f3e94598a3af30ca195f82f7344fe57a7e9d818",
+        "path": "art/pipeline-candidates/ASSET-PATROCLUS-001/20261129-combat-motion-source/AM_Patroclus_HitReact.fbx"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
-        "sha256": "f72a804f6c2caa29e0b75285042913c3193edef5a6a5b0131117f2aa18be210f"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_HitReact.uasset",
+        "sha256": "e015c5a4d6208ebe5d4f2c0ac0d2e794be75e5120975f846a3a38e1e13b26227"
       },
       "mirrorUasset": {
-        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
-        "filename": "AM_Patroclus_LungeAttack.uasset",
-        "sha256": "f72a804f6c2caa29e0b75285042913c3193edef5a6a5b0131117f2aa18be210f"
+        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_HitReact.uasset",
+        "filename": "AM_Patroclus_HitReact.uasset",
+        "sha256": "e015c5a4d6208ebe5d4f2c0ac0d2e794be75e5120975f846a3a38e1e13b26227"
       },
       "meshUasset": {
         "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal.uasset",
@@ -10601,34 +11122,25 @@
             0,
             0
           ],
-          "3": [
-            -3.01,
-            -3.44,
-            0.86,
-            -0.0,
-            3.01,
-            -4.73,
-            -0.86
-          ],
-          "7": [
-            7,
-            8,
-            -2,
-            0,
+          "2": [
             -7,
-            11,
-            2
+            -5,
+            4,
+            -4,
+            5,
+            -7,
+            -3
+          ],
+          "5": [
+            -2.66,
+            -1.9,
+            1.52,
+            -1.52,
+            1.9,
+            -2.66,
+            -1.14
           ],
           "10": [
-            4.2,
-            4.8,
-            -1.2,
-            0.0,
-            -4.2,
-            6.6,
-            1.2
-          ],
-          "14": [
             0,
             0,
             0,
@@ -10638,20 +11150,20 @@
             0
           ]
         },
-        "scope": "The exact f7 contact has the greatest motion. Both supports and root stay pinned with the original stock deck seating."
+        "scope": "The exact f2 recoil is the maximum motion. f5 is a short partial recovery, then f10 matches f0. Both supports and root stay pinned with the original stock deck seating."
       },
       "installedTimingAndEnvelope": {
-        "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.AM_Patroclus_LungeAttack",
+        "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_HitReact.AM_Patroclus_HitReact",
         "fps": 24,
-        "intervals": 14,
-        "keys": 15,
-        "seconds": 0.5833333333333334,
-        "contactFrame": 7,
-        "contactTimeSeconds": 0.2916666666666667,
-        "quarterSamples": 57,
+        "intervals": 10,
+        "keys": 11,
+        "seconds": 0.4166666666666667,
+        "peakFrame": 2,
+        "peakTimeSeconds": 0.08333333333333333,
+        "quarterSamples": 41,
         "fbxFrames": [
           1,
-          15
+          11
         ],
         "boneHierarchy": {
           "root": null,
@@ -10667,8 +11179,8 @@
         "f0VsStockMaxUU": 9.850043921640842e-06,
         "maxAnimationBindMatrixDelta": 0.0,
         "lastVsFirstUU": 0.0,
-        "maxMovementFrame": 7.0,
-        "maxMovementUU": 2.390492644116783,
+        "maxMovementFrame": 2.0,
+        "maxMovementUU": 3.099270577803554,
         "maxSupportDriftUU": 0.0,
         "maxPedestalDriftUU": 0.0,
         "maxRootMatrixDrift": 0.0,
@@ -10676,11 +11188,11 @@
         "pedestalDeckHeightUU": 4.999999888241291,
         "stockMinimumZUU": 4.9760955651977135,
         "stockDepthBelowDeckUU": 0.02390432304357759,
-        "maxEdgeStretchP99": 1.1001529973128927,
+        "maxEdgeStretchP99": 1.0755214072264045,
         "boardScale": 1.5999767441860466,
-        "maxMeshBoardRadiusUU": 27.959212735805227,
+        "maxMeshBoardRadiusUU": 28.10959238407407,
         "pedestalBoardRadiusUU": 25.958023913101904,
-        "maxBoardRadiusUU": 27.959212735805227,
+        "maxBoardRadiusUU": 28.10959238407407,
         "boardRadiusLimitUU": 33.6,
         "selectedFrames": {
           "0": {
@@ -10693,38 +11205,28 @@
             "rootMatrixDrift": 0.0,
             "edgeStretchP99": 1.0
           },
-          "3": {
-            "frame": 3.0,
-            "meshBoardRadiusUU": 27.959212735805227,
+          "2": {
+            "frame": 2.0,
+            "meshBoardRadiusUU": 28.10959238407407,
             "minDeckZUU": 4.97609756270039,
-            "pointDisplacementUU": 1.0241412795307687,
+            "pointDisplacementUU": 3.099270577803554,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0390105586400622
+            "edgeStretchP99": 1.0755214072264045
           },
-          "7": {
-            "frame": 7.0,
-            "meshBoardRadiusUU": 27.580539191093763,
+          "5": {
+            "frame": 5.0,
+            "meshBoardRadiusUU": 27.966102197340497,
             "minDeckZUU": 4.97609756270039,
-            "pointDisplacementUU": 2.390492644116783,
+            "pointDisplacementUU": 1.1873596557066972,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1001529973128927
+            "edgeStretchP99": 1.0283459204051686
           },
           "10": {
             "frame": 10.0,
-            "meshBoardRadiusUU": 27.700819346124913,
-            "minDeckZUU": 4.97609756270039,
-            "pointDisplacementUU": 1.4333402768510248,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0582164789374537
-          },
-          "14": {
-            "frame": 14.0,
             "meshBoardRadiusUU": 27.861291324510923,
             "minDeckZUU": 4.97609756270039,
             "pointDisplacementUU": 0.0,
@@ -10736,7 +11238,7 @@
         }
       },
       "accessoryScope": "The original short sword in the right hand, left-arm round shield, helmet crest and cape are visible in the installed united skinned mesh. This full-mesh audit covers loop, footprint, edge stretch and anchored supports. Check the accessory shapes and grip visually in Flow.",
-      "controlVisualScope": "Native f7 has a small chest pitch and turn and a dominant right-forearm pitch, while the left shield arm changes only modestly. In the locked studio the sword stays low and retains most of its projected overlap, while the shield stays close. Both Flow variants take this exact pose as the amplitude guide. No step occurs.",
+      "controlVisualScope": "Native f2 has a brisk compact upper-chest recoil and small turn of the head and forearms. The shield remains near edge-on and its top appears slightly lower in the fixed camera, so B is closer to the native direction. A keeps a distinct small upward cue. Both use native f2 as the amplitude guide.",
       "deckScope": "The lowest stock-cast vertices are already slightly below the pedestal top. The exact active skin matches the source, and Idle adds no below-deck motion or sole drift.",
       "authorRecipe": {
         "path": "tools/art/tabletop_metal/author_roster_casts.py",
@@ -10750,10 +11252,10 @@
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
         "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
       },
-      "cookedLunge": {
-        "path": "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_LungeAttack.uasset",
-        "bytes": 1642,
-        "hash": "0x3132c352c3bfca5f23856cf446367d88f5f14bb2"
+      "cookedHitReact": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_HitReact.uasset",
+        "bytes": 1286,
+        "hash": "0x275b398e233c52285685df8e561cc76a689b5793"
       },
       "boardReadback": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
@@ -10771,12 +11273,12 @@
             "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
           },
           "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
-          "poseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-Patroclus clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
-          "poseFrame": 7,
+          "poseTrace": "2026.11.29-09.04.20 ARTPREVIEW clippose fighter=qa-Patroclus clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+          "poseFrame": 2,
           "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
-            "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
-            "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-HitReact-f02-1920x1080.png",
+            "filename": "bench-K1-HitReact-f02-1920x1080.png",
+            "sha256": "f823c68fd692b70e7343e72f44183ca92255584f2fe17f90a789a23db458a9d1"
           }
         },
         "Sarpedon": {
@@ -10790,59 +11292,59 @@
             "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
           },
           "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
-          "poseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-Patroclus clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
-          "poseFrame": 7,
+          "poseTrace": "2026.11.29-09.04.51 ARTPREVIEW clippose fighter=qa-Patroclus clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+          "poseFrame": 2,
           "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
-            "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
-            "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-HitReact-f02-1920x1080.png",
+            "filename": "bench-K1-HitReact-f02-1920x1080.png",
+            "sha256": "6b27cb7a0b08be6daab9554ce61fedf259b0edeeda598ccf78e43011057a36de"
           }
         }
       }
     },
     "peakControl": {
       "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-lunge-f07.png",
-      "file": "flow-lunge-f07.png",
-      "sha256": "aad39909b92b570d03a4deaaa1fb24edd17e7c8e600a24501e325a7c2471b420",
-      "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-lunge.json",
-      "proofSHA256": "f7497a595147b20dc8915a1c792dd2c2496c3497e3cdc05f5f1a8e2d32310da7",
-      "frame": 7,
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-hitreact-f02.png",
+      "file": "flow-hitreact-f02.png",
+      "sha256": "97a12418aa3d7fc7dc9cd9fa91318e597bbfe24138cd82f60d7e5522edee935b",
+      "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-hitreact.json",
+      "proofSHA256": "197cd341bbdf6bd1005c6b9065cc10cf7bfc63981e7e1064929affe43077863a",
+      "frame": 2,
       "fps": 24,
-      "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      "use": "Exact native f2 is the shared recoil amplitude comparator. Supply the unchanged stock neutral at Start and End."
     },
     "variants": [
       {
-        "id": "Patroclus-LungeAttack-A",
+        "id": "Patroclus-HitReact-A",
         "variant": "A",
         "status": "submitted",
-        "originatingDirection": "Короткий боковой срез из-под щита",
-        "motion": "One narrow sideward sword-side flourish, led by the right forearm with a small chest follow.",
-        "prompt": "Make a silent four-second 16:9 tabletop miniature motion reference of this exact original silver Patroclus figure from the identical supplied Start and End frames. Use the same locked camera and gray studio, preserving the charcoal pedestal and full-body composition. Both boots stay planted on their exact marks. Retain the original high helmet crest, armor and cape. Keep one original rigid short sword in his exact right-hand grip on the viewer's left, and the original round shield attached to his left arm on the viewer's right. Keep the sword and shield close to the original figure and clear of each other, his cape, feet and pedestal. Preserve the original projected right blade overlap at rest and the mostly edge-on shield. Hold exact neutral until 0.55 seconds. One small isolated figure gesture has a single accent around 1.45 seconds and returns to the exact supplied neutral by 2.65 seconds. Hold that neutral through 4.00 seconds. No step, whole-figure turn, new prop, second accent, person, impact, audio, effects or cuts. Let the right forearm lead one short sideward movement. Keep the sword low near the same leg, revealing only a trace more of its existing outline if the motion allows. Keep all movement in the tiny open space on that same side. The shield stays close to its original guard and only follows the chest a fraction. Undo the exact short movement in one recovery.",
-        "nativeCommonContactFrame": 7,
+        "originatingDirection": "Щит поднимается, плечо принимает удар",
+        "motion": "A short shield-side shoulder recoil with a slightly raised guard and direct return.",
+        "prompt": "Make one silent four-second 16:9 tabletop motion reference of the exact original silver Patroclus miniature in the supplied identical Start and End images. Keep the original fixed camera, grey studio light, full framing, charcoal pedestal and rim. Keep both boots on their exact opening marks. Keep the helmet crest with the head and the cape with its original folds. The one existing short sword stays low in the same right-hand grip on the viewer's left. The original round shield remains attached to the left forearm on the viewer's right. Both retain their size, shape, orientation at rest and number. Hold the exact Start through 0.56 seconds. Give one very small upper-body recoil around 1.15 seconds, recover directly to the supplied neutral by 2.52 seconds, then hold through 4.00 seconds. The sword stays clear of the shield, cape, feet and base; the shield stays beside his body. No step, spin, visible opponent, impact flash, prop change, repeated jolt, extra gesture, audio or camera movement. Let one quick shoulder-led recoil carry the left forearm and shield a trace upward as the chest yields. Keep the shield near its existing edge-on angle and the short sword low. Let the posture settle straight back to exact Start.",
+        "nativeCommonApexFrame": 2,
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/run.json",
-          "sha256": "6eb5cd61805cf57913cac86cfe204cabaa932d264293bd6fcbbdde53d2bbef02"
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/run.json",
+          "sha256": "d6b5c824354f94df4f5b1c82b121fe8b6217227b5b262c378a068410ae757718"
         },
-        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/run.json",
-        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/A/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T10:05:53.640Z"
+        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/run.json",
+        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T10:07:54.261Z"
       },
       {
-        "id": "Patroclus-LungeAttack-B",
+        "id": "Patroclus-HitReact-B",
         "variant": "B",
         "status": "submitted",
-        "originatingDirection": "Компактный укол коротким мечом, щит сопровождает корпус",
-        "motion": "One chest-led forward check, carrying the left shield and small right forearm follow.",
-        "prompt": "Make a silent four-second 16:9 tabletop miniature motion reference of this exact original silver Patroclus figure from the identical supplied Start and End frames. Use the same locked camera and gray studio, preserving the charcoal pedestal and full-body composition. Both boots stay planted on their exact marks. Retain the original high helmet crest, armor and cape. Keep one original rigid short sword in his exact right-hand grip on the viewer's left, and the original round shield attached to his left arm on the viewer's right. Keep the sword and shield close to the original figure and clear of each other, his cape, feet and pedestal. Preserve the original projected right blade overlap at rest and the mostly edge-on shield. Hold exact neutral until 0.55 seconds. One small isolated figure gesture has a single accent around 1.45 seconds and returns to the exact supplied neutral by 2.65 seconds. Hold that neutral through 4.00 seconds. No step, whole-figure turn, new prop, second accent, person, impact, audio, effects or cuts. Let the upper chest move very slightly forward with the left shield arm held close. The right hand carries the same sword forward a trace at the same low height. Keep the path short and forward. Keep the sword on its original side and draw both arms back with the chest in one quiet recovery. Keep both feet fixed.",
-        "nativeCommonContactFrame": 7,
+        "originatingDirection": "Локоть щита проседает, рука с мечом остаётся готовой",
+        "motion": "A small backward chest yield with the shield elbow dropping by a trace.",
+        "prompt": "Make one silent four-second 16:9 tabletop motion reference of the exact original silver Patroclus miniature in the supplied identical Start and End images. Keep the original fixed camera, grey studio light, full framing, charcoal pedestal and rim. Keep both boots on their exact opening marks. Keep the helmet crest with the head and the cape with its original folds. The one existing short sword stays low in the same right-hand grip on the viewer's left. The original round shield remains attached to the left forearm on the viewer's right. Both retain their size, shape, orientation at rest and number. Hold the exact Start through 0.56 seconds. Give one very small upper-body recoil around 1.15 seconds, recover directly to the supplied neutral by 2.52 seconds, then hold through 4.00 seconds. The sword stays clear of the shield, cape, feet and base; the shield stays beside his body. No step, spin, visible opponent, impact flash, prop change, repeated jolt, extra gesture, audio or camera movement. Begin with a compact chest-led withdrawal and let the left shield elbow give slightly downward. Keep the shield attached to the left forearm and the right arm quiet with the sword on its original side. Recover both arms with the chest in one smooth return.",
+        "nativeCommonApexFrame": 2,
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/run.json",
-          "sha256": "e9b1fa9a885d639df1903d573457a2f700752b687b2a77bdc1d0b6415975de6c"
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/B/run.json",
+          "sha256": "c7c405149a1352731ce551832418d3c53ef2cea9e21623184c2c9390490c890c"
         },
-        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/run.json",
-        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/LungeAttack/B/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T10:05:56.834Z"
+        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/B/run.json",
+        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/B/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T10:07:57.745Z"
       }
     ]
   },
@@ -11223,6 +11725,24 @@
         "frame": 7,
         "fps": 24,
         "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      }
+    },
+    "Patroclus-HitReact": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-hitreact-prepared.json",
+        "sha256": "446d3d6f0459a9a3d15a3a41c498d9300de0f088e5939a730d290b71225eb3a2"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-hitreact-f02.png",
+        "file": "flow-hitreact-f02.png",
+        "sha256": "97a12418aa3d7fc7dc9cd9fa91318e597bbfe24138cd82f60d7e5522edee935b",
+        "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-hitreact.json",
+        "proofSHA256": "197cd341bbdf6bd1005c6b9065cc10cf7bfc63981e7e1064929affe43077863a",
+        "frame": 2,
+        "fps": 24,
+        "use": "Exact native f2 is the shared recoil amplitude comparator. Supply the unchanged stock neutral at Start and End."
       }
     }
   },
