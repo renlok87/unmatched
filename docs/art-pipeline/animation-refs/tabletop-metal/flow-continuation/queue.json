@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T12:59:03+05:00",
+  "updatedAt": "2026-11-29T13:01:53+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -652,20 +652,119 @@
         "runtimeNeutralReturnFrame": 10,
         "proposedGeneration": "Render neutral to exact game f3, then f3 to neutral. Crop each phase around its single motion and retain the fixed base and feet."
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Harpy-DeathSettle",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Harpy DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+        "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+        "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
+        "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+        "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
+        "endSHA256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7",
+        "terminalProof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.json",
+        "terminalProofSHA256": "51b4c86bdb9b90e73d30e9baf66114a72233c34295745714d1236fe2fa9ef657",
+        "flowAssetProject": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "flow-deathsettle-terminal.png"
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
+        "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
+        "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-DeathSettle.json",
+        "fps": 24,
+        "intervals": 21,
+        "terminalFrame": 21,
+        "terminalTimeSeconds": 0.875,
+        "bodyRootMotionUU": 0.0,
+        "plantedSoleVertices": {
+          "L": 169,
+          "R": 151
+        },
+        "terminalSoleDriftUU": {
+          "L": 1.1515888535922606e-05,
+          "R": 9.380490762257764e-06
+        },
+        "sampledWholeClipSoleDriftMaxUU": {
+          "L": 0.015299016366618845,
+          "R": 0.015563283592198154
+        },
+        "maxBoardRadiusUU": 32.83168497892974,
+        "boardRadiusLimitUU": 33.6,
+        "boardScale": 1.5
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "exactEndFrom": 2.15,
+        "holdEndUntil": 4
+      },
+      "variants": [
+        {
+          "id": "Harpy-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Оседает на согнутых ногах со сложенными крыльями",
+          "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with a small compression through the bent knees and a forward-down bow of the chest. The head and both compact wings follow together as the bow deepens, each reaching its exact angle in End.",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/ref.mp4",
+            "sha256": "f294df8d0059d4726d3dae0e34b3cdb89b3bf3073d6b9f2d4c38e5172e27bca9"
+          },
+          "submissionConfirmedAt": "2026-11-29T07:58:37.831Z",
+          "mediaUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e/edit/0d2a5c1a-7d17-4a17-9c17-8338ab670a6d"
+        },
+        {
+          "id": "Harpy-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Снижает корпус и оставляет одно крыло чуть раскрытым у основания",
+          "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with the head and chest folding forward and down. During the same settle, let the wing at image right rotate gently up to the raised angle already present in End while the other wing draws in close. Stop both wings once when the supplied End is reached.",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/ref.mp4",
+            "sha256": "01e06340325b4ae7c8d3b237ce4f33f5fcdf8097539be2d4a62e4684fa8d3118"
+          },
+          "submissionConfirmedAt": "2026-11-29T07:58:54.684Z",
+          "mediaUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e/edit/9cd5b752-c2ba-424f-ad09-cfcbf7ea477d"
+        }
+      ],
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": "B",
+        "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Harpy-DeathSettle-A",
+  "nextGenerationVariant": "Achilles-Idle-A",
   "nextPair": {
-    "clip": "Harpy-DeathSettle",
+    "clip": "Achilles-Idle",
     "input": {
-      "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
-      "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
-      "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
-      "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
-      "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
-      "endSHA256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7",
-      "terminalProof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.json",
-      "terminalProofSHA256": "51b4c86bdb9b90e73d30e9baf66114a72233c34295745714d1236fe2fa9ef657"
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+      "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "profileCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
+      "profileCheckSHA256": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+      "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+      "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
     },
     "settings": {
       "mode": "Video",
@@ -679,55 +778,73 @@
     },
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-      "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
-      "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
-      "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-DeathSettle.json",
+      "reference": "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json",
+      "ueMeasurement": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/ue-measure-clips.json",
+      "contactEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/contact-Idle.json",
+      "gripEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/grip-Idle.json",
+      "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_Idle.fbx",
+        "sha256": "606b0fb6197115111412589a6dc635ea0a279c4019b16f22543c6c817a4f7c44"
+      },
+      "animationUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle.uasset",
+        "sha256": "7b783f7d8dca98bab4bd014050abea32b276b372db502830efadd3e2a078d5be"
+      },
+      "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_Idle",
       "fps": 24,
-      "intervals": 21,
-      "terminalFrame": 21,
-      "terminalTimeSeconds": 0.875,
+      "intervals": 60,
+      "keys": 61,
+      "durationSeconds": 2.5,
+      "neutralReturnFrame": 60,
+      "neutralSeamShiftOfHeight": 0.0,
       "bodyRootMotionUU": 0.0,
-      "plantedSoleVertices": {
-        "L": 169,
-        "R": 151
+      "pinnedSupportFrames": {
+        "L": 61,
+        "R": 61
       },
-      "terminalSoleDriftUU": {
-        "L": 1.1515888535922606e-05,
-        "R": 9.380490762257764e-06
+      "supportDriftMaxOfFigureHeight": {
+        "L": 0.000363,
+        "R": 0.00024
       },
-      "sampledWholeClipSoleDriftMaxUU": {
-        "L": 0.015299016366618845,
-        "R": 0.015563283592198154
-      },
-      "maxBoardRadiusUU": 32.83168497892974,
+      "spearHand": "character right",
+      "spearButtFirstLastCm": [
+        6.92,
+        -8.39,
+        5.75
+      ],
+      "maxAuthoredSpearTiltDegrees": 1,
+      "spearGripRelativeRotationDegrees": 0.0,
+      "shieldArm": "character left",
+      "shieldRelativeForearmDriftCm": 0.0,
+      "peakMeasuredBoneDisplacementUU": 0.9503,
+      "peakMeasuredBoneDisplacementOfFigureHeight": 0.01927,
+      "maxBoardRadiusUU": 33.27962246746846,
       "boardRadiusLimitUU": 33.6,
-      "boardScale": 1.5
+      "boardScale": 1.5999817848205566
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.55,
-      "exactEndFrom": 2.15,
+      "holdStartUntil": 0.6,
+      "accentAround": 1.35,
+      "exactEndFrom": 2.65,
       "holdEndUntil": 4
     },
     "variants": [
       {
-        "id": "Harpy-DeathSettle-A",
-        "status": "submitted",
-        "motion": "Оседает на согнутых ногах со сложенными крыльями",
-        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with a small compression through the bent knees and a forward-down bow of the chest. The head and both compact wings follow together as the bow deepens, each reaching its exact angle in End.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/run.json",
-        "submissionConfirmedAt": "2026-11-29T07:58:37.831Z"
+        "id": "Achilles-Idle-A",
+        "status": "prepared",
+        "motion": "Щит чуть поднимается на вдохе, копьё стабильно",
+        "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Give one small breath through the chest and let the left forearm lift the rigid shield a fraction, then lower it with the exhale. Keep its face angle and keep the spear steady.",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/A/run.json"
       },
       {
-        "id": "Harpy-DeathSettle-B",
-        "status": "submitted",
-        "motion": "Снижает корпус и оставляет одно крыло чуть раскрытым у основания",
-        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with the head and chest folding forward and down. During the same settle, let the wing at image right rotate gently up to the raised angle already present in End while the other wing draws in close. Stop both wings once when the supplied End is reached.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/run.json",
-        "submissionConfirmedAt": "2026-11-29T07:58:54.684Z"
+        "id": "Achilles-Idle-B",
+        "status": "prepared",
+        "motion": "Подтягивает локоть копья, щит остаётся перед грудью",
+        "prompt": "Four-second locked studio motion reference of this exact silver Achilles miniature. Use the same supplied neutral image for Start and End. Keep both sandals planted on their exact marks. Keep the round pedestal, camera, gray studio and lighting fixed. Preserve the face, helmet crest, armor and cape. The one straight spear stays in Achilles's right fist with its butt on the same mark on the pedestal. The one circular shield stays rigidly attached to his left forearm. Preserve their size, shape and detailing. Hold neutral to 0.60 seconds, make one tiny accent peaking near 1.35 seconds, and return smoothly to the exact Start by 2.65 seconds. Hold the restored neutral still through the final frame. Keep movement within about two percent of figure height. No step, torso turn, attack, extra gesture, prop bending, grip change, cape flutter, cuts, effects or sound. Keep the chest nearly still and draw the right elbow inward a fraction, then relax it back once. The anchored rigid spear may pivot by at most one degree around its grounded butt and returns to its exact start angle. Keep the left arm and shield steady.",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/Idle/B/run.json"
       }
-    ],
-    "projectUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e",
-    "status": "submitted"
+    ]
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",

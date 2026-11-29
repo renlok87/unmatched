@@ -2,20 +2,113 @@
   "id": "Harpy-DeathSettle-B",
   "clip": "Harpy-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T19:31:47+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
     "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
-    "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png"
+    "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
+    "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+    "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
+    "endSHA256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7",
+    "terminalProof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.json",
+    "terminalProofSHA256": "51b4c86bdb9b90e73d30e9baf66114a72233c34295745714d1236fe2fa9ef657",
+    "flowAssetProject": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "flow-deathsettle-terminal.png",
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
+      "sha256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7"
+    }
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Два крыла вместо рук, когти и стопы остаются различимы. Снижает корпус и оставляет одно крыло чуть раскрытым у основания. Begin in the original pose and show one continuous action. The two feathered wings are the only upper limbs. Keep the same two taloned feet and layered metallic feathers. No takeoff or detached feathers. Lower through the knees with talons still touching the pedestal, and hold the final lowered pose."
+  "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with the head and chest folding forward and down. During the same settle, let the wing at image right rotate gently up to the raised angle already present in End while the other wing draws in close. Stop both wings once when the supplied End is reached.",
+  "preparedForGemini": {
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Два крыла вместо рук, когти и стопы остаются различимы. Снижает корпус и оставляет одно крыло чуть раскрытым у основания. Begin in the original pose and show one continuous action. The two feathered wings are the only upper limbs. Keep the same two taloned feet and layered metallic feathers. No takeoff or detached feathers. Lower through the knees with talons still touching the pedestal, and hold the final lowered pose."
+  },
+  "motion": "Снижает корпус и оставляет одно крыло чуть раскрытым у основания",
+  "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/ref.mp4",
+    "sha256": null
+  },
+  "submissionConfirmedAt": "2026-11-29T07:58:54.684Z",
+  "mediaUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e/edit/9cd5b752-c2ba-424f-ad09-cfcbf7ea477d",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e",
+  "conversationUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e/edit/9cd5b752-c2ba-424f-ad09-cfcbf7ea477d",
+  "client": "Google Flow in Chrome",
+  "generationReadyAt": "2026-11-29T07:59:44.954Z",
+  "downloadedAt": "2026-11-29T13:00:21+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/ref.mp4",
+    "sha256": "01e06340325b4ae7c8d3b237ce4f33f5fcdf8097539be2d4a62e4684fa8d3118",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "400589"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 56,
+        "seconds": 2.333
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Harpy_miniature_motion_reference_9cd79f81.mp4"
+  },
+  "verifiedAt": "2026-11-29T13:00:31+05:00",
+  "visualCheck": "Original from Flow visually checked for legibility and decode. Both supplied poses are visible; timing and hold judged in blind review.",
+  "frameObservations": {
+    "first": "Upright Harpy on fixed circular base",
+    "middle": "Head and chest tip toward f21; verify exact start and settling cadence",
+    "last": "Bowed pose with one tip raised, comparable to f21",
+    "audioPeakDbfs": -29.4
+  }
 }

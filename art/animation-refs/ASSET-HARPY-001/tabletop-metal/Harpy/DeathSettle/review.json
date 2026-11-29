@@ -1,0 +1,109 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Harpy-DeathSettle",
+  "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
+  "reviewProtocol": "Two independent blind reviews compared every frame against the shared neutral and exact game f21 controls. Aliases were revealed after verdicts and scope checks.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "sharedObservation": "B ближе к конечной позе f21. Ни один ролик не удерживает её от целевого f52 до конца. Оба последовательно проходят ниже цели и приподнимаются. B дополнительно меняет положение дальнего крыла после снижения корпуса. Подставка выглядит неподвижной. Небольшие изменения контура пальцев заметны ближе к концу.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Наклон начинается на f6–8. На f52 цель ещё не достигнута, на f65–81 дальнее крыло более плоское. Ближе всего к целевой позе f88, затем на f89–93 фигура снова поднимается.",
+        "Y": "Нейтраль примерно до f23. На f68–76 дальнее крыло заметно горизонтальнее цели, на f77–81 приподнимается отдельно. f81–90 близки к f21, на f91–93 меняются контуры силуэта и пальцев."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          34,
+          46
+        ],
+        "seconds": [
+          1.417,
+          1.917
+        ],
+        "observation": "Направление снижения головы и груди, без переноса крыльев или конечной позы."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Гребень на f52 на 36 px выше цели. Позже проходит ниже цели и приближается к ней только на f88, затем снова поднимается к f93.",
+        "Y": "Нейтраль до f25. Гребень на f52 на 58 px выше цели. На f68–73 видимая ширина верхней части достигает 477 px против 355 px у f21. На f81–90 положение близко к f21, затем меняется контур пальцев."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          28,
+          39
+        ],
+        "seconds": [
+          1.167,
+          1.625
+        ],
+        "observation": "Направление первого плавного наклона головы и груди. Оба крыла читаются, стопы и подставка стабильны в проекции."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "isolated_direction_cue_only",
+    "variant": "B",
+    "frames": [
+      34,
+      39
+    ],
+    "seconds": [
+      1.417,
+      1.625
+    ],
+    "cue": "Первый плавный наклон груди и головы, подтверждённый обоими рецензентами.",
+    "rigNotes": "Вручную задать амплитуду, опору и движение крыльев по ригу. Конечную позу и удержание построить по игровому f21. Одним изменением темпа генерацию не исправить.",
+    "fullReferenceEligible": false
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/ref.mp4",
+      "sha256": "f294df8d0059d4726d3dae0e34b3cdb89b3bf3073d6b9f2d4c38e5172e27bca9"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/ref.mp4",
+      "sha256": "01e06340325b4ae7c8d3b237ce4f33f5fcdf8097539be2d4a62e4684fa8d3118"
+    }
+  },
+  "packet": {
+    "packetId": "2b1c9af656c47d4074552d856537d0e8610c6173a94d3b0a2f0d0c848e88dd6c",
+    "clipId": "Harpy-DeathSettle",
+    "variantMapSha256": "11577a117a612816579219a8c04ee3618ac3c1c35ca3494e372304221cbb65d0",
+    "payloadSha256": {
+      "X.mp4": "b0ae4230f1884f59d2404e68a74970693183c5802046e56d3a33a1e061aaeb6f",
+      "Y.mp4": "f4bff93f43db299ad13ee11e9c743d2519c7b56e76043a4b29b6dcba1586064f",
+      "figure.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+      "profile.png": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+      "X-frames.jpg": "4c3df355e54aa88d4b822c98e84b35946228e8278d7da214ec0cc5d1f8ab9c0d",
+      "Y-frames.jpg": "fc15011911247c98bdaf6efa6546c9691e3a39fdcf5bbfb9519345a8fd254fcb",
+      "brief.md": "211606f68bfc4b86114d2757ecc8c8bf1671b130d9bc8682d6e95cd068db3c68",
+      "end.png": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7"
+    }
+  },
+  "gameTerminalControl": {
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
+    "sha256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7",
+    "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.json",
+    "frame": 21,
+    "fps": 24
+  }
+}
