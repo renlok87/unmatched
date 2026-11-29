@@ -1,4 +1,5 @@
 """Author and independently re-read the bounded Jackalope LungeAttack cue on the corrected H2 rig."""
+import hashlib
 import json
 import math
 import os
