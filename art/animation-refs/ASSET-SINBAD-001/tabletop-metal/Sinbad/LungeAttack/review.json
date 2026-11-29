@@ -1,0 +1,91 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Sinbad-LungeAttack",
+  "packetId": "18b0c9064d98e15c0bcd2e4c82199000f3c0fa2420e2ecad0cda219c1702be7f",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the approved neutral and exact installed f7. Both verdicts were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "runtimeFrames": {
+      "7": {
+        "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-lungeattack-f07.png",
+        "sha256": "8a15f88446ad1bc5c7edd307f3a1b4b83ae54b5876a306b69f37af1e3e449119"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-idle-lunge.json",
+    "proofSHA256": "646ecacbe993a7c2a00ba462accd89a1bbd4125a31f44410092071019eabe046",
+    "use": "Supplemental native amplitude comparison. Use the same original neutral at Start and End for both Flow variants."
+  },
+  "sharedObservation": {
+    "X": "Soles and rim remain within about one pixel. The late lift grows into a different overhead pose, still high at f64. At f79 the blade snaps back to near-neutral, with an AAC transient peaking at −21.9 dBFS at about 3.30 s.",
+    "Y": "The figure turns and pivots on the stationary pedestal. A second blade-like shape appears during the turn, and the last frames leave the figure in motion."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X holds through f25. Blade-top y is 155 px in native f7, then 160 in X f27, 140 in f28, 69 in f32 and 10 in f40. X remains elevated f63–64. Y starts turning by f2–4, shows its side f24–40, and shifts or crosses both feet against almost fixed rim. A second blade-like outline remains visible across part of f20–52."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X sabre tip is at (456,159) on f27 versus native (483,155), climbs to (491,68) by f32, and drops abruptly at f78–79. Y feet move by about (+5,−3)/(−7,+2) px by f6 while the rim stays fixed. Y still differs from neutral after f86."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          26,
+          27
+        ],
+        "seconds": [
+          1.083,
+          1.125
+        ],
+        "motion": "Direction of the initial compact right forearm and shoulder lift with the elbow bent. Use exact native f7 for grip, silhouette and amplitude."
+      }
+    ],
+    "rigNotes": "Neither clip qualified as a full reference. Keep f7 and the measured board envelope as the rig targets."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/A/ref.mp4",
+      "sha256": "a4a25b1c82e2d646728b8519797799cfe4515d63fc7370b3b887ddc7f7f39dc9"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/LungeAttack/B/ref.mp4",
+      "sha256": "965965993a84ebac443a83796e6e80dd1a7c7d1fee7c2205a6c40cbe3f371f9a"
+    }
+  ],
+  "packet": {
+    "packetId": "18b0c9064d98e15c0bcd2e4c82199000f3c0fa2420e2ecad0cda219c1702be7f",
+    "clipId": "Sinbad-LungeAttack",
+    "variantMapSha256": "4f32881b23a5c257caea3a64e538bda7bfc01f42a50eba268028fa3443170e50",
+    "payloadSha256": {
+      "brief.md": "76f2b65e7b27d918be4ba61e80adb8434587798572210c6fcf9da053511c45e0",
+      "figure.png": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+      "peak.png": "8a15f88446ad1bc5c7edd307f3a1b4b83ae54b5876a306b69f37af1e3e449119",
+      "profile.png": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+      "X-frames.jpg": "5a5296d76bb4a63d5fb577bba8d7b0247a27541a6740485a2e60a87d1617f84a",
+      "X.mp4": "8d685df66e2506bc66ed17edf26506a2f7a4a4b85b3822bf07705f7a14a7f675",
+      "Y-frames.jpg": "2cd93526e1467414d4f12c4154e9ead1abdd600324dc4ccd03759504f1a02441",
+      "Y.mp4": "faa22572504dbfb771a8314b1391f3a53734c12a261639085b8d87099cc4c5f6"
+    }
+  }
+}
