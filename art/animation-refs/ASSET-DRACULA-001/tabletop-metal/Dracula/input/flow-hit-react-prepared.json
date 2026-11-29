@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Dracula-HitReact",
+  "projectTitle": "Unmatched — Dracula HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.png",
+    "sha256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+    "endPath": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.png",
+    "endSHA256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/side.png",
+    "profileCheckSHA256": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.json",
+      "sha256": "f30b925f7894cf8ffb99fb4b6909ee704b2f960109e05d42a7b76109aa4eec6c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Dracula",
+    "assetId": "ASSET-DRACULA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_HitReact.AM_Dracula_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Dracula/H2Anim/AM_Dracula_HitReact.uasset",
+      "sha256": "780eae1b372f3f41b434af38c0f40dde437e276abc793dde746fa85e29cfa1a3"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261129-combat-motion-source/AM_Dracula_HitReact.fbx",
+      "sha256": "c0db3a722a30ab0e678b9e3473fe3a1b272b861796856a8245776ceff1551097"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Dracula-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver gothic nobleman tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, swept-back hair, high-collared long floor-length cape with braided trim, ornate Victorian waistcoat and cravat, open gesturing hands without extra props, tailored trousers and dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/A/run.json",
+        "sha256": "becbc2b9e233d7ddf6585ba1579fab90ebe854a9ff2ddd881bb92ca237473c76"
+      }
+    },
+    {
+      "id": "Dracula-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver gothic nobleman tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, swept-back hair, high-collared long floor-length cape with braided trim, ornate Victorian waistcoat and cravat, open gesturing hands without extra props, tailored trousers and dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/B/run.json",
+        "sha256": "dbef1583c0638c19b5d06ed5a05785b165d9edeeec0049bc25a1d46d7d06658b"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/dracula-hit-f2.png",
+    "sha256": "fbb12672ef4bddd395b1e9fc851ca46bef0be5f155e19969dc37ae4698b43e27",
+    "proof": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/flow-native-hit-react.json",
+    "proofSHA256": "e79f1074168cb893f344adc857c4aee6d8bb2d4f76cba9a3641d35072e42a901",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Dracula-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "7e7383630fb6e6695059c4be3d971ddbf27f7ed9a42ac955d0759a44635df678",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-51.4 dBFS) and Y (-46.4 dBFS) fail silent audio (<= -60 dBFS); X breaks Start immediately and yaws body/stance (maxLowerVsStart=14.17, tailF72_end_maxUpE=10.27); Y is clean visually but delayed (~12-20f late, peaking f56 and returning f76-f80 instead of f32-f54)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-51.4 / -46.4 dBFS > -60 dBFS); X breaks immediately at f4 with full-body yaw (maxLowerVsStart 14.17, tailF72_end_maxUpE 10.27), while Y over-holds through f28 and peaks late at f56 when it should have already returned to Start."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -51.4 dBFS). Breaks Start immediately at f4 (up_S=4.62, startHoldF0_16_maxUpS=8.98) into a full-body turntable yaw toward camera peaking f48-f52 (mad=12.43, maxLowerVsStart=14.17, maxPedestalVsStart=2.25) and fails f54 return and tail hold (tailF72_end_maxUpE=10.27, f93 up_E=5.91, tailF85_end_maxLoS=5.29, maxBgS=2.92).",
+    "Y": "Non-silent audio (max -46.4 dBFS). Preserves 3/4 silhouette, cape, and planted shoes without yaw (maxPedestalVsStart=2.07, maxLowerVsStart=3.46; preferred concept by both reviewers), but over-holds Start through f24-f28 (f28 up_S=2.60), peaks 22f late at f56 (mad=5.82 vs f32-f34 target), and returns late around f76-f80 (tailF72_end_maxUpE=3.60, f93 up_E=3.09, maxBgS=3.18)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Dracula_Idle remains authority. Both X and Y fail silent audio (-51.4 / -46.4 dBFS); X breaks immediately at f4 with full-body yaw while both reviewers preferred Y's clean non-yawing subtle breath/head idle concept (primary noted f24-f80 cue, adversarial withheld cue due to 22f late f56 peak missing f54 return)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/A/ref.mp4",
+      "sha256": "6d9c8fe0cc3aa97ffd542e5f7a98629e3d2e1aff5059b1237cb38d5f6a7fb49d"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/B/ref.mp4",
+      "sha256": "dad9d25d48fd8cac06b16f866dfcca62689114a14fd8cd018a2c74e23a6c0496"
+    }
+  ],
+  "packet": {
+    "packetId": "7e7383630fb6e6695059c4be3d971ddbf27f7ed9a42ac955d0759a44635df678",
+    "clipId": "Dracula-Idle",
+    "variantMapSha256": "4c3616399a3113e670ad2ae30c72a200162131c233dbbeb38e3594cae8f80189",
+    "payloadSha256": {
+      "brief.md": "ff3b9358e9f2f2f086b768f30a8d3d3788366552854bb3b5109c563421edaed6",
+      "end.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "figure.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "metrics.json": "1010012fa12e949605c31a46054d0edf8f3ad313e9e561c2e6f2b96104972420",
+      "native-f15.png": "4d9207a59e7a931af51414e7b465df737700c85d4c7a195d29752e5968fcfe58",
+      "profile.png": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+      "X-dense.jpg": "8f4c4e54a2b9bc6007aa0557e67d96cd1c2b46776f23f349576176408872f407",
+      "X-frames.jpg": "d9862a48ece70a91c764ebb0a77146a2a65f5edab1c94f0ff4821bd9da5e97c8",
+      "X.mp4": "27c662728953148f72551f94923277eca928dfffc485d501d8495511a802f348",
+      "Y-dense.jpg": "b3f027a83ab8106192413e0c895b2b337e29eff7b67bd9abab01b4d90e771586",
+      "Y-frames.jpg": "ae735d312afea6983670816416c6ca06ccaf476b14869c1add5185d180a5d79f",
+      "Y.mp4": "b0f6e9cc5d689a533bb6265079d6c3eadac5285e71748d1642865f374dd8b52c"
+    }
+  }
+}

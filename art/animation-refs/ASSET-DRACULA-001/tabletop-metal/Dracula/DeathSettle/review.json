@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Dracula-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fbd1dce702cf3be5c154e045cc766e68212504552bcc42b903240578c258c8b3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-31.7 dBFS) and Y (-28.8 dBFS) fail silent audio (<= -60 dBFS), both overshoot end.png into a deep waist-fold (up_E 14.26 / 13.78, maxLowerVsStart 9.26 / 11.35), and both stand back up in the tail instead of holding exact end.png through f95 (tailF72_end_maxUpE 13.95 / 13.78)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-31.7 / -28.8 dBFS > -60 dBFS), overshoot end.png into a deep waist bow with heavy lower-body/cape shift (maxLowerVsStart 9.26 / 11.35), and stand back up in the tail instead of settling and holding end.png through f95 (tailF72_end_maxUpE 13.95 / 13.78)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -31.7 dBFS). Breaks Start early at f16 (up_S=4.09, startHoldF0_16_maxUpS=4.09), passes near end.png at f30 (up_E=8.32), overshoots into a deep waist bow across f44-f72 (f64 mad=17.39, up_E=14.26, maxLowerVsStart=9.26, maxPedestalVsStart=2.45), and stands back up f76-f93 (f88 up_E=3.58, f93 up_E=8.45, tailF72_end_maxUpE=13.95, tailF85_end_maxLoS=3.79, maxBgS=3.05).",
+    "Y": "Non-silent audio (max -28.8 dBFS). Over-holds Start through f24 (up_S 2.30-2.40), breaks late at f28 (up_S=3.14), passes near end.png at f48 (up_E=9.00), overshoots into a deep waist bow peaking at f72 (mad=17.23, up_E=13.78, maxLowerVsStart=11.35, maxPedestalVsStart=2.45), and stands back up f76-f93 (f88 up_E=3.64, f93 up_E=9.29, tailF72_end_maxUpE=13.78, tailF85_end_maxLoS=8.15, maxBgS=2.99)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Dracula_DeathSettle remains authority. Both X and Y fail silent audio (-31.7 / -28.8 dBFS), overshoot end.png into a deep waist bow with heavy lower-body/cape shift (maxLowerVsStart 9.26 / 11.35), and stand back up in the tail instead of holding end.png through f95."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/ref.mp4",
+      "sha256": "46bcfa354fd3327782cb327a70973079699e9449b7757e84eac6cd5c3f898d06"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/B/ref.mp4",
+      "sha256": "08c6a157881c9268bf391f235a1cd8f7ea9ffaa59f9b1e873dc0a13495b1691f"
+    }
+  ],
+  "packet": {
+    "packetId": "fbd1dce702cf3be5c154e045cc766e68212504552bcc42b903240578c258c8b3",
+    "clipId": "Dracula-DeathSettle",
+    "variantMapSha256": "d0d2c8024c733d038072c3a540fcdbd6173e4e0b7842d10e489463093329eb0f",
+    "payloadSha256": {
+      "brief.md": "80d1fce4c2a46c38acf4015b3360da5aff8b10b98da103b771423c6598e8f8f9",
+      "end.png": "d2f6b43b6becfab58915914a30645682320ca5fbb88bbb870b26a968fa4d3e79",
+      "figure.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "metrics.json": "a37c0c51c15115b882dcf2ef20c7bc9bb9b7361e44fcd670b948f1754af05d7f",
+      "profile.png": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+      "X-dense.jpg": "04c9f59eb17a40ff0fe12aa6616188ef696ca23ad22af9e47fdc76a7e81c7267",
+      "X-frames.jpg": "638037a1e9f2d6943797e55aab2f6236d051aef08cd5e74d76d2c61bc08ca5dd",
+      "X.mp4": "a2791dd38ddbaa4d58963dc64e813d64af8e070c6db99c7032c81e13d03332f9",
+      "Y-dense.jpg": "8ddf4898d71655c004d3267545ae7d32a50a8d34ee34f4edb2506b44c9c99506",
+      "Y-frames.jpg": "07bff5ca85def109dfe7119e6795388d228f2fbde7e2ba05f27447403361f496",
+      "Y.mp4": "0bb8ed15eb7c5a2938a53ad04958b81505b2ed017ca79f1b4376ace4af4efe7f"
+    }
+  }
+}

@@ -2,20 +2,151 @@
   "id": "Dracula-DeathSettle-A",
   "clip": "Dracula-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.png",
     "sha256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
-    "profileCheck": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/side.png"
+    "endPath": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/dracula-death-f21.png",
+    "endSHA256": "d2f6b43b6becfab58915914a30645682320ca5fbb88bbb870b26a968fa4d3e79",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "dracula-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/side.png",
+    "profileCheckSHA256": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.json",
+      "sha256": "f30b925f7894cf8ffb99fb4b6909ee704b2f960109e05d42a7b76109aa4eec6c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Высокий воротник и цельный плащ, пустые руки. Величаво опускается, плащ складывается вокруг опоры. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver gothic nobleman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, swept-back hair, high-collared long floor-length cape with braided trim, ornate Victorian waistcoat and cravat, open gesturing hands without extra props, tailored trousers and dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/602537b0-cb23-4332-a57a-dfe885ad0530",
+  "runtimeBaseline": {
+    "fighterKey": "Dracula",
+    "assetId": "ASSET-DRACULA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_DeathSettle.AM_Dracula_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Dracula/H2Anim/AM_Dracula_DeathSettle.uasset",
+      "sha256": "a3537f50c9b84ef9dfa1f7174bf720ef0f6ac887719df18a9e2c4387cc4af09b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261129-combat-motion-source/AM_Dracula_DeathSettle.fbx",
+      "sha256": "512a0e38a6b05fd91c094f048f0b0f753994e2c725bdd73e7bb13436499f166d"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/ref.mp4",
+    "sha256": "46bcfa354fd3327782cb327a70973079699e9449b7757e84eac6cd5c3f898d06"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/run.json",
+    "sha256": "003882b417b1a41d7cb0bc0598ea92bca98af74e91fb3b443d7b969eef94232a"
+  },
+  "submittedAt": "2026-11-29T18:43:15.005Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "e52dda0f",
+  "mediaUrl": "https://flow.google.com/project/602537b0-cb23-4332-a57a-dfe885ad0530/edit/695fef3b-aba0-4401-86f0-62567b156d27",
+  "downloadRequestedAt": "2026-11-29T18:45:48.792Z",
+  "downloadedAt": "2026-11-29T18:45:47.439956+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/ref.mp4",
+    "sha256": "46bcfa354fd3327782cb327a70973079699e9449b7757e84eac6cd5c3f898d06",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "388583"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Noble_miniature_bowing_in_studio_e52dda0f.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.7,
+      "max_volume": -31.7
+    }
+  },
+  "verifiedAt": "2026-11-29T18:47:28.399Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "fbd1dce702cf3be5c154e045cc766e68212504552bcc42b903240578c258c8b3",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Высокий воротник и цельный плащ, пустые руки. Величаво опускается, плащ складывается вокруг опоры. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/602537b0-cb23-4332-a57a-dfe885ad0530"
 }

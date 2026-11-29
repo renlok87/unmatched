@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Dracula-Idle",
+  "projectTitle": "Unmatched — Dracula Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.png",
+    "sha256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+    "endPath": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.png",
+    "endSHA256": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/side.png",
+    "profileCheckSHA256": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/gemini-landscape.json",
+      "sha256": "f30b925f7894cf8ffb99fb4b6909ee704b2f960109e05d42a7b76109aa4eec6c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Dracula",
+    "assetId": "ASSET-DRACULA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Dracula/H2Anim/AM_Dracula_Idle.AM_Dracula_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Dracula/H2Anim/AM_Dracula_Idle.uasset",
+      "sha256": "5e270e95058436146812829b228e4134756be4a6ad9e10f825357de0799f0159"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DRACULA-001/20261129-combat-motion-source/AM_Dracula_Idle.fbx",
+      "sha256": "fd9e929bead2cd9bd67b11bede181deea3f514af4cc35ef0af9305b4c9a99313"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/review.json",
+  "variants": [
+    {
+      "id": "Dracula-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver gothic nobleman tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, swept-back hair, high-collared long floor-length cape with braided trim, ornate Victorian waistcoat and cravat, open gesturing hands without extra props, tailored trousers and dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/A/run.json",
+        "sha256": "2d60c293e79bb3ca1b6ff44b032667d23569fc919ad447c1e696c140435a1e0d"
+      }
+    },
+    {
+      "id": "Dracula-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver gothic nobleman tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, swept-back hair, high-collared long floor-length cape with braided trim, ornate Victorian waistcoat and cravat, open gesturing hands without extra props, tailored trousers and dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/Idle/B/run.json",
+        "sha256": "528cca240a19fd3175c243b78b614e9a07e235b4f3cc724e000808bdf1c450b4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/dracula-idle-f15.png",
+    "sha256": "4d9207a59e7a931af51414e7b465df737700c85d4c7a195d29752e5968fcfe58",
+    "proof": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/flow-native-idle.json",
+    "proofSHA256": "0453d94e211a7e23f7e57167282beef0b719ee42e07ae38c08252233dc80b875",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Dracula-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "bef8a54b3c9433f0e3e9eab0b3134716217886b610f5d0d6eb9ae9f934ba871e",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.1 dBFS) and Y (-42.9 dBFS) fail silent audio (<= -60 dBFS), both break Start early at f20 with pedestal spikes (maxPedestalVsStart X=6.28, Y=3.41); X spawns floating impact-line VFX at f24-f30, and Y executes an oversized deep waist-bow (mad 19.08) with late recovery and f92-f93 tail break."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-30.1 / -42.9 dBFS > -60 dBFS) and break Start early at f20; X triggers maxPedestalVsStart 6.28, spawns floating impact-line geometry at f24/f30, and lingers past f44; Y hunches massively (mad 19.08, maxLowerVsStart 12.10), misses f44 recovery, and breaks tail at f92-f93 (tailF72_end_maxUpE 5.34)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -30.1 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.39), breaks early at f20 with a massive pedestal/camera jump (up_S=7.95, maxPedestalVsStart=6.28, maxLowerVsStart=5.23 vs f26 hold), spawns 4 hallucinated floating comic impact spikes around the head at f24-f30, and lingers off-pose across f32-f60 (up_S 5.24-5.40, lo_S 4.76-5.06) before settling at f72-f93 (tailF72_end_maxUpE=3.09, maxBgS=3.06).",
+    "Y": "Non-silent audio (max -42.9 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.45), breaks early at f20 (up_S=10.96, lo_S=9.85 vs f26 hold) into an oversized deep crouch/waist-bow across f24-f40 peaking at f32 (mad=19.08, maxLowerVsStart=12.10, maxPedestalVsStart=3.41), misses f44 recovery (f44 up_E=10.26, recovers around f64), then breaks out of Start again at f92-f93 (f93 up_E=5.34, tailF72_end_maxUpE=5.34, tailF85_end_maxLoS=4.80, maxBgS=3.13)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Dracula_HitReact remains authority. Both X and Y fail silent audio (-30.1 / -42.9 dBFS) and break Start early at f20; X spikes maxPedestalVsStart=6.28, spawns floating comic impact spikes at f24-f30, and lingers past f44; Y folds into an oversized deep waist-bow (mad=19.08, maxLowerVsStart=12.10) with late recovery and a f92-f93 tail break."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/A/ref.mp4",
+      "sha256": "876a3fccba442a9a5e2118caf3a5d59c4f06a3434a211d92c079417a986d926b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/HitReact/B/ref.mp4",
+      "sha256": "a3ac0265fa469675a6f416a6a46a62e91e559733aac780c406715e4bf1757b16"
+    }
+  ],
+  "packet": {
+    "packetId": "bef8a54b3c9433f0e3e9eab0b3134716217886b610f5d0d6eb9ae9f934ba871e",
+    "clipId": "Dracula-HitReact",
+    "variantMapSha256": "1c29009650b4463867d9b749fee58f1f7b795dc447ad00515b4b29cefc509cdd",
+    "payloadSha256": {
+      "brief.md": "6f881a76911b5ad7ead018c8f0b8b03756f7c6bcf6bf45c527de1e4358b2076f",
+      "end.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "figure.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "metrics.json": "43f56f74d9e4dd7bffb59f0e0bcee58732684228f84f7569723ecdba3cc5a837",
+      "native-f2.png": "fbb12672ef4bddd395b1e9fc851ca46bef0be5f155e19969dc37ae4698b43e27",
+      "profile.png": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+      "X-dense.jpg": "6f1a61f3cf0a80f0051d183dc0b350828ebd60431538598fa88899cbeb1f3ef3",
+      "X-frames.jpg": "505fb1625365f7d5a1f20dbabfe0834e6c9331a92cba78789db0ded634052c41",
+      "X.mp4": "1bdfa271b6ff4a643d51c8c768462599eb0b3879d1f2952aa2dcbc7200d3a8d7",
+      "Y-dense.jpg": "5be7d85e0da9c535613f397c4fe4340d2ac8759f2e79694e8ee70ed46345cc71",
+      "Y-frames.jpg": "264160233e4eb6b82307d315646507329aa1471bd61439c86c1d459ea3b0490d",
+      "Y.mp4": "b72e0a8dbc4a9b6c28fd7e05e48de3f0543b06f90e7d91fcdb50cc1db0ffa753"
+    }
+  }
+}

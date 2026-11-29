@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Dracula-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "f3b09d1039c8c4109f19fdcaafc7189c05ae4428bfad46345d747229fb3f981a",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.6 dBFS) and Y (-27.2 dBFS) fail silent audio (<= -60 dBFS), both execute sideways-yawed lunges with severe lower-body and pedestal spikes (maxLowerVsStart 15.29 / 14.63, maxPedestalVsStart 3.83 / 3.62) and miss f45-f46 recovery (tailF72_end_maxUpE 9.73 / 14.67)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-24.6 / -27.2 dBFS > -60 dBFS), exhibit severe sideways turntable yaw and pedestal jumps (maxLowerVsStart 15.29 / 14.63, maxPedestalVsStart 3.83 / 3.62), and miss f34-f35/f45-f46 timing and tail recovery (tailF72_end_maxUpE 9.73 / 14.67)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -24.6 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.46), breaks early at f20 (up_S=11.41, lo_S=9.75 vs f26 hold) into a sideways-profile yawed lunge peaking at f24 (mad=16.87, maxPedestalVsStart=3.83, f28 maxLowerVsStart=15.29), missing f34-f35/f45-f46 timing and failing tail recovery (tailF72_end_maxUpE=9.73, f93 up_E=5.70, tailF85_end_maxLoS=4.72).",
+    "Y": "Non-silent audio (max -27.2 dBFS). Holds f0-f24 (up_S 2.24-2.39), then performs an oversized multi-beat cape-flare and sideways-yawed lunge peaking late at f52-f53 (mad=18.28 at f53, maxLowerVsStart=14.63, maxPedestalVsStart=3.62), missing f45-f46 return and lingering through f72 (tailF72_end_maxUpE=14.67) before returning at f84-f93 (f93 up_E=3.12, maxBgS=2.97)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Dracula_LungeAttack remains authority. Both X and Y fail silent audio (-24.6 / -27.2 dBFS) and execute sideways-yawed lunges with severe lower-body and pedestal shifts (maxLowerVsStart 15.29 / 14.63, maxPedestalVsStart 3.83 / 3.62) and failed f45-f46 recovery."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/LungeAttack/A/ref.mp4",
+      "sha256": "c91b18ffb4454fa4b3f863247f809a09fdb548471701f5c171671b5f58cdaee3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/LungeAttack/B/ref.mp4",
+      "sha256": "d735ff937b47843441fa4491fc4709d74538f674054cd16bde80e40aea31d620"
+    }
+  ],
+  "packet": {
+    "packetId": "f3b09d1039c8c4109f19fdcaafc7189c05ae4428bfad46345d747229fb3f981a",
+    "clipId": "Dracula-LungeAttack",
+    "variantMapSha256": "4186e44d57bd7bcd7faf7bdce20bb5445198f30f1ab95e74612b392e42d23615",
+    "payloadSha256": {
+      "brief.md": "be52d8b36825e5ec2e4b3417bd4328461d280295c0740e8f1843e02182694e99",
+      "end.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "figure.png": "a9e317bd456cb65ac5f2a5730822c0d2b25e3cac301186809df40ae7d3765178",
+      "metrics.json": "b1fedbe5fba04113622657340b79d6266f68e33d923945ea35783f9fa8a4840a",
+      "native-f7.png": "a37a6e8979525a6480d9aa05bd5a2e86d681eed61d45dfbe2648f80e81aadaab",
+      "profile.png": "9691b2cc1aec90095f7673868a2621bdba3b9f119248d5ec9b69b64bd8081eaa",
+      "X-dense.jpg": "480b56212e5ddecc5f97b41e5ae579e5a7d1ed704bd083e2f1ad4b2c798f1275",
+      "X-frames.jpg": "74f9c519d274180841b8086015fcdb14328f652397b2d413cf8fd73c3a6ee7f3",
+      "X.mp4": "1ce874274f3c7fb1624043f9b837fa44225a59f98ea6642adff8ba3266951a38",
+      "Y-dense.jpg": "f20d3190f453a91388d3cc7b1719e8133d012aa1311434f660a154db44b84577",
+      "Y-frames.jpg": "ca95715a3fb2e0984e29fb0fcf26d5f95d755ae7250349201266e2d1fa35a7cc",
+      "Y.mp4": "ddcefcb63413d1ac599ee92f1df5785ef69e6f7392ef0879d965d91119041681"
+    }
+  }
+}
