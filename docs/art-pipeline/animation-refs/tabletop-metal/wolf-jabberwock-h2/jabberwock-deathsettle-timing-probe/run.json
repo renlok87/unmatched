@@ -1,0 +1,293 @@
+{
+  "status": "pass",
+  "scope": "24-bone exact H2 DeathSettle timing probe in Blender and isolated Unreal",
+  "productionEligibility": false,
+  "boardExecutionsThisStep": 0,
+  "combinedAssemblyStrictRadiusPass": true,
+  "reference": {
+    "reviewSHA256": "c1591a36c5ab8c70714d59d6f8456a1d8b65d445f5cfc59977769f75a8c3e27b",
+    "fullReferenceDecision": "retake",
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/A/ref.mp4",
+    "sha256": "ea304b11d20d2a33d26f2d11d9fd15a12db2b9f5d499222110ff5efea5dd5106",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          24
+        ],
+        "scope": "Early small pelvis and chest sink followed by a short neck movement. Use only the initial order and easing."
+      }
+    ],
+    "rigTiming": "Use 22 samples over 21 intervals at 24 fps. Keep the root and both hind soles pinned, the wings folded and the tail and claws clear. End in the existing verified terminal pose."
+  },
+  "settings": {
+    "fps": 24,
+    "keys": 22,
+    "intervals": 21,
+    "durationSeconds": 0.875,
+    "terminalHoldFrames": [
+      16,
+      21
+    ],
+    "neckDelayGameFrames": 2,
+    "loop": false,
+    "displayScale": 1.67451
+  },
+  "exactEnd": {
+    "png": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/flow-deathsettle-terminal.png",
+    "sha256": "b84e18083479b4897ba318d6c097602694f1e0095cb84f224a39011d41ed322e",
+    "proof": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/flow-deathsettle-terminal.json",
+    "proofSHA256": "5dfe4eec54e1829af235ec9a1d65c4c9ab71ae34c7fe30d81659470f9a092ccc"
+  },
+  "unreal": {
+    "asset": "/Game/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_DeathSettle.AM_TheJabberwock_DeathSettle",
+    "skeleton": "/Game/PipelineCandidates/TheJabberwock/Rig/SK_TheJabberwock_Skeleton.SK_TheJabberwock_Skeleton",
+    "packageSHA256": "25e2d96191d9bb0ea93baa51d912be2f292db9a802fca20bbde2a180755f6375",
+    "sampleCount": 85,
+    "maximumNeutralDelta": [
+      0.0,
+      2.4148365394514667e-06,
+      0.0
+    ],
+    "maximumFixedDelta": [
+      0.0006547526475595781,
+      0.0133748788557463,
+      3.8165595783137463e-07
+    ],
+    "maximumHoldDelta": [
+      0.0,
+      2.4148365394514667e-06,
+      0.0
+    ],
+    "cookedNetworkMatchVerified": false
+  },
+  "geometry": {
+    "sampleCount": 85,
+    "sampleStepFrames": 0.25,
+    "maxBodyRadiusUU": 33.54589562328791,
+    "baseRadiusUU": 31.685851473498264,
+    "minimumWholeMeshDeckClearanceUU": -0.00023266285525647135,
+    "neutralWholeMeshDeckClearanceUU": -7.60414205380755e-06,
+    "maxBaseDriftUU": 0.0,
+    "maxSoleDriftUU": {
+      "L": 0.001225270585907173,
+      "R": 0.0012230279583110742
+    },
+    "maxFixedBoneWorldHeadDriftUU": {
+      "root": 0.0,
+      "hind_paw.L": 0.0010953860858211387,
+      "hind_paw.R": 0.0010939903698061748
+    },
+    "maxFixedBoneWorldAngleDegrees": {
+      "root": 0.0,
+      "hind_paw.L": 0.0017614755287301957,
+      "hind_paw.R": 0.0017736750462469502
+    },
+    "minimumRegionDeckClearanceUU": {
+      "nearWing": 0.3763511177911667,
+      "farWing": 0.3828793343234489,
+      "tail": 0.1852525328669108,
+      "nearForeclaw": 8.723335200276818,
+      "farForeclaw": 8.666265895114583
+    },
+    "maxRegionOverlapCounts": {
+      "nearWing/tail": 0,
+      "farWing/tail": 0,
+      "nearForeclaw/tail": 0,
+      "farForeclaw/tail": 0,
+      "nearWing/nearForeclaw": 0,
+      "nearWing/farForeclaw": 0,
+      "farWing/nearForeclaw": 0,
+      "farWing/farForeclaw": 0,
+      "nearWing/headAndJaw": 0,
+      "farWing/headAndJaw": 0
+    },
+    "minimumRegionDistancesUU": {
+      "nearWing/tail": 6.06514310836792,
+      "farWing/tail": 13.548007011413574,
+      "nearForeclaw/tail": 18.572309494018555,
+      "farForeclaw/tail": 22.384775161743164,
+      "nearWing/nearForeclaw": 0.5261498689651489,
+      "nearWing/farForeclaw": 12.084964752197266,
+      "farWing/nearForeclaw": 12.266524314880371,
+      "farWing/farForeclaw": 0.5106715559959412,
+      "nearWing/headAndJaw": 9.64024829864502,
+      "farWing/headAndJaw": 9.650725364685059
+    },
+    "maxSurfaceDriftFromStartUU": 9.612756413436324,
+    "neutralStartSurfaceDriftUU": 0.0,
+    "maxTerminalHoldDriftUU": 0.0,
+    "terminalDifferenceVersusMeasuredControl": {
+      "bodyRadiusUU": 1.7352283727234408e-05,
+      "medianHeadDescentUU": 1.6930937896120213e-06,
+      "topSilhouetteDescentUU": 9.441926010822499e-06,
+      "minimumRegionDeckClearanceUU": 1.3677532969325057e-05,
+      "maximumRegionSurfaceDistanceUU": 7.62939453125e-06
+    },
+    "terminal": {
+      "frame": 16.0,
+      "bodyRadiusUU": 33.54589562328791,
+      "wholeMeshDeckClearanceUU": -1.6498216694138534e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612756413436324,
+      "soleMovementUU": {
+        "L": 1.0201979447488154e-05,
+        "R": 1.8507427636291444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.3763511177911667,
+        "farWing": 0.3828793343234489,
+        "tail": 0.1852525328669108,
+        "nearForeclaw": 8.723335200276818,
+        "farForeclaw": 8.666265895114583
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611885070800781,
+        "farWing/tail": 14.729728698730469,
+        "nearForeclaw/tail": 18.572309494018555,
+        "farForeclaw/tail": 22.384775161743164,
+        "nearWing/nearForeclaw": 0.5261564254760742,
+        "nearWing/farForeclaw": 12.084965705871582,
+        "farWing/nearForeclaw": 12.266526222229004,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.996838569641113,
+        "farWing/headAndJaw": 13.030962944030762
+      },
+      "medianHeadDescentUU": 6.904333232257375,
+      "topSilhouetteDescentUU": 4.786240511512375,
+      "worldBoneZDescentUU": {
+        "pelvis": 3.00000119510293,
+        "chest": 4.000003256946802,
+        "neck_lower": 4.000003256946802,
+        "neck_upper": 4.415945507079362,
+        "head": 5.040572513580322
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 0.0,
+        "hind_paw.L": 7.116754912604559e-06,
+        "hind_paw.R": 7.653743067041377e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 3.8105473312437e-05,
+        "hind_paw.R": 4.594540137042985e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    }
+  },
+  "repeatability": {
+    "frozenCanonicalUEPackagesUnder": "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content",
+    "previewExporterPadding": {
+      "frame": 22.0,
+      "insideClip": false,
+      "surfaceDriftFromTerminalUU": 0.0
+    },
+    "nearCoincidentExportedSeamVertices": {
+      "6031": [
+        6031,
+        22211
+      ],
+      "6032": [
+        6032,
+        22212
+      ],
+      "6033": [
+        6033,
+        22213
+      ]
+    },
+    "maxSplitSeamDistanceAcrossClipUU": 0.0
+  },
+  "firstUEAttempt": {
+    "packageSaved": false,
+    "sourceFbxSHA256": "076720250a79c0c5466c2b960edf8e937cfed039ce27bb0142e2669b319e03f2",
+    "diagnostic": "first-unreal-angle-diagnostic.json",
+    "originalLogSHA256": "29f5dd6bfd634f9aea22e45cd14568da0e72e540e4bd17b7966bc44c7bef6920",
+    "measuredFixedBoneRotationDegrees": 0.0192222849181966,
+    "rotationLimitDegrees": 0.016,
+    "acceptedFixedBoneRotationDegrees": 0.0133748788557463,
+    "adjustment": "Continuous quadratic pelvis easing with the same terminal transforms."
+  },
+  "files": {
+    "AM_TheJabberwock_DeathSettle_TimingProbe.blend": {
+      "sha256": "483f8b01d2f09e331af34bde98a1dfbf60323d94f9aed00b6ed06615dac152f3",
+      "bytes": 1673630
+    },
+    "AM_TheJabberwock_DeathSettle_TimingProbe.fbx": {
+      "sha256": "ee7ad6e99d658bd9a74b123b84d7cc88cb8cd3e36ad98420f8d1e70e30141fed",
+      "bytes": 201836
+    },
+    "preview-package/AM_TheJabberwock_DeathSettle.uasset": {
+      "sha256": "25e2d96191d9bb0ea93baa51d912be2f292db9a802fca20bbde2a180755f6375",
+      "bytes": 59948
+    },
+    "authoring.json": {
+      "sha256": "3684e95f19273cfec49dab55ce9ebecf60bb849d9d16d02168541b8ac623669d",
+      "bytes": 189206
+    },
+    "blender-roundtrip.json": {
+      "sha256": "165f12b335ae142d39a1e57931684e9ea122eb00aa7f3705c2cfbdfa4f64f27c",
+      "bytes": 188644
+    },
+    "unreal-import.json": {
+      "sha256": "7ffbf061530aab522cf00215fb1ce47f5aad3de4f9d4280358b0a201d4609645",
+      "bytes": 47159,
+      "scratchOriginalSHA256": "077ec13ce9bea36370996c83690d4918239207420cbe408ddb6f7799d1952d06"
+    },
+    "unreal-readback.json": {
+      "sha256": "8fbbc66f012e1a6482714e3ed1e178a7e9c2b42620a8b728c4df295e4e6c267d",
+      "bytes": 47268,
+      "scratchOriginalSHA256": "a64f002237c324ec993ea91168fa0d4f0e1e68ef1523fd2cceab25f34e50dfef"
+    },
+    "unreal-skinned-readback.json": {
+      "sha256": "dfd4c86dc606ff98d349f945ed3b12053e5f5bcf23d3bf35487b089ef9082fd1",
+      "bytes": 187376
+    },
+    "first-unreal-angle-diagnostic.json": {
+      "sha256": "e5b7268dc5260adee97d431fbca6c8951582e150bf7e96a31a008b334c0e7e14",
+      "bytes": 47060,
+      "scratchOriginalSHA256": "fe4679e617fada760b6625bb3aafe9677c4698f97bbb4ac343f52a09b0ab6883"
+    },
+    "scripts/author_jabberwock_deathset.py": {
+      "sha256": "e7ef2edccd261580d9f96643df5062a7b3f681680bc29e1612647f3b0b48d029",
+      "bytes": 32671
+    },
+    "scripts/jabberwock_death_probe_ue.py": {
+      "sha256": "7acd7c15af948b6f567a5a1e450968ab8b7cf56a10e4668d1a4a5fbb960bb09e",
+      "bytes": 12235,
+      "scratchOriginalSHA256": "5a23c9f07f40103848556476589a7c558ccfa7ff778a5c2239a4451194bdd8e2"
+    },
+    "scripts/run_death_probe.ps1": {
+      "sha256": "5f68a18735c3ed90edc838c880a5c208520b03318dac82fa4a10d8bb3c4b9a85",
+      "bytes": 1701
+    },
+    "scripts/CreatureMotionPreview.uproject": {
+      "sha256": "eb0897f262e1cf1111181e050b7260545b55aa779c439a837d40032e43a87421",
+      "bytes": 714,
+      "scratchOriginalSHA256": "7d48aa6b685ca13e12326ca1fd82bbc2092da911d9fb8039fa8fab288eda0683"
+    },
+    "scripts/frozen-packages.json": {
+      "sha256": "a9bf7808083f3e6f1a7b1aa6e59715880323ed4a1dba7386121f28f1cdb5a20f",
+      "bytes": 453,
+      "scratchOriginalSHA256": "2110d9e53e5af6a50b34c3ddbab515f77d7c26ce4c86bbd42c37629e32d97f1c"
+    },
+    "inputs/control-masks.npz": {
+      "sha256": "3b6fab84117c2104d3820c1f019fe839c5287edaa7b8790bded4b3677cd846b3",
+      "bytes": 183500
+    }
+  }
+}
