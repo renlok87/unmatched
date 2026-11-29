@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BessHoudini-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "d4f926e9202f28d1ef43c081f22a39a4ac7f0ba3e73cf1ccca584a3ec2bc71e1",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-31.7 dBFS) and Y (-30.2 dBFS) fail silent audio (<= -60 dBFS); X overshoots end.png (up_E 9.05) and rises in tail (tailF72_end_maxUpE 9.01); Y starts late at f36 (reaching end.png at f64 instead of f52-f53) and rises at f92-f93 (tailF72_end_maxUpE 7.20)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-31.7 / -30.2 dBFS > -60 dBFS) and fail the f52-f95 end.png settle-and-hold requirement: X overshoots into a deep waist bow and rises in the tail (tailF72_end_maxUpE 9.01), while Y breaks 16f late at f36, misses f52-f53 settle, and breaks at f92-f93 (tailF72_end_maxUpE 7.20)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -31.7 dBFS). Holds Start through f20 (startHoldF0_16_maxUpS=2.61, f20 up_S=2.56), breaks at f24 (up_S=4.93), passes near end.png around f36-f40 (up_E 5.53->4.50), then overshoots into a deep waist bow across f52-f76 (f60 mad=11.62, up_E=9.05) before rising back up f80-f93 (tailF72_end_maxUpE=9.01, f93 up_E=7.34). maxLowerVsStart=2.43, maxPedS=2.08, maxBgS=2.96.",
+    "Y": "Non-silent audio (max -30.2 dBFS). Over-holds Start through f32 (up_S 2.11-2.37), breaks 16f late at f36 (up_S=3.88), misses f52-f53 settle (f52 up_E=7.66), reaches near end.png by f64-f88 (up_E 3.17-4.50) without overshoot, then rises out of end.png at f92-f93 (f92 up_E=6.53, f93 up_E=7.20, tailF72_end_maxUpE=7.20). maxLowerVsStart=2.34, maxPedS=2.07, maxBgS=2.93."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_BessHoudini_DeathSettle remains authority. Both X and Y fail silent audio (-31.7 / -30.2 dBFS) and fail f52-f95 settle-and-hold; X overshoots into a deep waist bow and rises in tail, while primary noted Y f36-f88 non-overshooting bow cue and adversarial rejected cues due to 16f late start, missed f52 settle, and f92-f93 break."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/A/ref.mp4",
+      "sha256": "6cb4fbeba4e92dcf5e959cb45c34a4e6d3f373442d37520bd475c6290a5c50fd"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/ref.mp4",
+      "sha256": "16e0bbe8c1d507f05ceb16df6562c68d1310960c6b659af858510d373cb108e2"
+    }
+  ],
+  "packet": {
+    "packetId": "d4f926e9202f28d1ef43c081f22a39a4ac7f0ba3e73cf1ccca584a3ec2bc71e1",
+    "clipId": "BessHoudini-DeathSettle",
+    "variantMapSha256": "96a6e86cbe3d1ccf4fab6e1cbb57956e7814c5b1713c9067c4f98208bca6f702",
+    "payloadSha256": {
+      "brief.md": "2a39365899b5a45dd3aacb406d7686c4b999b373ea730324474eadf4bc7e78b9",
+      "end.png": "49f727b941b533ba1c6dceac96449fe115f944220c4a0194b65ce16e4be570cc",
+      "figure.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "metrics.json": "e15156d4c9e0197a96fb2995132f74e6fe2e4e3a9645922a8f9aa571a998236d",
+      "profile.png": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+      "X-dense.jpg": "f094107c24644943e02a68f9d13e6e6280004f7aee1648d339d58885de6d7212",
+      "X-frames.jpg": "efecce341051df38b8958eaf4c0699c3920a4577de8e65010a28e4a7054cdc4a",
+      "X.mp4": "e5f5a7dbbe66745831b14041413b039f9c8de71f4ddadcb0561b7358f31b01c2",
+      "Y-dense.jpg": "6d705b587f8defddff2dfcd3e4af4f617ddf581188b359c94ed3ae1ca60c50f0",
+      "Y-frames.jpg": "8a081acb2f0e00172c86cc1595e55dabfddd22ae8c3d6e0e3e71f98830d6fc7f",
+      "Y.mp4": "e4d24c2b4c9dc478ae72621a822ab6d073642fc14d62f6217028d222d074d8d0"
+    }
+  }
+}

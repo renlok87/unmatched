@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BessHoudini-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "8b8b3c5cc09fee88961708a33eced4c47289870de9deba0d01ff0407d14e5496",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-23.9 dBFS) and Y (-0.1 dBFS) fail silent audio (<= -60 dBFS); X spawns added impact-line VFX at f36 and breaks early at f24 with ped_S=3.11; Y has maxPedestalVsStart=4.43, hand artifact at f30, and delayed deep waist-bow f52-f64 (tailF72_end_maxUpE=7.60)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-23.9 / -0.1 dBFS > -60 dBFS); X breaks early at f24 with maxPedestalVsStart 3.11 and spawns floating impact-line geometry at f36; Y spawns debris at f30 and folds into an oversized waist bow lingering f44-f68 (mad 13.19, maxPedestalVsStart 4.43, tailF72_end_maxUpE 7.60)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -23.9 dBFS). Holds f0-f20 (up_S 2.04-2.23), breaks early at f24 (up_S=8.29 vs f26 hold), peaks at f32 (mad=11.19, maxPedestalVsStart=3.11), and spawns 4 hallucinated floating comic impact-spike lines around head/shoulders at f36, lingering slightly across f44-f52 (up_S 3.49->3.86), tailF72_end_maxUpE=3.24, maxLowerVsStart=2.92, maxBgS=3.00.",
+    "Y": "Non-silent audio (max -0.1 dBFS). Holds f0-f24 (up_S 2.13-2.29), raises left hand at f28-f30 with floating particle debris and pedestal jump (f28 ped_S=3.76), then folds deeply forward across f44-f68 (f64 mad=13.19, maxLowerVsStart=3.71, f76 maxPedestalVsStart=4.43) and misses tail recovery (tailF72_end_maxUpE=7.60, maxBgS=3.05)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_BessHoudini_HitReact remains authority. Both X and Y fail silent audio (-23.9 / -0.1 dBFS); X breaks early at f24 with ped_S=3.11 and spawns floating comic impact spikes at f36; Y spawns particle debris at f30 and enters a delayed deep waist bow across f44-f68 (ped_S=4.43, tailF72_end_maxUpE=7.60)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/HitReact/A/ref.mp4",
+      "sha256": "2bb7178351010e8b308dae5cabc0f6e12ee96c064ca455b2c5c6916ed8875115"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/HitReact/B/ref.mp4",
+      "sha256": "6660ec1bb65ecc96449de69fb35bcc2d1501c2430a81b2a5745ee9d7991a5d4a"
+    }
+  ],
+  "packet": {
+    "packetId": "8b8b3c5cc09fee88961708a33eced4c47289870de9deba0d01ff0407d14e5496",
+    "clipId": "BessHoudini-HitReact",
+    "variantMapSha256": "13faa1e18fa66eb32253a6ad6c083a0ba2247c092f575dcec1182b0ef19f2e94",
+    "payloadSha256": {
+      "brief.md": "258fa1b0a7f7f21d49b62142f734992b65dc021bfded7644d3d0dbb75f6ff794",
+      "end.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "figure.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "metrics.json": "e46c2b1628c8079166105c9aad4bf6614d851be27c16e65850c6334056567752",
+      "native-f2.png": "26f1c39b06af0926960f253c0eda8175c4ea65d8ba734b3ba647b78a17d44df8",
+      "profile.png": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+      "X-dense.jpg": "df30847292eb7a75ce54bae9b91a41c269671c04584fe83b66c3b32006b7c22a",
+      "X-frames.jpg": "09bddd657282ac1db1b9a063282897337b2ec6ca6af2a7a394643eebcbe107df",
+      "X.mp4": "c270b364e245134f849c44c883cc71e46cc07743ad1e2bb03da83fd26a3a4e98",
+      "Y-dense.jpg": "d44a373de41b2f9faf03b495523d27f686808b1dcb906b3952031c651f0e25cd",
+      "Y-frames.jpg": "f46a8af12ac0ca3bd8212e991883f6a8e95994a6c9907a0276cb34961b3de263",
+      "Y.mp4": "e135230a8e7157be7d089806f68aebf20420bd4f9d317023207ddfe2f2be9931"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BessHoudini-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "ebe82f6056712303779ca478289358040793adee1f9bc2c97b069090f17b93ef",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.6 dBFS) and Y (-24.7 dBFS) fail silent audio (<= -60 dBFS); X also has a pedestal spike during strike (maxPedestalVsStart 3.58) and peaks 4f early at f30, while Y slides feet and swaps the keyring to the wrong hand."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-29.6 / -24.7 dBFS > -60 dBFS); X spikes maxPedestalVsStart 3.58 during an early f30 left-hand snap; Y breaks early at f20, teleports the keyring to the left hand, and lunges sideways to f64 (mad 16.34, maxLowerVsStart 8.01, tailF72_end_maxUpE 11.39)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -29.6 dBFS). Holds f0-f24 cleanly (up_S 2.03-2.18), snaps into an early f28-f32 strike peaking at f30 (mad=7.10 vs f34-f35 target) with a pedestal/camera jump (maxPedestalVsStart=3.58, ped_S 2.89-2.92) and raised left hand unlike native-f7.png, recovers by f36-f48 (up_E 2.91->2.44), tailF72_end_maxUpE=3.21, maxLowerVsStart=2.67, maxBgS=3.01.",
+    "Y": "Non-silent audio (max -24.7 dBFS). Breaks Start early at f20 (up_S=7.28 vs f26 hold), teleports the keyring prop from right hand to left hand across f30-f62, and performs an oversized sideways-yawed lunge peaking late at f64 (mad=16.34, maxLowerVsStart=8.01, maxPedestalVsStart=2.79), failing f45-f46 return and tail hold (tailF72_end_maxUpE=11.39, f93 up_E=3.68, maxBgS=3.03)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_BessHoudini_LungeAttack remains authority. Both X and Y fail silent audio (-29.6 / -24.7 dBFS); Y teleports the keyring to the wrong hand and peaks late at f64; primary noted X f24-f48 compact strike cue while adversarial rejected cues due to maxPedestalVsStart=3.58 jump and raised left-hand mismatch vs native-f7.png."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/A/ref.mp4",
+      "sha256": "ef8cd19b21b9592e0e8ce109e140f9440e7d34bded17a73ad3bc9bf94e3e2884"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/B/ref.mp4",
+      "sha256": "aafd98ef300bea6a5f7cbb2532020bd1b4f5e86dea2031db2a74cbfa56e600a5"
+    }
+  ],
+  "packet": {
+    "packetId": "ebe82f6056712303779ca478289358040793adee1f9bc2c97b069090f17b93ef",
+    "clipId": "BessHoudini-LungeAttack",
+    "variantMapSha256": "00c243af854bea88ba913b27b322eaabdff530332c27e22561b98a19ab24bf97",
+    "payloadSha256": {
+      "brief.md": "4e9586e190d2516055a125f78e6037716684e7ac9a4157486c368e818173b30f",
+      "end.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "figure.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "metrics.json": "309361d01ca67bfbbbbd3b57dbb0bd87e6715c51aff2332d42d8319a5853749f",
+      "native-f7.png": "a2e342637b7ca04b2230607f6fe2d81177be06fd833bca0e07b9017f14c35d9b",
+      "profile.png": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+      "X-dense.jpg": "3df6d5938076afeb53b9b01c4818a14f008d29fea9b0387b53d018f7d46efe59",
+      "X-frames.jpg": "ee8ce7879a9981bbec5b7ea1dce2bdf2bb2a58fc744e17e205fe33bc9bc67798",
+      "X.mp4": "3b220005dbed210d083b5ff9772e5a35e839157f240c9f5b53aed981290cca03",
+      "Y-dense.jpg": "d44a01b6ce67c78a8960dedde4ac46a0f816fbaa31bbefed915d04f5a4983205",
+      "Y-frames.jpg": "c8727aaefcd8cd53a10351ab1468c31745aed0b555b64da2bad6f5cacb2a9fbb",
+      "Y.mp4": "25743de985e1c69b65c865146c3bd67fa21dec248d73ee95008e2067f673319a"
+    }
+  }
+}

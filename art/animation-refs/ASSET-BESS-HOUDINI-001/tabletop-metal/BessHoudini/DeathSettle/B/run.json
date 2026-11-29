@@ -2,20 +2,151 @@
   "id": "BessHoudini-DeathSettle-B",
   "clip": "BessHoudini-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.png",
     "sha256": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
-    "profileCheck": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-death-f21.png",
+    "endSHA256": "49f727b941b533ba1c6dceac96449fe115f944220c4a0194b65ce16e4be570cc",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "bess-houdini-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/side.png",
+    "profileCheckSHA256": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.json",
+      "sha256": "c374d570d8ab295a585e6f182c8e03c25a278b653b558ba2dd589aa9b5f99f41"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Связка ключей остаётся в правой руке. Оседает набок в пределах подставки, связка у бедра. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f0e4ad77-8507-4c6e-b253-4592f14cfecf",
+  "runtimeBaseline": {
+    "fighterKey": "BessHoudini",
+    "assetId": "ASSET-BESS-HOUDINI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_DeathSettle.AM_BessHoudini_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_DeathSettle.uasset",
+      "sha256": "a3eeecddc56ce55ca670a7aea8ff8760b723fe1960e4e979d90a6af236953307"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261129-combat-motion-source/AM_BessHoudini_DeathSettle.fbx",
+      "sha256": "2c8ec88ee74f6654b31e015a68ff05068aa846ecbeb601a4b98afe7ec2e73f3b"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/ref.mp4",
+    "sha256": "16e0bbe8c1d507f05ceb16df6562c68d1310960c6b659af858510d373cb108e2"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/run.json",
+    "sha256": "d95463556d16e5f5c52417cfc0b10779accdea62c3113442a47ae6dc74e90063"
+  },
+  "submittedAt": "2026-11-29T18:03:12.654Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "c69e9a1d",
+  "mediaUrl": "https://flow.google.com/project/f0e4ad77-8507-4c6e-b253-4592f14cfecf/edit/e5b4cced-7191-4391-972b-d2e6fb8484cb",
+  "downloadRequestedAt": "2026-11-29T18:04:49.982Z",
+  "downloadedAt": "2026-11-29T18:04:48.759875+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/ref.mp4",
+    "sha256": "16e0bbe8c1d507f05ceb16df6562c68d1310960c6b659af858510d373cb108e2",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "319693"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_dropping_shoulders_c69e9a1d.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.7,
+      "max_volume": -30.2
+    }
+  },
+  "verifiedAt": "2026-11-29T18:05:51.505Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "d4f926e9202f28d1ef43c081f22a39a4ac7f0ba3e73cf1ccca584a3ec2bc71e1",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Связка ключей остаётся в правой руке. Оседает набок в пределах подставки, связка у бедра. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/f0e4ad77-8507-4c6e-b253-4592f14cfecf"
 }
