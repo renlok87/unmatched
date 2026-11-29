@@ -2,20 +2,143 @@
   "id": "SherlockHolmes-HitReact-B",
   "clip": "SherlockHolmes-HitReact",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
     "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
-    "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png"
+    "endPath": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+    "endSHA256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
+    "profileCheckSHA256": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.json",
+      "sha256": "b3684b46a243b79920a06530328f7d3bba46d471270ce4ec1c859d44bc6199ca"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Лупа остаётся в правой руке, пальто сохраняет силуэт. Keep the original magnifying glass and lens in his own right hand, and the original pipe fixed at his mouth. Preserve his hat and cape. The left hand is empty and leads the indicated reach or gesture. No smoke. Отводит грудь и прикрывает лупу свободным предплечьем. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Create a silent four-second 16:9 motion reference of this exact original silver detective tabletop miniature, from the supplied identical Start and End images. Preserve the exact locked camera, framing, grey studio light and stationary charcoal pedestal and rim. Both boots stay rooted to their original marks. Keep the original cap, face, cape, long coat, and sculpted metal shapes. The one original round magnifier remains in the same right-hand grip on the viewer's left, and the pipe stays attached to the mouth. The left hand remains empty. Make one very small upper-body reaction in place, with no leap, twist of the whole figure, new objects, visible cause, smoke, effects, cuts, talking or audio. Hold exact Start through 0.57 seconds, give one compact apex around 1.12 seconds and recover directly to exact Start by 2.50 seconds. Hold that exact stock pose through 4.00 seconds without a second jolt or a raised forearm crossing the face. Draw the upper chest back very slightly; let the empty left forearm follow close to the side, as if quietly guarding the lens. Keep that forearm lower than the rim of the lens, with visible space between the two. Recover the chest and free arm in one motion while the magnifier stays firmly in the right hand.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/44d91f30-0fa0-48ae-a0d7-49ad65b1b0c1",
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "e10997d31b61ca1c0976b9c568622c47a6d31c9770fb786c5fd727eaf85a1469",
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-hitreact.json",
+    "proofSHA256": "bd08840984f83f416d91145f6a18d12b710b6424f8b6aa3b956ff7543c5fd862",
+    "frame": 2,
+    "fps": 24,
+    "use": "Exact native f2 is the shared amplitude comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "originatingDirection": "Отводит грудь и прикрывает лупу свободным предплечьем",
+  "motion": "Chest-led brief withdrawal with a low free-left-forearm response.",
+  "nativeCommonApexFrame": 2,
+  "historicalDesignReceipt": {
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/run.json",
+    "sha256": "746a5a97cfa3e279affd2b1f3dcc551700679ce4d5cdc2943c54192e266d31aa"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/ref.mp4",
+    "sha256": "1513d3498eb4316b8549ff60d7a464c8c149143db31829bff81f2e9170f31ab9"
+  },
+  "submissionConfirmedAt": "2026-11-29T09:52:27.400Z",
+  "downloadedFileSuffix": "b08e5a67",
+  "mediaUrl": "https://flow.google.com/project/44d91f30-0fa0-48ae-a0d7-49ad65b1b0c1/edit/a6672026-941f-4c36-b380-9a99f49c9236",
+  "downloadRequestedAt": "2026-11-29T09:53:25.233Z",
+  "downloadedAt": "2026-11-29T09:53:25.403162+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/ref.mp4",
+    "sha256": "1513d3498eb4316b8549ff60d7a464c8c149143db31829bff81f2e9170f31ab9",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "345941"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 27,
+        "seconds": 1.125
+      },
+      {
+        "frame": 45,
+        "seconds": 1.875
+      },
+      {
+        "frame": 60,
+        "seconds": 2.5
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Detective_miniature_reacting_on_…_b08e5a67.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.5,
+      "max_volume": -33.8
+    }
+  },
+  "verifiedAt": "2026-11-29T09:53:41.478Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "ce4ebcbcb6ec8f70df95a232f9a073d26f37822f4904c394e74ec19daf524a7c",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Лупа остаётся в правой руке, пальто сохраняет силуэт. Keep the original magnifying glass and lens in his own right hand, and the original pipe fixed at his mouth. Preserve his hat and cape. The left hand is empty and leads the indicated reach or gesture. No smoke. Отводит грудь и прикрывает лупу свободным предплечьем. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/44d91f30-0fa0-48ae-a0d7-49ad65b1b0c1"
 }

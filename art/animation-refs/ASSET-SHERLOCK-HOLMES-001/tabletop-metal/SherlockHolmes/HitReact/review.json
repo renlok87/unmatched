@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SherlockHolmes-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and the exact installed recoil apex f2, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "e10997d31b61ca1c0976b9c568622c47a6d31c9770fb786c5fd727eaf85a1469",
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-hitreact.json",
+    "proofSHA256": "bd08840984f83f416d91145f6a18d12b710b6424f8b6aa3b956ff7543c5fd862",
+    "frame": 2,
+    "fps": 24,
+    "use": "Exact native f2 is the shared amplitude comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "ce4ebcbcb6ec8f70df95a232f9a073d26f37822f4904c394e74ec19daf524a7c",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-figure yaw begins before the initial hold ends. Boot contacts change and a second magnifier and extra arm appear. The figure still turns near the neutral deadline.",
+    "Y": "One magnifier and mouth pipe remain readable. The free arm and sleeve rise through the neutral deadline, with displacement in both boot patches. There is a short audio transient late in the clip. Both clips are closest to stock at f88, then drift again."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X begins yaw at f1–3. Nearer sole is −9x/−3y by f8, farther +2/+2. A second magnifier appears at f19 and a second pipe projection appears about f48–74. Y changes at f25–27, raises the free arm from f30–40 and remains extended through f60–66. At f60 the boot patches move (+6,+1)/(−5,−2) against about 1 px rim drift. Y audio peaks −33.8 dBFS with events about 3.29 and 3.57 s. Neither has a transferable f2 pose."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X is visibly rotating by f8 and shows the duplicated prop from f22. Y holds through f22; f24 is almost stock, then the free left hand has moved +4,−3 px by f26. The high free arm persists f38–65. At f60 the boots move (+6,+1)/(−4,−2) against up to 2 px of rim drift. Both failed the f60 reset and final hold even ignoring AAC."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": [
+          24,
+          25
+        ],
+        "seconds": [
+          1,
+          1.042
+        ],
+        "motion": "Initial reaction timing only, before the free forearm dominates. Use exact native f2 for head and magnifier trajectory and keep the supports locked.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "No reviewed geometry or contact sequence qualifies for transfer. There is no corroborated smoke or other visual effect."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/A/ref.mp4",
+      "sha256": "1a1c08154b6e6be76d72c1d5ceed221138fc175e55cbd2597f31f1802d235a4c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/ref.mp4",
+      "sha256": "1513d3498eb4316b8549ff60d7a464c8c149143db31829bff81f2e9170f31ab9"
+    }
+  ],
+  "packet": {
+    "packetId": "ce4ebcbcb6ec8f70df95a232f9a073d26f37822f4904c394e74ec19daf524a7c",
+    "clipId": "SherlockHolmes-HitReact",
+    "variantMapSha256": "e733c135164a51d7c7acd67e18b5f2274683f753f6ee9f87ad0acd5156cbe5dc",
+    "payloadSha256": {
+      "brief.md": "46414f8b77725bdd8968bbfc43421086c32f199720425cd77d87e729dc7c22eb",
+      "figure.png": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+      "peak.png": "e10997d31b61ca1c0976b9c568622c47a6d31c9770fb786c5fd727eaf85a1469",
+      "profile.png": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+      "X-frames.jpg": "e71c9150ad5e9c5e430aaafd186c0ecdafb070031c69042e37b99b8bc8774cdd",
+      "X.mp4": "dc9ff4225b9a3436ee0124095cc7fbbe80c7d298121687c686742fdc625db186",
+      "Y-frames.jpg": "7be9b672477e2bbe0e246ff126e160fff30b8c1555db54c2c576fb5dc9c411fb",
+      "Y.mp4": "715f237893d4a41df36f5c8d231c891902e4ee42ce1deb878716c90e4dd504b3"
+    }
+  }
+}
