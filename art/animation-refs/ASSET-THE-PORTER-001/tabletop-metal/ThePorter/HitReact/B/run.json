@@ -2,20 +2,150 @@
   "id": "ThePorter-HitReact-B",
   "clip": "ThePorter-HitReact",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
     "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
-    "profileCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png"
+    "endPath": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+    "endSHA256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png",
+    "profileCheckSHA256": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.json",
+      "sha256": "f42d9dba57fb57c960627197217707f9e282392f5da14410597f01bfb824a474"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "startFrame": {
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+      "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+    },
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+      "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+    },
+    "flowAssetProject": "https://flow.google.com/project/615007cc-1ac2-4551-b801-70fd36b8f96f"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткая дубина в правой руке, груз на спине. Keep the one stout club in his own right hand, at its original angle while at rest. It is partly foreshortened in the first frame and becomes visible only as that same wrist or arm moves. Keep one wicker load strapped to his upper back. It moves with the torso as a single unit. Поворачивает корпус под ударом, груз сохраняет крепление. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.55 seconds. Make one small upper-body recoil with its only accent near 1.18 seconds. Recover smoothly back to the exact input pose by 2.55 seconds and hold through 4.00 seconds. No second recoil. Make a brief compact upper-chest turn as a single recoil, with the basket following immediately and the head trailing slightly. Let the right forearm keep the low club aligned and the left hand stay relaxed through the single recovery.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/0c874b4c-bec7-47a6-8751-ab260a9bf8e5",
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "eeb1f03c8b2cfc22c2666d17f6c0fcbd31b5b92c78616ff49efbda2a0be6d5c8",
+    "frame": 2,
+    "fps": 24,
+    "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+    "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+    "use": "Use f2 as a supplemental amplitude check only. Start and End use stock neutral."
+  },
+  "originatingDirection": "Поворачивает корпус под ударом, груз сохраняет крепление",
+  "motion": "Chest-led brief turn carrying the strapped load; arms follow and reset.",
+  "historicalDesignReceipt": {
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/run.json",
+    "sha256": "b02b05d287ba1890151fe2e4b096f7181a164bfbad889f72263578c2b8653bb7"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/ref.mp4",
+    "sha256": "74d3d5510103a8298d21ef0b01a8bfba19118c41e89cbf1210889df04a997276"
+  },
+  "submissionConfirmedAt": "2026-11-29T09:39:07.796Z",
+  "downloadedFileSuffix": "215697c2",
+  "mediaUrl": "https://flow.google.com/project/0c874b4c-bec7-47a6-8751-ab260a9bf8e5/edit/0ffe01c5-fe90-4906-8e4f-de55e0a44564",
+  "downloadRequestedAt": "2026-11-29T09:40:00.639Z",
+  "downloadedAt": "2026-11-29T09:40:01.624267+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/ref.mp4",
+    "sha256": "74d3d5510103a8298d21ef0b01a8bfba19118c41e89cbf1210889df04a997276",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "472433"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 65,
+        "seconds": 2.708
+      },
+      {
+        "frame": 86,
+        "seconds": 3.583
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Silver_porter_upper-body_recoil_…_215697c2.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -63.3,
+      "max_volume": -47.7
+    }
+  },
+  "verifiedAt": "2026-11-29T09:40:23.939Z",
+  "review": {
+    "status": "retake",
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "7f3f214e34cae743675187895e37bf0cf3a635aa026eb09675663aa348c1fa8e",
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткая дубина в правой руке, груз на спине. Keep the one stout club in his own right hand, at its original angle while at rest. It is partly foreshortened in the first frame and becomes visible only as that same wrist or arm moves. Keep one wicker load strapped to his upper back. It moves with the torso as a single unit. Поворачивает корпус под ударом, груз сохраняет крепление. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/0c874b4c-bec7-47a6-8751-ab260a9bf8e5"
 }

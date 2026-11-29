@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ThePorter-HitReact",
+  "packetId": "7f3f214e34cae743675187895e37bf0cf3a635aa026eb09675663aa348c1fa8e",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact installed f2 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "eeb1f03c8b2cfc22c2666d17f6c0fcbd31b5b92c78616ff49efbda2a0be6d5c8",
+    "frame": 2,
+    "fps": 24,
+    "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+    "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+    "use": "Use f2 as a supplemental amplitude check only. Start and End use stock neutral."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sharedObservation": {
+    "X": "Free arm crosses the chest for the first accent, then there is a larger second bow and yaw of chest and basket, with raised club. The near boot shifts and the figure is still turned at f61.",
+    "Y": "The club rises by the ear, holds there during the expected reset, and does not match the low-club f2 recoil."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X begins f17–19; free forearm crosses f24–38 and the much larger turn begins f39–48. Near boot about (+8,+1) px f55/f61 and local rim 0–2 px. Y starts lifting f10–13 and high club holds f29–62. Y AAC peaks −37.9 dBFS, with brief pulses near 1.279 and 3.142 s."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X first mass accent f29–35 and second yaw f42–65, near boot (+7,+1) px f48. Y club upright until f61 and near-neutral only late, with soles and rim within about two pixels. Neither timing nor prop silhouette matches f2."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          17,
+          18
+        ],
+        "seconds": [
+          0.708,
+          0.75
+        ],
+        "motion": "Qualitative timing/ease of early upper-body recoil before the free hand crosses. Use f2 and stock club for all geometry."
+      }
+    ],
+    "rigNotes": "Keep planted boots, attached wicker load and the original low grip. No full motion source passed."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/A/ref.mp4",
+      "sha256": "24627b293d476253fd32aba13c1d01fc48aec269b2fd2a37ca2eca042bf5043a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/ref.mp4",
+      "sha256": "74d3d5510103a8298d21ef0b01a8bfba19118c41e89cbf1210889df04a997276"
+    }
+  ],
+  "packet": {
+    "packetId": "7f3f214e34cae743675187895e37bf0cf3a635aa026eb09675663aa348c1fa8e",
+    "clipId": "ThePorter-HitReact",
+    "variantMapSha256": "c352ec5c3a0513063e533edac635824eedbd9ba09b765f0e6422ad984b95af59",
+    "payloadSha256": {
+      "brief.md": "dfda6b85f8dd15f14bc2baa984c4e88cf8fea24c3b61175a9b8bafc33682a32e",
+      "figure.png": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+      "peak.png": "eeb1f03c8b2cfc22c2666d17f6c0fcbd31b5b92c78616ff49efbda2a0be6d5c8",
+      "profile.png": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+      "X-frames.jpg": "09ddd3091ea1a01ddcffd4d6210f8534d97e1e3b766a1a79e1a6c2cbd2cf7b23",
+      "X.mp4": "5e83a314c86193d95d195e97293b588a5fdfe0c15f6b743609c67f76e3a8d56c",
+      "Y-frames.jpg": "b24558f60be3db6e6dc47c1b8ce8352dd5be28b65d0e072120e673b2b3f575e5",
+      "Y.mp4": "4401d0dea9b74d1d1bbab8e813bfc91da6986597c5e83d00975c38cb4b956161"
+    }
+  }
+}
