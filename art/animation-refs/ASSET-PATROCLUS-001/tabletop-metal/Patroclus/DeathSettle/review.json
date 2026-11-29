@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Patroclus-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed terminal f21, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/patroclus-death-f21.png",
+    "file": "patroclus-death-f21.png",
+    "sha256": "529df7db158a6671d8fb23a8577f1511d69ddcd54f0b4d6ecc0c559436cf4e46",
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-death-settle.json",
+    "proofSHA256": "f72e477d3d0c832509b5ae724020b5134fe10fd4528d17cb74b1e93bea34f7f4",
+    "frame": 21,
+    "fps": 24,
+    "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "9c6dd5d1ecfb766c4507f4423d58286a5eac958bf42098dcc4128b8619c47c53",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-figure turn begins after the opening pause, both boots slip, the short sword angles outward and the shield opens. The final f21 pose is reached only approximately near f88, followed by renewed drift.",
+    "Y": "The sword stays low and the shield attached. An early preparatory yaw misses the required opening, then a late head direction approaches End at f87 and drifts again through f93. There is no stable endpoint."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X yaw f14–67. At f63 boot shifts about (−12,−2)/(0,+5) px and End upper ROI MAE 15.88. Y first moves away from End through f26–30 then settles f58–87, with f63 MAE 11.20. Y f70–84 offers only a modest chin/shoulder direction, with low sword and near-locked boot patches. No prominent AAC or separate effects."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X boots start to slide near f16, right rim shifts up to 4 px, wrong stance at f63. Y left boot drifts +3 px by f12 and the exact End appears only as a near-match at f87, never held. Y f74–85 preserves sword, shield, crest, and planted projection within about 1 px, but residual yaw remains; only head direction can transfer. X has a quiet AAC peak near 2.52 s."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": [
+          74,
+          84
+        ],
+        "seconds": [
+          3.083,
+          3.5
+        ],
+        "motion": "Steer only the downward chin and crest direction while keeping the head motion small. Derive all amplitude, timing, gear positions and terminal hold directly from native f21.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Exclude primary/global yaw, chest yaw, wrist and shield trajectories and the generated endpoint."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/A/ref.mp4",
+      "sha256": "68d8a702ec1d5838e5a001605cb0c8557591ab8dc8c4bf03a844dcf3fe0b6363"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/B/ref.mp4",
+      "sha256": "dbd89a4f36bed0ee35cfafe27635fd31e5852165d7b81c3ee8dda53da2d8fac3"
+    }
+  ],
+  "packet": {
+    "packetId": "9c6dd5d1ecfb766c4507f4423d58286a5eac958bf42098dcc4128b8619c47c53",
+    "clipId": "Patroclus-DeathSettle",
+    "variantMapSha256": "e464a94d05242ffcb06537b77db5ee39c8a0bd5b97571f2e707dcda1ec5b3919",
+    "payloadSha256": {
+      "brief.md": "8d1ed3a64cfb977627953fc384dd35deceb506553e6f503b5d0e865ff97e02b4",
+      "end.png": "529df7db158a6671d8fb23a8577f1511d69ddcd54f0b4d6ecc0c559436cf4e46",
+      "figure.png": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+      "profile.png": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+      "X-frames.jpg": "ea4825f9c783a98d76d1a9911913448b086cac18a929f5783c50b5ed45a6a4e2",
+      "X.mp4": "bdb043e03dbacddd87e109bb670d0d3d6ee3620a5a3ee5c5d4094084ad28a1a7",
+      "Y-frames.jpg": "4469aec4cdc2b556f5c5229863d1056a8e598e89b47206c2835a05501d0cffe0",
+      "Y.mp4": "959f66a61c425be3721a88c4d5f74c2d9f8c288ef46c2c6a347e71afea04206a"
+    }
+  }
+}
