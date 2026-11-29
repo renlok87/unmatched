@@ -56,10 +56,13 @@ def json_digest(data):
 
 
 def packet_manifest_entry(clip_id, mapping, folder):
+    payload = PACKET_PAYLOAD
+    if (folder / "end.png").is_file():
+        payload += ("end.png",)
     entry = {
         "clipId": clip_id,
         "variantMapSha256": json_digest(mapping),
-        "payloadSha256": {name: sha256(folder / name) for name in PACKET_PAYLOAD},
+        "payloadSha256": {name: sha256(folder / name) for name in payload},
     }
     return {"packetId": json_digest(entry), **entry}
 
@@ -133,14 +136,16 @@ def verified_pairs(plan, selected):
 
 def make_packet(figure, clip, runs, destination):
     destination.mkdir()
-    start = runs[0]["input"]
-    shutil.copyfile(checked_file(REPO / start["path"], start["sha256"]), destination / "figure.png")
+    shared_input = runs[0]["input"]
+    shutil.copyfile(checked_file(REPO / shared_input["path"], shared_input["sha256"]), destination / "figure.png")
+    brief = f"# {clip['id']}\n\n{ACTION[clip['type']]}\n\n{BRIEF}"
+    if end_frame := shared_input.get("endFrame"):
+        shutil.copyfile(checked_file(REPO / end_frame["path"], end_frame["sha256"]), destination / "end.png")
+        brief += "\nВ end.png показана общая целевая конечная поза. Сверьте с ней финальные кадры и переходы обоих роликов.\n"
     profile = REPO / figure["input"]["sideCheck"]
     geometry = read_json(profile.with_name("geometry.json"))
     shutil.copyfile(checked_file(profile, geometry["renderedFrames"][profile.name]), destination / "profile.png")
-    (destination / "brief.md").write_text(
-        f"# {clip['id']}\n\n{ACTION[clip['type']]}\n\n{BRIEF}", encoding="utf-8", newline="\n"
-    )
+    (destination / "brief.md").write_text(brief, encoding="utf-8", newline="\n")
     random.SystemRandom().shuffle(runs)
     mapping = {}
     for label, run in zip(("X", "Y"), runs):
