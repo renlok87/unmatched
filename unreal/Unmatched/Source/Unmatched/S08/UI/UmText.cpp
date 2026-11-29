@@ -61,6 +61,17 @@ bool IsPseudo() {
   return State == 1;
 }
 
+FString GlamourName(const FString& Id, bool bRu) {
+  if (!bRu) return Id;
+  static const TMap<FString, FString> NamesRu = {
+      {TEXT("greed"), TEXT("жадность")}, {TEXT("invisibility"), TEXT("невидимость")},
+      {TEXT("jealousy"), TEXT("ревность")}, {TEXT("love"), TEXT("любовь")},
+      {TEXT("rhyme"), TEXT("рифма")}, {TEXT("sleep"), TEXT("сон")},
+  };
+  if (const FString* Name = NamesRu.Find(Id)) return *Name;
+  return Id;
+}
+
 FString Pseudo(const FString& Text) {
   // ВР-VS5-SC26-03 in the engine (ВР-VS7-45): "~" is about as wide as an average letter of Roboto, the brackets add the rest
   const int32 K = FMath::Max(1, FMath::CeilToInt(0.3f * Text.Len()));

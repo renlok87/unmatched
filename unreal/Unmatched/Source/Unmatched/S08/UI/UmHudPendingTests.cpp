@@ -398,6 +398,29 @@ bool FUmPendingModalTest::RunTest(const FString&) {
     TestTrue(TEXT("CHOOSE_ONE: full-width option buttons"), Opt && FMath::IsNearlyEqual(Opt->GetModel().MinWidthSu, static_cast<float>(Plan.BodyView.GetSize().X) - 8.0f));
     TestTrue(TEXT("CHOOSE_ONE: option 4..6 unused, hidden"), P->GetOption(3) && P->GetOption(3)->GetVisibility() == ESlateVisibility::Collapsed);
   }
+  // Recovering a Glamour localizes its label and keeps the command's original option index.
+  FS08Snapshot GlamourSnapshot;
+  TSharedPtr<FJsonObject> GlamourMetadata;
+  const FString GlamourJson = TEXT("{\"pendingEffects\":[{\"id\":\"moon-79\",\"playerId\":\"p1\","
+      "\"type\":\"CHOOSE_ONE\",\"glamourChoices\":[\"sleep\",\"greed\"],"
+      "\"options\":[{\"index\":0,\"label\":\"sleep\"},{\"index\":1,\"label\":\"greed\"}]}]}");
+  if (!TestTrue(TEXT("Glamour choice JSON"), FJsonSerializer::Deserialize(
+                    TJsonReaderFactory<>::Create(GlamourJson), GlamourMetadata))) return false;
+  GlamourSnapshot.Metadata = MakeShared<FJsonValueObject>(GlamourMetadata);
+  TArray<FS08PendingEffect> GlamourEffects;
+  FS08Contracts::PendingEffects(GlamourSnapshot, GlamourEffects);
+  if (!TestEqual(TEXT("One Glamour choice"), GlamourEffects.Num(), 1)) return false;
+  One.PendingChoice = GlamourEffects[0];
+  One.PendingQueue = GlamourEffects;
+  OneIn.bRu = true;
+  TestTrue(TEXT("Russian Glamour labels"),
+           UmHudPending::Gather(OneIn).Options == TArray<FString>{TEXT("сон"), TEXT("жадность")});
+  OneIn.bRu = false;
+  TestTrue(TEXT("English Glamour labels"),
+           UmHudPending::Gather(OneIn).Options == TArray<FString>{TEXT("sleep"), TEXT("greed")});
+  if (TestEqual(TEXT("Two authoritative choices"), One.PendingChoice.Options.Num(), 2)) {
+    TestEqual(TEXT("Original option index"), One.PendingChoice.Options[1].Index, 1);
+  }
   // ---- the number ▲▼ ----
   FUmNumberModel NM;
   NM.Min = 1;

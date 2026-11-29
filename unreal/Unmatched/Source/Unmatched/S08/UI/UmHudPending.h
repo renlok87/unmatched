@@ -67,6 +67,7 @@ class US08AnimatedIconWidget;
 class FS09CommandUi;
 class FS09PendingPresenter;
 struct FS08PendingEffect;
+struct FS08PendingOption;
 
 enum class EUmPendingView : uint8 { Hidden, Modal, Compact, Collapsed, Toast, Opp, AfterCombat };
 enum class EUmPendingBody : uint8 { Text, Options, Pick, Order, Number };
@@ -195,6 +196,7 @@ inline constexpr float TextSlackSu = 6.0f;
 inline constexpr int32 MaxCards = 4;
 inline constexpr int32 MaxOptions = 6;
 
+UNMATCHED_API FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu);
 UNMATCHED_API const TCHAR* ViewName(EUmPendingView View);
 UNMATCHED_API const TCHAR* BodyName(EUmPendingBody Body);
 /** The toast plate width of a canvas: 560 (L, height >= 1000), 520 (L short), 440 (S). */

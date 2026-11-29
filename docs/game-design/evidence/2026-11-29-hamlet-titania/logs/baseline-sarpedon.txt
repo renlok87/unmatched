@@ -1,0 +1,237 @@
+INITIAL [('f-0-hero', 'Titania', 12), ('f-0-sk0', 'Oberon', 6)]
+FIGURES 1 [('f-0-hero', 'Titania', 12, 2, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+JTBACM seq=1 turn=1 seat=0 Titania: scheme A Momentary Glance
+TITANIA_GLAMOUR 1 ['invisibility']
+ADVERSARIAL damage-target-illegal-target 2 2
+ADVERSARIAL damage-target-wrong-player 2 2
+ADVERSARIAL damage-target-reconnect-pending 2 2
+ADVERSARIAL damage-target-repeat-confirmation 2 3
+JTBACM seq=2 turn=1 seat=0 TARGET_FIGHTER
+FIGURES 3 [('f-0-hero', 'Titania', 10, 2, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+JTBACM seq=3 turn=1 seat=0 begin maneuver
+JTBACM seq=4 turn=1 seat=0 Titania moves to S21
+FIGURES 5 [('f-0-hero', 'Titania', 10, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 6, 6, 3)]
+OPTIONS_PICK 5 1 Не быть
+ADVERSARIAL hamlet-unknown-option 5 5
+ADVERSARIAL hamlet-wrong-player 5 5
+ADVERSARIAL hamlet-repeat-confirmation 5 6
+JTBACM seq=5 turn=2 seat=1 CHOOSE_ONE
+HAMLET_DAMAGE_TARGET 6 Rosencrantz & Guildenstern 6
+JTBACM seq=6 turn=2 seat=1 TARGET_FIGHTER
+FIGURES 7 [('f-0-hero', 'Titania', 10, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 15, 5, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=7 turn=2 seat=1 begin maneuver
+JTBACM seq=8 turn=2 seat=1 Hamlet moves to S35
+FIGURES 9 [('f-0-hero', 'Titania', 10, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 15, 4, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=9 turn=2 seat=1 Hamlet: scheme Method In The Madness
+OPTIONS_PICK 10 0 0
+ADVERSARIAL printed-choice-unknown-option 10 10
+ADVERSARIAL printed-choice-wrong-player 10 10
+ADVERSARIAL printed-choice-repeat-confirmation 10 11
+JTBACM seq=10 turn=2 seat=1 CHOOSE_ONE
+JTBACM seq=11 turn=3 seat=0 Titania: The Moon Looks Down vs Hamlet
+ADVERSARIAL wrong-attack-card 11 11
+JTBACM seq=11 turn=3 seat=0 Titania: The Moon Looks Down vs Hamlet
+DEFENSE WINDOW 12 The Moon Looks Down 3 Hamlet
+JTBACM seq=12 turn=3 seat=1 Hamlet defends with The Rest Is Silence
+NAMED_REVEAL 12 Titania The Moon Looks Down
+FIGURES 14 [('f-0-hero', 'Titania', 10, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 14, 4, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 14 3 2 1 False [('END_TURN', None, 'APPLIED', 'The Rest Is Silence'), ('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'The Moon Looks Down')] [('Titania', 10), ('Oberon', 6), ('Hamlet', 14), ('Rosencrantz & Guildenstern', 4)]
+OPTIONS_PICK 14 0 Быть
+JTBACM seq=14 turn=4 seat=1 CHOOSE_ONE
+JTBACM seq=15 turn=4 seat=1 begin maneuver
+JTBACM seq=16 turn=4 seat=1 Hamlet moves to S31
+FIGURES 17 [('f-0-hero', 'Titania', 10, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 14, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=17 turn=4 seat=1 Hamlet: To Sleep, Perchance To Dream vs Titania
+DEFENSE WINDOW 18 To Sleep, Perchance To Dream 3 Titania
+JTBACM seq=18 turn=4 seat=0 Titania defends with Parting Gift
+FIGURES 20 [('f-0-hero', 'Titania', 9, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 14, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 20 0 Нанести 2 урона каждому
+JTBACM seq=20 turn=4 seat=0 CHOOSE_ONE
+FIGURES 21 [('f-0-hero', 'Titania', 7, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 12, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=21 turn=4 seat=1 MOVE
+FIGURES 22 [('f-0-hero', 'Titania', 7, 3, 1), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 12, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 22 3 2 1 False [('DAMAGE', None, 'CHOICE', 'Parting Gift'), ('DAMAGE', 2, 'APPLIED', 'Parting Gift'), ('MOVE', None, 'CHOICE', 'To Sleep, Perchance To Dream')] [('Titania', 7), ('Oberon', 6), ('Hamlet', 12), ('Rosencrantz & Guildenstern', 4)]
+JTBACM seq=22 turn=5 seat=0 Titania: scheme Gift Of The Fair Folk
+JTBACM seq=22 turn=5 seat=0 Titania: scheme Gift Of The Fair Folk
+OPTIONS_PICK 23 0 one fighter recovers 2 health
+JTBACM seq=23 turn=5 seat=0 CHOOSE_ONE
+OPTIONS_PICK 24 0 draw 2 cards
+JTBACM seq=24 turn=5 seat=0 CHOOSE_ONE
+JTBACM seq=25 turn=5 seat=0 begin maneuver
+JTBACM seq=26 turn=5 seat=0 Titania moves to S21
+FIGURES 27 [('f-0-hero', 'Titania', 7, 3, 2), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 12, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 27 0 Быть
+JTBACM seq=27 turn=6 seat=1 CHOOSE_ONE
+JTBACM seq=28 turn=6 seat=1 Hamlet: Outrageous Fortune vs Titania
+DEFENSE WINDOW 29 Outrageous Fortune 1 Titania
+JTBACM seq=29 turn=6 seat=0 Titania defends with Whisked Away
+JTBACM seq=31 turn=6 seat=0 MOVE
+FIGURES 32 [('f-0-hero', 'Titania', 7, 3, 1), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 12, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 32 0 Сбросить гламур
+JTBACM seq=32 turn=6 seat=0 CHOOSE_ONE
+TITANIA_GLAMOUR 33 [None]
+ADVERSARIAL placement-illegal-target 33 33
+ADVERSARIAL placement-wrong-player 33 33
+ADVERSARIAL placement-repeat-confirmation 33 34
+JTBACM seq=33 turn=6 seat=0 PLACE
+FIGURES 34 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 12, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 34 3 4 0 False [('BOOST', 2, 'APPLIED', 'Outrageous Fortune'), ('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('HAMLET_RECOVER_TOP', None, 'APPLIED', 'Outrageous Fortune')] [('Titania', 7), ('Oberon', 6), ('Hamlet', 12), ('Rosencrantz & Guildenstern', 4)]
+JTBACM seq=34 turn=6 seat=1 Hamlet: scheme The Ghost
+JTBACM seq=34 turn=6 seat=1 Hamlet: scheme The Ghost
+OPTIONS_PICK 35 0 Hamlet recovers 2 health
+JTBACM seq=35 turn=6 seat=1 CHOOSE_ONE
+FIGURES 36 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 3), ('f-1-hero', 'Hamlet', 14, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=36 turn=7 seat=0 begin maneuver
+TITANIA_GLAMOUR 36 ['rhyme']
+JTBACM seq=37 turn=7 seat=0 Oberon moves to S21
+FIGURES 38 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 3, 2), ('f-1-hero', 'Hamlet', 14, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=38 turn=7 seat=0 Oberon: Met By Moonlight vs Hamlet
+DEFENSE WINDOW 39 Met By Moonlight 5 Hamlet
+JTBACM seq=39 turn=7 seat=1 no defense
+FIGURES 40 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 3, 2), ('f-1-hero', 'Hamlet', 9, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=40 turn=7 seat=0 PLACE
+FIGURES 41 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 9, 3, 4), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 41 5 0 5 False [('PLACE', None, 'CHOICE', 'Met By Moonlight')] [('Titania', 7), ('Oberon', 6), ('Hamlet', 9), ('Rosencrantz & Guildenstern', 4)]
+OPTIONS_PICK 41 0 Быть
+JTBACM seq=41 turn=8 seat=1 CHOOSE_ONE
+JTBACM seq=42 turn=8 seat=1 begin maneuver
+JTBACM seq=43 turn=8 seat=1 Hamlet moves to S11
+FIGURES 44 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 9, 3, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=44 turn=8 seat=1 begin maneuver
+JTBACM seq=45 turn=8 seat=1 Hamlet moves to S09
+FIGURES 46 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 9, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=46 turn=8 seat=1 hand limit
+JTBACM seq=47 turn=9 seat=0 Titania: The Moon Looks Down vs Hamlet
+DEFENSE WINDOW 48 The Moon Looks Down 3 Hamlet
+JTBACM seq=48 turn=9 seat=1 Hamlet defends with The Readiness Is All
+FIGURES 50 [('f-0-hero', 'Titania', 7, 0, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 8, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=50 turn=9 seat=1 PLACE
+FIGURES 51 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 8, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 51 0 invisibility
+JTBACM seq=51 turn=9 seat=0 CHOOSE_ONE
+COMBAT 52 3 2 1 False [('PLACE', None, 'CHOICE', 'The Readiness Is All'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'The Moon Looks Down')] [('Titania', 7), ('Oberon', 6), ('Hamlet', 8), ('Rosencrantz & Guildenstern', 4)]
+JTBACM seq=52 turn=9 seat=0 Titania: Queen Of The Fairies vs Hamlet
+DEFENSE WINDOW 53 Queen Of The Fairies 2 Hamlet
+JTBACM seq=53 turn=9 seat=1 no defense
+FIGURES 54 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 6, 1, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 54 2 0 2 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Queen Of The Fairies')] [('Titania', 7), ('Oberon', 6), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 4)]
+OPTIONS_PICK 54 0 Быть
+JTBACM seq=54 turn=10 seat=1 CHOOSE_ONE
+JTBACM seq=55 turn=10 seat=1 Hamlet: Cruel To Be Kind vs Oberon
+DEFENSE WINDOW 56 Cruel To Be Kind 2 Oberon
+JTBACM seq=56 turn=10 seat=0 Oberon defends with Whisked Away
+JTBACM seq=58 turn=10 seat=1 BOOST_CHOICE
+FIGURES 59 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 5, 1, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=59 turn=10 seat=0 MOVE
+FIGURES 60 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 5, 0, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 60 0 Сбросить гламур
+JTBACM seq=60 turn=10 seat=0 CHOOSE_ONE
+JTBACM seq=61 turn=10 seat=0 PLACE
+TITANIA_GLAMOUR 61 [None]
+FIGURES 62 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 5, 1, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 62 5 4 1 False [('BOOST', None, 'CHOICE', 'Cruel To Be Kind'), ('MOVE', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away'), ('TITANIA_GLAMOUR', None, 'CHOICE', 'Whisked Away')] [('Titania', 7), ('Oberon', 5), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 4)]
+JTBACM seq=62 turn=10 seat=1 Hamlet: To Sleep, Perchance To Dream vs Oberon
+JTBACM seq=62 turn=10 seat=1 Hamlet: To Sleep, Perchance To Dream vs Oberon
+DEFENSE WINDOW 63 To Sleep, Perchance To Dream 3 Oberon
+JTBACM seq=63 turn=10 seat=0 no defense
+FIGURES 64 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 2, 1, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=64 turn=10 seat=1 MOVE
+FIGURES 65 [('f-0-hero', 'Titania', 7, 2, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+COMBAT 65 3 0 3 False [('MOVE', None, 'CHOICE', 'To Sleep, Perchance To Dream')] [('Titania', 7), ('Oberon', 2), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 4)]
+JTBACM seq=65 turn=11 seat=0 Oberon: scheme What Fools These Mortals Be
+TITANIA_GLAMOUR 65 ['jealousy']
+JTBACM seq=66 turn=11 seat=0 REVEALED_CARD_CHOICE
+JTBACM seq=67 turn=11 seat=0 begin maneuver
+JTBACM seq=68 turn=11 seat=0 Titania moves to S05
+FIGURES 69 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 6, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+OPTIONS_PICK 69 0 Быть
+JTBACM seq=69 turn=12 seat=1 CHOOSE_ONE
+JTBACM seq=70 turn=12 seat=1 Hamlet: scheme The Ghost
+OPTIONS_PICK 71 0 Hamlet recovers 2 health
+JTBACM seq=71 turn=12 seat=1 CHOOSE_ONE
+FIGURES 72 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 1, 1), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=72 turn=12 seat=1 begin maneuver
+JTBACM seq=73 turn=12 seat=1 Hamlet moves to S03
+FIGURES 74 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 2, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 4, 6, 3)]
+JTBACM seq=74 turn=13 seat=0 Titania: As Wise As Beautiful vs Rosencrantz & Guildenstern
+DEFENSE WINDOW 75 As Wise As Beautiful 2 Rosencrantz & Guildenstern
+JTBACM seq=75 turn=13 seat=1 no defense
+FIGURES 76 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 2, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 2, 6, 3)]
+OPTIONS_PICK 76 0 Сбросить гламур
+JTBACM seq=76 turn=13 seat=0 CHOOSE_ONE
+COMBAT 77 2 0 2 False [('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Titania', 7), ('Oberon', 2), ('Hamlet', 8), ('Rosencrantz & Guildenstern', 2)]
+JTBACM seq=77 turn=13 seat=0 Titania: Fairy Song vs Rosencrantz & Guildenstern
+TITANIA_GLAMOUR 77 [None]
+DEFENSE WINDOW 78 Fairy Song 3 Rosencrantz & Guildenstern
+JTBACM seq=78 turn=13 seat=1 no defense
+FIGURES 79 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 2, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+COMBAT 79 3 0 3 False [('TITANIA_GLAMOUR', None, 'NO_TARGETS', 'Fairy Song')] [('Titania', 7), ('Oberon', 2), ('Hamlet', 8), ('Rosencrantz & Guildenstern', 0)]
+OPTIONS_PICK 79 0 Быть
+JTBACM seq=79 turn=14 seat=1 CHOOSE_ONE
+JTBACM seq=80 turn=14 seat=1 begin maneuver
+JTBACM seq=81 turn=14 seat=1 Hamlet moves to S04
+FIGURES 82 [('f-0-hero', 'Titania', 7, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+JTBACM seq=82 turn=14 seat=1 Hamlet: Blood Will Have Blood vs Titania
+DEFENSE WINDOW 83 Blood Will Have Blood 2 Titania
+JTBACM seq=83 turn=14 seat=0 no defense
+NAMED_REVEAL 83 Hamlet Blood Will Have Blood
+FIGURES 84 [('f-0-hero', 'Titania', 5, 4, 0), ('f-0-sk0', 'Oberon', 2, 0, 0), ('f-1-hero', 'Hamlet', 8, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+COMBAT 84 2 0 2 False [] [('Titania', 5), ('Oberon', 2), ('Hamlet', 8), ('Rosencrantz & Guildenstern', 0)]
+JTBACM seq=84 turn=15 seat=0 begin maneuver
+TITANIA_GLAMOUR 84 ['sleep']
+JTBACM seq=85 turn=15 seat=0 Oberon moves to S03
+FIGURES 86 [('f-0-hero', 'Titania', 5, 4, 0), ('f-0-sk0', 'Oberon', 2, 2, 0), ('f-1-hero', 'Hamlet', 8, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+JTBACM seq=86 turn=15 seat=0 Oberon: Parting Gift vs Hamlet
+DEFENSE WINDOW 87 Parting Gift 2 Hamlet
+JTBACM seq=87 turn=15 seat=1 Hamlet defends with Nothing Either Good Or Bad
+OPTIONS_PICK 89 0 Нанести 2 урона каждому
+JTBACM seq=89 turn=15 seat=0 CHOOSE_ONE
+FIGURES 90 [('f-0-hero', 'Titania', 5, 4, 0), ('f-0-sk0', 'Oberon', 2, 2, 0), ('f-1-hero', 'Hamlet', 6, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+COMBAT 90 2 2 0 False [('DAMAGE', 2, 'APPLIED', 'Nothing Either Good Or Bad'), ('DAMAGE', None, 'CHOICE', 'Parting Gift'), ('DAMAGE', 2, 'APPLIED', 'Parting Gift')] [('Titania', 5), ('Oberon', 2), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 0)]
+OPTIONS_PICK 90 0 Быть
+JTBACM seq=90 turn=16 seat=1 CHOOSE_ONE
+JTBACM seq=91 turn=16 seat=1 Hamlet: To Sleep, Perchance To Dream vs Titania
+DEFENSE WINDOW 92 To Sleep, Perchance To Dream 3 Titania
+JTBACM seq=92 turn=16 seat=0 no defense
+FIGURES 93 [('f-0-hero', 'Titania', 2, 4, 0), ('f-0-sk0', 'Oberon', 2, 2, 0), ('f-1-hero', 'Hamlet', 6, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+JTBACM seq=93 turn=16 seat=1 MOVE
+FIGURES 94 [('f-0-hero', 'Titania', 2, 4, 1), ('f-0-sk0', 'Oberon', 2, 2, 0), ('f-1-hero', 'Hamlet', 6, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+COMBAT 94 3 0 3 False [('MOVE', None, 'CHOICE', 'To Sleep, Perchance To Dream')] [('Titania', 2), ('Oberon', 2), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 0)]
+JTBACM seq=94 turn=16 seat=1 Hamlet: Uncertain Doom vs Oberon
+JTBACM seq=94 turn=16 seat=1 Hamlet: Uncertain Doom vs Oberon
+DEFENSE WINDOW 95 Uncertain Doom 2 Oberon
+JTBACM seq=95 turn=16 seat=0 no defense
+FIGURES 96 [('f-0-hero', 'Titania', 2, 4, 1), ('f-0-sk0', 'Oberon', 0, 2, 0), ('f-1-hero', 'Hamlet', 6, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+COMBAT 96 2 0 2 False [] [('Titania', 2), ('Oberon', 0), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 0)]
+JTBACM seq=96 turn=17 seat=0 begin maneuver
+JTBACM seq=97 turn=17 seat=0 Titania moves to S05
+FIGURES 98 [('f-0-hero', 'Titania', 2, 4, 0), ('f-0-sk0', 'Oberon', 0, 2, 0), ('f-1-hero', 'Hamlet', 6, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+JTBACM seq=98 turn=17 seat=0 begin maneuver
+JTBACM seq=99 turn=17 seat=0 draw without moving
+OPTIONS_PICK 100 0 Быть
+JTBACM seq=100 turn=18 seat=1 CHOOSE_ONE
+JTBACM seq=101 turn=18 seat=1 begin maneuver
+JTBACM seq=102 turn=18 seat=1 draw without moving
+JTBACM seq=103 turn=18 seat=1 Hamlet: Blood Will Have Blood vs Titania
+DEFENSE WINDOW 104 Blood Will Have Blood 2 Titania
+JTBACM seq=104 turn=18 seat=0 Titania defends with Protection Of The Fairy Woods
+OPTIONS_PICK 106 0 Сбросить гламур
+JTBACM seq=106 turn=18 seat=0 CHOOSE_ONE
+COMBAT 107 2 2 0 True [('TITANIA_GLAMOUR', None, 'CHOICE', 'Protection Of The Fairy Woods'), ('TITANIA_GLAMOUR', None, 'APPLIED', 'Protection Of The Fairy Woods')] [('Titania', 2), ('Oberon', 0), ('Hamlet', 6), ('Rosencrantz & Guildenstern', 0)]
+JTBACM seq=107 turn=19 seat=0 Titania: As Wise As Beautiful vs Hamlet
+TITANIA_GLAMOUR 107 ['love']
+DEFENSE WINDOW 108 As Wise As Beautiful 2 Hamlet
+JTBACM seq=108 turn=19 seat=1 no defense
+FIGURES 109 [('f-0-hero', 'Titania', 2, 4, 0), ('f-0-sk0', 'Oberon', 0, 2, 0), ('f-1-hero', 'Hamlet', 4, 3, 0), ('f-1-sk0', 'Rosencrantz & Guildenstern', 0, 6, 3)]
+OPTIONS_PICK 109 0 Сбросить гламур
+JTBACM seq=109 turn=19 seat=0 CHOOSE_ONE
+COMBAT 110 2 0 2 False [('TITANIA_GLAMOUR', None, 'CHOICE', 'As Wise As Beautiful'), ('TITANIA_GLAMOUR', 2, 'APPLIED', 'As Wise As Beautiful')] [('Titania', 2), ('Oberon', 0), ('Hamlet', 4), ('Rosencrantz & Guildenstern', 0)]
+JTBACM seq=110 turn=19 seat=0 Titania: Queen Of The Fairies vs Hamlet
+TITANIA_GLAMOUR 110 [None]
+DEFENSE WINDOW 111 Queen Of The Fairies 2 Hamlet
+JTBACM seq=111 turn=19 seat=1 no defense
+FINAL code=JTBACM status=FINISHED turn=19 seq=112
+FINAL FIGHTER Titania 2
+FINAL FIGHTER Oberon 0
+FINAL FIGHTER Hamlet 0
+FINAL FIGHTER Rosencrantz & Guildenstern 0

@@ -896,9 +896,9 @@ describe('GameActionExecutorService — abilities wiring', () => {
     /**
      * Реактивная способность ДРУГОГО героя (не двигающегося): когда вражеский
      * боец перемещается, герой реагирует — здесь наносит урон сдвинувшемуся.
-     * Проверяем, что executeManeuver диффает позиции и дёргает onFighterMoved.
+     * Проверяем, что executeManeuver вызывает onFighterMoved на каждом ребре маршрута.
      */
-    it('onFighterMoved реагирующего героя срабатывает при манёвре вражеского бойца', async () => {
+    it('onFighterMoved реагирующего героя получает каждый шаг вражеского бойца', async () => {
       const captured: Array<{ id: string; from: { x: number; y: number }; to: { x: number; y: number } }> = [];
       // hero-b (player2) реагирует на движение чужого бойца (fighter1) — бьёт его на 3
       const reactiveHandler: ExtendedHeroAbilityHandler = {
@@ -943,7 +943,7 @@ describe('GameActionExecutorService — abilities wiring', () => {
         currentState: state,
       };
 
-      // fighter1 (5,5) -> (5,7): движение детектится диффом
+      // fighter1 (5,5) -> (5,6) -> (5,7): обе пары клеток видны реакции.
       const result = await maneuver(
         {
           gameId: 'test-game-1',
@@ -956,12 +956,11 @@ describe('GameActionExecutorService — abilities wiring', () => {
       // движение прошло
       const moved = result.gameState!.fighters.find((f) => f.id === 'fighter1')!;
       expect(moved.position).toEqual({ x: 5, y: 7 });
-      // реакция сработала: онук получил from/to и нанёс 3 урона
-      expect(captured).toHaveLength(1);
-      expect(captured[0].id).toBe('fighter1');
-      expect(captured[0].from).toEqual({ x: 5, y: 5 });
-      expect(captured[0].to).toEqual({ x: 5, y: 7 });
-      expect(moved.health).toBe(14 - 3);
+      expect(captured).toEqual([
+        { id: 'fighter1', from: { x: 5, y: 5 }, to: { x: 5, y: 6 } },
+        { id: 'fighter1', from: { x: 5, y: 6 }, to: { x: 5, y: 7 } },
+      ]);
+      expect(moved.health).toBe(14 - 2 * 3);
     });
 
     it('no-op: без зарегистрированной реакции манёвр проходит и состояние бойцов цело', async () => {

@@ -42,6 +42,7 @@
 #include "Serialization/JsonWriter.h"
 #include "S08TraceLog.h"
 #include "S08WhyText.h"
+#include "UI/UmHudPending.h"
 #include "UI/UmText.h"
 #include "S08ArtTuner.h"
 #include "S08ArtView.h"
@@ -7257,7 +7258,7 @@ void AS08FlowGameMode::RefreshHud() {
                  SNew(STextBlock)
                       .Text(FText::FromString(FString::Printf(
                           TEXT("%d. %s%s"), OptionIdx + 1,
-                          *Pending.Options[OptionIdx].Label,
+                          *UmHudPending::ChoiceLabel(Pending, Pending.Options[OptionIdx], UmCardMedia::PreferredLang() != TEXT("en")),
                           CommandUi.PendingOptionIndex == OptionIdx ? TEXT("  [SELECTED]")
                                                                     : TEXT(""))))
                       .Font(FCoreStyle::GetDefaultFontStyle("Regular", 14)))];
@@ -8206,15 +8207,7 @@ void AS08FlowGameMode::UpdatePlate(bool bActive) {
       }
       Status = (bRussianUi ? TEXT("Котёл ") : TEXT("Brew ")) + (Status.IsEmpty() ? FString(TEXT("—")) : Status.Replace(TEXT(","), TEXT(", ")));
     } else if (Status.RemoveFromStart(TEXT("glamour-"))) {
-      static const TMap<FString, FString> GlamourNamesRu = {
-          {TEXT("greed"), TEXT("жадность")}, {TEXT("invisibility"), TEXT("невидимость")},
-          {TEXT("jealousy"), TEXT("ревность")}, {TEXT("love"), TEXT("любовь")},
-          {TEXT("rhyme"), TEXT("рифма")}, {TEXT("sleep"), TEXT("сон")},
-      };
-      if (bRussianUi) {
-        if (const FString* Name = GlamourNamesRu.Find(Status)) Status = *Name;
-      }
-      Status = (bRussianUi ? TEXT("Гламур · ") : TEXT("Glamour · ")) + Status;
+      Status = (bRussianUi ? TEXT("Гламур · ") : TEXT("Glamour · ")) + UmText::GlamourName(Status, bRussianUi);
     }
     if (!Status.IsEmpty()) Texts.Role = FText::FromString(Texts.Role.ToString() + TEXT(" · ") + Status);
     for (const TSharedPtr<IS08ArtPlateView>& View : ArtHud.PlateViews) View->ApplyTexts(Texts);

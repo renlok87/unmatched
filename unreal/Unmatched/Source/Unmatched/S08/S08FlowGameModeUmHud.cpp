@@ -2469,7 +2469,7 @@ void AS08FlowGameMode::RefreshUmPending() {
       if (In.RememberedChoice.IsEmpty() && Last->bHasCell) In.RememberedChoice = BoardModel.CellLabel(Last->CellX, Last->CellY);
       if (In.RememberedChoice.IsEmpty() && Last->OptionIndex >= 0) {
         for (const FS08PendingOption& O : CommandUi.PendingChoice.Options) {
-          if (O.Index == Last->OptionIndex) In.RememberedChoice = O.Label;
+          if (O.Index == Last->OptionIndex) In.RememberedChoice = UmHudPending::ChoiceLabel(CommandUi.PendingChoice, O, In.bRu);
         }
       }
     }

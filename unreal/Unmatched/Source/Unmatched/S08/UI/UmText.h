@@ -38,6 +38,8 @@ TArray<FString> Keys(EUmTable Table);
 bool IsPseudo();
 /** The pseudo form of one string (tests). */
 FString Pseudo(const FString& Text);
+
+FString GlamourName(const FString& Id, bool bRu);
 /** Tests: switch the pseudo-locale and drop the text caches. */
 void SetPseudoForTest(bool bOn);
 }  // namespace UmText

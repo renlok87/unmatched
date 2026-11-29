@@ -523,6 +523,10 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
   return FString();
 }
 
+FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu) {
+  return Effect.bGlamourRecovery ? UmText::GlamourName(Option.Label, bRu) : Option.Label;
+}
+
 FUmPendingModel Gather(const FUmPendingInput& In) {
   FUmPendingModel M;
   M.BusyWhy = In.BusyWhy;
@@ -633,8 +637,10 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
     } else if (T == TEXT("CHOOSE_ONE")) {
       M.View = EUmPendingView::Modal;
       M.Body = EUmPendingBody::Options;
-      M.Text = Printed;
-      for (const FS08PendingOption& O : H.Options) M.Options.Add(O.Label);
+      M.Text = H.bGlamourRecovery && !In.bRu
+          ? FString(TEXT("Return a discarded Glamour to the bottom of the Glamour deck."))
+          : Printed;
+      for (const FS08PendingOption& O : H.Options) M.Options.Add(ChoiceLabel(H, O, In.bRu));
       M.Selected = Ui.PendingOptionIndex;
       M.bConfirm = true;
       M.ConfirmWhy = Busy(M.Selected >= 0 ? FS09Reason() : Count(1, 0));

@@ -611,9 +611,35 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
         const bool bNamed = S.Number <= 0;
         if (bNamed) Hp->SetFont(Theme.Font(TEXT("type.button")));  // slice 17: the sidekick line at the HP size
         const FText Life = S.bInReserve ? FText::AsCultureInvariant(TEXT("—")) : UmHudPanel::HpText(S.Hp, S.MaxHp);
-        Hp->SetText(bNamed ? FText::Format(FText::FromString(TEXT("{0}  {1}")),
-                                           FText::FromString(UmWorldLayer::DisplayNameOf(S.Name)), Life)
-                           : Life);
+        float LastWidth = Su + (bSide ? (bNamed ? 120.0f : 30.0f) : 3.0f);
+        Hp->SetText(Life);
+        if (bNamed) {
+          const FText Name = FText::FromString(UmWorldLayer::DisplayNameOf(S.Name));
+          const FText NameAndLife = FText::Format(FText::FromString(TEXT("{0}  {1}")), Name, Life);
+          Hp->SetText(NameAndLife);
+          if (bSide && N == 1) {
+            const UmHudPanel::FGeom G = UmHudPanel::Geometry(false, Side, bTable);
+            const float MaxCellWidth = (bOpp ? G.TextX : G.Size.X - G.TextX) - 12.0f;
+            const float PortraitWidth = Su + 3.0f;
+            constexpr float Gap = 8.0f;
+            const float FullWidth = PortraitWidth + Gap + UmTextFit::WidthSu(NameAndLife, TEXT("type.button"));
+            LastWidth = FMath::Clamp(FullWidth, LastWidth, MaxCellWidth);
+            if (FullWidth > MaxCellWidth) {
+              // Keep the health in its own slot so wrapping a long name cannot push it outside the panel.
+              const float LifeWidth = UmTextFit::WidthSu(Life, TEXT("type.button"));
+              UTextBlock* Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
+              Label->SetFont(Theme.Font(TEXT("type.tag")));
+              Label->SetColorAndOpacity(FSlateColor(Theme.Color(TEXT("text.primary"))));
+              Label->SetText(Name);
+              Label->SetWrapTextAt(MaxCellWidth - PortraitWidth - 2.0f * Gap - LifeWidth);
+              if (UHorizontalBoxSlot* H = Cast<UHorizontalBoxSlot>(Column->AddChild(Label))) {
+                H->SetVerticalAlignment(VAlign_Center);
+                H->SetPadding(FMargin(Gap, 0.0f, 0.0f, 0.0f));
+              }
+              Hp->SetText(Life);
+            }
+          }
+        }
         UPanelSlot* HpSlot = Column->AddChild(Hp);
         if (UVerticalBoxSlot* H = Cast<UVerticalBoxSlot>(HpSlot)) H->SetPadding(FMargin(0.0f, -2.0f, 0.0f, 0.0f));
         if (UHorizontalBoxSlot* H = Cast<UHorizontalBoxSlot>(HpSlot)) {
@@ -633,7 +659,6 @@ void UUmHudPlayerPanel::RebuildSidekicks() {
         }
         // the items 64 su apart; the last one only as wide as its content (the row's edge, PANEL-OPP right 212)
         USizeBox* Cell = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
-        const float LastWidth = Su + (bSide ? (bNamed ? 120.0f : 30.0f) : 3.0f);
         Cell->SetWidthOverride(bCompactGroup ? 50.0f : (I + 1 < N ? UmHudPanel::SidekickStepSu : LastWidth));
         Cell->SetContent(Item);
         if (UHorizontalBoxSlot* C = SidekickRow->AddChildToHorizontalBox(Cell)) C->SetVerticalAlignment(VAlign_Top);

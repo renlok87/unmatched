@@ -186,6 +186,7 @@ struct UNMATCHED_API FS08PendingEffect {
   FString Mode;                   // DECK_TOP_PICK: "PICK" | "ORDER"
   FString CardOwnerId;            // source deck for cards revealed by a choice
   FString Text;                   // source card text (log/UI prompt)
+  bool bGlamourRecovery = false; // CHOOSE_ONE labels are Glamour identifiers
   TArray<FS08PendingOption> Options; // CHOOSE_ONE labeled options
   int32 ChooseCount = 1;          // CHOOSE_ONE remaining picks (multi-step)
   TSharedPtr<FJsonValue> RevealedCards; // owner-only raw array (never for the opponent)

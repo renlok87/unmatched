@@ -785,6 +785,7 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
       if (!Parsed.IsEmpty()) Entry.TargetFighterIds.Add(Parsed);
     }
   }
+  Entry.bGlamourRecovery = Obj->HasTypedField<EJson::Array>(TEXT("glamourChoices"));
   const TArray<TSharedPtr<FJsonValue>>* Options = nullptr;
   if (Obj->TryGetArrayField(TEXT("options"), Options) && Options) {
     for (const TSharedPtr<FJsonValue>& Option : *Options) {
