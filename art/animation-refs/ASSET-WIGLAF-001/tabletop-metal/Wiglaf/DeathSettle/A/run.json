@@ -2,20 +2,151 @@
   "id": "Wiglaf-DeathSettle-A",
   "clip": "Wiglaf-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
     "sha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
-    "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png"
+    "endPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-death-f21.png",
+    "endSHA256": "3610fbbfb5146e216950205776b0dc4de4fa7356f69b47306cb92fc0b9cb8e95",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "wiglaf-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
+    "profileCheckSHA256": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.json",
+      "sha256": "6ed163787cdeb7607c72a82f05deadc62e705698c0907ca9343b6b83e6d72cac"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Ручной топор справа, щит с вепрем слева. Оседает на одно колено со щитом перед корпусом. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/937053cf-c59c-4508-bef9-e65bbddc18d9",
+  "runtimeBaseline": {
+    "fighterKey": "Wiglaf",
+    "assetId": "ASSET-WIGLAF-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_DeathSettle.AM_Wiglaf_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_DeathSettle.uasset",
+      "sha256": "7df5b0f273ef4b3f1ac56f8a07b16ffd40bd9bef2766d43d0ac505f636118a9e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261129-combat-motion-source/AM_Wiglaf_DeathSettle.fbx",
+      "sha256": "9cd2c24762cc60e24f57c7eacbda7f352b56ee5a13b9f25538c86a8c13e8a086"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/ref.mp4",
+    "sha256": "08e03243ee62cb2403ea3bb508a8e871bc914a6bceba0990c61ec47cce5b4285"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/run.json",
+    "sha256": "887975d11d4eefb8eadc60ceb15cbd64bbc62f17fd95f91a35d1f53542ebd8d6"
+  },
+  "submittedAt": "2026-11-29T22:35:17.384Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "f020b1ad",
+  "mediaUrl": "https://flow.google.com/project/937053cf-c59c-4508-bef9-e65bbddc18d9/edit/4e04927a-5ffc-41d6-a952-586701ed2e16",
+  "downloadRequestedAt": "2026-11-29T22:37:20.006Z",
+  "downloadedAt": "2026-11-29T22:37:19.102797+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/ref.mp4",
+    "sha256": "08e03243ee62cb2403ea3bb508a8e871bc914a6bceba0990c61ec47cce5b4285",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "409923"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Medieval_warrior_miniature_bowin…_f020b1ad.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -60.0,
+      "max_volume": -48.0
+    }
+  },
+  "verifiedAt": "2026-11-29T22:38:44.715Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "ead5c9cb6cd4e589ecc8630ce02fcdd56fc5d581540e0347f3562b968acf5e5e",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Ручной топор справа, щит с вепрем слева. Оседает на одно колено со щитом перед корпусом. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/937053cf-c59c-4508-bef9-e65bbddc18d9"
 }
