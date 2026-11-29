@@ -94,6 +94,7 @@ export interface SerializedGameState {
     sc?: GameStateMetadata['cauldrons'];
     so?: string;
     sl?: GameStateMetadata['shakespeareLines'];
+    sn?: GameStateMetadata['shakespeareCompletions'];
     sq?: GameStateMetadata['lineCompletions'];
     sp?: GameStateMetadata['completedLinePlayerId'];
     pc?: number; // passCount
@@ -320,6 +321,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       sc: state.metadata.cauldrons,
       so: state.metadata.cauldronSpellOwner,
       sl: state.metadata.shakespeareLines,
+      sn: state.metadata.shakespeareCompletions,
       sq: state.metadata.lineCompletions,
       sp: state.metadata.completedLinePlayerId,
       pm: state.metadata.pendingManeuver,
@@ -483,6 +485,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       cauldrons: data.m.sc,
       cauldronSpellOwner: data.m.so,
       shakespeareLines: data.m.sl,
+      shakespeareCompletions: data.m.sn,
       lineCompletions: data.m.sq,
       completedLinePlayerId: data.m.sp,
       pendingManeuver: data.m.pm,
@@ -1075,6 +1078,7 @@ export class GameStateService {
     delete publicMetadata.cauldronSpellOwner;
     delete publicMetadata.lineCompletions;
     delete publicMetadata.completedLinePlayerId;
+    delete publicMetadata.shakespeareCompletions;
     delete publicMetadata.afterLoveManeuver;
     delete publicMetadata.glamours; // Hidden deck order; active glamour is a public fighter effect.
     delete publicMetadata.combatResolutionProgress;
@@ -1206,8 +1210,10 @@ export class GameStateService {
         ? getManeuverMovement(state, fighter) : getFighterMovement(fighter);
       const basket = isLittleRed(fighter) ? basketSymbol(state, fighter.ownerId) : undefined;
       const slug = fighter.heroSlug ?? fighter.heroId;
+      const isShakespeare = slug === 'shakespeare' && fighter.type === FighterType.HERO;
+      const completedLines = isShakespeare ? state.metadata.shakespeareCompletions?.[fighter.ownerId] : undefined;
       const resource = basket ? `basket-${basket}`
-        : slug === 'shakespeare' && fighter.type === FighterType.HERO
+        : isShakespeare
           ? `verse-${shakespeareSyllableCount(shakespeareLine(state, fighter.ownerId))}`
           : slug === 'the-wayward-sisters'
             ? `brew-${[...cauldronIngredients(state, fighter.ownerId)].sort().join(',')}` : undefined;
@@ -1215,7 +1221,11 @@ export class GameStateService {
         ...fighter,
         ...(attackRange !== undefined && { attackRange }),
         ...(movement !== getFighterMovement(fighter) && { movement }),
-        ...(resource && { effects: [...fighter.effects, { type: resource, duration: 'permanent' as const }] }),
+        ...(resource && { effects: [
+          ...fighter.effects,
+          { type: resource, duration: 'permanent' as const },
+          ...(completedLines ? [{ type: `sonnet-completed-${completedLines}`, duration: 'permanent' as const }] : []),
+        ] }),
       };
     });
 

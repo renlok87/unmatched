@@ -55,6 +55,11 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("TOMOEGOZEN")) return bRu ? TEXT("Томоэ Годзэн") : TEXT("Tomoe Gozen");
   if (Key == TEXT("HAMLET")) return bRu ? TEXT("Гамлет") : TEXT("Hamlet");
   if (Key == TEXT("TITANIA")) return bRu ? TEXT("Титания") : TEXT("Titania");
+  if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
+  if (S08AudioBank::IsWaywardSister(Key)) {
+    const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
+    return FString::Printf(TEXT("%s %c"), bRu ? TEXT("Вещая сестра") : TEXT("Wayward Sister"), Number);
+  }
   return Key;
 }
 
@@ -100,12 +105,19 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Blood Will Have Blood"), TEXT("HAMLET"), TEXT("CARD-BLOOD"), TEXT(""), true},
       {TEXT("Queen of the Fairies"), TEXT("TITANIA"), TEXT("CARD-QUEEN"), TEXT(""), true},
       {TEXT("The Moon Looks Down"), TEXT("TITANIA"), TEXT("CARD-MOON"), TEXT(""), true},
+      {TEXT("Horror"), TEXT("WILLIAMSHAKESPEARE"), TEXT("CARD-HORROR"), TEXT(""), true,
+       TEXT("SHAKESPEAREACTOR")},
+      {TEXT("My Kingdom For a Horse"), TEXT("WILLIAMSHAKESPEARE"), TEXT("CARD-KINGDOM"), TEXT(""), true},
+      {TEXT("Fire Burn and Cauldron Bubble"), TEXT("WAYWARDSISTER"), TEXT("CARD-CAULDRON"), TEXT(""), true},
+      {TEXT("Curious Familiar"), TEXT("WAYWARDSISTER"), TEXT("CARD-CAULDRON"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
   for (const FSignatureCard& C : Cards) {
     if (!CardName.Equals(C.Name, ESearchCase::IgnoreCase)) continue;
-    if (C.bRequireSpeaker && FighterKey != C.Speaker &&
+    const bool bSisterSignature = FCString::Strcmp(C.Speaker, TEXT("WAYWARDSISTER")) == 0 &&
+                                  S08AudioBank::IsWaywardSister(FighterKey);
+    if (C.bRequireSpeaker && FighterKey != C.Speaker && !bSisterSignature &&
         (!C.AlternateFighter || FighterKey != C.AlternateFighter)) continue;
     if (!*C.Fx && !S08AudioBank::Find(FString::Printf(TEXT("VO-%s-%s"), C.Speaker, C.Event))) continue;
     return &C;
@@ -249,7 +261,8 @@ void AS08FlowGameMode::TickAudioRuntime() {
     const FS08DelayedSound D = DelayedSounds[I];
     DelayedSounds.RemoveAt(I);
     if (D.SoundClass == TEXT("VO")) {
-      OfferVoLine(D.BankId, D.Tag, D.bAnswer);
+      if (D.VoiceOwnerId.IsEmpty()) OfferVoLine(D.BankId, D.Tag, D.bAnswer);
+      else OfferTeamVoLine(D.BankId, D.Tag, D.VoiceOwnerId, D.bAnswer);
     } else {
       PlayBankSfx(D.BankId, *D.SoundClass, *D.Tag);
     }
@@ -300,7 +313,7 @@ void AS08FlowGameMode::TickAudioRuntime() {
       Now - AudioLastInputMs > 45000 && AudioIdleCount < 3) {
     bIdleOffered = true;
     ++AudioIdleCount;
-    OfferVoLine(TEXT("IDLE"), AudioOwnHeroKey);
+    OfferTeamVoLine(TEXT("IDLE"), AudioOwnHeroKey, ViewerIdNow());
   }
   WriteCueLines(Lines);
 }
@@ -366,6 +379,17 @@ void AS08FlowGameMode::OfferVoLine(const FString& Event, const FString& SpeakerK
   }
 }
 
+void AS08FlowGameMode::OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId,
+                                       bool bAnswer) {
+  if (!S08AudioBank::IsWaywardSister(TeamKey)) {
+    OfferVoLine(Event, TeamKey, bAnswer);
+    return;
+  }
+  if (OwnerId.IsEmpty()) return;
+  const TArray<FString> Speakers = S08AudioBank::LivingSisterVoices(Fighters, OwnerId, Event);
+  if (Speakers.Num() > 0) OfferVoLine(Event, Speakers[AudioRng.RandRange(0, Speakers.Num() - 1)], bAnswer);
+}
+
 FString AS08FlowGameMode::AudioKeyOf(const FString& FighterId, int32* OutHarpyIndex) const {
   const FS08BoardFighter* F =
       Fighters.FindByPredicate([&FighterId](const FS08BoardFighter& E) { return E.Id == FighterId; });
@@ -380,6 +404,7 @@ FString AS08FlowGameMode::AudioKeyOf(const FString& FighterId, int32* OutHarpyIn
 FString AS08FlowGameMode::HeroKeyOfOwner(const FString& OwnerId) const {
   for (const FS08BoardFighter& F : Fighters) {
     if (F.OwnerId != OwnerId || !F.bIsHero) continue;
+    if (F.HeroSlug == TEXT("the-wayward-sisters")) return TEXT("WAYWARDSISTER");
     if (F.HeroSlug == TEXT("jekyll-hyde")) return S08AudioBank::CharacterKey(TEXT("Jekyll & Hyde"));
     return S08AudioBank::CharacterKey(F.Name.IsEmpty() ? F.Label : F.Name);
   }
@@ -400,8 +425,12 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
   if (!bAudioMatchStarted && Fighters.Num() && !Viewer.IsEmpty()) {
     AudioOwnHeroKey = HeroKeyOfOwner(Viewer);
     FString OppKey;
+    FString OppOwnerId;
     for (const FS08BoardFighter& F : Fighters) {
-      if (F.bIsHero && F.OwnerId != Viewer) OppKey = HeroKeyOfOwner(F.OwnerId);
+      if (F.bIsHero && F.OwnerId != Viewer) {
+        OppOwnerId = F.OwnerId;
+        OppKey = HeroKeyOfOwner(OppOwnerId);
+      }
     }
     if (!AudioOwnHeroKey.IsEmpty()) {
       bAudioMatchStarted = true;
@@ -432,12 +461,14 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       Own.BankId = bMatchup ? Matchup : TEXT("MATCH-START");
       Own.SoundClass = TEXT("VO");
       Own.Tag = AudioOwnHeroKey;
+      Own.VoiceOwnerId = Viewer;
       DelayedSounds.Add(Own);
       if (!OppKey.IsEmpty()) {
         FS08DelayedSound Ans = Own;
         Ans.DueMs = Now + 5200;
         Ans.BankId = TEXT("MATCH-START");
         Ans.Tag = OppKey;
+        Ans.VoiceOwnerId = OppOwnerId;
         Ans.bAnswer = true;
         DelayedSounds.Add(Ans);
       }
@@ -463,12 +494,24 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
   for (const FS08BoardFighter& After : Fighters) {
     const FS08BoardFighter* B =
         Before.FindByPredicate([&After](const FS08BoardFighter& E) { return E.Id == After.Id; });
-    if (bContinuingMatch && B && After.bIsHero && After.IsAliveBlocker() &&
-        After.OwnerId == Snapshot.CurrentTurnPlayerId) {
+    if (bContinuingMatch && B && After.HeroSlug == TEXT("the-wayward-sisters") &&
+        AudioKeyOf(After.Id) == TEXT("WAYWARDSISTER")) {
+      const FString* Brew = After.Effects.FindByPredicate([](const FString& Effect) {
+        return Effect.StartsWith(TEXT("brew-")) && Effect.Contains(TEXT(","));
+      });
+      if (Brew && !B->Effects.Contains(*Brew)) {
+        OfferTeamVoLine(TEXT("ABILITY"), TEXT("WAYWARDSISTER"), After.OwnerId);
+      }
+    }
+    if (bContinuingMatch && B && After.bIsHero && After.IsAliveBlocker()) {
       const auto GainedEffect = [&After, B](const TCHAR* Effect) {
         return After.Effects.Contains(Effect) && !B->Effects.Contains(Effect);
       };
-      if (After.HeroSlug == TEXT("hamlet")) {
+      if (After.HeroSlug == TEXT("shakespeare") && After.Effects.ContainsByPredicate([B](const FString& Effect) {
+            return Effect.StartsWith(TEXT("sonnet-completed-")) && !B->Effects.Contains(Effect);
+          })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("WILLIAMSHAKESPEARE"));
+      } else if (After.OwnerId == Snapshot.CurrentTurnPlayerId && After.HeroSlug == TEXT("hamlet")) {
         bool bAnswered = GainedEffect(TEXT("hamletManeuverDraw"));
         if (!bAnswered && GainedEffect(TEXT("turnAttackBonus"))) {
           // Other cards can grant an attack bonus. The Question creates its own damage choice.
@@ -479,7 +522,8 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
           });
         }
         if (bAnswered) OfferVoLine(TEXT("ABILITY"), TEXT("HAMLET"));
-      } else if (After.HeroSlug == TEXT("titania") && After.Effects.ContainsByPredicate([B](const FString& Effect) {
+      } else if (After.OwnerId == Snapshot.CurrentTurnPlayerId && After.HeroSlug == TEXT("titania") &&
+                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
                    return Effect.StartsWith(TEXT("glamour-")) && !B->Effects.Contains(Effect);
                  })) {
         OfferVoLine(TEXT("ABILITY"), TEXT("TITANIA"));
@@ -571,13 +615,15 @@ void AS08FlowGameMode::AudioOnCombatEvent(const FS09CombatStageEvent& Event) {
       }
       // signature cards speak from the reveal on (public)
       if (R.bAttackKnown) {
-        if (const FSignatureCard* S = FindSignature(R.Attack.Name, AudioKeyOf(In.AttackerId)); S && *S->Speaker) {
-          OfferVoLine(S->Event, S->Speaker);
+        const FString AttackerKey = AudioKeyOf(In.AttackerId);
+        if (const FSignatureCard* S = FindSignature(R.Attack.Name, AttackerKey); S && *S->Speaker) {
+          OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(AttackerKey) ? AttackerKey : S->Speaker);
         }
       }
       if (R.bDefenseKnown && !R.bNoDefense) {
-        if (const FSignatureCard* S = FindSignature(R.Defense.Name, AudioKeyOf(In.TargetId))) {
-          if (*S->Speaker) OfferVoLine(S->Event, S->Speaker);
+        const FString DefenderKey = AudioKeyOf(In.TargetId);
+        if (const FSignatureCard* S = FindSignature(R.Defense.Name, DefenderKey)) {
+          if (*S->Speaker) OfferVoLine(S->Event, S08AudioBank::IsWaywardSister(DefenderKey) ? DefenderKey : S->Speaker);
           if (FCString::Strcmp(S->Fx, TEXT("FX-HISS")) == 0) PlayBankSfx(TEXT("FX-HISS"), TEXT("SFX"), TEXT("card"));
         }
       }
@@ -681,12 +727,14 @@ void AS08FlowGameMode::AudioOnHit(const FString& FighterId, int32 Seq, int64 Due
   if (Target) AudioLastHp.Add(FighterId, Target->Health);
 }
 
-void AS08FlowGameMode::DelaySoundVo(const FString& Event, const FString& Speaker, int32 InMs, bool bAnswer) {
+void AS08FlowGameMode::DelaySoundVo(const FString& Event, const FString& Speaker, int32 InMs, bool bAnswer,
+                                    const FString& OwnerId) {
   FS08DelayedSound D;
   D.DueMs = NowMs() + InMs;
   D.BankId = Event;
   D.SoundClass = TEXT("VO");
   D.Tag = Speaker;
+  D.VoiceOwnerId = OwnerId;
   D.bAnswer = bAnswer;
   DelayedSounds.Add(D);
 }
@@ -701,17 +749,25 @@ void AS08FlowGameMode::AudioOnDeath(const FString& FighterId, bool bHero, int32 
   DelaySound(FMath::Max(0, DissolveAtMs), TEXT("DTH-DISSOLVE"), TEXT("SFX"), TEXT("dissolve"));
   OfferVoLine(TEXT("DEATH"), Key, false, Harpy);
   TArray<FString> Lines;
-  if (bHero) {
+  const bool bSister = F && S08AudioBank::IsWaywardSister(Key);
+  const bool bTeamAlive = bSister && !S08AudioBank::LivingSisterVoices(Fighters, F->OwnerId).IsEmpty();
+  if (bSister ? !bTeamAlive : bHero) {
     Music.HeroFallen(NowMs(), Lines);
   } else if (F) {
     // a sidekick: its hero grieves, the killer gloats, the music marks it (own: the hero's motif; enemy: an accent)
     const FString OwnerHero = HeroKeyOfOwner(F->OwnerId);
-    if (!OwnerHero.IsEmpty()) DelaySoundVo(TEXT("ALLY-DOWN"), OwnerHero, 1400);
+    if (!OwnerHero.IsEmpty()) DelaySoundVo(TEXT("ALLY-DOWN"), OwnerHero, 1400, false, F->OwnerId);
     Music.SidekickDown(F->OwnerId == ViewerIdNow() ? AudioOwnHeroKey : FString(), NowMs(), Lines);
     if (CombatStage.IsActive() && CombatStage.GetInput().TargetId == FighterId) {
       int32 KillerHarpy = 1;
       const FString Killer = AudioKeyOf(CombatStage.GetInput().AttackerId, &KillerHarpy);
-      DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, 2600);
+      if (S08AudioBank::IsWaywardSister(Killer)) {
+        if (const FS08BoardFighter* Actor = FindFighter(CombatStage.GetInput().AttackerId)) {
+          DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, 2600, false, Actor->OwnerId);
+        }
+      } else {
+        DelaySoundVo(TEXT("ENEMY-DOWN"), Killer, 2600);
+      }
     }
   }
   WriteCueLines(Lines);
@@ -733,10 +789,10 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
   if (const FSignatureCard* S = FindSignature(Card.Card.Name, HeroKey)) {
     const bool bPrivate = FCString::Strcmp(S->Name, TEXT("Prophecy")) == 0;
     if (*S->Fx && (!bPrivate || !Card.bOpponent)) DelaySound(450, S->Fx, TEXT("SFX"), TEXT("scheme"));
-    if (*S->Speaker) OfferVoLine(S->Event, S->Speaker);
+    if (*S->Speaker) OfferTeamVoLine(S->Event, S->Speaker, Card.OwnerId);
     if (FCString::Strcmp(S->Name, TEXT("Winged Frenzy")) == 0) DelaySoundVo(TEXT("FRENZY"), TEXT("HARPY"), 900);
   } else {
-    OfferVoLine(TEXT("SCHEME"), HeroKey);
+    OfferTeamVoLine(TEXT("SCHEME"), HeroKey, Card.OwnerId);
   }
 }
 
@@ -744,7 +800,7 @@ void AS08FlowGameMode::AudioOnTurn(bool bOwnTurn) {
   if (!bOwnTurn) return;
   AudioLastInputMs = NowMs();
   bIdleOffered = false;
-  if (AudioOwnTurns++ > 0) OfferVoLine(TEXT("TURN-START"), AudioOwnHeroKey);
+  if (AudioOwnTurns++ > 0) OfferTeamVoLine(TEXT("TURN-START"), AudioOwnHeroKey, ViewerIdNow());
 }
 
 FString AS08FlowGameMode::AudioOnResult() {
@@ -759,7 +815,8 @@ FString AS08FlowGameMode::AudioOnResult() {
   }
   Ambience.Stop();
   if (Outcome != ES08MatchOutcome::Aborted) {
-    DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"), AudioOwnHeroKey, 3900);
+    DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"), AudioOwnHeroKey, 3900,
+                 false, ViewerIdNow());
   }
   if (bAudioRecording) AudioRecordStopMs = NowMs() + 8000;  // the sting, the theme and the last line are in
   return Sting;

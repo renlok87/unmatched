@@ -21,6 +21,8 @@ struct UNMATCHED_API FS08VoLine {
   FString Path;     // soft path of the SoundWave
 };
 
+struct FS08BoardFighter;
+
 namespace S08AudioBank {
 /** The variants of a bank id (nullptr: not in the bank - the caller falls back, D10). */
 UNMATCHED_API const TArray<FString>* Find(const FString& Id);
@@ -33,6 +35,10 @@ UNMATCHED_API const FS08VoLine* FindVoLineByPath(const FString& SoftPath);
 /** Bank key of a fighter's character: "King Arthur" -> ARTHUR, "Merlin" -> MERLIN, "Medusa" -> MEDUSA, "Harpies 2" ->
  *  HARPY; empty for an unknown character (a future hero without VO: it stays silent, 02 §8.1). */
 UNMATCHED_API FString CharacterKey(const FString& FighterNameOrLabel);
+UNMATCHED_API bool IsWaywardSister(const FString& CharacterKey);
+/** Living owners of a team line. An empty event checks only whether a sister remains. */
+UNMATCHED_API TArray<FString> LivingSisterVoices(const TArray<FS08BoardFighter>& Fighters, const FString& OwnerId,
+                                              const FString& Event = FString());
 /** The hit / lunge type of a character (02 §4.5, the hit_type slot of §8.1): BLADE, CLAW, ARROW, MAGIC; BLUNT for an
  *  unknown character. */
 UNMATCHED_API FString HitType(const FString& CharacterKey);

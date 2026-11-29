@@ -19,6 +19,7 @@
 #include "S08FlowController.h"
 #include "S08MixLimiter.h"
 #include "S08AudioBank.h"
+#include "S08BoardModel.h"
 #include "S08MusicDirector.h"
 #include "S08UserSettings.h"
 #include "S08VoDirector.h"
@@ -41,9 +42,20 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("353 registered VO lines", VoiceLines.Num(), 353);
-  for (const TCHAR* Fighter : {TEXT("DRACULA"), TEXT("INVISIBLEMAN"), TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN"),
-                              TEXT("HAMLET"), TEXT("TITANIA")}) {
+  TestEqual("437 registered VO lines", VoiceLines.Num(), 437);
+  struct FVoiceCounts {
+    const TCHAR* Key;
+    int32 Lines;
+    int32 Efforts;
+  };
+  const FVoiceCounts Counts[] = {
+      {TEXT("DRACULA"), 42, 4}, {TEXT("INVISIBLEMAN"), 42, 4}, {TEXT("ODANOBUNAGA"), 42, 4},
+      {TEXT("TOMOEGOZEN"), 42, 4}, {TEXT("HAMLET"), 42, 4}, {TEXT("TITANIA"), 42, 4},
+      {TEXT("WILLIAMSHAKESPEARE"), 42, 4}, {TEXT("WAYWARDSISTER"), 14, 2},
+      {TEXT("WAYWARDSISTER2"), 14, 1}, {TEXT("WAYWARDSISTER3"), 14, 1},
+  };
+  for (const FVoiceCounts& Expected : Counts) {
+    const TCHAR* Fighter = Expected.Key;
     int32 FighterLines = 0;
     int32 Efforts = 0;
     TSet<FString> Paths;
@@ -57,18 +69,19 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       TestTrue(Line.Id + TEXT(" is in its event bank"), Assets && Assets->Contains(Line.Path));
       Paths.Add(Line.Path);
     }
-    TestEqual(FString(Fighter) + TEXT(" recorded line count"), FighterLines, 42);
+    TestEqual(FString(Fighter) + TEXT(" recorded line count"), FighterLines, Expected.Lines);
     TestEqual(FString(Fighter) + TEXT(" one sound wave per line"), Paths.Num(), FighterLines);
-    TestEqual(FString(Fighter) + TEXT(" recorded efforts without subtitles"), Efforts, 4);
+    TestEqual(FString(Fighter) + TEXT(" recorded efforts without subtitles"), Efforts, Expected.Efforts);
   }
-  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN"), TEXT("HAMLET"), TEXT("TITANIA")}) {
+  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("TOMOEGOZEN"), TEXT("HAMLET"), TEXT("TITANIA"),
+                            TEXT("WILLIAMSHAKESPEARE"), TEXT("WAYWARDSISTER")}) {
     for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
       const FString Key = FString::Printf(TEXT("STG-%s-%s"), Event, Hero);
       const TArray<FString>* Motif = S08AudioBank::Find(Key);
       TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1);
     }
   }
-  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("HAMLET"), TEXT("TITANIA")}) {
+  for (const TCHAR* Hero : {TEXT("ODANOBUNAGA"), TEXT("HAMLET"), TEXT("TITANIA"), TEXT("WILLIAMSHAKESPEARE")}) {
     const FString Key = FString::Printf(TEXT("STG-SIDEKICK-DOWN-%s"), Hero);
     const TArray<FString>* Motif = S08AudioBank::Find(Key);
     TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1);
@@ -95,6 +108,29 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("watson hit", S08AudioBank::HitType(TEXT("WATSON")), FString(TEXT("ARROW")));
   TestEqual("medusa shoots", S08AudioBank::HitType(TEXT("MEDUSA")), FString(TEXT("ARROW")));
   TestEqual("unknown blunt", S08AudioBank::HitType(FString()), FString(TEXT("BLUNT")));
+  TArray<FS08BoardFighter> Sisters;
+  for (int32 Number = 1; Number <= 3; ++Number) {
+    FS08BoardFighter& Sister = Sisters.AddDefaulted_GetRef();
+    Sister.Name = FString::Printf(TEXT("Wayward Sister %d"), Number);
+    Sister.OwnerId = TEXT("own");
+    Sister.Health = 6;
+  }
+  FS08BoardFighter EnemySister = Sisters[0];
+  EnemySister.OwnerId = TEXT("other");
+  Sisters.Add(EnemySister);
+  TestEqual("all three living sisters may speak for their team",
+            S08AudioBank::LivingSisterVoices(Sisters, TEXT("own"), TEXT("TURN-START")).Num(), 3);
+  Sisters[0].Health = 0;
+  Sisters[2].bDefeated = true;
+  const TArray<FString> Surviving = S08AudioBank::LivingSisterVoices(Sisters, TEXT("own"), TEXT("VICTORY"));
+  TestTrue("only the surviving sister on this side may speak",
+           Surviving.Num() == 1 && Surviving[0] == TEXT("WAYWARDSISTER2"));
+  TestTrue("the surviving sister does not borrow another voice's line",
+           S08AudioBank::LivingSisterVoices(Sisters, TEXT("own"), TEXT("ENEMY-DOWN")).IsEmpty());
+  Sisters[1].Health = 0;
+  TestTrue("a fully defeated trio does not speak",
+           S08AudioBank::LivingSisterVoices(Sisters, TEXT("own")).IsEmpty());
+
   // the bag: all variants once per round, no repeat across rounds
   FS08SoundBag Bag;
   FRandomStream Rng(7);
