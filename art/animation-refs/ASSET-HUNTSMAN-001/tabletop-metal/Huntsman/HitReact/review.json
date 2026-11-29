@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Huntsman-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed recoil apex f2, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "timeSeconds": 0.08333333333333333,
+    "frames": {
+      "2": {
+        "inputLocator": "D:/CodexScratch/unmatched/huntsman-hit-current-20261129/huntsman-hit-f2.png",
+        "filename": "huntsman-hit-f2.png",
+        "sha256": "7d3a8353decd698b98258027f6fe27abebd17d93c584f8381536a888c1979826",
+        "file": "flow-hitreact-f02.png",
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-hitreact-f02.png"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-hitreact.json",
+    "proofSHA256": "0f63afb4cb6871f04cf43d14d96f2f6f4af12ed4a3338c16d352a0cf12e0139f",
+    "use": "Use exact f2 for native peak comparison. Both Flow frame slots receive the original neutral.",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "7d3a8353decd698b98258027f6fe27abebd17d93c584f8381536a888c1979826",
+    "fps": 24
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "5e85eb0f4812a8388e85cff1c5488d2f98609778f3c72d9cd2735be9f02eedde",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X near boot and lower axe drift ~12 px at f34, whole turn not a recoil; deviation peaks f44–46. Y begins close to stock but at f34 the near boot and lower axe are already ~5 and 8 px off. It keeps turning beyond the deadline and peaks around f50–56. Both closest to stock at f88, then drift."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "Native f2 preserves soles, rim, axe butt and grip, with a compact chest rise. X near boot ~15 px left at f34, peaks f45. Y near boot and axe butt ~10 and 14 px left at f44, peaks f54. Both drift once more after f88. Neither has visible FX. Both have quiet AAC transients."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Whole-figure yaw starts by f4. The shaft and boots turn with the body, past the reset deadline.",
+    "Y": "Gradual yaw after a near-stock hold, with a shifting shaft and boot contacts. No short recoil or stable final hold."
+  },
+  "transfer": {
+    "status": "native_reference_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use the installed compact f2 recoil with stationary heel and axe contacts. Y's start gives only a timing cue, with no separable local gesture."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/HitReact/A/ref.mp4",
+      "sha256": "202df9427f6a87c164be6576ad9adddcaeb35756f3bd55096f43774f54a11ac2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/HitReact/B/ref.mp4",
+      "sha256": "90dc79a0bf4a07a7c795af655f005e0ba550a3fdc8b9d73b5dd692be712c983d"
+    }
+  ],
+  "packet": {
+    "packetId": "5e85eb0f4812a8388e85cff1c5488d2f98609778f3c72d9cd2735be9f02eedde",
+    "clipId": "Huntsman-HitReact",
+    "variantMapSha256": "5e781d0eaa2fde5ca83541d92f1a3690c5a75b2fd21f4f8bb833ead3b8cd6bd1",
+    "payloadSha256": {
+      "brief.md": "c90538c7bdf955ae9c05769f82b3c71cf74183f6f19c7896cd76dd61fc9351d1",
+      "figure.png": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+      "peak.png": "7d3a8353decd698b98258027f6fe27abebd17d93c584f8381536a888c1979826",
+      "profile.png": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+      "X-frames.jpg": "ef4188075848f2a131ab12648892a0bd089a3216e94c9a601dedc9956c4cd03e",
+      "X.mp4": "9bb7559d8ee631534cf449bb6ae2bb65291eb45782777657f944210fe2e7ce97",
+      "Y-frames.jpg": "8f598f7c03371e1bdcadac89f17738f8c103b9336581d1f985d0f2a5da95b6fd",
+      "Y.mp4": "de8bf40bb34117bc4cee99a63675f25fb009b4f45e0f4b48f78dd123a6b01a9d"
+    }
+  }
+}
