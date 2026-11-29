@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Wiglaf-DeathSettle",
+  "projectTitle": "Unmatched — Wiglaf DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+    "sha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+    "endPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-death-f21.png",
+    "endSHA256": "3610fbbfb5146e216950205776b0dc4de4fa7356f69b47306cb92fc0b9cb8e95",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "wiglaf-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
+    "profileCheckSHA256": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.json",
+      "sha256": "6ed163787cdeb7607c72a82f05deadc62e705698c0907ca9343b6b83e6d72cac"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Wiglaf",
+    "assetId": "ASSET-WIGLAF-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_DeathSettle.AM_Wiglaf_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_DeathSettle.uasset",
+      "sha256": "7df5b0f273ef4b3f1ac56f8a07b16ffd40bd9bef2766d43d0ac505f636118a9e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261129-combat-motion-source/AM_Wiglaf_DeathSettle.fbx",
+      "sha256": "9cd2c24762cc60e24f57c7eacbda7f352b56ee5a13b9f25538c86a8c13e8a086"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Wiglaf-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/A/run.json",
+        "sha256": "887975d11d4eefb8eadc60ceb15cbd64bbc62f17fd95f91a35d1f53542ebd8d6"
+      }
+    },
+    {
+      "id": "Wiglaf-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/DeathSettle/B/run.json",
+        "sha256": "749a57354d1b69ecf1228ef0136d98c27a77df595c2e327c5180829f0db7d08f"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-death-f21.png",
+    "sha256": "3610fbbfb5146e216950205776b0dc4de4fa7356f69b47306cb92fc0b9cb8e95",
+    "proof": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/flow-native-death-settle.json",
+    "proofSHA256": "4fef8df0f7f062eb937f1dd432119219a532a9c8b403bafdc3ff4062a6481401",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Wiglaf-HitReact",
+  "projectTitle": "Unmatched — Wiglaf HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+    "sha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+    "endPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+    "endSHA256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
+    "profileCheckSHA256": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.json",
+      "sha256": "6ed163787cdeb7607c72a82f05deadc62e705698c0907ca9343b6b83e6d72cac"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Wiglaf",
+    "assetId": "ASSET-WIGLAF-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_HitReact.AM_Wiglaf_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_HitReact.uasset",
+      "sha256": "af3749fce52b733a088644a1e9fe6cce5a1b70a4958eb91ba219f1606597a5d6"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261129-combat-motion-source/AM_Wiglaf_HitReact.fbx",
+      "sha256": "c3467acfb0ae4d9508c07a9679b2303436b049e6bc1d69272c33d8a9e8cfbd17"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Wiglaf-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/A/run.json",
+        "sha256": "9420428b00634e63bcadfdfbbb9290e957b12057f75bb4789805940eb6ac21fa"
+      }
+    },
+    {
+      "id": "Wiglaf-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/B/run.json",
+        "sha256": "bf901a0b7cbaa3e41540dd8d7783478de4c4c06d97894bc5a44899c2b6e7b03f"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-hit-f2.png",
+    "sha256": "d32cdd2cf16206fc467993c29dcf1f137860cf2ed6509be5b3b366c0c694c5e5",
+    "proof": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/flow-native-hit-react.json",
+    "proofSHA256": "faedc0169defff5ba12bd2dfcc817274c59a6df7534dce437c15ff89731b6ef6",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Wiglaf-LungeAttack",
+  "projectTitle": "Unmatched — Wiglaf LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+    "sha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+    "endPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+    "endSHA256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
+    "profileCheckSHA256": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.json",
+      "sha256": "6ed163787cdeb7607c72a82f05deadc62e705698c0907ca9343b6b83e6d72cac"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Wiglaf",
+    "assetId": "ASSET-WIGLAF-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_LungeAttack.AM_Wiglaf_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_LungeAttack.uasset",
+      "sha256": "c087d1409e419cfb6c83de34334a0c1397d66c8ba7082257e9b81be7b3801a20"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261129-combat-motion-source/AM_Wiglaf_LungeAttack.fbx",
+      "sha256": "c0db88b4aed8743980d79cbac71dc4d0eb9fce531699449be6a2f1d0a63b88fa"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "Wiglaf-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/A/run.json",
+        "sha256": "6c5abbda81517eb605e56ffe041e386190e05d6f793cb014c4640d6a257dd24e"
+      }
+    },
+    {
+      "id": "Wiglaf-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/B/run.json",
+        "sha256": "5a01165a6df9266b534a3319b41c7baa92934796d0cf35ead0285520457e24f0"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-lunge-f7.png",
+    "sha256": "13c473f6c1820ce36dc24ea2245feae3efcb73a4ae1cfc8d76486b0c08fbfbcd",
+    "proof": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/flow-native-lunge.json",
+    "proofSHA256": "1aefa37d9ffe4990e21decb1e0d9c852018412cd358d63f567199c12e84db2e2",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

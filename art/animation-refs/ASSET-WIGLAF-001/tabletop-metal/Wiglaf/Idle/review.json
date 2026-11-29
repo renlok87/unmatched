@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Wiglaf-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9d71a75c98c9e24ddd579d5270318547f986c4ffb67ffa38851f62e6c5425825",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-53.0 dBFS) and Y (-54.3 dBFS) fail silent audio (> -60 dBFS), and both exhibit continuous turntable yaw from f0-f4 with heavy lower-body rotation (maxLowerVsStart X=7.16, Y=7.89), late f44-f48 peaks, and non-returning tails (tailF72_end_maxUpE X=8.34, Y=9.45)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-53.0 dBFS) and Y (-54.3 dBFS) fail silent audio (> -60 dBFS), both break immediately from f0 into a whole-body turntable yaw (maxLowerVsStart 7.16 / 7.89), both peak late (f44 / f48) instead of f34, and both fail to hold Start in the tail (tailF72_end_maxUpE 8.34 / 9.45)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 4.25, lo_S 3.01; startHoldF0_16_maxUpS 7.67) into continuous whole-body turntable yaw peaking late at f44 (maxUpperVsStart 10.60, maxLowerVsStart 7.16), and fails to return/hold in tail (tailF72_end_maxUpE 8.34, f88 up_E 3.30 drifts to f93 5.26, tailF85_end_maxLoS 3.92). Non-silent audio (-53.0 dBFS).",
+    "Y": "Breaks immediately from f0-f4 (f4 up_S 4.72, lo_S 3.37; startHoldF0_16_maxUpS 8.64) into continuous whole-body turntable yaw peaking late at f48 (maxUpperVsStart 11.67, maxLowerVsStart 7.89), and fails to return/hold in tail (tailF72_end_maxUpE 9.45, f88 up_E 3.38 drifts to f93 6.18, tailF85_end_maxLoS 4.68). Non-silent audio (-54.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Wiglaf_Idle remains authority. Both variants fail silent audio (-53.0 / -54.3 dBFS) and exhibit continuous whole-body turntable yaw from f0-f4 with heavy lower-body rotation, late f44-f48 peaks, and non-returning tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/A/ref.mp4",
+      "sha256": "e83d6d393aee771a4076c349e0e1c40769d4246d8897c82e61678d1679611787"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/B/ref.mp4",
+      "sha256": "0d840ae5e563d10271e60406a232d2562d6ddd9c1a73b3eb1e3b78f48cd10355"
+    }
+  ],
+  "packet": {
+    "packetId": "9d71a75c98c9e24ddd579d5270318547f986c4ffb67ffa38851f62e6c5425825",
+    "clipId": "Wiglaf-Idle",
+    "variantMapSha256": "0e70581d909e10198cc05a818289bf13d5ce55f3538e89cea6eceb5c0994bd1f",
+    "payloadSha256": {
+      "brief.md": "6f8425742fb5c54f04cf4adf24c1dc1eb731b1d0d9b7f215982707f53124208d",
+      "end.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "figure.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "metrics.json": "0b7196f1cf06199da226d5bade88399994eaedbec265b6d75d0b23a2516d1d8e",
+      "native-f15.png": "e27f43e64b987e01df6f9946f9c72c5c14c7ed0b9b9effb10674b20bdb109917",
+      "profile.png": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+      "X-dense.jpg": "7035c388286f050add7840fbd90135837f5efb8078ae862188638b86daf6b458",
+      "X-frames.jpg": "780114bb4d4c8c9764ae77ec169962e3d89da0016c889e1a5b8a10cb0e1b18fd",
+      "X.mp4": "8229b465e36ee643363948d501f53263245ea2f5afb29b716013f16d4c0d0339",
+      "Y-dense.jpg": "d816fde5b3ac6221d2ff1e249361c90bff8b1c7c115db8188fb1a141aac0daca",
+      "Y-frames.jpg": "494b260c5f2d1123eb1347a74eb5962f5f54fd431ff148de47abfdbb560baf98",
+      "Y.mp4": "1d7bc9eb2945cc15bb4d6ff4515ae7a5de9c563ea5c8e83eae13eef3c2767449"
+    }
+  }
+}

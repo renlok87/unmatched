@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Wiglaf-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "dcb68340c3b1572b42853309f0511c519a0bf032cdfdd449e3f0fbf3a0ea7525",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-22.9 dBFS) and Y (-0.3 dBFS) fail silent audio (> -60 dBFS), and both perform full axe-swinging attacks with pedestal drift (maxPedestalVsStart X=3.32, Y=3.86) and large lower-body rotation (8.95 / 5.75) instead of a crisp short HitReact recoil."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-22.9 dBFS) and Y (-0.3 dBFS) fail silent audio (> -60 dBFS), both turn into huge multi-beat yaw/axe-swing sequences with pedestal spikes (3.32 / 3.86) and lower-body drift (8.95 / 5.75) instead of a compact f32-f34 recoil, X lingers past f72 (9.99), and Y breaks at f12 and jumps in the tail (8.30)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 (startHoldF0_16_maxUpS 2.48), breaks at f24 (up_S 6.11), then performs a prolonged multi-beat axe swing and full yaw turns across f28-f68 (f44 maxUpperVsStart 17.91, maxLowerVsStart 8.95, f52 motion-blurred, maxPedestalVsStart 3.32) instead of a compact recoil, lingering past f72 (tailF72_end_maxUpE 9.99) and recovering only at f80 (3.18). Loud audio (-22.9 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 6.41, startHoldF0_16_maxUpS 9.51), raises axe overhead and yaws peaking at f28 (maxUpperVsStart 16.32, maxPedestalVsStart 3.86), lingers shifted f40-f68 (5.75-6.05), dips to 3.13 at f84, then jumps out in tail at f92-f93 (up_E 7.75-8.30, tailF72_end_maxUpE 8.30, tailF85_end_maxLoS 5.67). Clipping loud audio (-0.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Wiglaf_HitReact remains authority. Both variants fail silent audio (-22.9 / -0.3 dBFS) and perform large multi-beat axe-swinging/yaw sequences with pedestal drift (3.32 / 3.86) and lower-body rotation instead of a crisp f32-f34 HitReact recoil."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/A/ref.mp4",
+      "sha256": "a5c397b3007aeeabe7352c58f18d38395f90b8b32ba41c7a69923845a7a482ba"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/HitReact/B/ref.mp4",
+      "sha256": "02139da60c89eccc23d590c39c107a34d499b96d6fdd15f82f5377d4bf8c26c2"
+    }
+  ],
+  "packet": {
+    "packetId": "dcb68340c3b1572b42853309f0511c519a0bf032cdfdd449e3f0fbf3a0ea7525",
+    "clipId": "Wiglaf-HitReact",
+    "variantMapSha256": "16a1bee3681a4258cd477aa3f3e48966dadce1d150d0221192783dcd92cc3a75",
+    "payloadSha256": {
+      "brief.md": "1daac291a263a6e2320fe0cc77fed0825882893ff6b288ecdee7f73524f88106",
+      "end.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "figure.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "metrics.json": "f389628ffa03a83f1876007c513814ada275ec501e222cefb96bf9e0b0e570e8",
+      "native-f2.png": "d32cdd2cf16206fc467993c29dcf1f137860cf2ed6509be5b3b366c0c694c5e5",
+      "profile.png": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+      "X-dense.jpg": "c502fa1058e7972f0547ee5d8400a9be77d453a00f002443201ee4cde927c16f",
+      "X-frames.jpg": "2a02140931c65a2e673ba6a336b90f0c2c83898eb30e42ee1a4654152e988c40",
+      "X.mp4": "dd9b221ef5caac91cf04202e425f771075cd7f9f86c6a35d74e6d23502e68751",
+      "Y-dense.jpg": "84fd3dd43659c1b9599fade2056be1a9a8bf819e689d20cf49d6df89a1ca2fda",
+      "Y-frames.jpg": "dacc78068ef7f57a2686c584b4b457f43ef8f36d7d3ef3eb8a058453bfb52ceb",
+      "Y.mp4": "f5d36b9e1044999bce42771fa83d7d6c0da873af0aa1e89efdcaae018fb15520"
+    }
+  }
+}

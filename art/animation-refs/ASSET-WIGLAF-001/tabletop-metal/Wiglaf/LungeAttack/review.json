@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Wiglaf-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "4f1d1b903aa6fcd0bc915182874e225f83574f35c89d76a66a652fd308c2370e",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.4 dBFS) and Y (-23.6 dBFS) fail silent audio (> -60 dBFS), X breaks early at f12 and fails to settle in tail (tailF72_end_maxUpE 9.04), and Y peaks late at f53 with maxPedestalVsStart 3.54 and recovers late at f84 (tailF72_end_maxUpE 9.43). Y is preferred for timing_cue_only for its clean start hold, axe-chop arc, and tail hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.4 dBFS) and Y (-23.6 dBFS) fail silent audio (> -60 dBFS), both have oversized/blurred axe swings with pedestal drift (maxPedestalVsStart 3.32 / 3.54) and lower-body yaw (7.16 / 6.70), X breaks early at f12 and drifts in the tail (5.70), and Y peaks late at f53 and lingers past f72 (9.43)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f12-f16 (f12 up_S 7.64, startHoldF0_16_maxUpS 11.47), peaks early at f25 (maxUpperVsStart 17.61, maxPedestalVsStart 3.32) with blurred/enlarged axe at f24, shifts into a sustained yawed pose f44-f72 (f56 up_S 10.67, maxLowerVsStart 7.16), and fails to settle in tail (tailF72_end_maxUpE 9.04, f88 3.42 drifts to f93 5.70, tailF85_end_maxLoS 4.43). Non-silent audio (-30.4 dBFS).",
+    "Y": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.44, f24 up_S 2.81), breaks at f28 (up_S 7.22) into an oversized yawing axe-chop strike peaking late at f53 (maxUpperVsStart 17.07, maxLowerVsStart 6.70, maxPedestalVsStart 3.54, axe blurs/enlarges at f52), lingers past f72 (tailF72_end_maxUpE 9.43), recovers late at f84 (up_S 3.10), and holds f84-f93 (f93 up_E 3.20). Loud audio (-23.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Wiglaf_LungeAttack remains authority. Both variants fail silent audio (-30.4 / -23.6 dBFS) with pedestal drift (3.32 / 3.54) and lower-body yaw (7.16 / 6.70); X breaks early at f12 and drifts in the tail; Y peaks late at f53 and lingers past f72 (primary noted f24-f84 axe-chop arc as timing_cue_only, adversarial rejected due to oversized/blurred axe swing, pedestal drift 3.54, lower-body yaw, and late f84 return)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/A/ref.mp4",
+      "sha256": "69656baaf17a978606c67fc2efa5b6009b048de9bc1d46321f1f6d172f8d52ce"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/LungeAttack/B/ref.mp4",
+      "sha256": "d865b2d123eb626c38f838df85d82fcd6837e668834632aa481ab3cd6f0cff46"
+    }
+  ],
+  "packet": {
+    "packetId": "4f1d1b903aa6fcd0bc915182874e225f83574f35c89d76a66a652fd308c2370e",
+    "clipId": "Wiglaf-LungeAttack",
+    "variantMapSha256": "62c46ef884922d04a9e2bca5e35b109a90c5e5db2c4152bf28200f9d67693f28",
+    "payloadSha256": {
+      "brief.md": "e05a84dac69626bb4968c62e8e98951e22a77fc4dd12d49f904b96f30e7f5e8e",
+      "end.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "figure.png": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "metrics.json": "7e418c921e07acc3c24dce7c06f12ea6ad726d184e77357df7b2d5bf34247e18",
+      "native-f7.png": "13c473f6c1820ce36dc24ea2245feae3efcb73a4ae1cfc8d76486b0c08fbfbcd",
+      "profile.png": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
+      "X-dense.jpg": "0f3afbf3777ce4e89f1af966ff49185a14e7026313c7c59570528dbe22b77a7f",
+      "X-frames.jpg": "b6b37c5645a23d11dc6b589e0b03cd04b2401d40ddcbbafa95a2d6b138ac4f68",
+      "X.mp4": "c83920da0b4c279b872c8eef51fc31a4544f2898813480f19c7f4afc9ff20cf5",
+      "Y-dense.jpg": "b9b24bcc19d6a43c5459ff1cce382a7427dd5f03f2a019ef9240c7174c4347d8",
+      "Y-frames.jpg": "8bdd88b7592227d490dc95f0d5b4143efdb384db4153f801ad0b7f65fd6a2b06",
+      "Y.mp4": "fd137b84f8f23a7ae917a2f74df92947b5b702ac425c5e6d7ef605ba648171de"
+    }
+  }
+}
