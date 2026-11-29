@@ -1,0 +1,68 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "RobinHood-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral, side profile and exact installed studio f15, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "ac567717be5317049aeb207530d5100bbec04a451b31f562332de2c06c3422ce",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X raises the empty right hand to the hood during f14–36, still lowering at f42. Late whole-figure shifts take the near and far feet off their marks. Y yaws slowly instead of isolating an upper-body accent; the near boot shifts ~3 px at f42 and the clip approaches neutral only late. Bow stays in the left hand and string appears continuous at inspected frames."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "Native f15 keeps soles and rim registered with about four pixels of localized head/chest motion. X occludes the face from f16 to f36 and moves its boot and bow tip again by f93. Y has coupled hips and sole yaw beginning by f16. Neither provides a clean motion cue. Both AAC streams contain signal."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Large hand-to-hood gesture and late yaw with shifting feet, bow and quiver outline.",
+    "Y": "Slow whole-body yaw with some sole motion and a delayed near-return; upright bow silhouette stays intact."
+  },
+  "transfer": {
+    "status": "native_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Reuse verified native f15 amplitude and rooted support. No paired Flow gesture should replace it."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/ref.mp4",
+      "sha256": "7e55de74cbd8fa087944abd532369ff1a6ee2078e5f6d3b196828b6ab62b407a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/ref.mp4",
+      "sha256": "f168b071384471228a643dfde7094e091805cbc2d54cd9eb1b1dca845612c123"
+    }
+  ],
+  "packet": {
+    "packetId": "ac567717be5317049aeb207530d5100bbec04a451b31f562332de2c06c3422ce",
+    "clipId": "RobinHood-Idle",
+    "variantMapSha256": "11e4b1a97163d052c4cb5d3344cdd725f16c26dc1b74bd1a90a8cf300b48c71c",
+    "payloadSha256": {
+      "brief.md": "32d6850cd232934c8a917342d1099cc4aa2f00c6357a94690682e860798373fd",
+      "end.png": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+      "figure.png": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+      "native-f15.png": "19ddef48a8a1ec9010651f0a1f7c80d20f53ee26781b4aca88d39d797c468477",
+      "profile.png": "61197f000e3945acbc56585d2da4fe354915bd6769bb75d97b91fb21fa5e2ce3",
+      "X-frames.jpg": "36e6f3bf8d2d7a95534db4d6646104581697b5187c8a3f48fc506ef08a93e60d",
+      "X.mp4": "04ee65be5aa272d270aecde45e65feb12e4a3dab43963b764880ab974f0d5ced",
+      "Y-frames.jpg": "84df0f224dbafc076f88dbc4a03da438d71920961be7fad8a3b016499fcbe5a3",
+      "Y.mp4": "6e475c99c2a4688224a1a44b931820283f5f84a479f837ef97c34860259834df"
+    }
+  }
+}

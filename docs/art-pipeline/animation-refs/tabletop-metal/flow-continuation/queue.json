@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:44:56+00:00",
+  "updatedAt": "2026-11-29T10:47:56+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -17257,9 +17257,306 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "RobinHood-Idle",
+      "projectTitle": "Unmatched — RobinHood Idle A-B",
+      "projectUrl": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+        "sha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+        "endPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+        "endSHA256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png",
+        "profileCheckSHA256": "61197f000e3945acbc56585d2da4fe354915bd6769bb75d97b91fb21fa5e2ce3",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.json",
+          "sha256": "ca3b4e65377b5c8dc62544058a0296bbe7ba337f576519187fb704bde3f2e339"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613"
+      },
+      "runtimeBaseline": {
+        "checkedAtCommit": "1a02d8303865d957a05e96cce1dead1e2fa4f7c6",
+        "fighterKey": "RobinHood",
+        "assetId": "ASSET-ROBIN-HOOD-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.AM_RobinHood_Idle",
+        "runtimeBoneCount": 5,
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 16,
+        "nativeBoardFrameSeconds": 0.6666666666666666,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.uasset",
+          "sha256": "17df6ff1ee4d182efc90ec0a47299c556a41a01f78d9fdead79ccbbf270dee0a"
+        },
+        "boardProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+          "boards": [
+            "Marmoreal",
+            "Sarpedon"
+          ],
+          "frame": 16,
+          "rootDeltaUU": 0
+        },
+        "legacyPlanTiming": {
+          "fps": 24,
+          "intervals": 60,
+          "loop": true,
+          "lastPose": "rest",
+          "contactFrame": null
+        },
+        "legacyPlanHandoff": {
+          "currentClips": "idle_only",
+          "rigAction": "skin_for_animation"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261129-combat-motion-source/AM_RobinHood_Idle.fbx",
+          "sha256": "d098578a15fa02cc40564b75e914ec55451abb2bcaa56a2196a1e55db2a9518d"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.25,
+        "oneAccentAround": 1.48,
+        "exactEndFrom": 1.75,
+        "holdEndUntil": 4,
+        "maxMotionWindow": 0.5,
+        "minimumStillFraction": 0.875
+      },
+      "reviewPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json",
+      "variants": [
+        {
+          "id": "RobinHood-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий наклон головы, руки и лук неподвижны.",
+          "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Tip his head a little as if listening and immediately return it. Keep both hands, bow, quiver, chest and hips steady. Keep all arrows in the quiver.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
+            "sha256": "2a5ee0e097e399f13795f9d828728d3cb3894bd3dedf826daea67add1758c4c7"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/ref.mp4",
+            "sha256": "7e55de74cbd8fa087944abd532369ff1a6ee2078e5f6d3b196828b6ab62b407a"
+          },
+          "submittedAt": "2026-11-29T10:44:31.233Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "14b78fd6",
+          "mediaUrl": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613/edit/e2bb6ac6-5f66-4770-91a2-ce3dfcd0343a",
+          "downloadRequestedAt": "2026-11-29T10:46:07.879Z",
+          "downloadedAt": "2026-11-29T10:46:11.422937+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/ref.mp4",
+            "sha256": "7e55de74cbd8fa087944abd532369ff1a6ee2078e5f6d3b196828b6ab62b407a",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "335784"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_subtle_head_mov…_14b78fd6.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.2,
+              "max_volume": -31.2
+            }
+          },
+          "verifiedAt": "2026-11-29T10:46:25.874Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "ac567717be5317049aeb207530d5100bbec04a451b31f562332de2c06c3422ce",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json"
+          }
+        },
+        {
+          "id": "RobinHood-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкое расслабление правого плеча.",
+          "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Let the right shoulder relax by a fraction, then come back into place naturally. Hold both hands low in their original positions and pin the bow and quiver. Keep his head facing the same way.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
+            "sha256": "def7d00370aca2a8608f60c1d4dfd88256c8367c24365432a20aa899a1a5dacd"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/ref.mp4",
+            "sha256": "f168b071384471228a643dfde7094e091805cbc2d54cd9eb1b1dca845612c123"
+          },
+          "submittedAt": "2026-11-29T10:44:34.420Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "88f129c6",
+          "mediaUrl": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613/edit/6f60226a-1466-4389-88ee-4d2cbb9ced3b",
+          "downloadRequestedAt": "2026-11-29T10:46:14.592Z",
+          "downloadedAt": "2026-11-29T10:46:17.158865+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/ref.mp4",
+            "sha256": "f168b071384471228a643dfde7094e091805cbc2d54cd9eb1b1dca845612c123",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "310066"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_Robin_Hood_upper-body_…_88f129c6.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.5,
+              "max_volume": -48.3
+            }
+          },
+          "verifiedAt": "2026-11-29T10:46:25.874Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "ac567717be5317049aeb207530d5100bbec04a451b31f562332de2c06c3422ce",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-idle-f15.png",
+        "sha256": "19ddef48a8a1ec9010651f0a1f7c80d20f53ee26781b4aca88d39d797c468477",
+        "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-idle.json",
+        "proofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9",
+        "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "inputUploadConfirmedAt": "2026-11-29T10:44:26.833Z",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "ac567717be5317049aeb207530d5100bbec04a451b31f562332de2c06c3422ce",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "RobinHood-Idle-A",
+  "nextGenerationVariant": "RobinHood-LungeAttack-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -17275,9 +17572,9 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "RobinHood-Idle",
-    "projectTitle": "Unmatched — RobinHood Idle A-B",
-    "projectUrl": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613",
+    "clip": "RobinHood-LungeAttack",
+    "projectTitle": "Unmatched — RobinHood LungeAttack A-B",
+    "projectUrl": "https://flow.google.com/project/4b7521d7-4215-471f-ada7-18058fb48c3a",
     "status": "rendering",
     "input": {
       "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
@@ -17303,22 +17600,24 @@
       "flowAssetProject": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613"
     },
     "runtimeBaseline": {
-      "checkedAtCommit": "1a02d8303865d957a05e96cce1dead1e2fa4f7c6",
       "fighterKey": "RobinHood",
       "assetId": "ASSET-ROBIN-HOOD-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.AM_RobinHood_Idle",
-      "runtimeBoneCount": 5,
+      "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_LungeAttack.AM_RobinHood_LungeAttack",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 16,
-      "nativeBoardFrameSeconds": 0.6666666666666666,
+      "runtimeIntervals": 14,
+      "runtimeKeys": 15,
+      "runtimeLoop": false,
+      "durationSeconds": 0.5833333333333334,
+      "contactFrame": 7,
+      "nativeBoardFrame": 7,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.uasset",
-        "sha256": "17df6ff1ee4d182efc90ec0a47299c556a41a01f78d9fdead79ccbbf270dee0a"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_LungeAttack.uasset",
+        "sha256": "2a6ffa3e60bbdb70a68423053f6a1b17b8a0bf9aa2614b9a5e32edbb68e996f5"
+      },
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261129-combat-motion-source/AM_RobinHood_LungeAttack.fbx",
+        "sha256": "937f3efa69195f0de038bcdeed99f66bbca7d3e395c069895703a31e8f011865"
       },
       "boardProof": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
@@ -17327,82 +17626,65 @@
           "Marmoreal",
           "Sarpedon"
         ],
-        "frame": 16,
+        "frame": 7,
         "rootDeltaUU": 0
       },
-      "legacyPlanTiming": {
-        "fps": 24,
-        "intervals": 60,
-        "loop": true,
-        "lastPose": "rest",
-        "contactFrame": null
-      },
-      "legacyPlanHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation"
-      },
-      "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261129-combat-motion-source/AM_RobinHood_Idle.fbx",
-        "sha256": "d098578a15fa02cc40564b75e914ec55451abb2bcaa56a2196a1e55db2a9518d"
-      }
+      "scope": "The left-hand bow is skinned. Chord changes about 0.585 UU across sampled frames. No independent bow-string, arrow or nock track exists."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 1.25,
-      "oneAccentAround": 1.48,
-      "exactEndFrom": 1.75,
-      "holdEndUntil": 4,
-      "maxMotionWindow": 0.5,
-      "minimumStillFraction": 0.875
+      "holdStartUntil": 1.1,
+      "oneAccentAround": 1.45,
+      "exactEndFrom": 1.9,
+      "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/review.json",
     "variants": [
       {
-        "id": "RobinHood-Idle-A",
+        "id": "RobinHood-LungeAttack-A",
         "variant": "A",
         "status": "submitted",
-        "boundedDirection": "Короткий наклон головы, руки и лук неподвижны.",
-        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Tip his head a little as if listening and immediately return it. Keep both hands, bow, quiver, chest and hips steady. Keep all arrows in the quiver.",
+        "boundedDirection": "Короткая подача груди и левого предплечья с исходным луком.",
+        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the identical supplied Start and End frames. Keep both soles on their original marks, hips quiet, and camera, lighting, framing and complete pedestal rim fixed. Preserve his original upright longbow in his left hand, continuous string, full quiver and original empty right hand. Hold neutral through 1.10 s, make one compact upper-body accent around 1.45 s, return exactly to neutral by 1.90 s and hold through 4.00 s. Keep the shot silent. Press the upper chest forward once with a very small advance of his left forearm and original bow together, then settle back. Keep the right hand low, the bow almost upright and all arrows in the quiver.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
-          "sha256": "2a5ee0e097e399f13795f9d828728d3cb3894bd3dedf826daea67add1758c4c7"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+          "sha256": "72c0384de1a5e33d34469e0e07ab7d55940adc8287c7ba555124a3c20c959864"
         },
-        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:44:31.233Z",
+        "submittedAt": "2026-11-29T10:47:24.670Z",
         "inputVerified": true
       },
       {
-        "id": "RobinHood-Idle-B",
+        "id": "RobinHood-LungeAttack-B",
         "variant": "B",
         "status": "submitted",
-        "boundedDirection": "Лёгкое расслабление правого плеча.",
-        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Let the right shoulder relax by a fraction, then come back into place naturally. Hold both hands low in their original positions and pin the bow and quiver. Keep his head facing the same way.",
+        "boundedDirection": "Короткая подача свободного правого плеча, затем груди.",
+        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the identical supplied Start and End frames. Keep both soles on their original marks, hips quiet, and camera, lighting, framing and complete pedestal rim fixed. Preserve his original upright longbow in his left hand, continuous string, full quiver and original empty right hand. Hold neutral through 1.10 s, make one compact upper-body accent around 1.45 s, return exactly to neutral by 1.90 s and hold through 4.00 s. Keep the shot silent. Lead with a small forward set of his free right shoulder, and let his chest follow in one compact beat. Keep the original right hand low, the left-hand bow and string continuous and all arrows in the quiver.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
-          "sha256": "def7d00370aca2a8608f60c1d4dfd88256c8367c24365432a20aa899a1a5dacd"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json",
+          "sha256": "1d0370eae034090b015c2d736d9acf0a0a125740bbfcd0d2ffd577dd709f6a51"
         },
-        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:44:34.420Z",
+        "submittedAt": "2026-11-29T10:47:27.757Z",
         "inputVerified": true
       }
     ],
     "peakControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 7,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-idle-f15.png",
-      "sha256": "19ddef48a8a1ec9010651f0a1f7c80d20f53ee26781b4aca88d39d797c468477",
-      "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-idle.json",
-      "proofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9",
-      "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
-    },
-    "inputUploadConfirmedAt": "2026-11-29T10:44:26.833Z"
+      "timeSeconds": 0.2916666666666667,
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-lunge-f7.png",
+      "sha256": "41e7659057639117ddfcc881eee66e57bebc596886cd1b0a297aafaddc8e4a9b",
+      "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-lunge.json",
+      "proofSHA256": "b1bc25a3702edede380351e65dfc4756eb9207646371f5e64054729df50ffe4a",
+      "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
+    }
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -18086,6 +18368,24 @@
         "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-idle.json",
         "proofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9",
         "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "RobinHood-LungeAttack": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-lunge-attack-prepared.json",
+        "sha256": "e91c0a97fc1cca40dceb0d5c24ae691dd06a86b7f0a1fbf8720a1e96d33c4526"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-lunge-f7.png",
+        "sha256": "41e7659057639117ddfcc881eee66e57bebc596886cd1b0a297aafaddc8e4a9b",
+        "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-lunge.json",
+        "proofSHA256": "b1bc25a3702edede380351e65dfc4756eb9207646371f5e64054729df50ffe4a",
+        "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
       }
     }
   },
