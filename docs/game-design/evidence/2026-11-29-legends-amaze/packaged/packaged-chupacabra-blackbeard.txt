@@ -1,0 +1,156 @@
+ROOM packaged-chupacabra-blackbeard 9YSD95
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Chupacabra', True], ['Blackbeard', True]]}
+INITIAL [('f-0-hero', 'Chupacabra', 14)]
+FIGURES 1 [('f-0-hero', 'Chupacabra', 14, 2, 2), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+9YSD95 seq=1 turn=1 seat=0 begin maneuver
+9YSD95 seq=2 turn=1 seat=0 Chupacabra moves to S35
+FIGURES 3 [('f-0-hero', 'Chupacabra', 14, 4, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+9YSD95 seq=3 turn=1 seat=0 Chupacabra: Ravenous lunge vs Seadog
+DEFENSE WINDOW 4 Ravenous lunge 3 Seadog
+9YSD95 seq=4 turn=1 seat=1 no defense
+NAMED_REVEAL 4 Chupacabra Ravenous lunge
+FIGURES 5 [('f-0-hero', 'Chupacabra', 14, 4, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 0, 5, 5)]
+COMBAT 5 3 0 3 False [('HEAL', 2, 'APPLIED', 'Ravenous lunge')] [('Chupacabra', 14), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+CHOICE 5 seat=0 kind=CHOOSE_ONE id=ability-chupacabra-draw-p0 optional=True options=[{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+OPTIONS_PICK 5 0 Do not draw
+9YSD95 seq=5 turn=1 seat=0 CHOOSE_ONE
+9YSD95 seq=6 turn=2 seat=1 CHOOSE_ONE
+9YSD95 seq=7 turn=2 seat=1 Blackbeard: Queen Anne's revenge vs Chupacabra
+DEFENSE WINDOW 8 Queen Anne's revenge 7 Chupacabra
+9YSD95 seq=8 turn=2 seat=0 Chupacabra defends with Natural toughness
+CHOICE 10 seat=0 kind=CHOOSE_ONE id=cmq7d7ao40077wi7482q2x030:DURING_COMBAT:0:ransom:9 optional=None options=[{'index': 0, 'label': 'Сохранить дублоны'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}, {'index': 2, 'label': 'Заплатить дублоны (2)'}]
+OPTIONS_PICK 10 0 Сохранить дублоны
+9YSD95 seq=10 turn=2 seat=0 CHOOSE_ONE
+FIGURES 11 [('f-0-hero', 'Chupacabra', 10, 4, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 0, 5, 5)]
+COMBAT 11 7 3 4 False [('BLACKBEARD_RANSOM', None, 'CHOICE', "Queen Anne's revenge"), ('RETURN_TO_HAND', None, 'APPLIED', 'Natural toughness')] [('Chupacabra', 10), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+9YSD95 seq=11 turn=2 seat=1 Blackbeard: Fearsome and calculating vs Chupacabra
+9YSD95 seq=11 turn=2 seat=1 Blackbeard: Fearsome and calculating vs Chupacabra
+DEFENSE WINDOW 12 Fearsome and calculating 3 Chupacabra
+9YSD95 seq=12 turn=2 seat=0 Chupacabra defends with Wounded beast
+NAMED_REVEAL 12 Blackbeard Fearsome and calculating
+CHOICE 14 seat=0 kind=CHOOSE_ONE id=cmq7d7ao0006zwi74ubtjo45m:ON_REVEAL:0:ransom:13 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 14 0 Принять эффект
+9YSD95 seq=14 turn=2 seat=0 CHOOSE_ONE
+CHOICE 15 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7ao0006zwi74ubtjo45m:ON_REVEAL:0:effect:REVEALED_CARD_CHOICE-s14-p1 optional=None options=[]
+REVEALED ['The more they struggle', 'Natural toughness', 'Tooth and tail', 'Natural toughness']
+9YSD95 seq=15 turn=2 seat=1 REVEALED_CARD_CHOICE
+COMBAT 16 3 3 0 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Fearsome and calculating'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Fearsome and calculating')] [('Chupacabra', 10), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+9YSD95 seq=16 turn=2 seat=1 Blackbeard: No prey, no pay vs Chupacabra
+9YSD95 seq=16 turn=2 seat=1 Blackbeard: No prey, no pay vs Chupacabra
+DEFENSE WINDOW 17 No prey, no pay 2 Chupacabra
+9YSD95 seq=17 turn=2 seat=0 Chupacabra defends with Natural toughness
+CHOICE 19 seat=1 kind=BOOST_CHOICE id=cmq7d7ao30075wi74qiu75d8y-during-0-boost-18 optional=True options=[]
+9YSD95 seq=19 turn=2 seat=1 BOOST_CHOICE
+COMBAT 20 3 3 0 False [('BOOST', None, 'CHOICE', 'No prey, no pay')] [('Chupacabra', 10), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+9YSD95 seq=20 turn=3 seat=0 begin maneuver
+9YSD95 seq=21 turn=3 seat=0 Chupacabra moves to S36
+FIGURES 22 [('f-0-hero', 'Chupacabra', 10, 5, 5), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 0, 5, 5)]
+9YSD95 seq=22 turn=3 seat=0 Chupacabra: Feeding vs Blackbeard
+DEFENSE WINDOW 23 Feeding 4 Blackbeard
+9YSD95 seq=23 turn=3 seat=1 Blackbeard defends with No prey, no pay
+FIGURES 25 [('f-0-hero', 'Chupacabra', 10, 5, 5), ('f-1-hero', 'Blackbeard', 11, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 0, 5, 5)]
+COMBAT 25 4 2 2 False [('BOOST', None, 'APPLIED', 'No prey, no pay')] [('Chupacabra', 10), ('Blackbeard', 11), ('Seadog', 1), ('Seadog', 0)]
+OPTIONS_PICK 25 0 Do not draw
+9YSD95 seq=25 turn=3 seat=0 CHOOSE_ONE
+9YSD95 seq=26 turn=4 seat=1 begin maneuver
+9YSD95 seq=27 turn=4 seat=1 draw without moving
+9YSD95 seq=28 turn=4 seat=1 Blackbeard: Show a leg! vs Chupacabra
+DEFENSE WINDOW 29 Show a leg! 2 Chupacabra
+9YSD95 seq=29 turn=4 seat=0 Chupacabra defends with Natural toughness
+CHOICE 31 seat=1 kind=PLACE id=cmq7d7ao20073wi74zi3j3g38:AFTER_COMBAT:0-p0 optional=False options=[]
+9YSD95 seq=31 turn=4 seat=1 PLACE
+FIGURES 32 [('f-0-hero', 'Chupacabra', 10, 5, 5), ('f-1-hero', 'Blackbeard', 11, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+COMBAT 32 2 3 0 False [('RETURN_DEFEATED', None, 'CHOICE', 'Show a leg!')] [('Chupacabra', 10), ('Blackbeard', 11), ('Seadog', 1), ('Seadog', 1)]
+9YSD95 seq=32 turn=5 seat=0 Chupacabra: Tooth and tail vs Blackbeard
+9YSD95 seq=32 turn=5 seat=0 Chupacabra: Tooth and tail vs Blackbeard
+DEFENSE WINDOW 33 Tooth and tail 2 Blackbeard
+9YSD95 seq=33 turn=5 seat=1 no defense
+FIGURES 34 [('f-0-hero', 'Chupacabra', 10, 5, 5), ('f-1-hero', 'Blackbeard', 9, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+CHOICE 34 seat=0 kind=TARGET_FIGHTER id=cmq7d7aqd00a9wi74a7il01d6:AFTER_COMBAT:0-s33-p0 optional=True options=[]
+9YSD95 seq=34 turn=5 seat=0 TARGET_FIGHTER
+FIGURES 35 [('f-0-hero', 'Chupacabra', 11, 5, 5), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+COMBAT 35 2 0 2 False [('DAMAGE', 1, 'CHOICE', 'Tooth and tail')] [('Chupacabra', 11), ('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1)]
+OPTIONS_PICK 35 0 Do not draw
+9YSD95 seq=35 turn=5 seat=0 CHOOSE_ONE
+OPTIONS_PICK 35 0 Do not draw
+9YSD95 seq=35 turn=5 seat=0 CHOOSE_ONE
+9YSD95 seq=36 turn=5 seat=0 begin maneuver
+9YSD95 seq=37 turn=5 seat=0 Chupacabra moves to S31
+FIGURES 38 [('f-0-hero', 'Chupacabra', 11, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+9YSD95 seq=38 turn=6 seat=1 begin maneuver
+9YSD95 seq=39 turn=6 seat=1 Seadog moves to S36
+FIGURES 40 [('f-0-hero', 'Chupacabra', 11, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+9YSD95 seq=40 turn=6 seat=1 Seadog: Parley vs Chupacabra
+DEFENSE WINDOW 41 Parley 3 Chupacabra
+9YSD95 seq=41 turn=6 seat=0 no defense
+CHOICE 42 seat=0 kind=CHOOSE_ONE id=cmq7d7any006xwi74vk8lkrb8:ON_REVEAL:0:ransom:41 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (2)'}]
+OPTIONS_PICK 42 0 Принять эффект
+9YSD95 seq=42 turn=6 seat=0 CHOOSE_ONE
+FIGURES 43 [('f-0-hero', 'Chupacabra', 8, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+COMBAT 43 3 0 3 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Parley'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Parley')] [('Chupacabra', 8), ('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1)]
+9YSD95 seq=43 turn=7 seat=0 begin maneuver
+9YSD95 seq=44 turn=7 seat=0 Chupacabra moves to S35
+FIGURES 45 [('f-0-hero', 'Chupacabra', 8, 4, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+9YSD95 seq=45 turn=7 seat=0 Chupacabra: scheme Unsettle
+CHOICE 46 seat=0 kind=CHOOSE_ONE id=cmq7d7aqc00a7wi74c2cv0lx7:ON_PLAY:0-p0 optional=None options=[{'index': 0, 'label': 'Соперник сбрасывает одну карту'}, {'index': 1, 'label': 'Получить 2 урона, соперник сбрасывает две карты'}]
+OPTIONS_PICK 46 0 Соперник сбрасывает одну карту
+9YSD95 seq=46 turn=7 seat=0 CHOOSE_ONE
+9YSD95 seq=47 turn=8 seat=1 begin maneuver
+9YSD95 seq=48 turn=8 seat=1 draw without moving
+9YSD95 seq=49 turn=8 seat=1 Blackbeard: Fearsome and calculating vs Chupacabra
+DEFENSE WINDOW 50 Fearsome and calculating 3 Chupacabra
+9YSD95 seq=50 turn=8 seat=0 no defense
+CHOICE 51 seat=0 kind=CHOOSE_ONE id=cmq7d7ao0006zwi74ubtjo45m:ON_REVEAL:0:ransom:50 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 51 0 Принять эффект
+9YSD95 seq=51 turn=8 seat=0 CHOOSE_ONE
+CHOICE 52 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7ao0006zwi74ubtjo45m:ON_REVEAL:0:effect:REVEALED_CARD_CHOICE-s51-p1 optional=None options=[]
+REVEALED ['The more they struggle']
+9YSD95 seq=52 turn=8 seat=1 REVEALED_CARD_CHOICE
+FIGURES 53 [('f-0-hero', 'Chupacabra', 5, 4, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+COMBAT 53 3 0 3 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Fearsome and calculating'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Fearsome and calculating')] [('Chupacabra', 5), ('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1)]
+9YSD95 seq=53 turn=9 seat=0 begin maneuver
+9YSD95 seq=54 turn=9 seat=0 Chupacabra moves to S31
+FIGURES 55 [('f-0-hero', 'Chupacabra', 5, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 1, 3, 2)]
+9YSD95 seq=55 turn=9 seat=0 Chupacabra: Blood in the air vs Seadog
+DEFENSE WINDOW 56 Blood in the air 4 Seadog
+9YSD95 seq=56 turn=9 seat=1 no defense
+FIGURES 57 [('f-0-hero', 'Chupacabra', 5, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 5, 5), ('f-1-sk1', 'Seadog', 0, 3, 2)]
+COMBAT 57 4 0 4 False [] [('Chupacabra', 5), ('Blackbeard', 8), ('Seadog', 1), ('Seadog', 0)]
+OPTIONS_PICK 57 0 Do not draw
+9YSD95 seq=57 turn=9 seat=0 CHOOSE_ONE
+9YSD95 seq=58 turn=10 seat=1 begin maneuver
+9YSD95 seq=59 turn=10 seat=1 draw without moving
+9YSD95 seq=60 turn=10 seat=1 begin maneuver
+9YSD95 seq=61 turn=10 seat=1 Seadog moves to S35
+FIGURES 62 [('f-0-hero', 'Chupacabra', 5, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 1, 4, 4), ('f-1-sk1', 'Seadog', 0, 3, 2)]
+9YSD95 seq=62 turn=11 seat=0 begin maneuver
+9YSD95 seq=63 turn=11 seat=0 draw without moving
+9YSD95 seq=64 turn=11 seat=0 Chupacabra: Feint vs Seadog
+DEFENSE WINDOW 65 Feint 2 Seadog
+9YSD95 seq=65 turn=11 seat=1 no defense
+FIGURES 66 [('f-0-hero', 'Chupacabra', 5, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 0, 4, 4), ('f-1-sk1', 'Seadog', 0, 3, 2)]
+COMBAT 66 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Chupacabra', 5), ('Blackbeard', 8), ('Seadog', 0), ('Seadog', 0)]
+OPTIONS_PICK 66 0 Do not draw
+9YSD95 seq=66 turn=11 seat=0 CHOOSE_ONE
+9YSD95 seq=67 turn=12 seat=1 Blackbeard: Give no quarter vs Chupacabra
+DEFENSE WINDOW 68 Give no quarter 3 Chupacabra
+9YSD95 seq=68 turn=12 seat=0 no defense
+FIGURES 69 [('f-0-hero', 'Chupacabra', 2, 3, 4), ('f-1-hero', 'Blackbeard', 8, 5, 4), ('f-1-sk0', 'Seadog', 0, 4, 4), ('f-1-sk1', 'Seadog', 0, 3, 2)]
+CHOICE 69 seat=0 kind=CHOOSE_ONE id=cmq7d7anx006vwi745tl81kou:AFTER_COMBAT:0:ransom:68 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 69 0 Принять эффект
+9YSD95 seq=69 turn=12 seat=0 CHOOSE_ONE
+COMBAT 70 3 0 3 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Give no quarter'), ('GAIN_ACTION', 1, 'APPLIED', 'Give no quarter')] [('Chupacabra', 2), ('Blackbeard', 8), ('Seadog', 0), ('Seadog', 0)]
+9YSD95 seq=70 turn=12 seat=1 begin maneuver
+9YSD95 seq=71 turn=12 seat=1 draw without moving
+9YSD95 seq=72 turn=12 seat=1 Blackbeard: Avast Ye! vs Chupacabra
+DEFENSE WINDOW 73 Avast Ye! 5 Chupacabra
+9YSD95 seq=73 turn=12 seat=0 no defense
+CHOICE 74 seat=0 kind=CHOOSE_ONE id=cmq7d7anw006twi740yplz2co:ON_REVEAL:0:ransom:73 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 74 0 Принять эффект
+9YSD95 seq=74 turn=12 seat=0 CHOOSE_ONE
+FINAL code=9YSD95 status=FINISHED game=cmx18bsm5005pnw0syfw9h1ez turn=12 seq=75 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Chupacabra 0
+FINAL FIGHTER Blackbeard 8
+FINAL FIGHTER Seadog 0
+FINAL FIGHTER Seadog 0
