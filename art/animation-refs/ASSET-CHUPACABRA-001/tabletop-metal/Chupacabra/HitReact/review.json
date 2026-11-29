@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Chupacabra-HitReact",
+  "packetId": "45b137311af83d19113ccf0d9bec8ab9b06c16ed450baa84a1c08224d67a9ade",
+  "reviewProtocol": "Two independent blind reviews of the same packet. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "sharedObservation": "Оба ролика меняют силуэт фигуры и запаздывают с возвратом в стойку. Около f53 (2,21 с) фигура ещё движется или удерживает изменённую позу. Диск и ракурс визуально стабильны.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "45b137311af83d19113ccf0d9bec8ab9b06c16ed450baa84a1c08224d67a9ade",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Подъём ближней кисти начинается на f25–31. На f42–66 кисть остаётся у головы, отдельно закручивается хвост и меняется положение ближних пальцев стопы. Возврат к близкой нейтрали около f86.",
+        "Y": "На f31 ещё идёт наклон вперёд. На f50–66 новый подъём груди и головы меняет челюсть. С f24 меняется хвост. Возврат к близкой нейтрали около f85."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          18,
+          20
+        ],
+        "seconds": [
+          0.75,
+          0.833
+        ],
+        "observation": "Начало небольшого движения груди и головы до видимой смены контура хвоста."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "45b137311af83d19113ccf0d9bec8ab9b06c16ed450baa84a1c08224d67a9ade",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Лапа у головы на f39–46, поза удерживается до f67. Когти округляются, хвост проходит между ногами, ближняя стопа смещается примерно на 8–9 пикселей на f48–70.",
+        "Y": "Начало на f17–18, наклон на f36–40, второй акцент головы и груди на f57–64. При стабильных стопах меняются морда, гребень и хвост. Оба ролика возвращаются к близкой нейтрали около f86."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          25,
+          27
+        ],
+        "seconds": [
+          1.042,
+          1.125
+        ],
+        "observation": "Небольшой начальный отвод ближнего предплечья до его широкого подъёма."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [
+      {
+        "variant": "A",
+        "frames": [
+          18,
+          20
+        ],
+        "seconds": [
+          0.75,
+          0.833
+        ]
+      },
+      {
+        "variant": "B",
+        "frames": [
+          25,
+          27
+        ],
+        "seconds": [
+          1.042,
+          1.125
+        ]
+      }
+    ],
+    "rigNotes": "Рецензенты отметили разные начальные движения. Для полного переноса нужен один чистый короткий откат, без шага, движения хвоста и деформаций пасти или когтей. У игрового рига пик на f2, нейтраль на f10 при 24 fps."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/HitReact/B/ref.mp4",
+      "sha256": "46b80475fcc03005dac86d2a5d6293484faf550acfdc07e80fc066d6dfab33a6"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/HitReact/A/ref.mp4",
+      "sha256": "876de192bbd5c63d86fa033bcb30725066327852b7edfa8dec6326a564897c5e"
+    }
+  },
+  "packet": {
+    "packetId": "45b137311af83d19113ccf0d9bec8ab9b06c16ed450baa84a1c08224d67a9ade",
+    "clipId": "Chupacabra-HitReact",
+    "variantMapSha256": "8f4384eadbbc90b435a2aeebb159e78b89751e0f3c1062ba37d1122323ad3a53",
+    "payloadSha256": {
+      "X.mp4": "8692c1254b4003771de42cb103b68da24b0b6857945421d726b7653213dc903c",
+      "Y.mp4": "28e9a7b1457d398d4c2dadbed0562e3d9db730019a91e9f80580565a9cefc4c5",
+      "figure.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+      "profile.png": "e34ae3f874013353d4f6492a9b3dd0b548cc8fb6db7f299c14cf51501460fb88",
+      "X-frames.jpg": "9df3318905f3711be78b837db9d9570a12d21a379544ddc388946b4ab64984cb",
+      "Y-frames.jpg": "7640861a8dca63381f8699168243a3cebc6224d2b71cc5905e043d235cb4db3e",
+      "brief.md": "d70f446e083dbd1140ae1b49a328662ac848016d3868a9794c4b5385a68e31aa",
+      "end.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb"
+    }
+  }
+}
