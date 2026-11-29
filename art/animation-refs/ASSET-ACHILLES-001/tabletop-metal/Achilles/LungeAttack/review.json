@@ -1,0 +1,131 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Achilles-LungeAttack",
+  "packetId": "4199c5341f5d1c08696936f9bd6fe90e0da888a501e87ec11c2a36cc3fa5f382",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames per variant. Both received the same exact game contact pose f7. The aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.png",
+    "sha256": "ccd11ccb5413fd8c2b36f572eaad62e3f5a8614963ae3bc02b112b0ea559ab0e",
+    "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.json",
+    "frame": 7,
+    "fps": 24,
+    "use": "Supplemental game contact pose for blind review and exact endpoint for a segmented retake."
+  },
+  "sharedObservation": "В обоих роликах копьё уходит далеко вправо и остаётся вытянутым на 2,50 с. В игровом f7 острие в проекции остаётся близко к груди и щиту. Поворот щита и хват читаются, диск и камера визуально стабильны. Явного шага нет, но по изменению контуров подошв нельзя подтвердить точную опору.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "4199c5341f5d1c08696936f9bd6fe90e0da888a501e87ec11c2a36cc3fa5f382",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Подготовка f20–22, дальний вынос и почти прямая правая рука f38–43, горизонтальное удержание f45–65, близкая нейтраль с f83. Щит сильнее поворачивается к камере, контуры носков меняются.",
+        "Y": "Начало f34–36, подача f46–49, почти горизонтальное удержание f58–72, близкая нейтраль с f87. Щит поворачивается меньше."
+      },
+      "cue": {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          46,
+          49
+        ],
+        "seconds": [
+          1.917,
+          2.042
+        ],
+        "motion": "Начальная подача наконечника с ещё согнутым локтем и тихим щитом. Только импульс, без переноса амплитуды и угла древка."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "4199c5341f5d1c08696936f9bd6fe90e0da888a501e87ec11c2a36cc3fa5f382",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Вынос уже виден на f37 (1,54 с), максимален на f43 (1,79 с); f60 ещё в выносе, близкая нейтраль f84. Контуры ботинок меняются на f38–64.",
+        "Y": "Копьё сначала идёт вверх на f33–46, далеко вынесено f60–70, близкая нейтраль f88. Дальний ботинок меняется мало, ближний заметнее."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          24,
+          28
+        ],
+        "seconds": [
+          1.0,
+          1.167
+        ],
+        "motion": "Ранний поворот левого щита и подготовка плеча до широкого выноса копья. Только порядок движений, опоры и хват сверять по игровому ригу."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          46,
+          49
+        ],
+        "seconds": [
+          1.917,
+          2.042
+        ],
+        "motion": "Начальная подача наконечника с ещё согнутым локтем и тихим щитом. Только импульс, без переноса амплитуды и угла древка."
+      },
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          24,
+          28
+        ],
+        "seconds": [
+          1.0,
+          1.167
+        ],
+        "motion": "Ранний поворот левого щита и подготовка плеча до широкого выноса копья. Только порядок движений, опоры и хват сверять по игровому ригу."
+      }
+    ],
+    "rigNotes": "Рецензенты выбрали разные локальные фазы. При пересъёмке задать точный игровой f7 отдельным кадром, сохранить сгиб правой руки, положение щита и подошв. Собрать подход к f7 и возврат к нейтрали с одним коротким акцентом без остановки с вытянутым копьём."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/A/ref.mp4",
+      "sha256": "ab9625bdab9a416355d7f48557d54375fb41bcbf616cfb7b08d8b8266efb5923"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/B/ref.mp4",
+      "sha256": "495277b2b468ad1c3e9f777c7fbf45a77691f84e8bacf5acfc847f011f141b08"
+    }
+  },
+  "packet": {
+    "packetId": "4199c5341f5d1c08696936f9bd6fe90e0da888a501e87ec11c2a36cc3fa5f382",
+    "clipId": "Achilles-LungeAttack",
+    "variantMapSha256": "204d99fccf2f8bf6ce9bd96460136dba39d3a82bf06b9bd6f0bc19ceb2a41940",
+    "payloadSha256": {
+      "X.mp4": "88c938562dfe795f58c63b216bba63728bcdccbe5c60b6aaddec4a46db246dfa",
+      "Y.mp4": "d3ae8177ea15fbbdeb6d0bc7fadf5528afb9e84f82610d3e7cf00927e07bf0d5",
+      "figure.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "profile.png": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+      "X-frames.jpg": "9e0075fb3039ae094f65b69538181f5400509e740935656708b3cbcaf77534dc",
+      "Y-frames.jpg": "cc420428513d20925e3038750c80ed3addd439bc66b62fa35cf48557f67ed082",
+      "brief.md": "92ccc727610cae1b17cf9a653fac942e0a8d217a62cc89a688c2bce5be72b60b"
+    }
+  }
+}
