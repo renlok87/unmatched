@@ -2,20 +2,124 @@
   "id": "Beowulf-Idle-A",
   "clip": "Beowulf-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:27:03+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
     "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
-    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png"
+    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+    "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+    "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+    "endSHA256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+      "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+      "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+    },
+    "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Breathe once with a subtle widening across the shoulders and a small drop of the left shield on the exhale. Keep the right sword steady and both feet planted. Return to the exact starting pose and hold it through the last frame."
+  "prompt": "Four-second locked studio video of this exact satin-silver Beowulf tabletop miniature. Use the same supplied image for Start and End. Keep both boots planted on their original footprints and the pedestal rim, camera, gray background, and light fixed. Keep the visible armor, helmet and beard, cast cape, straight sword in his right fist, and original round shield attached to his left arm. Hold exact neutral through 0.50 s. Make one restrained movement with a single readable accent around 1.35 s. Return smoothly to exact neutral by 2.75 s and hold it until 4.00 s. Keep the blade near upright without an outward sweep. Keep the shield compact and both props clear of the figure except at their original attachments. No step, bounce, turn, swing, second gesture, reshaping, extra objects, text, VFX, cuts or audio. Let the upper chest and fur-covered shoulders rise a fraction once, then settle on one exhale. The left forearm releases the shield a fraction down on that same exhale. Keep the right fist and sword nearly still.",
+  "preparedForGemini": {
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Breathe once with a subtle widening across the shoulders and a small drop of the left shield on the exhale. Keep the right sword steady and both feet planted. Return to the exact starting pose and hold it through the last frame."
+  },
+  "motion": "Расправляет плечи, опускает щит на выдохе",
+  "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/ref.mp4",
+    "sha256": null
+  },
+  "submissionConfirmedAt": "2026-11-29T08:24:19.491Z",
+  "mediaUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a/edit/e7e96ba2-b818-4c5e-b805-05a1677c32d2",
+  "downloadRequestedAt": "2026-11-29T08:25:09.671Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a",
+  "conversationUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a/edit/e7e96ba2-b818-4c5e-b805-05a1677c32d2",
+  "client": "Google Flow in Chrome",
+  "generationReadyAt": "2026-11-29T08:25:03.450Z",
+  "downloadedAt": "2026-11-29T13:25:29+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/ref.mp4",
+    "sha256": "9375a0cf84ad2313e0d9cc14c1853a574abb6c66d693c480b6a18dc871ebccf1",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "378831"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 56,
+        "seconds": 2.333
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_subtle_movement…_10bd2517.mp4"
+  },
+  "verifiedAt": "2026-11-29T13:25:38+05:00",
+  "visualCheck": "Flow original visually inspected for integrity. Motion fidelity is under separate blind review.",
+  "frameObservations": {
+    "first": "The supplied neutral stance is visible in the silver figure.",
+    "middle": "An outward shift of the upright sword and a small shield angle change are visible.",
+    "last": "The sword and shield look near the original pose at the contact sheet end.",
+    "audioPeakDbfs": -49.7
+  }
 }

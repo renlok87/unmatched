@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T13:24:37+05:00",
+  "updatedAt": "2026-11-29T13:26:49+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -1364,20 +1364,222 @@
         },
         "method": "Interpolate directly from exact neutral to exact compact f21 in one shallow settle, then explicitly hold duplicated End frames."
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Beowulf-Idle",
+      "projectTitle": "Unmatched — Beowulf Idle A-B",
+      "projectUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+        "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+        "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+        "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+        "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+        "endSHA256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+          "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+          "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+        },
+        "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "boardEvidence": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/beowulf-idle-board-check.json",
+          "sha256": "9c583ddb1fe5b3ce62504338837ca858e60bd460eee44e3627c6b6e2af2213d1"
+        },
+        "packagedBoards": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
+          "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_Idle.AM_Beowulf_Idle",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-idle-fit-proof/AM_Beowulf_Idle_TabletopFitProbe.fbx",
+          "sha256": "a3ee193b258182e68be85ad8b3532ca957e9d8302d4eea4932c777058e142305"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_Idle.uasset",
+          "sha256": "f8bde9e79192d845f55c5b1c8f5d152d5dd01a3d5e8f8f3782d12f6c67dadeeb"
+        },
+        "sourceGameRigAndMesh": {
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset",
+            "sha256": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c"
+          },
+          "mesh": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
+            "sha256": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c"
+          },
+          "pedestal": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
+            "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+          }
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "Beowulf",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+            "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
+            "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+          }
+        },
+        "fps": 24,
+        "intervals": 60,
+        "keys": 61,
+        "durationSeconds": 2.5,
+        "loop": true,
+        "neutralReturnFrame": 60,
+        "boardCheckedFrames": [
+          0,
+          15
+        ],
+        "boardCheckedMaps": [
+          "Marmoreal",
+          "Sarpedon"
+        ],
+        "radiusApexFrame": 15,
+        "radiusApexSeconds": 0.625,
+        "rootMotionEnabled": false,
+        "pinnedSupportFrames": {
+          "L": 61,
+          "R": 61
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 0.000682,
+          "R": 0.000579
+        },
+        "supportMasksVertexCount": {
+          "L": 352,
+          "R": 364
+        },
+        "neutralSeamShiftOfHeight": 0.0,
+        "neutralSeamVelocityOfHeight": 0.002604,
+        "swordHand": "character right",
+        "shieldArm": "character left",
+        "boardScale": 1.5999817848205566,
+        "baseBoardRadiusUU": 33.27962246746846,
+        "maxBoardRadiusUU": 33.47594958643371,
+        "boardRadiusLimitUU": 33.6,
+        "boardRadiusHeadroomUU": 0.12405041356629454,
+        "oldClipBoardRadiusUU": 34.53237924397502,
+        "rawValidationSourceSHA256": {
+          "fitProof": "ad1b342ea2e5ec6da566cd782e91b5e38e5244c166e6e83b076dd9b1cb1f4ae4",
+          "contactEvidence": "467615880d7ceab40e15dd607a3aa9f67c797816f39daa7d3038d4bc4cfc7570",
+          "clipValidation": "44e51a2e195de8e10d5af3e4bd538b9b07e3eb310d5b7285deef0d7c7e30065f"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.5,
+        "singleAccentAround": 1.35,
+        "exactEndFrom": 2.75,
+        "holdEndUntil": 4
+      },
+      "reviewFocus": [
+        "One restrained accent, with final exact neutral still from 2.75 s.",
+        "Sword stays close to its initial silhouette, avoiding an outward tip sweep. Board radius has 0.1241 UU headroom at the game scale.",
+        "Exact two boot footprints, unaltered shield/sword, stationary pedestal, camera and background."
+      ],
+      "variants": [
+        {
+          "id": "Beowulf-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Расправляет плечи, опускает щит на выдохе",
+          "prompt": "Four-second locked studio video of this exact satin-silver Beowulf tabletop miniature. Use the same supplied image for Start and End. Keep both boots planted on their original footprints and the pedestal rim, camera, gray background, and light fixed. Keep the visible armor, helmet and beard, cast cape, straight sword in his right fist, and original round shield attached to his left arm. Hold exact neutral through 0.50 s. Make one restrained movement with a single readable accent around 1.35 s. Return smoothly to exact neutral by 2.75 s and hold it until 4.00 s. Keep the blade near upright without an outward sweep. Keep the shield compact and both props clear of the figure except at their original attachments. No step, bounce, turn, swing, second gesture, reshaping, extra objects, text, VFX, cuts or audio. Let the upper chest and fur-covered shoulders rise a fraction once, then settle on one exhale. The left forearm releases the shield a fraction down on that same exhale. Keep the right fist and sword nearly still.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/ref.mp4",
+            "sha256": "9375a0cf84ad2313e0d9cc14c1853a574abb6c66d693c480b6a18dc871ebccf1"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:24:19.491Z",
+          "mediaUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a/edit/e7e96ba2-b818-4c5e-b805-05a1677c32d2",
+          "downloadRequestedAt": "2026-11-29T08:25:09.671Z"
+        },
+        {
+          "id": "Beowulf-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Коротко собирает меч и щит ближе к корпусу",
+          "prompt": "Four-second locked studio video of this exact satin-silver Beowulf tabletop miniature. Use the same supplied image for Start and End. Keep both boots planted on their original footprints and the pedestal rim, camera, gray background, and light fixed. Keep the visible armor, helmet and beard, cast cape, straight sword in his right fist, and original round shield attached to his left arm. Hold exact neutral through 0.50 s. Make one restrained movement with a single readable accent around 1.35 s. Return smoothly to exact neutral by 2.75 s and hold it until 4.00 s. Keep the blade near upright without an outward sweep. Keep the shield compact and both props clear of the figure except at their original attachments. No step, bounce, turn, swing, second gesture, reshaping, extra objects, text, VFX, cuts or audio. Let both elbows draw close in one small guard adjustment, bringing the shield and upright sword a fraction toward the torso without contact. Let the upper chest follow softly while the lower body stays planted.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/B/ref.mp4",
+            "sha256": "354fb5670696dd31a02851c4ecc645d1da3b90f64febdd9f7ac7818a8aa3e72d"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:24:29.296Z",
+          "mediaUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a/edit/0311cf21-3bde-44e7-ab4f-eec77b3a4c54",
+          "downloadRequestedAt": "2026-11-29T08:25:17.345Z"
+        }
+      ],
+      "startUpload": {
+        "status": "ready",
+        "filename": "gemini-landscape.png",
+        "projectUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.png",
+        "sha256": "511c09ed581eb526cd5b8fd11cf240ff5ee1d490287e805423e96a0e0d80f12b",
+        "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
+        "proofSHA256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
+        "frame": 15,
+        "fps": 24,
+        "use": "Exact installed Idle f15 at maximum radius, supplementary amplitude check. Both Flow variants use the same neutral Start and End."
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": "A",
+        "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Beowulf-Idle-A",
+  "nextGenerationVariant": "Beowulf-LungeAttack-A",
   "nextPair": {
-    "clip": "Beowulf-Idle",
-    "projectUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a",
-    "status": "submitted",
+    "clip": "Beowulf-LungeAttack",
+    "status": "prepared",
     "input": {
       "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
       "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
-      "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
-      "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
       "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
       "endSHA256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+      "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+      "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
       "studioReceipt": {
@@ -1411,21 +1613,34 @@
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
       "boardEvidence": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/beowulf-idle-board-check.json",
-        "sha256": "9c583ddb1fe5b3ce62504338837ca858e60bd460eee44e3627c6b6e2af2213d1"
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/lunge-fit-board-check.json",
+        "sha256": "6c84d30e7d7342c505840f7c4604448159ce5c09cfc02407d3bce0bcca15fb28"
       },
       "packagedBoards": {
         "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
         "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_Idle.AM_Beowulf_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.AM_Beowulf_LungeAttack",
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-idle-fit-proof/AM_Beowulf_Idle_TabletopFitProbe.fbx",
-        "sha256": "a3ee193b258182e68be85ad8b3532ca957e9d8302d4eea4932c777058e142305"
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-lunge-fit-proof/AM_Beowulf_LungeAttack_TabletopFitProbe.fbx",
+        "sha256": "42cce6aa3edcf19f701722fc8afc15900270ee393e32c0d221ceb93e4a5b24a9"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_Idle.uasset",
-        "sha256": "f8bde9e79192d845f55c5b1c8f5d152d5dd01a3d5e8f8f3782d12f6c67dadeeb"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.uasset",
+        "sha256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc"
+      },
+      "sourceGeometry": {
+        "root": "main",
+        "kind": "lookdev_rig_source",
+        "sourceKey": "Beowulf",
+        "body": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+          "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+        },
+        "base": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
+          "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+        }
       },
       "sourceGameRigAndMesh": {
         "skeleton": {
@@ -1441,108 +1656,98 @@
           "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
         }
       },
-      "sourceGeometry": {
-        "root": "main",
-        "kind": "lookdev_rig_source",
-        "sourceKey": "Beowulf",
-        "body": {
-          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
-          "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
-        },
-        "base": {
-          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
-          "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
-        }
+      "studioContinuityProof": {
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
+        "sha256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
+        "rawSHA256": "4c18aee131df13bb1069ab7413c0a289b6beaa57178e88429e6fbe507a74eccd"
       },
       "fps": 24,
-      "intervals": 60,
-      "keys": 61,
-      "durationSeconds": 2.5,
-      "loop": true,
-      "neutralReturnFrame": 60,
+      "intervals": 14,
+      "keys": 15,
+      "lengthSeconds": 0.5833333134651184,
+      "contactFrame": 7,
+      "contactSeconds": 0.2916666567325592,
+      "rootMotionEnabled": false,
+      "contactNotify": "Contact",
+      "neutralReturnFrame": 14,
       "boardCheckedFrames": [
         0,
-        15
+        7,
+        14
       ],
       "boardCheckedMaps": [
         "Marmoreal",
         "Sarpedon"
       ],
-      "radiusApexFrame": 15,
-      "radiusApexSeconds": 0.625,
-      "rootMotionEnabled": false,
       "pinnedSupportFrames": {
-        "L": 61,
-        "R": 61
+        "L": 15,
+        "R": 15
       },
       "supportDriftMaxOfFigureHeight": {
-        "L": 0.000682,
-        "R": 0.000579
+        "L": 0.001996,
+        "R": 0.001055
       },
       "supportMasksVertexCount": {
         "L": 352,
         "R": 364
       },
-      "neutralSeamShiftOfHeight": 0.0,
-      "neutralSeamVelocityOfHeight": 0.002604,
       "swordHand": "character right",
       "shieldArm": "character left",
       "boardScale": 1.5999817848205566,
       "baseBoardRadiusUU": 33.27962246746846,
-      "maxBoardRadiusUU": 33.47594958643371,
+      "maxBoardRadiusUU": 33.453190168717256,
       "boardRadiusLimitUU": 33.6,
-      "boardRadiusHeadroomUU": 0.12405041356629454,
-      "oldClipBoardRadiusUU": 34.53237924397502,
+      "boardRadiusHeadroomUU": 0.14680983128274505,
+      "boardRadiusApexFrame": 6.125,
+      "boardRadiusAtContactUU": 33.27962246746846,
+      "sourceSwordDirectionAtContactWorldAxes": [
+        0.46350655246658046,
+        0.7325583868631488,
+        -0.49851768840935473
+      ],
+      "boardRadiusSampleCount": 113,
+      "sourceOldMaxRadiusUU": 40.266486741576045,
+      "retainedSkinWarning": "One hidden stretched edge and zero visible torn edges in archived contact check.",
       "rawValidationSourceSHA256": {
-        "fitProof": "ad1b342ea2e5ec6da566cd782e91b5e38e5244c166e6e83b076dd9b1cb1f4ae4",
-        "contactEvidence": "467615880d7ceab40e15dd607a3aa9f67c797816f39daa7d3038d4bc4cfc7570",
-        "clipValidation": "44e51a2e195de8e10d5af3e4bd538b9b07e3eb310d5b7285deef0d7c7e30065f"
+        "studioNeutralRebuild": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5",
+        "fitProof": "9b5a9f6498a639d7851e6f0af7854afabc3bafc562866d0be467bb950ea2bc8e",
+        "contactEvidence": "7ed6c728fdfee23a7ff01eea2a5e79a5a2ee17044488d3aada377abbc9f7c6ab",
+        "clipValidation": "5a804ca1c4acc41cd84bf1e7cf6c028e14e1a5575ebe28e60636f0c399b63255"
       }
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.5,
-      "singleAccentAround": 1.35,
-      "exactEndFrom": 2.75,
-      "holdEndUntil": 4
+      "holdStartUntil": 0.55,
+      "smallWindupUntil": 1.0,
+      "oneContactAround": 1.3,
+      "exactEndFrom": 2.65,
+      "holdEndUntil": 4.0
     },
-    "reviewFocus": [
-      "One restrained accent, with final exact neutral still from 2.75 s.",
-      "Sword stays close to its initial silhouette, avoiding an outward tip sweep. Board radius has 0.1241 UU headroom at the game scale.",
-      "Exact two boot footprints, unaltered shield/sword, stationary pedestal, camera and background."
-    ],
-    "startUpload": {
-      "status": "ready",
-      "filename": "gemini-landscape.png",
-      "projectUrl": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+    "peakControl": {
+      "status": "control_prepared",
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.png",
+      "sha256": "3ba9d5da40888a99679b3de2f891055399d20714fb1759955ae31ed4f3ae9892",
+      "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.json",
+      "proofSHA256": "5f40e8ad57df233954ad7d19de74686ee3e613f3d30d9298382b5467b05ff5d8",
+      "frame": 7,
+      "fps": 24,
+      "use": "Supplemental exact installed game contact f7; generation uses shared neutral at Start and End."
     },
     "variants": [
       {
-        "id": "Beowulf-Idle-A",
-        "status": "submitted",
-        "motion": "Расправляет плечи, опускает щит на выдохе",
-        "prompt": "Four-second locked studio video of this exact satin-silver Beowulf tabletop miniature. Use the same supplied image for Start and End. Keep both boots planted on their original footprints and the pedestal rim, camera, gray background, and light fixed. Keep the visible armor, helmet and beard, cast cape, straight sword in his right fist, and original round shield attached to his left arm. Hold exact neutral through 0.50 s. Make one restrained movement with a single readable accent around 1.35 s. Return smoothly to exact neutral by 2.75 s and hold it until 4.00 s. Keep the blade near upright without an outward sweep. Keep the shield compact and both props clear of the figure except at their original attachments. No step, bounce, turn, swing, second gesture, reshaping, extra objects, text, VFX, cuts or audio. Let the upper chest and fur-covered shoulders rise a fraction once, then settle on one exhale. The left forearm releases the shield a fraction down on that same exhale. Keep the right fist and sword nearly still.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/run.json",
-        "submissionConfirmedAt": "2026-11-29T08:24:19.491Z"
+        "id": "Beowulf-LungeAttack-A",
+        "status": "prepared",
+        "motion": "Сильный рубящий акцент из-за щита",
+        "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Lead with a compact guarded diagonal: keep the raised left shield by the torso and make one short descending sword motion from close guard. Finish the stroke low and forward beside the rim without hitting the pedestal.",
+        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/run.json"
       },
       {
-        "id": "Beowulf-Idle-B",
-        "status": "submitted",
-        "motion": "Коротко собирает меч и щит ближе к корпусу",
-        "prompt": "Four-second locked studio video of this exact satin-silver Beowulf tabletop miniature. Use the same supplied image for Start and End. Keep both boots planted on their original footprints and the pedestal rim, camera, gray background, and light fixed. Keep the visible armor, helmet and beard, cast cape, straight sword in his right fist, and original round shield attached to his left arm. Hold exact neutral through 0.50 s. Make one restrained movement with a single readable accent around 1.35 s. Return smoothly to exact neutral by 2.75 s and hold it until 4.00 s. Keep the blade near upright without an outward sweep. Keep the shield compact and both props clear of the figure except at their original attachments. No step, bounce, turn, swing, second gesture, reshaping, extra objects, text, VFX, cuts or audio. Let both elbows draw close in one small guard adjustment, bringing the shield and upright sword a fraction toward the torso without contact. Let the upper chest follow softly while the lower body stays planted.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/B/run.json",
-        "submissionConfirmedAt": "2026-11-29T08:24:29.296Z"
+        "id": "Beowulf-LungeAttack-B",
+        "status": "prepared",
+        "motion": "Низкий боковой срез с коротким подъёмом щита",
+        "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Keep preparation small and give one low oblique motion across the front of the figure, narrower than the shield-to-blade starting span. Let the shield lift a fraction toward the left shoulder as the blade settles on the low contact line.",
+        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/B/run.json"
       }
-    ],
-    "peakControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.png",
-      "sha256": "511c09ed581eb526cd5b8fd11cf240ff5ee1d490287e805423e96a0e0d80f12b",
-      "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
-      "proofSHA256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
-      "frame": 15,
-      "fps": 24,
-      "use": "Exact installed Idle f15 at maximum radius, supplementary amplitude check. Both Flow variants use the same neutral Start and End."
-    }
+    ]
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",

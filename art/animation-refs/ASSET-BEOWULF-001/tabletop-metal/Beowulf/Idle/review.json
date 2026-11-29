@@ -1,0 +1,133 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Beowulf-Idle",
+  "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames per variant with the exact installed Idle f15 supplement. X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "A",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.png",
+    "sha256": "511c09ed581eb526cd5b8fd11cf240ff5ee1d490287e805423e96a0e0d80f12b",
+    "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
+    "proofSHA256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
+    "frame": 15,
+    "fps": 24,
+    "use": "Exact installed Idle f15 at maximum radius, supplementary amplitude check. Both Flow variants use the same neutral Start and End."
+  },
+  "sharedObservation": "X ближе по характеру, но меч отклоняется от исходной позиции гораздо дальше игрового f15; ботинки расходятся относительно диска. Y поднимает меч перед шлемом и широко раскрывает щит. Оба пропускают 2,75 с и после краткого возврата снова отклоняются. Камера и диск визуально стабильны.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начало f8–10, вынос f15–45, максимум f45–49. При сопоставлении одного ряда клинок ушёл примерно на 42 px против 6 px на f15 из игры. На f66 вне нейтрали, ближе всего f88, дрейф f90–93.",
+        "Y": "Начало f13, поднятый поперёк корпуса меч и раскрытый щит f32–52. На f66 рука ещё отведена, ближе к нейтрали f80–87, затем новая фаза. Пик звука −0,2 dBFS."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          10,
+          12
+        ],
+        "seconds": [
+          0.417,
+          0.5
+        ],
+        "motion": "Начальное движение правого плеча и кисти при ещё почти вертикальном клинке. Опираться на игровой f15 для амплитуды и стоп."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начинает раньше f12, клинок на f45–48 заметно сильнее отклоняется от вертикали, чем при переходе из нейтрали в игровой f15; ботинки расходятся примерно на 6 px с каждой стороны при стабильном ободе. На f66 стойка ещё широкая, около f88 проходит через нейтраль и дрейфует дальше.",
+        "Y": "Меч перед шлемом и разворот щита f22–71. Ноги устойчивы на основном движении и смещаются к f93 после возврата f80–88."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          6,
+          8
+        ],
+        "seconds": [
+          0.25,
+          0.333
+        ],
+        "motion": "Минимальный наружный перенос правого плеча и кисти до видимого изменения ботинок."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          10,
+          12
+        ],
+        "seconds": [
+          0.417,
+          0.5
+        ],
+        "motion": "Начальное движение правого плеча и кисти при ещё почти вертикальном клинке. Опираться на игровой f15 для амплитуды и стоп."
+      },
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          6,
+          8
+        ],
+        "seconds": [
+          0.25,
+          0.333
+        ],
+        "motion": "Минимальный наружный перенос правого плеча и кисти до видимого изменения ботинок."
+      }
+    ],
+    "rigNotes": "Рецензенты согласились по направлению малого движения правой стороны только в разных коротких участках. Амплитуду, тайминг, опоры и ограничение меча брать из игрового f15. По направлению Y движение меча противоположно игровому."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/A/ref.mp4",
+      "sha256": "9375a0cf84ad2313e0d9cc14c1853a574abb6c66d693c480b6a18dc871ebccf1"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/B/ref.mp4",
+      "sha256": "354fb5670696dd31a02851c4ecc645d1da3b90f64febdd9f7ac7818a8aa3e72d"
+    }
+  },
+  "packet": {
+    "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
+    "clipId": "Beowulf-Idle",
+    "variantMapSha256": "cc1176d242e08bb6d5ac297447abcfe4357ed973d2813b20a5f618e4562b15ae",
+    "payloadSha256": {
+      "X.mp4": "ed88ce4382afcb21ee0270b5a9841d654f5c9b7e91736dd0693d1ea495955bd3",
+      "Y.mp4": "e2cd0706fd451a8ac735901fe59f6326ba107a6bb69ee2e5ca07818feee0c1b7",
+      "figure.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+      "profile.png": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+      "X-frames.jpg": "5782eff71b0ee03a99d726219203ff5110d5518203da3b53764c99d280a426ae",
+      "Y-frames.jpg": "518f9de033c1158c418728dfda9d5fdb9c736e085ca9a00a32f6ac8b7bff6d66",
+      "brief.md": "03a0ed227d24b64527fd09131436216a7ee6a6fac4f608925e7a278a32ca5244",
+      "end.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+    }
+  }
+}
