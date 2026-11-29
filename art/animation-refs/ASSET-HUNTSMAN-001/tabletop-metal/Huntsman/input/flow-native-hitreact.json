@@ -1,0 +1,477 @@
+{
+  "schema": "unmatched.tabletop.huntsman-installed-hit-still/1",
+  "status": "pass",
+  "sourceGate": "source_identified",
+  "sourceRoster": {
+    "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+    "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+  },
+  "registry": {
+    "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+    "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+  },
+  "sourceStudioRecipe": {
+    "path": "tools/art/render_tabletop_gemini_input.py",
+    "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+  },
+  "studioStartEnd": {
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+    "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6"
+  },
+  "studioReceipt": {
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.json",
+    "sha256": "5fb06323ee287d500a7444f3457ef8ccc87cb9d4ab5a8c8baf9592977fd8fcb9"
+  },
+  "sourceGeometry": {
+    "root": "main",
+    "kind": "metal_export",
+    "sourceKey": "Huntsman",
+    "body": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+      "sha256": "3b57cdd0c99be061fe73771e60b2bdd11a43869d6cc9f77d566edbf1b54629da"
+    },
+    "base": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SM_Huntsman_TabletopMetal_Base.fbx",
+      "sha256": "87db8bbba5476304566bcd27f88319f96aad04b96c07eac70312d42b4b463f40"
+    }
+  },
+  "activeMeshSource": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+    "filename": "SK_Huntsman_TabletopMetal.fbx",
+    "sha256": "1c539f90c65150934fd60e57bfc4dfa936c27c843ed65fc98bba33444fbbdcd5"
+  },
+  "motionSourceFBX": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_HitReact.fbx",
+    "filename": "AM_Huntsman_HitReact.fbx",
+    "sha256": "de7fc9dbfd2ca96b8a2c4a48222b76fe8b201a6c616688486c26d17bfcec440f"
+  },
+  "motionAuthoringReport": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/motion-report.json",
+    "filename": "motion-report.json",
+    "sha256": "6c724004804d9f814742a9453e491827088b130f4b0d285fa077176761f3a805"
+  },
+  "authorRecipe": {
+    "path": "tools/art/tabletop_metal/author_roster_casts.py",
+    "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+  },
+  "authorRotationImplementation": {
+    "path": "tools/art/tabletop_metal/author_cobble_and_fog_casts.py",
+    "sha256": "49e1e32f8f3c360338b24449aaacbdb4331793b82abdf11398d57138611ca2b9"
+  },
+  "installedAnimationPackage": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_HitReact.uasset",
+    "sha256": "114baaf39aee19f7f1642d335efd070dd07aa678d92e09391bac3681e266acae"
+  },
+  "installedMesh": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal.uasset",
+    "sha256": "e6e6afed2a1afa5137adc1450fba38ef9fc1ce8e43c0256d604e0f967a9f4c17"
+  },
+  "installedPedestal": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base.uasset",
+    "sha256": "ef9ebf94f0e66ee1e3e2a9d1deb5c0dbfff0f53dd02ede135a127b49327a030a"
+  },
+  "installedSkeleton": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.uasset",
+    "sha256": "fd46f922acf034f45c4d23047938ca9836b7c5ae00669440096a2c1915f1954d"
+  },
+  "importReadback": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+    "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+  },
+  "cookedReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+    "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+  },
+  "bothBoardsReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+    "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+  },
+  "motion": {
+    "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_HitReact.AM_Huntsman_HitReact",
+    "fps": 24,
+    "intervals": 10,
+    "keys": 11,
+    "seconds": 0.4166666666666667,
+    "boardSampleFrame": 2,
+    "quarterSamples": 41,
+    "fbxFrames": [
+      1,
+      11
+    ],
+    "boneHierarchy": {
+      "root": null,
+      "chest": "root",
+      "head": "chest",
+      "forearm_r": "chest",
+      "forearm_l": "chest"
+    },
+    "vertices": 22627,
+    "triangles": 45000,
+    "supportVertexCount": 363,
+    "bindVsStockMaxUU": 1.2283909687740135e-05,
+    "f0VsStockMaxUU": 1.2283909687740135e-05,
+    "maxAnimationBindMatrixDelta": 0.0,
+    "lastVsFirstUU": 0.0,
+    "maxMovementFrame": 2.0,
+    "maxMovementUU": 4.415786857083462,
+    "maxSupportDriftUU": 0.0,
+    "maxPedestalDriftUU": 0.0,
+    "maxRootMatrixDrift": 0.0,
+    "individualContacts": {
+      "counts": {
+        "left_foot": 8,
+        "right_foot": 13,
+        "axe": 9
+      },
+      "maxDriftUU": {
+        "left_foot": 0.0,
+        "right_foot": 0.0,
+        "axe": 0.0
+      }
+    },
+    "axeShaftCore": {
+      "count": 1051,
+      "maxDriftUU": 0.0,
+      "zBandUU": [
+        7,
+        28
+      ],
+      "scope": "Author's central planted shaft mask. Not a full blade or hand mask."
+    },
+    "emptyWristNeighborhood": {
+      "count": 99,
+      "restPositionUU": [
+        3.0,
+        10.0,
+        25.0
+      ],
+      "maxDriftUU": 0.9038588728533811,
+      "selectionRadiusUU": 2
+    },
+    "outerBladeTip": {
+      "count": 124,
+      "maxDriftUU": 2.6493114650063116,
+      "scope": "Conservative exterior of the blade only. This excludes the grip and blade root."
+    },
+    "maxLocalRightForearmAngleDeg": 0.0,
+    "minDeckHeightUU": 4.992974721377005,
+    "pedestalDeckHeightUU": 4.999999888241291,
+    "maxEdgeStretchP99": 1.1534292638956585,
+    "boardScale": 1.5999777777777777,
+    "maxMeshBoardRadiusUU": 27.482341378027243,
+    "pedestalBoardRadiusUU": 25.958040682094936,
+    "maxBoardRadiusUU": 27.482341378027243,
+    "boardRadiusLimitUU": 33.6,
+    "selectedFrames": {
+      "0": {
+        "frame": 0.0,
+        "meshBoardRadiusUU": 27.482341378027243,
+        "minDeckZUU": 4.992974721377005,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "axe": 0.0
+        },
+        "axeShaftCoreDriftUU": 0.0,
+        "outerBladeTipDriftUU": 0.0,
+        "emptyWristSurfaceDriftUU": 0.0,
+        "localRightForearmAngleDeg": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      },
+      "2": {
+        "frame": 2.0,
+        "meshBoardRadiusUU": 25.459873461104813,
+        "minDeckZUU": 4.992974721377005,
+        "pointDisplacementUU": 4.415786857083462,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "axe": 0.0
+        },
+        "axeShaftCoreDriftUU": 0.0,
+        "outerBladeTipDriftUU": 2.6493114650063116,
+        "emptyWristSurfaceDriftUU": 0.9038588728533811,
+        "localRightForearmAngleDeg": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1534292638956585
+      },
+      "5": {
+        "frame": 5.0,
+        "meshBoardRadiusUU": 26.710930091639113,
+        "minDeckZUU": 4.992974721377005,
+        "pointDisplacementUU": 1.6824438240900639,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "axe": 0.0
+        },
+        "axeShaftCoreDriftUU": 0.0,
+        "outerBladeTipDriftUU": 1.0284359421076696,
+        "emptyWristSurfaceDriftUU": 0.31563861288531564,
+        "localRightForearmAngleDeg": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0569805259899263
+      },
+      "10": {
+        "frame": 10.0,
+        "meshBoardRadiusUU": 27.482341378027243,
+        "minDeckZUU": 4.992974721377005,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "axe": 0.0
+        },
+        "axeShaftCoreDriftUU": 0.0,
+        "outerBladeTipDriftUU": 0.0,
+        "emptyWristSurfaceDriftUU": 0.0,
+        "localRightForearmAngleDeg": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      }
+    }
+  },
+  "resolution": [
+    1536,
+    864
+  ],
+  "viewDirection": [
+    0.8577452898025513,
+    -0.4631824791431427,
+    0.223013773560524
+  ],
+  "renderedFrames": {
+    "2": {
+      "file": "huntsman-hit-f2.png",
+      "sha256": "7d3a8353decd698b98258027f6fe27abebd17d93c584f8381536a888c1979826",
+      "pedestalRegistration": {
+        "left": {
+          "box": [
+            531,
+            656,
+            567,
+            740
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.30717432498931885
+        },
+        "front": {
+          "box": [
+            681,
+            733,
+            854,
+            785
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.17933876812458038
+        },
+        "right": {
+          "box": [
+            972,
+            654,
+            1013,
+            741
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.23514001071453094
+        }
+      },
+      "outsideLightingMeanAbsRGB8Bit": {
+        "left": 0.07996146380901337,
+        "right": 0.048071976751089096
+      },
+      "figureRegionLumaDeltaOver10Fraction": 0.28585440278988666
+    }
+  },
+  "reusedNeutralStudio": {
+    "path": "D:/CodexScratch/unmatched/huntsman-idle-current-20261129/neutral-rebuilt.png",
+    "sha256": "c74fcda0695b07f4ca90d3ebd338bbd0a2652df284d1418327ce3e78b355ffd8",
+    "idleProofSHA256": "bc6a7e5610cbfb6d5334ce4d7da9f156ecb4ddfd16bb41049b442280f0dadd93"
+  },
+  "camera": {
+    "location": [
+      3.7841176986694336,
+      -2.043423652648926,
+      1.1966869831085205
+    ],
+    "euler": [
+      1.3458913564682007,
+      1.5025790389699978e-08,
+      1.0756632089614868
+    ],
+    "orthoScale": 1.112129807472229
+  },
+  "lighting": {
+    "Key": {
+      "location": [
+        0.8101279735565186,
+        0.5850924253463745,
+        1.3052061796188354
+      ],
+      "size": 0.9001421928405762,
+      "energy": 40.8369026184082
+    },
+    "Fill": {
+      "location": [
+        0.5850924253463745,
+        -0.9001421928405762,
+        0.8101279735565186
+      ],
+      "size": 0.7876244187355042,
+      "energy": 25.279985427856445
+    },
+    "Rim": {
+      "location": [
+        -0.6075959801673889,
+        -0.13502132892608643,
+        1.0351635217666626
+      ],
+      "size": 0.6751066446304321,
+      "energy": 29.169214248657227
+    },
+    "Front reflection": {
+      "location": [
+        0.8551350831985474,
+        0.04500710964202881,
+        0.5175817608833313
+      ],
+      "size": 0.8101279735565186,
+      "energy": 10.695378303527832
+    }
+  },
+  "deckScope": {
+    "neutralMinZUU": 4.992974721377005,
+    "poseMinMinusDeckUU": -0.007025166864286447,
+    "note": "The tiny stock deck overlap remains constant throughout the clip."
+  },
+  "neutralComparison": {
+    "meanAbsRGB8Bit": 0.0,
+    "maxAbsRGB8Bit": 0.0,
+    "identicalPixels": true,
+    "identicalPNGBytes": false,
+    "fractionChannelsAbsErrorAbove1": 0.0
+  },
+  "boards": {
+    "Marmoreal": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+        "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+      },
+      "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+      "clipPoseTrace": "2026.11.29-09.04.20 ARTPREVIEW clippose fighter=qa-Huntsman clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+      "poseFrame": 2,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-HitReact-f02-1920x1080.png",
+        "filename": "bench-K1-HitReact-f02-1920x1080.png",
+        "sha256": "f823c68fd692b70e7343e72f44183ca92255584f2fe17f90a789a23db458a9d1"
+      }
+    },
+    "Sarpedon": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+        "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+      },
+      "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+      "clipPoseTrace": "2026.11.29-09.04.51 ARTPREVIEW clippose fighter=qa-Huntsman clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+      "poseFrame": 2,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-HitReact-f02-1920x1080.png",
+        "filename": "bench-K1-HitReact-f02-1920x1080.png",
+        "sha256": "6b27cb7a0b08be6daab9554ce61fedf259b0edeeda598ccf78e43011057a36de"
+      }
+    }
+  },
+  "originalImportLocator": {
+    "log": {
+      "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+      "filename": "roster-import.log",
+      "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+    },
+    "entries": [
+      "[2026.11.29-08.59.22:204][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+      "[2026.11.29-08.59.22:803][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_HitReact.fbx"
+    ]
+  },
+  "checkedAtCommit": "133c879a9f313764290a80f10470c3012b48f0ab",
+  "activeWorktreeAnimation": {
+    "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_HitReact.uasset",
+    "filename": "AM_Huntsman_HitReact.uasset",
+    "sha256": "114baaf39aee19f7f1642d335efd070dd07aa678d92e09391bac3681e266acae"
+  },
+  "authoredDirections": {
+    "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
+    "poseFrames": {
+      "0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        -9,
+        4,
+        2,
+        -6,
+        -5,
+        0,
+        -9
+      ],
+      "5": [
+        -3.42,
+        1.52,
+        0.76,
+        -2.28,
+        -1.9,
+        0.0,
+        -3.42
+      ],
+      "10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
+  },
+  "axeScope": {
+    "buttAndShaftCore": "Zero drift in the measured butt and shaft core throughout the installed clip.",
+    "bladeTip": "The outer blade proxy has small skin deformation or motion, with no independent weapon or right forearm articulation.",
+    "proposedMotion": "Both video concepts require the stock axe to remain steady and the original butt planted. The source mesh moves in the blade perimeter even with a stationary shaft core."
+  }
+}

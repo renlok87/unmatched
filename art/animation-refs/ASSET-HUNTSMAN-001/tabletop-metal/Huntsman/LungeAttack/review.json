@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Huntsman-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed contact f7, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "timeSeconds": 0.2916666666666667,
+    "frames": {
+      "7": {
+        "inputLocator": "D:/CodexScratch/unmatched/huntsman-lunge-current-20261129/huntsman-lunge-f7.png",
+        "filename": "huntsman-lunge-f7.png",
+        "sha256": "931318725b2df7fec664b38f3a4943824846ebb4a3ae329bd23986d92906bbbb",
+        "file": "flow-lunge-f07.png",
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-lunge-f07.png"
+      }
+    },
+    "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-lunge.json",
+    "proofSHA256": "864c3de2522e91432eddecdf2e25c9f69d7dd32132c170c7ed0d50fabe6bcc0b",
+    "use": "Use exact f7 for native contact comparison. Both Flow frame slots receive the original neutral. The B axe pivot is a new concept requiring separate articulation.",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-lunge-f07.png",
+    "file": "flow-lunge-f07.png",
+    "sha256": "931318725b2df7fec664b38f3a4943824846ebb4a3ae329bd23986d92906bbbb",
+    "fps": 24
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "b082d90a5c961a1c6d87a8ef2f3e9b33bdaff66a47fbae1d0d3925c7fd84bcf3",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Early whole-figure yaw moves both boots and the axe butt. The axe turns together with the chest and coat.",
+    "Y": "The original stance and axe stay mostly frozen through the motion window, leaving no visible contact accent. A late pivot displaces the heel and axe butt."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X near boot about +10 px at f26 and +12 at f35; far boot then −5. Y f35 head ROI changes .85 vs game f7 ~34.94. In Y late near boot and axe butt move about −5 px after f88. Short Y audio at f38–39."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X near boot and axe butt +4 px by f8. At f35 far boot −5,−2 and butt +6,+3. In Y f35 upper-body difference .81 vs native f7 13.37 in an independent ROI. Both soles and axe stay registered through f88, but no local accent. Y AAC peaks near 1.25 and 1.63 s."
+    }
+  ],
+  "transfer": {
+    "status": "native_reference_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use native f7 for compact local motion with original boot and axe contacts. Y supplies no separate movement cue."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/LungeAttack/A/ref.mp4",
+      "sha256": "d1daee07aecd1f3e1a025e1268bbc00c1c5cf4301db061b772e7b3de50ff3311"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/LungeAttack/B/ref.mp4",
+      "sha256": "785125ee67a52dd62c5447c29c1666c57606320af814d7790208b87e9256c7d8"
+    }
+  ],
+  "packet": {
+    "packetId": "b082d90a5c961a1c6d87a8ef2f3e9b33bdaff66a47fbae1d0d3925c7fd84bcf3",
+    "clipId": "Huntsman-LungeAttack",
+    "variantMapSha256": "bc690e7f69cb3d07d213a25efb74f519d97a66b7f8d8e59ed8633cad7fe5ac10",
+    "payloadSha256": {
+      "brief.md": "f99ff4bd48387cb5937a541f5f62c8aab704f9e63e0f60b479e44fa2bd43ab58",
+      "figure.png": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+      "peak.png": "931318725b2df7fec664b38f3a4943824846ebb4a3ae329bd23986d92906bbbb",
+      "profile.png": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+      "X-frames.jpg": "b89bc8ccc2d72d8aa7a1402a0ac72884b5b9b8afc31668eea137d8c5137fb3b2",
+      "X.mp4": "1d818b06374ee15c2d36f8d28c1de143199d2e0449b74f3d22a83c597f275ed7",
+      "Y-frames.jpg": "a2490eaad57c4d032f4c53ce3460e8cedd696b6ad319ddd3aca08f250fffb4b7",
+      "Y.mp4": "5daaabfc69ad8813942865d96122cb1ae30c724a4188bd82973725f6c22bd559"
+    }
+  }
+}
