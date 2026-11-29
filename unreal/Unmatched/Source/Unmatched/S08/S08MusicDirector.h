@@ -42,8 +42,8 @@ public:
 
   /** The menu / lobby theme (quiet = L1 only in the lobby and after the result). */
   void Menu(int64 TMs, bool bQuiet, TArray<FString>& OutLines);
-  /** A match on MapKey (MARMOREAL / SARPEDON / ...): STG-MATCH-START now, the map theme L1 after it. */
-  void StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines);
+  /** Start the map theme. A fresh match also plays STG-MATCH-START. */
+  void StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines, bool bPlayIntro = true);
   void CombatBegin(int64 TMs, TArray<FString>& OutLines);
   void CombatEnd(int64 TMs, TArray<FString>& OutLines);
   /** A hero's HP after a change; <= 25 % of its max (and alive) starts the final stand once. */

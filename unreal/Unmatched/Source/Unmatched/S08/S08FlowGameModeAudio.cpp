@@ -440,37 +440,26 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                                                                                    : FString();
       AudioMapKey = S08Ambience::MapKeyOf(Board);
       Vo.NewMatch(Snapshot.SequenceNumber * 7919 + 17);
+      const bool bPlayIntro = Snapshot.SequenceNumber <= 1 && (!Flow.IsValid() || !Flow->GetRoom().bResuming);
       if (!bBench) {
-        Music.StartMatch(AudioMapKey.IsEmpty() ? TEXT("MARMOREAL") : AudioMapKey, Now, Lines);
+        Music.StartMatch(AudioMapKey.IsEmpty() ? TEXT("MARMOREAL") : AudioMapKey, Now, Lines, bPlayIntro);
         StartAmbience(AudioMapKey, Lines);
         StartAudioRecording();
-        // BRD-SETUP: the figures take their cells - one placement sound each (a re-entry mid-match stays quiet)
-        if (Snapshot.TurnCount <= 1) {
+        if (bPlayIntro) {
+          // BRD-SETUP: the figures take their cells, one placement sound each.
           for (const int32 Ms : S08AudioCues::SetupDelays(Fighters.Num())) {
             DelaySound(Ms, TEXT("BRD-SETUP"), TEXT("SFX"), TEXT("setup"));
           }
         }
       }
-      const FString Matchup = OppKey.IsEmpty() ? FString() : FString::Printf(TEXT("MATCHUP-%s"), *OppKey);
-      const bool bMatchup = !Matchup.IsEmpty() && AudioRng.FRand() < 0.5f &&
-                            S08AudioBank::VoLines().ContainsByPredicate([&](const FS08VoLine& L) {
-                              return L.Fighter == AudioOwnHeroKey && L.Event == Matchup;
-                            });
-      FS08DelayedSound Own;
-      Own.DueMs = Now + 2600;  // after STG-MATCH-START
-      Own.BankId = bMatchup ? Matchup : TEXT("MATCH-START");
-      Own.SoundClass = TEXT("VO");
-      Own.Tag = AudioOwnHeroKey;
-      Own.VoiceOwnerId = Viewer;
-      DelayedSounds.Add(Own);
-      if (!OppKey.IsEmpty()) {
-        FS08DelayedSound Ans = Own;
-        Ans.DueMs = Now + 5200;
-        Ans.BankId = TEXT("MATCH-START");
-        Ans.Tag = OppKey;
-        Ans.VoiceOwnerId = OppOwnerId;
-        Ans.bAnswer = true;
-        DelayedSounds.Add(Ans);
+      if (!bBench && bPlayIntro) {
+        const FString Matchup = OppKey.IsEmpty() ? FString() : FString::Printf(TEXT("MATCHUP-%s"), *OppKey);
+        const bool bMatchup = !Matchup.IsEmpty() && AudioRng.FRand() < 0.5f &&
+                              S08AudioBank::VoLines().ContainsByPredicate([&](const FS08VoLine& L) {
+                                return L.Fighter == AudioOwnHeroKey && L.Event == Matchup;
+                              });
+        DelaySoundVo(bMatchup ? Matchup : FString(TEXT("MATCH-START")), AudioOwnHeroKey, 2600, false, Viewer);
+        if (!OppKey.IsEmpty()) DelaySoundVo(TEXT("MATCH-START"), OppKey, 5200, true, OppOwnerId);
       }
       AudioLastInputMs = Now;
     }
@@ -837,7 +826,8 @@ void AS08FlowGameMode::AudioOnStage(ES08Stage OldStage, ES08Stage NewStage) {
   }
   // the match begins: the host's countdown screen (SC-18) plays UI-ROOM-COUNT-GO itself at its end; the guest has no
   // countdown - the start sounds here unless the screen played it just before
-  if (OldStage == ES08Stage::Room && NewStage == ES08Stage::Started && NowMs() - AudioRoomCountGoMs > 8000) {
+  if (OldStage == ES08Stage::Room && NewStage == ES08Stage::Started && Flow.IsValid() && !Flow->GetRoom().bResuming &&
+      NowMs() - AudioRoomCountGoMs > 8000) {
     PlayBankSfx(TEXT("UI-ROOM-COUNT-GO"), TEXT("UI"), TEXT("room"));
   }
   // the menu theme outside the match from the end of BOOT on (visual SC-03): the login and the lobby full, the room

@@ -1969,6 +1969,7 @@ void FS08FlowController::ParseRoomFrom(const TSharedPtr<FJsonObject>& Game) {
   NewRoom.BoardId = Game->GetStringField(TEXT("boardId"));
   // DE-029: only game(id) asks for the times; a mutation answer of the same room keeps what the last read brought
   const bool bSameRoom = NewRoom.GameId == Room.GameId;
+  NewRoom.bResuming = bSameRoom && Room.bResuming;
   auto Time = [&Game, bSameRoom](const TCHAR* Field, const FString& Kept) {
     FString Text;
     if (!Game->HasField(Field)) return bSameRoom ? Kept : FString();

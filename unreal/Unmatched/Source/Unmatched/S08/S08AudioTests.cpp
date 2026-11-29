@@ -190,6 +190,14 @@ bool FS08AudioMusicTest::RunTest(const FString&) {
   TestTrue("L1 up after the intro (no duck)", FMath::IsNearlyEqual(Mix.L1, 1.0f, 0.01f));
   TestTrue("L2 off", Mix.L2 < 0.01f);
   TestTrue("maneuver", M.GetState() == ES08MusicState::Maneuver);
+  FS08MusicDirector Resumed;
+  Resumed.StartMatch(TEXT("SARPEDON"), 1000, Lines, false);
+  TestEqual("resume line", Lines.Last(), FString(TEXT("MUSIC state=maneuver theme=MUS-MAP-SARPEDON t=1000 reason=resume")));
+  TestTrue("resume has no match-start sting", Resumed.TakeStings().IsEmpty());
+  const FS08MusicMix ResumedMix = Resumed.Mix(3000);
+  TestTrue("resume starts the map theme without the intro duck",
+           ResumedMix.bThemeChanged && ResumedMix.Theme == TEXT("MUS-MAP-SARPEDON") &&
+               FMath::IsNearlyEqual(ResumedMix.L1, 1.0f, 0.01f));
   M.CombatBegin(7000, Lines);
   TestTrue("combat state", M.GetState() == ES08MusicState::Combat);
   Mix = M.Mix(7400);

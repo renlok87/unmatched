@@ -44,19 +44,22 @@ void FS08MusicDirector::Menu(int64 TMs, bool bQuiet, TArray<FString>& OutLines) 
   Trace(bQuiet ? TEXT("lobby") : TEXT("menu"), TMs, OutLines);
 }
 
-void FS08MusicDirector::StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines) {
+void FS08MusicDirector::StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines, bool bPlayIntro) {
   SidekickStingSequences.Reset();
   SetTheme(FString::Printf(TEXT("MUS-MAP-%s"), *MapKey), TMs);
-  State = ES08MusicState::Intro;
+  State = bPlayIntro ? ES08MusicState::Intro : ES08MusicState::Maneuver;
   bFinalStand = false;
   bInCombat = false;
   CombatEndAtMs = -1;
-  // STG-MATCH-START now (duck), L1 rises over 2 s; L2 off
   L1.Go(1.0f, TMs, IntroMs, 0.0f);
   L2.Go(0.0f, TMs, 0, 0.0f);
-  Stings.Add(TEXT("STG-MATCH-START"));
-  DuckUntilMs = TMs + 3000;
-  Trace(TEXT("intro"), TMs, OutLines, TEXT("STG-MATCH-START"));
+  DuckUntilMs = bPlayIntro ? TMs + 3000 : -1;
+  if (bPlayIntro) {
+    Stings.Add(TEXT("STG-MATCH-START"));
+    Trace(TEXT("intro"), TMs, OutLines, TEXT("STG-MATCH-START"));
+  } else {
+    Trace(TEXT("maneuver"), TMs, OutLines, FString(), TEXT("resume"));
+  }
 }
 
 void FS08MusicDirector::CombatBegin(int64 TMs, TArray<FString>& OutLines) {
