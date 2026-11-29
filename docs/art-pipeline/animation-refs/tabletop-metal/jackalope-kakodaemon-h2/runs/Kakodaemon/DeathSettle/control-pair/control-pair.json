@@ -1,0 +1,202 @@
+{
+  "source": {
+    "blend": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached\\docs\\art-pipeline\\animation-refs\\tabletop-metal\\jackalope-kakodaemon-h2\\runs\\Kakodaemon\\DeathSettle\\h2-trial\\AM_Kakodaemon_DeathSettle_FlowCueTrial.blend",
+    "blendSHA256": "16901ad2d056a176ad6484f795c29276493201a4e7c665bec9e41c80a43522f7",
+    "fbx": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached\\docs\\art-pipeline\\animation-refs\\tabletop-metal\\jackalope-kakodaemon-h2\\runs\\Kakodaemon\\DeathSettle\\h2-trial\\AM_Kakodaemon_DeathSettle_FlowCueTrial.fbx",
+    "fbxSHA256": "2e8b44a939cda76e44f0ed4d39db4a1d26377639b250972655a841c2bca9dec5",
+    "action": "AM_Kakodaemon_DeathSettle_FlowCueTrial",
+    "sourceStudioStart": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached\\docs\\art-pipeline\\animation-refs\\tabletop-metal\\jackalope-kakodaemon-h2\\inputs\\Kakodaemon\\gemini-landscape.png",
+    "sourceStudioStartSHA256": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800",
+    "blenderVersion": "5.2.2 LTS",
+    "stockRendererSHA256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2",
+    "teamAdapterSHA256": "28b99ca8e14422bd71bf4133f06dcda2026b19b0bc391609aaf0b3f8632b3439",
+    "reproductionScriptSHA256": "90ac8cfcf8ddc9d91f0b4870c8732d098c765d61c21944289e2bacddd480d927"
+  },
+  "studio": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 24,
+    "denoising": true,
+    "seed": 0,
+    "animatedSeed": false,
+    "teamLook": "P2",
+    "direction": [
+      0.8577452898025513,
+      -0.4631824791431427,
+      0.223013773560524
+    ],
+    "camera": {
+      "worldMatrix": [
+        [
+          0.4751487970352173,
+          -0.19623099267482758,
+          0.8577452898025513,
+          4.034496307373047
+        ],
+        [
+          0.8799054622650146,
+          0.10596471279859543,
+          -0.4631823003292084,
+          -2.1786282062530518
+        ],
+        [
+          -1.5025790389699978e-08,
+          0.974815309047699,
+          0.2230137288570404,
+          1.2646620273590088
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "orthoScale": 1.1868696212768555,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 10.0,
+      "resolution": [
+        1536,
+        864
+      ],
+      "resolutionPercentage": 100
+    }
+  },
+  "command": {
+    "cwd": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached",
+    "argv": [
+      "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "-b",
+      "--factory-startup",
+      "--python-exit-code",
+      "1",
+      "--python",
+      "D:\\CodexScratch\\unmatched\\wolf-flow-refs\\kakodaemon-terminal-flow-input\\render_control_pair.py",
+      "--",
+      "--plan",
+      "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/video-plan.json",
+      "--keys",
+      "Kakodaemon",
+      "--landscape"
+    ],
+    "verificationArgv": [
+      "python",
+      "D:\\CodexScratch\\unmatched\\wolf-flow-refs\\kakodaemon-terminal-flow-input\\verify_control_pair.py"
+    ]
+  },
+  "frames": {
+    "neutral": {
+      "blenderFrame": 1,
+      "gameFrame": 0,
+      "seconds": 0.0,
+      "path": "Start.png",
+      "sha256": "8ad5bec3710d7b89ba5e58b5cfc0d5d0b0db0a98fe8fe65933fd3a39647bc1d3",
+      "bytes": 1153035
+    },
+    "terminal": {
+      "blenderFrame": 22,
+      "gameFrame": 21,
+      "seconds": 0.875,
+      "path": "End.png",
+      "sha256": "0b9957482ff4b3617f7da635c9a28083e0672c598d55cce971260ce232b1168f",
+      "bytes": 1148772
+    }
+  },
+  "measurement": {
+    "coordinateSystem": "top-left 1536x864 projected mesh vertices; world_to_camera_view",
+    "baseVertices": 256,
+    "lowerSmokeWeightsOnlyRootOrSmokeVertices": 4459,
+    "cameraMaxMatrixElementDelta": 0,
+    "cameraMaxOrthoScaleDelta": 0,
+    "maxNeutralBodyDriftFromStudioRestPx": 0.00035916949828663364,
+    "maxBaseVertexDeltaPx": 0.0,
+    "maxFixedLowerSmokeVertexDeltaPx": 0.0,
+    "maxBodyVertexDeltaPx": 48.21609621047036,
+    "bonesTerminalMinusNeutralPx": {
+      "root": [
+        0.0,
+        0.0
+      ],
+      "smoke": [
+        0.0,
+        0.0
+      ],
+      "spine": [
+        0.0,
+        8.060016632080078
+      ],
+      "head": [
+        7.28448486328125,
+        14.892877578735352
+      ],
+      "hand.R": [
+        -7.7933807373046875,
+        15.463582992553711
+      ],
+      "hand.L": [
+        -8.086578369140625,
+        6.949916839599609
+      ]
+    },
+    "checkedPriorHandSmokeClearanceUU": 1.609979271888733,
+    "checkedPriorHandSmokeClearanceBasis": "existing checked H2 sweep report, not deduced from the silhouette",
+    "bboxFromBasePx": [
+      496.2298278808594,
+      606.2510604858398,
+      1039.7723693847656,
+      762.2669126987457
+    ]
+  },
+  "pixelValidation": {
+    "status": "passed",
+    "sourceStartAndRenderedNeutralAreByteIdentical": false,
+    "sourceStartVersusRenderedNeutralMeanAbsoluteRGBDelta": 0.0018996250482253086,
+    "sourceStartVersusRenderedNeutralPixelsWithAnyChannelChanged": 6312,
+    "P2RingMask": {
+      "cropXYXY": [
+        493,
+        590,
+        1044,
+        763
+      ],
+      "channelTest": "B-R > 15 and B-G > 7",
+      "sourceVsNeutral": {
+        "bluePixels": [
+          12995,
+          12995
+        ],
+        "boundingBoxDeltaPx": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "centroidDeltaPx": [
+          0.0,
+          0.0
+        ],
+        "intersectionOverUnion": 1.0
+      },
+      "neutralVsTerminal": {
+        "bluePixels": [
+          12995,
+          12984
+        ],
+        "boundingBoxDeltaPx": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "centroidDeltaPx": [
+          -0.009524695146751583,
+          0.002786529583758579
+        ],
+        "intersectionOverUnion": 0.9957747560881923
+      }
+    },
+    "visualCheck": "Both hands and both horns read in the matching stock three-quarter views. The near hand overlaps the upper smoke in projection; the prior geometric sweep independently measured 1.609979 UU hand-to-smoke minimum clearance. The pose lowers with no base movement."
+  },
+  "archiveReproductionScriptSHA256": "875ef8bb747610952512b7d8f04e09e680a2f3ff21d55267748e71ec6eb88205",
+  "archiveVerificationScriptSHA256": "0db2ece668df12d62e6ffb95288b98d803fc046cbbaa494b328a209709ff6469"
+}
