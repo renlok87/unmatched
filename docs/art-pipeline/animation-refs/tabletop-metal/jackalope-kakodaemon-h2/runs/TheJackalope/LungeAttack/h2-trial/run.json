@@ -102,7 +102,7 @@
     "method": "Transport the source world rotation and translation deltas, preserve scale, pin fixed bones, and convert each world pose to animation tracks against its parent."
   },
   "combinedAssemblyStrictRadiusPass": false,
-  "boardRuns": 0,
+  "boardRuns": 2,
   "files": {
     "AM_TheJackalope_LungeAttack_FlowCueTrial.blend": {
       "sha256": "9247bee237a9430a3b59c66cddaccfda24597e8fc4fd6aef6f9d30bfd72965ed",
@@ -184,5 +184,17 @@
   "sealedRootAuditHelper": {
     "path": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/scripts/ue_fbx_weighted_root.py",
     "sha256": "e8c4a6ee817fe8a5838dd5f8442b21d12fcdbe62b5ea48df69c7e63ae7cb8aaf"
+  },
+  "boardVerification": {
+    "status": "pass",
+    "path": "../../board-check-idle-lunge/board-verification.json",
+    "sha256": "a7ed451a5ed256a37ea4321d80280b30d12654638ebb4a4a3f6aa61ef5c8393b",
+    "maps": [
+      "marmoreal",
+      "sarpedon"
+    ],
+    "capturedFrames": 20,
+    "isolatedRuntimePackageSHA256": "c4afb4665726e2ffd28a1635202db32801e1c3fd055cd3c21a71db0312c1b415",
+    "runtimeCombatPlayback": false
   }
 }

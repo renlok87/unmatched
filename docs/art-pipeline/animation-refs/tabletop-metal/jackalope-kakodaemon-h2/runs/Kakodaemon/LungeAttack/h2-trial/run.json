@@ -1,0 +1,239 @@
+{
+  "status": "isolated cue trial verified",
+  "scope": "Kakodaemon LungeAttack, private Unreal and independent Blender reimport",
+  "sourceReference": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/A/ref.mp4",
+    "sha256": "5021af1c2b062f280ffaefbab89af2f64817525685cda20186c9abb924f38077",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          62,
+          68
+        ],
+        "scope": "Timing only for the short downward one-arm release. Use a smaller path with tested gaps from the face, chest and passive wrist."
+      }
+    ],
+    "rigTiming": "Use exact frames 0 and 14 for neutral and f7 for one contact at 24 fps. Keep the ten-bone rig's lower smoke and root fixed."
+  },
+  "sourceReviewSHA256": "7265867b21c2b8fa75eb1ea4532c0aa5a3b04be6333ca230748784eb26193ce8",
+  "fullReferenceDecision": "retake",
+  "productionEligibility": false,
+  "boardRuns": 0,
+  "clip": {
+    "fps": 24,
+    "keyCount": 15,
+    "durationSeconds": 0.5833333333333334,
+    "contactFrame": 7,
+    "neutralFrames": [
+      0,
+      14
+    ],
+    "neutralHoldFrames": [
+      13,
+      14
+    ],
+    "strikingArm": "R",
+    "passiveArm": "L"
+  },
+  "blender": {
+    "version": "5.2.2 LTS",
+    "sampleCount": 57,
+    "sampleStepFrames": 0.25,
+    "baseRadiusUU": 32.86956533973135,
+    "boardCellRadiusLimitUU": 33.6,
+    "extrema": {
+      "maxRoundtripDeltaUU": 3.2049791276208684e-05,
+      "maxFixedGroupDriftUU": 7.312743697359599e-06,
+      "maxPassiveArmSurfaceDeltaUU": 1.5336616815418993e-05,
+      "soleDriftUU": 0.0,
+      "baseDriftUU": 0.0,
+      "maxBodyRadiusUU": 26.156067148931992,
+      "maxHandsVertexRadiusUU": 25.81609472374483,
+      "strikingHandDropUU": 5.861325338576975,
+      "maxWristRadiusUU": {
+        "R": 12.106398971210806,
+        "L": 11.018255108209734
+      },
+      "minimumHandDeckClearanceUU": 23.25614060277312,
+      "holdSurfaceDeltaUU": 1.5336616815418993e-05,
+      "neutralStartDeltaUU": 1.5336616815418993e-05,
+      "f14VersusF0SurfaceDeltaUU": 0.0,
+      "holdVersusF0SurfaceDeltaUU": 0.0,
+      "fixedBoneMaxMatrixDelta": {
+        "root": 0.0,
+        "smoke": 0.0,
+        "spine": 0.0,
+        "head": 0.0,
+        "arm_upper.L": 0.0,
+        "arm_lower.L": 0.0,
+        "hand.L": 0.0
+      },
+      "contactStrikeHandDeltaUU": [
+        1.6242076665263347,
+        -2.4224529205714536,
+        -5.861325338576975
+      ]
+    },
+    "expandedPartWeightThreshold": 0.7,
+    "expandedPartTriangleCounts": {
+      "rightHand": 3122,
+      "leftHand": 2376,
+      "rightDistal": 4553,
+      "leftDistal": 3380,
+      "lowerSmoke": 10216,
+      "headWithHorns": 12284,
+      "chest": 6066,
+      "trunk": 31246
+    },
+    "expandedPartClearance": {
+      "rightHand/lowerSmoke": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 7.96966552734375,
+        "nearestFrame": 7.0
+      },
+      "rightHand/headWithHorns": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 15.328460693359375,
+        "nearestFrame": 2.0
+      },
+      "rightHand/chest": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 8.880732536315918,
+        "nearestFrame": 2.0
+      },
+      "rightHand/trunk": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 7.96966552734375,
+        "nearestFrame": 7.0
+      },
+      "rightHand/leftHand": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 27.679683685302734,
+        "nearestFrame": 2.0
+      },
+      "rightDistal/trunk": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 7.96966552734375,
+        "nearestFrame": 7.0
+      },
+      "rightDistal/leftDistal": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 27.395919799804688,
+        "nearestFrame": 2.0
+      },
+      "leftDistal/trunk": {
+        "triangleOverlapsMax": 0,
+        "minimumVertexTriangleDistanceUU": 1.0845204591751099,
+        "nearestFrame": 0.0
+      }
+    },
+    "clearanceMethod": "per-sample triangle overlap and bidirectional vertex-to-opposing-triangle distances on weighted anatomical masks",
+    "f07Visual": "The right hand stays below the chest. The three-quarter image projects it across the upper smoke. Profile and mesh clearances support separation."
+  },
+  "unreal": {
+    "sampleCount": 57,
+    "importProcessId": 32960,
+    "reopenProcessId": 8016,
+    "packageSHA256": "0df84b1a219678a1343c2c2570b713448ad9bbdac8a695480a96f391db738182",
+    "comparison": {
+      "sourceSHA256": "cafc7c19795135dd4274e1104f49134dc56daed285b4cd59785975bff65e66e6",
+      "sampleCount": 57,
+      "maximumUEWorldJointErrorUU": 1.920359035514523e-05,
+      "maximumArmLocalAngleErrorDegrees": 4.9300618158554244e-05
+    },
+    "rightHandAccent": {
+      "gameplayFrame": 7.0,
+      "rightHandWorldDeltaUU": [
+        -2.1777100576676593,
+        2.5022858797862213,
+        -1.1716728862179764
+      ],
+      "upperArmLocalRotationDegrees": 7.210075051676709,
+      "lowerArmLocalRotationDegrees": 13.999993636120733
+    },
+    "notifyCount": 0,
+    "firstRunMeasurementScope": "Initial check compared the world-space wrist joint against a threshold taken from the display-scaled median of the deforming hand surface.",
+    "firstRunCorrection": "Verify exact joint vectors and upper and lower arm angles against the same authored joints at all 57 poses."
+  },
+  "files": {
+    "README.md": {
+      "bytes": 1722,
+      "sha256": "2a17db4615674c7c49a763466fea9757fadc8cf9982108f68a12b6618d88257b"
+    },
+    "authoring.json": {
+      "bytes": 1359,
+      "sha256": "691e37e8c03c7867764a55462c9f6928c2cd3d8c8d2e3693f6034b5ed0ab8b57"
+    },
+    "blender-roundtrip.json": {
+      "bytes": 59344,
+      "sha256": "04e634dbd4f725cfa1563985d0d5e09418b37daf0d8099fb1f53a760af16f5f2"
+    },
+    "blender-roundtrip-broad.json": {
+      "bytes": 59346,
+      "sha256": "2103b48fc7a58ae167dfe96869258b7aa078c3b6b57ef5d2df1070cece0f71e5"
+    },
+    "wrist-joint-axis-readback.json": {
+      "bytes": 135319,
+      "sha256": "cafc7c19795135dd4274e1104f49134dc56daed285b4cd59785975bff65e66e6"
+    },
+    "unreal-first-measurement.json": {
+      "bytes": 17566,
+      "sha256": "8dd0628875bdc6b4081d09703a67f2d76cf574dd634ad1b681f5cd58c3bf98c6"
+    },
+    "unreal-import.json": {
+      "bytes": 18318,
+      "sha256": "16808db924668e2604af3da1cdfda9fa42023d4bdd5d8621b0f7ca86ee3c648d",
+      "scratchOriginalSHA256": "dc9b1e3bf3487a6813d4696952db1987f5392d079468d2d72b4168664eb18ef0"
+    },
+    "unreal-readback.json": {
+      "bytes": 18319,
+      "sha256": "9c4307ba706bb3f4938cbfe98e92adbcb77e040ce1f7d71bf5f98349ee25db90",
+      "scratchOriginalSHA256": "0def869428dab153ad9d50384c7857f9f08efffc154416884e2fa538539462ee"
+    },
+    "f00-three-quarter.png": {
+      "bytes": 310854,
+      "sha256": "acb5ca43c58495a182e6dfe4d1556baa58d6c4cbcbe8c75241b9d71ee18224a1"
+    },
+    "f07-three-quarter.png": {
+      "bytes": 311190,
+      "sha256": "878dc861ede6682130a1054a8fcaf1ff181a473ed4513f714fe6cf5cf5223d8f"
+    },
+    "f07-profile.png": {
+      "bytes": 307013,
+      "sha256": "a3489754b72faead052fa613d25a94573f7d3d31027ffdfdfdf0483a45ef0238"
+    },
+    "scripts/kakodaemon_lunge_blender.py": {
+      "bytes": 17551,
+      "sha256": "2d6bf7c58a54998c8cd6ef6db2d363bac2257871dafe4e57a2fab6163472f791"
+    },
+    "scripts/kakodaemon_lunge_ue.py": {
+      "bytes": 11674,
+      "sha256": "cd11d2cea4a818844132eed354383898e9df53841d60c050bbbe96829335aad5",
+      "scratchOriginalSHA256": "0c10d859e36bd015d32e29848e8239b12e4958213f9da032ef6dae36df6fecdc"
+    },
+    "scripts/run_trial.ps1": {
+      "bytes": 1773,
+      "sha256": "584f3725fe2c7c6461c9c0e87b55b2152166ded7a148c4d2ff54f5bd66c3a0bd",
+      "scratchOriginalSHA256": "2d1f19e3445cf929c6b4a2f12c833ff340c7c78ed90969ccc65614b5814c87da"
+    },
+    "scripts/CreatureMotionPreview.uproject": {
+      "bytes": 714,
+      "sha256": "eb0897f262e1cf1111181e050b7260545b55aa779c439a837d40032e43a87421",
+      "scratchOriginalSHA256": "7d48aa6b685ca13e12326ca1fd82bbc2092da911d9fb8039fa8fab288eda0683"
+    },
+    "AM_Kakodaemon_LungeAttack_FlowCueTrial.blend": {
+      "bytes": 1626383,
+      "sha256": "dcef96a44ca6426c2ff615c95cb663be88a41361e36a62feeaa62e4fcaf27611"
+    },
+    "AM_Kakodaemon_LungeAttack_FlowCueTrial.fbx": {
+      "bytes": 90220,
+      "sha256": "9bdca37b550934346ed76251d2525b24c4287a0300ec5547ba5abdf9fb12bca8"
+    },
+    "preview-package/AM_Kakodaemon_LungeAttack_FlowCueTrial.uasset": {
+      "bytes": 21662,
+      "sha256": "0df84b1a219678a1343c2c2570b713448ad9bbdac8a695480a96f391db738182"
+    }
+  }
+}
