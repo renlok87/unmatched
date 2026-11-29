@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Blackbeard-HitReact",
+  "projectTitle": "Unmatched — Blackbeard HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+    "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+      "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Blackbeard",
+    "assetId": "ASSET-BLACKBEARD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_HitReact.AM_Blackbeard_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_HitReact.uasset",
+      "sha256": "e72d7183d5c0de3ab622155f311452e899ab3af3320663f68195dfd096b50939"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_HitReact.fbx",
+      "sha256": "c3b787dc31af3c12618dd390c5c5ff2ed4afba72de068a7bf7933f28a3c80625"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Blackbeard-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/run.json",
+        "sha256": "336a797580bac825e7ef536d97679fdaa2307506f265a31fea379b6be93faf5d"
+      }
+    },
+    {
+      "id": "Blackbeard-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/run.json",
+        "sha256": "f46c2d069cdd4820a4e986c8ac7d5c1eb0532877085e96d4d1383ad0a2ebcf9d"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-hit-f2.png",
+    "sha256": "b0d9f15c9d04f93e807153b662680bb6776a1b70e5986985311d78509fcdcc9e",
+    "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-hit-react.json",
+    "proofSHA256": "50ecfa67bd8cab2b57a5e04a5ac71ca3858d864ae027a7ab435f4896295642af",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

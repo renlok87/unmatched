@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Blackbeard-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both require retake. X breaks Start early (f16=5.32), winds up laterally, turns ~90 deg sideways (f44-f62, peak f42 mad=19.46) with sliding boots (lo_S=10.11), pedestal drift (ped_S=3.31), elongated sword, non-return through f72+ (tailF72_end_maxUpE=11.73), and -32.8 dBFS audio. Y stays completely static across f00-f93 with zero strike accent (up_S 2.36-2.51), late bg/pedestal drift (bg_S=3.10), and -45.5 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strictly: X delivers a premature wide lateral windup followed by an oversized ~80-90 deg sideways turn (f42 mad=19.46, lo_S=10.11, ped_S=3.31) with boot sliding, non-returning tail (tailF72_end_maxUpE=11.73), and -32.8 dBFS audio. Y has zero strike animation (maxUpS=3.12 at f88), slow bg/pedestal drift, and audio above -60 dBFS (mean -59.6, max -45.5 dBFS)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start early (f16 up_S=5.32, f20=12.49), turns ~90 deg sideways across f44-f62 (peak f42 mad=19.46, maxLoS=10.11, maxPedS=3.31) with elongated sword and sliding boots, lingers through f72+ (tailF72_end_maxUpE=11.73, bg_S=3.09), audio max -32.8 dBFS.",
+    "Y": "Frozen across all frames with zero forward strike around f35 (up_S 2.36-2.37, maxUpS=3.12 at f88), slight bg/pedestal drift (bg_S=3.10, ped_S=1.97), audio mean -59.6 / max -45.5 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Blackbeard_LungeAttack remains authority. X performs a sideways 90-degree yaw thrust with sliding boots; Y has zero strike motion."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/ref.mp4",
+      "sha256": "ccc9b4e4d981158045bcb59077ca9b25bf3846148f3f2ac8c62057730d7ec9f2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/ref.mp4",
+      "sha256": "9f42ca4161c446887b64fc0870d4287eba76c23d28706d18db514e4c2506bd99"
+    }
+  ],
+  "packet": {
+    "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+    "clipId": "Blackbeard-LungeAttack",
+    "variantMapSha256": "6a394b08a71b9300fba6c037ee3821fb91194d7795c62987dff2ef5b63984c19",
+    "payloadSha256": {
+      "brief.md": "8e59999c727ee2f81cf982feba94981d6cd6842d2af52e75cbbc9cbf9ff93666",
+      "end.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "figure.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "metrics.json": "230a89f6ab458bd8e7cb092858438bfb6f959f9e468cf89e022b7121d98bd1fc",
+      "native-f7.png": "c31a0fe9324374ad4189cdb0da293a1d85f1fa9c5cdcc55b824336c42f731617",
+      "profile.png": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+      "X-dense.jpg": "7f9e49a8a8b65ae932569bc25d3f89cd3fa8aa2774db1d5f60cbaf1f01435279",
+      "X-frames.jpg": "648b2b8d78e349df643ad6e3a9cc2fdd0842f645a11e352212ae463d62bb598d",
+      "X.mp4": "83848afdc731b97c75c6d313225efa83d09a3e31548326217bc3676e67d5e7ec",
+      "Y-dense.jpg": "61d51d93f5f1bad42034c0403aae6f9047a165af1236a3a7a330294e7a381408",
+      "Y-frames.jpg": "12c771716f9d030585589f86c1775f4f3178c7c43c10ddfc121c5cf21267adfb",
+      "Y.mp4": "4838e3dea06fc99b2becf9eb6da71401636859e3a06e036433a4fe4c4631ccee"
+    }
+  }
+}

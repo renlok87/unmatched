@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T14:08:23+00:00",
+  "updatedAt": "2026-11-29T14:21:11+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -24643,9 +24643,816 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Blackbeard-Idle",
+      "projectTitle": "Unmatched — Blackbeard Idle A-B",
+      "projectUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+        "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+          "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Blackbeard",
+        "assetId": "ASSET-BLACKBEARD-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.AM_Blackbeard_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.uasset",
+          "sha256": "c1520c259ae1688e99b93fed397aa46d76cfbf04e0e3fc4d4de49e975edbd483"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_Idle.fbx",
+          "sha256": "4116b2b6bc239fc7bb7c875cb996af287edb9ae3ea635381020d12d7b9ef9e2f"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json",
+      "variants": [
+        {
+          "id": "Blackbeard-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4",
+            "sha256": "6288cac0ec3b99058e32a2f4312fbf993d2dc0c75fb8c96aae5684237ed4e9a5"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+            "sha256": "43cfbc1886c2a9c95645f231922ffd6c3edfd9dabe4e4b358406af65ae11c839"
+          },
+          "submittedAt": "2026-11-29T14:08:30Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "56345cfb",
+          "mediaUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0/edit/337b16a7-6769-4ad6-aac9-577109da13d0",
+          "downloadRequestedAt": "2026-11-29T14:10:17Z",
+          "downloadedAt": "2026-11-29T14:10:16.960914+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4",
+            "sha256": "6288cac0ec3b99058e32a2f4312fbf993d2dc0c75fb8c96aae5684237ed4e9a5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "374537"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 54,
+                "seconds": 2.25
+              },
+              {
+                "frame": 74,
+                "seconds": 3.083
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Pirate_miniature_head_scan_anima…_56345cfb.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -67.8,
+              "max_volume": -54.6
+            }
+          },
+          "verifiedAt": "2026-11-29T14:11:28.796Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "B",
+            "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json"
+          }
+        },
+        {
+          "id": "Blackbeard-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/ref.mp4",
+            "sha256": "b8753ddf207ef46d451fa418337a9e7ede80fe3d4fe8fc447f3eb3358a51c620"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
+            "sha256": "a021341988884ad613934d3e1197ffa0a7bb631f8fc28a695d19b21b0dd91ca0"
+          },
+          "submittedAt": "2026-11-29T14:08:54Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "7f054334",
+          "mediaUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0/edit/9b94d891-e7fb-4729-b724-3de6360d1ac1",
+          "downloadRequestedAt": "2026-11-29T14:10:41Z",
+          "downloadedAt": "2026-11-29T14:10:41.241763+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/ref.mp4",
+            "sha256": "b8753ddf207ef46d451fa418337a9e7ede80fe3d4fe8fc447f3eb3358a51c620",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "302140"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 54,
+                "seconds": 2.25
+              },
+              {
+                "frame": 74,
+                "seconds": 3.083
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Pirate_captain_miniature_breathi…_7f054334.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.3,
+              "max_volume": -48.0
+            }
+          },
+          "verifiedAt": "2026-11-29T14:11:28.796Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "B",
+            "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-idle-f15.png",
+        "sha256": "acfca31c69f0c95e0268bd366970a41d0116d69bf3c4857afcfd4d22e8dbe1a3",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-idle.json",
+        "proofSHA256": "0df36554b57b925c218274e95a14178982dfae59287a0a401166a62eb52995ea",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "B",
+        "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Blackbeard-LungeAttack",
+      "projectTitle": "Unmatched — Blackbeard LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+        "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+          "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Blackbeard",
+        "assetId": "ASSET-BLACKBEARD-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_LungeAttack.AM_Blackbeard_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_LungeAttack.uasset",
+          "sha256": "48bc0ef452064ec7aa2b27c02f2f030a4221d7e1fb025b5e6de45e90db3073b0"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_LungeAttack.fbx",
+          "sha256": "14c0e735a3b8632e06e2e1c9b1638ef5cd9573b3792cb178c5a30a8e210b2b6a"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "Blackbeard-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/ref.mp4",
+            "sha256": "ccc9b4e4d981158045bcb59077ca9b25bf3846148f3f2ac8c62057730d7ec9f2"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/run.json",
+            "sha256": "d767564e62561638a635ea566ee1965a211e0edbfa1e06516e3503f7f2baecbe"
+          },
+          "submittedAt": "2026-11-29T14:13:03Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "740b04fe",
+          "mediaUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f/edit/2ea71c33-4ad8-45ea-8ecf-b9da75f52267",
+          "downloadRequestedAt": "2026-11-29T14:14:19Z",
+          "downloadedAt": "2026-11-29T14:14:18.999714+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/ref.mp4",
+            "sha256": "ccc9b4e4d981158045bcb59077ca9b25bf3846148f3f2ac8c62057730d7ec9f2",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "455450"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 24,
+                "seconds": 1.0
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Pirate_miniature_performs_sword_…_740b04fe.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.2,
+              "max_volume": -32.8
+            }
+          },
+          "verifiedAt": "2026-11-29T14:15:33.316Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "Blackbeard-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/ref.mp4",
+            "sha256": "9f42ca4161c446887b64fc0870d4287eba76c23d28706d18db514e4c2506bd99"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/run.json",
+            "sha256": "5e1c93ce1bc6fe5dd98715e4f99d91049c8932b5495326828c4fbc80d5175d1d"
+          },
+          "submittedAt": "2026-11-29T14:13:28Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "b3ba5480",
+          "mediaUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f/edit/079649f7-b548-4b18-89e8-1522938ef311",
+          "downloadRequestedAt": "2026-11-29T14:14:43Z",
+          "downloadedAt": "2026-11-29T14:14:43.698522+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/ref.mp4",
+            "sha256": "9f42ca4161c446887b64fc0870d4287eba76c23d28706d18db514e4c2506bd99",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "260191"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 24,
+                "seconds": 1.0
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Pirate_miniature_striking_with_c…_b3ba5480.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -59.6,
+              "max_volume": -45.5
+            }
+          },
+          "verifiedAt": "2026-11-29T14:15:33.316Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-lunge-f7.png",
+        "sha256": "c31a0fe9324374ad4189cdb0da293a1d85f1fa9c5cdcc55b824336c42f731617",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-lunge.json",
+        "proofSHA256": "25b5900b776d1032ed61675b1d5f2bb21f3e50102d57753cb1cc0d1eb6074689",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Blackbeard-HitReact",
+      "projectTitle": "Unmatched — Blackbeard HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/73bb699d-e533-47aa-afd7-864c9b94fc45",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+        "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+        "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+          "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Blackbeard",
+        "assetId": "ASSET-BLACKBEARD-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_HitReact.AM_Blackbeard_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_HitReact.uasset",
+          "sha256": "e72d7183d5c0de3ab622155f311452e899ab3af3320663f68195dfd096b50939"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_HitReact.fbx",
+          "sha256": "c3b787dc31af3c12618dd390c5c5ff2ed4afba72de068a7bf7933f28a3c80625"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/review.json",
+      "variants": [
+        {
+          "id": "Blackbeard-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/ref.mp4",
+            "sha256": "735439adc47e61690590ac6231d2f924e7a3a44431bc86a24cda7a6aef8323f8"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/run.json",
+            "sha256": "336a797580bac825e7ef536d97679fdaa2307506f265a31fea379b6be93faf5d"
+          },
+          "submittedAt": "2026-11-29T14:17:09Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a38cbad3",
+          "mediaUrl": "https://flow.google.com/project/73bb699d-e533-47aa-afd7-864c9b94fc45/edit/18bb54e9-797d-496b-8720-02e619861116",
+          "downloadRequestedAt": "2026-11-29T14:18:37Z",
+          "downloadedAt": "2026-11-29T14:18:37.022813+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/ref.mp4",
+            "sha256": "735439adc47e61690590ac6231d2f924e7a3a44431bc86a24cda7a6aef8323f8",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "458755"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 33,
+                "seconds": 1.375
+              },
+              {
+                "frame": 44,
+                "seconds": 1.833
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Pirate_miniature_recoiling_in_st…_a38cbad3.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.5,
+              "max_volume": -29.6
+            }
+          },
+          "verifiedAt": "2026-11-29T14:19:46.534Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "A",
+            "packetId": "33bc01948d51986cab4f446455bfc423f8459ff8adcda216cd39d70dbd6c7bb5",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/review.json"
+          }
+        },
+        {
+          "id": "Blackbeard-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/ref.mp4",
+            "sha256": "e8f029ab9b43b25121a172374b796912426aaad1df20e615f762a708353f118b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/run.json",
+            "sha256": "f46c2d069cdd4820a4e986c8ac7d5c1eb0532877085e96d4d1383ad0a2ebcf9d"
+          },
+          "submittedAt": "2026-11-29T14:17:40Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "542f70b8",
+          "mediaUrl": "https://flow.google.com/project/73bb699d-e533-47aa-afd7-864c9b94fc45/edit/b8d0428d-9abf-40bc-9378-bca53ce0d823",
+          "downloadRequestedAt": "2026-11-29T14:19:01Z",
+          "downloadedAt": "2026-11-29T14:19:01.650670+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/ref.mp4",
+            "sha256": "e8f029ab9b43b25121a172374b796912426aaad1df20e615f762a708353f118b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "416898"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 33,
+                "seconds": 1.375
+              },
+              {
+                "frame": 44,
+                "seconds": 1.833
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_pirate_flinching_from_…_542f70b8.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -21.2,
+              "max_volume": -0.0
+            }
+          },
+          "verifiedAt": "2026-11-29T14:19:46.534Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "A",
+            "packetId": "33bc01948d51986cab4f446455bfc423f8459ff8adcda216cd39d70dbd6c7bb5",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-hit-f2.png",
+        "sha256": "b0d9f15c9d04f93e807153b662680bb6776a1b70e5986985311d78509fcdcc9e",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-hit-react.json",
+        "proofSHA256": "50ecfa67bd8cab2b57a5e04a5ac71ca3858d864ae027a7ab435f4896295642af",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "A",
+        "packetId": "33bc01948d51986cab4f446455bfc423f8459ff8adcda216cd39d70dbd6c7bb5",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Blackbeard-Idle-A",
+  "nextGenerationVariant": "Blackbeard-DeathSettle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -24661,17 +25468,17 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Blackbeard-Idle",
-    "projectTitle": "Unmatched — Blackbeard Idle A-B",
+    "clip": "Blackbeard-DeathSettle",
+    "projectTitle": "Unmatched — Blackbeard DeathSettle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
       "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
       "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
-      "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
-      "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-death-f21.png",
+      "endSHA256": "f66a431e895b8473fbeee0dafd809907e7245021b2124e1556492d3c14f5c43f",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "blackbeard-death-f21.png",
       "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
       "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
       "studioReceipt": {
@@ -24691,71 +25498,71 @@
       "fighterKey": "Blackbeard",
       "assetId": "ASSET-BLACKBEARD-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.AM_Blackbeard_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_DeathSettle.AM_Blackbeard_DeathSettle",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 15,
+      "runtimeIntervals": 21,
+      "runtimeKeys": 22,
+      "runtimeLoop": false,
+      "durationSeconds": 0.875,
+      "nativeBoardFrame": 18,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.uasset",
-        "sha256": "c1520c259ae1688e99b93fed397aa46d76cfbf04e0e3fc4d4de49e975edbd483"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_DeathSettle.uasset",
+        "sha256": "803fa22ac3601149ff705035a30747dcf895d8909fa68b281510035f52ada4ac"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_Idle.fbx",
-        "sha256": "4116b2b6bc239fc7bb7c875cb996af287edb9ae3ea635381020d12d7b9ef9e2f"
-      }
+        "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_DeathSettle.fbx",
+        "sha256": "c27402d51552faf240806f78ca15ad907afa110bfacdceb282d702f254becb85"
+      },
+      "terminalFrame": 21
     },
     "referenceTimingSeconds": {
       "holdStartUntil": 0.7,
-      "oneAccentAround": 1.4,
-      "exactEndFrom": 2.25,
+      "exactEndFrom": 2.2,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/review.json",
     "variants": [
       {
-        "id": "Blackbeard-Idle-A",
+        "id": "Blackbeard-DeathSettle-A",
         "variant": "A",
         "status": "prepared",
-        "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+        "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+        "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+        "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
-          "sha256": "43cfbc1886c2a9c95645f231922ffd6c3edfd9dabe4e4b358406af65ae11c839"
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/run.json",
+          "sha256": "77301b659f873beee93c85906a72d3ba052d92b2ca3cd9fa7c1e88aef5526eca"
         }
       },
       {
-        "id": "Blackbeard-Idle-B",
+        "id": "Blackbeard-DeathSettle-B",
         "variant": "B",
         "status": "prepared",
-        "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
+        "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+        "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+        "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
-          "sha256": "a021341988884ad613934d3e1197ffa0a7bb631f8fc28a695d19b21b0dd91ca0"
+          "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/run.json",
+          "sha256": "a55d1af4c9810425b603048bb45f6fbc48af5fc09b57542b62e4c159119b5936"
         }
       }
     ],
-    "peakControl": {
+    "terminalControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 21,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-idle-f15.png",
-      "sha256": "acfca31c69f0c95e0268bd366970a41d0116d69bf3c4857afcfd4d22e8dbe1a3",
-      "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-idle.json",
-      "proofSHA256": "0df36554b57b925c218274e95a14178982dfae59287a0a401166a62eb52995ea",
-      "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      "timeSeconds": 0.875,
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-death-f21.png",
+      "sha256": "f66a431e895b8473fbeee0dafd809907e7245021b2124e1556492d3c14f5c43f",
+      "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-death-settle.json",
+      "proofSHA256": "e18838eedd7089436486a225700b89ebd797fa62e2d3163665ad2edfa109ddd4",
+      "use": "Upload this exact rendering for Flow End. Original stock is Start."
     }
   },
   "retainedGeminiDownloads": [
@@ -25876,6 +26683,48 @@
         "proof": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/flow-native-death-settle.json",
         "proofSHA256": "b593bfdb814035dc047c0848880867c3359c37b27a990f6ad8b161809c6ee557",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "Blackbeard-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-idle-f15.png",
+        "sha256": "acfca31c69f0c95e0268bd366970a41d0116d69bf3c4857afcfd4d22e8dbe1a3",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-idle.json",
+        "proofSHA256": "0df36554b57b925c218274e95a14178982dfae59287a0a401166a62eb52995ea",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Blackbeard-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-lunge-f7.png",
+        "sha256": "c31a0fe9324374ad4189cdb0da293a1d85f1fa9c5cdcc55b824336c42f731617",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-lunge.json",
+        "proofSHA256": "25b5900b776d1032ed61675b1d5f2bb21f3e50102d57753cb1cc0d1eb6074689",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Blackbeard-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-hit-f2.png",
+        "sha256": "b0d9f15c9d04f93e807153b662680bb6776a1b70e5986985311d78509fcdcc9e",
+        "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-hit-react.json",
+        "proofSHA256": "50ecfa67bd8cab2b57a5e04a5ac71ca3858d864ae027a7ab435f4896295642af",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
       }
     }
   },

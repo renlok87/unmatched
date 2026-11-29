@@ -2,20 +2,150 @@
   "id": "Blackbeard-Idle-A",
   "clip": "Blackbeard-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
     "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
-    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+    "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+      "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Сабля справа, три рукоятки на перевязи остаются частью фигуры. Короткий уверенный наклон головы, сабля низко. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0",
+  "runtimeBaseline": {
+    "fighterKey": "Blackbeard",
+    "assetId": "ASSET-BLACKBEARD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.AM_Blackbeard_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.uasset",
+      "sha256": "c1520c259ae1688e99b93fed397aa46d76cfbf04e0e3fc4d4de49e975edbd483"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_Idle.fbx",
+      "sha256": "4116b2b6bc239fc7bb7c875cb996af287edb9ae3ea635381020d12d7b9ef9e2f"
+    }
+  },
+  "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+  "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4",
+    "sha256": "6288cac0ec3b99058e32a2f4312fbf993d2dc0c75fb8c96aae5684237ed4e9a5"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+    "sha256": "43cfbc1886c2a9c95645f231922ffd6c3edfd9dabe4e4b358406af65ae11c839"
+  },
+  "submittedAt": "2026-11-29T14:08:30Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "56345cfb",
+  "mediaUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0/edit/337b16a7-6769-4ad6-aac9-577109da13d0",
+  "downloadRequestedAt": "2026-11-29T14:10:17Z",
+  "downloadedAt": "2026-11-29T14:10:16.960914+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4",
+    "sha256": "6288cac0ec3b99058e32a2f4312fbf993d2dc0c75fb8c96aae5684237ed4e9a5",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "374537"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 54,
+        "seconds": 2.25
+      },
+      {
+        "frame": 74,
+        "seconds": 3.083
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Pirate_miniature_head_scan_anima…_56345cfb.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -67.8,
+      "max_volume": -54.6
+    }
+  },
+  "verifiedAt": "2026-11-29T14:11:28.796Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "B",
+    "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Сабля справа, три рукоятки на перевязи остаются частью фигуры. Короткий уверенный наклон головы, сабля низко. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/904423b6-36b9-4fc4-baa4-6ad3be843fe0"
 }

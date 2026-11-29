@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Blackbeard-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both fail strict acceptance: audible peaks (-54.6 / -48.0 dBFS > -60 dBFS), non-return by f54, pedestal/bg drift, and sharp f88-f93 tail snap. X violates Start hold immediately (f16=9.47) with whole-figure turntable yaw peaking f56 (12.04, lo_S=8.73). Y holds Start cleanly f00-f16 (2.55) and delivers a subtle planted-boot upper-body idle accent across f16-f68 (peak f40-f44 mad=6.54, lo_S<=2.54) for direction_cue_only before f88-f93 tail snap."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Neither passes locked-studio Idle gates: > -60 dBFS audio (-54.6 / -48.0 dBFS), bg/pedestal drift, and tail break past f54. X has severe early turntable yaw and cutlass occlusion (f56 mad=12.04, lo_S=8.73, tailF72_end_maxUpE=10.83). Y demonstrates clean f00-f16 Start hold (2.55) and subtle upper-body idle swell with planted boots in f16-f68 (lo_S<=2.54, intact cutlass) for direction_cue_only before f88-f93 spike (up_E=6.07)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Violates Start hold immediately (f16 up_S=9.47) with turntable yaw rotating torso, cutlass, and boots (maxLoS=8.73) peaking late at f56 (mad=12.04), fails return (tailF72_end_maxUpE=10.83, f93=6.40, ped_S=2.19, bg_S=3.04), audio max -54.6 dBFS.",
+    "Y": "Holds Start cleanly f00-f16 (2.55) and executes a subtle planted-boot upper-body idle swell peaking f40-f44 (mad=6.54, lo_S<=2.54) returning by f68 with intact tricorn/beard/cutlass, then steps bg/exposure at f40 (bg_S=2.94) and snaps sharply in tail f88-f93 (up_E=6.07, lo_S=4.08, ped_S=2.14), audio max -48.0 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": "f16-f68",
+        "note": "Both reviewers unanimously selected Y f16-f68: clean f00-f16 Start hold and subtle planted-boot upper-body idle swell (peak f40-f44, lo_S<=2.54, intact cutlass/tricorn) before f88-f93 tail snap.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Native installed AM_Blackbeard_Idle remains authority; Y f16-f68 serves as subtle upper-body idle poise cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4",
+      "sha256": "6288cac0ec3b99058e32a2f4312fbf993d2dc0c75fb8c96aae5684237ed4e9a5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/ref.mp4",
+      "sha256": "b8753ddf207ef46d451fa418337a9e7ede80fe3d4fe8fc447f3eb3358a51c620"
+    }
+  ],
+  "packet": {
+    "packetId": "485d490d94a7089f7c42bed70b4ec57d5cb74b1df8561f9659a6efea8c0eb0c9",
+    "clipId": "Blackbeard-Idle",
+    "variantMapSha256": "2f71cc7022b5c390726bce6ba1b75fc8c2c054aa3b92d4270dd99da76a694347",
+    "payloadSha256": {
+      "brief.md": "e0f7d72412c4bffc8009c228f10b574f6ca97cd445b8940f69e5bada95b0e682",
+      "end.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "figure.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "metrics.json": "1402aede8a22d86ffa5562d6e6871c2c9c98de7082b19d395dc897b675b51bd0",
+      "native-f15.png": "acfca31c69f0c95e0268bd366970a41d0116d69bf3c4857afcfd4d22e8dbe1a3",
+      "profile.png": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+      "X-dense.jpg": "67381450c105193395d69368e4be112d2bfc7ee23d6b04d2f78304931d4ae43a",
+      "X-frames.jpg": "1837b8cf733197ed16c5b603b69208258380473f6ce439805422585e786c2471",
+      "X.mp4": "a1c9dc055b1b981da1e86012bfbe5b32cdee82c9440464514d2bc005713760b2",
+      "Y-dense.jpg": "96be437f7449aa341bf61829922c87bc4cbb3026070aac65452a5757d6485489",
+      "Y-frames.jpg": "c83ea5f2291fbb43666235a9c6cea0b761d04583eef866277db7fd3b617f2e67",
+      "Y.mp4": "2e8a908f6130dfb8df18ff5351d49a58ae8d2581dc67a8abc2aaa49ee7d74dbb"
+    }
+  }
+}

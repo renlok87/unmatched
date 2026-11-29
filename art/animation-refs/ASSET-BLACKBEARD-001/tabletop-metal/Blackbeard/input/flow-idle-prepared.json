@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Blackbeard-Idle",
+  "projectTitle": "Unmatched — Blackbeard Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+    "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+      "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Blackbeard",
+    "assetId": "ASSET-BLACKBEARD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.AM_Blackbeard_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_Idle.uasset",
+      "sha256": "c1520c259ae1688e99b93fed397aa46d76cfbf04e0e3fc4d4de49e975edbd483"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_Idle.fbx",
+      "sha256": "4116b2b6bc239fc7bb7c875cb996af287edb9ae3ea635381020d12d7b9ef9e2f"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/review.json",
+  "variants": [
+    {
+      "id": "Blackbeard-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/A/run.json",
+        "sha256": "43cfbc1886c2a9c95645f231922ffd6c3edfd9dabe4e4b358406af65ae11c839"
+      }
+    },
+    {
+      "id": "Blackbeard-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/Idle/B/run.json",
+        "sha256": "a021341988884ad613934d3e1197ffa0a7bb631f8fc28a695d19b21b0dd91ca0"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-idle-f15.png",
+    "sha256": "acfca31c69f0c95e0268bd366970a41d0116d69bf3c4857afcfd4d22e8dbe1a3",
+    "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-idle.json",
+    "proofSHA256": "0df36554b57b925c218274e95a14178982dfae59287a0a401166a62eb52995ea",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Blackbeard-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "33bc01948d51986cab4f446455bfc423f8459ff8adcda216cd39d70dbd6c7bb5",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both fail strict acceptance: X misses f32-34 entirely, holds a late raised-cutlass guard stance f44-f65 (mad=18.59, lo_S=10.74, blur at f62, tailF72_end_maxUpE=9.67), and has full-scale audio (mean -21.2 / max 0.0 dBFS). Y breaks early at f24 (5.54), peaks on target at f34 (mad=16.94) with readable hunch recoil, but fails recovery by f44 (15.72), shifts pedestal at f60-f64 (maxPedS=5.25), lingers past f72 (7.10), and has -29.6 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Strict retake on both: > -60 dBFS audio (0.0 / -29.6 dBFS), failure to recover by f44, large lower-body/pedestal shifts (lo_S 10.74/9.09, ped_S 3.58/5.25), and oversized motion vs native-f2.png. Y peaks on target at f34 (preferred concept) but breaks early at f24, squats/morphs tricorn heavily at f30-f36, holds a secondary pose through f52, and drifts badly at f64 (ped_S=4.94)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start through f30-f32 missing the f32-34 recoil, then enters a late raised-cutlass guard stance across f44-f65 (peak f65 mad=18.59, maxLoS=10.74, blur at f62, maxPedS=3.58, tailF72_end_maxUpE=9.67), loud audio mean -21.2 / max 0.0 dBFS.",
+    "Y": "Breaks Start early at f24 (up_S=5.54), peaks at f34 (mad=16.94) in an oversized deep crouch/flinch (lo_S=7.83 at f36, maxLoS=9.09), fails to recover by f44 (15.72), shifts pedestal heavily at f60-f64 (maxPedS=5.25), lingers past f72 (tailF72_end_maxUpE=7.10), audio max -29.6 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Blackbeard_HitReact remains authority. X enters a late sword-raise with full-scale audio; Y hits peak timing at f34 (primary noted f24-f36 hunch cue, adversarial rejected due to oversized squat/tricorn morphing and f60-f64 pedestal shift)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/A/ref.mp4",
+      "sha256": "735439adc47e61690590ac6231d2f924e7a3a44431bc86a24cda7a6aef8323f8"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/HitReact/B/ref.mp4",
+      "sha256": "e8f029ab9b43b25121a172374b796912426aaad1df20e615f762a708353f118b"
+    }
+  ],
+  "packet": {
+    "packetId": "33bc01948d51986cab4f446455bfc423f8459ff8adcda216cd39d70dbd6c7bb5",
+    "clipId": "Blackbeard-HitReact",
+    "variantMapSha256": "d5fecc449c0a7a598f884dd5300228e7a6422d9d56bfa1465ee76f6c47a5add2",
+    "payloadSha256": {
+      "brief.md": "a35d6553b2145127c9c4a910a134a21ae211f62ae974bb2e80bdf6c702e80c5c",
+      "end.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "figure.png": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+      "metrics.json": "2abac8c0684292bf0fe93353c01a41d7cbbe85aee5923f3c194697de9c910026",
+      "native-f2.png": "b0d9f15c9d04f93e807153b662680bb6776a1b70e5986985311d78509fcdcc9e",
+      "profile.png": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+      "X-dense.jpg": "f42b5cb63ffaf5511ae98c8e93dd13b6bad124b20fd158e1c068eb6a48af4a43",
+      "X-frames.jpg": "e91588c30e80e2ab549e442ffb12e8ffc0c5d00e87dff21caf69c9f59c24e2eb",
+      "X.mp4": "1e3af08c1b6fa11cd6910137fa7dd10064d8732022f23d0c70e3a4e6cbe27b42",
+      "Y-dense.jpg": "20b3adf27e0682cf228a6e760a6013e660e7623b189b5926cd6ab84439dba6f0",
+      "Y-frames.jpg": "fa2170be3fac1b29ee5b81fd280bd0708e35073e4c32a32846611deb12b257a1",
+      "Y.mp4": "4672ed8a1e8dde92cf77c936b6cc279dab2071f6079f35a53078df2b6e4a3e08"
+    }
+  }
+}

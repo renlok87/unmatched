@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Blackbeard-DeathSettle",
+  "projectTitle": "Unmatched — Blackbeard DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-death-f21.png",
+    "endSHA256": "f66a431e895b8473fbeee0dafd809907e7245021b2124e1556492d3c14f5c43f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "blackbeard-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+    "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+      "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Blackbeard",
+    "assetId": "ASSET-BLACKBEARD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_DeathSettle.AM_Blackbeard_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_DeathSettle.uasset",
+      "sha256": "803fa22ac3601149ff705035a30747dcf895d8909fa68b281510035f52ada4ac"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_DeathSettle.fbx",
+      "sha256": "c27402d51552faf240806f78ca15ad907afa110bfacdceb282d702f254becb85"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Blackbeard-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/A/run.json",
+        "sha256": "77301b659f873beee93c85906a72d3ba052d92b2ca3cd9fa7c1e88aef5526eca"
+      }
+    },
+    {
+      "id": "Blackbeard-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/DeathSettle/B/run.json",
+        "sha256": "a55d1af4c9810425b603048bb45f6fbc48af5fc09b57542b62e4c159119b5936"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/blackbeard-death-f21.png",
+    "sha256": "f66a431e895b8473fbeee0dafd809907e7245021b2124e1556492d3c14f5c43f",
+    "proof": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/flow-native-death-settle.json",
+    "proofSHA256": "e18838eedd7089436486a225700b89ebd797fa62e2d3163665ad2edfa109ddd4",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

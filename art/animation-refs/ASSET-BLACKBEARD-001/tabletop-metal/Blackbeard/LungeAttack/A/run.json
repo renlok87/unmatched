@@ -2,20 +2,150 @@
   "id": "Blackbeard-LungeAttack-A",
   "clip": "Blackbeard-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
     "sha256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
-    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.png",
+    "endSHA256": "ac67505d048ac5e40cb41b84264446992c92bb79a041b5226e4a2fda6a2628d3",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/side.png",
+    "profileCheckSHA256": "2e6d8e90cb0b24f8e3c6998d1f52abfd38dcfdc7f525ce82dde35cd99a27cc92",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/input/gemini-landscape.json",
+      "sha256": "c9ff39379214fe39c1b19d56195eab5132c918b15febd3c24d53f968e5fbc483"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Сабля справа, три рукоятки на перевязи остаются частью фигуры. Тяжёлый боковой удар саблей. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver bearded pirate captain tabletop miniature in the identical supplied Start and End images. Keep his tricorn hat, long braided beard, closed mouth, buttoned long naval frock coat with bandolier and waist sash, single curved cutlass held upright in his right hand, empty open left hand, cuffed knee boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f",
+  "runtimeBaseline": {
+    "fighterKey": "Blackbeard",
+    "assetId": "ASSET-BLACKBEARD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_LungeAttack.AM_Blackbeard_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Blackbeard/H2Anim/AM_Blackbeard_LungeAttack.uasset",
+      "sha256": "48bc0ef452064ec7aa2b27c02f2f030a4221d7e1fb025b5e6de45e90db3073b0"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLACKBEARD-001/20261129-combat-motion-source/AM_Blackbeard_LungeAttack.fbx",
+      "sha256": "14c0e735a3b8632e06e2e1c9b1638ef5cd9573b3792cb178c5a30a8e210b2b6a"
+    }
+  },
+  "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+  "resultReceipt": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/ref.mp4",
+    "sha256": "ccc9b4e4d981158045bcb59077ca9b25bf3846148f3f2ac8c62057730d7ec9f2"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/run.json",
+    "sha256": "d767564e62561638a635ea566ee1965a211e0edbfa1e06516e3503f7f2baecbe"
+  },
+  "submittedAt": "2026-11-29T14:13:03Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "740b04fe",
+  "mediaUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f/edit/2ea71c33-4ad8-45ea-8ecf-b9da75f52267",
+  "downloadRequestedAt": "2026-11-29T14:14:19Z",
+  "downloadedAt": "2026-11-29T14:14:18.999714+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/ref.mp4",
+    "sha256": "ccc9b4e4d981158045bcb59077ca9b25bf3846148f3f2ac8c62057730d7ec9f2",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "455450"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 24,
+        "seconds": 1.0
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Pirate_miniature_performs_sword_…_740b04fe.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.2,
+      "max_volume": -32.8
+    }
+  },
+  "verifiedAt": "2026-11-29T14:15:33.316Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "fc981a5fa1d8c3fa5d473efb46ef5611ce4e3fa69af6de1cec53da6f338967ea",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BLACKBEARD-001/tabletop-metal/Blackbeard/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Сабля справа, три рукоятки на перевязи остаются частью фигуры. Тяжёлый боковой удар саблей. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/ac62ff77-671d-4bd0-8892-8590d2f1a83f"
 }
