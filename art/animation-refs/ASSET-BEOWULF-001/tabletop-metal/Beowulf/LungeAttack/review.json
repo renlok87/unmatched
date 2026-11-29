@@ -1,0 +1,161 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Beowulf-LungeAttack",
+  "packetId": "124d6760f74e6a10c97c981991c7e395918fa09e1343703369c5ac167bf270c3",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames each with the exact installed f7 contact still. X/Y aliases revealed after verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "A",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.png",
+    "sha256": "3ba9d5da40888a99679b3de2f891055399d20714fb1759955ae31ed4f3ae9892",
+    "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.json",
+    "proofSHA256": "5f40e8ad57df233954ad7d19de74686ee3e613f3d30d9298382b5467b05ff5d8",
+    "frame": 7,
+    "fps": 24,
+    "use": "Supplemental exact installed game contact f7; generation uses shared neutral at Start and End."
+  },
+  "sharedObservation": "На целевых 1,30 с оба варианта ещё поднимают меч выше головы. Клинок затем выходит дальше игрового f7, стойка не восстановлена на f64. Камера и диск визуально стабильны, стороны оружия сохранены, явного шага не видно. Ретайминг не убирает замах и лишнюю амплитуду.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "124d6760f74e6a10c97c981991c7e395918fa09e1343703369c5ac167bf270c3",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начинает f15–17, высокий замах f26–34, широкий нисходящий мах f39–46, низкий вынос до f64, приблизительная нейтраль f83–93.",
+        "Y": "Начало f23–25, высокий замах f31–48, широкий ход f50–55, дальний горизонтальный вынос f55–62, стойка близка к исходной с f83."
+      },
+      "cue": [
+        {
+          "alias": "X",
+          "variant": "A",
+          "frames": [
+            36,
+            39
+          ],
+          "seconds": [
+            1.5,
+            1.625
+          ],
+          "motion": "Подача груди вперёд за левым щитом, без переноса положения меча и ног."
+        },
+        {
+          "alias": "Y",
+          "variant": "B",
+          "frames": [
+            46,
+            49
+          ],
+          "seconds": [
+            1.917,
+            2.042
+          ],
+          "motion": "Подача груди вперёд за левым щитом. Меч на этом участке ещё слишком высоко."
+        }
+      ]
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "124d6760f74e6a10c97c981991c7e395918fa09e1343703369c5ac167bf270c3",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "После f14 поднимает меч высоко, на f31 всё ещё замах. На f41–47 кончик уходит правее и ниже f7, удержание f47–61. На f64 корпус наклонён; около нейтрали f84.",
+        "Y": "После f22 готовится до f50, быстрый размазанный ход f51–54 затем горизонтальный вынос до f62. На f54 ближний ботинок смещается относительно диска примерно на 2 px. Около нейтрали f84."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          42,
+          44
+        ],
+        "seconds": [
+          1.75,
+          1.833
+        ],
+        "motion": "Направление перехода клинка вниз по диагонали вместе с прикрытием левым щитом."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          36,
+          39
+        ],
+        "seconds": [
+          1.5,
+          1.625
+        ],
+        "motion": "Подача груди вперёд за левым щитом, без переноса положения меча и ног."
+      },
+      {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          46,
+          49
+        ],
+        "seconds": [
+          1.917,
+          2.042
+        ],
+        "motion": "Подача груди вперёд за левым щитом. Меч на этом участке ещё слишком высоко."
+      },
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          42,
+          44
+        ],
+        "seconds": [
+          1.75,
+          1.833
+        ],
+        "motion": "Направление перехода клинка вниз по диагонали вместе с прикрытием левым щитом."
+      }
+    ],
+    "rigNotes": "Рецензенты выбрали разные фазы. Использовать точный игровой f7 для положений меча, щита и ног. При повторе задать кадр f7 отдельно, чтобы исключить верхний замах и дальнее продолжение."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/ref.mp4",
+      "sha256": "cef1dbe90fd4d95b8e709ef19302346686df12ee1ce2690030289f7aa3c64f24"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/B/ref.mp4",
+      "sha256": "4430dc4bdd70cb47e59044649d18f53c6ddaada51cd4a39b5435f422e1aba890"
+    }
+  },
+  "packet": {
+    "packetId": "124d6760f74e6a10c97c981991c7e395918fa09e1343703369c5ac167bf270c3",
+    "clipId": "Beowulf-LungeAttack",
+    "variantMapSha256": "ae76c7ec482e7dfa699e116418b42bb5d9a288753e3a6f484d0fe31c42a79689",
+    "payloadSha256": {
+      "X.mp4": "53e8a05938779e18b2fd80aaa810238a0d84992cd60c321831134f4767361b3f",
+      "Y.mp4": "a47109dcea01adb17040f7ece4c4ea56080f1ce4717a2c74e795dc9e5ca6b895",
+      "figure.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+      "profile.png": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+      "X-frames.jpg": "ad5f88d3803aa678f071b2d9c8f4a2778d36be039cb4c355fa0e22b60a13f85e",
+      "Y-frames.jpg": "ebb48b2a3506e7cccb337b5cc746fe2be655c6877c8774a5b8da331d9873f9b1",
+      "brief.md": "f6d309873d9e9b243492b03e440f5ffd928df1412037c9c134cd18d001fe6f21",
+      "end.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+    }
+  }
+}

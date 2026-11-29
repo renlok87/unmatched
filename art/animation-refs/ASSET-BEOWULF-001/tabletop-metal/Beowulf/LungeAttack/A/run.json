@@ -2,20 +2,124 @@
   "id": "Beowulf-LungeAttack-A",
   "clip": "Beowulf-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:27:03+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
     "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
-    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+    "endSHA256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+    "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+      "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+      "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+    },
+    "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Mark one weighty downward sword accent in empty studio space from beside the steady left shield. Keep the sword and shield visibly apart and the feet on the pedestal. Recover to the exact starting pose and hold it."
+  "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Lead with a compact guarded diagonal: keep the raised left shield by the torso and make one short descending sword motion from close guard. Finish the stroke low and forward beside the rim without hitting the pedestal.",
+  "preparedForGemini": {
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Mark one weighty downward sword accent in empty studio space from beside the steady left shield. Keep the sword and shield visibly apart and the feet on the pedestal. Recover to the exact starting pose and hold it."
+  },
+  "motion": "Сильный рубящий акцент из-за щита",
+  "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/ref.mp4",
+    "sha256": null
+  },
+  "submissionConfirmedAt": "2026-11-29T08:28:28.704Z",
+  "mediaUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a/edit/a97f9222-7cb4-456b-95b5-9b4c602e83d7",
+  "downloadRequestedAt": "2026-11-29T08:29:20.179Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a",
+  "conversationUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a/edit/a97f9222-7cb4-456b-95b5-9b4c602e83d7",
+  "client": "Google Flow in Chrome",
+  "generationReadyAt": "2026-11-29T08:29:13.063Z",
+  "downloadedAt": "2026-11-29T13:29:35+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/ref.mp4",
+    "sha256": "cef1dbe90fd4d95b8e709ef19302346686df12ee1ce2690030289f7aa3c64f24",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "446172"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 56,
+        "seconds": 2.333
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_sword_movement_…_db918d04.mp4"
+  },
+  "verifiedAt": "2026-11-29T13:29:42+05:00",
+  "visualCheck": "Flow original visually inspected for integrity; motion fidelity evaluated separately in the blind review.",
+  "frameObservations": {
+    "first": "Neutral stance and both weapons visibly match the supplied pose.",
+    "middle": "Sword rises over the right shoulder before moving past the center into a low diagonal; shield opens during the lean.",
+    "last": "Near the initial stance in the contact sheet.",
+    "audioPeakDbfs": -23.5
+  }
 }

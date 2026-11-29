@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T13:26:49+05:00",
+  "updatedAt": "2026-11-29T13:31:10+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -1567,12 +1567,235 @@
         "packetId": "261fb38711008660cffb2a427cec145dc7f08a4d7b8b432ecf881942072b59e4",
         "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/Idle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Beowulf-LungeAttack",
+      "projectTitle": "Unmatched — Beowulf LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+        "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+        "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+        "endSHA256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+        "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+        "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+          "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+          "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+        },
+        "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "boardEvidence": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/lunge-fit-board-check.json",
+          "sha256": "6c84d30e7d7342c505840f7c4604448159ce5c09cfc02407d3bce0bcca15fb28"
+        },
+        "packagedBoards": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
+          "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.AM_Beowulf_LungeAttack",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-lunge-fit-proof/AM_Beowulf_LungeAttack_TabletopFitProbe.fbx",
+          "sha256": "42cce6aa3edcf19f701722fc8afc15900270ee393e32c0d221ceb93e4a5b24a9"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.uasset",
+          "sha256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "Beowulf",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+            "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
+            "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+          }
+        },
+        "sourceGameRigAndMesh": {
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset",
+            "sha256": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c"
+          },
+          "mesh": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
+            "sha256": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c"
+          },
+          "pedestal": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
+            "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+          }
+        },
+        "studioContinuityProof": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
+          "sha256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
+          "rawSHA256": "4c18aee131df13bb1069ab7413c0a289b6beaa57178e88429e6fbe507a74eccd"
+        },
+        "fps": 24,
+        "intervals": 14,
+        "keys": 15,
+        "lengthSeconds": 0.5833333134651184,
+        "contactFrame": 7,
+        "contactSeconds": 0.2916666567325592,
+        "rootMotionEnabled": false,
+        "contactNotify": "Contact",
+        "neutralReturnFrame": 14,
+        "boardCheckedFrames": [
+          0,
+          7,
+          14
+        ],
+        "boardCheckedMaps": [
+          "Marmoreal",
+          "Sarpedon"
+        ],
+        "pinnedSupportFrames": {
+          "L": 15,
+          "R": 15
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 0.001996,
+          "R": 0.001055
+        },
+        "supportMasksVertexCount": {
+          "L": 352,
+          "R": 364
+        },
+        "swordHand": "character right",
+        "shieldArm": "character left",
+        "boardScale": 1.5999817848205566,
+        "baseBoardRadiusUU": 33.27962246746846,
+        "maxBoardRadiusUU": 33.453190168717256,
+        "boardRadiusLimitUU": 33.6,
+        "boardRadiusHeadroomUU": 0.14680983128274505,
+        "boardRadiusApexFrame": 6.125,
+        "boardRadiusAtContactUU": 33.27962246746846,
+        "sourceSwordDirectionAtContactWorldAxes": [
+          0.46350655246658046,
+          0.7325583868631488,
+          -0.49851768840935473
+        ],
+        "boardRadiusSampleCount": 113,
+        "sourceOldMaxRadiusUU": 40.266486741576045,
+        "retainedSkinWarning": "One hidden stretched edge and zero visible torn edges in archived contact check.",
+        "rawValidationSourceSHA256": {
+          "studioNeutralRebuild": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5",
+          "fitProof": "9b5a9f6498a639d7851e6f0af7854afabc3bafc562866d0be467bb950ea2bc8e",
+          "contactEvidence": "7ed6c728fdfee23a7ff01eea2a5e79a5a2ee17044488d3aada377abbc9f7c6ab",
+          "clipValidation": "5a804ca1c4acc41cd84bf1e7cf6c028e14e1a5575ebe28e60636f0c399b63255"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "smallWindupUntil": 1.0,
+        "oneContactAround": 1.3,
+        "exactEndFrom": 2.65,
+        "holdEndUntil": 4.0
+      },
+      "variants": [
+        {
+          "id": "Beowulf-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Сильный рубящий акцент из-за щита",
+          "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Lead with a compact guarded diagonal: keep the raised left shield by the torso and make one short descending sword motion from close guard. Finish the stroke low and forward beside the rim without hitting the pedestal.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/ref.mp4",
+            "sha256": "cef1dbe90fd4d95b8e709ef19302346686df12ee1ce2690030289f7aa3c64f24"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:28:28.704Z",
+          "mediaUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a/edit/a97f9222-7cb4-456b-95b5-9b4c602e83d7",
+          "downloadRequestedAt": "2026-11-29T08:29:20.179Z"
+        },
+        {
+          "id": "Beowulf-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Низкий боковой срез с коротким подъёмом щита",
+          "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Keep preparation small and give one low oblique motion across the front of the figure, narrower than the shield-to-blade starting span. Let the shield lift a fraction toward the left shoulder as the blade settles on the low contact line.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/B/ref.mp4",
+            "sha256": "4430dc4bdd70cb47e59044649d18f53c6ddaada51cd4a39b5435f422e1aba890"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:28:45.284Z",
+          "mediaUrl": "https://flow.google.com/project/7f494e9a-1b23-4aa3-95c1-0463e536d08a/edit/318766ca-00c1-4ca3-b3a8-ebd8c20ef545",
+          "downloadRequestedAt": "2026-11-29T08:29:29.055Z"
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.png",
+        "sha256": "3ba9d5da40888a99679b3de2f891055399d20714fb1759955ae31ed4f3ae9892",
+        "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.json",
+        "proofSHA256": "5f40e8ad57df233954ad7d19de74686ee3e613f3d30d9298382b5467b05ff5d8",
+        "frame": 7,
+        "fps": 24,
+        "use": "Supplemental exact installed game contact f7; generation uses shared neutral at Start and End."
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": "A",
+        "packetId": "124d6760f74e6a10c97c981991c7e395918fa09e1343703369c5ac167bf270c3",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/review.json"
+      },
+      "retakePreparation": {
+        "status": "control_prepared",
+        "contactFrame": {
+          "status": "control_prepared",
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.png",
+          "sha256": "3ba9d5da40888a99679b3de2f891055399d20714fb1759955ae31ed4f3ae9892",
+          "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.json",
+          "proofSHA256": "5f40e8ad57df233954ad7d19de74686ee3e613f3d30d9298382b5467b05ff5d8",
+          "frame": 7,
+          "fps": 24,
+          "use": "Supplemental exact installed game contact f7; generation uses shared neutral at Start and End."
+        },
+        "method": "Constrain the approach and recovery as separate frame-conditioned generations through the exact game f7 contact."
+      }
     }
   ],
-  "nextGenerationVariant": "Beowulf-LungeAttack-A",
+  "nextGenerationVariant": "Beowulf-HitReact-A",
   "nextPair": {
-    "clip": "Beowulf-LungeAttack",
-    "status": "prepared",
+    "clip": "Beowulf-HitReact",
+    "projectUrl": "https://flow.google.com/project/fd1023b8-9777-4ced-a9a3-bba57c081612",
+    "status": "submitted",
     "input": {
       "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
       "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
@@ -1613,21 +1836,36 @@
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
       "boardEvidence": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/lunge-fit-board-check.json",
-        "sha256": "6c84d30e7d7342c505840f7c4604448159ce5c09cfc02407d3bce0bcca15fb28"
+        "path": "docs/game-design/evidence/VISUAL/AN-147/frames.json",
+        "sha256": "e24c750d60f6cb7d15c1e5ec148af3ec0e5e901c79479b0040f96224b73dc232",
+        "gitBlobSHA256": "0f1fb8a5700c54600ee212870d3489c79d9e18fd5e756f81526dc1a99d5c54e8"
       },
-      "packagedBoards": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
-        "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+      "officialPackagedRegistryEvidence": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/win64-current/readback.json",
+        "sha256": "df94e7045a6a5dc8e0e1787644d136a1c6e2e523792e60b4ac3a8391260a0c92"
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.AM_Beowulf_LungeAttack",
+      "boardEvidenceScope": "Archived AN-147 both-board run at previous presentation; same animation UE/FBX digests. Current tabletop envelope separately measured by frozen current geometry.",
+      "boardBuildCommit": "69fd9bf8",
+      "boardCheckedFrames": [
+        0,
+        2,
+        4,
+        7,
+        10
+      ],
+      "boardCheckedMaps": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "recentWin64FitRecheckIncludedThisClip": false,
+      "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_HitReact.AM_Beowulf_HitReact",
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-lunge-fit-proof/AM_Beowulf_LungeAttack_TabletopFitProbe.fbx",
-        "sha256": "42cce6aa3edcf19f701722fc8afc15900270ee393e32c0d221ceb93e4a5b24a9"
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/export/AM_Beowulf_HitReact.fbx",
+        "sha256": "7f984be2cac888bd73b89291bb6db1f815766ea2fd909fad5a600f2faa2cf83a"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_LungeAttack.uasset",
-        "sha256": "63737f1b307c7934b3766776c34ddd1efd4b2929637736a1e342d0e49fa036fc"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_HitReact.uasset",
+        "sha256": "34aaced9c9a803cd360c9885d7e98bd15504a992b4d02c688179cd071b0d255f"
       },
       "sourceGeometry": {
         "root": "main",
@@ -1661,31 +1899,41 @@
         "sha256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
         "rawSHA256": "4c18aee131df13bb1069ab7413c0a289b6beaa57178e88429e6fbe507a74eccd"
       },
+      "scaleEnvelopeEvidence": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
+      },
+      "contactEvidence": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/reports/contact-HitReact.json",
+        "sha256": "b1b5c44e91ebed212d6c2b087b221e2fc049ee3c84ce9eda104295aa92b973e6"
+      },
+      "gripEvidence": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/reports/grip-HitReact.json",
+        "sha256": "4d9ca1f629be2ddbe996ceb8a7ba66b7c3b2c5cc2bb82afe7c75aa3be2d17a04"
+      },
+      "uePoseTiming": {
+        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/reports/ue-measure-clips.json",
+        "sha256": "1c2ae2a304eeac3b35c213c142098cf1bfeaade574c6e7bd0d985f1aa77ea08a"
+      },
       "fps": 24,
-      "intervals": 14,
-      "keys": 15,
-      "lengthSeconds": 0.5833333134651184,
-      "contactFrame": 7,
-      "contactSeconds": 0.2916666567325592,
+      "intervals": 10,
+      "keys": 11,
+      "lengthSeconds": 0.4166666666666667,
+      "headPeakFrame": 3,
+      "headPeakSeconds": 0.125,
+      "recordedHeadPeakBoneDisplacementUU": 4.5867,
+      "shieldPeakFrame": 2,
+      "shieldPeakSeconds": 0.08333333333333333,
+      "shieldPeakLowerEdgeRiseUU": 2.75,
       "rootMotionEnabled": false,
-      "contactNotify": "Contact",
-      "neutralReturnFrame": 14,
-      "boardCheckedFrames": [
-        0,
-        7,
-        14
-      ],
-      "boardCheckedMaps": [
-        "Marmoreal",
-        "Sarpedon"
-      ],
+      "neutralReturnFrame": 10,
       "pinnedSupportFrames": {
-        "L": 15,
-        "R": 15
+        "L": 11,
+        "R": 11
       },
       "supportDriftMaxOfFigureHeight": {
-        "L": 0.001996,
-        "R": 0.001055
+        "L": 0.000813,
+        "R": 0.000712
       },
       "supportMasksVertexCount": {
         "L": 352,
@@ -1693,59 +1941,47 @@
       },
       "swordHand": "character right",
       "shieldArm": "character left",
+      "swordGripMaxAuthoredAngleDeg": 8.0,
       "boardScale": 1.5999817848205566,
       "baseBoardRadiusUU": 33.27962246746846,
-      "maxBoardRadiusUU": 33.453190168717256,
+      "bodyAndPropsBoardRadiusUU": 32.24911636791618,
+      "maxBoardRadiusUU": 33.27962246746846,
       "boardRadiusLimitUU": 33.6,
-      "boardRadiusHeadroomUU": 0.14680983128274505,
-      "boardRadiusApexFrame": 6.125,
-      "boardRadiusAtContactUU": 33.27962246746846,
-      "sourceSwordDirectionAtContactWorldAxes": [
-        0.46350655246658046,
-        0.7325583868631488,
-        -0.49851768840935473
-      ],
-      "boardRadiusSampleCount": 113,
-      "sourceOldMaxRadiusUU": 40.266486741576045,
-      "retainedSkinWarning": "One hidden stretched edge and zero visible torn edges in archived contact check.",
-      "rawValidationSourceSHA256": {
-        "studioNeutralRebuild": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5",
-        "fitProof": "9b5a9f6498a639d7851e6f0af7854afabc3bafc562866d0be467bb950ea2bc8e",
-        "contactEvidence": "7ed6c728fdfee23a7ff01eea2a5e79a5a2ee17044488d3aada377abbc9f7c6ab",
-        "clipValidation": "5a804ca1c4acc41cd84bf1e7cf6c028e14e1a5575ebe28e60636f0c399b63255"
-      }
+      "originalEnvelopeSampleCount": 21,
+      "studioNeutralRebuildSHA256": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5"
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.55,
-      "smallWindupUntil": 1.0,
-      "oneContactAround": 1.3,
-      "exactEndFrom": 2.65,
+      "holdStartUntil": 0.65,
+      "oneRecoilApexAround": 1.12,
+      "exactEndFrom": 2.3,
       "holdEndUntil": 4.0
     },
     "peakControl": {
       "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.png",
-      "sha256": "3ba9d5da40888a99679b3de2f891055399d20714fb1759955ae31ed4f3ae9892",
-      "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-lungeattack-peak.json",
-      "proofSHA256": "5f40e8ad57df233954ad7d19de74686ee3e613f3d30d9298382b5467b05ff5d8",
-      "frame": 7,
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-hitreact-peak.png",
+      "sha256": "3976ca382fa81a0e85622aee6410355913b9b960f3cad402906a98d6c31c8eab",
+      "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-hitreact-peak.json",
+      "proofSHA256": "9aacd30a32c43d8c718ab082623fdd7f03fcd9376c8db6a81eed1ba273667435",
+      "frame": 3,
       "fps": 24,
-      "use": "Supplemental exact installed game contact f7; generation uses shared neutral at Start and End."
+      "use": "Supplemental exact installed game head peak f3 for review. Flow uses neutral for both Start and End."
     },
     "variants": [
       {
-        "id": "Beowulf-LungeAttack-A",
-        "status": "prepared",
-        "motion": "Сильный рубящий акцент из-за щита",
-        "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Lead with a compact guarded diagonal: keep the raised left shield by the torso and make one short descending sword motion from close guard. Finish the stroke low and forward beside the rim without hitting the pedestal.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/A/run.json"
+        "id": "Beowulf-HitReact-A",
+        "status": "submitted",
+        "motion": "Плечо проваливается под тяжестью толчка, щит возвращается",
+        "prompt": "Four-second fixed-studio reference of this exact silver Beowulf tabletop miniature. Start and End use the same supplied image. Fix the camera, lighting, gray background and round pedestal. Hold both boots on their exact starting marks and preserve the armor, fur, beard, cape, face, straight sword in the right fist and round shield on the left forearm. Hold the starting pose through 0.65 s. Make one brief, compact upper-body recoil with one distinct apex around 1.12 s, then recover cleanly to exact neutral by 2.30 s and hold through 4.00 s. Keep the shield anchored to the forearm, the sword in a closed fist and its blade almost upright and within its existing reach. No step, hop, free sword swing, second impulse, prop morphing, pose overshoot, visible attacker, effects, camera motion, cut or sound. Let the left shoulder give first behind the shield. The shield tips up a fraction with the forearm, then the chest and head recoil a beat later as part of that same small impulse.",
+        "submissionConfirmedAt": "2026-11-29T08:30:40.965Z",
+        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/HitReact/A/run.json"
       },
       {
-        "id": "Beowulf-LungeAttack-B",
-        "status": "prepared",
-        "motion": "Низкий боковой срез с коротким подъёмом щита",
-        "prompt": "Four-second locked studio reference of this exact silver Beowulf tabletop miniature. Use the identical supplied image for Start and End. Hold the gray set, camera, lighting and circular pedestal fixed. Preserve the exact helmet, beard, armor, cast cape, straight sword in the right fist and round shield attached to the left arm. Both boots stay on their original footprints. Lean the upper body only slightly. Keep the blade and shield close to the pedestal footprint in preparation, contact and recovery. Hold the exact neutral through 0.55 s; make one short preparation through 1.00 s and one compact blade accent around 1.30 s. Return to the exact initial stance by 2.65 s and hold it through 4.00 s. No step, hop, broad windup, weapon release, shield swing away from the body, second attack, target, impact effect, cuts or audio. Keep preparation small and give one low oblique motion across the front of the figure, narrower than the shield-to-blade starting span. Let the shield lift a fraction toward the left shoulder as the blade settles on the low contact line.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/LungeAttack/B/run.json"
+        "id": "Beowulf-HitReact-B",
+        "status": "submitted",
+        "motion": "Сжимает локти, меч провисает и возвращается в хвате",
+        "prompt": "Four-second fixed-studio reference of this exact silver Beowulf tabletop miniature. Start and End use the same supplied image. Fix the camera, lighting, gray background and round pedestal. Hold both boots on their exact starting marks and preserve the armor, fur, beard, cape, face, straight sword in the right fist and round shield on the left forearm. Hold the starting pose through 0.65 s. Make one brief, compact upper-body recoil with one distinct apex around 1.12 s, then recover cleanly to exact neutral by 2.30 s and hold through 4.00 s. Keep the shield anchored to the forearm, the sword in a closed fist and its blade almost upright and within its existing reach. No step, hop, free sword swing, second impulse, prop morphing, pose overshoot, visible attacker, effects, camera motion, cut or sound. Lead with a small chest recoil and draw both elbows inward. The right fist carries the straight blade through a tiny inward tilt as the left forearm keeps the shield near the ribs. Recover once without a second gesture.",
+        "submissionConfirmedAt": "2026-11-29T08:30:59.051Z",
+        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/HitReact/B/run.json"
       }
     ]
   },
