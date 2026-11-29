@@ -1,0 +1,115 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Achilles-HitReact",
+  "packetId": "2395cbcefba7c2a81316ed122f22959c6c8ea1266e6c4878016fa037453e1382",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames per variant. Both used the same exact game f3 and referenced shield activation at f2. X/Y aliases revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.png",
+    "sha256": "48e34286f514e4e3e7edd8d8fdd63c5741b48957b851ab0d38a4770df8acca10",
+    "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.json",
+    "proofSHA256": "425a73147a69c25edf14700935ff613ecd16ff8079b18c61c0da9a688a561185",
+    "frame": 3,
+    "fps": 24,
+    "use": "Supplemental exact game peak for review. Both Flow variants use the shared neutral frame at Start and End."
+  },
+  "sharedObservation": "X передаёт короткий откат в правильном направлении, затем отклоняется сильнее игрового кадра и повторяет импульс. Y вместо отката наклоняется глубоко вперёд. Оба пропускают срок возврата 2,30 с. Подставка и стопы визуально в целом сохраняют опору, в поздних фазах меняется положение пятки копья. Ретайминг сохраняет геометрические отклонения и лишние фазы.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "2395cbcefba7c2a81316ed122f22959c6c8ea1266e6c4878016fa037453e1382",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начало f17–20, компактный откат f26–31. С f34 усиливаются прогиб и разворот щита, плато f44–49. На f55 вне нейтрали, второе движение f68–75. Близко к нейтрали f82–88, на f93 вновь меняется копьё.",
+        "Y": "Начало f19–20, глубокий наклон вперёд f36–54, сохраняется на f55. Дополнительное распрямление и наклон копья f62–70. Близко к нейтрали f87–90."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          26,
+          31
+        ],
+        "seconds": [
+          1.083,
+          1.292
+        ],
+        "motion": "Короткий откат груди и головы вверх-назад с умеренным движением щита."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "2395cbcefba7c2a81316ed122f22959c6c8ea1266e6c4878016fa037453e1382",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начало f17–18, полезный локальный участок f22–28. Максимум f42–47 сильнее f3. Второй импульс f68–75; почти нейтраль f84–88. К f93 пятка копья смещается от диска, меняются контуры носков и хвата.",
+        "Y": "Начало f19–20. Глубокий кивок f37–54 обращён против игрового f3, на f55 ещё согнут. Дополнительная фаза f63–70, близкая нейтраль около f88. К f93 снова меняются кисть и ближняя стопа."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          22,
+          28
+        ],
+        "seconds": [
+          0.917,
+          1.167
+        ],
+        "motion": "Малый поворот щита и откат груди вверх-назад. Подошвы, пятка копья и диск стабильны в проекции."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "isolated_direction_cue_only",
+    "variant": "B",
+    "frames": [
+      26,
+      28
+    ],
+    "seconds": [
+      1.083,
+      1.167
+    ],
+    "cue": "Направление малого отката груди и головы вверх-назад, пока щит остаётся близко к исходному положению.",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "rigNotes": "Взять только направление из общего отрезка. Очерёдность подъёма щита f2 и пика головы f3, амплитуду, хват копья и положения обеих подошв сохранить по игровому ригу. Клип целиком требует пересъёмки."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/B/ref.mp4",
+      "sha256": "8d3a331e4d38ae3a7b5139d3f6f26dd7d9ee75b26b10050dec0278f26d5ce84b"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/A/ref.mp4",
+      "sha256": "3e6af39772433cbe5aa45dec66acee960ed3a0ae261076b384c6a02489dd1f42"
+    }
+  },
+  "packet": {
+    "packetId": "2395cbcefba7c2a81316ed122f22959c6c8ea1266e6c4878016fa037453e1382",
+    "clipId": "Achilles-HitReact",
+    "variantMapSha256": "f48473fa0423899b51e8f4511d5c2ed7bfbc852ec40c108f094300077de0e68e",
+    "payloadSha256": {
+      "X.mp4": "e27ea488e0ff37a4446d95a0e3f65930deb393d658b589b4f9a99daa62d3d227",
+      "Y.mp4": "f2b122581720a82838f5a40b4904bcb75a10bb6dfca98f4143609900501b93ee",
+      "figure.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "profile.png": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+      "X-frames.jpg": "4c54fb130cd85ead29239b89e99e76907d3b5540519889b7526c7cdedf50d464",
+      "Y-frames.jpg": "ff5a224483982bab3299bbd61bf3a944e1c4e5d8d6d727057ece902be2df40f9",
+      "brief.md": "6d3315d8021d4ad4a552874e1ac42d9c703443cf7a1eaaa78386d56669d61d5f",
+      "end.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
+    }
+  }
+}

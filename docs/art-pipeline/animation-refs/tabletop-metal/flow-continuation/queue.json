@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T13:10:48+05:00",
+  "updatedAt": "2026-11-29T13:20:39+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -1023,22 +1023,174 @@
         },
         "method": "Use exact neutral → game contact f7 and game contact f7 → neutral in separate frame-conditioned segments. Join at contact and use a single accent with both sandals on the original marks."
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Achilles-HitReact",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Achilles HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/22dca839-6d9d-4f28-b503-5bd654f8a137",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+        "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+        "profileCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
+        "profileCheckSHA256": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+        "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+        "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+        "flowAssetProject": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+          "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805"
+        }
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "reference": "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json",
+        "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "ueMeasurement": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/ue-measure-clips.json",
+        "gripEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/grip-HitReact.json",
+        "contactEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/contact-HitReact.json",
+        "previousStudioProof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.json",
+        "previousStudioProofSHA256": "67fb2aeba89670372c54e2eda075aac8bc71c7582e32926503f4f45b7b63715f",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_HitReact.fbx",
+          "sha256": "1be3349cc88e2953daa10891a1dd98d58170946d26369d7fcd6848ecb0c20291"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_HitReact.uasset",
+          "sha256": "fbcef3173abe815521feb95037578ff51c7f71e373e26f8e2e34fcdcbb3397cc"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_HitReact",
+        "fps": 24,
+        "intervals": 10,
+        "keys": 11,
+        "shieldApexFrame": 2,
+        "shieldLowerEdgeMaxRiseUnscaledUU": 2.23,
+        "bodyPeakFrame": 3,
+        "bodyPeakSeconds": 0.125,
+        "headBonePeakDisplacementUU": 3.7029,
+        "neutralReturnFrame": 10,
+        "rootMotionEnabled": false,
+        "pinnedSupportSamples": {
+          "L": 11,
+          "R": 11
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 0.001483,
+          "R": 0.001078
+        },
+        "spearHand": "character right",
+        "shieldArm": "character left",
+        "spearButtUnscaledUU": [
+          6.92,
+          -8.39,
+          5.75
+        ],
+        "spearTipAtBodyPeakUnscaledUU": [
+          5.48,
+          -10.3,
+          53.73
+        ],
+        "spearRelativeGripRotationDeg": 0.0,
+        "shieldRelativeForearmDriftCm": 0.0,
+        "maxBoardRadiusUU": 33.27962246746846,
+        "boardScale": 1.5999817848205566,
+        "boardRadiusLimitUU": 33.6,
+        "previousStudioSourceProofSHA256": "d9110dce316ff7c243c4c2a5f4dd03e4b8beea7299c1e4ce65e33ef85804c12f"
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.65,
+        "onePeakAround": 1.15,
+        "exactEndFrom": 2.3,
+        "holdEndUntil": 4
+      },
+      "variants": [
+        {
+          "id": "Achilles-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Щит принимает толчок, локоть и плечо уступают",
+          "prompt": "Four-second locked-studio reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image as Start and End. Keep both sandals on their original marks. Keep the round pedestal, camera, gray background and lighting fixed. Preserve the face, helmet crest, armor, cape, straight spear and round shield. Keep the shield strapped to the left forearm, the spear rigid in the right fist and the spear butt on its exact original mark. Hold neutral through 0.65 seconds. Make one brief recoil with a single clear peak around 1.15 seconds. Recover smoothly to the exact neutral by 2.30 seconds and hold to the last frame. Keep the movement restrained. No step, jump, second impulse, spin, prop distortion, opponent, impact effect, cut or sound. The shield briefly lifts a fraction as the left shoulder and elbow give. Let the chest and head follow back once, a beat after the shield. Keep the spear nearly upright; it stays clear of the helmet and returns to the original angle.",
+          "resultReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/A/ref.mp4",
+            "sha256": "3e6af39772433cbe5aa45dec66acee960ed3a0ae261076b384c6a02489dd1f42"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:12:48.054Z",
+          "mediaUrl": "https://flow.google.com/project/22dca839-6d9d-4f28-b503-5bd654f8a137/edit/e73bde83-6930-4e12-9f27-11196e3ac070",
+          "downloadRequestedAt": "2026-11-29T08:18:33.797Z"
+        },
+        {
+          "id": "Achilles-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Сдвигает верх корпуса за щит и отводит копьё от шлема",
+          "prompt": "Four-second locked-studio reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image as Start and End. Keep both sandals on their original marks. Keep the round pedestal, camera, gray background and lighting fixed. Preserve the face, helmet crest, armor, cape, straight spear and round shield. Keep the shield strapped to the left forearm, the spear rigid in the right fist and the spear butt on its exact original mark. Hold neutral through 0.65 seconds. Make one brief recoil with a single clear peak around 1.15 seconds. Recover smoothly to the exact neutral by 2.30 seconds and hold to the last frame. Keep the movement restrained. No step, jump, second impulse, spin, prop distortion, opponent, impact effect, cut or sound. Lead with the chest and head recoiling a short distance behind the shield. Let the spear tip make one tiny tilt away from the helmet, pivoting around the planted butt. The shield follows the left forearm as a rigid guard until neutral is restored.",
+          "resultReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/B/ref.mp4",
+            "sha256": "8d3a331e4d38ae3a7b5139d3f6f26dd7d9ee75b26b10050dec0278f26d5ce84b"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:18:24.789Z",
+          "mediaUrl": "https://flow.google.com/project/22dca839-6d9d-4f28-b503-5bd654f8a137/edit/81d3574f-fa6c-4123-930c-f6c7471e52d5",
+          "downloadRequestedAt": "2026-11-29T08:19:23.672Z"
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.png",
+        "sha256": "48e34286f514e4e3e7edd8d8fdd63c5741b48957b851ab0d38a4770df8acca10",
+        "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.json",
+        "proofSHA256": "425a73147a69c25edf14700935ff613ecd16ff8079b18c61c0da9a688a561185",
+        "frame": 3,
+        "fps": 24,
+        "use": "Supplemental exact game peak for review. Both Flow variants use the shared neutral frame at Start and End."
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": "B",
+        "packetId": "2395cbcefba7c2a81316ed122f22959c6c8ea1266e6c4878016fa037453e1382",
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Achilles-HitReact-A",
+  "nextGenerationVariant": "Achilles-DeathSettle-A",
   "nextPair": {
-    "clip": "Achilles-HitReact",
+    "clip": "Achilles-DeathSettle",
+    "projectUrl": "https://flow.google.com/project/3c206928-b8ce-4f3f-b1ed-c41ee3ec29c7",
     "status": "prepared",
     "input": {
       "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
       "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
       "profileCheck": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/side.png",
       "profileCheckSHA256": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
-      "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
-      "endSHA256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
       "flowAssetProject": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png"
+      "endPath": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.png",
+      "endSHA256": "d15d952abd351654971c93eed9a34df35013109bf5b1eca61dd8ee925444a28c",
+      "flowEndAssetName": "flow-deathsettle-terminal.png",
+      "terminalProof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.json",
+      "terminalProofSHA256": "e17af2e027e33a8e70e6c56e02c6fc189cf1bbf07b3510d36a02c4d09c864ffc",
+      "endFrame": {
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.png",
+        "sha256": "d15d952abd351654971c93eed9a34df35013109bf5b1eca61dd8ee925444a28c"
+      }
     },
     "settings": {
       "mode": "Video",
@@ -1052,89 +1204,123 @@
     },
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-      "reference": "art/pipeline-candidates/ASSET-ACHILLES-001/build-profiles/achilles-h2anim-r3.json",
-      "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
-      "ueMeasurement": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/ue-measure-clips.json",
-      "gripEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/grip-HitReact.json",
-      "contactEvidence": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/reports/contact-HitReact.json",
-      "previousStudioProof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.json",
-      "previousStudioProofSHA256": "67fb2aeba89670372c54e2eda075aac8bc71c7582e32926503f4f45b7b63715f",
+      "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_DeathSettle.AM_Achilles_DeathSettle",
+      "fitProof": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-death-fit-proof/fit-proof.json",
+        "sha256": "e4a542e0ba7934239fa7372dcb62e1f6f80dd5c407f94df571bc81bd8f79f6d1"
+      },
+      "boardEvidence": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-death-fit-proof/board-readback.json",
+        "sha256": "365d4f9df9e8b639155f6bef989c4d888fafa4845bb7b9d85bb4c03c2a6e4072"
+      },
+      "packagedBoards": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
+        "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+      },
+      "contactEvidence": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-death-fit-proof/contact-candidate.json",
+        "sha256": "c4a058a30e15ed6fc6701e9540b9a6f288c86f00c1a6ef342bf0acb0c8edb53e"
+      },
+      "gripEvidence": {
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-death-fit-proof/grip-candidate.json",
+        "sha256": "da46e5b4d254495a6615e7a22789a3b4cc8a0faf3b9b2362735e968b3a3c255f"
+      },
+      "previousStudioProof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.json",
+      "previousStudioProofSHA256": "425a73147a69c25edf14700935ff613ecd16ff8079b18c61c0da9a688a561185",
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261014-h2anim-r3/export/AM_Achilles_HitReact.fbx",
-        "sha256": "1be3349cc88e2953daa10891a1dd98d58170946d26369d7fcd6848ecb0c20291"
+        "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-death-fit-proof/AM_Achilles_DeathSettle_TabletopFitProbe.fbx",
+        "sha256": "31a415f3ef934ff6467a05f837e4429fe9dcb3afb7903703f99470b2c0463381"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_HitReact.uasset",
-        "sha256": "fbcef3173abe815521feb95037578ff51c7f71e373e26f8e2e34fcdcbb3397cc"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_DeathSettle.uasset",
+        "sha256": "bfc97f1bacc85c5eb07923d7dacad1251dbf4f249d7d999c8fe648ded1ce1c73"
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Achilles/H2Anim/AM_Achilles_HitReact",
       "fps": 24,
-      "intervals": 10,
-      "keys": 11,
-      "shieldApexFrame": 2,
-      "shieldLowerEdgeMaxRiseUnscaledUU": 2.23,
-      "bodyPeakFrame": 3,
-      "bodyPeakSeconds": 0.125,
-      "headBonePeakDisplacementUU": 3.7029,
-      "neutralReturnFrame": 10,
+      "intervals": 21,
+      "keys": 22,
+      "terminalFrame": 21,
+      "terminalSeconds": 0.875,
+      "terminalNearHoldFromFrame": 17,
+      "variationInLastFourIntervals": "Source animation settles slightly through f21. Flow holds the exact f21 still.",
       "rootMotionEnabled": false,
-      "pinnedSupportSamples": {
-        "L": 11,
-        "R": 11
-      },
-      "supportDriftMaxOfFigureHeight": {
-        "L": 0.001483,
-        "R": 0.001078
-      },
-      "spearHand": "character right",
-      "shieldArm": "character left",
-      "spearButtUnscaledUU": [
-        6.92,
-        -8.39,
-        5.75
+      "compactSpearRotationRampFrames": [
+        7,
+        14
       ],
-      "spearTipAtBodyPeakUnscaledUU": [
-        5.48,
-        -10.3,
-        53.73
-      ],
-      "spearRelativeGripRotationDeg": 0.0,
-      "shieldRelativeForearmDriftCm": 0.0,
-      "maxBoardRadiusUU": 33.27962246746846,
+      "compactSpearRotationDegrees": 20.2,
       "boardScale": 1.5999817848205566,
+      "baseBoardRadiusUU": 33.27962246746846,
+      "maxBoardRadiusUU": 33.31854953078732,
       "boardRadiusLimitUU": 33.6,
-      "previousStudioSourceProofSHA256": "d9110dce316ff7c243c4c2a5f4dd03e4b8beea7299c1e4ce65e33ef85804c12f"
+      "measuredBoardSamples": 169,
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "boardCheckedFrames": [
+        0,
+        11,
+        17,
+        21
+      ],
+      "packagedRecheckFrames": [
+        0,
+        11,
+        21
+      ],
+      "boardKneeAnglesTerminalDeg": {
+        "L": 153.3,
+        "R": 149.1
+      },
+      "weaponInHandMaxDegrees": 0.0,
+      "shieldForearmMaxDriftCm": 0.0,
+      "spearButtMaxSinkCm": 0.012,
+      "holdSpearTipAtGameScaleUU": 0.0658288109318352,
+      "feetPinnedKeyCounts": {
+        "L": 22,
+        "R": 22
+      },
+      "olderUncorrectedFBX": {
+        "sha256": "dd2b4f1cfd0db6ec4f910aecb95c15edfe1a61c119b798c1bffb344dc366b6ff",
+        "boardRadiusUU": 36.52166800637221,
+        "useAsFlowEnd": false
+      },
+      "previousStudioSourceProofSHA256": "1c35594422174ddb779b61c476d783b673a99b77da16051ee28598e2e7679534"
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.65,
-      "onePeakAround": 1.15,
-      "exactEndFrom": 2.3,
-      "holdEndUntil": 4
+      "holdStartUntil": 0.6,
+      "settleStartsAt": 0.6,
+      "reachExactEndBy": 2.55,
+      "holdEndUntil": 4.0
     },
-    "peakControl": {
+    "terminalControl": {
       "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.png",
-      "sha256": "48e34286f514e4e3e7edd8d8fdd63c5741b48957b851ab0d38a4770df8acca10",
-      "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-hitreact-peak.json",
-      "proofSHA256": "425a73147a69c25edf14700935ff613ecd16ff8079b18c61c0da9a688a561185",
-      "frame": 3,
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.png",
+      "sha256": "d15d952abd351654971c93eed9a34df35013109bf5b1eca61dd8ee925444a28c",
+      "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.json",
+      "proofSHA256": "e17af2e027e33a8e70e6c56e02c6fc189cf1bbf07b3510d36a02c4d09c864ffc",
+      "frame": 21,
       "fps": 24,
-      "use": "Supplemental exact game peak for review. Both Flow variants use the shared neutral frame at Start and End."
+      "use": "Exact terminal f21 from the installed compact clip. Use as the common Flow End frame."
+    },
+    "endUpload": {
+      "status": "uploading",
+      "filename": "flow-deathsettle-terminal.png"
     },
     "variants": [
       {
-        "id": "Achilles-HitReact-A",
+        "id": "Achilles-DeathSettle-A",
         "status": "prepared",
-        "motion": "Щит принимает толчок, локоть и плечо уступают",
-        "prompt": "Four-second locked-studio reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image as Start and End. Keep both sandals on their original marks. Keep the round pedestal, camera, gray background and lighting fixed. Preserve the face, helmet crest, armor, cape, straight spear and round shield. Keep the shield strapped to the left forearm, the spear rigid in the right fist and the spear butt on its exact original mark. Hold neutral through 0.65 seconds. Make one brief recoil with a single clear peak around 1.15 seconds. Recover smoothly to the exact neutral by 2.30 seconds and hold to the last frame. Keep the movement restrained. No step, jump, second impulse, spin, prop distortion, opponent, impact effect, cut or sound. The shield briefly lifts a fraction as the left shoulder and elbow give. Let the chest and head follow back once, a beat after the shield. Keep the spear nearly upright; it stays clear of the helmet and returns to the original angle.",
-        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/A/run.json"
+        "motion": "Сгибание коленей начинает оседание, корпус и щит следуют",
+        "prompt": "Four-second locked studio shot, animating the exact silver Achilles miniature between the supplied Start and End frames. Preserve the identical silver armor, face, helmet crest, cast cape, right-hand straight spear, left-forearm round shield, gray studio, camera, light and tabletop pedestal. Both sandal soles stay on their original footprints. The spear heel remains planted on its original pedestal mark and the nearly upright shaft pivots just enough to meet the exact End. Shield stays attached to the left forearm. Keep both knees above the pedestal and keep the original shield and spear clear of the figure and rim except at their original contacts. Hold the exact Start through 0.60 s, make one smooth compact weight-settle with both knees softly bending and the torso bowing as in the exact End, reach that End by 2.55 s, and hold it without any further motion until 4.00 s. One continuous move with no hop, kneeling contact, step, root drift, collapse, rebound, spear jab, weapon drop, prop morphing, new objects, VFX, audio or cuts. Lead with a slight simultaneous bend of both knees and a small drop of the hips. In the same motion the chest and head bow, the shield follows the forearm and the spear finds its exact End tilt over the heel.",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/DeathSettle/A/run.json"
       },
       {
-        "id": "Achilles-HitReact-B",
+        "id": "Achilles-DeathSettle-B",
         "status": "prepared",
-        "motion": "Сдвигает верх корпуса за щит и отводит копьё от шлема",
-        "prompt": "Four-second locked-studio reference of this exact silver Achilles tabletop miniature. Use the same supplied neutral image as Start and End. Keep both sandals on their original marks. Keep the round pedestal, camera, gray background and lighting fixed. Preserve the face, helmet crest, armor, cape, straight spear and round shield. Keep the shield strapped to the left forearm, the spear rigid in the right fist and the spear butt on its exact original mark. Hold neutral through 0.65 seconds. Make one brief recoil with a single clear peak around 1.15 seconds. Recover smoothly to the exact neutral by 2.30 seconds and hold to the last frame. Keep the movement restrained. No step, jump, second impulse, spin, prop distortion, opponent, impact effect, cut or sound. Lead with the chest and head recoiling a short distance behind the shield. Let the spear tip make one tiny tilt away from the helmet, pivoting around the planted butt. The shield follows the left forearm as a rigid guard until neutral is restored.",
-        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/HitReact/B/run.json"
+        "motion": "Наклон груди и головы начинает оседание на копьё, колени следуют",
+        "prompt": "Four-second locked studio shot, animating the exact silver Achilles miniature between the supplied Start and End frames. Preserve the identical silver armor, face, helmet crest, cast cape, right-hand straight spear, left-forearm round shield, gray studio, camera, light and tabletop pedestal. Both sandal soles stay on their original footprints. The spear heel remains planted on its original pedestal mark and the nearly upright shaft pivots just enough to meet the exact End. Shield stays attached to the left forearm. Keep both knees above the pedestal and keep the original shield and spear clear of the figure and rim except at their original contacts. Hold the exact Start through 0.60 s, make one smooth compact weight-settle with both knees softly bending and the torso bowing as in the exact End, reach that End by 2.55 s, and hold it without any further motion until 4.00 s. One continuous move with no hop, kneeling contact, step, root drift, collapse, rebound, spear jab, weapon drop, prop morphing, new objects, VFX, audio or cuts. Lead with a modest bow of the chest and head toward the existing spear brace; the elbows and knees yield once, a fraction behind. Keep the shield close as the fixed sole contacts guide the miniature into the exact same End stance.",
+        "planReceipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/DeathSettle/B/run.json"
       }
     ]
   },
