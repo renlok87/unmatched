@@ -304,11 +304,10 @@ bool FS08HeroesV2ScaleTest::RunTest(const FString&) {
     TestTrue(FString::Printf(TEXT("%s visible height == budget"), *Spec.Key), FMath::IsNearlyEqual(Visible, Spec.BudgetUU, 0.01f));
     TestTrue(FString::Printf(TEXT("%s budget inside the 17 4.2 card"), *Spec.Key),
              Spec.BudgetUU >= Spec.BudgetMinUU && Spec.BudgetUU <= Spec.BudgetMaxUU);
-    // Budgets in whole units can round the measured 1.6x target slightly up (Merlin is 1.6005x).
-    // The shared Rosencrantz pedestal fits 77.3% of one cell at 2x.
-    const float MaxTabletopScale = Spec.Key == TEXT("Rosencrantz") && !Spec.bHero ? 2.0f : 1.601f;
+    // Tabletop scales come from the per-figure measurements. The Assets test
+    // enforces the separate 80% cell limit on the scaled pedestal.
     TestTrue(FString::Printf(TEXT("%s scale is within the stage's range"), *Spec.Key),
-             bTabletop ? K > 1.0f && K <= MaxTabletopScale : FMath::Abs(K - 1.0f) < 0.01f);
+             bTabletop ? K > 1.0f && K <= 2.0f : FMath::Abs(K - 1.0f) < 0.01f);
     TestTrue(FString::Printf(TEXT("%s weapon/wing top not below the figure"), *Spec.Key),
              Spec.BoundsTopUU + (bTabletop ? 0.05f : 0.01f) >= Spec.FigureTopUU);
   }

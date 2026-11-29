@@ -34,6 +34,7 @@ import { AStarService, PathCacheService } from '../movement';
 import { GameRulesValidator } from '../validators/game-rules.validator';
 import { DeckManagementService } from './deck-management.service';
 import { GameActionExecutorService } from './game-action-executor.service';
+import { AiDecisionService } from './ai-decision.service';
 
 const metrics = {
   measureServiceDuration: async (_a, _b, run) => run(),
@@ -405,6 +406,8 @@ describe('Legends and Tales turn choices', () => {
       ...paused, metadata: { ...paused.metadata, pendingEffects: [{ ...pending, value: 2 }] },
     }));
     expect(stateService.filterPrivateData(restored, 'b').metadata.pendingEffects![0].value).toBe(1);
+    expect(await executor.buildSystemPendingFallback(restored.metadata.pendingEffects![0], restored))
+      .toEqual({ cardIds: [left.id] });
     const request = { gameId: restored.gameId, effectId: pending.id, cardIds: [left.id] };
     expect((await executor.executeResolvePendingEffect(request, ctx(restored, 'a'))).success).toBe(false);
     const accepted = await executor.executeResolvePendingEffect(request, ctx(restored, 'b'));
@@ -666,6 +669,42 @@ describe('Wukong and Genie opening choices', () => {
     expect(next.fighters.slice(3)).toEqual(reserve.slice(1));
     expect(next.metadata.lastMovement).toBeUndefined();
     expect((await executor.executeResolvePendingEffect(dto, ctx(next, 'a'))).success).toBe(false);
+  });
+
+  it('times out a restored Sly Monkey choice onto a legal cell and places one clone', async () => {
+    const strike = card('sly', 'Sly Monkey', {}, {
+      after: "If Sun Wukong played this card, summon a Clone in Sun Wukong's space, then place Sun Wukong in a space in his zone.",
+    });
+    const defense = card('defense', 'Defense', { cardType: CardType.DEFENSE, defenseValue: 2 });
+    const base = game('sun-wukong', 'bloody-mary', [strike], [defense]);
+    const hero = { ...base.fighters[0], name: 'Sun Wukong', position: { x: 2, y: 0 } };
+    const clone: Fighter = { ...hero, id: 'reserve-clone', type: FighterType.MINION, name: 'Clones',
+      health: 0, maxHealth: 1, isDefeated: true, position: { x: -1, y: -1 } };
+    const cells = [[0, 1, 2, 3].map(x => ({ x, y: 0, type: 'normal' as const, zones: [x < 2 ? 'outer' : 'home'] }))];
+    const start = { ...base, fighters: [hero, base.fighters[1], clone],
+      boardState: { ...base.boardState, width: 4, cells } };
+    const paused = await resolve(await defend(await attack(start, strike.id), defense.id));
+    const restored = deserializeGameState(serializeGameState(paused));
+    const pending = restored.metadata.pendingEffects![0];
+    expect(pending).toMatchObject({ type: 'PLACE', allowedCells: [{ x: 3, y: 0 }] });
+
+    const expected = { fighterId: hero.id, x: 3, y: 0 };
+    expect(await executor.buildSystemPendingFallback(pending, restored)).toEqual(expected);
+    expect(new AiDecisionService(adjacency).decide(restored, 'a')).toEqual({
+      kind: 'resolveMove', effectId: pending.id, ...expected,
+    });
+    const dto = { gameId: restored.gameId, effectId: pending.id, ...expected };
+    expect((await executor.executeResolvePendingEffect({ ...dto, x: 0 }, ctx(restored, 'a'))).success).toBe(false);
+    expect((await executor.executeResolvePendingEffect(dto, ctx(restored, 'b'))).success).toBe(false);
+    const result = await executor.executeResolvePendingEffect(dto, ctx(restored, 'a'));
+    expect(result.success).toBe(true);
+    const done = result.gameState!;
+    expect(done.fighters.find(fighter => fighter.id === hero.id)?.position).toEqual({ x: 3, y: 0 });
+    expect(done.fighters.find(fighter => fighter.id === clone.id)).toMatchObject({
+      health: 1, position: hero.position, isDefeated: false,
+    });
+    expect(done.metadata.pendingEffects ?? []).toHaveLength(0);
+    expect((await executor.executeResolvePendingEffect(dto, ctx(done, 'a'))).success).toBe(false);
   });
 
   it('gives Genie exactly one action on a valid sacrifice after restoring the pending choice', async () => {

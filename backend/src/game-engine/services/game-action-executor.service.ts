@@ -77,7 +77,7 @@ import { validArcherDamage, yennengaDamagePending } from '../engine/yennenga';
 import { isBasketDefenseCard, isLittleRed } from '../engine/little-red-basket';
 import { stateShuffle } from '../engine/rng';
 import { numberCardOptions } from '../effects/card-value-choice';
-import { pruneHeadPendingsWithoutTargets } from '../effects/pending-targets';
+import { firstPendingPlacement, pendingDiscardSelection, pruneHeadPendingsWithoutTargets } from '../effects/pending-targets';
 import { abilityConfigFor, abilityConfigOfPlayer } from '../abilities/ability-rules';
 import { buildCombatEffectLog } from '../effects/combat-effect-log';
 import type { CombatResolutionProgress } from '../engine/combat-progress';
@@ -1189,10 +1189,10 @@ export class GameActionExecutorService {
         return target ? { fighterId: target.id } : null;
       }
       case 'DISCARD_CARDS': {
-        const need = pending.value ?? 1;
         const hand = state.handZones[pending.playerId]?.cards ?? [];
-        if (hand.length < need) return null;
-        return { cardIds: hand.slice(0, need).map((c) => c.id) };
+        const { cards, count } = pendingDiscardSelection(hand, pending);
+        if ((pending.discardForValue && count === 0) || cards.length < count) return null;
+        return { cardIds: cards.slice(0, count).map(card => card.id) };
       }
       case 'BOOST_CHOICE': {
         return null;
@@ -1230,24 +1230,13 @@ export class GameActionExecutorService {
         );
         return cell ? { x: cell.x, y: cell.y } : null;
       }
-      case 'MOVE':
-      case 'PLACE': {
+      case 'PLACE':
+        return firstPendingPlacement(state, pending, this.adjacencyService);
+      case 'MOVE': {
         const fighter = this.pickFallbackFighter(pending, state);
         if (!fighter) return null;
-        if (pending.type === 'MOVE') {
-          // Нулевой шаг легален для «up to N» и не требует свободных клеток.
-          return { fighterId: fighter.id, x: fighter.position.x, y: fighter.position.y };
-        }
-        const zoneAnchor = pending.zoneFighterName
-          ? state.fighters.find((f) =>
-              (!pending.restoreFullHealth || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName),
-            )
-          : undefined;
-        if (pending.zoneFighterName && !zoneAnchor) return null;
-        const cell = await this.firstFreePassableCell(state, async (pos) =>
-          (!zoneAnchor || this.adjacencyService.isInSameZone(state, zoneAnchor.position, pos)) &&
-          (!pending.anchor || await this.adjacencyService.isAdjacent(state, pending.anchor, pos)));
-        return cell ? { fighterId: fighter.id, x: cell.x, y: cell.y } : null;
+        // Нулевой шаг легален для «up to N» и не требует свободных клеток.
+        return { fighterId: fighter.id, x: fighter.position.x, y: fighter.position.y };
       }
       default:
         return null;

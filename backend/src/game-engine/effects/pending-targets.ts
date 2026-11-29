@@ -13,7 +13,7 @@
  * executor and the effect executor share one check.
  */
 
-import type { Fighter, GameState, PendingEffect, Position, SkippedEffect } from '../models';
+import type { Card, Fighter, GameState, PendingEffect, Position, SkippedEffect } from '../models';
 import { SKIPPED_EFFECTS_KEPT } from '../models';
 import { bannerAllows } from '../validators/game-rules.validator';
 import { computeReach } from '../movement/canonical-path';
@@ -92,7 +92,7 @@ export function pendingHasValidTarget(state: GameState, pending: PendingEffect, 
     case 'MOVE':
     case 'PLACE': {
       if (!(state.boardState?.cells?.length)) return true;
-      return pendingCandidates(state, pending).some((f) => hasDestination(state, pending, f, zone));
+      return pendingCandidates(state, pending).some((f) => firstDestination(state, pending, f, zone));
     }
     case 'TARGET_FIGHTER':
       return state.fighters.some(
@@ -103,6 +103,28 @@ export function pendingHasValidTarget(state: GameState, pending: PendingEffect, 
     default:
       return true;
   }
+}
+
+/** A deterministic PLACE answer using the same restrictions as queue pruning. */
+export function firstPendingPlacement(
+  state: GameState,
+  pending: PendingEffect,
+  zone: ZoneRule,
+): (Position & { fighterId: string }) | null {
+  for (const fighter of pendingCandidates(state, pending)) {
+    const destination = firstDestination(state, pending, fighter, zone);
+    if (destination) return { fighterId: fighter.id, ...destination };
+  }
+  return null;
+}
+
+export function pendingDiscardSelection(hand: readonly Card[], pending: PendingEffect) {
+  const eligibleIds = pending.selectableCardIds;
+  const cards = eligibleIds ? hand.filter(card => eligibleIds.includes(card.id)) : hand;
+  const requested = pending.value ?? 1;
+  const limit = pending.optional ? requested : Math.min(requested, hand.length);
+  const count = pending.discardForValue ? Math.min(limit, cards.length) : limit;
+  return { cards, count };
 }
 
 /** Fighters the resolver would accept for a MOVE/PLACE choice. */
@@ -123,12 +145,12 @@ function pendingCandidates(state: GameState, pending: PendingEffect): Fighter[] 
 }
 
 /** A legal destination other than the fighter's own space (a revive counts its old space too). */
-function hasDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): boolean {
-  if (fighter.effects.some(effect => effect.type === 'immobilized')) return false;
+function firstDestination(state: GameState, pending: PendingEffect, fighter: Fighter, zone: ZoneRule): Position | undefined {
+  if (fighter.effects.some(effect => effect.type === 'immobilized')) return;
   const zoneAnchor = pending.zoneFighterName
     ? state.fighters.find((f) => (pending.type !== 'PLACE' || f.ownerId === pending.playerId) && fighterNameMatches(f.name, pending.zoneFighterName!))
     : undefined;
-  if (pending.zoneFighterName && !zoneAnchor) return false;
+  if (pending.zoneFighterName && !zoneAnchor) return;
   const revive = pending.restoreFullHealth === true && (fighter.isDefeated === true || fighter.health <= 0);
   const counts = (p: Position): boolean =>
     (revive || pending.damageAdjacentAfterPlace || p.x !== fighter.position.x || p.y !== fighter.position.y) &&
@@ -143,15 +165,14 @@ function hasDestination(state: GameState, pending: PendingEffect, fighter: Fight
     });
     for (const key of reach.dist.keys()) {
       const [x, y] = key.split(':').map(Number);
-      if (counts({ x, y })) return true;
+      if (counts({ x, y })) return { x, y };
     }
-    return false;
+    return;
   }
   const board = state.boardState;
   for (let y = 0; y < board.height; y++) {
     for (let x = 0; x < board.width; x++) {
-      if (isCellPassable(board.cells[y]?.[x]) && counts({ x, y })) return true;
+      if (isCellPassable(board.cells[y]?.[x]) && counts({ x, y })) return { x, y };
     }
   }
-  return false;
 }

@@ -7,6 +7,7 @@ import { distanceField, isAdjacent, posKey } from '../engine/board-topology';
 import { isCellPassable } from '../movement/traversal';
 import { bannerAllows, bannerVerdict } from '../validators/game-rules.validator';
 import { fighterNameMatches } from '../effects/card-effect-executor.service';
+import { firstPendingPlacement, pendingDiscardSelection } from '../effects/pending-targets';
 import { getManeuverMovement } from '../abilities/ability-rules';
 
 /**
@@ -165,10 +166,9 @@ export class AiDecisionService {
     // выбирает карту сам (печатный текст без «random»). Эвристика — сбросить
     // наименее ценную: минимальный boostValue, при равенстве — раньше в руке.
     if (p.type === 'DISCARD_CARDS') {
-      const hand = this.hand(state, aiUserId);
-      const count = Math.min(p.value ?? 1, hand.length);
-      if (count === 0) return null;
-      const worst = [...hand]
+      const { cards, count } = pendingDiscardSelection(this.hand(state, aiUserId), p);
+      if (count === 0 || cards.length < count) return null;
+      const worst = cards
         .map((card, index) => ({ card, index }))
         .sort((a, b) => (a.card.boostValue ?? 0) - (b.card.boostValue ?? 0) || a.index - b.index)
         .slice(0, count)
@@ -256,25 +256,16 @@ export class AiDecisionService {
     }
 
     if (p.type === 'DECK_TOP_PICK' || p.type === 'REVEALED_CARD_CHOICE') {
-      const revealed = p.revealedCards ?? [];
+      const revealed = (p.revealedCards ?? []).filter(card =>
+        !p.selectableCardIds || p.selectableCardIds.includes(card.id));
       if (revealed.length === 0) return null;
       const count = (p.mode ?? 'PICK') === 'PICK' ? Math.min(p.value ?? 2, revealed.length) : revealed.length;
       return { kind: 'resolveDeckPick', effectId: p.id, cardIds: revealed.slice(0, count).map((c) => c.id) };
     }
 
-    // Revive-PLACE (S05, Winged Frenzy): вернуть поверженного бойца из
-    // p.fighterIds в зону p.zoneFighterName. Клетка — свободная, в зоне
-    // anchor-бойца (ближайшая к anchor по Manhattan).
-    if (p.type === 'PLACE' && p.restoreFullHealth === true) {
-      const revivee = (p.fighterIds ?? [])
-        .map((id) => state.fighters.find((f) => f.id === id))
-        .find((f) => !!f);
-      if (!revivee || !p.zoneFighterName) return null;
-      const anchor = state.fighters.find((f) => fighterNameMatches(f.name, p.zoneFighterName!));
-      if (!anchor) return null;
-      const cell = this.freeCellInZone(state, anchor);
-      if (!cell) return null;
-      return { kind: 'resolveMove', effectId: p.id, fighterId: revivee.id, x: cell.x, y: cell.y };
+    if (p.type === 'PLACE') {
+      const choice = firstPendingPlacement(state, p, this.adjacency);
+      return choice ? { kind: 'resolveMove', effectId: p.id, ...choice } : null;
     }
 
     // MOVE/PLACE: боец обязан проходить валидацию executor'а (fighterIds,
@@ -410,25 +401,6 @@ export class AiDecisionService {
     // Дистанция — board-topology (сетка: манхэттен; топология: по линиям)
     const dist = distanceField(state.boardState, from.position);
     return pool.reduce((a, b) => (dist(a.position) <= dist(b.position) ? a : b));
-  }
-
-  /** Свободная клетка в зоне anchor-бойца, ближайшая к нему (для revive-PLACE).
-   *  Свободная = проходимая и без живых бойцов. Дистанция — board-topology. */
-  private freeCellInZone(state: GameState, anchor: Fighter): { x: number; y: number } | null {
-    const occupied = new Set(
-      this.living(state).map((f) => `${f.position.x}:${f.position.y}`),
-    );
-    const dist = distanceField(state.boardState, anchor.position);
-    let best: { x: number; y: number; d: number } | null = null;
-    for (let y = 0; y < state.boardState.height; y++) {
-      for (let x = 0; x < state.boardState.width; x++) {
-        if (occupied.has(`${x}:${y}`)) continue;
-        if (!this.adjacency.isInSameZone(state, anchor.position, { x, y })) continue;
-        const d = dist({ x, y });
-        if (!best || d < best.d) best = { x, y, d };
-      }
-    }
-    return best ? { x: best.x, y: best.y } : null;
   }
 
   private shareZone(state: GameState, a: Fighter, b: Fighter): boolean {

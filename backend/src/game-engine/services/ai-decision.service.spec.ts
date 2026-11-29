@@ -412,6 +412,22 @@ describe('AiDecisionService', () => {
     expect(svc.decide(st, AI)).toEqual({ kind: 'resolveDiscard', effectId: 'pe5', cardIds: ['worst'] });
   });
 
+  it('uses only eligible Dr. Jekyll cards to increase Forever Hyde’s value', () => {
+    const hyde = card('hyde', CardType.ATTACK, { boostValue: 1 });
+    const jekyll = card('jekyll', CardType.SCHEME, { boostValue: 2 });
+    const state = makeState({
+      handZones: { [AI]: { cards: [hyde, jekyll], maxSize: 7 } },
+      metadata: {
+        ...makeState().metadata,
+        pendingEffects: [{
+          id: 'forever-hyde', type: 'DISCARD_CARDS', playerId: AI, optional: true, value: 1,
+          discardForValue: true, selectableCardIds: [jekyll.id],
+        }],
+      },
+    });
+    expect(svc.decide(state, AI)).toEqual({ kind: 'resolveDiscard', effectId: 'forever-hyde', cardIds: [jekyll.id] });
+  });
+
   it('S05 DISCARD_CARDS: чужой выбор (человек сбрасывает) → бот ждёт (null)', () => {
     const st = makeState({
       handZones: {
@@ -719,6 +735,24 @@ describe('AiDecisionService', () => {
       },
     });
     expect(svc.decide(state, AI)).toEqual({ kind: 'declinePending', effectId: 'pair' });
+  });
+
+  it('selects an eligible defense for Loki instead of the first card in the revealed hand', () => {
+    const attack = card('attack', CardType.ATTACK);
+    const defense = card('defense', CardType.DEFENSE);
+    const state = makeState({
+      metadata: {
+        ...makeState().metadata,
+        pendingEffects: [{
+          id: 'looking-for-trouble', type: 'REVEALED_CARD_CHOICE', cardChoice: 'REPLACE_OPPOSING_DEFENSE',
+          playerId: AI, cardOwnerId: HUMAN, value: 1, revealedCards: [attack, defense],
+          selectableCardIds: [defense.id],
+        }],
+      },
+    });
+    expect(svc.decide(state, AI)).toEqual({
+      kind: 'resolveDeckPick', effectId: 'looking-for-trouble', cardIds: [defense.id],
+    });
   });
 
   describe('GD-039: fighter-selection pending (fighterIds / fighterName / anyOwner / targetsOpponent)', () => {
