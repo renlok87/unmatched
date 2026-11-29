@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJackalope-H2-HitReact",
+  "packetId": "9981fbe19c0b88a9111957fc5f5500786d09c548b07609a43c985317578fecb9",
+  "packet": {
+    "clipId": "TheJackalope-H2-HitReact",
+    "frameNumbers": [
+      0,
+      8,
+      16,
+      24,
+      36,
+      48,
+      60,
+      72,
+      82,
+      93
+    ],
+    "payloadSha256": {
+      "X.jpg": "6f98880e3a3f5be68b1b4b04cb93f56c1a61843cf5d21327f0ebb664e05e29b3",
+      "Y.jpg": "0f75791cc13178cb56c5f5b3f4a098dbafe4db8d3a4fd38c295f3a3e4d3e6299"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "9981fbe19c0b88a9111957fc5f5500786d09c548b07609a43c985317578fecb9",
+      "packet": {
+        "clipId": "TheJackalope-H2-HitReact",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "6f98880e3a3f5be68b1b4b04cb93f56c1a61843cf5d21327f0ebb664e05e29b3",
+          "Y.jpg": "0f75791cc13178cb56c5f5b3f4a098dbafe4db8d3a4fd38c295f3a3e4d3e6299"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "X",
+      "variantMapRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "evidence": [
+        "X starts a small recoil f24–36, then raises both forepaws in f48–60. By f82–93 it looks near neutral.",
+        "Y stays visually grounded but has an expanding shoulder silhouette f16–72. The far ear and antler merge in projection f36–60."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "733781590d22cdf41c506fa1e8da30af1e87cd512df126f3934bfeb9eea83435",
+      "packet": {
+        "clipId": "TheJackalope-H2-HitReact",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "0f75791cc13178cb56c5f5b3f4a098dbafe4db8d3a4fd38c295f3a3e4d3e6299",
+          "Y.jpg": "6f98880e3a3f5be68b1b4b04cb93f56c1a61843cf5d21327f0ebb664e05e29b3"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "Y",
+      "variantMapRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "evidence": [
+        "X holds a long side-biased pose f24–72, enlarges the near shoulder profile and shifts front-contact contours in projection.",
+        "Y begins a restrained chest and head lift by f36, rears around f48–60, then drops back from f72."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "evidenceScope": "Ten native frames per version, independently labelled. Projection does not establish continuous contacts, exact terminal pose or surface clearance.",
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/HitReact/A/ref.mp4",
+    "sha256": "f0549d29b2eae90d244d78245b384d1a2cabaa7dfa049306311afe398a3aa48e",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          24,
+          36
+        ],
+        "scope": "Take only the compact first chest and muzzle recoil. Keep all four feet, root, ears and antlers fixed and author a quick direct return to neutral."
+      }
+    ]
+  },
+  "retakeBrief": "One compact recoil with all four feet planted. Keep antler and ear silhouettes distinct and avoid the extended body roll or rear. Hold the exact neutral at the end.",
+  "audioObservation": "Unexpected AAC tracks peak at -20.3 dBFS in A, -29.8 dBFS in B."
+}

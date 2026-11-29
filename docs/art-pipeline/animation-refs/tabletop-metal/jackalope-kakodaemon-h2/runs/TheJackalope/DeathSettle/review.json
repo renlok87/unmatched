@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJackalope-H2-DeathSettle",
+  "packetId": "a7e8e4dd7a6242c1aa5738e51fee6e51006edab04ec5197a3854dede3e58ed77",
+  "packet": {
+    "clipId": "TheJackalope-H2-DeathSettle",
+    "frameNumbers": [
+      0,
+      8,
+      16,
+      24,
+      36,
+      48,
+      60,
+      72,
+      82,
+      93
+    ],
+    "payloadSha256": {
+      "X.jpg": "978b6b83729128713e3cd0e5e1b454b03ff9c2ec208cbe8c56c94b2de5fc09ee",
+      "Y.jpg": "4ca938e0f6f5733b4285b1c2cf6f474ab8002828613fd19aefd2c85beb39c082"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "a7e8e4dd7a6242c1aa5738e51fee6e51006edab04ec5197a3854dede3e58ed77",
+      "packet": {
+        "clipId": "TheJackalope-H2-DeathSettle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "978b6b83729128713e3cd0e5e1b454b03ff9c2ec208cbe8c56c94b2de5fc09ee",
+          "Y.jpg": "4ca938e0f6f5733b4285b1c2cf6f474ab8002828613fd19aefd2c85beb39c082"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "X",
+      "variantMapRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "evidence": [
+        "X lowers chest and muzzle f24–48, shifts the body after f60, extends a front paw by f72 and rises or turns again across f82–93.",
+        "Y turns through f16–60 with little actual drop. The projected paw positions change and there is no stable terminal low hold."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "80bee1c110919f991cc0d044f2e30998536b8681cced0629991c5756e81b4246",
+      "packet": {
+        "clipId": "TheJackalope-H2-DeathSettle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "4ca938e0f6f5733b4285b1c2cf6f474ab8002828613fd19aefd2c85beb39c082",
+          "Y.jpg": "978b6b83729128713e3cd0e5e1b454b03ff9c2ec208cbe8c56c94b2de5fc09ee"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "Y",
+      "variantMapRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "evidence": [
+        "X continues to turn from f16 through f93 without a clear descent. The body and paws change outline relative to the gold rim.",
+        "Y descends around f36–48 and then changes the front contacts at f60–72. The pose keeps changing into f93."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "evidenceScope": "Ten native frames per version, independently labelled. Projection does not establish continuous contacts, exact terminal pose or surface clearance.",
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/A/ref.mp4",
+    "sha256": "d7245c7d7415b8f5e210c047db17857f19c26555fd5905c2fb00d30088450889",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          24,
+          36
+        ],
+        "scope": "Take only the first downward chest and muzzle cue. Pin all four feet, keep the ears and antlers separate, and author a lower resting end with verified muzzle, tail and belly clearance."
+      }
+    ]
+  },
+  "retakeBrief": "Use a restrained reduced end frame made on H2. Keep the four contacts fixed and the horns and ears readable. Hold the low pose without final yaw or rebound.",
+  "audioObservation": "Unexpected AAC tracks peak at -27.9 dBFS in A, -43.7 dBFS in B."
+}
