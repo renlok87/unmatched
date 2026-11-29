@@ -5377,6 +5377,130 @@
       ]
     },
     {
+      "id": "ASSET-THE-JACKALOPE-001",
+      "name": "The Jackalope",
+      "category": "sidekick",
+      "contentKey": null,
+      "manifest06Row": null,
+      "backlog": [],
+      "parent": null,
+      "instances": 1,
+      "status": "технически импортировано",
+      "stage": "ue-editor-frames",
+      "ownership": {
+        "existingFiles": "pipeline",
+        "nextCandidates": "pipeline",
+        "acceptance": "pipeline"
+      },
+      "sourceImages": {
+        "recommended": []
+      },
+      "source3d": [
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/source-specs/tripo-7a1603a9-h2.json",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "1387134e9f0505a6388b6e1031d7bcb3609115e7cb5fcdb033a614b27f75aa2d",
+          "role": "Исходник из Tripo Studio и подтверждённые входы H2"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/export/SK_TheJackalope_PawWeights.fbx",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "a26be724ec9de0d8d70783d3507ad8c773f45cd5ff1ed5cb4e13f80442778fc3",
+          "role": "FBX корпуса с исправленными весами лап"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "fe2c651360c4bf7256c8f3300caebb03438754a61c32ebbfcfe9e5bbd16ad85b",
+          "role": "FBX подставки"
+        }
+      ],
+      "layers": [
+        {
+          "layer": "TabletopMetal",
+          "stage": "ue-editor-frames",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {
+              "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/canonical-preview/ue-content/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SK_TheJackalope_TabletopMetal.uasset",
+              "root": "repo",
+              "kind": "file",
+              "expect": "exists",
+              "sha256": "182be9773148281a9bb976c84bfaa728c13238632559d6b279ae15b5df34a332",
+              "role": "Канонический серебряный меш Unreal"
+            },
+            {
+              "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/canonical-preview/ue-content/PipelineCandidates/TheJackalope/Rig/SK_TheJackalope_Skeleton.uasset",
+              "root": "repo",
+              "kind": "file",
+              "expect": "exists",
+              "sha256": "32d6a1a78970d922f22504f7e5732f069cd735b4d67861f3736eeb3484531ccf",
+              "role": "Канонический скелет Unreal из 18 костей"
+            },
+            {
+              "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/canonical-preview/ue-content/PipelineCandidates/TheJackalope/H2Anim/AM_TheJackalope_Idle.uasset",
+              "root": "repo",
+              "kind": "file",
+              "expect": "exists",
+              "sha256": "e55dbed634263bf2ee9aebeae594e6febe9a30b20c1eae6a314790c21ba0f40a",
+              "role": "Нейтральная анимация Idle из 25 ключей"
+            },
+            {
+              "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/canonical-preview/readback.json",
+              "root": "repo",
+              "kind": "file",
+              "expect": "exists",
+              "sha256": "25a42e031040bb7150d3ad645138331cb8015215ec9f04fd4512801f3b05bcee",
+              "role": "Отчёт повторного открытия канонических пакетов Unreal"
+            }
+          ]
+        }
+      ],
+      "manifest06": {
+        "verificationStatusIn06": null,
+        "drift": null,
+        "proposedChange": null
+      },
+      "nextStep": "Выбрать движения по видео Flow и воспроизвести игровые клипы на каноническом риге.",
+      "blocker": "Игровой допуск ожидает клипы и проверку канонического комплекта в Win64.",
+      "doneCriteria": "Один помощник Bigfoot с четырьмя игровыми клипами и подтверждённым размещением на Marmoreal и Sarpedon.",
+      "acceptanceEvidence": [],
+      "evidence": [
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/asset-card.yaml",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "256068c408444131106e1e589a09c5a9624d0593c92a199ad993bbe0f6c58de3",
+          "role": "Заявка на фигуру"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/ue-artview.json",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "b3360962c74a0cc472dfffa451daaed55460aadc32d0024193e07d170b83aecf",
+          "role": "Проверка исправленных весов и нейтральной стойки на двух досках"
+        },
+        {
+          "path": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-neutral-five-win64/review/r1/lookdev-sheet-boards.jpg",
+          "root": "repo",
+          "kind": "file",
+          "expect": "exists",
+          "sha256": "236a3f439f9ed1aa4bdf853c89c91cdcd0065716b0b8f09c95191177115184ad",
+          "role": "Ранее снятое превью нейтрали на обеих досках в Win64"
+        }
+      ],
+      "plannedPaths": []
+    },
+    {
       "id": "ASSET-KAKODAEMON-001",
       "name": "Kakodaemon",
       "category": "sidekick",

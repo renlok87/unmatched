@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-HitReact-Flow",
+  "packetId": "3febb8001e6a198622ed87e00eb3d40046a1b87c615e178d26d6c48a13dc4b78",
+  "packet": {
+    "packetId": "3febb8001e6a198622ed87e00eb3d40046a1b87c615e178d26d6c48a13dc4b78",
+    "clipId": "Wolf-H2-HitReact-Flow",
+    "variantMapSha256": "346c36dc123921ae3b0007c107a6c3a54e4d2ac4a8edc0f989edef7189a158cb",
+    "payloadSha256": {
+      "X.mp4": "b8c4a7dd48b119447a52daf8a4fe9f29d9a167e9b722aa694987931e254ca038",
+      "Y.mp4": "b7620756abefcb12b0b06fcb8fdffa02fce7a256dab4ebf9a6b8655ed1c51801",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "acbe3974e652b6638d3ea2e9195097c9336d0efb7d741b5c2731a4239980b226",
+      "Y-frames.jpg": "8df168eb2d8f43dea3e4795100bac736e73b9fc5c10a4119ed939cf31b899603",
+      "brief.md": "8cae46dc34f3c5354b5f147c12b60b785bf5cb2dceb7da677e50cb5b68986a29",
+      "end.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X begins about 0.83 s, turns the head and opens the jaw around 1.00–1.17 s. It stays turned through about 2.83 s and visibly opens the jaw again.",
+        "Y compresses shoulders and neck with a closed jaw at 0.67–1.17 s. It then holds low to 1.50 s and raises the head above neutral from around 2.00 through 3.00 s. Near-neutral returns around 3.67 s.",
+        "Both keep the plinth still and appear to keep four planted paws. Along four contact regions, projected shifts remain within roughly 1.4 px for X and 1 px for Y."
+      ],
+      "packetId": "3febb8001e6a198622ed87e00eb3d40046a1b87c615e178d26d6c48a13dc4b78",
+      "choice": "retake",
+      "boundedChoice": "Y"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X turns and lowers the head at 0.92–1.17 s. The mouth closes around 2.33 s and opens again around 2.46 s. The end frame is approached around 3.25 s.",
+        "Y has a readable first head and shoulder recoil at 0.67–1.17 s, then a second raised pose at about 1.92–3.00 s. A close return begins around 3.50 s.",
+        "Six floor and plinth comparison patches stay within 1 px per axis. The plinth patch in Y shows zero pixel offset throughout the 94 frames."
+      ],
+      "packetId": "3febb8001e6a198622ed87e00eb3d40046a1b87c615e178d26d6c48a13dc4b78",
+      "choice": "retake",
+      "boundedChoice": "Y"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "The contact sheets confirm Y's early lowered head followed by an above-neutral pose and X's visible open mouth. The exact production rig has no jaw articulation.",
+        "At the planned neutral hold, both originals still show a different posture. The close last frames demonstrate an eventual return."
+      ],
+      "packetId": "3febb8001e6a198622ed87e00eb3d40046a1b87c615e178d26d6c48a13dc4b78",
+      "choice": "retake",
+      "boundedChoice": "Y"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact-Flow/A/ref.mp4",
+    "sha256": "45a3fa617dfb68aab8f57d76fe59305b264a34782e5232c5a98f537cc2bc402f",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          28
+        ],
+        "scope": "First closed-jaw shoulder compression and muzzle dip only. Keep all four soles pinned. Recover directly into the supplied neutral pose."
+      }
+    ]
+  },
+  "retakeBrief": "Keep the pedestal and all four paws fixed. Start with the supplied neutral figure, make one small closed-mouth shoulder recoil around 1.1 seconds, then reverse that movement directly to neutral and hold still from 2.1 seconds. Keep the head below its initial height during the recoil and return to exactly that height.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −46.4 dBFS in A and −32.1 dBFS in B."
+}

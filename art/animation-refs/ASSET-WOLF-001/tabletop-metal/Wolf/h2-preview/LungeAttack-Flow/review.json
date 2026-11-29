@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-LungeAttack-Flow",
+  "packetId": "e0c5ef0fb39f400b4632f203560d3d557823b21d3034cb58cc2bba0895caa4cb",
+  "packet": {
+    "packetId": "e0c5ef0fb39f400b4632f203560d3d557823b21d3034cb58cc2bba0895caa4cb",
+    "clipId": "Wolf-H2-LungeAttack-Flow",
+    "variantMapSha256": "9520edbf3c8385df4f555b40eb69107cb49ddd0f73c66a266f9cb17e4dd20078",
+    "payloadSha256": {
+      "X.mp4": "c7db6192edbb8918729441fa6e630848d8afef20f78a6038664cf55fec0bbf33",
+      "Y.mp4": "e4792fedc260f4cba2076a8ae783b1a6f4752b92154dc110c71d6470dd7b7f42",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "9d2b10a192403d5b9f498e05b87e126c0ca406c0abd6ff766b4946d678548a48",
+      "Y-frames.jpg": "5c2766a4eff41b40013dd96fc15354a3eb7b59388e55dfefbc753d7b239c2c32",
+      "brief.md": "af622d99c278f7ab8e47a0053768b1952f3c3ad5011d8866db58e6a53b090abd",
+      "end.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X loads the shoulders and directs the muzzle down and forward in frames 16–28 (0.67–1.17 s). The screen-right forepaw lifts first, lands near the front of the pedestal at frame 40 (1.67 s) and the other forepaw lifts during frames 44–60.",
+        "Y lifts both forepaws at 1.00–1.33 s, then lands one forward and keeps lifting the other with an open jaw through 2.67 s.",
+        "Both are still in the attack at 2.29 s. They approach neutral at 3.17–3.33 s. The pedestal and camera are steady."
+      ],
+      "choice": "retake",
+      "packetId": "e0c5ef0fb39f400b4632f203560d3d557823b21d3034cb58cc2bba0895caa4cb",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X lifts the far front paw at 0.92–1.38 s, lands it ahead of its mark at 1.67 s, lifts the near paw and adds a second open-jaw thrust around 2.00–2.50 s.",
+        "Y suspends both front paws together at 1.00–1.25 s and opens the jaw again after partially closing it. The exact production rig has no jaw control.",
+        "Both approach the shared neutral frame at about 3.25 s. X's first chest and neck compression is a usable direction cue."
+      ],
+      "choice": "retake",
+      "packetId": "e0c5ef0fb39f400b4632f203560d3d557823b21d3034cb58cc2bba0895caa4cb",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "The contact sheets corroborate the two changing support patterns and visible mouth opening. A simple time compression would preserve the wrong support changes and add motion the rig cannot reproduce.",
+        "Both clips end close to standing neutral. The attack still occupies the start of the planned neutral hold."
+      ],
+      "choice": "retake",
+      "packetId": "e0c5ef0fb39f400b4632f203560d3d557823b21d3034cb58cc2bba0895caa4cb",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "B",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow/B/ref.mp4",
+    "sha256": "154e204ab4e146e0e18454e174db23b8f70109eccc39f31a96e8722315003bbd",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          28
+        ],
+        "scope": "Early shoulder compression followed by a small muzzle direction change. Keep the jaw closed and derive all foot contact from the canonical rig."
+      }
+    ]
+  },
+  "retakeBrief": "One compact shoulder-led forward pulse with a closed jaw. Keep all four pads over the exact starting marks, or lift only the near forepaw and replace it on its original mark while the other three remain pinned. Keep the whole figure inside the pedestal footprint and hold the supplied neutral pose from 2.3 seconds.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −22.7 dBFS in A and −29.7 dBFS in B."
+}

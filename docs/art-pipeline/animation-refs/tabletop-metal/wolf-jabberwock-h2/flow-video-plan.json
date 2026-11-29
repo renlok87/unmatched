@@ -208,7 +208,7 @@
         {
           "id": "Wolf-H2-LungeAttack-Flow",
           "type": "LungeAttack",
-          "status": "prepared",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 14,
@@ -248,7 +248,7 @@
         {
           "id": "Wolf-H2-HitReact-Flow",
           "type": "HitReact",
-          "status": "prepared",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 10,
@@ -284,6 +284,47 @@
           ],
           "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/HitReact-Flow/review.json",
           "winner": null
+        },
+        {
+          "id": "Wolf-H2-LungeAttack-Flow-R2",
+          "type": "LungeAttack",
+          "status": "retake",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 14,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": 7
+          },
+          "projectUrl": "https://flow.google.com/project/c1b5ea3d-bbd5-467a-8880-0a1fc843e4ac",
+          "settings": {
+            "mode": "Video",
+            "type": "Frames",
+            "model": "Veo 3.1 - Lite",
+            "durationSeconds": 4,
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "outputCount": 1
+          },
+          "variants": [
+            {
+              "id": "Wolf-H2-LungeAttack-Flow-R2-A",
+              "letter": "A",
+              "direction": "Keep all four paw pads fixed to their exact original marks throughout. Animate only a small chest compression and a short forward angle of the closed muzzle, then reverse the same motion.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/A/run.json"
+            },
+            {
+              "id": "Wolf-H2-LungeAttack-Flow-R2-B",
+              "letter": "B",
+              "direction": "Keep both hind paws and the far forepaw locked to their original marks. Lift only the near forepaw briefly straight up by at most the thickness of the pedestal, exactly over its original mark. Lower it onto that mark as the small shoulder-led pulse ends.",
+              "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/review.json",
+          "winner": null,
+          "retakeOf": "Wolf-H2-LungeAttack-Flow"
         }
       ]
     },
@@ -419,6 +460,52 @@
           ],
           "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow/review.json",
           "winner": null
+        },
+        {
+          "id": "TheJabberwock-H2-DeathSettle-Flow-R2",
+          "type": "DeathSettle",
+          "status": "retake",
+          "endFrame": {
+            "path": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/flow-deathsettle-terminal.png",
+            "sha256": "b84e18083479b4897ba318d6c097602694f1e0095cb84f224a39011d41ed322e",
+            "validation": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/flow-deathsettle-terminal.json"
+          },
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 21,
+            "loop": false,
+            "lastPose": "terminal",
+            "contactFrame": null
+          },
+          "projectUrl": "https://flow.google.com/project/97ada937-ba49-43a0-8e37-f185a6e31b13",
+          "settings": {
+            "mode": "Video",
+            "type": "Frames",
+            "model": "Veo 3.1 - Lite",
+            "durationSeconds": 4,
+            "aspectRatio": "16:9",
+            "resolution": "720p",
+            "outputCount": 1
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-DeathSettle-Flow-R2-A",
+              "letter": "A",
+              "direction": "Begin with a small even knee bend. The chest lowers immediately and the neck follows a beat later. The head stops at the height in End.",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-DeathSettle-Flow-R2-B",
+              "letter": "B",
+              "direction": "Begin with a slight chest drop then bend the hind knees into End. Keep the neck tight over the chest and finish with a short easing into the supplied height.",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/review.json",
+          "winner": null,
+          "retakeOf": "TheJabberwock-H2-DeathSettle-Flow"
         }
       ]
     }
