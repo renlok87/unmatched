@@ -1,0 +1,70 @@
+{
+  "bigfoot-alice-marmoreal": {
+    "status": "pass",
+    "board": "marmoreal",
+    "heroes": [
+      "Bigfoot",
+      "Alice"
+    ],
+    "clients": {
+      "unreal": {
+        "TheJackalope": {
+          "f-0-sk0": "2026.11.29-06.41.29 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SK_TheJackalope_TabletopMetal mi=/Game/PipelineCandidates/TheJackalope/TabletopMetal/Materials/MI_TheJackalope_TabletopMetal_P1 yaw=90.0 scale=1.5998 name=The Jackalope hero=0 look=P1 base=/Game/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SM_TheJackalope_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheJackalope/TabletopMetal/Materials/MI_TheJackalope_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/TheJackalope/Rig/SK_TheJackalope_Skeleton.SK_TheJackalope_Skeleton clips=4/4 boundsTop=73.59 figureTop=73.59 budget=73.6"
+        },
+        "TheJabberwock": {
+          "f-1-sk0": "2026.11.29-06.41.33 ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal mi=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Materials/MI_TheJabberwock_TabletopMetal_P2 yaw=270.0 scale=1.6745 name=The Jabberwock hero=0 look=P2 base=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SM_TheJabberwock_TabletopMetal_Base baseMi=/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Materials/MI_TheJabberwock_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/TheJabberwock/Rig/SK_TheJabberwock_Skeleton.SK_TheJabberwock_Skeleton clips=4/4 boundsTop=77.04 figureTop=77.04 budget=77.0"
+        }
+      },
+      "opponent": "GraphQL second seat following SDK stall on second UE process"
+    },
+    "scope": "actual client displays full private PvP board",
+    "boardTrace": [
+      "2026.11.29-06.41.24 MS-STATUS seq=1 text=\"Syncing…\"",
+      "2026.11.29-06.41.26 BOARD 7x6 cells | control points: (0,0)=(-319,-228,0) (6,5)=(300,250,0) | neighbor pair (dist 89 uu)",
+      "2026.11.29-06.41.35 MS-STATUS seq=1 text=\"Choose an action: maneuver (M), attack (A) or scheme (G)\""
+    ]
+  },
+  "ancient-leshen-pandora-sarpedon": {
+    "status": "pass",
+    "board": "sarpedon",
+    "heroes": [
+      "Ancient Leshen",
+      "Pandora"
+    ],
+    "clients": {
+      "unreal": {
+        "Wolf": {
+          "f-0-sk0": "2026.11.29-06.44.18 ARTPREVIEW heroesV2 fighter=f-0-sk0 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P1 yaw=270.0 scale=1.4260 name=Wolf hero=0 look=P1 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Wolf/Rig/SK_Wolf_Skeleton.SK_Wolf_Skeleton clips=4/4 boundsTop=65.63 figureTop=65.63 budget=65.6",
+          "f-0-sk1": "2026.11.29-06.44.18 ARTPREVIEW heroesV2 fighter=f-0-sk1 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P1 yaw=90.0 scale=1.4260 name=Wolf hero=0 look=P1 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Wolf/Rig/SK_Wolf_Skeleton.SK_Wolf_Skeleton clips=4/4 boundsTop=65.63 figureTop=65.63 budget=65.6"
+        }
+      },
+      "opponent": "GraphQL second seat"
+    },
+    "scope": "actual client displays both Wolf copies. Pandora starts both Kakodaemons in reserve per game initialization. The complete Kakodaemon clips were verified on both isolated boards and by native asset and contact tests.",
+    "reserves": [
+      {
+        "id": "f-1-sk0",
+        "name": "Kakodaemon",
+        "health": 0,
+        "position": {
+          "x": -1,
+          "y": -1
+        }
+      },
+      {
+        "id": "f-1-sk1",
+        "name": "Kakodaemon",
+        "health": 0,
+        "position": {
+          "x": -1,
+          "y": -1
+        }
+      }
+    ],
+    "boardTrace": [
+      "2026.11.29-06.43.42 MS-STATUS seq=1 text=\"Syncing…\"",
+      "2026.11.29-06.44.13 BOARD 9x6 cells | control points: (0,0)=(-393,-219,0) (8,5)=(400,250,0) | neighbor pair (dist 140 uu)",
+      "2026.11.29-06.44.28 MS-STATUS seq=1 text=\"Choose an action: maneuver (M), attack (A) or scheme (G)\""
+    ]
+  }
+}

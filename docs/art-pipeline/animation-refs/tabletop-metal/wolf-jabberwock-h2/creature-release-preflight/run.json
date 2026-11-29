@@ -1,0 +1,29 @@
+{
+  "status": "passed_isolated_asset_and_arthub_checks",
+  "privateNetworkSmoke": {
+    "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json",
+    "scope": "The Jackalope and The Jabberwock in a live Marmoreal match. Two live Wolf sidekicks on Sarpedon. Kakodaemons occupy two reserve slots at match start."
+  },
+  "scope": "isolated four-row Unreal Editor registry, separate Art Hub repository fixture",
+  "unrealDllSHA256": "47b4cfed010a5e20da6f02537a0c565f6196482344753b70f623f405d058d161",
+  "fixtureRegistrySHA256": "8269c7524f72045830f333c12b1f49ab365e0536953a138c5c5bb8c72508dfd6",
+  "unrealFootprintLogSHA256": "ad1ac22ccb6de36c4a2aec9ebc938b677d45221cb1c98370e7cd76462da07a90",
+  "unrealTestsReportSHA256": "4a38f3a8aaf3c559bf255afef66613ddc51e6a122829684d5f3a439313e11190",
+  "unrealTests": [
+    {
+      "fullTestPath": "Unmatched.S08.HeroesV2.Assets look-dev C meshes, MIs, canonical skeletons and H2Anim clips load and match",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "fullTestPath": "Unmatched.S08.HeroesV2.Contact LungeAttack carries the Contact notify at the profile frame (DE-010)",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "initialToolchainDiagnostic": "Previous private build read 10 hit frames for Kakodaemon. Current repository build reads the registered 12 hit frames and both tests pass.",
+  "artHubEndpointsVerified": 4,
+  "candidatePackageCount": 46
+}
