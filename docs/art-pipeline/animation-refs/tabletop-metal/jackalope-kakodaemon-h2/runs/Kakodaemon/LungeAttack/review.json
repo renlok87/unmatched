@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Kakodaemon-H2-LungeAttack",
+  "packetId": "e83dd8a7ea6d7047601ada9aacadaf6019ef62f7281dd8b858a8a92904ca4058",
+  "packet": {
+    "packetId": "e83dd8a7ea6d7047601ada9aacadaf6019ef62f7281dd8b858a8a92904ca4058",
+    "clipId": "Kakodaemon-H2-LungeAttack",
+    "variantMapSha256": "2fa1a6e4f3f24e7e3a7dbd6c8958c1401f75e91ba2807f216d8986ee29b3597b",
+    "payloadSha256": {
+      "X.mp4": "01be9813376913132351617a3511953baf191f7e4e8878548a7d6e2c6d6e22ce",
+      "Y.mp4": "b9a5c9202dfc7f063b48f3b96708de8f659e093530652e750fca2b0bdc77fc85",
+      "figure.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800",
+      "profile.png": "52e4231725773cfac359c9c5da7d06c73223860cc4cb13c0b56465de5b5cd69b",
+      "X-frames.jpg": "b49c274c099b0a9360b8051006ec3d4cb2ac9d005fbf5bba03f337dd28bb1c18",
+      "Y-frames.jpg": "a54ef2049729639e0d3d3d4e4c56d0d278ad2df13997721ec1981ea2b9214678",
+      "brief.md": "fa7bfd8328972b3a44f134f6d920b8414930682952f4698f44125ae68afaca0f",
+      "end.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "Y has a controlled initial sweep at f20–32 with the passive arm down, then a second extension in the opposite direction at f60–68. Lower smoke moves about 6 px and one blue detail moves about 15 px.",
+        "X makes a broad windup and reaches roughly 50 px outside the pedestal's projected rim at f44. It strikes late, about f64–68. Lower smoke and ring details also change.",
+        "Both come close to neutral around f84–89 and depart again by f93. No obvious deck contact is visible. Intersections against the body or between arms cannot be certified from this camera."
+      ],
+      "packetId": "e83dd8a7ea6d7047601ada9aacadaf6019ef62f7281dd8b858a8a92904ca4058",
+      "choice": "retake",
+      "boundedChoice": "Y"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X has one fast forward-and-down release at f62–68, after a windup that passes the projected rim at f42–50. The striking hand temporarily overlaps the face and chest in projection.",
+        "Y shows opposite direction accents at f28–38 and f58–68. The striking arm crosses the free wrist in projection around f20–22. The ring pattern and lower smoke shape change.",
+        "Both approach the neutral outline around f88 but depart again from f89 through f93. Keep only the first strike timing from X, with an authored small range and verified clearances."
+      ],
+      "packetId": "e83dd8a7ea6d7047601ada9aacadaf6019ef62f7281dd8b858a8a92904ca4058",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "X has one late but readable shoulder-to-elbow release. Y has two separate accents. A compact authored version of one release is closer to the intended gameplay event.",
+        "The transferred reference is timing only. Remove the wide windup, lock the root and blue base, and key the neutral return explicitly."
+      ],
+      "packetId": "e83dd8a7ea6d7047601ada9aacadaf6019ef62f7281dd8b858a8a92904ca4058",
+      "choice": "retake",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/LungeAttack/A/ref.mp4",
+    "sha256": "5021af1c2b062f280ffaefbab89af2f64817525685cda20186c9abb924f38077",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          62,
+          68
+        ],
+        "scope": "Timing only for the short downward one-arm release. Use a smaller path with tested gaps from the face, chest and passive wrist."
+      }
+    ],
+    "rigTiming": "Use exact frames 0 and 14 for neutral and f7 for one contact at 24 fps. Keep the ten-bone rig's lower smoke and root fixed."
+  },
+  "retakeBrief": "Animate one small shoulder and elbow strike with the other arm quiet. Keep the wrist inside the footprint and clear of the face, chest and passive arm. Keep the lower smoke and blue ring immobile, then return to the exact neutral pose and hold it.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −22.7 dBFS in A and −33.3 dBFS in B."
+}

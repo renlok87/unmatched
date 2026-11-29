@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Kakodaemon-H2-HitReact",
+  "packetId": "751cc28b0bccbda5eb84ff0c29fd04bb6bd686ddfe97dde17f73a6db20b7facc",
+  "packet": {
+    "packetId": "751cc28b0bccbda5eb84ff0c29fd04bb6bd686ddfe97dde17f73a6db20b7facc",
+    "clipId": "Kakodaemon-H2-HitReact",
+    "variantMapSha256": "2527f1abc2745e4f5490a3e6753194bc7c85955a9b5a9dcc1444a9a122222e23",
+    "payloadSha256": {
+      "X.mp4": "8b409036e8110cb0a35396a8930bdae9f79f11c4ada765d81e9e4a781007f41e",
+      "Y.mp4": "5abdb801c08525187935a4e23815b8db9c0478421f6df2a4438af2392acb3a45",
+      "figure.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800",
+      "profile.png": "52e4231725773cfac359c9c5da7d06c73223860cc4cb13c0b56465de5b5cd69b",
+      "X-frames.jpg": "299bf0cd1779edb1586dd349eb8a2f22edb2c7333d670881e0de778aec5fad26",
+      "Y-frames.jpg": "87c4e4ab413cd01340ede846bd11bd3ad67f1d58b3f65427abdfa88fd9a9e812",
+      "brief.md": "691de7a92bbabd3c30a1ee35411c42076689b1c1121439a8448e1f012b39ff7b",
+      "end.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X begins with shoulder compression and delayed neck/head motion at f12–26, peaking around f20–24. It then makes a large backward arch in f32–68. The lower plume shifts about 3 px overall.",
+        "Y creates a large smooth sphere at the near shoulder in f25–38, then holds a side-turn with a deformed lower smoke silhouette and displaced blue details.",
+        "X holds near-neutral from around 3.5 s. Y returns briefly near 3.67 s and departs again."
+      ],
+      "packetId": "751cc28b0bccbda5eb84ff0c29fd04bb6bd686ddfe97dde17f73a6db20b7facc",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X dips in f14–28, recoils sharply at f29–36, and holds a deep backward arch at f40–64. The lower smoke stays close to the starting outline, but the blue front band changes visibly.",
+        "X's last pose is close to neutral from f82–93. Exact End equality is unproven. Y adds a sphere in f26–38 and changes the smoke and blue ring.",
+        "The onset of X's backward recoil at f29–35 could inform a compact authored shoulder and chest response."
+      ],
+      "packetId": "751cc28b0bccbda5eb84ff0c29fd04bb6bd686ddfe97dde17f73a6db20b7facc",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "X has two visibly distinct body directions. The first smaller shoulder/neck compression can be transferred on the fixed-root rig while a wide second arch is omitted.",
+        "Y's added volume is visible even on the original contact sheet. The body, horns, smoke and blue ring should remain tied to the source model."
+      ],
+      "packetId": "751cc28b0bccbda5eb84ff0c29fd04bb6bd686ddfe97dde17f73a6db20b7facc",
+      "choice": "retake",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/HitReact/A/ref.mp4",
+    "sha256": "366174917653326db7198debef70063e3c71a71e8eea1e137f30f32947287851",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          12,
+          26
+        ],
+        "scope": "Use one short shoulder compression and a delayed small neck/head change. Keep the root, lower smoke and arms constrained."
+      }
+    ]
+  },
+  "retakeBrief": "Give one compact recoil of the shoulders and head, then return along the same path and hold the exact neutral frame. Keep the lower smoke, blue ring, both horns, and the shapes of both arms unchanged.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −24.7 dBFS in A and −27.9 dBFS in B."
+}

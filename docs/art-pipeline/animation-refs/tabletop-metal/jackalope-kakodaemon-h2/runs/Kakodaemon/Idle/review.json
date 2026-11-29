@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Kakodaemon-H2-Idle",
+  "packetId": "86cfc1d794e568cebfd95c30ed49292a8a680405324643c9a8c12966fe85ae4b",
+  "packet": {
+    "packetId": "86cfc1d794e568cebfd95c30ed49292a8a680405324643c9a8c12966fe85ae4b",
+    "clipId": "Kakodaemon-H2-Idle",
+    "variantMapSha256": "e849c05de74daad19b42f6744dfab8c1f9d9d8526c08df44cff66c800d7861c8",
+    "payloadSha256": {
+      "X.mp4": "aad95cddf649e3149bf2a1af31eaf0c5a12adb7f8568bf1e5f0077e797a83eaf",
+      "Y.mp4": "86ac9d3e0eff78033bfd64a42ba009f52c27f0fe458ca4229fba5f472aeed33d",
+      "figure.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800",
+      "profile.png": "52e4231725773cfac359c9c5da7d06c73223860cc4cb13c0b56465de5b5cd69b",
+      "X-frames.jpg": "1b0164cf150090b3e0b4912b14c91bda1e2003edd82bf766802ba68aa5b7ae3d",
+      "Y-frames.jpg": "af69130437972cb02a627c567efa2fd61e8723ee101be837e860e2d6c891de32",
+      "brief.md": "ba59bb3311901978b867dc582ed2288227747a7b36651fb0bbfe351790072ee0",
+      "end.png": "6db17ef414d82d57d4d65a75d6ee9495f3bf46e5c3fc653e6d3ea87838f41800"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X holds four tracked blue and metal pedestal points at their starting pixels and the lower smoke within 1 px. Its rightmost hand travels about 75 px farther right than the starting hand. The far arm reaches nearly horizontal between about 1 and 2.5 s.",
+        "Y turns the torso across neutral. The right lower smoke tip shifts about 14 px left and 5 px down at frame 40. A front blue sector shifts about 14 px right and 4 px up at frame 43.",
+        "Both approach neutral near frame 88 (3.67 s) and again move across the final frames. X frames 4–12 give a usable initial chest and shoulder direction."
+      ],
+      "packetId": "86cfc1d794e568cebfd95c30ed49292a8a680405324643c9a8c12966fe85ae4b",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X holds the metal rim, blue pattern and lower root steady across all 94 decoded frames. Its far arm makes a large reach through about 1.0–2.67 s.",
+        "Y starts changing the smoke curl by around frame 16 (0.67 s) and changes the blue sector positions through about 1.33–2.83 s.",
+        "Neither holds neutral through the end. The restrained initiation in X frames 8–12 can be used with a separately authored recovery."
+      ],
+      "packetId": "86cfc1d794e568cebfd95c30ed49292a8a680405324643c9a8c12966fe85ae4b",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "The contact sheets corroborate the far arm extension in X and the changing torso and lower smoke orientation of Y. The current ten-bone rig keeps the lower smoke fixed.",
+        "Carry over only the early change through the chest and shoulders. Preserve the neutral silhouette, separate the hands, and author a resting final segment."
+      ],
+      "packetId": "86cfc1d794e568cebfd95c30ed49292a8a680405324643c9a8c12966fe85ae4b",
+      "choice": "retake",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/Idle/A/ref.mp4",
+    "sha256": "fd0441d954d4a40b037bebd95f11a72aef065756cdd79f481c15855ed83b9c2c",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          8,
+          12
+        ],
+        "scope": "Small upper chest and shoulder opening with relaxed arms and fixed lower smoke."
+      }
+    ],
+    "rigTiming": "Author 60 intervals at 24 fps on the ten-bone H2 rig. Use exact neutral first and final keys with the original stationary root and lower smoke."
+  },
+  "retakeBrief": "Keep the blue pedestal and the complete lower smoke shape fixed. Animate only one low-amplitude breath through the chest and shoulders. Leave both hands near their original height and the head facing the same direction. Return to the exact supplied frame and hold through the final beat.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −32.2 dBFS in A and −48.2 dBFS in B."
+}
