@@ -1,0 +1,271 @@
+{
+  "schema": "unmatched.tabletop.flow-segmented-retake/1",
+  "clip": "Achilles-LungeAttack",
+  "pilotId": "Achilles-LungeAttack-Frames-2Segment-R2",
+  "projectTitle": "Unmatched — Achilles LungeAttack segmented retake",
+  "projectUrl": "https://flow.google.com/project/b3b0f236-d96f-4843-9dbd-1943277b36ee",
+  "status": "retake",
+  "acceptance": "experimental_new_reference_no_full_winner",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "review": {
+    "canonicalAB": {
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/review.json",
+      "sha256": "d57e577ac74ca3f7a5c535a68feb3b4f38b551386952d246f1ddde6e919ec5ae"
+    },
+    "status": "retake",
+    "winner": null,
+    "why": "Both full A/B extended the spear too far right and still held it out at 2.50 s. The exact f7 has the tip close to the chest and shield. Changing shoe contours also left contact unverified.",
+    "scope": "Two author-controlled endpoint images and two generated motion segments. Both segments were independently reviewed before the assembly decision."
+  },
+  "controls": {
+    "neutral": {
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+      "sha256": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "gameFrames": [
+        0,
+        14
+      ]
+    },
+    "contactF7": {
+      "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.png",
+      "sha256": "ccd11ccb5413fd8c2b36f572eaad62e3f5a8614963ae3bc02b112b0ea559ab0e",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "gameFrame": 7,
+      "gameSeconds": 0.2916666666666667,
+      "proof": {
+        "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.json",
+        "sha256": "67fb2aeba89670372c54e2eda075aac8bc71c7582e32926503f4f45b7b63715f"
+      }
+    }
+  },
+  "gameBaseline": {
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ACHILLES-001/20261128-tabletop-lunge-fit-proof/AM_Achilles_LungeAttack_CompactProbe.fbx",
+      "sha256": "a0f8848c632a1fd0a233297e3ae88f457b02eac96056d8d7bd351bc286b5c454"
+    },
+    "animationUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Achilles/H2Anim/AM_Achilles_LungeAttack.uasset",
+      "sha256": "5436bb35e22bdeb4696fee6c7b89200834bf4538cb56d10585446f99b067faa4"
+    },
+    "fps": 24,
+    "intervals": 14,
+    "gameContactFrame": 7,
+    "gameContactNotify": "Contact",
+    "lockedRootAndPedestal": true,
+    "supports": [
+      "left sandal",
+      "right sandal"
+    ],
+    "f7MaxSoleDriftUnscaledUU": {
+      "L": 0.09220208522195862,
+      "R": 0.0498880116378964
+    },
+    "f7BoardRadiusIncludingPedestalUU": 33.27962246746846,
+    "boardRadiusLimitUU": 33.6
+  },
+  "renders": [
+    {
+      "id": "01-approach",
+      "status": "file_verified",
+      "startControl": "neutral",
+      "endControl": "contactF7",
+      "startFrameAsset": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+      "endFrameAsset": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.png",
+      "prompt": "Locked camera on this exact satin-silver tabletop Achilles, static gray studio, fixed round pedestal. Both sandals stay on their original marks. Keep the straight spear in the right fist and the round shield on the left forearm. Keep the bent elbow, shaft angle, shield and figure within the supplied pose range. Preserve the helmet, face, cape and metal material. No extra pose, step, snap, overshoot, wobble, added target, effects, sound or cuts. Hold the supplied neutral Start until about 0.70 s. From 0.70 to 3.20 s make one compact extension into the exact supplied End. The spear butt lifts from its marked spot as the rigid shaft tilts diagonally, and the tip remains close to the chest and shield as shown in End. Reach End by about 3.20 s and hold it still through 4.00 s.",
+      "saveAs": "01-approach/ref.mp4",
+      "receipt": "01-approach/run.json",
+      "mediaUrl": "https://flow.google.com/project/b3b0f236-d96f-4843-9dbd-1943277b36ee/edit/b83ad185-cf9f-44d0-ac32-60dab633a4e1",
+      "exportSHA256": "3d56adcda66668f0aed8fe5ec3528414de0661a7fb0a3d34f346ec5464c2b5f8",
+      "submissionConfirmedAt": "2026-11-29T08:37:35.310Z",
+      "motionStatus": "retake"
+    },
+    {
+      "id": "02-recovery",
+      "status": "file_verified",
+      "startControl": "contactF7",
+      "endControl": "neutral",
+      "startFrameAsset": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-lungeattack-peak.png",
+      "endFrameAsset": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/gemini-landscape.png",
+      "prompt": "Locked camera on this exact satin-silver tabletop Achilles, static gray studio, fixed round pedestal. Both sandals stay on their original marks. Keep the straight spear in the right fist and the round shield on the left forearm. Keep the bent elbow, shaft angle, shield and figure within the supplied pose range. Preserve the helmet, face, cape and metal material. No extra pose, step, snap, overshoot, wobble, added target, effects, sound or cuts. Hold the supplied compact contact Start until about 0.70 s. From 0.70 to 3.20 s make one smooth withdrawal to the exact supplied neutral End. Draw the spear back along the same compact path and return its butt to the original mark; the shield settles with the forearm. Reach End by about 3.20 s and hold it still through 4.00 s.",
+      "saveAs": "02-recovery/ref.mp4",
+      "receipt": "02-recovery/run.json",
+      "mediaUrl": "https://flow.google.com/project/b3b0f236-d96f-4843-9dbd-1943277b36ee/edit/cdeafc08-bfac-42af-a80e-9d33501cdb33",
+      "exportSHA256": "51bbf30329c51a7c2bd531d8a21ffc268f1f0139bbfa8329c1540061760c7cde",
+      "submissionConfirmedAt": "2026-11-29T08:38:11.888Z",
+      "motionStatus": "retake"
+    }
+  ],
+  "edit": {
+    "target": "ref-joined.mp4",
+    "type": "two_motion_windows_and_png_anchors",
+    "durationSeconds": 4,
+    "width": 1280,
+    "height": 720,
+    "outputFPS": 60,
+    "frameCount": 240,
+    "timeBase": "1/60000",
+    "fpsReason": "60 fps places 0.65 s, 1.55 s, and 2.50 s on exact frame boundaries.",
+    "frameTimelineHalfOpen": [
+      {
+        "start": 0,
+        "end": 39,
+        "source": "neutral",
+        "role": "opening still"
+      },
+      {
+        "start": 39,
+        "end": 93,
+        "source": "01-approach",
+        "role": "selected motion only"
+      },
+      {
+        "start": 93,
+        "end": 94,
+        "source": "contactF7",
+        "role": "single exact contact at 1.550000 s"
+      },
+      {
+        "start": 94,
+        "end": 150,
+        "source": "02-recovery",
+        "role": "selected motion only"
+      },
+      {
+        "start": 150,
+        "end": 240,
+        "source": "neutral",
+        "role": "exact final still from 2.500000 s"
+      }
+    ],
+    "selectedDecodedSourceWindows": {
+      "01-approach": {
+        "startFrameInclusive": null,
+        "endFrameExclusive": null,
+        "outputFrames": 54
+      },
+      "02-recovery": {
+        "startFrameInclusive": null,
+        "endFrameExclusive": null,
+        "outputFrames": 56
+      }
+    },
+    "windowSelection": "Inspect full downloads and record 0-based trimmed motion spans, removing their generated holds. Approach begins adjacent to neutral and ends adjacent to f7. Recovery starts just leaving f7 and ends adjacent to neutral. Keep native ordering.",
+    "framesPolicy": "Two actual Flow renders only. The edit uses decoded source frames with nearest-frame time remapping, two still holds from verified neutral PNG, and one exact f7 PNG anchor. Zero interpolation, morphs, optical flow, fades or generated bridge.",
+    "ffmpeg": {
+      "inputsInOrder": [
+        "neutral PNG at -loop 1 -framerate 60",
+        "01-approach/ref.mp4",
+        "contact PNG at -loop 1 -framerate 60",
+        "02-recovery/ref.mp4"
+      ],
+      "neutralFilter": "[0:v]scale=1280:720:flags=lanczos,setsar=1,format=yuv420p,split=2[ns][ne]",
+      "holdFilters": [
+        "[ns]trim=end_frame=39,settb=1/60000,setpts=N*1000[n0]",
+        "[ne]trim=end_frame=90,settb=1/60000,setpts=N*1000[n1]"
+      ],
+      "motionFilterTemplate": "[{{input}}:v]trim=start_frame={{first}}:end_frame={{afterLast}},tpad=stop_mode=clone:stop=1,settb=1/60000,setpts=N*{{frames}}*1000/({{afterLast}}-{{first}}),fps=fps=60:start_time=0:round=near:eof_action=pass,trim=end_frame={{frames}},setsar=1,format=yuv420p,settb=1/60000,setpts=N*1000[{{tag}}]",
+      "motionBindings": [
+        {
+          "input": 1,
+          "tag": "a",
+          "frames": 54
+        },
+        {
+          "input": 3,
+          "tag": "b",
+          "frames": 56
+        }
+      ],
+      "spotFilter": "[2:v]scale=1280:720:flags=lanczos,setsar=1,format=yuv420p,trim=end_frame=1,settb=1/60000,setpts=N*1000[c]",
+      "joinFilter": "[n0][a][c][b][n1]concat=n=5:v=1:a=0,settb=1/60000,setpts=N*1000[out]",
+      "exportArgs": [
+        "-map",
+        "[out]",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "15",
+        "-pix_fmt",
+        "yuv420p",
+        "-r",
+        "60",
+        "-fps_mode",
+        "cfr",
+        "-movflags",
+        "+faststart"
+      ],
+      "verificationArgs": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-count_frames",
+        "-show_entries",
+        "stream=width,height,r_frame_rate,duration,nb_read_frames",
+        "-of",
+        "json",
+        "ref-joined.mp4"
+      ],
+      "timingSentinel": "The one cloned terminal decode in each motion filter is a timestamp sentinel at that segment's end boundary. Output trim discards that boundary; only nearest decoded source images are selected before it."
+    },
+    "checks": {
+      "encodedFrameCount": 240,
+      "videoDurationSeconds": 4,
+      "exactContactIndex": 93,
+      "neutralHoldFirstIndex": 150,
+      "seamFramesAndEdgesToCompare": [
+        [
+          38,
+          39
+        ],
+        [
+          92,
+          93
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          149,
+          150
+        ]
+      ],
+      "gateAt720p": "At four joins, compare normalized silhouette and landmarks at native coordinates. Pedestal registration <=1 px, sandal contact landmarks <=2 px, spear tip and shield center jump <=8 px. Through the motion, measure spear tip projection along the neutral-to-f7 screen-space vector, with at most 8 px forward of f7. Preserve camera, light and miniature details. Exactly one impulse and one return.",
+      "holdCheck": "Before encoding, frames 0-38 and 150-239 equal the same 720p-resized neutral image in the filter pixel format. Frame 93 equals the resized verified f7. On delivery, inspect decoded content with ordinary codec quantization allowed.",
+      "failure": "Reject a raw segment with missing holds, feet drift, changed details/light/framing, an unbridgeable join or spear projection past the measured forward limit. Keep both source Flow clips and receipts. Record retake if either segment fails."
+    }
+  },
+  "sourceManifestSHA256": "e6d2ea3e689f0279bbeac1314ce50870d7904413614d7c310d80e0e5526d5c7f",
+  "flowFrameProjects": {
+    "neutral": "https://flow.google.com/project/d6ae7424-47b8-4483-a4dc-9b6692e3a1b3",
+    "contactF7": "https://flow.google.com/project/b3b0f236-d96f-4843-9dbd-1943277b36ee"
+  },
+  "result": {
+    "decision": "retake",
+    "review": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/retake-f7-segments/review.json",
+    "reviewSHA256": "634aab82af71af23bfe02c632a4b453a89cc3b6881d128ec8f00fbc2b7dab0f6",
+    "joinedReference": null
+  }
+}

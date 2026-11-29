@@ -2,20 +2,132 @@
   "id": "Beowulf-DeathSettle-B",
   "clip": "Beowulf-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:27:03+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
     "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
-    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png"
+    "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+    "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+    "flowAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+      "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+    "endSHA256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
+    "flowEndAssetName": "flow-deathsettle-terminal.png",
+    "terminalProof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
+    "terminalProofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
+    "terminalVisualObservation": {
+      "observed": "Existing shaded inner body surface inside the fur collar becomes visible behind the bowed helmet.",
+      "scope": "Local front-facing surface confirmed on 225 sampled dark rays. Recess visible in both revisions on both boards. Original geometry and studio lighting preserved.",
+      "flowReview": "Check the collar shape is stable. Preserve the existing recess without growing it, making new gaps or changing gray studio lighting."
+    },
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+      "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364"
+    },
+    "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Settle toward one knee with the opposite foot bearing weight. Lower the right sword alongside the body and keep its tip over the pedestal without passing through it. The left shield stays attached and visible. Hold the stable low pose through the last frame."
+  "prompt": "Four-second locked studio reference of the exact satin-silver Beowulf tabletop miniature, from the supplied Start to the exact supplied End. Preserve the face, helmet, beard, fur and cape, straight sword rigidly in the right hand, and original round shield on the left forearm. Keep the camera, gray studio, light and round pedestal fixed. Both boots stay on their original marks. Bend both knees above the pedestal and bow the upper body into the supplied End, with the sword close and nearly horizontal low across the front and the shield compact beside the left arm. Hold Start through 0.55 s. Make a single continuous weighted descent, reach the exact End by 2.65 s and hold it still through 4.00 s. No knee contact, step, jump, sword swing, drop, scrape, rebound, large turn, prop distortion, new object, effects, cuts or audio. Lead with a weighted chest and head bow; both knees yield a fraction later as the weight settles. The left forearm lets the shield follow the body and the right hand brings the blade close into the exact low, almost horizontal End line.",
+  "preparedForGemini": {
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is the game's miniature of the legendary Beowulf, with a heavy stance, a single rigid sword in his right hand and a single rigid shield on his left arm. Keep both grips and the existing clothing silhouette. No opponent appears. Begin in the attached pose. Settle toward one knee with the opposite foot bearing weight. Lower the right sword alongside the body and keep its tip over the pedestal without passing through it. The left shield stays attached and visible. Hold the stable low pose through the last frame."
+  },
+  "motion": "Наклон груди начинает оседание, ноги принимают вес",
+  "motionPlanDirection": "Уходит к одному колену, клинок опускается в пределах основания",
+  "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/ref.mp4",
+    "sha256": null
+  },
+  "submissionConfirmedAt": "2026-11-29T08:34:07.962Z",
+  "mediaUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06/edit/e0e99b78-e05c-40a7-a751-ff6803b0fde6",
+  "downloadRequestedAt": "2026-11-29T08:35:02.484Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06",
+  "conversationUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06/edit/e0e99b78-e05c-40a7-a751-ff6803b0fde6",
+  "client": "Google Flow in Chrome",
+  "generationReadyAt": "2026-11-29T08:34:57.089Z",
+  "downloadedAt": "2026-11-29T13:35:10+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/ref.mp4",
+    "sha256": "15f1e93f820519f01e322099cde04c77ef16089248d50bf48e50ff4f5e37e3a4",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "455473"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 56,
+        "seconds": 2.333
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_bowing_on_pedestal_ebcd0a44.mp4"
+  },
+  "verifiedAt": "2026-11-29T13:35:21+05:00",
+  "visualCheck": "Original visually inspected for integrity. Motion fidelity and collar size evaluated separately.",
+  "frameObservations": {
+    "first": "Matches upright silver figure and round base.",
+    "middle": "Deep crouch followed by rise; the steel silhouette and disc remain visible.",
+    "last": "Near target bowed pose in the contact sheet, with more open shield face and visible dark collar area.",
+    "audioPeakDbfs": -91.0
+  }
 }

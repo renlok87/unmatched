@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T13:34:21+05:00",
+  "updatedAt": "2026-11-29T08:41:25.124Z",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -2022,22 +2022,261 @@
         },
         "method": "Use exact neutral and f3 in separate frame-conditioned approach and return. Keep f2 shield lead from the rig."
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Beowulf-DeathSettle",
+      "projectTitle": "Unmatched — Beowulf DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
+        "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+        "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
+        "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+        "flowAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
+          "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+        "endSHA256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
+        "flowEndAssetName": "flow-deathsettle-terminal.png",
+        "terminalProof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
+        "terminalProofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
+        "terminalVisualObservation": {
+          "observed": "Existing shaded inner body surface inside the fur collar becomes visible behind the bowed helmet.",
+          "scope": "Local front-facing surface confirmed on 225 sampled dark rays. Recess visible in both revisions on both boards. Original geometry and studio lighting preserved.",
+          "flowReview": "Check the collar shape is stable. Preserve the existing recess without growing it, making new gaps or changing gray studio lighting."
+        },
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+          "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364"
+        },
+        "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "boardEvidence": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/beowulf-death-fit-board-check.json",
+          "sha256": "96fe779ed5657d27332918027f996cb1fac79495db5cf71469dd9fe8b49a0a9c"
+        },
+        "packagedBoards": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
+          "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.AM_Beowulf_DeathSettle",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-death-fit-proof/AM_Beowulf_DeathSettle_TabletopFitProbe.fbx",
+          "sha256": "f13e0860a515aca92b530e63e88b32ae2414b90a3c9f9db1144d7aa7a7d38e5d"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.uasset",
+          "sha256": "279f788c650830615125fc16b79ab2f6398e6c3c88aba0c9cd4e76b3d1803ece"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "Beowulf",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
+            "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
+            "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+          }
+        },
+        "sourceGameRigAndMesh": {
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset",
+            "sha256": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c"
+          },
+          "mesh": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
+            "sha256": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c"
+          },
+          "pedestal": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
+            "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+          }
+        },
+        "studioContinuityProof": {
+          "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
+          "sha256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
+          "rawSHA256": "4c18aee131df13bb1069ab7413c0a289b6beaa57178e88429e6fbe507a74eccd"
+        },
+        "originalGripEvidence": {
+          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/reports/grip-DeathSettle.json",
+          "sha256": "2e09412b6816307f2a75693576002a85f5fdbe610812ad549f62e27cc1ac9901"
+        },
+        "fps": 24,
+        "intervals": 21,
+        "keys": 22,
+        "lengthSeconds": 0.875,
+        "terminalFrame": 21,
+        "terminalSeconds": 0.875,
+        "rootMotionEnabled": false,
+        "boardCheckedFrames": [
+          0,
+          7,
+          13,
+          21
+        ],
+        "packagedRecheckFrames": [
+          0,
+          7,
+          21
+        ],
+        "boardCheckedMaps": [
+          "Marmoreal",
+          "Sarpedon"
+        ],
+        "pinnedSupportFrames": {
+          "L": 22,
+          "R": 22
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 0.002758,
+          "R": 0.002314
+        },
+        "supportMasksVertexCount": {
+          "L": 352,
+          "R": 364
+        },
+        "swordHand": "character right",
+        "shieldArm": "character left",
+        "terminalKneeAnglesDegrees": {
+          "L": 155.2,
+          "R": 154.1
+        },
+        "terminalBladeTipUnscaledUU": [
+          20.368603604967745,
+          3.5228253079807037,
+          26.106914374274826
+        ],
+        "terminalBladePitchDegrees": 0.8623301713921999,
+        "terminalBladeYawDegrees": 38.02287571102351,
+        "swordGripMaxAuthoredAngleDeg": 0,
+        "boardScale": 1.5999817848205566,
+        "baseBoardRadiusUU": 33.27962246746846,
+        "maxBoardRadiusUU": 33.398322000950316,
+        "boardRadiusLimitUU": 33.6,
+        "boardRadiusHeadroomUU": 0.20167799904968575,
+        "boardRadiusApexFrame": 6.625,
+        "boardRadiusAtTerminalUU": 33.27962246746846,
+        "boardRadiusSampleCount": 169,
+        "sourceOldMaxRadiusUU": 47.185060121055315,
+        "retainedSkinWarning": "Stock acceptance reported seven concealed stretched edges, 39 warning edges and zero visible torn edges.",
+        "terminalHoldScope": "Flow holds the exact f21 image. Existing game source still eases on final intervals.",
+        "rawValidationSourceSHA256": {
+          "studioNeutralRebuild": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5",
+          "fitProof": "1415b3cf12c9afa4f50a76acf970fe8a3ffad9699437441123f7ca00a814c939",
+          "contactEvidence": "40b0db8685b6bd242c7e23046fcec24975f290566e61c98629773747f21222a3",
+          "clipValidation": "0de094d2c9a9194388b608a5b68fca0fda0339486f4d789cee6745f331f6e108"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "settleStartsAt": 0.55,
+        "reachExactEndBy": 2.65,
+        "holdEndUntil": 4.0
+      },
+      "variants": [
+        {
+          "id": "Beowulf-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Сгибание обеих ног ведёт к наклону корпуса",
+          "motionPlanDirection": "Оседает с широко поставленными ногами, щит у бедра",
+          "prompt": "Four-second locked studio reference of the exact satin-silver Beowulf tabletop miniature, from the supplied Start to the exact supplied End. Preserve the face, helmet, beard, fur and cape, straight sword rigidly in the right hand, and original round shield on the left forearm. Keep the camera, gray studio, light and round pedestal fixed. Both boots stay on their original marks. Bend both knees above the pedestal and bow the upper body into the supplied End, with the sword close and nearly horizontal low across the front and the shield compact beside the left arm. Hold Start through 0.55 s. Make a single continuous weighted descent, reach the exact End by 2.65 s and hold it still through 4.00 s. No knee contact, step, jump, sword swing, drop, scrape, rebound, large turn, prop distortion, new object, effects, cuts or audio. Lead with a small lowering of hips through both legs, then let the chest and head bow in the same descent. Guide the sword and shield smoothly into their exact low End positions without a separate gesture.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/A/ref.mp4",
+            "sha256": "c38c0849420e494dffce04f19a0c7eac889b2fb8d905cdd1a7962f386952884c"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:33:53.851Z",
+          "mediaUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06/edit/f73f3cfb-1ee3-4d6e-9866-a1230bbf5999",
+          "downloadRequestedAt": "2026-11-29T08:34:50.801Z"
+        },
+        {
+          "id": "Beowulf-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Наклон груди начинает оседание, ноги принимают вес",
+          "motionPlanDirection": "Уходит к одному колену, клинок опускается в пределах основания",
+          "prompt": "Four-second locked studio reference of the exact satin-silver Beowulf tabletop miniature, from the supplied Start to the exact supplied End. Preserve the face, helmet, beard, fur and cape, straight sword rigidly in the right hand, and original round shield on the left forearm. Keep the camera, gray studio, light and round pedestal fixed. Both boots stay on their original marks. Bend both knees above the pedestal and bow the upper body into the supplied End, with the sword close and nearly horizontal low across the front and the shield compact beside the left arm. Hold Start through 0.55 s. Make a single continuous weighted descent, reach the exact End by 2.65 s and hold it still through 4.00 s. No knee contact, step, jump, sword swing, drop, scrape, rebound, large turn, prop distortion, new object, effects, cuts or audio. Lead with a weighted chest and head bow; both knees yield a fraction later as the weight settles. The left forearm lets the shield follow the body and the right hand brings the blade close into the exact low, almost horizontal End line.",
+          "resultReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/ref.mp4",
+            "sha256": "15f1e93f820519f01e322099cde04c77ef16089248d50bf48e50ff4f5e37e3a4"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:34:07.962Z",
+          "mediaUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06/edit/e0e99b78-e05c-40a7-a751-ff6803b0fde6",
+          "downloadRequestedAt": "2026-11-29T08:35:02.484Z"
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+        "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
+        "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
+        "proofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
+        "frame": 21,
+        "fps": 24,
+        "use": "Use unchanged exact installed game f21 as the common Flow End frame."
+      },
+      "endUpload": {
+        "status": "ready",
+        "filename": "flow-deathsettle-terminal.png",
+        "projectUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06"
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": "A",
+        "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
+        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Beowulf-DeathSettle-A",
+  "nextGenerationVariant": "DrWatson-Idle-A",
   "nextPair": {
-    "clip": "Beowulf-DeathSettle",
-    "projectUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06",
-    "status": "submitted",
+    "clip": "DrWatson-Idle",
+    "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.png",
-      "sha256": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
-      "profileCheck": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/side.png",
-      "profileCheckSHA256": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+      "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+      "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
+      "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
       "flowAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "gemini-landscape.png",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/gemini-landscape.json",
-        "sha256": "ad6b68de07fe76822729dc895a2c76369404b1e699b3ecbf6eb87495fb73f026"
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
+        "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -2047,21 +2286,10 @@
         1536,
         864
       ],
-      "endPath": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
-      "endSHA256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
-      "flowEndAssetName": "flow-deathsettle-terminal.png",
-      "terminalProof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
-      "terminalProofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
-      "terminalVisualObservation": {
-        "observed": "Existing shaded inner body surface inside the fur collar becomes visible behind the bowed helmet.",
-        "scope": "Local front-facing surface confirmed on 225 sampled dark rays. Recess visible in both revisions on both boards. Original geometry and studio lighting preserved.",
-        "flowReview": "Check the collar shape is stable. Preserve the existing recess without growing it, making new gaps or changing gray studio lighting."
-      },
       "endFrame": {
-        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
-        "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364"
-      },
-      "flowAssetProject": "https://flow.google.com/project/e7e76534-038b-4201-8c50-c4140b9e470a"
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+      }
     },
     "settings": {
       "mode": "Video",
@@ -2075,164 +2303,186 @@
     },
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-      "boardEvidence": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/beowulf-death-fit-board-check.json",
-        "sha256": "96fe779ed5657d27332918027f996cb1fac79495db5cf71469dd9fe8b49a0a9c"
+      "roster": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+        "sha256": "a06585bde6091b3b85481b96516ee30cb27bece81e7f87c7a5332aa7a66eba87"
       },
-      "packagedBoards": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/win64-fit-recheck/readback.json",
-        "sha256": "8bf939195c157fa513f6a0a4ecc2791ea8b0f8b2d4403576598ed1a94c3863d8"
+      "registry": {
+        "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+        "sha256": "f70e8985544b9a3ed595352c20895cad9f2d43026c66e00a21530131c78eedee"
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.AM_Beowulf_DeathSettle",
+      "sourceGate": "source_identified",
+      "artHubAssetId": "ASSET-DR-WATSON-001",
+      "role": "Sherlock Holmes sidekick",
+      "rosterReadback": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/current-readback.json",
+        "sha256": "190ad8af8cc7ffb45b5ebe2f2f49a2dd7d325dd0f311ad25370ede225048f837"
+      },
+      "boardCoverage": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/runtime-links/coverage/readback.json",
+        "sha256": "fa6896c2f47d5f5a478dd9e371d07d0605d8610dbe31915f4a1939bb4249a4a1"
+      },
+      "officialPackagedRegistry": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/win64-current/readback.json",
+        "sha256": "df94e7045a6a5dc8e0e1787644d136a1c6e2e523792e60b4ac3a8391260a0c92"
+      },
+      "boards": {
+        "Marmoreal": {
+          "scaleCapture": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/capture.json",
+            "sha256": "ea17749a950165f87c2127f5b8105432714e79be6319b98383f8b526f5b209e6"
+          },
+          "K2": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-DrWatson.png",
+            "sha256": "fa283ac82bb6188280990af2e11321caeb4731f5684ebc9a222de3a72bb8c44c"
+          },
+          "trace": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/trace.txt",
+            "sha256": "5e6f0d643ba910df5a57e0e6283a264f117dea3ae8819670eb95240b6a2f47f4"
+          },
+          "runtimeCell": "M13",
+          "runtimeTeam": "P1",
+          "clipsLoaded": "4/4"
+        },
+        "Sarpedon": {
+          "scaleCapture": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/capture.json",
+            "sha256": "09b3460f8e059b7bf276a0b50b5525dc170cf1757090d419d6b3bc0fd1e2e264"
+          },
+          "K2": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/K2-DrWatson.png",
+            "sha256": "ce69ee4706f587c287e36ec13327ff2768f09a2884271dd6c491868040a5bbf4"
+          },
+          "trace": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/trace.txt",
+            "sha256": "d0c97914eb0fa000d3330222923b858446eb90adbab9f79bf963a4931a79e451"
+          },
+          "runtimeCell": "S13",
+          "runtimeTeam": "P2",
+          "clipsLoaded": "4/4"
+        }
+      },
+      "boardEvidenceScope": "Both boards show the canonical tabletop mesh/base and 4/4 clips loaded, with P1 and P2 represented. These captures do not provide a per-Idle sampled pose sweep.",
+      "runtimeAsset": "/Game/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.AM_DrWatson_Idle",
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261128-tabletop-death-fit-proof/AM_Beowulf_DeathSettle_TabletopFitProbe.fbx",
-        "sha256": "f13e0860a515aca92b530e63e88b32ae2414b90a3c9f9db1144d7aa7a7d38e5d"
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/export/AM_DrWatson_Idle.fbx",
+        "sha256": "48fd85e9cdc096f8e4c02dbbd6977cfc9cbbf4c33dec26f8719ee5ecb79fa5b7"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/H2Anim/AM_Beowulf_DeathSettle.uasset",
-        "sha256": "279f788c650830615125fc16b79ab2f6398e6c3c88aba0c9cd4e76b3d1803ece"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.uasset",
+        "sha256": "9a53f94683f8e6ead395892831b6a45777df51c4c7aad0d0d86be9065bb99608"
       },
       "sourceGeometry": {
         "root": "main",
         "kind": "lookdev_rig_source",
-        "sourceKey": "Beowulf",
+        "sourceKey": "DrWatson",
         "body": {
-          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SK_Beowulf_H2LD.fbx",
-          "sha256": "0a63bfc05cbe96280a3d450c0d8b387cd449b81d3c28a3fba8651c6ce982068a"
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SK_DrWatson_H2LD.fbx",
+          "sha256": "7a78a7b9b63d78671544ae6f7016756daf5d72689acad32d731d126207714e9c"
         },
         "base": {
-          "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2-lookdev-t5/export/SM_Beowulf_H2LD_Base.fbx",
-          "sha256": "e57edc1fea17c63eb6f60779dbfa719ae48296c87255dc98adb0082eb8d98ea8"
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SM_DrWatson_H2LD_Base.fbx",
+          "sha256": "c1a346272144010562cb386612f3149fa832e94b4dd5f75c5cc0bf2814d53d48"
         }
       },
       "sourceGameRigAndMesh": {
         "skeleton": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/Rig/SK_Beowulf_Skeleton.uasset",
-          "sha256": "8b4fab08064a3e209f385ff5e8f1f7377f4321d21033e80986d08e76d59cfd6c"
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.uasset",
+          "sha256": "7534d7f83649fe30f2e24779fcd4be34b5205393621677f38bca92c5aad9a4d9"
         },
         "mesh": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SK_Beowulf_TabletopMetal.uasset",
-          "sha256": "0ab9b604676288443e8ca04399ce73b6454771a84a654aa63452ea390508361c"
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal.uasset",
+          "sha256": "2a96b5d02bbb80effb05d2acdbc4dba6614c5ffafd099252b87bcefbc8b82f92"
         },
         "pedestal": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Beowulf/TabletopMetal/Meshes/SM_Beowulf_TabletopMetal_Base.uasset",
-          "sha256": "51833e92068ddd312e4d532de82fa614843d831739a8dc74b7d486a016ce7cf2"
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base.uasset",
+          "sha256": "b1aa0f506abe0adbcbb5f1c272fc17e73cd36dae9655e0000346d2ecd87e0461"
         }
       },
-      "studioContinuityProof": {
-        "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-idle-peak.json",
-        "sha256": "4470948441fbdf3d1a363317f4f2baa27705c880ebde9dc6f2802703dbacbe00",
-        "rawSHA256": "4c18aee131df13bb1069ab7413c0a289b6beaa57178e88429e6fbe507a74eccd"
+      "scaleEnvelopeEvidence": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
       },
-      "originalGripEvidence": {
-        "path": "art/pipeline-candidates/ASSET-BEOWULF-001/20261014-h2anim/reports/grip-DeathSettle.json",
-        "sha256": "2e09412b6816307f2a75693576002a85f5fdbe610812ad549f62e27cc1ac9901"
+      "contactEvidence": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/contact-Idle.json",
+        "sha256": "36e003d049264f58677ca782ac0ea0518151d173c1033d91b868f297aa27d79c"
+      },
+      "gripEvidence": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/grip-Idle.json",
+        "sha256": "8317c9441c0c2afe097ffc4c207c31d5ef195961e5a393ff03735e42dd44c9d8"
+      },
+      "uePoseTiming": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/ue-measure-clips.json",
+        "sha256": "82761e19ac30a46dbb7f5f3dbc1c09f72f73da32750624762380685bed0cb657"
       },
       "fps": 24,
-      "intervals": 21,
-      "keys": 22,
-      "lengthSeconds": 0.875,
-      "terminalFrame": 21,
-      "terminalSeconds": 0.875,
+      "intervals": 56,
+      "keys": 57,
+      "lengthSeconds": 2.3333333333333335,
+      "loop": true,
+      "neutralReturnFrame": 56,
       "rootMotionEnabled": false,
-      "boardCheckedFrames": [
-        0,
-        7,
-        13,
-        21
-      ],
-      "packagedRecheckFrames": [
-        0,
-        7,
-        21
-      ],
-      "boardCheckedMaps": [
-        "Marmoreal",
-        "Sarpedon"
-      ],
+      "foregroundAccentFrame": 26,
+      "foregroundAccentSeconds": 1.0833333333333333,
+      "weaponBonePeakDisplacementUU": 0.7039,
+      "weaponRelativeRightHandMaxDeg": 0.0,
+      "supportMasksVertexCount": {
+        "L": 778,
+        "R": 623
+      },
       "pinnedSupportFrames": {
-        "L": 22,
-        "R": 22
+        "L": 57,
+        "R": 57
       },
       "supportDriftMaxOfFigureHeight": {
-        "L": 0.002758,
-        "R": 0.002314
+        "L": 2e-06,
+        "R": 2e-06
       },
-      "supportMasksVertexCount": {
-        "L": 352,
-        "R": 364
-      },
-      "swordHand": "character right",
-      "shieldArm": "character left",
-      "terminalKneeAnglesDegrees": {
-        "L": 155.2,
-        "R": 154.1
-      },
-      "terminalBladeTipUnscaledUU": [
-        20.368603604967745,
-        3.5228253079807037,
-        26.106914374274826
-      ],
-      "terminalBladePitchDegrees": 0.8623301713921999,
-      "terminalBladeYawDegrees": 38.02287571102351,
-      "swordGripMaxAuthoredAngleDeg": 0,
-      "boardScale": 1.5999817848205566,
-      "baseBoardRadiusUU": 33.27962246746846,
-      "maxBoardRadiusUU": 33.398322000950316,
+      "neutralSeamShiftOfFigureHeight": 0.0,
+      "neutralSeamVelocityOfFigureHeight": 5.4e-05,
+      "boardScale": 1.599977731704712,
+      "bodyAndPropsBoardRadiusUU": 22.00236217166282,
+      "baseBoardRadiusUU": 25.95804020841433,
+      "maxBoardRadiusUU": 25.95804020841433,
       "boardRadiusLimitUU": 33.6,
-      "boardRadiusHeadroomUU": 0.20167799904968575,
-      "boardRadiusApexFrame": 6.625,
-      "boardRadiusAtTerminalUU": 33.27962246746846,
-      "boardRadiusSampleCount": 169,
-      "sourceOldMaxRadiusUU": 47.185060121055315,
-      "retainedSkinWarning": "Stock acceptance reported seven concealed stretched edges, 39 warning edges and zero visible torn edges.",
-      "terminalHoldScope": "Flow holds the exact f21 image. Existing game source still eases on final intervals.",
-      "rawValidationSourceSHA256": {
-        "studioNeutralRebuild": "e889100478b4f84d2c8d20e56f017665fce77ba7ff7f888dfab3dfcbe4b00aa5",
-        "fitProof": "1415b3cf12c9afa4f50a76acf970fe8a3ffad9699437441123f7ca00a814c939",
-        "contactEvidence": "40b0db8685b6bd242c7e23046fcec24975f290566e61c98629773747f21222a3",
-        "clipValidation": "0de094d2c9a9194388b608a5b68fca0fda0339486f4d789cee6745f331f6e108"
+      "archivedEnvelopeSamples": 113,
+      "propAttachments": {
+        "revolver": "right hand, rigid",
+        "medicalBag": "left hand, rigid"
       }
     },
     "referenceTimingSeconds": {
       "holdStartUntil": 0.55,
-      "settleStartsAt": 0.55,
-      "reachExactEndBy": 2.65,
+      "oneAccentAround": 1.35,
+      "exactEndFrom": 2.75,
       "holdEndUntil": 4.0
-    },
-    "terminalControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
-      "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
-      "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
-      "proofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
-      "frame": 21,
-      "fps": 24,
-      "use": "Use unchanged exact installed game f21 as the common Flow End frame."
-    },
-    "endUpload": {
-      "status": "ready",
-      "filename": "flow-deathsettle-terminal.png",
-      "projectUrl": "https://flow.google.com/project/f5bf8d18-8b2c-44f6-8437-9ec245912c06"
     },
     "variants": [
       {
-        "id": "Beowulf-DeathSettle-A",
-        "status": "submitted",
-        "motion": "Сгибание обеих ног ведёт к наклону корпуса",
-        "prompt": "Four-second locked studio reference of the exact satin-silver Beowulf tabletop miniature, from the supplied Start to the exact supplied End. Preserve the face, helmet, beard, fur and cape, straight sword rigidly in the right hand, and original round shield on the left forearm. Keep the camera, gray studio, light and round pedestal fixed. Both boots stay on their original marks. Bend both knees above the pedestal and bow the upper body into the supplied End, with the sword close and nearly horizontal low across the front and the shield compact beside the left arm. Hold Start through 0.55 s. Make a single continuous weighted descent, reach the exact End by 2.65 s and hold it still through 4.00 s. No knee contact, step, jump, sword swing, drop, scrape, rebound, large turn, prop distortion, new object, effects, cuts or audio. Lead with a small lowering of hips through both legs, then let the chest and head bow in the same descent. Guide the sword and shield smoothly into their exact low End positions without a separate gesture.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/A/run.json",
-        "submissionConfirmedAt": "2026-11-29T08:33:53.851Z"
+        "id": "DrWatson-Idle-A",
+        "status": "prepared",
+        "motion": "Перехватывает вес сумки движением плеча и оглядывается",
+        "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Let the left shoulder make one tiny adjustment under the medical bag while the head gives a slight attentive glance. The bag follows the left hand as one rigid shape and stays beside the coat. Ease both back.",
+        "planReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/run.json"
       },
       {
-        "id": "Beowulf-DeathSettle-B",
-        "status": "submitted",
-        "motion": "Наклон груди начинает оседание, ноги принимают вес",
-        "prompt": "Four-second locked studio reference of the exact satin-silver Beowulf tabletop miniature, from the supplied Start to the exact supplied End. Preserve the face, helmet, beard, fur and cape, straight sword rigidly in the right hand, and original round shield on the left forearm. Keep the camera, gray studio, light and round pedestal fixed. Both boots stay on their original marks. Bend both knees above the pedestal and bow the upper body into the supplied End, with the sword close and nearly horizontal low across the front and the shield compact beside the left arm. Hold Start through 0.55 s. Make a single continuous weighted descent, reach the exact End by 2.65 s and hold it still through 4.00 s. No knee contact, step, jump, sword swing, drop, scrape, rebound, large turn, prop distortion, new object, effects, cuts or audio. Lead with a weighted chest and head bow; both knees yield a fraction later as the weight settles. The left forearm lets the shield follow the body and the right hand brings the blade close into the exact low, almost horizontal End line.",
-        "planReceipt": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/run.json",
-        "submissionConfirmedAt": "2026-11-29T08:34:07.962Z"
+        "id": "DrWatson-Idle-B",
+        "status": "prepared",
+        "motion": "Слегка поднимает правое предплечье и снова расслабляет",
+        "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Make one tiny lift at the right elbow while the fist and its revolver remain together near the same held direction. Let the chest follow a fraction, then relax the elbow once. The bag stays beside the coat.",
+        "planReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/run.json"
       }
-    ]
+    ],
+    "peakControl": {
+      "status": "control_prepared",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.png",
+      "sha256": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
+      "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.json",
+      "proofSHA256": "f89244ae6a55dacb15f4a68caa0fe9c831e0b746af2f39a30bf384954753659a",
+      "frame": 26,
+      "fps": 24,
+      "use": "Exact installed Idle f26 as supplemental amplitude check. Approved static neutral at Start/End differs slightly from animated f0."
+    }
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -2259,5 +2509,15 @@
       },
       "wholeClipCaveat": "The source has up to 0.015564 UU of intermediate sole drift and slight motion from f20 to f21. Use the exact f21 endpoint and hold it in the generated reference."
     }
-  }
+  },
+  "retakePilots": [
+    {
+      "clip": "Achilles-LungeAttack",
+      "pilotId": "Achilles-LungeAttack-Frames-2Segment-R2",
+      "status": "retake",
+      "receipt": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/retake-f7-segments/flow-run.json",
+      "projectUrl": "https://flow.google.com/project/b3b0f236-d96f-4843-9dbd-1943277b36ee",
+      "review": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/LungeAttack/retake-f7-segments/review.json"
+    }
+  ]
 }

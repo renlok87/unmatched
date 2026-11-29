@@ -1,0 +1,156 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Beowulf-DeathSettle",
+  "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
+  "reviewProtocol": "Two independent blind full-clip reviews with exact installed f21 End. X/Y identities revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "A",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.png",
+    "sha256": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364",
+    "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-deathsettle-terminal.json",
+    "proofSHA256": "41a28b0750566fe494e4161f35b732a0c9e4c5f3fd0b9734c424d73fb4a1a366",
+    "frame": 21,
+    "fps": 24,
+    "use": "Use unchanged exact installed game f21 as the common Flow End frame."
+  },
+  "sharedObservation": "Оба ролика к 2,65 с показывают слишком глубокий присед и меч над бёдрами. Фигурка затем выпрямляется, ближе всего к f21 на f88 (3,67 с), после чего снова меняются шлем, щит или стопы. Обод и камера визуально стабильны. Тёмный участок воротника уже есть в игровом f21. Отдельной новой прорехи рецензенты не обнаружили.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Начало f25–26, глубокий присед с диагональным мечом на f63–64. Подъём f75–88. После f88 щит уходит наружу, ближний носок смещается и поворачивается.",
+        "Y": "Начало f15–17, глубокий присед на f63–64. Поднимается f75–88, ближайшая поза f88. До f93 продолжаются движения шлема и щита, дрейф носка меньше."
+      },
+      "supportingMetric": {
+        "description": "Masked upper figure grayscale mean absolute difference to End on 0–255 scale.",
+        "X": {
+          "f63": 34.74,
+          "f88": 5.28,
+          "f93": 24.3
+        },
+        "Y": {
+          "f63": 35.18,
+          "f88": 4.77,
+          "f93": 12.64
+        }
+      },
+      "cue": {
+        "alias": "Y",
+        "variant": "A",
+        "frames": [
+          29,
+          33
+        ],
+        "seconds": [
+          1.208,
+          1.375
+        ],
+        "motion": "Небольшое опускание груди и плеч, за которым следует голова, до чрезмерного приседа."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Начало f25–27. На f64 верх силуэта ниже точного End на 59 px, клинок диагонален. Форма обуви меняется на f90–93 при стабильном диске.",
+        "Y": "Начало f16–18. На f64 верх силуэта ниже End на 52 px; меч выше цели. f88 ближе всего, затем голова поднимается, тёмный участок немного шире в проекции f89–90."
+      },
+      "collarMetric": {
+        "description": "Connected dark component area within a common ROI, grayscale threshold 60. Projected differences do not by themselves establish a shape break.",
+        "exactF21Pixels": 589,
+        "xAtF88Pixels": 595,
+        "yAtF88Pixels": 610,
+        "yAtF89To90Pixels": [
+          635,
+          639
+        ]
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          27,
+          35
+        ],
+        "seconds": [
+          1.125,
+          1.458
+        ],
+        "motion": "Направление первого склонения головы и плеч; обе опоры и диск совпадают в проекции на f30 и f35."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "variant": "A",
+        "frames": [
+          29,
+          33
+        ],
+        "seconds": [
+          1.208,
+          1.375
+        ],
+        "motion": "Небольшое опускание груди и плеч, за которым следует голова, до чрезмерного приседа."
+      },
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          27,
+          35
+        ],
+        "seconds": [
+          1.125,
+          1.458
+        ],
+        "motion": "Направление первого склонения головы и плеч; обе опоры и диск совпадают в проекции на f30 и f35."
+      }
+    ],
+    "rigNotes": "Рецензенты отметили одинаковый общий наклон корпуса в разных клипах. Точную синхронизацию, глубину, хват, опоры и финальное удержание брать из игрового f21."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/B/ref.mp4",
+      "sha256": "15f1e93f820519f01e322099cde04c77ef16089248d50bf48e50ff4f5e37e3a4"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/A/ref.mp4",
+      "sha256": "c38c0849420e494dffce04f19a0c7eac889b2fb8d905cdd1a7962f386952884c"
+    }
+  },
+  "packet": {
+    "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
+    "clipId": "Beowulf-DeathSettle",
+    "variantMapSha256": "e778b1deef85f28d866e35859eb851065d7a13d145d05b352f5b513df9c7a160",
+    "payloadSha256": {
+      "X.mp4": "42d1e6e74864cc09b8fedbdac4eddc26b634350b7bec6a30b5470a9f61d16225",
+      "Y.mp4": "4b36585f4381f171df347c1fc520875791c268cc7b608c1b0975c82cb378dd82",
+      "figure.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+      "profile.png": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+      "X-frames.jpg": "823ac04787bb257b17ecc9cc40f20cc6daff8481c42ddcdac0053735b2ec15e4",
+      "Y-frames.jpg": "8de61d9edc94882be68e48570bc909a05614959a6fd5e07ed014a59fbf9dcf7e",
+      "brief.md": "6dd6817f2562118332c6256a21c41722b2a7fb14724b82b1b790396014d91b88",
+      "end.png": "7cea78667973bacb18b43507661d300f9089c60bc1c5cc5ae215b6618de63364"
+    }
+  }
+}
