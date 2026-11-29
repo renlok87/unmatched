@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T09:41:42+00:00",
+  "updatedAt": "2026-11-29T09:44:20+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -7235,9 +7235,549 @@
         "packetId": "7f3f214e34cae743675187895e37bf0cf3a635aa026eb09675663aa348c1fa8e",
         "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "input": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+        "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+        "endPath": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
+        "endSHA256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "flow-deathsettle-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png",
+        "profileCheckSHA256": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.json",
+          "sha256": "f42d9dba57fb57c960627197217707f9e282392f5da14410597f01bfb824a474"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "startFrame": {
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+          "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+        },
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
+          "file": "flow-deathsettle-f21.png",
+          "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c"
+        },
+        "terminalProof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+        "terminalProofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+        "flowAssetProject": "https://flow.google.com/project/615007cc-1ac2-4551-b801-70fd36b8f96f"
+      },
+      "clip": "ThePorter-DeathSettle",
+      "projectTitle": "Unmatched — The Porter DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/5b4a225d-ec42-4b04-aff2-8ba6f1e13fc1",
+      "status": "verified",
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.5,
+        "exactEndFrom": 2.58,
+        "holdEndUntil": 4.0
+      },
+      "runtimeBaseline": {
+        "sourceGate": "source_identified",
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        },
+        "sourcePlan": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+          "sha256": "0ec4b178f6609960fefe02133b8228865cdb3922ed4b7df27ce5bb328c43498a"
+        },
+        "timingAndEnvelope": {
+          "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.AM_ThePorter_DeathSettle",
+          "fps": 24,
+          "intervals": 21,
+          "keys": 22,
+          "seconds": 0.875,
+          "controlFrame": 21,
+          "controlSeconds": 0.875,
+          "quarterSamples": 85,
+          "fbxFrames": [
+            1,
+            22
+          ],
+          "boneHierarchy": {
+            "root": null,
+            "chest": "root",
+            "head": "chest",
+            "forearm_r": "chest",
+            "forearm_l": "chest"
+          },
+          "vertices": 22580,
+          "triangles": 44999,
+          "supportVertexCount": 304,
+          "bindVsStockMaxUU": 1.3000281606387829e-05,
+          "f0VsStockMaxUU": 1.3000281606387829e-05,
+          "maxAnimationBindMatrixDelta": 0.0,
+          "lastVsFirstUU": 6.376322168123822,
+          "maxMovementFrame": 18.0,
+          "maxMovementUU": 6.376322168123822,
+          "maxSupportDriftUU": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRootMatrixDrift": 0.0,
+          "minDeckHeightUU": 4.999999450416763,
+          "pedestalDeckHeightUU": 4.999999888241291,
+          "maxEdgeStretchP99": 1.316415464059888,
+          "boardScale": 1.5999777777777777,
+          "maxMeshBoardRadiusUU": 29.416248430858694,
+          "pedestalBoardRadiusUU": 25.958040682094936,
+          "maxBoardRadiusUU": 29.416248430858694,
+          "boardRadiusLimitUU": 33.6,
+          "selectedFrames": {
+            "0": {
+              "frame": 0.0,
+              "meshBoardRadiusUU": 27.891159898043128,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            },
+            "3": {
+              "frame": 3.0,
+              "meshBoardRadiusUU": 27.473484072456227,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 1.6360149424623693,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0709789310680482
+            },
+            "13": {
+              "frame": 13.0,
+              "meshBoardRadiusUU": 28.921296081113084,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 4.297863853588104,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.2136338160082125
+            },
+            "18": {
+              "frame": 18.0,
+              "meshBoardRadiusUU": 29.416248430858694,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 6.376322168123822,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.316415464059888
+            },
+            "21": {
+              "frame": 21.0,
+              "meshBoardRadiusUU": 29.416248430858694,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 6.376322168123822,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.316415464059888
+            }
+          },
+          "terminalHold": {
+            "startFrame": 18,
+            "throughFrame": 21,
+            "quarterSamples": 13,
+            "maxDriftUU": 0.0
+          }
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "ThePorter",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+            "sha256": "bb26d01bbb1b81d29d3ad9ad7c3dcd4ae0c6ccf27ccf0746664192fb16768f38"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SM_ThePorter_TabletopMetal_Base.fbx",
+            "sha256": "a2320fb70c8463cbd7d265af698c24a47fd4f73c56a067c8b2d6beaa0608f919"
+          }
+        },
+        "activeMeshSource": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+          "filename": "SK_ThePorter_TabletopMetal.fbx",
+          "sha256": "cb7c24d100ca44fc7ed76bbb354a6abd2b0e5492f9845bacb44ab8925e31394b"
+        },
+        "sourceAnimationFBX": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_DeathSettle.fbx",
+          "filename": "AM_ThePorter_DeathSettle.fbx",
+          "sha256": "02b556f648912f66f3f1c34b64cf0765d958972a371d518604e51908a806679d",
+          "path": "art/pipeline-candidates/ASSET-THE-PORTER-001/20261129-combat-motion-source/AM_ThePorter_DeathSettle.fbx"
+        },
+        "installedAnimationPackage": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
+          "sha256": "faa37dd8b4e76bc7fb8095af8c90fe623fa8fedfcb1253b12a12ff2453285862"
+        },
+        "mirrorUasset": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
+          "filename": "AM_ThePorter_DeathSettle.uasset",
+          "sha256": "faa37dd8b4e76bc7fb8095af8c90fe623fa8fedfcb1253b12a12ff2453285862"
+        },
+        "installedMesh": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
+          "sha256": "6a09b05b149b48408838e57a29e74ba22c00962e1c7abb58d76d06ed6871c493"
+        },
+        "installedSkeleton": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.uasset",
+          "sha256": "d4e172eb6f6f5435a677cd25fe7d3289a298478bac60c36811ab6b628b79b4e6"
+        },
+        "installedPedestal": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
+          "sha256": "cc0617dd0759c06bd9c87975e8e1fedfc6a726e9295fce9639465ca2958c6567"
+        },
+        "authoredKeys": {
+          "angleChannels": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+          "frames": {
+            "0": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              -3.0,
+              -1.5,
+              -1.0,
+              -2.0,
+              3.0,
+              -4.0,
+              2.5
+            ],
+            "13": [
+              6.8,
+              -4.08,
+              2.72,
+              8.16,
+              2.04,
+              -6.8,
+              -3.4
+            ],
+            "18": [
+              10,
+              -6,
+              4,
+              12,
+              3,
+              -10,
+              -5
+            ],
+            "21": [
+              10,
+              -6,
+              4,
+              12,
+              3,
+              -10,
+              -5
+            ]
+          }
+        },
+        "authorRecipe": {
+          "path": "tools/art/tabletop_metal/author_roster_casts.py",
+          "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+        },
+        "cookedProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "cookedAsset": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
+          "bytes": 1394,
+          "hash": "0xfe39dd7cd52d31d4e023aaef15ca526d7fcdafcf"
+        },
+        "importReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "bothBoardsReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "boardFrames": {
+          "Marmoreal": {
+            "frame": 18,
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+            "pose": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-ThePorter clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "shot": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+            },
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            }
+          },
+          "Sarpedon": {
+            "frame": 18,
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+            "pose": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-ThePorter clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "shot": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+            },
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            }
+          }
+        },
+        "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
+        "frameScope": "Both packaged boards captured f18. The entire f18–f21 geometry hold matches f21, used as the End for both concepts."
+      },
+      "variants": [
+        {
+          "id": "ThePorter-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "originatingDirection": "Проседает под весом груза в выключенную стойку",
+          "motion": "Chest and head lead the gentle settle into the supplied compact bowed end.",
+          "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.50 seconds. Use a single compact upper-body settle and reach the exact supplied End by 2.58 seconds. Hold the same End through 4.00 seconds with no rebound or extra dip. Start with a controlled yielding of the upper torso under the load and let the head incline into the End. The strapped basket follows the chest and the right forearm follows toward the common low End angle.",
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/run.json",
+            "sha256": "167686d4258e4fa3b34d6e377a6544c5f751fa070396a7b9a10e51cdfee81be3"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/ref.mp4",
+            "sha256": "d3b24894ca762548d006a20c34183068e6596c8fa18af7f4d743e18f2ea947f5"
+          },
+          "submissionConfirmedAt": "2026-11-29T09:41:25.017Z",
+          "downloadedFileSuffix": "46633e2a",
+          "mediaUrl": "https://flow.google.com/project/5b4a225d-ec42-4b04-aff2-8ba6f1e13fc1/edit/b7608d77-1069-41f3-a131-8df841974860",
+          "downloadRequestedAt": "2026-11-29T09:42:45.451Z",
+          "downloadedAt": "2026-11-29T09:42:45.582700+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/ref.mp4",
+            "sha256": "d3b24894ca762548d006a20c34183068e6596c8fa18af7f4d743e18f2ea947f5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "356292"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_upper_body_motion_46633e2a.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -66.4,
+              "max_volume": -53.8
+            }
+          },
+          "verifiedAt": "2026-11-29T09:42:54.692Z",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "a9670f19291d979c5582bead928c2a1653dbbf585c045644efc6479f537a6eca",
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "ThePorter-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "originatingDirection": "Садится глубже на согнутую ногу, дубина опускается рядом",
+          "motion": "Right forearm leads the lowering before a gentle head-and-chest follow into the same End.",
+          "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.50 seconds. Use a single compact upper-body settle and reach the exact supplied End by 2.58 seconds. Hold the same End through 4.00 seconds with no rebound or extra dip. Begin with a short controlled lowering of the club's angle close to the right side. Let the torso and head follow as part of that same action. Keep the load firmly against his back. Reach the exact posture and keep both arms, basket and club motionless.",
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/run.json",
+            "sha256": "d0a9a9acd7a5ee7b71e780b7bdae489cebb2898fbf3cef71eb5bb9c2dfa53f87"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/ref.mp4",
+            "sha256": "6c41481bdb3b44350a1c3ddd1071db51817a294f1c47ac443e237c6f26b1485f"
+          },
+          "submissionConfirmedAt": "2026-11-29T09:41:30.256Z",
+          "downloadedFileSuffix": "2576f75c",
+          "mediaUrl": "https://flow.google.com/project/5b4a225d-ec42-4b04-aff2-8ba6f1e13fc1/edit/bf0d9b73-776d-4eeb-8071-4afdd3668809",
+          "downloadRequestedAt": "2026-11-29T09:42:36.288Z",
+          "downloadedAt": "2026-11-29T09:42:36.429191+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/ref.mp4",
+            "sha256": "6c41481bdb3b44350a1c3ddd1071db51817a294f1c47ac443e237c6f26b1485f",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "366932"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Silver_figurine_lowering_club_2576f75c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -64.2,
+              "max_volume": -41.5
+            }
+          },
+          "verifiedAt": "2026-11-29T09:42:54.692Z",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "a9670f19291d979c5582bead928c2a1653dbbf585c045644efc6479f537a6eca",
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
+        "file": "flow-deathsettle-f21.png",
+        "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+        "frame": 21,
+        "fps": 24,
+        "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+        "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+        "use": "Use the verified f21 as common Flow End."
+      },
+      "terminalUploadRequestedAt": "2026-11-29T09:41:03.130Z",
+      "browserState": {
+        "startFrameSelected": true,
+        "terminalFrameSelected": true,
+        "submittedVariants": [
+          "A",
+          "B"
+        ]
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "a9670f19291d979c5582bead928c2a1653dbbf585c045644efc6479f537a6eca",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "ThePorter-DeathSettle-A",
+  "nextGenerationVariant": "SherlockHolmes-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -7253,18 +7793,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
+    "clip": "SherlockHolmes-Idle",
+    "projectTitle": "Unmatched — Sherlock Holmes Idle A-B",
+    "projectUrl": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760",
+    "status": "rendering",
     "input": {
-      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
-      "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
-      "endPath": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
-      "endSHA256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+      "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+      "endPath": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+      "endSHA256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "flow-deathsettle-f21.png",
-      "profileCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png",
-      "profileCheckSHA256": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
+      "profileCheckSHA256": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.json",
-        "sha256": "f42d9dba57fb57c960627197217707f9e282392f5da14410597f01bfb824a474"
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.json",
+        "sha256": "b3684b46a243b79920a06530328f7d3bba46d471270ce4ec1c859d44bc6199ca"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -7274,27 +7818,7 @@
         1536,
         864
       ],
-      "startFrame": {
-        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
-        "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
-      },
-      "endFrame": {
-        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
-        "file": "flow-deathsettle-f21.png",
-        "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c"
-      },
-      "terminalProof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
-      "terminalProofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
-      "flowAssetProject": "https://flow.google.com/project/615007cc-1ac2-4551-b801-70fd36b8f96f"
-    },
-    "clip": "ThePorter-DeathSettle",
-    "projectTitle": "Unmatched — The Porter DeathSettle A-B",
-    "projectUrl": "https://flow.google.com/project/5b4a225d-ec42-4b04-aff2-8ba6f1e13fc1",
-    "status": "rendering",
-    "referenceTimingSeconds": {
-      "holdStartUntil": 0.5,
-      "exactEndFrom": 2.58,
-      "holdEndUntil": 4.0
+      "flowAssetProject": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760"
     },
     "runtimeBaseline": {
       "sourceGate": "source_identified",
@@ -7306,157 +7830,73 @@
         "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
         "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
       },
-      "sourcePlan": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "0ec4b178f6609960fefe02133b8228865cdb3922ed4b7df27ce5bb328c43498a"
+      "runtimeRigBones": {
+        "root": null,
+        "chest": "root",
+        "head": "chest",
+        "forearm_r": "chest",
+        "forearm_l": "chest"
       },
-      "timingAndEnvelope": {
-        "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.AM_ThePorter_DeathSettle",
+      "runtimeAsset": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.AM_SherlockHolmes_Idle",
+      "runtimeFPS": 24,
+      "runtimeIntervals": 56,
+      "runtimeKeys": 57,
+      "lengthSeconds": 2.3333333333333335,
+      "loop": true,
+      "legacyPlanTiming": {
         "fps": 24,
-        "intervals": 21,
-        "keys": 22,
-        "seconds": 0.875,
-        "controlFrame": 21,
-        "controlSeconds": 0.875,
-        "quarterSamples": 85,
-        "fbxFrames": [
-          1,
-          22
-        ],
-        "boneHierarchy": {
-          "root": null,
-          "chest": "root",
-          "head": "chest",
-          "forearm_r": "chest",
-          "forearm_l": "chest"
-        },
-        "vertices": 22580,
-        "triangles": 44999,
-        "supportVertexCount": 304,
-        "bindVsStockMaxUU": 1.3000281606387829e-05,
-        "f0VsStockMaxUU": 1.3000281606387829e-05,
-        "maxAnimationBindMatrixDelta": 0.0,
-        "lastVsFirstUU": 6.376322168123822,
-        "maxMovementFrame": 18.0,
-        "maxMovementUU": 6.376322168123822,
-        "maxSupportDriftUU": 0.0,
-        "maxPedestalDriftUU": 0.0,
-        "maxRootMatrixDrift": 0.0,
-        "minDeckHeightUU": 4.999999450416763,
-        "pedestalDeckHeightUU": 4.999999888241291,
-        "maxEdgeStretchP99": 1.316415464059888,
-        "boardScale": 1.5999777777777777,
-        "maxMeshBoardRadiusUU": 29.416248430858694,
-        "pedestalBoardRadiusUU": 25.958040682094936,
-        "maxBoardRadiusUU": 29.416248430858694,
-        "boardRadiusLimitUU": 33.6,
-        "selectedFrames": {
-          "0": {
-            "frame": 0.0,
-            "meshBoardRadiusUU": 27.891159898043128,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 0.0,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0
-          },
-          "3": {
-            "frame": 3.0,
-            "meshBoardRadiusUU": 27.473484072456227,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 1.6360149424623693,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0709789310680482
-          },
-          "13": {
-            "frame": 13.0,
-            "meshBoardRadiusUU": 28.921296081113084,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 4.297863853588104,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.2136338160082125
-          },
-          "18": {
-            "frame": 18.0,
-            "meshBoardRadiusUU": 29.416248430858694,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 6.376322168123822,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.316415464059888
-          },
-          "21": {
-            "frame": 21.0,
-            "meshBoardRadiusUU": 29.416248430858694,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 6.376322168123822,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.316415464059888
-          }
-        },
-        "terminalHold": {
-          "startFrame": 18,
-          "throughFrame": 21,
-          "quarterSamples": 13,
-          "maxDriftUU": 0.0
-        }
+        "intervals": 60,
+        "loop": true,
+        "lastPose": "rest",
+        "contactFrame": null
       },
       "sourceGeometry": {
         "root": "main",
         "kind": "metal_export",
-        "sourceKey": "ThePorter",
+        "sourceKey": "SherlockHolmes",
         "body": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SK_ThePorter_TabletopMetal.fbx",
-          "sha256": "bb26d01bbb1b81d29d3ad9ad7c3dcd4ae0c6ccf27ccf0746664192fb16768f38"
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+          "sha256": "9778fceb46a2e29d28331c433161e663a8bce1330bc79063c3ed2a6186afe69e"
         },
         "base": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SM_ThePorter_TabletopMetal_Base.fbx",
-          "sha256": "a2320fb70c8463cbd7d265af698c24a47fd4f73c56a067c8b2d6beaa0608f919"
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SM_SherlockHolmes_TabletopMetal_Base.fbx",
+          "sha256": "434a653768389c6d61ee69e4e15350100adb062e72a284b55d9d4eb3c4f5f2e3"
         }
       },
       "activeMeshSource": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/SK_ThePorter_TabletopMetal.fbx",
-        "filename": "SK_ThePorter_TabletopMetal.fbx",
-        "sha256": "cb7c24d100ca44fc7ed76bbb354a6abd2b0e5492f9845bacb44ab8925e31394b"
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+        "filename": "SK_SherlockHolmes_TabletopMetal.fbx",
+        "sha256": "8f3ffa1ce15c10d1fd3cd8c9da12118bd5b03aecd9ddfa8508e80c59a10c640c"
       },
-      "sourceAnimationFBX": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_DeathSettle.fbx",
-        "filename": "AM_ThePorter_DeathSettle.fbx",
-        "sha256": "02b556f648912f66f3f1c34b64cf0765d958972a371d518604e51908a806679d",
-        "path": "art/pipeline-candidates/ASSET-THE-PORTER-001/20261129-combat-motion-source/AM_ThePorter_DeathSettle.fbx"
+      "animationFBX": {
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/AM_SherlockHolmes_Idle.fbx",
+        "filename": "AM_SherlockHolmes_Idle.fbx",
+        "sha256": "96fa9402478a4fde7ce06980c32594818d7a6c4c1d44ac58d312c6f749735c49",
+        "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261129-combat-motion-source/AM_SherlockHolmes_Idle.fbx"
       },
-      "installedAnimationPackage": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
-        "sha256": "faa37dd8b4e76bc7fb8095af8c90fe623fa8fedfcb1253b12a12ff2453285862"
+      "animationUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.uasset",
+        "sha256": "96ff1e082b511d0a26c0787cbbceffeda2a64ec9decd5bfb7f37d04c0f3d95b9"
       },
-      "mirrorUasset": {
-        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
-        "filename": "AM_ThePorter_DeathSettle.uasset",
-        "sha256": "faa37dd8b4e76bc7fb8095af8c90fe623fa8fedfcb1253b12a12ff2453285862"
+      "meshUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal.uasset",
+        "sha256": "8194e6e6676dce796cd976aea9b5510ddc7788874e6c11118aad7d5b541082b9"
       },
-      "installedMesh": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
-        "sha256": "6a09b05b149b48408838e57a29e74ba22c00962e1c7abb58d76d06ed6871c493"
+      "skeletonUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.uasset",
+        "sha256": "d17b9e3316f08861322e4b87cddbedbfeb22f8c765b45487dbbeed1e4c72b3a8"
       },
-      "installedSkeleton": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.uasset",
-        "sha256": "d4e172eb6f6f5435a677cd25fe7d3289a298478bac60c36811ab6b628b79b4e6"
+      "pedestalUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base.uasset",
+        "sha256": "34db536bb13d948d7f1c74a197bc5db9d2659e7c4038347e14a32e14a606a896"
       },
-      "installedPedestal": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
-        "sha256": "cc0617dd0759c06bd9c87975e8e1fedfc6a726e9295fce9639465ca2958c6567"
+      "authorRecipe": {
+        "path": "tools/art/tabletop_metal/author_roster_casts.py",
+        "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
       },
       "authoredKeys": {
-        "angleChannels": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
-        "frames": {
+        "rotationOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch.",
+        "poseFrames": {
           "0": [
             0,
             0,
@@ -7466,160 +7906,287 @@
             0,
             0
           ],
-          "3": [
-            -3.0,
-            -1.5,
-            -1.0,
-            -2.0,
-            3.0,
-            -4.0,
-            2.5
+          "15": [
+            1,
+            0,
+            1,
+            1,
+            7,
+            1,
+            0
           ],
-          "13": [
-            6.8,
-            -4.08,
-            2.72,
-            8.16,
-            2.04,
-            -6.8,
-            -3.4
+          "36": [
+            -0.7,
+            -0.0,
+            -0.7,
+            -0.7,
+            -4.9,
+            -0.7,
+            -0.0
           ],
-          "18": [
-            10,
-            -6,
-            4,
-            12,
-            3,
-            -10,
-            -5
-          ],
-          "21": [
-            10,
-            -6,
-            4,
-            12,
-            3,
-            -10,
-            -5
+          "56": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ]
+        },
+        "scope": "Primary +/- stock gesture and slight counter-gesture. Rendered pose controls use exact exported keys at f15 and f36.",
+        "sourceScaleApplication": "The archived roster pose has the unscaled f15 values. f36 applies -0.7 to each of those values."
+      },
+      "installedEnvelope": {
+        "runtimeAsset": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.AM_SherlockHolmes_Idle",
+        "fps": 24,
+        "intervals": 56,
+        "keys": 57,
+        "seconds": 2.3333333333333335,
+        "quarterSamples": 225,
+        "fbxFrames": [
+          1,
+          57
+        ],
+        "boneHierarchy": {
+          "root": null,
+          "chest": "root",
+          "head": "chest",
+          "forearm_r": "chest",
+          "forearm_l": "chest"
+        },
+        "vertices": 19536,
+        "triangles": 35646,
+        "supportVertexCount": 705,
+        "bindVsStockMaxUU": 1.7467412144105235e-05,
+        "f0VsStockMaxUU": 1.7467412144105235e-05,
+        "maxAnimationBindMatrixDelta": 0.0,
+        "lastVsFirstUU": 0.0,
+        "maxMovementFrame": 15.0,
+        "maxMovementUU": 1.223476762724754,
+        "maxSupportDriftUU": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRootMatrixDrift": 0.0,
+        "minDeckHeightUU": 5.9999969815063325,
+        "pedestalDeckHeightUU": 5.999999865889549,
+        "maxEdgeStretchP99": 1.0434548003711344,
+        "boardScale": 1.5999818181818182,
+        "maxMeshBoardRadiusUU": 23.526123457549073,
+        "pedestalBoardRadiusUU": 33.2796230819267,
+        "maxBoardRadiusUU": 33.2796230819267,
+        "boardRadiusLimitUU": 33.6,
+        "selectedFrames": {
+          "0": {
+            "frame": 0.0,
+            "meshBoardRadiusUU": 23.44903030851872,
+            "minDeckZUU": 5.9999969815063325,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          },
+          "15": {
+            "frame": 15.0,
+            "meshBoardRadiusUU": 23.526123457549073,
+            "minDeckZUU": 5.9999969815063325,
+            "pointDisplacementUU": 1.223476762724754,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0434548003711344
+          },
+          "16": {
+            "frame": 16.0,
+            "meshBoardRadiusUU": 23.525224077655423,
+            "minDeckZUU": 5.9999969815063325,
+            "pointDisplacementUU": 1.2097937749235879,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.042968807637695
+          },
+          "36": {
+            "frame": 36.0,
+            "meshBoardRadiusUU": 23.400566592315723,
+            "minDeckZUU": 5.9999969815063325,
+            "pointDisplacementUU": 0.8593036044167078,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.030119647075327
+          },
+          "56": {
+            "frame": 56.0,
+            "meshBoardRadiusUU": 23.44903030851872,
+            "minDeckZUU": 5.9999969815063325,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          }
         }
       },
-      "authorRecipe": {
-        "path": "tools/art/tabletop_metal/author_roster_casts.py",
-        "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+      "importReadback": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
       },
-      "cookedProof": {
+      "cookedReceipt": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
         "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
       },
-      "cookedAsset": {
-        "path": "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_DeathSettle.uasset",
-        "bytes": 1394,
-        "hash": "0xfe39dd7cd52d31d4e023aaef15ca526d7fcdafcf"
-      },
-      "importReceipt": {
-        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
-        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+      "cookedIdle": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.uasset",
+        "bytes": 1439,
+        "hash": "0xec6a75a250786d12da4a9e459d11ffe2da151ff0"
       },
       "bothBoardsReceipt": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
         "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
       },
-      "boardFrames": {
+      "boards": {
         "Marmoreal": {
-          "frame": 18,
-          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
-          "pose": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-ThePorter clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+          "receipt": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+          },
           "trace": {
             "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
             "filename": "bench.trace.log",
             "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
           },
-          "shot": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
-          },
-          "sheet": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
-            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "clipPoseTrace": "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
+          "runtimeK1": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
           }
         },
         "Sarpedon": {
-          "frame": 18,
-          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
-          "pose": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-ThePorter clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+          "receipt": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+          },
           "trace": {
             "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
             "filename": "bench.trace.log",
             "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
           },
-          "shot": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
-          },
-          "sheet": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
-            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+          "clipPoseTrace": "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
+          "runtimeK1": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
           }
         }
       },
-      "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
-      "frameScope": "Both packaged boards captured f18. The entire f18–f21 geometry hold matches f21, used as the End for both concepts."
+      "accessoryScope": "The handheld lens, mouth pipe, hat and cape are visual regions of the original skinned figure. The geometry verification covers the whole mesh, sole contacts and edge stretch; strict accessory relationships are a visual Flow review criterion.",
+      "historicalSourceCheck": {
+        "record": {
+          "path": "docs/game-design/decisions/2026-10-13-licensed-concepts-user-accepted.md",
+          "sha256": "67fbd97834f9077104414250e4352e3c9b9b5f94f99678b9d38aa64e51cba63a"
+        },
+        "note": "The Sherlock Holmes project asset is source_identified and is outside the list of historical licensed-concept holds."
+      },
+      "importLocatorEvidence": {
+        "recipe": {
+          "inputLocator": "C:/tmp/roster-content-20261129/import_roster.py",
+          "filename": "import_roster.py",
+          "sha256": "3f5a26b5f1e8bc85b8006646b2f8dcbffa4633d541a9a147291d4b754bcf2180"
+        },
+        "log": {
+          "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+          "filename": "roster-import.log",
+          "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+        },
+        "entries": [
+          "[2026.11.29-08.59.19:226][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+          "[2026.11.29-08.59.19:853][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/SherlockHolmes/AM_SherlockHolmes_Idle.fbx"
+        ]
+      },
+      "checkoutScope": {
+        "mainArtInput": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached\\art\\animation-refs\\ASSET-SHERLOCK-HOLMES-001\\tabletop-metal\\SherlockHolmes\\input\\gemini-landscape.png",
+        "branchPackageHashMatches": true,
+        "branchPackage": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_Idle.uasset",
+          "filename": "AM_SherlockHolmes_Idle.uasset",
+          "sha256": "96ff1e082b511d0a26c0787cbbceffeda2a64ec9decd5bfb7f37d04c0f3d95b9"
+        },
+        "branchAlreadyHasCanonicalStudioPNG": false
+      },
+      "frameScope": "Runtime boards captured f16, adjacent to the measured f15 peak; f36 is the small authored counter-gesture and an alternate amplitude check. The 4-second Flow ideas each isolate one gesture. The game loop lasts 56 intervals and contains both cues."
+    },
+    "referenceTimingSeconds": {
+      "holdStartUntil": 0.55,
+      "oneAccentAround": 1.38,
+      "exactEndFrom": 2.73,
+      "holdEndUntil": 4.0
+    },
+    "peakControl": {
+      "status": "control_prepared",
+      "frames": {
+        "15": {
+          "file": "flow-idle-f15.png",
+          "sha256": "c847475588d17a2808643b7f809d4267b175b9481dfceb41452415d4523eea30",
+          "timeSeconds": 0.625,
+          "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f15.png",
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f15.png"
+        },
+        "36": {
+          "file": "flow-idle-f36.png",
+          "sha256": "2343ec44402d55faaaf4e45b80adcd04e979daabffb61216606a4e6944ca6c55",
+          "timeSeconds": 1.5,
+          "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f36.png",
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f36.png"
+        }
+      },
+      "frame": 15,
+      "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-idle.json",
+      "proofSHA256": "85053e411714ec1660d95f5a17b754bdf5bb39a8adc66fb760e9fffbd86b3871",
+      "use": "Compare amplitude against exact game f15 (peak) and f36 (counter-gesture). Preserve the canonical neutral as both video inputs."
     },
     "variants": [
       {
-        "id": "ThePorter-DeathSettle-A",
+        "id": "SherlockHolmes-Idle-A",
         "variant": "A",
         "status": "submitted",
-        "originatingDirection": "Проседает под весом груза в выключенную стойку",
-        "motion": "Chest and head lead the gentle settle into the supplied compact bowed end.",
-        "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.50 seconds. Use a single compact upper-body settle and reach the exact supplied End by 2.58 seconds. Hold the same End through 4.00 seconds with no rebound or extra dip. Start with a controlled yielding of the upper torso under the load and let the head incline into the End. The strapped basket follows the chest and the right forearm follows toward the common low End angle.",
+        "originatingDirection": "Чуть наклоняет голову к лупе, затем смотрит вперёд",
+        "nativeFrameForComparison": 36,
+        "nativeComparisonScope": "Small counter-turn toward lens side.",
+        "motion": "Head-led glance toward the lens and a quiet return.",
+        "prompt": "Make a silent four-second locked 16:9 motion reference of the exact original silver Sherlock Holmes tabletop miniature shown in the identical Start and End images. Keep the same uninterrupted framing and soft grey studio light. Keep the charcoal pedestal, rim and contact shadows fixed, with both boot soles on their original marks. Preserve the original hat, face, cape, coat details and hand shapes. The one original magnifying glass and circular lens stay in the same right-hand grip, on the viewer's left. The pipe stays fixed at the mouth and follows the head as one piece. No smoke, lens marks, new objects, words, audio, cuts, camera motion, foot glide, head turn of the whole miniature or cape flutter. The free left hand stays empty and almost still. Hold the exact Start through 0.55 seconds. Make only one very small, deliberate gesture, with the accent around 1.38 seconds. Return precisely to the exact neutral by 2.73 seconds, and hold that quiet pose through 4.00 seconds. Tilt the head a trace toward the lens as if making one quick inspection. Keep the right hand and glass almost still, with the chest largely at rest. Move the mouth pipe with the head and settle the gaze directly forward again without an extra nod.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/run.json",
-          "sha256": "167686d4258e4fa3b34d6e377a6544c5f751fa070396a7b9a10e51cdfee81be3"
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/A/run.json",
+          "sha256": "5ab2f53dca8a9d3ecbfc68caf05374e93745eecbc7f3db17fbf3ab25c7180a59"
         },
-        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/run.json",
-        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T09:41:25.017Z"
+        "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/A/run.json",
+        "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/A/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T09:44:03.340Z"
       },
       {
-        "id": "ThePorter-DeathSettle-B",
+        "id": "SherlockHolmes-Idle-B",
         "variant": "B",
         "status": "submitted",
-        "originatingDirection": "Садится глубже на согнутую ногу, дубина опускается рядом",
-        "motion": "Right forearm leads the lowering before a gentle head-and-chest follow into the same End.",
-        "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.50 seconds. Use a single compact upper-body settle and reach the exact supplied End by 2.58 seconds. Hold the same End through 4.00 seconds with no rebound or extra dip. Begin with a short controlled lowering of the club's angle close to the right side. Let the torso and head follow as part of that same action. Keep the load firmly against his back. Reach the exact posture and keep both arms, basket and club motionless.",
+        "originatingDirection": "Коротко поднимает лупу к линии взгляда и опускает",
+        "nativeFrameForComparison": 15,
+        "nativeComparisonScope": "Primary installed amplitude. The forearm-led emphasis is the Flow variation.",
+        "motion": "Right-forearm-led nudge of the lens toward the gaze, with a quiet head and torso.",
+        "prompt": "Make a silent four-second locked 16:9 motion reference of the exact original silver Sherlock Holmes tabletop miniature shown in the identical Start and End images. Keep the same uninterrupted framing and soft grey studio light. Keep the charcoal pedestal, rim and contact shadows fixed, with both boot soles on their original marks. Preserve the original hat, face, cape, coat details and hand shapes. The one original magnifying glass and circular lens stay in the same right-hand grip, on the viewer's left. The pipe stays fixed at the mouth and follows the head as one piece. No smoke, lens marks, new objects, words, audio, cuts, camera motion, foot glide, head turn of the whole miniature or cape flutter. The free left hand stays empty and almost still. Hold the exact Start through 0.55 seconds. Make only one very small, deliberate gesture, with the accent around 1.38 seconds. Return precisely to the exact neutral by 2.73 seconds, and hold that quiet pose through 4.00 seconds. With the small scale of the figure's existing Idle, ease the right forearm and circular lens upward by a trace from where it is already held. Keep the original grip, avoid bringing the lens across the face, and restore the exact angle in one recovery. The head only follows a trace.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/run.json",
-          "sha256": "d0a9a9acd7a5ee7b71e780b7bdae489cebb2898fbf3cef71eb5bb9c2dfa53f87"
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/B/run.json",
+          "sha256": "0486ffe00efcdc83a67b44e7e6f71366fa619ca7221bc569a4afa2f723c8f1d3"
         },
-        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/run.json",
-        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T09:41:30.256Z"
+        "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/B/run.json",
+        "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/B/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T09:44:09.821Z"
       }
     ],
-    "terminalControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
-      "file": "flow-deathsettle-f21.png",
-      "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
-      "frame": 21,
-      "fps": 24,
-      "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
-      "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
-      "use": "Use the verified f21 as common Flow End."
-    },
-    "terminalUploadRequestedAt": "2026-11-29T09:41:03.130Z",
-    "browserState": {
-      "startFrameSelected": true,
-      "terminalFrameSelected": true,
-      "submittedVariants": [
-        "A",
-        "B"
-      ]
-    }
+    "neutralUploadRequestedAt": "2026-11-29T09:43:35.867Z"
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -7869,6 +8436,36 @@
         "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
         "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
         "use": "Use the verified f21 as common Flow End."
+      }
+    },
+    "SherlockHolmes-Idle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-prepared.json",
+        "sha256": "3b34d9f261f3ccaab4df21cec698cb18668436d95bfd37be741869e6ead46360"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frames": {
+          "15": {
+            "file": "flow-idle-f15.png",
+            "sha256": "c847475588d17a2808643b7f809d4267b175b9481dfceb41452415d4523eea30",
+            "timeSeconds": 0.625,
+            "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f15.png",
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f15.png"
+          },
+          "36": {
+            "file": "flow-idle-f36.png",
+            "sha256": "2343ec44402d55faaaf4e45b80adcd04e979daabffb61216606a4e6944ca6c55",
+            "timeSeconds": 1.5,
+            "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f36.png",
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f36.png"
+          }
+        },
+        "frame": 15,
+        "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-idle.json",
+        "proofSHA256": "85053e411714ec1660d95f5a17b754bdf5bb39a8adc66fb760e9fffbd86b3871",
+        "use": "Compare amplitude against exact game f15 (peak) and f36 (counter-gesture). Preserve the canonical neutral as both video inputs."
       }
     }
   },

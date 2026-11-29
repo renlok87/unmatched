@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ThePorter-DeathSettle",
+  "packetId": "a9670f19291d979c5582bead928c2a1653dbbf585c045644efc6479f537a6eca",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact installed terminal f21 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
+    "file": "flow-deathsettle-f21.png",
+    "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+    "frame": 21,
+    "fps": 24,
+    "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+    "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+    "use": "Use the verified f21 as common Flow End."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sharedObservation": {
+    "X": "Torso and wicker load rotate beyond the target. Right wrist and club differ from f21 at f62. Closest near f88, then changes again.",
+    "Y": "Nearer by f62, with low club and attached load, then overshoots the bow through f64–80 and rises past the target again after f88."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "Upper-body RGB MAE vs End at f62/f88/f93 X 26.37/4.44/19.21, Y 9.48/4.60/14.66. Both boot and rim patches register zero sampled translation. X peak −41.5 dBFS with very brief crossing, Y peak −53.8."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X excess chest/head yaw f57–70. Y moves past target in a deeper bow f64–76, lifts and drifts after f88. All 26 checked sole/rim patches are fixed. Y approach is the better qualitative direction, no End hold."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "variant": "A",
+        "frames": [
+          55,
+          60
+        ],
+        "seconds": [
+          2.292,
+          2.5
+        ],
+        "motion": "Direction of the small head and chest incline with the load attached. Use exact f21 for grip, amplitude and static endpoint."
+      }
+    ],
+    "rigNotes": "The generated clips move past f21 and recover. No complete position or timing sequence qualified."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/A/ref.mp4",
+      "sha256": "d3b24894ca762548d006a20c34183068e6596c8fa18af7f4d743e18f2ea947f5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/DeathSettle/B/ref.mp4",
+      "sha256": "6c41481bdb3b44350a1c3ddd1071db51817a294f1c47ac443e237c6f26b1485f"
+    }
+  ],
+  "packet": {
+    "packetId": "a9670f19291d979c5582bead928c2a1653dbbf585c045644efc6479f537a6eca",
+    "clipId": "ThePorter-DeathSettle",
+    "variantMapSha256": "79b2617f8124fe07f2431f4dafcee7cc35167ec6e50b0a443b875e6b82e03a39",
+    "payloadSha256": {
+      "brief.md": "b12fd055390d54f5198566caa73e2ac59932b9fab736dd8c5931318b389e1bd4",
+      "end.png": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+      "figure.png": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+      "profile.png": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+      "X-frames.jpg": "dd7ecca6f5860697fc1c3f54b4660a46d24238b9d5427831fee9310af218284b",
+      "X.mp4": "5c3ed9fd969a3a7f8c1ecc87407a32430aabe2af879b8a46fb12674a38d98347",
+      "Y-frames.jpg": "b32bb29d6f845d6f8f173e1830b48712f76dde1eee9f3e919ab35746da4ecf79",
+      "Y.mp4": "55c516a4a2b5aa5e7b153829dc51ab42afe777801769fbcda4feb7075c92a550"
+    }
+  }
+}
