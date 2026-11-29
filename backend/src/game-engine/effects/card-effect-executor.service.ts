@@ -1479,8 +1479,11 @@ export class CardEffectExecutorService {
           : state.handZones[ownerId]?.cards ?? [];
         if (pair) {
           const counts = new Map<string, number>();
-          for (const card of revealed) counts.set(card.nameEn, (counts.get(card.nameEn) ?? 0) + 1);
-          revealed = revealed.filter(card => (counts.get(card.nameEn) ?? 0) > 1);
+          for (const card of revealed) {
+            const title = card.nameEn || card.name;
+            if (title) counts.set(title, (counts.get(title) ?? 0) + 1);
+          }
+          revealed = revealed.filter(card => (counts.get(card.nameEn || card.name) ?? 0) > 1);
         }
         if (effect.recoverPlayedOrBasketTop) {
           const pile = state.discardPiles[ownerId] ?? [];

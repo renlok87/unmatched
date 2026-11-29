@@ -493,6 +493,10 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     }
     return bRu ? TEXT("Вопрос Гамлета") : TEXT("Hamlet's Question");
   }
+  if (Head.Id.StartsWith(TEXT("jill-gadget:"))) {
+    if (OutText) *OutText = bRu ? TEXT("Выберите устройство на этот ход.") : TEXT("Choose a gadget for this turn.");
+    return bRu ? TEXT("Устройства Джилл Трент") : TEXT("Jill Trent's gadgets");
+  }
   if (Head.Id.StartsWith(TEXT("loki-return:"))) {
     if (OutText && !bRu) *OutText = TEXT("Choose where to return the discarded TRICK.");
     return bRu ? TEXT("Локи · Возврат TRICK") : TEXT("Loki · Recover TRICK");
@@ -545,6 +549,10 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
 
 FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu) {
   if (Effect.bGlamourRecovery) return UmText::GlamourName(Option.Label, bRu);
+  if (!bRu && Effect.Id.StartsWith(TEXT("jill-gadget:"))) {
+    if (Option.Index == 0) return TEXT("Hypnoray Blaster");
+    if (Option.Index == 1) return TEXT("Ultrabiotic Tonic");
+  }
   if (!bRu && Effect.Id.StartsWith(TEXT("loki-return:"))) {
     if (Option.Index == 1) return TEXT("Return to hand");
     if (Option.Index == 2) return TEXT("Return to top of deck");

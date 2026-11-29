@@ -272,6 +272,38 @@ describe('Legends and Tales turn choices', () => {
     expect((await executor.executeResolvePendingEffect(argument, ctx(drawn, 'a'))).success).toBe(false);
   });
 
+  it('matches Quite a Pair by printed title after restoring older hand data', async () => {
+    const name = 'Quite a Pair';
+    const played = card('pair', name, {
+      effects: specialRosterEffects('annie-christmas', { id: 'pair', name }, []),
+    });
+    const first = card('first', 'Lagniappe', { nameEn: '' });
+    const second = card('second', 'Lagniappe', { nameEn: '' });
+    const different = card('different', 'Second Wind', { nameEn: '' });
+    const defense = card('defense', 'Defense', { cardType: CardType.DEFENSE, defenseValue: 1 });
+    const start = game('annie-christmas', 'dr-jill-trent', [played, first, second, different], [defense]);
+    const paused = await resolve(await defend(await attack(start, played.id), defense.id));
+    const pending = paused.metadata.pendingEffects![0];
+    expect(pending.revealedCards?.map(item => item.id)).toEqual([first.id, second.id]);
+
+    const restored = deserializeGameState(serializeGameState({
+      ...paused, metadata: { ...paused.metadata, pendingEffects: [{
+        ...pending, revealedCards: [first, second, different],
+      }] },
+    }));
+    const request = { gameId: restored.gameId, effectId: pending.id };
+    for (const cardIds of [[first.id, different.id], [first.id, first.id]]) {
+      expect((await executor.executeResolvePendingEffect({ ...request, cardIds }, ctx(restored, 'a'))).success)
+        .toBe(false);
+    }
+    const matching = { ...request, cardIds: [first.id, second.id] };
+    expect((await executor.executeResolvePendingEffect(matching, ctx(restored, 'b'))).success).toBe(false);
+    const accepted = await executor.executeResolvePendingEffect(matching, ctx(restored, 'a'));
+    expect(accepted.success).toBe(true);
+    expect(accepted.gameState!.metadata.lastHandShield?.cardName).toBe('Lagniappe ×2');
+    expect((await executor.executeResolvePendingEffect(matching, ctx(accepted.gameState!, 'a'))).success).toBe(false);
+  });
+
   it('resumes Caught Red-Handed when only one card remains, including older saved choices', async () => {
     const caught = card('caught', 'Caught Red-Handed', {
       effects: specialRosterEffects('dr-jill-trent', { id: 'caught', name: 'Caught Red-Handed' }, []),

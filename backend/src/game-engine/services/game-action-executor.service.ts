@@ -2159,15 +2159,17 @@ export class GameActionExecutorService {
     let next = state;
     if (choice === 'REVEAL_MATCHING_PAIR') {
       const [first, second] = cardIds.map(id => ownerHand.cards.find(card => card.id === id));
+      const firstName = first?.nameEn || first?.name;
+      const secondName = second?.nameEn || second?.name;
       const chain = state.metadata.combatEffectContinuation;
-      if (ownerId !== userId || !first || !second || first.nameEn !== second.nameEn || !pending.effectContext ||
+      if (ownerId !== userId || !firstName || firstName !== secondName || !pending.effectContext ||
           chain?.stage !== 'ON_REVEAL') {
         return { success: false, error: 'Выберите две карты с одинаковым названием из вашей руки' };
       }
       const attacker = pending.effectContext.combat?.attackerPlayerId === userId;
       next = { ...state, metadata: { ...state.metadata, combatEffectContinuation: { ...chain,
         ...(attacker ? { defenderCardCancelled: true } : { attackerCardCancelled: true }),
-      }, lastHandShield: { playerId: userId, cardName: `${first.nameEn} ×2`, sequenceNumber: state.sequenceNumber + 1 } } };
+      }, lastHandShield: { playerId: userId, cardName: `${firstName} ×2`, sequenceNumber: state.sequenceNumber + 1 } } };
     } else if (choice === 'REVEAL_HAND_SHIELD') {
       const shield = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
       if (!shield || ownerId !== userId || !shield.effects?.some(effect => effect.type === EffectType.HOUDINI_HAND_SHIELD)) {
