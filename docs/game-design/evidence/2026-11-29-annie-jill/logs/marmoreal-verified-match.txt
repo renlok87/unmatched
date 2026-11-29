@@ -1,0 +1,150 @@
+ROOM final-annie-marmoreal-verified ZYP6WN
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Annie Christmas', True], ['Dr. Jill Trent', True]]}
+INITIAL [('f-0-hero', 'Annie Christmas', 14), ('f-0-sk0', 'Charlie', 8)]
+FIGURES 1 [('f-0-hero', 'Annie Christmas', 14, 0, 2), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+ZYP6WN seq=1 turn=1 seat=0 begin maneuver
+ZYP6WN seq=2 turn=1 seat=0 Annie Christmas moves to M21
+FIGURES 3 [('f-0-hero', 'Annie Christmas', 14, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+ZYP6WN seq=3 turn=1 seat=0 Annie Christmas: scheme Captain's Orders
+ADVERSARIAL placement-illegal-target 4 4
+ADVERSARIAL placement-wrong-player 4 4
+ADVERSARIAL placement-repeat-confirmation 4 5
+ZYP6WN seq=4 turn=1 seat=0 PLACE
+ZYP6WN seq=5 turn=1 seat=0 PLACE
+JILL_GADGET 6 0 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ADVERSARIAL jill-gadget-unknown-option 6 6
+ADVERSARIAL jill-gadget-wrong-player 6 6
+ADVERSARIAL jill-gadget-reconnect-pending 6 6
+ADVERSARIAL jill-gadget-repeat-confirmation 6 7
+ZYP6WN seq=6 turn=2 seat=1 CHOOSE_ONE
+ZYP6WN seq=7 turn=2 seat=1 begin maneuver
+ZYP6WN seq=8 turn=2 seat=1 Daisy moves to M25
+FIGURES 9 [('f-0-hero', 'Annie Christmas', 14, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 2, 4)]
+ZYP6WN seq=9 turn=2 seat=1 Daisy: Sisters in Arms vs Annie Christmas
+ADVERSARIAL wrong-attack-card 9 9
+ZYP6WN seq=10 turn=2 seat=0 Annie Christmas defends with Slick Talker
+ADVERSARIAL printed-choice-unknown-option 12 12
+ADVERSARIAL printed-choice-wrong-player 12 12
+ADVERSARIAL printed-choice-repeat-confirmation 12 13
+ZYP6WN seq=12 turn=2 seat=0 CHOOSE_ONE
+FIGURES 13 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 2, 4)]
+COMBAT 13 3 3 0 False [('CHOOSE_ONE', None, 'CHOICE', 'Slick Talker'), ('SWAP_SPACES', None, 'APPLIED', 'Slick Talker')] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+ZYP6WN seq=13 turn=3 seat=0 Charlie: Bottom Dealing vs Daisy
+ZYP6WN seq=14 turn=3 seat=1 Daisy defends with Indestructible Cloth
+ZYP6WN seq=16 turn=3 seat=0 CHOOSE_ONE
+COMBAT 17 4 5 0 False [('DAMAGE_GUARD', None, 'APPLIED', 'Indestructible Cloth'), ('CARD_FROM_DECK', 1, 'APPLIED', 'Bottom Dealing'), ('CHOOSE_ONE', None, 'CHOICE', 'Bottom Dealing'), ('CARD_FROM_DECK', None, 'APPLIED', 'Bottom Dealing')] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+ZYP6WN seq=17 turn=3 seat=0 Charlie: The Turn and the River vs Daisy
+ZYP6WN seq=17 turn=3 seat=0 Charlie: The Turn and the River vs Daisy
+ZYP6WN seq=18 turn=3 seat=1 Daisy defends with Gyroscopic Jetpack
+MOVE_EFFECT 20 cmq7d7aub00fbwi74cv0i8p7p:AFTER_COMBAT:0-p0 [('f-1-sk0', 'Daisy')]
+ZYP6WN seq=20 turn=3 seat=1 MOVE
+FIGURES 21 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 4, 4)]
+COMBAT 21 2 4 0 False [('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack'), ('DRAW_CARD', 2, 'APPLIED', 'The Turn and the River')] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+JILL_GADGET 21 1 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=21 turn=4 seat=1 CHOOSE_ONE
+JILL_GADGET 21 1 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=21 turn=4 seat=1 CHOOSE_ONE
+ZYP6WN seq=22 turn=4 seat=1 begin maneuver
+ZYP6WN seq=23 turn=4 seat=1 Daisy moves to M25
+FIGURES 24 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 2, 4)]
+ZYP6WN seq=24 turn=4 seat=1 Daisy: Sisters in Arms vs Charlie
+ZYP6WN seq=25 turn=4 seat=0 Charlie defends with Long Shot
+COMBAT 27 3 3 0 False [] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+ZYP6WN seq=27 turn=5 seat=0 Charlie: The Turn and the River vs Daisy
+ZYP6WN seq=28 turn=5 seat=1 no defense
+FIGURES 29 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 4, 2, 4)]
+COMBAT 29 2 0 2 False [('DRAW_CARD', 2, 'APPLIED', 'The Turn and the River')] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 4)]
+ZYP6WN seq=29 turn=5 seat=0 Charlie: Better Together vs Daisy
+ZYP6WN seq=30 turn=5 seat=1 no defense
+FIGURES 31 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 31 4 0 4 False [('HEAL', None, 'NO_TARGETS', 'Better Together')] [('Annie Christmas', 14), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+JILL_GADGET 31 0 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=31 turn=6 seat=1 CHOOSE_ONE
+ZYP6WN seq=32 turn=6 seat=1 begin maneuver
+ZYP6WN seq=33 turn=6 seat=1 Dr. Jill Trent moves to M26
+FIGURES 34 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 4, 4), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=34 turn=6 seat=1 begin maneuver
+ZYP6WN seq=35 turn=6 seat=1 Dr. Jill Trent moves to M25
+FIGURES 36 [('f-0-hero', 'Annie Christmas', 14, 0, 1), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 4), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=36 turn=7 seat=0 begin maneuver
+ZYP6WN seq=37 turn=7 seat=0 Annie Christmas moves to M20
+FIGURES 38 [('f-0-hero', 'Annie Christmas', 14, 0, 3), ('f-0-sk0', 'Charlie', 8, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 4), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=38 turn=7 seat=0 begin maneuver
+ZYP6WN seq=39 turn=7 seat=0 draw without moving
+JILL_GADGET 40 1 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=40 turn=8 seat=1 CHOOSE_ONE
+ZYP6WN seq=41 turn=8 seat=1 Dr. Jill Trent: Utility Belt vs Charlie
+ZYP6WN seq=42 turn=8 seat=0 no defense
+FIGURES 43 [('f-0-hero', 'Annie Christmas', 14, 0, 3), ('f-0-sk0', 'Charlie', 5, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 4), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=43 turn=8 seat=1 CHOOSE_ONE
+COMBAT 44 3 0 3 False [('JILL_GADGET', 0, 'APPLIED', 'Utility Belt'), ('CHOOSE_ONE', None, 'CHOICE', 'Utility Belt'), ('HEAL', 1, 'APPLIED', 'Utility Belt'), ('JILL_GADGET', 1, 'APPLIED', 'Utility Belt')] [('Annie Christmas', 14), ('Charlie', 5), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+ZYP6WN seq=44 turn=8 seat=1 Dr. Jill Trent: Energizing Spray vs Charlie
+ZYP6WN seq=44 turn=8 seat=1 Dr. Jill Trent: Energizing Spray vs Charlie
+ZYP6WN seq=45 turn=8 seat=0 no defense
+FIGURES 46 [('f-0-hero', 'Annie Christmas', 14, 0, 3), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 4), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 46 5 0 5 False [('JILL_GADGET', 0, 'APPLIED', 'Energizing Spray'), ('GAIN_ACTION', 1, 'APPLIED', 'Energizing Spray'), ('JILL_GADGET', 1, 'APPLIED', 'Energizing Spray')] [('Annie Christmas', 14), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+ZYP6WN seq=46 turn=8 seat=1 begin maneuver
+ZYP6WN seq=47 turn=8 seat=1 Dr. Jill Trent moves to M21
+FIGURES 48 [('f-0-hero', 'Annie Christmas', 14, 0, 3), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 1, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=48 turn=9 seat=0 Annie Christmas: Keep Your Hands to Yourself vs Dr. Jill Trent
+ZYP6WN seq=49 turn=9 seat=1 Dr. Jill Trent defends with Insightful Deduction
+NAMED_REVEAL 49 Annie Christmas Keep Your Hands to Yourself
+ZYP6WN seq=51 turn=9 seat=1 DECK_TOP_PICK
+MOVE_EFFECT 52 cmq7d7alf003gwi74y0yeqats:AFTER_COMBAT:0-p0 [('f-0-hero', 'Annie Christmas')]
+ZYP6WN seq=52 turn=9 seat=0 MOVE
+FIGURES 53 [('f-0-hero', 'Annie Christmas', 14, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 1, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+MOVE_EFFECT 53 cmq7d7alf003gwi74y0yeqats:AFTER_COMBAT:1-p0 [('f-1-hero', 'Dr. Jill Trent')]
+ZYP6WN seq=53 turn=9 seat=0 MOVE
+FIGURES 54 [('f-0-hero', 'Annie Christmas', 14, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 13, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 54 3 3 0 False [('DECK_TOP_PICK', None, 'CHOICE', 'Insightful Deduction'), ('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself'), ('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself')] [('Annie Christmas', 14), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+ZYP6WN seq=54 turn=9 seat=0 Annie Christmas: Lagniappe vs Dr. Jill Trent
+ZYP6WN seq=54 turn=9 seat=0 Annie Christmas: Lagniappe vs Dr. Jill Trent
+ZYP6WN seq=55 turn=9 seat=1 Dr. Jill Trent defends with Caught Red-Handed
+ZYP6WN seq=57 turn=9 seat=0 CHOOSE_ONE
+FIGURES 58 [('f-0-hero', 'Annie Christmas', 13, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 9, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+DISCARD_LIMIT 58 1 4 Lagniappe discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:0-57
+ZYP6WN seq=58 turn=9 seat=0 DISCARD_CARDS
+COMBAT 59 5 1 4 False [('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', 1, 'APPLIED', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Caught Red-Handed')] [('Annie Christmas', 13), ('Charlie', 0), ('Dr. Jill Trent', 9), ('Daisy', 0)]
+JILL_GADGET 59 0 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=59 turn=10 seat=1 CHOOSE_ONE
+JILL_GADGET 59 0 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=59 turn=10 seat=1 CHOOSE_ONE
+ZYP6WN seq=60 turn=10 seat=1 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+ZYP6WN seq=61 turn=10 seat=0 no defense
+FIGURES 62 [('f-0-hero', 'Annie Christmas', 8, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 9, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 62 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 3, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits')] [('Annie Christmas', 8), ('Charlie', 0), ('Dr. Jill Trent', 9), ('Daisy', 0)]
+ZYP6WN seq=62 turn=10 seat=1 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+ZYP6WN seq=62 turn=10 seat=1 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+ZYP6WN seq=63 turn=10 seat=0 no defense
+FIGURES 64 [('f-0-hero', 'Annie Christmas', 3, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 9, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 64 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 3, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits')] [('Annie Christmas', 3), ('Charlie', 0), ('Dr. Jill Trent', 9), ('Daisy', 0)]
+ZYP6WN seq=64 turn=11 seat=0 Annie Christmas: scheme A Few More Pearls
+FIGURES 65 [('f-0-hero', 'Annie Christmas', 3, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 7, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+ZYP6WN seq=65 turn=11 seat=0 begin maneuver
+ZYP6WN seq=66 turn=11 seat=0 draw without moving
+JILL_GADGET 67 1 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=67 turn=12 seat=1 CHOOSE_ONE
+ZYP6WN seq=68 turn=12 seat=1 begin maneuver
+ZYP6WN seq=69 turn=12 seat=1 draw without moving
+ZYP6WN seq=70 turn=12 seat=1 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+ZYP6WN seq=71 turn=12 seat=0 no defense
+FIGURES 72 [('f-0-hero', 'Annie Christmas', 1, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 8, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 72 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 0, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', 1, 'APPLIED', 'Battle of Wits')] [('Annie Christmas', 1), ('Charlie', 0), ('Dr. Jill Trent', 8), ('Daisy', 0)]
+ZYP6WN seq=72 turn=13 seat=0 Annie Christmas: Better Together vs Dr. Jill Trent
+ZYP6WN seq=72 turn=13 seat=0 Annie Christmas: Better Together vs Dr. Jill Trent
+ZYP6WN seq=73 turn=13 seat=1 no defense
+FIGURES 74 [('f-0-hero', 'Annie Christmas', 1, 0, 2), ('f-0-sk0', 'Charlie', 0, 1, 3), ('f-1-hero', 'Dr. Jill Trent', 2, 0, 3), ('f-1-sk0', 'Daisy', 0, 2, 4)]
+COMBAT 74 6 0 6 False [('HEAL', None, 'NO_TARGETS', 'Better Together')] [('Annie Christmas', 1), ('Charlie', 0), ('Dr. Jill Trent', 2), ('Daisy', 0)]
+ZYP6WN seq=74 turn=13 seat=0 begin maneuver
+ZYP6WN seq=75 turn=13 seat=0 draw without moving
+JILL_GADGET 76 0 [{'index': 0, 'label': 'Гипнолучевой бластер'}, {'index': 1, 'label': 'Ультрабиотический тоник'}]
+ZYP6WN seq=76 turn=14 seat=1 CHOOSE_ONE
+ZYP6WN seq=77 turn=14 seat=1 begin maneuver
+ZYP6WN seq=78 turn=14 seat=1 draw without moving
+ZYP6WN seq=79 turn=14 seat=1 Dr. Jill Trent: Gyroscopic Jetpack vs Annie Christmas
+ZYP6WN seq=80 turn=14 seat=0 no defense
+FINAL code=ZYP6WN status=FINISHED game=cmx1hxhpx006mmt0sccvlgmd6 turn=14 seq=81 winner=cmq7d4b7o000swi207uc9tebk
+FINAL FIGHTER Annie Christmas 0
+FINAL FIGHTER Charlie 0
+FINAL FIGHTER Dr. Jill Trent 2
+FINAL FIGHTER Daisy 0

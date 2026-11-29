@@ -397,6 +397,10 @@ FS09TurnStatusInput AS08FlowGameMode::BuildTurnStatusInput() const {
         In.PendingPrompt = Step.Prompt;
       } else if (Move.bValid && Move.Prompt.IsSet()) {
         In.PendingPrompt = Move.Prompt;
+      } else if (Pending.CardChoice == TEXT("REVEAL_MATCHING_PAIR")) {
+        In.PendingPrompt = FS09Reason::Make(TEXT("why.pick.count"))
+                               .Arg(TEXT("need"), Pending.bHasValue ? Pending.Value : 2)
+                               .Arg(TEXT("have"), CommandUi.PendingCardIds.Num());
       } else {
         // VS-4 HB-35 (ВР-VS4-04, HB-34 P5): the choice named by its source card when the UMG block knows it
         const FString Source = UmPendingSourceName();

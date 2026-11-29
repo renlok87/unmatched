@@ -54,6 +54,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("ODANOBUNAGA")) return bRu ? TEXT("Ода Нобунага") : TEXT("Oda Nobunaga");
   if (Key == TEXT("TOMOEGOZEN")) return bRu ? TEXT("Томоэ Годзэн") : TEXT("Tomoe Gozen");
   if (Key == TEXT("HAMLET")) return bRu ? TEXT("Гамлет") : TEXT("Hamlet");
+  if (Key == TEXT("ANNIECHRISTMAS")) return bRu ? TEXT("Энни Кристмас") : TEXT("Annie Christmas");
+  if (Key == TEXT("DRJILLTRENT")) return bRu ? TEXT("Доктор Джилл Трент") : TEXT("Dr. Jill Trent");
   if (Key == TEXT("TITANIA")) return bRu ? TEXT("Титания") : TEXT("Titania");
   if (Key == TEXT("LOKI")) return bRu ? TEXT("Локи") : TEXT("Loki");
   if (Key == TEXT("CHUPACABRA")) return bRu ? TEXT("Чупакабра") : TEXT("Chupacabra");
@@ -117,6 +119,13 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Trick: Freyja's Rescue"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
       {TEXT("Trick: Sindri's Bet"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
       {TEXT("Trick: Baldr's Downfall"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
+      {TEXT("Keep Your Hands to Yourself"), TEXT("ANNIECHRISTMAS"), TEXT("CARD-KEEP-HANDS"), TEXT(""), true},
+      {TEXT("Quite a Pair"), TEXT("ANNIECHRISTMAS"), TEXT("CARD-QUITE-PAIR"), TEXT(""), true,
+       TEXT("CHARLIE")},
+      {TEXT("Caught Red-Handed"), TEXT("DRJILLTRENT"), TEXT("CARD-RED-HANDED"), TEXT(""), true,
+       TEXT("DAISY")},
+      {TEXT("Hypnotist"), TEXT("DRJILLTRENT"), TEXT("CARD-HYPNOTIST"), TEXT(""), true,
+       TEXT("DAISY")},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -461,7 +470,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       }
       if (!bBench && bPlayIntro) {
         const FString Matchup = OppKey.IsEmpty() ? FString() : FString::Printf(TEXT("MATCHUP-%s"), *OppKey);
-        const bool bMatchup = !Matchup.IsEmpty() && AudioRng.FRand() < 0.5f &&
+        const bool bMatchup = !Matchup.IsEmpty() && S08AudioCues::UseMatchupIntro(GameId) &&
                               S08AudioBank::VoLines().ContainsByPredicate([&](const FS08VoLine& L) {
                                 return L.Fighter == AudioOwnHeroKey && L.Event == Matchup;
                               });
@@ -906,6 +915,10 @@ void AS08FlowGameMode::ResetAudioMatch() {
 }
 
 void AS08FlowGameMode::AudioOnPendingOpen(const FString& HeadId) {
+  if (AudioOwnHeroKey == TEXT("DRJILLTRENT") && HeadId.StartsWith(TEXT("jill-gadget:"))) {
+    OfferVoLine(TEXT("ABILITY"), AudioOwnHeroKey);
+    return;
+  }
   if (AudioOwnHeroKey == TEXT("CHUPACABRA") && HeadId.StartsWith(TEXT("ability-chupacabra-draw-"))) {
     OfferVoLine(TEXT("ABILITY"), AudioOwnHeroKey);
     return;

@@ -43,7 +43,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("521 registered VO lines", VoiceLines.Num(), 521);
+  TestEqual("605 registered VO lines", VoiceLines.Num(), 605);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -55,6 +55,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("WILLIAMSHAKESPEARE"), 42, 4}, {TEXT("WAYWARDSISTER"), 14, 2},
       {TEXT("WAYWARDSISTER2"), 14, 1}, {TEXT("WAYWARDSISTER3"), 14, 1},
       {TEXT("LOKI"), 42, 4}, {TEXT("CHUPACABRA"), 42, 4},
+      {TEXT("ANNIECHRISTMAS"), 42, 4}, {TEXT("DRJILLTRENT"), 42, 4},
   };
   for (const FVoiceCounts& Expected : Counts) {
     const TCHAR* Fighter = Expected.Key;
@@ -424,7 +425,7 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
   }
-  for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra")}) {
+  for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra"), TEXT("Annie Christmas"), TEXT("Dr. Jill Trent")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the longer sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2260);
@@ -436,6 +437,13 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   TestFalse("another head", S08AudioCues::IsMedusaGazeHead(TEXT("card-effect-17")));
   const TArray<int32> Setup = S08AudioCues::SetupDelays(8);
   TestTrue("at most 6 placements, 140 ms apart", Setup.Num() == 6 && Setup[0] == 300 && Setup[5] == 1000);
+
+  TestFalse("a missing match ID has no matchup intro", S08AudioCues::UseMatchupIntro(FString()));
+  int32 MatchupIntros = 0;
+  for (int32 Index = 0; Index < 100; ++Index) {
+    MatchupIntros += S08AudioCues::UseMatchupIntro(FString::Printf(TEXT("match-%d"), Index));
+  }
+  TestTrue("match IDs distribute the matchup intro around half the matches", MatchupIntros >= 35 && MatchupIntros <= 65);
 
   // the room: a new room for its host alone creates, a viewer who joins hears the join; then join / ready / leave
   // of the other player, nothing on a repeated answer
