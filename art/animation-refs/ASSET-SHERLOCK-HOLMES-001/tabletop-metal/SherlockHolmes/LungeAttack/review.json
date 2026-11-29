@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SherlockHolmes-LungeAttack",
+  "packetId": "409a238f431a24b21b81ed78a0c72c792915ec9056e9eb7f76db4e2c8ecdf4bb",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact installed f7 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-lungeattack-f07.png",
+    "file": "flow-lungeattack-f07.png",
+    "sha256": "b97d864d6a8ee189a4ab9e927b252b6f8dc4ed1c7e70ef1bcefa9519d8cf4017",
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-lunge.json",
+    "proofSHA256": "46a6bb9512c8bdca0be6fa9c07e0d8ef9fe54f5ee1c238f71f79c6df02cf268c",
+    "frame": 7,
+    "fps": 24,
+    "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sharedObservation": {
+    "X": "The circular lens becomes unreadable and the right arm holds a pointing-like pose. Foot and cape silhouettes change. The arm remains extended at the neutral deadline.",
+    "Y": "The lens stays recognizable near the chest, but there is continuous whole-body yaw and boot drift instead of compact f7 contact. Still turned at the neutral deadline."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X small lowering f24–26, lens lost f26–30, at f35 toe patches approximately (−7,−3)/(+2,+1) px. Pointing-like silhouette persists through f64, closest neutral f88. Y yaw starts before f8 and has both toes shifting by f20. AAC raw peaks −24.5/−52.6 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X feet and original lens still registered at f24, lens ROI changes sharply by f25 with pointing-like arm f30–66; left boot shifts −6,−2 at f32. Y first visible support mismatch at f13, (+6,+1)/(−2,−1) px. Both near neutral f88 and depart again f90–93."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          24
+        ],
+        "seconds": [
+          1.0
+        ],
+        "motion": "Onset timing marker only. Use installed f7 for the right-forearm trajectory, original round lens and locked support."
+      }
+    ],
+    "rigNotes": "No smoke or separate visual effect corroborated. No usable generated pose or contact sequence."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/LungeAttack/A/ref.mp4",
+      "sha256": "6275686677d877b89e24a9eee5e9d5b8d959550117331c331a5fc30e27aa677a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/LungeAttack/B/ref.mp4",
+      "sha256": "1d8e73529b701b3286d93b9ec805c03ae0079b21d953ec868e33dc3dae2a580b"
+    }
+  ],
+  "packet": {
+    "packetId": "409a238f431a24b21b81ed78a0c72c792915ec9056e9eb7f76db4e2c8ecdf4bb",
+    "clipId": "SherlockHolmes-LungeAttack",
+    "variantMapSha256": "d04ab61ba0f32867e1e656f579ad5c30cfd71e483f6ffd38e804f55f3fdb9b52",
+    "payloadSha256": {
+      "brief.md": "6dd37e40455104e1face1670e322a923571440137015ec70b20e2fe4de0fba12",
+      "figure.png": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+      "peak.png": "b97d864d6a8ee189a4ab9e927b252b6f8dc4ed1c7e70ef1bcefa9519d8cf4017",
+      "profile.png": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+      "X-frames.jpg": "48dc963b5025e208e6249e796234c8fa3c1cfa92c2e3e9229a513e07a4abd28b",
+      "X.mp4": "61704183a21a74e019a8f0cf92a95099fe0f03f6c377f6261c8a75e9bc7f1c9a",
+      "Y-frames.jpg": "5b956e7ea826720e31bcfecf15adc39482510a8a2b392638d7c39e43fab71ab8",
+      "Y.mp4": "3c223d02673e43b2f3728510ae2d5f3474c0b444d3090ab315ea463310862cec"
+    }
+  }
+}

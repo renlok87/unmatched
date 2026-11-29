@@ -1,0 +1,347 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "input": {
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+    "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+    "endPath": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+    "endSHA256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
+    "profileCheckSHA256": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.json",
+      "sha256": "b3684b46a243b79920a06530328f7d3bba46d471270ce4ec1c859d44bc6199ca"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760"
+  },
+  "clip": "SherlockHolmes-HitReact",
+  "projectTitle": "Unmatched — Sherlock Holmes HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.57,
+    "oneAccentAround": 1.12,
+    "exactEndFrom": 2.5,
+    "holdEndUntil": 4.0
+  },
+  "runtimeBaseline": {
+    "sourceGate": "source_identified",
+    "registry": {
+      "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+      "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+    },
+    "roster": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+      "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+    },
+    "videoPlan": {
+      "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+      "sha256": "a0e5e38be107ce29031e16ec84f39c4e490446de0a1ff9b889b99792147d04cd"
+    },
+    "sourceGeometry": {
+      "root": "main",
+      "kind": "metal_export",
+      "sourceKey": "SherlockHolmes",
+      "body": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+        "sha256": "9778fceb46a2e29d28331c433161e663a8bce1330bc79063c3ed2a6186afe69e"
+      },
+      "base": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SM_SherlockHolmes_TabletopMetal_Base.fbx",
+        "sha256": "434a653768389c6d61ee69e4e15350100adb062e72a284b55d9d4eb3c4f5f2e3"
+      }
+    },
+    "activeMeshSource": {
+      "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+      "filename": "SK_SherlockHolmes_TabletopMetal.fbx",
+      "sha256": "8f3ffa1ce15c10d1fd3cd8c9da12118bd5b03aecd9ddfa8508e80c59a10c640c"
+    },
+    "animationFBX": {
+      "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/AM_SherlockHolmes_HitReact.fbx",
+      "filename": "AM_SherlockHolmes_HitReact.fbx",
+      "sha256": "3940469d04dd46d155fb20f3111c4fae9a47e465d7a75426fc94dd3362b02c72",
+      "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261129-combat-motion-source/AM_SherlockHolmes_HitReact.fbx"
+    },
+    "animationUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_HitReact.uasset",
+      "sha256": "c07c3b233275f16f0b20c08190f976db5b4bc5d07f415f5c75fd164b8f91cf64"
+    },
+    "mirrorUasset": {
+      "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_HitReact.uasset",
+      "filename": "AM_SherlockHolmes_HitReact.uasset",
+      "sha256": "c07c3b233275f16f0b20c08190f976db5b4bc5d07f415f5c75fd164b8f91cf64"
+    },
+    "meshUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal.uasset",
+      "sha256": "8194e6e6676dce796cd976aea9b5510ddc7788874e6c11118aad7d5b541082b9"
+    },
+    "skeletonUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.uasset",
+      "sha256": "d17b9e3316f08861322e4b87cddbedbfeb22f8c765b45487dbbeed1e4c72b3a8"
+    },
+    "pedestalUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base.uasset",
+      "sha256": "34db536bb13d948d7f1c74a197bc5db9d2659e7c4038347e14a32e14a606a896"
+    },
+    "authoredKeys": {
+      "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+      "poseFrames": {
+        "0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "2": [
+          -7,
+          -4,
+          2,
+          -5,
+          4,
+          -5,
+          -7
+        ],
+        "5": [
+          -2.66,
+          -1.52,
+          0.76,
+          -1.9,
+          1.52,
+          -1.9,
+          -2.66
+        ],
+        "10": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "scope": "The peak recoil is f2, the f5 recovery key is 38% of the authored apex angles, and f10 returns to exact f0. Both supports and the root stay pinned."
+    },
+    "installedTimingAndEnvelope": {
+      "runtimeAsset": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_HitReact.AM_SherlockHolmes_HitReact",
+      "fps": 24,
+      "intervals": 10,
+      "keys": 11,
+      "seconds": 0.4166666666666667,
+      "peakFrame": 2,
+      "peakTimeSeconds": 0.08333333333333333,
+      "quarterSamples": 41,
+      "fbxFrames": [
+        1,
+        11
+      ],
+      "boneHierarchy": {
+        "root": null,
+        "chest": "root",
+        "head": "chest",
+        "forearm_r": "chest",
+        "forearm_l": "chest"
+      },
+      "vertices": 19536,
+      "triangles": 35646,
+      "supportVertexCount": 705,
+      "bindVsStockMaxUU": 1.7467412144105235e-05,
+      "f0VsStockMaxUU": 1.7467412144105235e-05,
+      "maxAnimationBindMatrixDelta": 0.0,
+      "lastVsFirstUU": 0.0,
+      "maxMovementFrame": 2.0,
+      "maxMovementUU": 3.937606840868675,
+      "maxSupportDriftUU": 0.0,
+      "maxPedestalDriftUU": 0.0,
+      "maxRootMatrixDrift": 0.0,
+      "minDeckHeightUU": 5.9999969815063325,
+      "pedestalDeckHeightUU": 5.999999865889549,
+      "maxEdgeStretchP99": 1.1148380122789359,
+      "boardScale": 1.5999818181818182,
+      "maxMeshBoardRadiusUU": 23.44903030851872,
+      "pedestalBoardRadiusUU": 33.2796230819267,
+      "maxBoardRadiusUU": 33.2796230819267,
+      "boardRadiusLimitUU": 33.6,
+      "selectedFrames": {
+        "0": {
+          "frame": 0.0,
+          "meshBoardRadiusUU": 23.44903030851872,
+          "minDeckZUU": 5.9999969815063325,
+          "pointDisplacementUU": 0.0,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.0
+        },
+        "2": {
+          "frame": 2.0,
+          "meshBoardRadiusUU": 21.08600511383593,
+          "minDeckZUU": 5.9999969815063325,
+          "pointDisplacementUU": 3.937606840868675,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.1148380122789359
+        },
+        "5": {
+          "frame": 5.0,
+          "meshBoardRadiusUU": 22.572405935024296,
+          "minDeckZUU": 5.9999969815063325,
+          "pointDisplacementUU": 1.5029871577999439,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.0438949814049578
+        },
+        "10": {
+          "frame": 10.0,
+          "meshBoardRadiusUU": 23.44903030851872,
+          "minDeckZUU": 5.9999969815063325,
+          "pointDisplacementUU": 0.0,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.0
+        }
+      }
+    },
+    "accessoryScope": "The handheld lens, mouth pipe, hat and cape are visual regions of the original skinned figure. The geometry verification covers the whole mesh, sole contacts and edge stretch; strict accessory relationships are a visual Flow review criterion.",
+    "controlVisualScope": "Native f2 is the largest compact upper-body recoil, with a small chest turn and both forearms following. The existing lens moves slightly higher and stays below the face. A isolates the shoulder-led response. B isolates a chest-led response with a low free-arm follow.",
+    "historicalSourceCheck": {
+      "record": {
+        "path": "docs/game-design/decisions/2026-10-13-licensed-concepts-user-accepted.md",
+        "sha256": "67fbd97834f9077104414250e4352e3c9b9b5f94f99678b9d38aa64e51cba63a"
+      },
+      "note": "The Sherlock Holmes project asset is source_identified and is outside the list of historical licensed-concept holds."
+    },
+    "authorRecipe": {
+      "path": "tools/art/tabletop_metal/author_roster_casts.py",
+      "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+    },
+    "importReadback": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+      "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+    },
+    "cookedReceipt": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+      "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+    },
+    "cookedHitReact": {
+      "path": "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_HitReact.uasset",
+      "bytes": 1316,
+      "hash": "0xf0207aef5637226dac76e24fb762c6b2764ddc01"
+    },
+    "boardReadback": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+    },
+    "boards": {
+      "Marmoreal": {
+        "sheet": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+          "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+        },
+        "trace": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+          "filename": "bench.trace.log",
+          "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+        },
+        "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "poseTrace": "2026.11.29-09.04.20 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+        "poseFrame": 2,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-HitReact-f02-1920x1080.png",
+          "filename": "bench-K1-HitReact-f02-1920x1080.png",
+          "sha256": "f823c68fd692b70e7343e72f44183ca92255584f2fe17f90a789a23db458a9d1"
+        }
+      },
+      "Sarpedon": {
+        "sheet": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+          "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+        },
+        "trace": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+          "filename": "bench.trace.log",
+          "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+        },
+        "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+        "poseTrace": "2026.11.29-09.04.51 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
+        "poseFrame": 2,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-HitReact-f02-1920x1080.png",
+          "filename": "bench-K1-HitReact-f02-1920x1080.png",
+          "sha256": "6b27cb7a0b08be6daab9554ce61fedf259b0edeeda598ccf78e43011057a36de"
+        }
+      }
+    }
+  },
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "e10997d31b61ca1c0976b9c568622c47a6d31c9770fb786c5fd727eaf85a1469",
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-hitreact.json",
+    "proofSHA256": "bd08840984f83f416d91145f6a18d12b710b6424f8b6aa3b956ff7543c5fd862",
+    "frame": 2,
+    "fps": 24,
+    "use": "Exact native f2 is the shared amplitude comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "variants": [
+    {
+      "id": "SherlockHolmes-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "originatingDirection": "Плечо отдёргивается, лупа остаётся в хвате",
+      "motion": "One small shoulder-led recoil while the lens remains in the same right hand.",
+      "prompt": "Create a silent four-second 16:9 motion reference of this exact original silver detective tabletop miniature, from the supplied identical Start and End images. Preserve the exact locked camera, framing, grey studio light and stationary charcoal pedestal and rim. Both boots stay rooted to their original marks. Keep the original cap, face, cape, long coat, and sculpted metal shapes. The one original round magnifier remains in the same right-hand grip on the viewer's left, and the pipe stays attached to the mouth. The left hand remains empty. Make one very small upper-body reaction in place, with no leap, twist of the whole figure, new objects, visible cause, smoke, effects, cuts, talking or audio. Hold exact Start through 0.57 seconds, give one compact apex around 1.12 seconds and recover directly to exact Start by 2.50 seconds. Hold that exact stock pose through 4.00 seconds without a second jolt or a raised forearm crossing the face. Briefly yield through the upper shoulder and let the head follow with a tiny delay. Let the right forearm carry the lens slightly higher with the same grip, keeping it below eye level. Both feet remain fixed. Return the shoulder and head together to their exact original angle.",
+      "nativeCommonApexFrame": 2,
+      "historicalDesignReceipt": {
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/A/run.json",
+        "sha256": "75b84af13df459bef85527176a2cd96726a3d12e0c919480646c485c529e1e49"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/A/run.json",
+      "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/A/ref.mp4"
+    },
+    {
+      "id": "SherlockHolmes-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "originatingDirection": "Отводит грудь и прикрывает лупу свободным предплечьем",
+      "motion": "Chest-led brief withdrawal with a low free-left-forearm response.",
+      "prompt": "Create a silent four-second 16:9 motion reference of this exact original silver detective tabletop miniature, from the supplied identical Start and End images. Preserve the exact locked camera, framing, grey studio light and stationary charcoal pedestal and rim. Both boots stay rooted to their original marks. Keep the original cap, face, cape, long coat, and sculpted metal shapes. The one original round magnifier remains in the same right-hand grip on the viewer's left, and the pipe stays attached to the mouth. The left hand remains empty. Make one very small upper-body reaction in place, with no leap, twist of the whole figure, new objects, visible cause, smoke, effects, cuts, talking or audio. Hold exact Start through 0.57 seconds, give one compact apex around 1.12 seconds and recover directly to exact Start by 2.50 seconds. Hold that exact stock pose through 4.00 seconds without a second jolt or a raised forearm crossing the face. Draw the upper chest back very slightly; let the empty left forearm follow close to the side, as if quietly guarding the lens. Keep that forearm lower than the rim of the lens, with visible space between the two. Recover the chest and free arm in one motion while the magnifier stays firmly in the right hand.",
+      "nativeCommonApexFrame": 2,
+      "historicalDesignReceipt": {
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/run.json",
+        "sha256": "746a5a97cfa3e279affd2b1f3dcc551700679ce4d5cdc2943c54192e266d31aa"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/run.json",
+      "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/B/ref.mp4"
+    }
+  ]
+}
