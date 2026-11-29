@@ -221,7 +221,8 @@ GPT Astra (`gpt-6-astra`) in skills, docs, tools and memory, until those are rew
 | Side model: second opinion, text or scope review, prompt drafting, a parallel agent | **Z-Code** desktop app (`C:\Program Files\ZCode\ZCode.exe`, Start menu "ZCode"), model **GLM-5.3**, reasoning **max** (the user's «F-Max»; max is GLM-5.3's default variant), driven through Computer Use | Codex app (`ChatGPT.exe`), `codex exec`, Sol, GPT Astra |
 | A side model has to look at images (describing frames, no scores) | Z-Code with **GLM-5.3-Flash**. In the user's Z.AI coding plan GLM-5.3 takes text only; GLM-5.3-Flash takes text, image and video (`~/.zcode/v2/config.json`, checked 2026-10-20). Acceptance scores and blind X/Y pairs: «Opus xhigh» and «Opus high» (below) | Sol / Astra with `-i` frames |
 | Images: concept sheets 1a/1c, references, glyph masks, texture sources | Image generation in the **Gemini** app (`com.google.gemini.windows`, `%LOCALAPPDATA%\Google\Gemini\app-*\Gemini.exe`), or the Google services built into Gemini | Codex `image_gen` |
-| Music, SFX, voice | **SYNTX** (existing subscription, MCP `syntx-ai`) and **stiva.ai** (the second «S» service, «Steve или как-то так»; it carries ElevenLabs SFX), or the Google services built into Gemini | — |
+| Music, including hero themes and musical stings | **[Google Flow Music](https://www.flowmusic.app/)** directly in the adjacent pinned Chrome tab in the «Наталья» profile (user decision 2026-11-29) | — |
+| SFX, voice | **SYNTX** (existing subscription, MCP `syntx-ai`), **stiva.ai** (including ElevenLabs SFX), or the Google services built into Gemini | — |
 | 3D generation | Tripo3D Studio, unchanged | — |
 
 - Never call Codex or ChatGPT: no `codex exec`, no ChatGPT app, no Sol or Astra acceptor. The tool lanes were ported
@@ -262,6 +263,9 @@ GPT Astra (`gpt-6-astra`) in skills, docs, tools and memory, until those are rew
 - **Gemini:** the user's Gemini app through Computer Use, or gemini.google.com in their Chrome through Claude in
   Chrome. Prompts come from files in the repo. Outputs are saved into the folder that the skill or task names. On a
   sign-in screen, stop and ask the user. Look for a visible watermark before an image is used.
+- **Google Flow Music:** open **New session** in the music tab, describe the track and select **Instrumental** for
+  music without vocals. Audition the result and download the audio from **Songs**. Record Google Flow Music as the
+  source in the audio manifest. See the [audio production plan](docs/game-design/audio/05-production-plan.md).
 - Music and SFX keep the audio pipeline rules (`docs/game-design/audio`, ledger lines, licence notes). stiva.ai and the
   Gemini services are new to the pipeline. `tools/art/visual/ledger.py` knows them as subscriptions: a `terms` row
   before the first use of a model, then `add --service Gemini|stiva.ai --generations N` (templates T-GEMINI-IMG,
