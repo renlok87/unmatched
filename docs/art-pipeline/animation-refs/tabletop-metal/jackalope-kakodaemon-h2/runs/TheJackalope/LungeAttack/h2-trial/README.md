@@ -4,7 +4,7 @@
 
 В Blender и после отдельного повторного открытия пакета Unreal проверены по 57 поз с шагом в четверть кадра. В акценте морда подаётся на 0,428 UU вперёд и на 0,646 UU вниз. Максимальное смещение подошвы в проверке Unreal — 0,00030 UU. Начальная и конечная позы совпадают. [Проверка Blender](blender-roundtrip.json) · [Проверка Unreal](unreal-readback.json) · [Проверка геометрии из Unreal](unreal-skinned-readback.json).
 
-При масштабе ×1,60 радиус тела составил 26,82355 UU при лимите 33,60. Измерение исходной неподвижной подставки дало 33,60000046 UU. Строгий лимит без округления для фигуры вместе с подставкой не подтверждён. Проверка на досках ещё предстоит. [Редактируемый Blender](AM_TheJackalope_LungeAttack_FlowCueTrial.blend) · [FBX анимации](AM_TheJackalope_LungeAttack_FlowCueTrial.fbx) · [Изолированный пакет Unreal](preview-package/AM_TheJackalope_LungeAttack_FlowCueTrial.uasset).
+При масштабе ×1,60 радиус тела составил 26,82354 UU при лимите 33,60. Измерение исходной неподвижной подставки дало 33,60000046 UU. Строгий лимит без округления для фигуры вместе с подставкой не подтверждён. Проверка на досках ещё предстоит. [Редактируемый Blender](AM_TheJackalope_LungeAttack_FlowCueTrial.blend) · [FBX анимации](AM_TheJackalope_LungeAttack_FlowCueTrial.fbx) · [Изолированный пакет Unreal](preview-package/AM_TheJackalope_LungeAttack_FlowCueTrial.uasset).
 
 ## Воспроизведение проверки
 

@@ -10,6 +10,8 @@ import numpy as np
 SCRIPTS = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(SCRIPTS.parents[4] / "scripts"))
+from ue_fbx_weighted_root import read_sealed_preview
 from author_jackalope_hitreact import (
     BASE, BASE_SHA, BODY, BODY_SHA, FPS, LAST, NAME, ROOT, SAMPLES, TO_UU,
     Geometry, digest, frame_set, load, points, receipt, world_pose,
@@ -56,10 +58,10 @@ def audit():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps, scene.render.fps_base = FPS, 1
-    body, rig = load(fbx, True)
+    body, rig, preview_root = read_sealed_preview(fbx, load)
     base, _ = load(BASE)
     stock, _ = load(BODY)
-    seed, _ = load(seed_fbx, True)
+    seed, _, seed_root = read_sealed_preview(seed_fbx, load)
     scene.render.fps, scene.render.fps_base = FPS, 1
     first, last = map(float, rig.animation_data.action.frame_range)
     if first != 1 or last not in (first + LAST, first + LAST + 1):
@@ -112,6 +114,7 @@ def audit():
         frame_set(scene, last)
         extra = float(np.linalg.norm(points(body) * TO_UU - end, axis=1).max())
         out["exporterPadding"] = {"frame": last, "bodyDeltaUU": extra, "insideClip": False}
+    out["sealedWeightedRoot"] = {"exactClipPreview": preview_root, "exactNeutralPreview": seed_root}
     receipt(ROOT / "ue-skinned-readback.json", out)
 
 

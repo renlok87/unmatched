@@ -1,0 +1,200 @@
+{
+  "status": "pass",
+  "scope": "Technical settle on the exact corrected H2 skeleton in isolated CreatureMotionPreview",
+  "productionEligibility": false,
+  "sourceReference": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/DeathSettle/A/ref.mp4",
+    "sha256": "d7245c7d7415b8f5e210c047db17857f19c26555fd5905c2fb00d30088450889",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          24,
+          36
+        ],
+        "scope": "Take only the first downward chest and muzzle cue. Pin all four feet, keep the ears and antlers separate, and author a lower resting end with verified muzzle, tail and belly clearance."
+      }
+    ]
+  },
+  "sourceReviewSHA256": "8ac311cdb68ffff6471600c66030eea3e7ffc462595fb70b9502f37df1651c77",
+  "fullReferenceDecision": "retake",
+  "settings": {
+    "fps": 24,
+    "intervals": 21,
+    "keys": 22,
+    "durationSeconds": 0.875,
+    "loop": false,
+    "initialNeutralFrame": 0,
+    "terminalHoldFrames": [
+      16,
+      21
+    ],
+    "displayScale": 1.6
+  },
+  "geometry": {
+    "samples": 85,
+    "intervalsBetweenSamples": 0.25,
+    "neutralDeckClearanceUU": 0.024867067912371255,
+    "measuredStaticPedestalRadiusUU": 33.60000045884473,
+    "certifiedDesignPedestalRadiusUU": 33.6,
+    "staticPedestalMeasuredExcessOverDesignUU": 4.588447310993615e-07,
+    "maxBodyRadiusUU": 26.61145927512595,
+    "bodyRadiusLimitUU": 33.6,
+    "maxSoleDriftUU": {
+      "fore_paw.L": 0.0011666890223484333,
+      "fore_paw.R": 0.0011655789232062307,
+      "hind_paw.L": 0.00038012763784823757,
+      "hind_paw.R": 0.0026781874791316444
+    },
+    "soleVertexCounts": {
+      "fore_paw.L": 112,
+      "fore_paw.R": 107,
+      "hind_paw.L": 154,
+      "hind_paw.R": 152
+    },
+    "worstDeckClearanceUU": 0.024127016653375577,
+    "maxFixedBoneDriftUU": 0.0011692970337855103,
+    "maxRigidHeadDeviationUU": 1.7160530195842767e-05,
+    "maxCrownDeviationUU": 1.7160530195842767e-05,
+    "crownVertexCount": 2826,
+    "crownMinimumHeadWeight": 1.0,
+    "rigidHeadVertexCount": 6316,
+    "muzzleProxyVertexCount": 315,
+    "initialNeutralVertexDriftUU": 0.0,
+    "maxTerminalHoldVertexDriftUU": 0.0,
+    "terminalDisplacementFromNeutralUU": 5.02632086857591,
+    "deckRegionVertexCounts": {
+      "muzzle": 315,
+      "tail": 655,
+      "belly": 88
+    },
+    "minDeckRegionClearanceUU": {
+      "muzzle": 34.93255220200204,
+      "tail": 2.8562510220935806,
+      "belly": 15.68885917694168
+    },
+    "terminal": {
+      "frame": 16.0,
+      "bodyRadiusUU": 25.94894111487979,
+      "deckRegionClearanceUU": {
+        "muzzle": 34.93255220200204,
+        "tail": 2.8562510220935806,
+        "belly": 15.68885917694168
+      },
+      "terminalHoldVertexDriftUU": 0.0,
+      "pelvisOffsetUU": [
+        5.960464477539062e-07,
+        -3.4552556371636456e-08,
+        -1.2999987602233887
+      ],
+      "deckClearanceUU": 0.024559603321391066,
+      "maxVertexDriftUU": 5.02632086857591,
+      "soleDriftUU": {
+        "fore_paw.L": 0.0003323161735650214,
+        "fore_paw.R": 0.0003530200833441911,
+        "hind_paw.L": 0.00023877566024685,
+        "hind_paw.R": 0.0026781874791316444
+      },
+      "fixedBoneDriftUU": 0.00033794177862510755,
+      "rigidHeadDeviationUU": 1.060118383428384e-05,
+      "crownDeviationUU": 1.060118383428384e-05,
+      "chestOffsetUU": [
+        -0.13999521732330322,
+        -3.904224499251541e-08,
+        -2.200000286102295
+      ],
+      "muzzleMedianOffsetUU": [
+        0.08260954137114496,
+        1.0338948053245645e-07,
+        -3.7997374656512406
+      ]
+    }
+  },
+  "rootSkinCluster": {
+    "preview": {
+      "fbxVersion": 7300,
+      "rootInfluenceCount": 3096,
+      "maximumWeightDifference": 0.0
+    },
+    "frozenSeed": {
+      "fbxVersion": 7300,
+      "rootInfluenceCount": 3096,
+      "maximumWeightDifference": 0.0
+    }
+  },
+  "baselineRebase": {
+    "sourceRelativeToOwnFrame0": true,
+    "exactNeutralTarget": "/Game/PipelineCandidates/TheJackalope/H2Anim/AM_TheJackalope_Idle",
+    "maxUnrebasedNeutralDelta": [
+      0.06044636875925356,
+      0.2752581493116657,
+      1.3113020287391919e-06
+    ],
+    "method": "Transport the source world rotation and translation deltas, preserve scale, pin fixed bones, and convert each world pose to animation tracks against its parent."
+  },
+  "combinedAssemblyStrictRadiusPass": false,
+  "boardRuns": 0,
+  "files": {
+    "AM_TheJackalope_DeathSettle_FlowCueTrial.blend": {
+      "sha256": "6d9b73626999d26f547f34a9f051f0c9218345a27c122d47f966e19e97d032cb",
+      "bytes": 1762107
+    },
+    "AM_TheJackalope_DeathSettle_FlowCueTrial.fbx": {
+      "sha256": "d29c2b1b5c45cc3efbeeb8a9df5f5d665025b231ad2370ed4aa734ad438c1cdd",
+      "bytes": 156108
+    },
+    "preview-package/AM_TheJackalope_DeathSettle_FlowCueTrial.uasset": {
+      "sha256": "2791d0295446e9fefbcfb70555758f8b6c6fa4e07685dc50b8b36343902f00d9",
+      "bytes": 73717
+    },
+    "authoring.json": {
+      "sha256": "4eb30aab08244aa00b4aa3d08357fc1639ebacb5a4dff81c5170f2fcc353bfcc",
+      "bytes": 97890,
+      "scratchOriginalSHA256": "e38e3aa657d8ed278cad5900924170ae47ac587fe305d7e930e7a5636796c425"
+    },
+    "blender-roundtrip.json": {
+      "sha256": "a0c6936b530350f02631a60807b832e411d14d2988cd0f32938a5a339b37d618",
+      "bytes": 98135,
+      "scratchOriginalSHA256": "0bdcf6ea70a99b01fe27d3458fca4f09c4fdc1f680d4d813798998a8d3ec83eb"
+    },
+    "unreal-import.json": {
+      "sha256": "da6cbc044237f0447e313e7a7ee3bbec44b2847335b54109995695d5b520e628",
+      "bytes": 1872,
+      "scratchOriginalSHA256": "98563b4496d02eb39e658a21230596482004c3fd2df87f7aecd493ac252d8dc9"
+    },
+    "unreal-readback.json": {
+      "sha256": "5dcf6c2bb7ec1c39d083d0a89be03df3b99c6b088a8341322e48fff026b6a41a",
+      "bytes": 1966,
+      "scratchOriginalSHA256": "0e37820f651ac3592b287715446a927ca3ab9e80246a93bea11ffb967e47adba"
+    },
+    "unreal-skinned-readback.json": {
+      "sha256": "3212a402f08686e23abf8d781b42eefee5c3b989ca641d843d281ac319bb6929",
+      "bytes": 97482,
+      "scratchOriginalSHA256": "faeb3ac5089fd8bea6cef1ee2f095a4df9c4b4e8985bed6c9f5d8fe1ed38ba96"
+    },
+    "scripts/author_jackalope_deathsettle.py": {
+      "sha256": "6cf260c207c60d02dce1d397fe176a40956261457d936f8222102989f96a23a0",
+      "bytes": 21885
+    },
+    "scripts/jackalope_deathsettle_ue.py": {
+      "sha256": "6cfbef9f412c994181780ef8559ef6471ab83a8c1ad0b83cc326f1d4c0318274",
+      "bytes": 13838
+    },
+    "scripts/audit_jackalope_deathsettle_ue_skin.py": {
+      "sha256": "a98d538340b19414baa3c46d6b24c3de0a27768d45f786ed5d645fcc5d5b14f6",
+      "bytes": 6591,
+      "scratchOriginalSHA256": "92e00a9a31cc62000684cf907cf8319132daeba5eca64cb5cbd9a055f9771a4c",
+      "previousSHA256": "2f932c5d5c301308aeae1c22fd32debf207c8a0969b0016f485d0911ef2f51a9"
+    }
+  },
+  "sealedRootAuditHelper": {
+    "path": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/scripts/ue_fbx_weighted_root.py",
+    "sha256": "e8c4a6ee817fe8a5838dd5f8442b21d12fcdbe62b5ea48df69c7e63ae7cb8aaf"
+  },
+  "flowControls": {
+    "status": "prepared",
+    "receipt": "../control-pair/control-pair.json",
+    "sha256": "936db5aa6aad06d79f2ac2ba363262bfebfeb91509b79a6bf30cc5b2c16c26a5"
+  }
+}
