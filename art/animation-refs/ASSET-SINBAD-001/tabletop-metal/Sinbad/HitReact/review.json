@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Sinbad-HitReact",
+  "packetId": "840d01f63532094de7867fe87c90a08db71a5f943bf3be70aded23fcdeae9aed",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the same studio neutral, profile, and exact installed f2. Both decisions were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "cf5f29d99863d769921c6ec3c02f3e42b99c39bbdfae64535f3407b01a637df7",
+    "fps": 24,
+    "frame": 2,
+    "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-hit-death.json",
+    "proofSHA256": "166fb7cb2e452af77e407c122a280534aacf651e098a7dd35083009249b144d3",
+    "use": "Use the proven stock PNG as both Start and End. The exact f2 is a supplemental visual amplitude check only."
+  },
+  "sharedObservation": {
+    "X": "Boots and rim stay within about one pixel during the main movement. The sabre rises in front of the head while the free hand moves across the chest. The pose approaches neutral and drifts again at the tail.",
+    "Y": "The sabre rises above the head and then sweeps across the body. Both boots move against the stationary rim. Extended pose at f61 instead of the requested reset. Both assets have distinct AAC transients."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X first moves f15–17, blade top reaches y97 px at f22 versus installed f2 y158, holds a broad guard f24–38, then follows with an outward sweep f39–45. Near neutral f68–89 before re-drift. Y lifts by f9–11 and extends across the body through f65, with approx (−6,+3)/(+8,−3) px toe-patch shifts around f27 against still rim."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X free hand starts f14–16 and nears chest by f18. Prolonged guard f24–38 is unlike compact f2. Settles near neutral around f58–65 but at f93 toe patches have shifted (+3,−1)/(−2,+1) px. Y pivots by f18, left support around (−6,+4) px at f28, and reaches near rest only f84."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          17,
+          18
+        ],
+        "seconds": [
+          0.708,
+          0.75
+        ],
+        "motion": "A qualitative onset cue for the small upper-body reaction. Use installed f2 for all pose geometry and amplitude."
+      }
+    ],
+    "rigNotes": "Keep the compact installed f2 support and grip. X has a −26.4 dBFS impulse near 1.06 s. Y peaks at −35.7 dBFS with more than one pulse."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/HitReact/A/ref.mp4",
+      "sha256": "85e7ecd1f05a838a7119589cb2ed514db63127f3e6e2583b628f6ed6eea9a9cd"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/HitReact/B/ref.mp4",
+      "sha256": "03831b87a438032b88da4f9fb51c3576269ad56e038777a0cf9e8e82da3682bf"
+    }
+  ],
+  "packet": {
+    "packetId": "840d01f63532094de7867fe87c90a08db71a5f943bf3be70aded23fcdeae9aed",
+    "clipId": "Sinbad-HitReact",
+    "variantMapSha256": "f93abf209e2113ec62a982686582a6695d855c202dc881c858be7d47cb4080c2",
+    "payloadSha256": {
+      "brief.md": "c0f6b087bbf168152465d459af01dd46e241670b51785f85ad032a77794bfca6",
+      "figure.png": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+      "peak.png": "cf5f29d99863d769921c6ec3c02f3e42b99c39bbdfae64535f3407b01a637df7",
+      "profile.png": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+      "X-frames.jpg": "85f98b477ee6ede1de2e6fd8e58c1d81d092b2c83b43b638089b34baa672de76",
+      "X.mp4": "9abcfe953f4b3b4f4f7fa2e988f64d5b74046a91e64982e400b4039a2891c1eb",
+      "Y-frames.jpg": "0b384227cb419d7b4d65fee55142f0b13abee2b375b8c56cb7a245b0506196ab",
+      "Y.mp4": "4a90f649a14fac27c891200d00ec53b503edbce39598d83f724446a377617372"
+    }
+  }
+}
