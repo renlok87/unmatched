@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Bigfoot-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and side profile for an unrigged concept, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "referenceClass": "concept_only",
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "dffa4a4449704b71f4076edf5452e67aef69d68dbc57a678cce1e47564eb67b0",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "Both start early and sweep across the chest. X shifts the rim 4 px and near sole 8 at f28, then returns near stock by f43. Y shifts hips while its main sweep spreads f24–34 and returns near stock only f49–50 before renewed drift. No separable compact recoil."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X broad motion starts by f8; f24–25 blurs the arm. X tracks near neutral f43–93. Y has its largest curl by f27, has not reset at f44 and drifts again f89–93. In X f40–43 the shoulder drops toward rest while both sole and rim patches are registered. No defensible recoil to transfer."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Large early sweeping arm motion with overall image and foot shifts. Near-neutral recovery is stable.",
+    "Y": "Large across-body curl with some shoulder contour deformation, delayed recovery and final whole-body drift."
+  },
+  "transfer": {
+    "status": "recovery_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "startFrame": 40,
+        "endFrame": 43,
+        "startSeconds": 1.667,
+        "endSeconds": 1.792,
+        "allowed": "Near shoulder easing down toward stock only, after rigging. Exclude blurred forearm and finger trajectory.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Author a compact chest or shoulder recoil separately. No generated recoil section is clean enough to transfer."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/ref.mp4",
+      "sha256": "5bbff86e7546ef235f9c79226d0b74fe8568d84c13ffbdbe431be5fcaf94aaad"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/ref.mp4",
+      "sha256": "ff995024503ceca41a9207c893d369f44906305ad91da56dbabba59e7d3989cd"
+    }
+  ],
+  "packet": {
+    "packetId": "dffa4a4449704b71f4076edf5452e67aef69d68dbc57a678cce1e47564eb67b0",
+    "clipId": "Bigfoot-HitReact",
+    "variantMapSha256": "c3a24e8cbc6ec79be73c162860eb17d086dc02da05f34dadcb850efee701ac32",
+    "payloadSha256": {
+      "brief.md": "e4cf8fa176750631565f535f0da2d4ed4214899b767a7e5d8c1df28cd3300811",
+      "end.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "figure.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "profile.png": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+      "X-frames.jpg": "e4555d46a1d26bb1981316fa0b30f66a9c205a0ea9d6fcbcbbaa8a3f09d296db",
+      "X.mp4": "4452aa9f2b616bb1efe05cd4ac9b71227e81d8992dfecc0b7e2285041b194232",
+      "Y-frames.jpg": "3e2d8a481b5a6fbab10233d682c4e4ca9cb857ee3a87597568b4d9bf71c61178",
+      "Y.mp4": "d4110f49038eca761e44b712aea7eb8d46cd48fb738e73443460b636047cbef5"
+    }
+  }
+}

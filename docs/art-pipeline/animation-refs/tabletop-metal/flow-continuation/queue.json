@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:40:56+00:00",
+  "updatedAt": "2026-11-29T10:42:35+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -16746,9 +16746,266 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Bigfoot-HitReact",
+      "projectTitle": "Unmatched — Bigfoot HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/769182c2-66ac-4eac-a40e-0c5b8ddaa8e6",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+        "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+          "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Bigfoot",
+        "assetId": "ASSET-BIGFOOT-001",
+        "installedIdle": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+          "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+        },
+        "rig": {
+          "root": null
+        },
+        "nativeHitReactAvailable": false,
+        "targetPlanTiming": {
+          "fps": 24,
+          "intervals": 10
+        },
+        "implementationGate": "Articulated skin and an in-game recoil pose need verification before motion transfer."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.18,
+        "oneAccentAround": 1.42,
+        "exactEndFrom": 1.82,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json",
+      "variants": [
+        {
+          "id": "Bigfoot-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткое боковое движение грудной клетки.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Give one short sideways check high in the rib cage. The head may follow by a fraction. Keep the pelvis, lower body and hands still.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
+            "sha256": "a793f37de0d9c151c0e1ffa3c384d048d3730b8d094964c689d369899df1785c"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/ref.mp4",
+            "sha256": "5bbff86e7546ef235f9c79226d0b74fe8568d84c13ffbdbe431be5fcaf94aaad"
+          },
+          "submittedAt": "2026-11-29T10:40:32.808Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "ebeb6902",
+          "mediaUrl": "https://flow.google.com/project/769182c2-66ac-4eac-a40e-0c5b8ddaa8e6/edit/17166c42-4c36-48a2-b1f8-49c8912de7c4",
+          "downloadRequestedAt": "2026-11-29T10:41:36.190Z",
+          "downloadedAt": "2026-11-29T10:41:37.560288+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/ref.mp4",
+            "sha256": "5bbff86e7546ef235f9c79226d0b74fe8568d84c13ffbdbe431be5fcaf94aaad",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "399795"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 28,
+                "seconds": 1.167
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 44,
+                "seconds": 1.833
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Silver_Bigfoot_miniature_animation_ebeb6902.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.7,
+              "max_volume": -26.7
+            }
+          },
+          "verifiedAt": "2026-11-29T10:41:48.423Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "dffa4a4449704b71f4076edf5452e67aef69d68dbc57a678cce1e47564eb67b0",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json"
+          }
+        },
+        {
+          "id": "Bigfoot-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Короткий отвод плеча и локтя.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Briefly retract one shoulder and bend the same elbow slightly, then release directly to Start. The free hand on the opposite side, pelvis and feet stay pinned.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
+            "sha256": "6039b4936c6c5994bda143fa9b2a18d1ceda240edc44d3c40d2269e37da9ff42"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/ref.mp4",
+            "sha256": "ff995024503ceca41a9207c893d369f44906305ad91da56dbabba59e7d3989cd"
+          },
+          "submittedAt": "2026-11-29T10:40:35.749Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a161b1af",
+          "mediaUrl": "https://flow.google.com/project/769182c2-66ac-4eac-a40e-0c5b8ddaa8e6/edit/3363da0a-fad6-4bc4-b2a2-e3aa1e186c72",
+          "downloadRequestedAt": "2026-11-29T10:41:42.019Z",
+          "downloadedAt": "2026-11-29T10:41:44.411279+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/ref.mp4",
+            "sha256": "ff995024503ceca41a9207c893d369f44906305ad91da56dbabba59e7d3989cd",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "392242"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 28,
+                "seconds": 1.167
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 44,
+                "seconds": 1.833
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Bigfoot_miniature_performing_sho…_a161b1af.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.2,
+              "max_volume": -33.2
+            }
+          },
+          "verifiedAt": "2026-11-29T10:41:48.423Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "dffa4a4449704b71f4076edf5452e67aef69d68dbc57a678cce1e47564eb67b0",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json"
+          }
+        }
+      ],
+      "referenceClass": "concept_only",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "dffa4a4449704b71f4076edf5452e67aef69d68dbc57a678cce1e47564eb67b0",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Bigfoot-HitReact-A",
+  "nextGenerationVariant": "Bigfoot-DeathSettle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -16764,17 +17021,14 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Bigfoot-HitReact",
-    "projectTitle": "Unmatched — Bigfoot HitReact A-B",
-    "projectUrl": "https://flow.google.com/project/769182c2-66ac-4eac-a40e-0c5b8ddaa8e6",
+    "clip": "Bigfoot-DeathSettle",
+    "projectTitle": "Unmatched — Bigfoot DeathSettle A-B",
+    "projectUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806",
     "status": "rendering",
     "input": {
       "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
       "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
-      "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
-      "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png",
       "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
       "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
       "studioReceipt": {
@@ -16801,53 +17055,53 @@
       "rig": {
         "root": null
       },
-      "nativeHitReactAvailable": false,
+      "nativeDeathSettleAvailable": false,
       "targetPlanTiming": {
         "fps": 24,
-        "intervals": 10
+        "intervals": 21,
+        "lastPose": "terminal"
       },
-      "implementationGate": "Articulated skin and an in-game recoil pose need verification before motion transfer."
+      "implementationGate": "Articulated skin and a final in-game pose need verification before motion transfer."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 1.18,
-      "oneAccentAround": 1.42,
-      "exactEndFrom": 1.82,
+      "holdStartUntil": 0.7,
+      "exactEndFrom": 2.2,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json",
     "variants": [
       {
-        "id": "Bigfoot-HitReact-A",
+        "id": "Bigfoot-DeathSettle-A",
         "variant": "A",
         "status": "submitted",
-        "boundedDirection": "Короткое боковое движение грудной клетки.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Give one short sideways check high in the rib cage. The head may follow by a fraction. Keep the pelvis, lower body and hands still.",
+        "boundedDirection": "Небольшое оседание груди и подбородка.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let the chest and chin lower slightly as one weighted motion. The original long hands remain empty and low; keep the shape of the back and the fur consistent. Both knees stay close to their original pose.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
-          "sha256": "a793f37de0d9c151c0e1ffa3c384d048d3730b8d094964c689d369899df1785c"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
+          "sha256": "149637dca9c13bd26587d748b5003590c85f7c4050520c3c05807c6fc703dfd3"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:40:32.808Z",
+        "submittedAt": "2026-11-29T10:42:14.715Z",
         "inputVerified": true
       },
       {
-        "id": "Bigfoot-HitReact-B",
+        "id": "Bigfoot-DeathSettle-B",
         "variant": "B",
         "status": "submitted",
-        "boundedDirection": "Короткий отвод плеча и локтя.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Briefly retract one shoulder and bend the same elbow slightly, then release directly to Start. The free hand on the opposite side, pelvis and feet stay pinned.",
+        "boundedDirection": "Небольшое опускание плеча и длинной руки.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let one shoulder and its already low empty arm relax a fraction first, then let the chin settle. Keep the opposite hand low and unchanged. Both soles bear weight without a shift or step.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
-          "sha256": "6039b4936c6c5994bda143fa9b2a18d1ceda240edc44d3c40d2269e37da9ff42"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+          "sha256": "8c124198c7e3780f20b78197f60195b7176c4c7e91ad6ce92cd3c6a1ae12daaa"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:40:35.749Z",
+        "submittedAt": "2026-11-29T10:42:18.608Z",
         "inputVerified": true
       }
     ],
@@ -17505,6 +17759,18 @@
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
         "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
         "use": "Identical neutral in both frame slots. Concept only."
+      }
+    },
+    "Bigfoot-DeathSettle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/flow-death-settle-prepared.json",
+        "sha256": "4c6d1f67e5b2dc6dfdf82c552f1eaf4407ad09100c48f28a52b015a995c18639"
+      },
+      "neutralControl": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "use": "Exact neutral in Start. No native terminal reference; concept only."
       }
     }
   },
