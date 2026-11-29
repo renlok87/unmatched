@@ -10,6 +10,8 @@
 
 Каждая фигура имеет Idle, LungeAttack, HitReact и DeathSettle. Контакт выпада приходится на кадр 7 при частоте 24 кадра/с. В Win64 найдены все 70 ресурсов, в том числе 40 клипов. Клиент поставил все десять фигур в каждую из четырёх поз на обеих досках с металлическими материалами. Прошли 39 тестов Unreal и повторный прогон 48 серверных партий с теми же итогами журналов. [Состав Win64](animation-package-proof.json) · [Трассы поз](animation-board-proof.json) · [Marmoreal](animation-marmoreal.jpg) · [Sarpedon](animation-sarpedon.jpg)
 
+Коммит с анимациями `79a412f12` интегрирован в локальную `fix/admin-panel`. Редактор пересобран, проверенный клиент Win64 перенесён в основной checkout с тем же отпечатком исходников.
+
 ## Озвучка
 
 Для каждого из 18 героев требуется 42 отдельных файла. Реплики записываются на английском и привязываются к EN/RU субтитрам. Набор покрывает выбор героя, начало партии и хода, атаку, защиту, схему, эффект способности и открытых карт, потерю здоровья, поражение, победу и реакции без слов. Звуки закрытого решения одинаковы для обоих игроков до его раскрытия.
@@ -53,4 +55,4 @@
 | Robin Hood | Nimble recorder and plucked lute over a soft frame drum, an arched four-note woodland signal. Three brief stings, call, confident answer and a quiet falling echo. Instrumental. |
 | Bloody Mary | Bowed glass and low strings, slow footsteps and a distinctive three-note contour. Three clean short cadences, appearing, resolved dark chord and silence after an unfinished phrase. Instrumental. |
 
-У SYNTX текущий токен вернул HTTP 401 с сообщением `Token has expired`. Закреплённое окно Chrome не открылось через Computer Use. Помощник ответил, что уже обслуживает запрос. Окно Playwright не содержит закреплённых вкладок профиля. Без доступа к этим сессиям новые записи и музыка не сгенерированы.
+SYNTX вернул HTTP 401 с сообщением `Token has expired`. В Chrome найдена закреплённая вкладка Google Flow Music, а в Google Vids открыт пустой проект для Чёрной Бороды и Пандоры. Общий сеанс Computer Use параллельно обслуживает видеореференсы и теряет состояние окна между проверкой и вводом. В отдельном сеансе Playwright нет авторизованных вкладок профиля. Озвучка 18 героев и стинги девяти героев остаются в работе.
