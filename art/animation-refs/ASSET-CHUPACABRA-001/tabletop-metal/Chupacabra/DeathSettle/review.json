@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Chupacabra-DeathSettle",
+  "packetId": "aec965bb5ddb0120b057eeb4b69fe30f5ce2838b86bcf0be7f36a45807d3c1ae",
+  "reviewProtocol": "Two independent blind reviews of the same packet. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "sharedObservation": "Опора и камера выглядят стабильными. Оба ролика проходят ниже заданной конечной позы и затем приподнимают корпус. Оба пропускают целевой момент 1,8 с. B сохраняет более близкий к заданному силуэт в финале.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "aec965bb5ddb0120b057eeb4b69fe30f5ce2838b86bcf0be7f36a45807d3c1ae",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Наклон начинается f6–8. С f24 меняется контур хвоста, к f43 он тянется за обод. На f43–64 корпус ниже End. Поза приближена к End на f88, затем голова снова начинает подниматься.",
+        "Y": "Движение начинается f13–14. С f16–20 меняется видимый участок хвоста. Глубокий наклон на f43–64 и последующий подъём. Поза близка к End на f85–93."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          13,
+          15
+        ],
+        "seconds": [
+          0.542,
+          0.625
+        ],
+        "observation": "Начало небольшого осевого наклона груди и головы."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "aec965bb5ddb0120b057eeb4b69fe30f5ce2838b86bcf0be7f36a45807d3c1ae",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Движение видно до f10, хвост выходит влево к f24 и выходит далеко за исходный контур на f48–60, меняются контуры ног и кистей. На f88 поза лишь ненадолго приближается к End.",
+        "Y": "На f43 вершина гребня около 43 пикселей ниже End. Низкий перегиб сохраняется на f48–60, видимый зубчатый участок хвоста исчезает, затем корпус поднимается. Поза близка к End только на f84–93."
+      },
+      "cue": null
+    }
+  ],
+  "poseCheck": {
+    "method": "Mean absolute grayscale difference on the upper-figure pixels where the resized Start and End controls differ by more than 20 levels.",
+    "units": "8-bit grayscale levels",
+    "reference": "End",
+    "samples": [
+      {
+        "frame": 43,
+        "A": 32.21,
+        "B": 34.69
+      },
+      {
+        "frame": 86,
+        "A": 9.52,
+        "B": 4.07
+      },
+      {
+        "frame": 93,
+        "A": 18,
+        "B": 4.57
+      }
+    ]
+  },
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [
+      {
+        "variant": "B",
+        "frames": [
+          13,
+          15
+        ],
+        "seconds": [
+          0.542,
+          0.625
+        ]
+      }
+    ],
+    "rigNotes": "Момент начала наклона отметил один рецензент. Для постановки конечной позы использовать проверенный End с f23 игрового рига. В итоговом движении обе опоры и подставка должны сохранять положение."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/DeathSettle/A/ref.mp4",
+      "sha256": "cac4e00c575374e99004238ee488bb270cad610961bd310b8b7781b208a8b9fb"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/DeathSettle/B/ref.mp4",
+      "sha256": "176734ef2f501591ec5841ab16777a60b5e67f265b6c09f62c0ea5045e3a5e1f"
+    }
+  },
+  "packet": {
+    "packetId": "aec965bb5ddb0120b057eeb4b69fe30f5ce2838b86bcf0be7f36a45807d3c1ae",
+    "clipId": "Chupacabra-DeathSettle",
+    "variantMapSha256": "9b53e7d1483933a31df7ec9826068d76d3465d30aa4abf7c386e1cc8c066a08f",
+    "payloadSha256": {
+      "X.mp4": "4b13b4d8e132e63d983c7acd3eeb44e763d7196bf0660ff617200d612eb8ba9a",
+      "Y.mp4": "3aae09de94d94abf28932a682612220b1b844afaa78474bd34391203adbcb3b5",
+      "figure.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+      "profile.png": "e34ae3f874013353d4f6492a9b3dd0b548cc8fb6db7f299c14cf51501460fb88",
+      "X-frames.jpg": "1d41be8c3ac9384ed2da7f6b3304f72f1cad8695e4a30067b5c953ccf2969ba2",
+      "Y-frames.jpg": "988bfea9b83d1d76f819b1937b041345966b621f4028aa20baa817b758f6d03b",
+      "brief.md": "9cfb4722728aa1728877664b51c9c1f837e46d010986fa3448584b342100153e",
+      "end.png": "89fc9225f067d999a442f9a9eb3c74f1a20527b48cedb3ae3f5e351097070038"
+    }
+  }
+}
