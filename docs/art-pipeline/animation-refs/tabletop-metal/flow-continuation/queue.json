@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T08:41:25.124Z",
+  "updatedAt": "2026-11-29T08:54:18+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -2259,21 +2259,809 @@
         "packetId": "5dfb1ba8baf1cf5fb8416607959f2a63e6e0bd0388d84278eb347525801879f5",
         "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrWatson-Idle",
+      "projectTitle": "Unmatched — Dr. Watson Idle A-B",
+      "projectUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+        "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+        "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
+        "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
+          "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+          "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+        }
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "a06585bde6091b3b85481b96516ee30cb27bece81e7f87c7a5332aa7a66eba87"
+        },
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "f70e8985544b9a3ed595352c20895cad9f2d43026c66e00a21530131c78eedee"
+        },
+        "sourceGate": "source_identified",
+        "artHubAssetId": "ASSET-DR-WATSON-001",
+        "role": "Sherlock Holmes sidekick",
+        "rosterReadback": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/current-readback.json",
+          "sha256": "190ad8af8cc7ffb45b5ebe2f2f49a2dd7d325dd0f311ad25370ede225048f837"
+        },
+        "boardCoverage": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/runtime-links/coverage/readback.json",
+          "sha256": "fa6896c2f47d5f5a478dd9e371d07d0605d8610dbe31915f4a1939bb4249a4a1"
+        },
+        "officialPackagedRegistry": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/win64-current/readback.json",
+          "sha256": "df94e7045a6a5dc8e0e1787644d136a1c6e2e523792e60b4ac3a8391260a0c92"
+        },
+        "boards": {
+          "Marmoreal": {
+            "scaleCapture": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/capture.json",
+              "sha256": "ea17749a950165f87c2127f5b8105432714e79be6319b98383f8b526f5b209e6"
+            },
+            "K2": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-DrWatson.png",
+              "sha256": "fa283ac82bb6188280990af2e11321caeb4731f5684ebc9a222de3a72bb8c44c"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/trace.txt",
+              "sha256": "5e6f0d643ba910df5a57e0e6283a264f117dea3ae8819670eb95240b6a2f47f4"
+            },
+            "runtimeCell": "M13",
+            "runtimeTeam": "P1",
+            "clipsLoaded": "4/4"
+          },
+          "Sarpedon": {
+            "scaleCapture": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/capture.json",
+              "sha256": "09b3460f8e059b7bf276a0b50b5525dc170cf1757090d419d6b3bc0fd1e2e264"
+            },
+            "K2": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/K2-DrWatson.png",
+              "sha256": "ce69ee4706f587c287e36ec13327ff2768f09a2884271dd6c491868040a5bbf4"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/trace.txt",
+              "sha256": "d0c97914eb0fa000d3330222923b858446eb90adbab9f79bf963a4931a79e451"
+            },
+            "runtimeCell": "S13",
+            "runtimeTeam": "P2",
+            "clipsLoaded": "4/4"
+          }
+        },
+        "boardEvidenceScope": "Both boards show the canonical tabletop mesh/base and 4/4 clips loaded, with P1 and P2 represented. These captures do not provide a per-Idle sampled pose sweep.",
+        "runtimeAsset": "/Game/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.AM_DrWatson_Idle",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/export/AM_DrWatson_Idle.fbx",
+          "sha256": "48fd85e9cdc096f8e4c02dbbd6977cfc9cbbf4c33dec26f8719ee5ecb79fa5b7"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.uasset",
+          "sha256": "9a53f94683f8e6ead395892831b6a45777df51c4c7aad0d0d86be9065bb99608"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "DrWatson",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SK_DrWatson_H2LD.fbx",
+            "sha256": "7a78a7b9b63d78671544ae6f7016756daf5d72689acad32d731d126207714e9c"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SM_DrWatson_H2LD_Base.fbx",
+            "sha256": "c1a346272144010562cb386612f3149fa832e94b4dd5f75c5cc0bf2814d53d48"
+          }
+        },
+        "sourceGameRigAndMesh": {
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.uasset",
+            "sha256": "7534d7f83649fe30f2e24779fcd4be34b5205393621677f38bca92c5aad9a4d9"
+          },
+          "mesh": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal.uasset",
+            "sha256": "2a96b5d02bbb80effb05d2acdbc4dba6614c5ffafd099252b87bcefbc8b82f92"
+          },
+          "pedestal": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base.uasset",
+            "sha256": "b1aa0f506abe0adbcbb5f1c272fc17e73cd36dae9655e0000346d2ecd87e0461"
+          }
+        },
+        "scaleEnvelopeEvidence": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+          "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
+        },
+        "contactEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/contact-Idle.json",
+          "sha256": "36e003d049264f58677ca782ac0ea0518151d173c1033d91b868f297aa27d79c"
+        },
+        "gripEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/grip-Idle.json",
+          "sha256": "8317c9441c0c2afe097ffc4c207c31d5ef195961e5a393ff03735e42dd44c9d8"
+        },
+        "uePoseTiming": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/ue-measure-clips.json",
+          "sha256": "82761e19ac30a46dbb7f5f3dbc1c09f72f73da32750624762380685bed0cb657"
+        },
+        "fps": 24,
+        "intervals": 56,
+        "keys": 57,
+        "lengthSeconds": 2.3333333333333335,
+        "loop": true,
+        "neutralReturnFrame": 56,
+        "rootMotionEnabled": false,
+        "foregroundAccentFrame": 26,
+        "foregroundAccentSeconds": 1.0833333333333333,
+        "weaponBonePeakDisplacementUU": 0.7039,
+        "weaponRelativeRightHandMaxDeg": 0.0,
+        "supportMasksVertexCount": {
+          "L": 778,
+          "R": 623
+        },
+        "pinnedSupportFrames": {
+          "L": 57,
+          "R": 57
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 2e-06,
+          "R": 2e-06
+        },
+        "neutralSeamShiftOfFigureHeight": 0.0,
+        "neutralSeamVelocityOfFigureHeight": 5.4e-05,
+        "boardScale": 1.599977731704712,
+        "bodyAndPropsBoardRadiusUU": 22.00236217166282,
+        "baseBoardRadiusUU": 25.95804020841433,
+        "maxBoardRadiusUU": 25.95804020841433,
+        "boardRadiusLimitUU": 33.6,
+        "archivedEnvelopeSamples": 113,
+        "propAttachments": {
+          "revolver": "right hand, rigid",
+          "medicalBag": "left hand, rigid"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 2.75,
+        "holdEndUntil": 4.0
+      },
+      "variants": [
+        {
+          "id": "DrWatson-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Перехватывает вес сумки движением плеча и оглядывается",
+          "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Let the left shoulder make one tiny adjustment under the medical bag while the head gives a slight attentive glance. The bag follows the left hand as one rigid shape and stays beside the coat. Ease both back.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/ref.mp4",
+            "sha256": "61abc7461bc0e083605d0d5660df97d735222836ccf2cb7f76998faa12d674c4"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:43:51.484Z",
+          "generationReadyAt": "2026-11-29T08:44:49.601Z",
+          "mediaUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f/edit/7f988765-2b53-4846-8b14-15c8e14b0e4d",
+          "downloadRequestedAt": "2026-11-29T08:45:01.690Z",
+          "downloadedAt": "2026-11-29T08:45:01.835937+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/ref.mp4",
+            "sha256": "61abc7461bc0e083605d0d5660df97d735222836ccf2cb7f76998faa12d674c4",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "347174"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_subtle_movement…_3bcd7bc3.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -70.4,
+              "max_volume": -38.8
+            }
+          },
+          "verifiedAt": "2026-11-29T08:45:46.131Z"
+        },
+        {
+          "id": "DrWatson-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Слегка поднимает правое предплечье и снова расслабляет",
+          "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Make one tiny lift at the right elbow while the fist and its revolver remain together near the same held direction. Let the chest follow a fraction, then relax the elbow once. The bag stays beside the coat.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/ref.mp4",
+            "sha256": "48975359fef285a00bd157ff9f393b2c0ad3b7d2724818b75d14bb3bc46f4622"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:44:05.180Z",
+          "generationReadyAt": "2026-11-29T08:44:49.601Z",
+          "mediaUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f/edit/2d979e02-49e8-4aba-aed0-a9272a28bbdb",
+          "downloadRequestedAt": "2026-11-29T08:45:15.910Z",
+          "downloadedAt": "2026-11-29T08:45:16.059255+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/ref.mp4",
+            "sha256": "48975359fef285a00bd157ff9f393b2c0ad3b7d2724818b75d14bb3bc46f4622",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "300745"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_subtle_movement…_28a7451c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -62.0,
+              "max_volume": -27.3
+            }
+          },
+          "verifiedAt": "2026-11-29T08:45:46.131Z"
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.png",
+        "sha256": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
+        "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.json",
+        "proofSHA256": "f89244ae6a55dacb15f4a68caa0fe9c831e0b746af2f39a30bf384954753659a",
+        "frame": 26,
+        "fps": 24,
+        "use": "Exact installed Idle f26 as supplemental amplitude check. Approved static neutral at Start/End differs slightly from animated f0."
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "a6d1ec05dd52d8f31227bab3fb0525505ab88255f011c0d61b78b35f8c183503",
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrWatson-LungeAttack",
+      "projectTitle": "Unmatched — Dr. Watson LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/fa10bf37-ff17-4870-b2f0-a7cf80672606",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+        "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+        "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
+        "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
+          "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f"
+      },
+      "runtimeBaseline": {
+        "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "a06585bde6091b3b85481b96516ee30cb27bece81e7f87c7a5332aa7a66eba87"
+        },
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "f70e8985544b9a3ed595352c20895cad9f2d43026c66e00a21530131c78eedee"
+        },
+        "sourceGate": "source_identified",
+        "artHubAssetId": "ASSET-DR-WATSON-001",
+        "role": "Sherlock Holmes sidekick",
+        "rosterReadback": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/current-readback.json",
+          "sha256": "190ad8af8cc7ffb45b5ebe2f2f49a2dd7d325dd0f311ad25370ede225048f837"
+        },
+        "boardCoverage": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/runtime-links/coverage/readback.json",
+          "sha256": "fa6896c2f47d5f5a478dd9e371d07d0605d8610dbe31915f4a1939bb4249a4a1"
+        },
+        "officialPackagedRegistry": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/game-primary/win64-current/readback.json",
+          "sha256": "df94e7045a6a5dc8e0e1787644d136a1c6e2e523792e60b4ac3a8391260a0c92"
+        },
+        "boards": {
+          "Marmoreal": {
+            "scaleCapture": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/capture.json",
+              "sha256": "ea17749a950165f87c2127f5b8105432714e79be6319b98383f8b526f5b209e6"
+            },
+            "K2": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/K2-DrWatson.png",
+              "sha256": "fa283ac82bb6188280990af2e11321caeb4731f5684ebc9a222de3a72bb8c44c"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/marmoreal/trace.txt",
+              "sha256": "5e6f0d643ba910df5a57e0e6283a264f117dea3ae8819670eb95240b6a2f47f4"
+            },
+            "runtimeCell": "M13",
+            "runtimeTeam": "P1",
+            "clipsLoaded": "4/4"
+          },
+          "Sarpedon": {
+            "scaleCapture": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/capture.json",
+              "sha256": "09b3460f8e059b7bf276a0b50b5525dc170cf1757090d419d6b3bc0fd1e2e264"
+            },
+            "K2": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/K2-DrWatson.png",
+              "sha256": "ce69ee4706f587c287e36ec13327ff2768f09a2884271dd6c491868040a5bbf4"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-02/sarpedon/trace.txt",
+              "sha256": "d0c97914eb0fa000d3330222923b858446eb90adbab9f79bf963a4931a79e451"
+            },
+            "runtimeCell": "S13",
+            "runtimeTeam": "P2",
+            "clipsLoaded": "4/4"
+          }
+        },
+        "boardEvidenceScope": "Both boards show the canonical tabletop mesh/base and 4/4 clips loaded, with P1 and P2 represented. These captures do not provide a per-Idle sampled pose sweep.",
+        "sourceGameRigAndMesh": {
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.uasset",
+            "sha256": "7534d7f83649fe30f2e24779fcd4be34b5205393621677f38bca92c5aad9a4d9"
+          },
+          "mesh": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SK_DrWatson_TabletopMetal.uasset",
+            "sha256": "2a96b5d02bbb80effb05d2acdbc4dba6614c5ffafd099252b87bcefbc8b82f92"
+          },
+          "pedestal": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/TabletopMetal/Meshes/SM_DrWatson_TabletopMetal_Base.uasset",
+            "sha256": "b1aa0f506abe0adbcbb5f1c272fc17e73cd36dae9655e0000346d2ecd87e0461"
+          }
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "lookdev_rig_source",
+          "sourceKey": "DrWatson",
+          "body": {
+            "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SK_DrWatson_H2LD.fbx",
+            "sha256": "7a78a7b9b63d78671544ae6f7016756daf5d72689acad32d731d126207714e9c"
+          },
+          "base": {
+            "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SM_DrWatson_H2LD_Base.fbx",
+            "sha256": "c1a346272144010562cb386612f3149fa832e94b4dd5f75c5cc0bf2814d53d48"
+          }
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_LungeAttack.AM_DrWatson_LungeAttack",
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/export/AM_DrWatson_LungeAttack.fbx",
+          "sha256": "2c7f69353e352f278815094c503b907f31c333dedeacdf5c5822b325667f0c81"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_LungeAttack.uasset",
+          "sha256": "8ff085557709f455ac3b379be5bdfb4d1c53f444721e4721eed7a18b69abe218"
+        },
+        "authorEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/author-LungeAttack.json",
+          "sha256": "a713b66db6feed0cfc5ccae8d315592e6e359380a78ee597d6a417ff4f1be314"
+        },
+        "uePoseTiming": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/ue-measure-clips.json",
+          "sha256": "82761e19ac30a46dbb7f5f3dbc1c09f72f73da32750624762380685bed0cb657"
+        },
+        "contactNotifyEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/evidence/stage7b-20261021/de010-apply.json",
+          "sha256": "30bb0ef11435883c03b2c50a1da43b1bd5827dda04fa58e4672710e9ea0398d6"
+        },
+        "contactEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/contact-LungeAttack.json",
+          "sha256": "ccff6b452ab293f4abbbd5b2a9117e11bcd466f7c11040c4379495b4884027e9"
+        },
+        "gripEvidence": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/grip-LungeAttack.json",
+          "sha256": "d5ed398e2a70b025b0961ed690b5301730a27b3a7182c8118eb2259318bedf7a"
+        },
+        "scaleEnvelopeEvidence": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+          "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
+        },
+        "studioContinuityProof": {
+          "path": "D:/CodexScratch/unmatched/drwatson-idle-flow-20261129/peak-proof.json",
+          "sha256": "206e3be1f86c0e6369d2764e561d3cd8be458e0c8fb7a792fb329227004c4605"
+        },
+        "studioNeutralRebuild": {
+          "path": "D:/CodexScratch/unmatched/drwatson-idle-flow-20261129/neutral-rebuilt.png",
+          "sha256": "534757d24552de8f4a5743e9907950836dc604abf1cbe19271600a76133c77a9"
+        },
+        "fps": 24,
+        "intervals": 14,
+        "keys": 15,
+        "lengthSeconds": 0.5833333333333334,
+        "contactFrame": 8,
+        "contactSeconds": 0.3333333333333333,
+        "contactNotify": "Contact",
+        "nativeNotifyClass": "S08ContactAnimNotify",
+        "contactUassetReceiptCommit": "0b9eee57d",
+        "largestMeasuredBoneDisplacementFrame": 7,
+        "largestMeasuredBoneDisplacementUU": 5.3593,
+        "neutralReturnFrame": 14,
+        "rootMotionEnabled": false,
+        "footSupport": "Both original placed shoes supported through all native keys, with no step.",
+        "supportMasksVertexCount": {
+          "L": 778,
+          "R": 623
+        },
+        "pinnedSupportFrames": {
+          "L": 15,
+          "R": 15
+        },
+        "supportDriftMaxOfFigureHeight": {
+          "L": 6e-06,
+          "R": 2e-06
+        },
+        "propAttachments": {
+          "revolver": "right hand, rigid",
+          "medicalBag": "left hand, rigid"
+        },
+        "propTipAtContactUnscaledUU": [
+          12.56,
+          -5.06,
+          35.46
+        ],
+        "propGripAngularDeviationDegrees": 0.0,
+        "boardScale": 1.599977731704712,
+        "baseBoardRadiusUU": 25.95804020841433,
+        "maxBodyAndPropsBoardRadiusUU": 24.87361386706012,
+        "maxBoardRadiusUU": 25.95804020841433,
+        "boardRadiusLimitUU": 33.6,
+        "archivedEnvelopeSamples": 29,
+        "archivedContactScope": "Skin flag present. No visible torn edges and zero new prop-body intersections at sampled source poses."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "oneAccentAround": 1.3,
+        "exactEndFrom": 2.65,
+        "holdEndUntil": 4.0
+      },
+      "variants": [
+        {
+          "id": "DrWatson-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Короткий подъём предплечья и один отзыв в исходную стойку",
+          "prompt": "Four-second locked studio motion reference for this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as both Start and End. Keep both shoes on their original marks and the round pedestal, camera, gray background and lighting stationary. Preserve the original bowler, face, cast overcoat, rigid revolver prop in the right fist and stiff medical bag hanging from the left hand. Hold neutral through 0.55 s. Make one short upper-body preparation, one compact stylized accent near 1.30 s and one clean return to exact neutral by 2.65 s. Hold still through 4.00 s. Keep both props with their original grips. No step, hop, new pose, large rotation, added objects, target, muzzle flash, projectile, effects, cut or audio. Lead with the right forearm. The prop follows the hand in one compact gesture and a brief stylized recoil, then returns smoothly. The bag remains close beside the coat.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/A/ref.mp4",
+            "sha256": "466b5b93dd5aa59543a5601fd8d9ee0a80c12f1d790b7ddf684c78ee214c9bb0"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:46:42.066Z",
+          "mediaUrl": "https://flow.google.com/project/fa10bf37-ff17-4870-b2f0-a7cf80672606/edit/6dce9e5f-902b-4b88-a7be-8ce8c4bf59e6",
+          "downloadRequestedAt": "2026-11-29T08:52:23.090Z",
+          "downloadedFileSuffix": "1d95b55f",
+          "generationReadyAt": "2026-11-29T08:52:13.103Z",
+          "downloadedAt": "2026-11-29T08:52:23.225964+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/A/ref.mp4",
+            "sha256": "466b5b93dd5aa59543a5601fd8d9ee0a80c12f1d790b7ddf684c78ee214c9bb0",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "329085"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 31,
+                "seconds": 1.292
+              },
+              {
+                "frame": 64,
+                "seconds": 2.667
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Tabletop_miniature_motion_refere…_1d95b55f.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -56.9,
+              "max_volume": -17.1
+            }
+          },
+          "verifiedAt": "2026-11-29T08:53:14.845Z"
+        },
+        {
+          "id": "DrWatson-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Малый поворот плеча ведёт к тому же компактному акценту",
+          "prompt": "Four-second locked studio motion reference for this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as both Start and End. Keep both shoes on their original marks and the round pedestal, camera, gray background and lighting stationary. Preserve the original bowler, face, cast overcoat, rigid revolver prop in the right fist and stiff medical bag hanging from the left hand. Hold neutral through 0.55 s. Make one short upper-body preparation, one compact stylized accent near 1.30 s and one clean return to exact neutral by 2.65 s. Hold still through 4.00 s. Keep both props with their original grips. No step, hop, new pose, large rotation, added objects, target, muzzle flash, projectile, effects, cut or audio. Lead with a very slight shift of the upper chest and right shoulder. Follow once with the right forearm and its rigid prop in one small stylized accent. Settle the upper body and hands back together.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/B/ref.mp4",
+            "sha256": "dd7f06fddb1a7d76c7fe2395e7fd53d099e44ad7f3b040c7e35dadb85be676ea"
+          },
+          "submissionConfirmedAt": "2026-11-29T08:52:13.103Z",
+          "generationReadyAt": "2026-11-29T08:52:56.766Z",
+          "mediaUrl": "https://flow.google.com/project/fa10bf37-ff17-4870-b2f0-a7cf80672606/edit/cef38f4d-f26b-44dc-b39e-461dcb7a2947",
+          "downloadRequestedAt": "2026-11-29T08:53:03.551Z",
+          "downloadedAt": "2026-11-29T08:53:04.592874+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/B/ref.mp4",
+            "sha256": "dd7f06fddb1a7d76c7fe2395e7fd53d099e44ad7f3b040c7e35dadb85be676ea",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "312900"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 31,
+                "seconds": 1.292
+              },
+              {
+                "frame": 64,
+                "seconds": 2.667
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_motion_reference_d145f4ed.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -50.8,
+              "max_volume": -8.7
+            }
+          },
+          "verifiedAt": "2026-11-29T08:53:14.845Z"
+        }
+      ],
+      "peakControl": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.png",
+        "sha256": "c98d942fe06f9455f8724a1b10044c8769db150d4e9e7786ab14bb8f9074c19b",
+        "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.json",
+        "proofSHA256": "d7a35d14d6e27e75bd7cec69fe91299c74e37c23657d13fcd6aa0d16c5907176",
+        "frame": 8,
+        "fps": 24,
+        "use": "Supplemental exact f8. Both Flow variants share the approved neutral for Start and End."
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "ea9216678cd3bacc6efdd93e5bb671689eb1d15ce097d91474ee30edb8157a3e",
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "DrWatson-Idle-A",
+  "nextGenerationVariant": "DrWatson-HitReact-B",
   "nextPair": {
-    "clip": "DrWatson-Idle",
-    "status": "prepared",
+    "schema": "unmatched.tabletop.flow-pair/1",
+    "provider": "Google Flow",
+    "browser": "Google Chrome",
+    "chromeProfile": "Natalya (Работа)",
+    "settings": {
+      "mode": "Video",
+      "type": "Frames",
+      "model": "Veo 3.1 - Lite",
+      "durationSeconds": 4,
+      "aspectRatio": "16:9",
+      "resolution": "720p",
+      "outputCount": 1,
+      "quotedCreditsPerGeneration": 5
+    },
+    "clip": "DrWatson-HitReact",
+    "projectTitle": "Unmatched — Dr. Watson HitReact A-B",
+    "projectUrl": "https://flow.google.com/project/1bdf7d33-650e-4b7c-9061-d994556ed01b",
+    "status": "rendering",
     "input": {
       "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
       "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
-      "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
-      "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
       "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
       "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "gemini-landscape.png",
       "studioReceipt": {
         "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
         "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
@@ -2286,20 +3074,10 @@
         1536,
         864
       ],
-      "endFrame": {
-        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
-        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
-      }
-    },
-    "settings": {
-      "mode": "Video",
-      "type": "Frames",
-      "model": "Veo 3.1 - Lite",
-      "durationSeconds": 4,
-      "aspectRatio": "16:9",
-      "resolution": "720p",
-      "outputCount": 1,
-      "quotedCreditsPerGeneration": 5
+      "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+      "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "flowEndAssetName": "gemini-landscape.png",
+      "flowAssetProject": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f"
     },
     "runtimeBaseline": {
       "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
@@ -2363,28 +3141,6 @@
         }
       },
       "boardEvidenceScope": "Both boards show the canonical tabletop mesh/base and 4/4 clips loaded, with P1 and P2 represented. These captures do not provide a per-Idle sampled pose sweep.",
-      "runtimeAsset": "/Game/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.AM_DrWatson_Idle",
-      "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/export/AM_DrWatson_Idle.fbx",
-        "sha256": "48fd85e9cdc096f8e4c02dbbd6977cfc9cbbf4c33dec26f8719ee5ecb79fa5b7"
-      },
-      "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_Idle.uasset",
-        "sha256": "9a53f94683f8e6ead395892831b6a45777df51c4c7aad0d0d86be9065bb99608"
-      },
-      "sourceGeometry": {
-        "root": "main",
-        "kind": "lookdev_rig_source",
-        "sourceKey": "DrWatson",
-        "body": {
-          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SK_DrWatson_H2LD.fbx",
-          "sha256": "7a78a7b9b63d78671544ae6f7016756daf5d72689acad32d731d126207714e9c"
-        },
-        "base": {
-          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SM_DrWatson_H2LD_Base.fbx",
-          "sha256": "c1a346272144010562cb386612f3149fa832e94b4dd5f75c5cc0bf2814d53d48"
-        }
-      },
       "sourceGameRigAndMesh": {
         "skeleton": {
           "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/Rig/SK_DrWatson_Skeleton.uasset",
@@ -2399,89 +3155,148 @@
           "sha256": "b1aa0f506abe0adbcbb5f1c272fc17e73cd36dae9655e0000346d2ecd87e0461"
         }
       },
-      "scaleEnvelopeEvidence": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
-        "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
+      "sourceGeometry": {
+        "root": "main",
+        "kind": "lookdev_rig_source",
+        "sourceKey": "DrWatson",
+        "body": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SK_DrWatson_H2LD.fbx",
+          "sha256": "7a78a7b9b63d78671544ae6f7016756daf5d72689acad32d731d126207714e9c"
+        },
+        "base": {
+          "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261020-h2-lookdev-r3/export/SM_DrWatson_H2LD_Base.fbx",
+          "sha256": "c1a346272144010562cb386612f3149fa832e94b4dd5f75c5cc0bf2814d53d48"
+        }
       },
-      "contactEvidence": {
-        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/contact-Idle.json",
-        "sha256": "36e003d049264f58677ca782ac0ea0518151d173c1033d91b868f297aa27d79c"
+      "studioContinuityProof": {
+        "path": "D:/CodexScratch/unmatched/drwatson-idle-flow-20261129/peak-proof.json",
+        "sha256": "206e3be1f86c0e6369d2764e561d3cd8be458e0c8fb7a792fb329227004c4605"
       },
-      "gripEvidence": {
-        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/grip-Idle.json",
-        "sha256": "8317c9441c0c2afe097ffc4c207c31d5ef195961e5a393ff03735e42dd44c9d8"
+      "studioNeutralRebuild": {
+        "path": "D:/CodexScratch/unmatched/drwatson-idle-flow-20261129/neutral-rebuilt.png",
+        "sha256": "534757d24552de8f4a5743e9907950836dc604abf1cbe19271600a76133c77a9"
+      },
+      "boardScale": 1.599977731704712,
+      "baseBoardRadiusUU": 25.95804020841433,
+      "boardRadiusLimitUU": 33.6,
+      "runtimeAsset": "/Game/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_HitReact.AM_DrWatson_HitReact",
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/export/AM_DrWatson_HitReact.fbx",
+        "sha256": "8e647d26bff91ba3d1bf4796af67436f1777440d31eec662f4c08649109aa7ec"
+      },
+      "animationUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/DrWatson/H2Anim/AM_DrWatson_HitReact.uasset",
+        "sha256": "3dd9d3b9e63d4d78db8a8e10b58cf2697fa1cf77a86defa71d71ac592b8830d1"
+      },
+      "authorEvidence": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/author-HitReact.json",
+        "sha256": "dd31ddc1a50329954e76be63920c8ed577f31883f05f342d7d8cbd21d80e6eb3"
       },
       "uePoseTiming": {
         "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/ue-measure-clips.json",
         "sha256": "82761e19ac30a46dbb7f5f3dbc1c09f72f73da32750624762380685bed0cb657"
       },
+      "contactEvidence": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/contact-HitReact.json",
+        "sha256": "98b0a4823e3d3e73d36e45ee7bf858ccd54e9ce5723e7236fd47c3d37988644f"
+      },
+      "gripEvidence": {
+        "path": "art/pipeline-candidates/ASSET-DR-WATSON-001/20261021-h2anim-r2/reports/grip-HitReact.json",
+        "sha256": "546a1f8ebc407f1f5c1cee2f8d5963dad8099410c35e7bc783f4297eb8f42d36"
+      },
+      "scaleEnvelopeEvidence": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "sha256": "aeffb12a529904983320f39ada2220dfc94bd887a499ecc36dfb8f63f75a2fe3"
+      },
       "fps": 24,
-      "intervals": 56,
-      "keys": 57,
-      "lengthSeconds": 2.3333333333333335,
-      "loop": true,
-      "neutralReturnFrame": 56,
+      "intervals": 10,
+      "keys": 11,
+      "lengthSeconds": 0.4166666666666667,
       "rootMotionEnabled": false,
-      "foregroundAccentFrame": 26,
-      "foregroundAccentSeconds": 1.0833333333333333,
-      "weaponBonePeakDisplacementUU": 0.7039,
-      "weaponRelativeRightHandMaxDeg": 0.0,
+      "referenceFrame": 2,
+      "referenceSeconds": 0.08333333333333333,
+      "referencePropTipUnscaledUU": [
+        2.17,
+        -7.77,
+        42.59
+      ],
+      "referenceKneeAnglesDegrees": {
+        "L": 173.4,
+        "R": 172.8
+      },
       "supportMasksVertexCount": {
         "L": 778,
         "R": 623
       },
       "pinnedSupportFrames": {
-        "L": 57,
-        "R": 57
+        "L": 11,
+        "R": 11
       },
       "supportDriftMaxOfFigureHeight": {
-        "L": 2e-06,
-        "R": 2e-06
+        "L": 1.6e-05,
+        "R": 3.1e-05
       },
-      "neutralSeamShiftOfFigureHeight": 0.0,
-      "neutralSeamVelocityOfFigureHeight": 5.4e-05,
-      "boardScale": 1.599977731704712,
-      "bodyAndPropsBoardRadiusUU": 22.00236217166282,
-      "baseBoardRadiusUU": 25.95804020841433,
-      "maxBoardRadiusUU": 25.95804020841433,
-      "boardRadiusLimitUU": 33.6,
-      "archivedEnvelopeSamples": 113,
       "propAttachments": {
-        "revolver": "right hand, rigid",
-        "medicalBag": "left hand, rigid"
-      }
+        "revolver": "right hand rigid",
+        "medicalBag": "left hand rigid"
+      },
+      "maxBodyAndPropsBoardRadiusUU": 23.09773479278548,
+      "maxBoardRadiusUU": 25.95804020841433,
+      "archivedEnvelopeSamples": 21,
+      "gripAngularDeviationDegrees": 0,
+      "sourceContactFlag": {
+        "status": "pass",
+        "warn_edges": 0,
+        "fail_edges": 0,
+        "visible_torn_edges": 0
+      },
+      "neutralReturnFrame": 10,
+      "peakMeasuredBone": "weapon_R",
+      "peakMeasuredBoneDeltaUU": 4.6117
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.55,
-      "oneAccentAround": 1.35,
-      "exactEndFrom": 2.75,
+      "holdStartUntil": 0.65,
+      "oneAccentAround": 1.12,
+      "exactEndFrom": 2.3,
       "holdEndUntil": 4.0
     },
     "variants": [
       {
-        "id": "DrWatson-Idle-A",
-        "status": "prepared",
-        "motion": "Перехватывает вес сумки движением плеча и оглядывается",
-        "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Let the left shoulder make one tiny adjustment under the medical bag while the head gives a slight attentive glance. The bag follows the left hand as one rigid shape and stays beside the coat. Ease both back.",
-        "planReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/run.json"
+        "id": "DrWatson-HitReact-A",
+        "variant": "A",
+        "status": "submitted",
+        "motion": "Короткий откат правого плеча",
+        "motionPlanDirection": "Отдёргивает плечо револьвера и удерживает сумку снизу",
+        "prompt": "Four-second locked studio motion of this exact satin-silver Dr. Watson tabletop miniature. Keep the camera, light, gray background, round pedestal, face, bowler, mustache and cast overcoat fixed in appearance. Keep both feet on their original marks, the tightly gripped silver revolver prop in the right hand and the rigid medical bag in the left hand. No firing, target, flash, effect, independent prop sway, step, spin, new object, camera movement, cut or audio. Use the same supplied image for Start and End. Hold neutral through 0.65 s and give one restrained upper-body recoil with one clear peak around 1.12 s. Return smoothly to the exact neutral by 2.30 s and hold it to 4.00 s. Let the right shoulder and elbow give a little first, then let the chest and head follow as part of the same impulse. Keep the left hand and bag low beside the coat.",
+        "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/A/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/A/ref.mp4",
+          "sha256": null
+        },
+        "submissionConfirmedAt": "2026-11-29T08:54:04.347Z"
       },
       {
-        "id": "DrWatson-Idle-B",
+        "id": "DrWatson-HitReact-B",
+        "variant": "B",
         "status": "prepared",
-        "motion": "Слегка поднимает правое предплечье и снова расслабляет",
-        "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Make one tiny lift at the right elbow while the fist and its revolver remain together near the same held direction. Let the chest follow a fraction, then relax the elbow once. The bag stays beside the coat.",
-        "planReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/run.json"
+        "motion": "Собирает грудь и слегка подводит руку с саквояжем",
+        "motionPlanDirection": "Прикрывает корпус предплечьем сумки, затем выпрямляется",
+        "prompt": "Four-second locked studio motion of this exact satin-silver Dr. Watson tabletop miniature. Keep the camera, light, gray background, round pedestal, face, bowler, mustache and cast overcoat fixed in appearance. Keep both feet on their original marks, the tightly gripped silver revolver prop in the right hand and the rigid medical bag in the left hand. No firing, target, flash, effect, independent prop sway, step, spin, new object, camera movement, cut or audio. Use the same supplied image for Start and End. Hold neutral through 0.65 s and give one restrained upper-body recoil with one clear peak around 1.12 s. Return smoothly to the exact neutral by 2.30 s and hold it to 4.00 s. Let the upper chest tuck once as the left arm with the bag draws fractionally close to the coat. The right hand follows a small distance with one recoil and one recovery.",
+        "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/B/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/B/ref.mp4",
+          "sha256": null
+        }
       }
     ],
     "peakControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.png",
-      "sha256": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
-      "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.json",
-      "proofSHA256": "f89244ae6a55dacb15f4a68caa0fe9c831e0b746af2f39a30bf384954753659a",
-      "frame": 26,
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.png",
+      "sha256": "4e65c534152d8df318d1e19b8abf6ae6ccf0a37a2d4775368d44b44b4b0e52dc",
+      "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.json",
+      "proofSHA256": "e056a16e45a9808bfdb4b0e42f2f35161def2e7c2f1c04239e135b903cd85fe4",
+      "frame": 2,
       "fps": 24,
-      "use": "Exact installed Idle f26 as supplemental amplitude check. Approved static neutral at Start/End differs slightly from animated f0."
+      "use": "Supplemental reaction amplitude control"
     }
   },
   "retainedGeminiDownloads": [
@@ -2508,6 +3323,54 @@
         "fps": 24
       },
       "wholeClipCaveat": "The source has up to 0.015564 UU of intermediate sole drift and slight motion from f20 to f21. Use the exact f21 endpoint and hold it in the generated reference."
+    },
+    "DrWatson-LungeAttack": {
+      "status": "control_prepared",
+      "neutralFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+      },
+      "contactFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.png",
+        "sha256": "c98d942fe06f9455f8724a1b10044c8769db150d4e9e7786ab14bb8f9074c19b",
+        "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.json",
+        "proofSHA256": "d7a35d14d6e27e75bd7cec69fe91299c74e37c23657d13fcd6aa0d16c5907176",
+        "frame": 8,
+        "fps": 24,
+        "use": "Supplemental exact f8. Both Flow variants share the approved neutral for Start and End."
+      }
+    },
+    "DrWatson-HitReact": {
+      "status": "control_prepared",
+      "neutralFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+      },
+      "peakFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.png",
+        "sha256": "4e65c534152d8df318d1e19b8abf6ae6ccf0a37a2d4775368d44b44b4b0e52dc",
+        "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.json",
+        "proofSHA256": "e056a16e45a9808bfdb4b0e42f2f35161def2e7c2f1c04239e135b903cd85fe4",
+        "frame": 2,
+        "fps": 24,
+        "use": "Supplemental reaction amplitude control"
+      }
+    },
+    "DrWatson-DeathSettle": {
+      "status": "control_prepared",
+      "neutralFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+        "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+      },
+      "terminalFrame": {
+        "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.png",
+        "sha256": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c",
+        "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.json",
+        "proofSHA256": "a0961b9c03f2c3b22fff9acba61781f23ec658613596057d7a7c7930568e67a6",
+        "frame": 21,
+        "fps": 24,
+        "use": "Shared End for both variants"
+      }
     }
   },
   "retakePilots": [

@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrWatson-LungeAttack",
+  "packetId": "ea9216678cd3bacc6efdd93e5bb671689eb1d15ce097d91474ee30edb8157a3e",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against approved neutral and installed Contact f8; both verdicts were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.png",
+    "sha256": "c98d942fe06f9455f8724a1b10044c8769db150d4e9e7786ab14bb8f9074c19b",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-lungeattack-peak.json",
+    "proofSHA256": "d7a35d14d6e27e75bd7cec69fe91299c74e37c23657d13fcd6aa0d16c5907176",
+    "frame": 8,
+    "fps": 24,
+    "use": "Supplemental exact f8. Both Flow variants share the approved neutral for Start and End."
+  },
+  "sharedObservation": {
+    "X": "Leaves neutral f12–14 and lengthens the compact right-hand prop from f17–22, extending it broadly at f24–48. The near shoe shifts ~8 px across the frame around f31–32. A bright unwanted plume appears only at f39 (1.625 s), with a coincident audio transient. Neutral-like hold around f63 through f93.",
+    "Y": "Stays close to opening neutral through about f22–24. Repeated motion is led by the left bag arm, with deformation or loss of its original silhouette. The arm crosses inwards then extends again and is still out at f64. Near neutral f86–88 is followed by final contour drift."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X begins f12–14, elongates the cast shape from f17–18, adds a white puff at f39, and briefly moves the supports. Y sweeps out f27–36, across f40–52, and out again f57–66 while the bag deforms."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X at f31 displaces the screen-left shoe about +8,+1 px against the fixed rim; the installed f8 has substantially smaller torso and prop excursion. Y deforms the bag f29–35 and remains extended at the 2.65 s return target."
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          13,
+          15
+        ],
+        "seconds": [
+          0.542,
+          0.625
+        ],
+        "motion": "One reviewer isolated only the small preliminary upper-chest and shoulder direction. The second reviewer found no mechanically clean cue."
+      }
+    ],
+    "rigNotes": "Use installed f8, planted feet, and rigid prop geometry for pose comparison. No generated movement, effects, or audio accepted."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/A/ref.mp4",
+      "sha256": "466b5b93dd5aa59543a5601fd8d9ee0a80c12f1d790b7ddf684c78ee214c9bb0",
+      "audioLevelsDBFS": {
+        "mean_volume": -56.9,
+        "max_volume": -17.1
+      }
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/LungeAttack/B/ref.mp4",
+      "sha256": "dd7f06fddb1a7d76c7fe2395e7fd53d099e44ad7f3b040c7e35dadb85be676ea",
+      "audioLevelsDBFS": {
+        "mean_volume": -50.8,
+        "max_volume": -8.7
+      }
+    }
+  ],
+  "packet": {
+    "packetId": "ea9216678cd3bacc6efdd93e5bb671689eb1d15ce097d91474ee30edb8157a3e",
+    "clipId": "DrWatson-LungeAttack",
+    "variantMapSha256": "918beb7b5b53c925fd0784db4c0e38b120e2ba3efdd81e59b5d762c4a9c50eea",
+    "payloadSha256": {
+      "brief.md": "a7bd21804d6aaf0a694185bb6254a1061fc704a796833163c21ba67b303bc663",
+      "figure.png": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "peak.png": "c98d942fe06f9455f8724a1b10044c8769db150d4e9e7786ab14bb8f9074c19b",
+      "profile.png": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+      "X-frames.jpg": "8fe846c3ad09655d932018db5e236dfd4fa12f4c3e8f6583398cbde8618e684e",
+      "X.mp4": "8f3faed94e8bb93c6f8a2ffda02885def291be2694d4bd60b6310e439970be57",
+      "Y-frames.jpg": "0835e8b59e9420492c720e145f640a82f9785f5a12fdfa66bf642db6faaaee72",
+      "Y.mp4": "88b2b9fc5ef57a15c3d6abe8d2f5a54ba72deaa25c8284abb9bf6c319c220b01"
+    }
+  }
+}
