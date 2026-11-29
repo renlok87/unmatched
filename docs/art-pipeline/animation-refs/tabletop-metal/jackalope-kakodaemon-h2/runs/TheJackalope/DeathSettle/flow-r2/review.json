@@ -1,0 +1,79 @@
+{
+  "id": "TheJackalope-H2-DeathSettle-R2",
+  "reviewedOn": "2026-11-29",
+  "method": "Two blind descriptive views of the same native samples and independent reversed X/Y assignments. Both reviewers saw both controls and actual f0/f70/f82/f93. Pixel checks include every native frame. No acceptance score assigned.",
+  "reviewers": [
+    {
+      "profile": "Independent descriptive review 1",
+      "mappingRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "decision": "reject-both",
+      "X": "f16–36 muzzle falls far below End, ears spread and the far antler merges visually with an ear. Head rises again by f48. Head and paws differ between f82 and f93.",
+      "Y": "Mouth opens at f16, muzzle passes below End at f24–36 and rises by f48. f70–93 are steadier and closer to End, with toe contour and contact shadow changing at the end.",
+      "common": "The gold rim appears anchored and no obvious paw lift appears in the samples. Continuous 3D contact is measured on the rig. No novel cue improves on the exact H2 controls.",
+      "evidenceSHA256": {
+        "X.jpg": "109174b1ee42dd8ec0761faf71dff61cf6ece4453b0e25ec908cb2f1035ca808",
+        "X-endpoints.jpg": "f694e26a5901fbe07edaa6e5eb0c2dad681e8ba1d1843f29aff00907e62263db",
+        "Y.jpg": "47bbfd9f88b0b456829fbcd0233804696a9eae5f29a4425ba4de0da186b8c570",
+        "Y-endpoints.jpg": "0ef1b8fd10965900071b7dceb8723486ab4f3860b7d97b39190491877dc302cf"
+      }
+    },
+    {
+      "profile": "Independent descriptive review 2",
+      "mappingRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "decision": "reject-both",
+      "X": "Mouth opens at f16. Head goes materially below End at f24–36; ear and antler contours change. Head rises again by f48.",
+      "Y": "Quieter onset f16–36, but muzzle is below End at f36 and the f48–60 rebound changes ear/horn separation. f82–93 still changes the contour.",
+      "common": "Visible paw contacts and gold edge appear generally held. Both get close to End late without confirming a fixed final second.",
+      "optionalTiming": "Y f8–16 is a quiet motion onset. It adds no unique usable pose over the exact controls.",
+      "evidenceSHA256": {
+        "X.jpg": "47bbfd9f88b0b456829fbcd0233804696a9eae5f29a4425ba4de0da186b8c570",
+        "X-endpoints.jpg": "0ef1b8fd10965900071b7dceb8723486ab4f3860b7d97b39190491877dc302cf",
+        "Y.jpg": "109174b1ee42dd8ec0761faf71dff61cf6ece4453b0e25ec908cb2f1035ca808",
+        "Y-endpoints.jpg": "f694e26a5901fbe07edaa6e5eb0c2dad681e8ba1d1843f29aff00907e62263db"
+      }
+    }
+  ],
+  "candidates": {
+    "A": {
+      "run": "A/run.json",
+      "sourceSHA256": "8aaed453cf1b38eca5cc7e36028077e72c1f437eab7ccf8f93009b73957a60ba",
+      "endpoints": "A/endpoints.jpg",
+      "endpointsSHA256": "f694e26a5901fbe07edaa6e5eb0c2dad681e8ba1d1843f29aff00907e62263db",
+      "motionMeasurements": "A/motion-measurements.json",
+      "motionMeasurementsSHA256": "4163f3a2aa06eeb437d0302be2b8db427080d35afe1d40c79a668558e313fc91",
+      "holdFrames": [
+        70,
+        93
+      ],
+      "maxUpperLumaDeltaToLastFrameDuringHold": 10.22,
+      "audioPeakDbfs": -24.7
+    },
+    "B": {
+      "run": "B/run.json",
+      "sourceSHA256": "41330422145784250eda74062f6432337ed140d48f48b052d58c103052b57ba8",
+      "endpoints": "B/endpoints.jpg",
+      "endpointsSHA256": "0ef1b8fd10965900071b7dceb8723486ab4f3860b7d97b39190491877dc302cf",
+      "motionMeasurements": "B/motion-measurements.json",
+      "motionMeasurementsSHA256": "73291c5b7565ba33e5d45a21a2fb88f5bef7f08beafa56c172ca7cc9f8b32ba5",
+      "holdFrames": [
+        70,
+        93
+      ],
+      "maxUpperLumaDeltaToLastFrameDuringHold": 4.01,
+      "audioPeakDbfs": -13.7
+    }
+  },
+  "disposition": {
+    "fullClipDecision": "reject-both",
+    "fullClipWinner": null,
+    "closestTerminalCandidate": "B",
+    "boundedCue": null,
+    "use": "Retain originals for comparison. Use the validated H2 neutral/terminal poses and held lower position."
+  }
+}

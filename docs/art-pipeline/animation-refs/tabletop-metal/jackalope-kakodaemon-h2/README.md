@@ -29,7 +29,7 @@
 
 Покой и выпад Джекалопа проверены на Marmoreal и Sarpedon. На каждую карту использован один запуск для двух клипов. [Кадры и отчёт](runs/TheJackalope/board-check-idle-lunge/README.md).
 
-Для пересъёмки оседания Джекалопа подготовлены кадры нейтрали и нижней позы при одной камере. Смещение вершин подставки в проекции равно 0 px, смещение подошв не превышает 0,020 px. Пара готова к отправке в Flow. [Start](runs/TheJackalope/DeathSettle/control-pair/Start.png) · [End](runs/TheJackalope/DeathSettle/control-pair/End.png) · [Проверка кадров](runs/TheJackalope/DeathSettle/control-pair/control-pair.json).
+Для пересъёмки оседания Джекалопа подготовлены кадры нейтрали и нижней позы при одной камере. Смещение вершин подставки в проекции равно 0 px, смещение подошв не превышает 0,020 px. В Flow сохранены оба оригинала. На слепом сравнении оба варианта прошли ниже заданной позы и отскочили обратно. Вариант B ближе к цели в конце. Для анимации используется проверенное удержание на риге. [Start](runs/TheJackalope/DeathSettle/control-pair/Start.png) · [End](runs/TheJackalope/DeathSettle/control-pair/End.png) · [Сравнение роликов](runs/TheJackalope/DeathSettle/flow-r2/review.json).
 
 | Действие | Вариант A | Вариант B |
 | --- | --- | --- |
