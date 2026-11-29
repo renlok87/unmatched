@@ -1,0 +1,96 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Huntsman-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed terminal f21, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
+    "file": "huntsman-death-f21.png",
+    "sha256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
+    "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-death-settle.json",
+    "proofSHA256": "6876da5854b0ff108b066735d4cc7e6c1b1a20a917a0d3221c22e6a000b91816",
+    "frame": 21,
+    "fps": 24,
+    "nativeHold": {
+      "declaredFirstFrame": 18,
+      "observedFirstIdenticalFrame": 18.0,
+      "lastFrame": 21,
+      "durationSeconds": 0.125,
+      "quarterSamples": 13,
+      "maxMeshGapUU": 0.0,
+      "maxBoneMatrixGap": 0.0
+    },
+    "use": "Attach original neutral Start and verified f21 End. The archived f18 on both boards uses the same native held pose."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "4dcd8a0880ce03855d3787177b890d9a35e232587faa39b02c89f5a96026f6da",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X roughly passes the End head angle at f42–43, then considerably overshoots. At f53 the axe head is ~5 px off and butt ~2 px off. Y reaches a roughly similar angle around f52–54 without matching shoulder and axe placement. Both are nearest End on the rebound at f87–88, then lift. Y f35–45 has the most stable brief direction cue."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X is already too deep at f53 and reaches deepest slump at f60–68. Y passes the deadline while descending and peaks around f75. Its boots and butt move <=1 px, but grip ~5 px at the deepest point. Both regain a roughly End-like pose at f88, then visibly lift by f93. Y f37–49 supplies a controlled head/chest ease-in with soles and axe butt pinned. No visible effects; both have quiet AAC sound."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds neutral initially, then overshoots f21 and lifts out again. Shaft and axe butt shift.",
+    "Y": "The head and chest begin a restrained lower, but the movement carries past f21, displaces the grip and rebounds before the last frame."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "startFrame": 37,
+        "endFrame": 45,
+        "startSeconds": 1.542,
+        "endSeconds": 1.875,
+        "allowed": "Direction and ease-in of the head and chest only.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Use the native f21 amplitude, hand placement and terminal hold. Keep the exact boot, axe butt and pedestal contacts."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/ref.mp4",
+      "sha256": "7b6ed3aa797a40ad7902c9fbb23d9a8799f664c8aa2108584d51314ed28b26fa"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/ref.mp4",
+      "sha256": "d961b3ba68cdbb033302e21daec8a4f79388ce4f2416cfffbc24bfdd0bb024f1"
+    }
+  ],
+  "packet": {
+    "packetId": "4dcd8a0880ce03855d3787177b890d9a35e232587faa39b02c89f5a96026f6da",
+    "clipId": "Huntsman-DeathSettle",
+    "variantMapSha256": "2ba461111ac430d87d7f599dacb0e675f0932b41856b304df15dba8b8eabf476",
+    "payloadSha256": {
+      "brief.md": "a0d674e4af1c7f57f8794cf32b0906e747e31ebde67076aab9df344fea0485c0",
+      "end.png": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
+      "figure.png": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+      "profile.png": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+      "X-frames.jpg": "ac665b2e56a762ce8256f87fa0834f603bdece75baeab3a570a4ffaa717c0bab",
+      "X.mp4": "0920fe112440b7b352c4dade7b3457cfe422b77622d07d94df5a6cedbb3c1c81",
+      "Y-frames.jpg": "43a3b0d50179c2bb7f33c4c33ca60682ab389012efd0648bf25bf7ea2d3644dd",
+      "Y.mp4": "1feaf00e70490abc55434d900a174414d929274852bab22a4ff2d1068c3305a5"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Bigfoot-Idle",
+  "projectTitle": "Unmatched — Bigfoot Idle A-B",
+  "projectUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e",
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "checkedAtCommit": "afc09652b613b1af7a81145d6c369841b20d1f97",
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.AM_Bigfoot_Idle",
+    "runtimeRigBones": {
+      "root": null
+    },
+    "runtimeFPS": 24,
+    "runtimeIntervals": 24,
+    "runtimeKeys": 25,
+    "runtimeLoop": true,
+    "durationSeconds": 1,
+    "sourceFrameRange": [
+      2,
+      26
+    ],
+    "animationFBX": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/Bigfoot/AM_Bigfoot_Idle.fbx",
+      "sha256": "3843ebbd755c02829158c99dcc7e7561392416b7f9a093c702a6ccb6896ee23b"
+    },
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "legacyPlanTiming": {
+      "fps": 24,
+      "intervals": 60,
+      "loop": true,
+      "lastPose": "rest",
+      "contactFrame": null
+    },
+    "nativeControl": "One root bone, with each source frame checked in the neutral rigid pose. Use the same stock Start and End."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.25,
+    "oneAccentAround": 1.48,
+    "exactEndFrom": 1.75,
+    "holdEndUntil": 4,
+    "maxMotionWindow": 0.5,
+    "minimumStillFraction": 0.875
+  },
+  "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json",
+  "variants": [
+    {
+      "id": "Bigfoot-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткое расслабление плеча со стороны камеры.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Let the shoulder on the left side of the frame soften a fraction and allow the original long forearm there to follow slightly, then immediately release back. Keep the other arm, neck and hips fixed.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+        "sha256": "fb87701be1ffb1473168c9995ce444fc178b026512993348a3d6af8b7d1b7e48"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "Bigfoot-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкое дыхание и наклон подбородка.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Give one trace of chest expansion with a slight chin tip, then return immediately. Keep both original arms, hips and head direction fixed.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+        "sha256": "03fee24361dd586c97fdbdfe40829641aa5c7f717feb94570330bde9fe9151c1"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:29:14+00:00",
+  "updatedAt": "2026-11-29T10:36:08+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -15469,14 +15469,756 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/HitReact/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Р В Р’В Р В Р’В°Р В Р’В±Р В РЎвЂўР РЋРІР‚С™Р В Р’В°)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Huntsman-DeathSettle",
+      "projectTitle": "Unmatched Р Р†Р вЂљРІР‚Сњ Huntsman Idle A-B",
+      "projectUrl": "https://flow.google.com/project/f8b6050d-ad6b-4a67-9e6b-cf441a89bac8",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+        "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+        "endPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
+        "endSHA256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "huntsman-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png",
+        "profileCheckSHA256": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.json",
+          "sha256": "5fb06323ee287d500a7444f3457ef8ccc87cb9d4ab5a8c8baf9592977fd8fcb9"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "startFrame": {
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+          "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6"
+        },
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
+          "file": "huntsman-death-f21.png",
+          "sha256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc"
+        },
+        "terminalProof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-death-settle.json",
+        "terminalProofSHA256": "6876da5854b0ff108b066735d4cc7e6c1b1a20a917a0d3221c22e6a000b91816",
+        "flowAssetProject": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6"
+      },
+      "runtimeBaseline": {
+        "checkedAtCommit": "133c879a9f313764290a80f10470c3012b48f0ab",
+        "fighterKey": "Huntsman",
+        "assetId": "ASSET-HUNTSMAN-001",
+        "ownerHeroSlug": "little-red",
+        "role": "sidekick",
+        "sourceGate": "source_identified",
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        },
+        "runtimeRigBones": {
+          "root": null,
+          "chest": "root",
+          "head": "chest",
+          "forearm_r": "chest",
+          "forearm_l": "chest"
+        },
+        "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.AM_Huntsman_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "durationSeconds": 0.875,
+        "runtimeLoop": false,
+        "boardSampleFrame": 18,
+        "legacyPlanTiming": {
+          "fps": 24,
+          "intervals": 21,
+          "loop": false,
+          "lastPose": "terminal",
+          "contactFrame": null
+        },
+        "legacyPlanHandoff": {
+          "currentClips": "full_set",
+          "rigAction": "reuse_current_rig",
+          "notes": "Проверить контакт торца топора с верхом подставки."
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "Huntsman",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+            "sha256": "3b57cdd0c99be061fe73771e60b2bdd11a43869d6cc9f77d566edbf1b54629da"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SM_Huntsman_TabletopMetal_Base.fbx",
+            "sha256": "87db8bbba5476304566bcd27f88319f96aad04b96c07eac70312d42b4b463f40"
+          }
+        },
+        "activeMeshSource": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+          "filename": "SK_Huntsman_TabletopMetal.fbx",
+          "sha256": "1c539f90c65150934fd60e57bfc4dfa936c27c843ed65fc98bba33444fbbdcd5"
+        },
+        "animationFBX": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_DeathSettle.fbx",
+          "filename": "AM_Huntsman_DeathSettle.fbx",
+          "sha256": "6a50beda199052fd557e9c2562a43101d4347b2ec9db82bb14b25c810298cd89",
+          "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261129-combat-motion-source/AM_Huntsman_DeathSettle.fbx"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.uasset",
+          "sha256": "45a48a55ee8baffb8b9e3c50f17070f099907d826bbb359c0e7438e9e60dfffa"
+        },
+        "meshUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal.uasset",
+          "sha256": "e6e6afed2a1afa5137adc1450fba38ef9fc1ce8e43c0256d604e0f967a9f4c17"
+        },
+        "skeletonUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.uasset",
+          "sha256": "fd46f922acf034f45c4d23047938ca9836b7c5ae00669440096a2c1915f1954d"
+        },
+        "pedestalUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base.uasset",
+          "sha256": "ef9ebf94f0e66ee1e3e2a9d1deb5c0dbfff0f53dd02ede135a127b49327a030a"
+        },
+        "nativeReadback": {
+          "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.AM_Huntsman_DeathSettle",
+          "fps": 24,
+          "intervals": 21,
+          "keys": 22,
+          "seconds": 0.875,
+          "boardSampleFrame": 18,
+          "nativeTerminalFrame": 21,
+          "quarterSamples": 85,
+          "fbxFrames": [
+            1,
+            22
+          ],
+          "boneHierarchy": {
+            "root": null,
+            "chest": "root",
+            "head": "chest",
+            "forearm_r": "chest",
+            "forearm_l": "chest"
+          },
+          "vertices": 22627,
+          "triangles": 45000,
+          "supportVertexCount": 363,
+          "bindVsStockMaxUU": 1.2283909687740135e-05,
+          "f0VsStockMaxUU": 1.2283909687740135e-05,
+          "maxAnimationBindMatrixDelta": 0.0,
+          "lastVsFirstUU": 6.79033943391236,
+          "maxMovementFrame": 18.0,
+          "maxMovementUU": 6.79033943391236,
+          "maxSupportDriftUU": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRootMatrixDrift": 0.0,
+          "individualContacts": {
+            "counts": {
+              "left_foot": 8,
+              "right_foot": 13,
+              "axe": 9
+            },
+            "maxDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            }
+          },
+          "axeShaftCore": {
+            "count": 1051,
+            "maxDriftUU": 0.0,
+            "zBandUU": [
+              7,
+              28
+            ],
+            "scope": "Author's central planted shaft mask. Not a full blade or hand mask."
+          },
+          "emptyWristNeighborhood": {
+            "count": 99,
+            "restPositionUU": [
+              3.0,
+              10.0,
+              25.0
+            ],
+            "maxDriftUU": 2.2336496900968816,
+            "selectionRadiusUU": 2
+          },
+          "outerBladeTip": {
+            "count": 124,
+            "maxDriftUU": 1.9312080855055804,
+            "scope": "Conservative exterior of the blade only. This excludes the grip and blade root."
+          },
+          "maxLocalRightForearmAngleDeg": 0.0,
+          "minDeckHeightUU": 4.992974721377005,
+          "pedestalDeckHeightUU": 4.999999888241291,
+          "maxEdgeStretchP99": 1.1809540930633788,
+          "boardScale": 1.5999777777777777,
+          "maxMeshBoardRadiusUU": 28.103854815891307,
+          "pedestalBoardRadiusUU": 25.958040682094936,
+          "maxBoardRadiusUU": 28.103854815891307,
+          "boardRadiusLimitUU": 33.6,
+          "selectedFrames": {
+            "0": {
+              "frame": 0.0,
+              "meshBoardRadiusUU": 27.482341378027243,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 6.79033943391236,
+              "terminalPoseProgress": 0.0,
+              "terminalBoneMatrixDelta": 0.03388134390115738,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 0.0,
+              "emptyWristSurfaceDriftUU": 0.0,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            },
+            "3": {
+              "frame": 3.0,
+              "meshBoardRadiusUU": 26.4665161601332,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 8.82182466228876,
+              "terminalPoseProgress": -0.2949426946359365,
+              "terminalBoneMatrixDelta": 0.04656169191002846,
+              "pointDisplacementUU": 2.212994191234635,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.347881293760221,
+              "emptyWristSurfaceDriftUU": 0.4222049663037455,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0745721807233062
+            },
+            "13": {
+              "frame": 13.0,
+              "meshBoardRadiusUU": 27.842317789393046,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 2.1879562695425983,
+              "terminalPoseProgress": 0.6795837145139255,
+              "terminalBoneMatrixDelta": 0.010867517441511154,
+              "pointDisplacementUU": 4.627985034592437,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.350337770108505,
+              "emptyWristSurfaceDriftUU": 1.5078975759548565,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.122309928652701
+            },
+            "18": {
+              "frame": 18.0,
+              "meshBoardRadiusUU": 28.103854815891307,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 0.0,
+              "terminalPoseProgress": 1.0,
+              "terminalBoneMatrixDelta": 0.0,
+              "pointDisplacementUU": 6.79033943391236,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.9312080855055804,
+              "emptyWristSurfaceDriftUU": 2.2336496900968816,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1809540930633788
+            },
+            "19": {
+              "frame": 19.0,
+              "meshBoardRadiusUU": 28.103854815891307,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 0.0,
+              "terminalPoseProgress": 1.0,
+              "terminalBoneMatrixDelta": 0.0,
+              "pointDisplacementUU": 6.79033943391236,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.9312080855055804,
+              "emptyWristSurfaceDriftUU": 2.2336496900968816,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1809540930633788
+            },
+            "20": {
+              "frame": 20.0,
+              "meshBoardRadiusUU": 28.103854815891307,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 0.0,
+              "terminalPoseProgress": 1.0,
+              "terminalBoneMatrixDelta": 0.0,
+              "pointDisplacementUU": 6.79033943391236,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.9312080855055804,
+              "emptyWristSurfaceDriftUU": 2.2336496900968816,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1809540930633788
+            },
+            "21": {
+              "frame": 21.0,
+              "meshBoardRadiusUU": 28.103854815891307,
+              "minDeckZUU": 4.992974721377005,
+              "terminalMeshGapUU": 0.0,
+              "terminalPoseProgress": 1.0,
+              "terminalBoneMatrixDelta": 0.0,
+              "pointDisplacementUU": 6.79033943391236,
+              "plantedDriftUU": 0.0,
+              "anchorDriftUU": {
+                "left_foot": 0.0,
+                "right_foot": 0.0,
+                "axe": 0.0
+              },
+              "axeShaftCoreDriftUU": 0.0,
+              "outerBladeTipDriftUU": 1.9312080855055804,
+              "emptyWristSurfaceDriftUU": 2.2336496900968816,
+              "localRightForearmAngleDeg": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1809540930633788
+            }
+          },
+          "terminalHold": {
+            "declaredFirstFrame": 18,
+            "observedFirstIdenticalFrame": 18.0,
+            "lastFrame": 21,
+            "durationSeconds": 0.125,
+            "quarterSamples": 13,
+            "maxMeshGapUU": 0.0,
+            "maxBoneMatrixGap": 0.0
+          },
+          "terminalProgress": {
+            "frameRange": [
+              0,
+              21
+            ],
+            "minimumProjection": -0.2949426946359365,
+            "maximumProjection": 1.0,
+            "beforeSettleF3Projection": -0.2949426946359365,
+            "minStepF3Onwards": 0.0,
+            "definition": "Whole-mesh displacement projected onto start-to-end displacement. Diagnostic only."
+          }
+        },
+        "authoredDirections": {
+          "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
+          "poseFrames": {
+            "0": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              -4.5,
+              2.0,
+              1.0,
+              -3.0,
+              -2.5,
+              0.0,
+              -4.5
+            ],
+            "13": [
+              8.16,
+              -2.72,
+              3.4,
+              8.84,
+              -1.36,
+              0.0,
+              -5.44
+            ],
+            "18": [
+              12,
+              -4,
+              5,
+              13,
+              -2,
+              0,
+              -8
+            ],
+            "21": [
+              12,
+              -4,
+              5,
+              13,
+              -2,
+              0,
+              -8
+            ]
+          },
+          "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
+        },
+        "importReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "originalImportLocator": {
+          "log": {
+            "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+            "filename": "roster-import.log",
+            "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+          },
+          "entries": [
+            "[2026.11.29-08.59.22:204][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+            "[2026.11.29-08.59.22:833][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_DeathSettle.fbx"
+          ]
+        },
+        "cookedReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "cookedDeathSettle": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.uasset",
+          "bytes": 1332,
+          "hash": "0x04eb531efac294c7af6e3caa8d1bb4a3ab2a6666"
+        },
+        "bothBoardsReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "boards": {
+          "Marmoreal": {
+            "receipt": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+            "clipPoseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-Huntsman clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "poseFrame": 18,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+            }
+          },
+          "Sarpedon": {
+            "receipt": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+            "clipPoseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-Huntsman clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "poseFrame": 18,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+            }
+          }
+        },
+        "deckScope": {
+          "neutralMinZUU": 4.992974721377005,
+          "poseMinMinusDeckUU": -0.007025166864286447,
+          "note": "The tiny stock deck overlap remains constant throughout the clip."
+        },
+        "axeScope": {
+          "buttAndShaftCore": "Zero drift in the measured butt and shaft core throughout the installed clip.",
+          "bladeTip": "The outer blade proxy has small skin deformation or motion, with no independent weapon or right forearm articulation.",
+          "proposedMotion": "Both video concepts preserve the planted butt and central shaft and match the small blade-shape shift in the exact frame anchors."
+        },
+        "accessoryScope": "Measured the axe butt, the author-defined shaft core and a 2 UU surface neighborhood around the empty left wrist. The selected outer blade tips move with the original skin. Both video concepts preserve the original axe shape at the exact Start and End. No separate lift or pivot is intended."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4.0,
+        "motionWindowSeconds": 1.5,
+        "minimumTerminalHoldSeconds": 1.8
+      },
+      "terminalControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
+        "file": "huntsman-death-f21.png",
+        "sha256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
+        "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-death-settle.json",
+        "proofSHA256": "6876da5854b0ff108b066735d4cc7e6c1b1a20a917a0d3221c22e6a000b91816",
+        "frame": 21,
+        "fps": 24,
+        "nativeHold": {
+          "declaredFirstFrame": 18,
+          "observedFirstIdenticalFrame": 18.0,
+          "lastFrame": 21,
+          "durationSeconds": 0.125,
+          "quarterSamples": 13,
+          "maxMeshGapUU": 0.0,
+          "maxBoneMatrixGap": 0.0
+        },
+        "use": "Attach original neutral Start and verified f21 End. The archived f18 on both boards uses the same native held pose."
+      },
+      "reviewPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "Huntsman-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "plannedDirection": "Опускается с опорой на торец и обе стопы",
+          "boundedDirection": "Плавный наклон груди с опорой на топор.",
+          "motion": "A chest-led settle with the head following into the verified bow.",
+          "prompt": "Four seconds of the exact silver Huntsman tabletop miniature from the two reference images. Use the supplied Start and bowed End exactly. Keep the camera, scale, lighting, fur coat and entire pedestal rim fixed. Both boot soles and the original axe butt stay on their marks. Keep his original right-hand grip and the long shaft braced upright; preserve the axe head shape in the reference frames. The left hand stays empty. Hold exact Start to 0.70 s. Ease in one small continuous settle, arrive at exact End by 2.20 s and hold it still through 4.00 s. Let the upper chest begin a modest forward bow, then let the chin and free left shoulder settle into the exact End. Keep the hips, boots and braced axe steady. Keep the shot silent.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/run.json",
+            "sha256": "7dfec02e23f1c814a9d191e4d52264bfd7931c1f50f4a25c2135e100c254a88d"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/ref.mp4",
+            "sha256": "7b6ed3aa797a40ad7902c9fbb23d9a8799f664c8aa2108584d51314ed28b26fa"
+          },
+          "submittedAt": "2026-11-29T10:28:46.115Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "379a4318",
+          "mediaUrl": "https://flow.google.com/project/f8b6050d-ad6b-4a67-9e6b-cf441a89bac8/edit/dd0bc640-6c30-41e4-acb2-02d97ec20e64",
+          "downloadRequestedAt": "2026-11-29T10:29:34.073Z",
+          "downloadedAt": "2026-11-29T10:29:36.608018+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/ref.mp4",
+            "sha256": "7b6ed3aa797a40ad7902c9fbb23d9a8799f664c8aa2108584d51314ed28b26fa",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "390210"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 53,
+                "seconds": 2.208
+              },
+              {
+                "frame": 77,
+                "seconds": 3.208
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Animating_tabletop_miniature_mov…_379a4318.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.2,
+              "max_volume": -51.3
+            }
+          },
+          "verifiedAt": "2026-11-29T10:29:56.433Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "4dcd8a0880ce03855d3787177b890d9a35e232587faa39b02c89f5a96026f6da",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "Huntsman-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "plannedDirection": "Садится на одно колено, топор остаётся вертикальной опорой",
+          "boundedDirection": "Плавный наклон начинает голова и свободное плечо.",
+          "motion": "A chin-led settle with a very small lowering of the free shoulder before the chest follows.",
+          "prompt": "Four seconds of the exact silver Huntsman tabletop miniature from the two reference images. Use the supplied Start and bowed End exactly. Keep the camera, scale, lighting, fur coat and entire pedestal rim fixed. Both boot soles and the original axe butt stay on their marks. Keep his original right-hand grip and the long shaft braced upright; preserve the axe head shape in the reference frames. The left hand stays empty. Hold exact Start to 0.70 s. Ease in one small continuous settle, arrive at exact End by 2.20 s and hold it still through 4.00 s. Let the chin and free left shoulder begin their small lowering first, then bring the chest with them as one continuous motion into End. Keep his hips and braced axe steady. Keep the shot silent.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/run.json",
+            "sha256": "30762bee5ff5ec20dc6b87d44cc82a77b69ad805ed4cf65572b7e1b476c4bb82"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/ref.mp4",
+            "sha256": "d961b3ba68cdbb033302e21daec8a4f79388ce4f2416cfffbc24bfdd0bb024f1"
+          },
+          "submittedAt": "2026-11-29T10:28:50.617Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "dd1a662a",
+          "mediaUrl": "https://flow.google.com/project/f8b6050d-ad6b-4a67-9e6b-cf441a89bac8/edit/69a486d0-6d21-491c-a82b-85cbb10c09fa",
+          "downloadRequestedAt": "2026-11-29T10:29:42.863Z",
+          "downloadedAt": "2026-11-29T10:29:45.380609+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/ref.mp4",
+            "sha256": "d961b3ba68cdbb033302e21daec8a4f79388ce4f2416cfffbc24bfdd0bb024f1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "370029"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 53,
+                "seconds": 2.208
+              },
+              {
+                "frame": 77,
+                "seconds": 3.208
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_performing_sett…_dd1a662a.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -66.5,
+              "max_volume": -42.5
+            }
+          },
+          "verifiedAt": "2026-11-29T10:29:56.433Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "4dcd8a0880ce03855d3787177b890d9a35e232587faa39b02c89f5a96026f6da",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json"
+          }
+        }
+      ],
+      "inputUploadConfirmedAt": "2026-11-29T10:28:40.844Z",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "4dcd8a0880ce03855d3787177b890d9a35e232587faa39b02c89f5a96026f6da",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Huntsman-DeathSettle-A",
+  "nextGenerationVariant": "Bigfoot-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
     "browser": "Google Chrome",
-    "chromeProfile": "Natalya (Р В Р’В Р В Р’В°Р В Р’В±Р В РЎвЂўР РЋРІР‚С™Р В Р’В°)",
+    "chromeProfile": "Natalya (Работа)",
     "settings": {
       "mode": "Video",
       "type": "Frames",
@@ -15487,22 +16229,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Huntsman-DeathSettle",
-    "projectTitle": "Unmatched Р Р†Р вЂљРІР‚Сњ Huntsman Idle A-B",
-    "projectUrl": "https://flow.google.com/project/f8b6050d-ad6b-4a67-9e6b-cf441a89bac8",
-    "status": "rendering",
+    "clip": "Bigfoot-Idle",
+    "projectTitle": "Unmatched — Bigfoot Idle A-B",
+    "projectUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e",
+    "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
-      "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
-      "endPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
-      "endSHA256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+      "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+      "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "huntsman-death-f21.png",
-      "profileCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png",
-      "profileCheckSHA256": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+      "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.json",
-        "sha256": "5fb06323ee287d500a7444f3457ef8ccc87cb9d4ab5a8c8baf9592977fd8fcb9"
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+        "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -15511,551 +16253,84 @@
       "resolution": [
         1536,
         864
-      ],
-      "startFrame": {
-        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
-        "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6"
-      },
-      "endFrame": {
-        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
-        "file": "huntsman-death-f21.png",
-        "sha256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc"
-      },
-      "terminalProof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-death-settle.json",
-      "terminalProofSHA256": "6876da5854b0ff108b066735d4cc7e6c1b1a20a917a0d3221c22e6a000b91816",
-      "flowAssetProject": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6"
+      ]
     },
     "runtimeBaseline": {
-      "checkedAtCommit": "133c879a9f313764290a80f10470c3012b48f0ab",
-      "fighterKey": "Huntsman",
-      "assetId": "ASSET-HUNTSMAN-001",
-      "ownerHeroSlug": "little-red",
-      "role": "sidekick",
+      "checkedAtCommit": "afc09652b613b1af7a81145d6c369841b20d1f97",
+      "fighterKey": "Bigfoot",
+      "assetId": "ASSET-BIGFOOT-001",
       "sourceGate": "source_identified",
-      "registry": {
-        "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
-        "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
-      },
-      "roster": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
-        "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
-      },
+      "runtimeAsset": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.AM_Bigfoot_Idle",
       "runtimeRigBones": {
-        "root": null,
-        "chest": "root",
-        "head": "chest",
-        "forearm_r": "chest",
-        "forearm_l": "chest"
+        "root": null
       },
-      "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.AM_Huntsman_DeathSettle",
       "runtimeFPS": 24,
-      "runtimeIntervals": 21,
-      "runtimeKeys": 22,
-      "durationSeconds": 0.875,
-      "runtimeLoop": false,
-      "boardSampleFrame": 18,
+      "runtimeIntervals": 24,
+      "runtimeKeys": 25,
+      "runtimeLoop": true,
+      "durationSeconds": 1,
+      "sourceFrameRange": [
+        2,
+        26
+      ],
+      "animationFBX": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/Bigfoot/AM_Bigfoot_Idle.fbx",
+        "sha256": "3843ebbd755c02829158c99dcc7e7561392416b7f9a093c702a6ccb6896ee23b"
+      },
+      "installedAnimation": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+        "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+      },
       "legacyPlanTiming": {
         "fps": 24,
-        "intervals": 21,
-        "loop": false,
-        "lastPose": "terminal",
+        "intervals": 60,
+        "loop": true,
+        "lastPose": "rest",
         "contactFrame": null
       },
-      "legacyPlanHandoff": {
-        "currentClips": "full_set",
-        "rigAction": "reuse_current_rig",
-        "notes": "Проверить контакт торца топора с верхом подставки."
-      },
-      "sourceGeometry": {
-        "root": "main",
-        "kind": "metal_export",
-        "sourceKey": "Huntsman",
-        "body": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SK_Huntsman_TabletopMetal.fbx",
-          "sha256": "3b57cdd0c99be061fe73771e60b2bdd11a43869d6cc9f77d566edbf1b54629da"
-        },
-        "base": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SM_Huntsman_TabletopMetal_Base.fbx",
-          "sha256": "87db8bbba5476304566bcd27f88319f96aad04b96c07eac70312d42b4b463f40"
-        }
-      },
-      "activeMeshSource": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
-        "filename": "SK_Huntsman_TabletopMetal.fbx",
-        "sha256": "1c539f90c65150934fd60e57bfc4dfa936c27c843ed65fc98bba33444fbbdcd5"
-      },
-      "animationFBX": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_DeathSettle.fbx",
-        "filename": "AM_Huntsman_DeathSettle.fbx",
-        "sha256": "6a50beda199052fd557e9c2562a43101d4347b2ec9db82bb14b25c810298cd89",
-        "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261129-combat-motion-source/AM_Huntsman_DeathSettle.fbx"
-      },
-      "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.uasset",
-        "sha256": "45a48a55ee8baffb8b9e3c50f17070f099907d826bbb359c0e7438e9e60dfffa"
-      },
-      "meshUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal.uasset",
-        "sha256": "e6e6afed2a1afa5137adc1450fba38ef9fc1ce8e43c0256d604e0f967a9f4c17"
-      },
-      "skeletonUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.uasset",
-        "sha256": "fd46f922acf034f45c4d23047938ca9836b7c5ae00669440096a2c1915f1954d"
-      },
-      "pedestalUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base.uasset",
-        "sha256": "ef9ebf94f0e66ee1e3e2a9d1deb5c0dbfff0f53dd02ede135a127b49327a030a"
-      },
-      "nativeReadback": {
-        "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.AM_Huntsman_DeathSettle",
-        "fps": 24,
-        "intervals": 21,
-        "keys": 22,
-        "seconds": 0.875,
-        "boardSampleFrame": 18,
-        "nativeTerminalFrame": 21,
-        "quarterSamples": 85,
-        "fbxFrames": [
-          1,
-          22
-        ],
-        "boneHierarchy": {
-          "root": null,
-          "chest": "root",
-          "head": "chest",
-          "forearm_r": "chest",
-          "forearm_l": "chest"
-        },
-        "vertices": 22627,
-        "triangles": 45000,
-        "supportVertexCount": 363,
-        "bindVsStockMaxUU": 1.2283909687740135e-05,
-        "f0VsStockMaxUU": 1.2283909687740135e-05,
-        "maxAnimationBindMatrixDelta": 0.0,
-        "lastVsFirstUU": 6.79033943391236,
-        "maxMovementFrame": 18.0,
-        "maxMovementUU": 6.79033943391236,
-        "maxSupportDriftUU": 0.0,
-        "maxPedestalDriftUU": 0.0,
-        "maxRootMatrixDrift": 0.0,
-        "individualContacts": {
-          "counts": {
-            "left_foot": 8,
-            "right_foot": 13,
-            "axe": 9
-          },
-          "maxDriftUU": {
-            "left_foot": 0.0,
-            "right_foot": 0.0,
-            "axe": 0.0
-          }
-        },
-        "axeShaftCore": {
-          "count": 1051,
-          "maxDriftUU": 0.0,
-          "zBandUU": [
-            7,
-            28
-          ],
-          "scope": "Author's central planted shaft mask. Not a full blade or hand mask."
-        },
-        "emptyWristNeighborhood": {
-          "count": 99,
-          "restPositionUU": [
-            3.0,
-            10.0,
-            25.0
-          ],
-          "maxDriftUU": 2.2336496900968816,
-          "selectionRadiusUU": 2
-        },
-        "outerBladeTip": {
-          "count": 124,
-          "maxDriftUU": 1.9312080855055804,
-          "scope": "Conservative exterior of the blade only. This excludes the grip and blade root."
-        },
-        "maxLocalRightForearmAngleDeg": 0.0,
-        "minDeckHeightUU": 4.992974721377005,
-        "pedestalDeckHeightUU": 4.999999888241291,
-        "maxEdgeStretchP99": 1.1809540930633788,
-        "boardScale": 1.5999777777777777,
-        "maxMeshBoardRadiusUU": 28.103854815891307,
-        "pedestalBoardRadiusUU": 25.958040682094936,
-        "maxBoardRadiusUU": 28.103854815891307,
-        "boardRadiusLimitUU": 33.6,
-        "selectedFrames": {
-          "0": {
-            "frame": 0.0,
-            "meshBoardRadiusUU": 27.482341378027243,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 6.79033943391236,
-            "terminalPoseProgress": 0.0,
-            "terminalBoneMatrixDelta": 0.03388134390115738,
-            "pointDisplacementUU": 0.0,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 0.0,
-            "emptyWristSurfaceDriftUU": 0.0,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0
-          },
-          "3": {
-            "frame": 3.0,
-            "meshBoardRadiusUU": 26.4665161601332,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 8.82182466228876,
-            "terminalPoseProgress": -0.2949426946359365,
-            "terminalBoneMatrixDelta": 0.04656169191002846,
-            "pointDisplacementUU": 2.212994191234635,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.347881293760221,
-            "emptyWristSurfaceDriftUU": 0.4222049663037455,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0745721807233062
-          },
-          "13": {
-            "frame": 13.0,
-            "meshBoardRadiusUU": 27.842317789393046,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 2.1879562695425983,
-            "terminalPoseProgress": 0.6795837145139255,
-            "terminalBoneMatrixDelta": 0.010867517441511154,
-            "pointDisplacementUU": 4.627985034592437,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.350337770108505,
-            "emptyWristSurfaceDriftUU": 1.5078975759548565,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.122309928652701
-          },
-          "18": {
-            "frame": 18.0,
-            "meshBoardRadiusUU": 28.103854815891307,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 0.0,
-            "terminalPoseProgress": 1.0,
-            "terminalBoneMatrixDelta": 0.0,
-            "pointDisplacementUU": 6.79033943391236,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.9312080855055804,
-            "emptyWristSurfaceDriftUU": 2.2336496900968816,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1809540930633788
-          },
-          "19": {
-            "frame": 19.0,
-            "meshBoardRadiusUU": 28.103854815891307,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 0.0,
-            "terminalPoseProgress": 1.0,
-            "terminalBoneMatrixDelta": 0.0,
-            "pointDisplacementUU": 6.79033943391236,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.9312080855055804,
-            "emptyWristSurfaceDriftUU": 2.2336496900968816,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1809540930633788
-          },
-          "20": {
-            "frame": 20.0,
-            "meshBoardRadiusUU": 28.103854815891307,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 0.0,
-            "terminalPoseProgress": 1.0,
-            "terminalBoneMatrixDelta": 0.0,
-            "pointDisplacementUU": 6.79033943391236,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.9312080855055804,
-            "emptyWristSurfaceDriftUU": 2.2336496900968816,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1809540930633788
-          },
-          "21": {
-            "frame": 21.0,
-            "meshBoardRadiusUU": 28.103854815891307,
-            "minDeckZUU": 4.992974721377005,
-            "terminalMeshGapUU": 0.0,
-            "terminalPoseProgress": 1.0,
-            "terminalBoneMatrixDelta": 0.0,
-            "pointDisplacementUU": 6.79033943391236,
-            "plantedDriftUU": 0.0,
-            "anchorDriftUU": {
-              "left_foot": 0.0,
-              "right_foot": 0.0,
-              "axe": 0.0
-            },
-            "axeShaftCoreDriftUU": 0.0,
-            "outerBladeTipDriftUU": 1.9312080855055804,
-            "emptyWristSurfaceDriftUU": 2.2336496900968816,
-            "localRightForearmAngleDeg": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1809540930633788
-          }
-        },
-        "terminalHold": {
-          "declaredFirstFrame": 18,
-          "observedFirstIdenticalFrame": 18.0,
-          "lastFrame": 21,
-          "durationSeconds": 0.125,
-          "quarterSamples": 13,
-          "maxMeshGapUU": 0.0,
-          "maxBoneMatrixGap": 0.0
-        },
-        "terminalProgress": {
-          "frameRange": [
-            0,
-            21
-          ],
-          "minimumProjection": -0.2949426946359365,
-          "maximumProjection": 1.0,
-          "beforeSettleF3Projection": -0.2949426946359365,
-          "minStepF3Onwards": 0.0,
-          "definition": "Whole-mesh displacement projected onto start-to-end displacement. Diagnostic only."
-        }
-      },
-      "authoredDirections": {
-        "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
-        "poseFrames": {
-          "0": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "3": [
-            -4.5,
-            2.0,
-            1.0,
-            -3.0,
-            -2.5,
-            0.0,
-            -4.5
-          ],
-          "13": [
-            8.16,
-            -2.72,
-            3.4,
-            8.84,
-            -1.36,
-            0.0,
-            -5.44
-          ],
-          "18": [
-            12,
-            -4,
-            5,
-            13,
-            -2,
-            0,
-            -8
-          ],
-          "21": [
-            12,
-            -4,
-            5,
-            13,
-            -2,
-            0,
-            -8
-          ]
-        },
-        "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
-      },
-      "importReadback": {
-        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
-        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
-      },
-      "originalImportLocator": {
-        "log": {
-          "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
-          "filename": "roster-import.log",
-          "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
-        },
-        "entries": [
-          "[2026.11.29-08.59.22:204][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
-          "[2026.11.29-08.59.22:833][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_DeathSettle.fbx"
-        ]
-      },
-      "cookedReceipt": {
-        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
-        "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
-      },
-      "cookedDeathSettle": {
-        "path": "../../../Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_DeathSettle.uasset",
-        "bytes": 1332,
-        "hash": "0x04eb531efac294c7af6e3caa8d1bb4a3ab2a6666"
-      },
-      "bothBoardsReceipt": {
-        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
-        "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
-      },
-      "boards": {
-        "Marmoreal": {
-          "receipt": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
-            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
-          },
-          "trace": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
-            "filename": "bench.trace.log",
-            "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
-          },
-          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
-          "clipPoseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-Huntsman clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
-          "poseFrame": 18,
-          "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
-          }
-        },
-        "Sarpedon": {
-          "receipt": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
-            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
-          },
-          "trace": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
-            "filename": "bench.trace.log",
-            "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
-          },
-          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
-          "clipPoseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-Huntsman clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
-          "poseFrame": 18,
-          "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
-          }
-        }
-      },
-      "deckScope": {
-        "neutralMinZUU": 4.992974721377005,
-        "poseMinMinusDeckUU": -0.007025166864286447,
-        "note": "The tiny stock deck overlap remains constant throughout the clip."
-      },
-      "axeScope": {
-        "buttAndShaftCore": "Zero drift in the measured butt and shaft core throughout the installed clip.",
-        "bladeTip": "The outer blade proxy has small skin deformation or motion, with no independent weapon or right forearm articulation.",
-        "proposedMotion": "Both video concepts preserve the planted butt and central shaft and match the small blade-shape shift in the exact frame anchors."
-      },
-      "accessoryScope": "Measured the axe butt, the author-defined shaft core and a 2 UU surface neighborhood around the empty left wrist. The selected outer blade tips move with the original skin. Both video concepts preserve the original axe shape at the exact Start and End. No separate lift or pivot is intended."
+      "nativeControl": "One root bone, with each source frame checked in the neutral rigid pose. Use the same stock Start and End."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.7,
-      "exactEndFrom": 2.2,
-      "holdEndUntil": 4.0,
-      "motionWindowSeconds": 1.5,
-      "minimumTerminalHoldSeconds": 1.8
+      "holdStartUntil": 1.25,
+      "oneAccentAround": 1.48,
+      "exactEndFrom": 1.75,
+      "holdEndUntil": 4,
+      "maxMotionWindow": 0.5,
+      "minimumStillFraction": 0.875
     },
-    "terminalControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/huntsman-death-f21.png",
-      "file": "huntsman-death-f21.png",
-      "sha256": "52b48aaa0942bf073752975207699b37247e8ee34cbf0d62165494f5543d8ccc",
-      "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-death-settle.json",
-      "proofSHA256": "6876da5854b0ff108b066735d4cc7e6c1b1a20a917a0d3221c22e6a000b91816",
-      "frame": 21,
-      "fps": 24,
-      "nativeHold": {
-        "declaredFirstFrame": 18,
-        "observedFirstIdenticalFrame": 18.0,
-        "lastFrame": 21,
-        "durationSeconds": 0.125,
-        "quarterSamples": 13,
-        "maxMeshGapUU": 0.0,
-        "maxBoneMatrixGap": 0.0
-      },
-      "use": "Attach original neutral Start and verified f21 End. The archived f18 on both boards uses the same native held pose."
-    },
-    "reviewPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json",
     "variants": [
       {
-        "id": "Huntsman-DeathSettle-A",
+        "id": "Bigfoot-Idle-A",
         "variant": "A",
-        "status": "submitted",
-        "plannedDirection": "Опускается с опорой на торец и обе стопы",
-        "boundedDirection": "Плавный наклон груди с опорой на топор.",
-        "motion": "A chest-led settle with the head following into the verified bow.",
-        "prompt": "Four seconds of the exact silver Huntsman tabletop miniature from the two reference images. Use the supplied Start and bowed End exactly. Keep the camera, scale, lighting, fur coat and entire pedestal rim fixed. Both boot soles and the original axe butt stay on their marks. Keep his original right-hand grip and the long shaft braced upright; preserve the axe head shape in the reference frames. The left hand stays empty. Hold exact Start to 0.70 s. Ease in one small continuous settle, arrive at exact End by 2.20 s and hold it still through 4.00 s. Let the upper chest begin a modest forward bow, then let the chin and free left shoulder settle into the exact End. Keep the hips, boots and braced axe steady. Keep the shot silent.",
+        "status": "prepared",
+        "boundedDirection": "Короткое расслабление плеча со стороны камеры.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Let the shoulder on the left side of the frame soften a fraction and allow the original long forearm there to follow slightly, then immediately release back. Keep the other arm, neck and hips fixed.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/run.json",
-          "sha256": "7dfec02e23f1c814a9d191e4d52264bfd7931c1f50f4a25c2135e100c254a88d"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+          "sha256": "fb87701be1ffb1473168c9995ce444fc178b026512993348a3d6af8b7d1b7e48"
         },
-        "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/run.json",
-        "export": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/A/ref.mp4",
-        "submittedAt": "2026-11-29T10:28:46.115Z",
-        "inputVerified": true
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4"
+        }
       },
       {
-        "id": "Huntsman-DeathSettle-B",
+        "id": "Bigfoot-Idle-B",
         "variant": "B",
-        "status": "submitted",
-        "plannedDirection": "Садится на одно колено, топор остаётся вертикальной опорой",
-        "boundedDirection": "Плавный наклон начинает голова и свободное плечо.",
-        "motion": "A chin-led settle with a very small lowering of the free shoulder before the chest follows.",
-        "prompt": "Four seconds of the exact silver Huntsman tabletop miniature from the two reference images. Use the supplied Start and bowed End exactly. Keep the camera, scale, lighting, fur coat and entire pedestal rim fixed. Both boot soles and the original axe butt stay on their marks. Keep his original right-hand grip and the long shaft braced upright; preserve the axe head shape in the reference frames. The left hand stays empty. Hold exact Start to 0.70 s. Ease in one small continuous settle, arrive at exact End by 2.20 s and hold it still through 4.00 s. Let the chin and free left shoulder begin their small lowering first, then bring the chest with them as one continuous motion into End. Keep his hips and braced axe steady. Keep the shot silent.",
+        "status": "prepared",
+        "boundedDirection": "Лёгкое дыхание и наклон подбородка.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Give one trace of chest expansion with a slight chin tip, then return immediately. Keep both original arms, hips and head direction fixed.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/run.json",
-          "sha256": "30762bee5ff5ec20dc6b87d44cc82a77b69ad805ed4cf65572b7e1b476c4bb82"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+          "sha256": "03fee24361dd586c97fdbdfe40829641aa5c7f717feb94570330bde9fe9151c1"
         },
-        "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/run.json",
-        "export": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/B/ref.mp4",
-        "submittedAt": "2026-11-29T10:28:50.617Z",
-        "inputVerified": true
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4"
+        }
       }
-    ],
-    "inputUploadConfirmedAt": "2026-11-29T10:28:40.844Z"
+    ]
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -16673,6 +16948,18 @@
           "maxBoneMatrixGap": 0.0
         },
         "use": "Attach original neutral Start and verified f21 End. The archived f18 on both boards uses the same native held pose."
+      }
+    },
+    "Bigfoot-Idle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/flow-idle-prepared.json",
+        "sha256": "f6e99cc47862c8e3f483d126e952019eb2594090b17db04019e5937c29e558cb"
+      },
+      "neutralControl": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "use": "Identical neutral in both frame slots."
       }
     }
   },
