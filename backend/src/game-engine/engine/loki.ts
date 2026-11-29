@@ -1,6 +1,12 @@
 import type { Card } from '../models/card.model';
 import type { GameState, PendingEffect } from '../models/game-state.model';
 
+// Keep the original indices so a recovery already open in a saved game still works.
+export const LOKI_TRICK_RECOVERY_OPTIONS = [
+  { index: 1, label: 'В руку' },
+  { index: 2, label: 'Наверх колоды' },
+] as const;
+
 export function isTrick(card: { name: string; nameEn?: string | null } | null | undefined): boolean {
   return /^trick\s*:/i.test(card?.nameEn || card?.name || '');
 }
@@ -47,7 +53,7 @@ export function offerTrickRecovery(state: GameState, discardedBy: string, card: 
   const pending: PendingEffect = {
     id: `loki-return:${card.id}:${state.sequenceNumber}`, type: 'CHOOSE_ONE', playerId: owner,
     lokiRecoveryCardId: card.id, text: `Куда вернуть «${card.nameRu || card.name}»?`,
-    options: ['В сброс', 'В руку', 'Наверх колоды'].map((label, index) => ({ label, index })),
+    options: LOKI_TRICK_RECOVERY_OPTIONS,
   };
   return { ...restored, metadata: { ...restored.metadata, pendingEffects: [...(restored.metadata.pendingEffects ?? []), pending] } };
 }
@@ -55,6 +61,6 @@ export function offerTrickRecovery(state: GameState, discardedBy: string, card: 
 export function resolveTrickRecovery(state: GameState, owner: string, cardId: string, index: number): GameState | null {
   const card = (state.discardPiles[owner] ?? []).find(item => item.id === cardId && isTrick(item));
   if (!card || trickOwner(state, cardId) !== owner) return null;
-  if (index === 0) return state;
+  if (index !== 1 && index !== 2) return null;
   return changeTrickLocation(state, owner, card, owner, index === 1 ? 'hand' : 'deck');
 }

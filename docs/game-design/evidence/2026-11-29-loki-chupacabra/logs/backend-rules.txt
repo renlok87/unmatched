@@ -1,0 +1,13 @@
+Backend TypeScript and targeted gameplay rules
+Command  node_modules/.bin/tsc --noEmit && node_modules/.bin/jest --no-coverage --runInBand roster-expansion.spec.ts ai-decision.service.spec.ts ability-configs.e2e.spec.ts ability-configs.integration.spec.ts
+Runtime  unmached-backend image, network isolated
+
+TYPECHECK_OK
+PASS src/game-engine/services/roster-expansion.spec.ts (16.648 s)
+PASS src/game-engine/abilities/ability-configs.e2e.spec.ts
+PASS src/game-engine/abilities/ability-configs.integration.spec.ts
+PASS src/game-engine/services/ai-decision.service.spec.ts
+Test Suites: 4 passed, 4 total
+Tests:       265 passed, 265 total
+Snapshots:   0 total
+Time:        19.594 s

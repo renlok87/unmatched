@@ -24,6 +24,7 @@ import type {
   BoardState,
 } from '../game-engine/models';
 import { FighterType, CardType, createEmptyBoardState, getFighterMovement } from '../game-engine/models';
+import { LOKI_TRICK_RECOVERY_OPTIONS } from '../game-engine/engine/loki';
 import { abilityConfigFor, getManeuverMovement } from '../game-engine/abilities/ability-rules';
 import { effectiveAbilityAttackRange } from '../game-engine/abilities/ability-config';
 import { projectLastCombat } from '../game-engine/effects/combat-effect-log';
@@ -1106,7 +1107,9 @@ export class GameStateService {
         if (choice.type === 'DISCARD_CARDS' && !choice.optional) {
           choice.value = Math.min(choice.value ?? 1, state.handZones[choice.playerId]?.cards.length ?? 0);
         }
-        if (choice.playerId === playerId) return choice;
+        if (choice.playerId === playerId) {
+          return choice.lokiRecoveryCardId ? { ...choice, options: LOKI_TRICK_RECOVERY_OPTIONS } : choice;
+        }
         return {
           ...choice,
           options: undefined,

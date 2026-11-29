@@ -55,6 +55,8 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("TOMOEGOZEN")) return bRu ? TEXT("Томоэ Годзэн") : TEXT("Tomoe Gozen");
   if (Key == TEXT("HAMLET")) return bRu ? TEXT("Гамлет") : TEXT("Hamlet");
   if (Key == TEXT("TITANIA")) return bRu ? TEXT("Титания") : TEXT("Titania");
+  if (Key == TEXT("LOKI")) return bRu ? TEXT("Локи") : TEXT("Loki");
+  if (Key == TEXT("CHUPACABRA")) return bRu ? TEXT("Чупакабра") : TEXT("Chupacabra");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -110,6 +112,11 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("My Kingdom For a Horse"), TEXT("WILLIAMSHAKESPEARE"), TEXT("CARD-KINGDOM"), TEXT(""), true},
       {TEXT("Fire Burn and Cauldron Bubble"), TEXT("WAYWARDSISTER"), TEXT("CARD-CAULDRON"), TEXT(""), true},
       {TEXT("Curious Familiar"), TEXT("WAYWARDSISTER"), TEXT("CARD-CAULDRON"), TEXT(""), true},
+      {TEXT("Feeding"), TEXT("CHUPACABRA"), TEXT("CARD-FEEDING"), TEXT(""), true},
+      {TEXT("Tooth and Tail"), TEXT("CHUPACABRA"), TEXT("CARD-TOOTH-TAIL"), TEXT(""), true},
+      {TEXT("Trick: Freyja's Rescue"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
+      {TEXT("Trick: Sindri's Bet"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
+      {TEXT("Trick: Baldr's Downfall"), TEXT("LOKI"), TEXT("CARD-TRICK"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -775,6 +782,10 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
   // a scheme (CUE-006): the seal and page for everyone; the signature effect and line (Prophecy: the owner only)
   PlayCueBank(TEXT("CUE-006"), Card.OwnerId, Seq, TEXT("CRD-SCHEME"));
   const FString HeroKey = HeroKeyOfOwner(Card.OwnerId);
+  if (HeroKey == TEXT("LOKI") && Card.Card.Name.StartsWith(TEXT("Trick:"), ESearchCase::IgnoreCase)) {
+    OfferVoLine(TEXT("ABILITY"), HeroKey);
+    return;
+  }
   if (const FSignatureCard* S = FindSignature(Card.Card.Name, HeroKey)) {
     const bool bPrivate = FCString::Strcmp(S->Name, TEXT("Prophecy")) == 0;
     if (*S->Fx && (!bPrivate || !Card.bOpponent)) DelaySound(450, S->Fx, TEXT("SFX"), TEXT("scheme"));
@@ -895,6 +906,14 @@ void AS08FlowGameMode::ResetAudioMatch() {
 }
 
 void AS08FlowGameMode::AudioOnPendingOpen(const FString& HeadId) {
+  if (AudioOwnHeroKey == TEXT("CHUPACABRA") && HeadId.StartsWith(TEXT("ability-chupacabra-draw-"))) {
+    OfferVoLine(TEXT("ABILITY"), AudioOwnHeroKey);
+    return;
+  }
+  if (AudioOwnHeroKey == TEXT("LOKI") && HeadId.StartsWith(TEXT("loki-return:"))) {
+    OfferVoLine(TEXT("CARD-RECOVERY"), AudioOwnHeroKey);
+    return;
+  }
   // the presenter's Observe already gates the reopen of one head (the server reuses the id every turn)
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
   AudioGazeHeadId = HeadId;

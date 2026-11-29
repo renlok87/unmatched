@@ -9,11 +9,13 @@ bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
 }
 
 int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
-  if (Key != TEXT("DRACULA") && Key != TEXT("INVISIBLEMAN") && Key != TEXT("WILLIAMSHAKESPEARE") &&
+  const bool bLegendsVol3 = Key == TEXT("LOKI") || Key == TEXT("CHUPACABRA");
+  if (!bLegendsVol3 && Key != TEXT("DRACULA") && Key != TEXT("INVISIBLEMAN") && Key != TEXT("WILLIAMSHAKESPEARE") &&
       Key != TEXT("WAYWARDSISTER")) {
     return INDEX_NONE;
   }
-  return S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT")) ? 2000 : INDEX_NONE;
+  if (!S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT"))) return INDEX_NONE;
+  return bLegendsVol3 ? 2260 : 2000;  // Legends Vol. 3 selection stings run for 2160 ms.
 }
 
 TArray<FString> S08AudioCues::PushedFighters(const FS09LastMovement& Trail,

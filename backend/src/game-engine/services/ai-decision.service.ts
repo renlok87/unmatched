@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import type { GameState, Fighter, Card, PendingEffect, Position } from '../models';
 import { CardType, GamePhase, getActionsRemaining, getFighterMovement } from '../models';
 import { AdjacencyService } from '../engine/adjacency.service';
+import { LOKI_TRICK_RECOVERY_OPTIONS } from '../engine/loki';
 import { distanceField, isAdjacent, posKey } from '../engine/board-topology';
 import { isCellPassable } from '../movement/traversal';
 import { bannerAllows, bannerVerdict } from '../validators/game-rules.validator';
@@ -118,7 +119,7 @@ export class AiDecisionService {
 
   private decidePending(state: GameState, aiUserId: string, p: PendingEffect): AiAction | null {
     if (p.type === 'CHOOSE_ONE') {
-      const opts = p.options ?? [];
+      const opts = p.lokiRecoveryCardId ? LOKI_TRICK_RECOVERY_OPTIONS : (p.options ?? []);
       if (opts.length === 0) return null;
       // выгодная опция: HEAL > DRAW_CARD > GAIN_ACTION > первая.
       // Добор, которого не хватает колоде, — истощение (2 урона каждому своему
