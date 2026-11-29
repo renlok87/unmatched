@@ -1,5 +1,6 @@
 // AU-S4: the game's sound bank - see S08AudioBank.h.
 #include "S08AudioBank.h"
+#include "S08BoardModel.h"
 #include "S08HeroesV2.h"
 
 namespace {
@@ -61,6 +62,23 @@ FString S08AudioBank::CharacterKey(const FString& Name) {
     }
   }
   return FString();
+}
+
+bool S08AudioBank::IsWaywardSister(const FString& Key) {
+  return Key == TEXT("WAYWARDSISTER") || Key == TEXT("WAYWARDSISTER2") || Key == TEXT("WAYWARDSISTER3");
+}
+
+TArray<FString> S08AudioBank::LivingSisterVoices(const TArray<FS08BoardFighter>& Fighters, const FString& OwnerId,
+                                               const FString& Event) {
+  TArray<FString> Keys;
+  for (const FS08BoardFighter& Fighter : Fighters) {
+    if (Fighter.OwnerId != OwnerId || !Fighter.IsAliveBlocker()) continue;
+    const FString Key = CharacterKey(Fighter.Name.IsEmpty() ? Fighter.Label : Fighter.Name);
+    if (IsWaywardSister(Key) && (Event.IsEmpty() || Find(TEXT("VO-") + Key + TEXT("-") + Event))) {
+      Keys.AddUnique(Key);
+    }
+  }
+  return Keys;
 }
 
 FString S08AudioBank::HitType(const FString& Key) {

@@ -39,6 +39,10 @@ export function addToShakespeareLine(state: GameState, context: EffectContext): 
     ...withoutCard,
     metadata: { ...withoutCard.metadata,
       shakespeareLines: { ...withoutCard.metadata.shakespeareLines, [playerId]: line },
+      shakespeareCompletions: {
+        ...withoutCard.metadata.shakespeareCompletions,
+        [playerId]: (withoutCard.metadata.shakespeareCompletions?.[playerId] ?? 0) + 1,
+      },
       lineCompletions: [...(withoutCard.metadata.lineCompletions ?? []), context],
     },
   };

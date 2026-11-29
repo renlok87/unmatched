@@ -13,6 +13,9 @@ namespace S08AudioCues {
  *  optional, 1 damage to an enemy in Medusa's zone; generic-hero-ability.handler.ts). */
 UNMATCHED_API bool IsMedusaGazeHead(const FString& HeadId);
 
+/** Delay for a roster confirmation voice after its authored 1.9 s sting, or INDEX_NONE if idle. */
+UNMATCHED_API int32 HeroSelectVoiceDelayMs(const FString& Key);
+
 /** BRD-PUSH: the figures an EFFECT trail moved that do not belong to the player whose effect moved them. A maneuver
  *  trail, an invalid trail or an unknown owner gives none (the plain BRD-STEP plays). */
 UNMATCHED_API TArray<FString> PushedFighters(const FS09LastMovement& Trail,

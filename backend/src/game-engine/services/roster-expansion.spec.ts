@@ -21,7 +21,7 @@ import { openGenieTurnChoice } from '../engine/genie';
 import { openHamletTurnChoice } from '../engine/hamlet';
 import { applyTerminalState } from '../engine/terminal-state';
 import { addToCauldron, offerSistersSpell } from '../engine/sisters';
-import { addToShakespeareLine, shakespeareLine, setShakespeareLine } from '../engine/shakespeare';
+import { addToShakespeareLine, flushShakespeareLine, shakespeareLine, setShakespeareLine } from '../engine/shakespeare';
 import { discardGlamour, startTitaniaTurn } from '../engine/titania';
 import { endExpansionTurn, startExpansionTurn } from '../engine/expansion-abilities';
 import { expansionCounter } from '../engine/expansion-counters';
@@ -339,10 +339,20 @@ describe('Slings and Arrows public resources', () => {
     const saved = deserializeGameState(serializeGameState(exact));
     expect(shakespeareLine(saved, 'a').map(item => item.id)).toEqual(['horse', 'ides']);
     expect(saved.metadata.lineCompletions?.map(item => item.card.id)).toEqual(['ides']);
+    const resolved = flushShakespeareLine(saved, 'a');
+    for (const viewer of ['a', 'b']) {
+      const snapshot = stateService.filterPrivateData(resolved, viewer);
+      const effects = snapshot.fighters.find(fighter => fighter.ownerId === 'a' && fighter.type === FighterType.HERO)!.effects;
+      expect(effects.map(effect => effect.type)).toEqual(expect.arrayContaining(['verse-0', 'sonnet-completed-1']));
+      expect(snapshot.metadata.shakespeareCompletions).toBeUndefined();
+      expect(snapshot.fighters.find(fighter => fighter.ownerId === 'b')!.effects.map(effect => effect.type))
+        .not.toContain('sonnet-completed-1');
+    }
     const overflow = addToShakespeareLine({ ...state, discardPiles: { a: [six] } }, { playerId: 'a', card: six });
     expect(shakespeareLine(overflow, 'a')).toHaveLength(0);
     expect(overflow.discardPiles.a.map(item => item.id)).toEqual(['horse', 'once']);
     expect(overflow.metadata.lineCompletions).toBeUndefined();
+    expect(overflow.metadata.shakespeareCompletions).toBeUndefined();
   });
 
   it('keeps glamour order private and preserves the discard until a following turn', () => {

@@ -1,0 +1,160 @@
+ROOM baseline-sarpedon DA3VMB
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['The Wayward Sisters', True], ['Shakespeare', True]]}
+INITIAL [('f-0-hero', 'Wayward Sister 1', 6), ('f-0-sister2', 'Wayward Sister 2', 6), ('f-0-sister3', 'Wayward Sister 3', 6)]
+FIGURES 1 [('f-0-hero', 'Wayward Sister 1', 6, 2, 2), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 13, 5, 4), ('f-1-sk0', 'Actor', 1, 6, 3), ('f-1-sk1', 'Actor', 1, 5, 5), ('f-1-sk2', 'Actor', 1, 6, 2)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+DA3VMB seq=1 turn=1 seat=0 Wayward Sister 3: scheme Something Wicked This Way Comes
+ROSTER_RESOURCES 2 ({'cmq7d4b260007wi20tutudxoa': ['Something Wicked This Way Comes']}, {}, {})
+ADVERSARIAL printed-choice-unknown-option 2 2
+ADVERSARIAL printed-choice-wrong-player 2 2
+ready in 3 s
+ADVERSARIAL printed-choice-reconnect-pending 2 2
+ADVERSARIAL printed-choice-repeat-confirmation 2 3
+DA3VMB seq=2 turn=1 seat=0 CHOOSE_ONE
+DA3VMB seq=3 turn=1 seat=0 CHOOSE_ONE
+CHOICE 4 seat=0 kind=TARGET_FIGHTER id=sisters-spell-target:4:0 optional=None options=[]
+ADVERSARIAL damage-target-illegal-target 4 4
+ADVERSARIAL damage-target-wrong-player 4 4
+ADVERSARIAL damage-target-repeat-confirmation 4 5
+DA3VMB seq=4 turn=1 seat=0 TARGET_FIGHTER
+DA3VMB seq=5 turn=1 seat=0 begin maneuver
+DA3VMB seq=6 turn=1 seat=0 Wayward Sister 1 moves to S31
+FIGURES 7 [('f-0-hero', 'Wayward Sister 1', 6, 3, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 13, 5, 4), ('f-1-sk0', 'Actor', 1, 6, 3), ('f-1-sk1', 'Actor', 1, 5, 5), ('f-1-sk2', 'Actor', 1, 6, 2)]
+DA3VMB seq=7 turn=1 seat=0 begin maneuver
+DA3VMB seq=8 turn=1 seat=0 Wayward Sister 1 moves to S35
+FIGURES 9 [('f-0-hero', 'Wayward Sister 1', 6, 4, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 13, 5, 4), ('f-1-sk0', 'Actor', 1, 6, 3), ('f-1-sk1', 'Actor', 1, 5, 5), ('f-1-sk2', 'Actor', 1, 6, 2)]
+DA3VMB seq=9 turn=2 seat=1 Actor: All Are Punished vs Wayward Sister 1
+ADVERSARIAL wrong-attack-card 9 9
+DA3VMB seq=9 turn=2 seat=1 Actor: All Are Punished vs Wayward Sister 1
+DEFENSE WINDOW 10 All Are Punished 4 Wayward Sister 1
+DA3VMB seq=10 turn=2 seat=0 Wayward Sister 1 defends with Fire Burn And Cauldron Bubble
+FIGURES 12 [('f-0-hero', 'Wayward Sister 1', 4, 4, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 12, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 1, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 12 4 3 1 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'Fire Burn And Cauldron Bubble'), ('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Wayward Sister 1', 4), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Shakespeare', 12), ('Actor', 0), ('Actor', 1), ('Actor', 0)]
+ROSTER_RESOURCES 12 ({'cmq7d4b260007wi20tutudxoa': ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble']}, {'cmq7d4b7o000swi207uc9tebk': ['All Are Punished']}, {})
+DA3VMB seq=12 turn=2 seat=1 Actor: All Are Punished vs Wayward Sister 1
+DEFENSE WINDOW 13 All Are Punished 4 Wayward Sister 1
+DA3VMB seq=13 turn=2 seat=0 Wayward Sister 1 defends with Fire Burn And Cauldron Bubble
+FIGURES 15 [('f-0-hero', 'Wayward Sister 1', 2, 4, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 11, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 1, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 15 4 3 1 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'Fire Burn And Cauldron Bubble'), ('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Wayward Sister 1', 2), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Shakespeare', 11), ('Actor', 0), ('Actor', 1), ('Actor', 0)]
+ROSTER_RESOURCES 15 ({'cmq7d4b260007wi20tutudxoa': ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Fire Burn And Cauldron Bubble']}, {'cmq7d4b7o000swi207uc9tebk': ['All Are Punished', 'All Are Punished']}, {})
+DA3VMB seq=15 turn=3 seat=0 Wayward Sister 1: All-Seeing Familiar vs Actor
+DEFENSE WINDOW 16 All-Seeing Familiar 4 Actor
+DA3VMB seq=16 turn=3 seat=1 Actor defends with Deceive
+FIGURES 18 [('f-0-hero', 'Wayward Sister 1', 2, 4, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 11, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 18 4 2 2 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Deceive')] [('Wayward Sister 1', 2), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 18 ({'cmq7d4b260007wi20tutudxoa': ['Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Fire Burn And Cauldron Bubble', 'All-Seeing Familiar']}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=18 turn=3 seat=0 CHOOSE_ONE
+CHOICE 19 seat=0 kind=TARGET_FIGHTER id=sisters-spell-target:19:2 optional=None options=[]
+DA3VMB seq=19 turn=3 seat=0 TARGET_FIGHTER
+FIGURES 20 [('f-0-hero', 'Wayward Sister 1', 1, 4, 4), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 11, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+ROSTER_RESOURCES 20 ({'cmq7d4b260007wi20tutudxoa': []}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=20 turn=3 seat=0 begin maneuver
+DA3VMB seq=21 turn=3 seat=0 Wayward Sister 1 moves to S36
+FIGURES 22 [('f-0-hero', 'Wayward Sister 1', 1, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 11, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=22 turn=4 seat=1 Shakespeare: My Kingdom For a Horse vs Wayward Sister 1
+DEFENSE WINDOW 23 My Kingdom For a Horse 5 Wayward Sister 1
+DA3VMB seq=23 turn=4 seat=0 Wayward Sister 1 defends with Pricking Of My Thumbs
+FIGURES 25 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 5, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 25 5 2 3 False [('DAMAGE', 3, 'APPLIED', 'Pricking Of My Thumbs')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Shakespeare', 8), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 25 ({'cmq7d4b260007wi20tutudxoa': ['Pricking Of My Thumbs']}, {'cmq7d4b7o000swi207uc9tebk': ['My Kingdom For a Horse']}, {})
+DA3VMB seq=25 turn=4 seat=1 begin maneuver
+DA3VMB seq=26 turn=4 seat=1 Shakespeare moves to S35
+FIGURES 27 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 1, 3), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=27 turn=5 seat=0 begin maneuver
+DA3VMB seq=28 turn=5 seat=0 Wayward Sister 2 moves to S21
+FIGURES 29 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 3, 2), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=29 turn=5 seat=0 begin maneuver
+DA3VMB seq=30 turn=5 seat=0 Wayward Sister 2 moves to S31
+FIGURES 31 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=31 turn=6 seat=1 Shakespeare: Horror vs Wayward Sister 2
+DEFENSE WINDOW 32 Horror 4 Wayward Sister 2
+DA3VMB seq=32 turn=6 seat=0 Wayward Sister 2 defends with Fire Burn And Cauldron Bubble
+CHOICE 34 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7bg5016uwi74udwuiyrj:ON_REVEAL:0-33 optional=None options=[]
+DA3VMB seq=34 turn=6 seat=0 REVEALED_CARD_CHOICE
+FIGURES 35 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 35 4 3 1 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Fire Burn And Cauldron Bubble'), ('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 8), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 35 ({'cmq7d4b260007wi20tutudxoa': ['Pricking Of My Thumbs', 'Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble']}, {'cmq7d4b7o000swi207uc9tebk': ['My Kingdom For a Horse', 'Horror']}, {})
+DA3VMB seq=35 turn=6 seat=1 Shakespeare: Alas vs Wayward Sister 2
+DA3VMB seq=35 turn=6 seat=1 Shakespeare: Alas vs Wayward Sister 2
+DEFENSE WINDOW 36 Alas 2 Wayward Sister 2
+DA3VMB seq=36 turn=6 seat=0 Wayward Sister 2 defends with Toil And Trouble
+FIGURES 38 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 11, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 38 2 4 0 False [('VALUE_PER_COUNT', 2, 'APPLIED', 'Toil And Trouble'), ('HEAL', 1, 'APPLIED', 'Alas')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 11), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 38 ({'cmq7d4b260007wi20tutudxoa': ['Pricking Of My Thumbs', 'Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble']}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=38 turn=7 seat=0 Wayward Sister 2: Hurly-Burly vs Shakespeare
+DA3VMB seq=38 turn=7 seat=0 Wayward Sister 2: Hurly-Burly vs Shakespeare
+DEFENSE WINDOW 39 Hurly-Burly 3 Shakespeare
+DA3VMB seq=39 turn=7 seat=1 no defense
+CHOICE 40 seat=1 kind=CHOOSE_ONE id=cmq7d7bgi017cwi74aqwqd6dq:DURING_COMBAT:0-39 optional=None options=[{'index': 0, 'label': 'Взять в руку'}, {'index': 1, 'label': 'Положить в котёл'}]
+DA3VMB seq=40 turn=7 seat=1 CHOOSE_ONE
+FIGURES 41 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 41 3 0 3 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Hurly-Burly')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 8), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 41 ({'cmq7d4b260007wi20tutudxoa': ['Pricking Of My Thumbs', 'Something Wicked This Way Comes', 'Fire Burn And Cauldron Bubble', 'Toil And Trouble', 'Hurly-Burly']}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=41 turn=7 seat=0 CHOOSE_ONE
+DA3VMB seq=41 turn=7 seat=0 CHOOSE_ONE
+CHOICE 42 seat=0 kind=TARGET_FIGHTER id=sisters-spell-target:42:0 optional=None options=[]
+DA3VMB seq=42 turn=7 seat=0 TARGET_FIGHTER
+FIGURES 43 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 8, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+ROSTER_RESOURCES 43 ({'cmq7d4b260007wi20tutudxoa': []}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=43 turn=7 seat=0 Wayward Sister 2: Hurly-Burly vs Shakespeare
+DEFENSE WINDOW 44 Hurly-Burly 3 Shakespeare
+DA3VMB seq=44 turn=7 seat=1 no defense
+CHOICE 45 seat=1 kind=CHOOSE_ONE id=cmq7d7bgi017cwi74aqwqd6dq:DURING_COMBAT:0-44 optional=None options=[{'index': 0, 'label': 'Взять в руку'}, {'index': 1, 'label': 'Положить в котёл'}]
+DA3VMB seq=45 turn=7 seat=1 CHOOSE_ONE
+FIGURES 46 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 6, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 46 3 0 3 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Hurly-Burly')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 46 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly']}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=46 turn=8 seat=1 Shakespeare: Horror vs Wayward Sister 2
+DA3VMB seq=46 turn=8 seat=1 Shakespeare: Horror vs Wayward Sister 2
+DEFENSE WINDOW 47 Horror 4 Wayward Sister 2
+DA3VMB seq=47 turn=8 seat=0 Wayward Sister 2 defends with Ward
+FIGURES 49 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 4, 4), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+CHOICE 49 seat=0 kind=PLACE id=cmq7d7bg8016ywi74o69i3hjb-after-0-p0 optional=False options=[]
+ADVERSARIAL placement-illegal-target 49 49
+ADVERSARIAL placement-wrong-player 49 49
+ADVERSARIAL placement-repeat-confirmation 49 50
+DA3VMB seq=49 turn=8 seat=0 PLACE
+FIGURES 50 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 0, 0), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+COMBAT 50 4 3 1 False [('VALUE_PER_COUNT', 0, 'APPLIED', 'Horror'), ('PLACE', None, 'CHOICE', 'Ward')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 50 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly', 'Ward']}, {'cmq7d4b7o000swi207uc9tebk': ['Horror']}, {})
+DA3VMB seq=50 turn=8 seat=1 begin maneuver
+DA3VMB seq=50 turn=8 seat=1 begin maneuver
+DA3VMB seq=51 turn=8 seat=1 Shakespeare moves to S08
+FIGURES 52 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 4), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 0, 1), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=52 turn=9 seat=0 begin maneuver
+DA3VMB seq=53 turn=9 seat=0 Wayward Sister 2 moves to S11
+FIGURES 54 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 1), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 0, 1), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=54 turn=9 seat=0 Wayward Sister 3: scheme Prophecy
+ROSTER_RESOURCES 55 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly', 'Ward', 'Prophecy']}, {'cmq7d4b7o000swi207uc9tebk': ['Horror']}, {})
+CHOICE 55 seat=0 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0 optional=None options=[]
+DA3VMB seq=55 turn=9 seat=0 DECK_TOP_PICK
+CHOICE 56 seat=0 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0-order optional=None options=[]
+DA3VMB seq=56 turn=9 seat=0 DECK_TOP_PICK
+DA3VMB seq=57 turn=10 seat=1 Shakespeare: The Ides Of March vs Wayward Sister 3
+DEFENSE WINDOW 58 The Ides Of March 2 Wayward Sister 3
+DA3VMB seq=58 turn=10 seat=0 Wayward Sister 3 defends with Toil And Trouble
+COMBAT 60 2 5 0 False [('VALUE_PER_COUNT', 3, 'APPLIED', 'Toil And Trouble')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 60 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly', 'Ward', 'Prophecy', 'Toil And Trouble']}, {'cmq7d4b7o000swi207uc9tebk': ['Horror', 'The Ides Of March']}, {})
+DA3VMB seq=60 turn=10 seat=1 Shakespeare: Et Tu, Brute? vs Wayward Sister 3
+DEFENSE WINDOW 61 Et Tu, Brute? 3 Wayward Sister 3
+DA3VMB seq=61 turn=10 seat=0 Wayward Sister 3 defends with Toil And Trouble
+COMBAT 63 4 5 0 False [('VALUE_PER_COUNT', 3, 'APPLIED', 'Toil And Trouble'), ('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?')] [('Wayward Sister 1', 0), ('Wayward Sister 2', 5), ('Wayward Sister 3', 6), ('Shakespeare', 5), ('Actor', 0), ('Actor', 0), ('Actor', 0)]
+ROSTER_RESOURCES 63 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly', 'Ward', 'Prophecy', 'Toil And Trouble', 'Toil And Trouble']}, {'cmq7d4b7o000swi207uc9tebk': ['Horror', 'The Ides Of March', 'Et Tu, Brute?']}, {})
+CHOICE 63 seat=1 kind=PLACE id=cmq7d7bas0104wi74qkeytdsd:LINE_COMPLETION:0-p0 optional=None options=[]
+DA3VMB seq=63 turn=10 seat=1 PLACE
+FIGURES 64 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 1), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 2), ('f-1-hero', 'Shakespeare', 5, 0, 0), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+ROSTER_RESOURCES 64 ({'cmq7d4b260007wi20tutudxoa': ['Hurly-Burly', 'Ward', 'Prophecy', 'Toil And Trouble', 'Toil And Trouble']}, {'cmq7d4b7o000swi207uc9tebk': []}, {})
+DA3VMB seq=64 turn=11 seat=0 begin maneuver
+DA3VMB seq=65 turn=11 seat=0 Wayward Sister 3 moves to S08
+FIGURES 66 [('f-0-hero', 'Wayward Sister 1', 0, 5, 5), ('f-0-sister2', 'Wayward Sister 2', 5, 3, 1), ('f-0-sister3', 'Wayward Sister 3', 6, 0, 1), ('f-1-hero', 'Shakespeare', 5, 0, 0), ('f-1-sk0', 'Actor', 0, 6, 3), ('f-1-sk1', 'Actor', 0, 5, 5), ('f-1-sk2', 'Actor', 0, 6, 2)]
+DA3VMB seq=66 turn=11 seat=0 Wayward Sister 3: Double, Double vs Shakespeare
+DEFENSE WINDOW 67 Double, Double 3 Shakespeare
+DA3VMB seq=67 turn=11 seat=1 no defense
+FINAL code=DA3VMB status=FINISHED game=cmx19blzr005kpa0scm646sda turn=11 seq=68 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Wayward Sister 1 0
+FINAL FIGHTER Wayward Sister 2 5
+FINAL FIGHTER Wayward Sister 3 6
+FINAL FIGHTER Shakespeare 0
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 0

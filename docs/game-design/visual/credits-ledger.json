@@ -125,6 +125,12 @@
       "model": "Gemini AI Voiceover (Google Vids)",
       "url": "https://policies.google.com/terms",
       "checked": "2026-11-29"
+    },
+    {
+      "service": "Gemini",
+      "model": "Gemini AI Voiceover (Google Vids)",
+      "url": "https://workspace.google.com/terms/service-terms/",
+      "checked": "2026-11-29"
     }
   ],
   "entries": [
@@ -15301,13 +15307,31 @@
       "result_path": "",
       "status": "failed",
       "note": "Резервный дубль отправлен; в производстве заменён речевой озвучкой Nyx."
+    },
+    {
+      "date": "2026-11-29T09:55:17+05:00",
+      "service": "Gemini",
+      "model": "Gemini AI Voiceover (Google Vids)",
+      "template": "T-GEMINI-AUDIO",
+      "task_id": "AUC-SLINGS-VO",
+      "units": "5 генераций",
+      "quoted": null,
+      "cost": null,
+      "balance_before": null,
+      "balance_after": null,
+      "service_task_id": null,
+      "seed": null,
+      "prompt_file": "docs/game-design/evidence/2026-11-29-shakespeare-wayward-sisters/voice-script/lines.json",
+      "result_path": "docs/game-design/evidence/2026-11-29-shakespeare-wayward-sisters/voice-production.json",
+      "status": "ok",
+      "note": "William Shakespeare and the Wayward Sisters. Five takes, four voices, 84 unique SoundWaves."
     }
   ],
   "totals": {
     "syntx_spent": 6.0,
     "tripo_spent": 25745.0,
     "codex_packages": 149,
-    "gemini_generations": 42,
+    "gemini_generations": 47,
     "stiva_generations": 0
   }
 }

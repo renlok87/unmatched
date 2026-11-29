@@ -146,6 +146,7 @@ bool FS08FlowController::ResumeActiveGame() {
   if (!ActiveGameRow.IsValid() || ActiveGame.GameId.IsEmpty()) return false;
   if (!CanEnterRoomFlow(TEXT("RESUME"))) return false;
   ParseRoomFrom(ActiveGameRow);
+  Room.bResuming = Room.Status == TEXT("IN_PROGRESS");
   Trace(TEXT("RESUME room=") + Room.GameId + TEXT(" status=") + Room.Status);
   SetStage(ES08Stage::Room);
   OnRoom.Broadcast(Room);

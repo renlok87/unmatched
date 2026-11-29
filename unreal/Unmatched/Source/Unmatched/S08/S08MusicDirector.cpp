@@ -44,18 +44,22 @@ void FS08MusicDirector::Menu(int64 TMs, bool bQuiet, TArray<FString>& OutLines) 
   Trace(bQuiet ? TEXT("lobby") : TEXT("menu"), TMs, OutLines);
 }
 
-void FS08MusicDirector::StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines) {
+void FS08MusicDirector::StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines, bool bPlayIntro) {
+  SidekickStingSequences.Reset();
   SetTheme(FString::Printf(TEXT("MUS-MAP-%s"), *MapKey), TMs);
-  State = ES08MusicState::Intro;
+  State = bPlayIntro ? ES08MusicState::Intro : ES08MusicState::Maneuver;
   bFinalStand = false;
   bInCombat = false;
   CombatEndAtMs = -1;
-  // STG-MATCH-START now (duck), L1 rises over 2 s; L2 off
   L1.Go(1.0f, TMs, IntroMs, 0.0f);
   L2.Go(0.0f, TMs, 0, 0.0f);
-  Stings.Add(TEXT("STG-MATCH-START"));
-  DuckUntilMs = TMs + 3000;
-  Trace(TEXT("intro"), TMs, OutLines, TEXT("STG-MATCH-START"));
+  DuckUntilMs = bPlayIntro ? TMs + 3000 : -1;
+  if (bPlayIntro) {
+    Stings.Add(TEXT("STG-MATCH-START"));
+    Trace(TEXT("intro"), TMs, OutLines, TEXT("STG-MATCH-START"));
+  } else {
+    Trace(TEXT("maneuver"), TMs, OutLines, FString(), TEXT("resume"));
+  }
 }
 
 void FS08MusicDirector::CombatBegin(int64 TMs, TArray<FString>& OutLines) {
@@ -123,9 +127,12 @@ void FS08MusicDirector::Sting(const FString& BankId, int32 StingMs, int64 TMs, T
   Trace(TEXT("sting"), TMs, OutLines, BankId);
 }
 
-void FS08MusicDirector::SidekickDown(const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines) {
+void FS08MusicDirector::SidekickDown(const FString& OwnHeroKey, int32 Sequence, int64 TMs, TArray<FString>& OutLines) {
   const FString Motif = TEXT("STG-SIDEKICK-DOWN-") + OwnHeroKey;
-  Sting(S08AudioBank::Find(Motif) ? Motif : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY")), 1500, TMs, OutLines);
+  const FString BankId = S08AudioBank::Find(Motif) ? Motif : FString(TEXT("STG-SIDEKICK-DOWN-ENEMY"));
+  if (const int32* Last = SidekickStingSequences.Find(BankId); Last && *Last == Sequence) return;
+  SidekickStingSequences.Add(BankId, Sequence);
+  Sting(BankId, 1500, TMs, OutLines);
 }
 
 void FS08MusicDirector::SetVoActive(bool bActive, int64 TMs) { bVo = bActive; }

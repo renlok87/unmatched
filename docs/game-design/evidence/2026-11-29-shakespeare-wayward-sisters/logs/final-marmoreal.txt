@@ -1,0 +1,141 @@
+ROOM final-marmoreal M5CDY6
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Shakespeare', True], ['The Wayward Sisters', True]]}
+INITIAL [('f-0-hero', 'Shakespeare', 13), ('f-0-sk0', 'Actor', 1), ('f-0-sk1', 'Actor', 1), ('f-0-sk2', 'Actor', 1)]
+FIGURES 1 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 1, 0, 1), ('f-0-sk1', 'Actor', 1, 0, 3), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+M5CDY6 seq=1 turn=1 seat=0 begin maneuver
+M5CDY6 seq=2 turn=1 seat=0 Actor moves to M25
+FIGURES 3 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 1, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+M5CDY6 seq=3 turn=1 seat=0 begin maneuver
+M5CDY6 seq=4 turn=1 seat=0 Actor moves to M26
+FIGURES 5 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 1, 0, 1), ('f-0-sk1', 'Actor', 1, 4, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 6, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+M5CDY6 seq=5 turn=2 seat=1 Wayward Sister 2: All-Seeing Familiar vs Actor
+ADVERSARIAL wrong-attack-card 5 5
+M5CDY6 seq=6 turn=2 seat=0 Actor defends with Et Tu, Brute?
+COMBAT 8 4 4 0 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'All-Seeing Familiar'), ('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?')] [('Shakespeare', 13), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 6), ('Wayward Sister 2', 6), ('Wayward Sister 3', 6)]
+ROSTER_RESOURCES 8 ({'cmq7d4b7o000swi207uc9tebk': ['All-Seeing Familiar']}, {'cmq7d4b260007wi20tutudxoa': ['Et Tu, Brute?']}, {})
+M5CDY6 seq=8 turn=2 seat=1 Wayward Sister 3: scheme Something Wicked This Way Comes
+ROSTER_RESOURCES 9 ({'cmq7d4b7o000swi207uc9tebk': ['All-Seeing Familiar', 'Something Wicked This Way Comes']}, {'cmq7d4b260007wi20tutudxoa': ['Et Tu, Brute?']}, {})
+ADVERSARIAL printed-choice-unknown-option 9 9
+ADVERSARIAL printed-choice-wrong-player 9 9
+ADVERSARIAL printed-choice-reconnect-pending 9 9
+ADVERSARIAL printed-choice-repeat-confirmation 9 10
+M5CDY6 seq=9 turn=2 seat=1 CHOOSE_ONE
+M5CDY6 seq=10 turn=2 seat=1 CHOOSE_ONE
+CHOICE 11 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:11:0 optional=None options=[]
+ADVERSARIAL damage-target-illegal-target 11 11
+ADVERSARIAL damage-target-wrong-player 11 11
+ADVERSARIAL damage-target-repeat-confirmation 11 12
+M5CDY6 seq=11 turn=2 seat=1 TARGET_FIGHTER
+M5CDY6 seq=12 turn=3 seat=0 Actor: Again vs Wayward Sister 2
+M5CDY6 seq=12 turn=3 seat=0 Actor: Again vs Wayward Sister 2
+M5CDY6 seq=13 turn=3 seat=1 no defense
+FIGURES 14 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 1, 0, 1), ('f-0-sk1', 'Actor', 1, 4, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 6, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 3, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 6, 4, 5)]
+CHOICE 14 seat=0 kind=CHOOSE_ONE id=cmq7d7bal00zuwi74vucip7i0:AFTER_COMBAT:0-13 optional=True options=[{'index': 0, 'label': 'Вернуть «Et Tu, Brute?»'}]
+OPTIONS_PICK 14 0 Вернуть «Et Tu, Brute?»
+M5CDY6 seq=14 turn=3 seat=0 CHOOSE_ONE
+COMBAT 15 3 0 3 False [('SHAKESPEARE_LINE_CARD', None, 'CHOICE', 'Again'), ('SHAKESPEARE_LINE_CARD', None, 'APPLIED', 'Again')] [('Shakespeare', 13), ('Actor', 1), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 6), ('Wayward Sister 2', 3), ('Wayward Sister 3', 6)]
+ROSTER_RESOURCES 15 ({'cmq7d4b7o000swi207uc9tebk': ['All-Seeing Familiar', 'Something Wicked This Way Comes']}, {'cmq7d4b260007wi20tutudxoa': ['Again']}, {})
+M5CDY6 seq=15 turn=3 seat=0 Actor: All Are Punished vs Wayward Sister 2
+M5CDY6 seq=15 turn=3 seat=0 Actor: All Are Punished vs Wayward Sister 2
+M5CDY6 seq=16 turn=3 seat=1 no defense
+FIGURES 17 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 4, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 5, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+COMBAT 17 4 0 4 False [('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Shakespeare', 13), ('Actor', 0), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 5), ('Wayward Sister 2', 0), ('Wayward Sister 3', 5)]
+ROSTER_RESOURCES 17 ({'cmq7d4b7o000swi207uc9tebk': ['All-Seeing Familiar', 'Something Wicked This Way Comes']}, {'cmq7d4b260007wi20tutudxoa': ['Again', 'All Are Punished']}, {})
+M5CDY6 seq=17 turn=4 seat=1 begin maneuver
+M5CDY6 seq=18 turn=4 seat=1 Wayward Sister 1 moves to M23
+FIGURES 19 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 4, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 5, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+M5CDY6 seq=19 turn=4 seat=1 Wayward Sister 1: All-Seeing Familiar vs Actor
+M5CDY6 seq=20 turn=4 seat=0 Actor defends with Et Tu, Brute?
+COMBAT 22 4 4 0 False [('SISTERS_CAULDRON', None, 'NO_TARGETS', 'All-Seeing Familiar'), ('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?')] [('Shakespeare', 13), ('Actor', 0), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 5), ('Wayward Sister 2', 0), ('Wayward Sister 3', 5)]
+ROSTER_RESOURCES 22 ({'cmq7d4b7o000swi207uc9tebk': ['All-Seeing Familiar', 'Something Wicked This Way Comes', 'All-Seeing Familiar']}, {'cmq7d4b260007wi20tutudxoa': ['Again', 'All Are Punished', 'Et Tu, Brute?']}, {})
+CHOICE 22 seat=0 kind=PLACE id=cmq7d7bas0104wi74qkeytdsd:LINE_COMPLETION:0-p0 optional=None options=[]
+ADVERSARIAL placement-illegal-target 22 22
+ADVERSARIAL placement-wrong-player 22 22
+ADVERSARIAL placement-repeat-confirmation 22 23
+M5CDY6 seq=22 turn=4 seat=0 PLACE
+FIGURES 23 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 4, 4), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 5, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+CHOICE 23 seat=0 kind=PLACE id=cmq7d7bas0104wi74qkeytdsd:LINE_COMPLETION:0-p1 optional=None options=[]
+M5CDY6 seq=23 turn=4 seat=0 PLACE
+FIGURES 24 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 0, 0), ('f-1-hero', 'Wayward Sister 1', 5, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+CHOICE 24 seat=0 kind=PLACE id=cmq7d7bas0104wi74qkeytdsd:LINE_COMPLETION:0-p2 optional=None options=[]
+M5CDY6 seq=24 turn=4 seat=0 PLACE
+FIGURES 25 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 3, 0), ('f-1-hero', 'Wayward Sister 1', 5, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+M5CDY6 seq=25 turn=4 seat=1 CHOOSE_ONE
+CHOICE 26 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:26:2 optional=None options=[]
+M5CDY6 seq=26 turn=4 seat=1 TARGET_FIGHTER
+FIGURES 27 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 3, 0), ('f-1-hero', 'Wayward Sister 1', 4, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+ROSTER_RESOURCES 27 ({'cmq7d4b7o000swi207uc9tebk': []}, {'cmq7d4b260007wi20tutudxoa': []}, {})
+M5CDY6 seq=27 turn=5 seat=0 begin maneuver
+M5CDY6 seq=28 turn=5 seat=0 Actor moves to M09
+FIGURES 29 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 2, 1), ('f-1-hero', 'Wayward Sister 1', 4, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+M5CDY6 seq=29 turn=5 seat=0 begin maneuver
+M5CDY6 seq=30 turn=5 seat=0 Actor moves to M22
+FIGURES 31 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 3, 3), ('f-1-hero', 'Wayward Sister 1', 4, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+M5CDY6 seq=31 turn=6 seat=1 Wayward Sister 3: Double, Double vs Actor
+M5CDY6 seq=32 turn=6 seat=0 Actor defends with Et Tu, Brute?
+COMBAT 34 3 4 0 False [('VALUE_PER_COUNT', 1, 'APPLIED', 'Et Tu, Brute?'), ('VALUE_PER_COUNT', 0, 'APPLIED', 'Double, Double')] [('Shakespeare', 13), ('Actor', 0), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 4), ('Wayward Sister 2', 0), ('Wayward Sister 3', 5)]
+ROSTER_RESOURCES 34 ({'cmq7d4b7o000swi207uc9tebk': ['Double, Double']}, {'cmq7d4b260007wi20tutudxoa': ['Et Tu, Brute?']}, {})
+M5CDY6 seq=34 turn=6 seat=1 begin maneuver
+M5CDY6 seq=35 turn=6 seat=1 Wayward Sister 1 moves to M31
+FIGURES 36 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 3, 3), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 5, 4, 5)]
+M5CDY6 seq=36 turn=7 seat=0 Actor: All Are Punished vs Wayward Sister 3
+M5CDY6 seq=37 turn=7 seat=1 no defense
+FIGURES 38 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 3, 3), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+COMBAT 38 4 0 4 False [('DAMAGE', 1, 'APPLIED', 'All Are Punished')] [('Shakespeare', 13), ('Actor', 0), ('Actor', 1), ('Actor', 1), ('Wayward Sister 1', 4), ('Wayward Sister 2', 0), ('Wayward Sister 3', 0)]
+ROSTER_RESOURCES 38 ({'cmq7d4b7o000swi207uc9tebk': ['Double, Double']}, {'cmq7d4b260007wi20tutudxoa': ['Et Tu, Brute?', 'All Are Punished']}, {})
+M5CDY6 seq=38 turn=7 seat=0 begin maneuver
+M5CDY6 seq=39 turn=7 seat=0 Actor moves to M30
+FIGURES 40 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 1, 4, 5), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+M5CDY6 seq=40 turn=8 seat=1 Wayward Sister 1: Fire Burn And Cauldron Bubble vs Actor
+M5CDY6 seq=41 turn=8 seat=0 Actor defends with Revise
+CHOICE 43 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7bg5016uwi74udwuiyrj:ON_REVEAL:0-42 optional=None options=[]
+REVEALED ['All-Seeing Familiar', 'Something Wicked This Way Comes', 'All-Seeing Familiar']
+M5CDY6 seq=43 turn=8 seat=1 REVEALED_CARD_CHOICE
+FIGURES 44 [('f-0-hero', 'Shakespeare', 13, 1, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+COMBAT 44 3 1 2 False [('SISTERS_CAULDRON', None, 'CHOICE', 'Fire Burn And Cauldron Bubble'), ('DRAW_CARD', 1, 'APPLIED', 'Revise')] [('Shakespeare', 13), ('Actor', 0), ('Actor', 1), ('Actor', 0), ('Wayward Sister 1', 4), ('Wayward Sister 2', 0), ('Wayward Sister 3', 0)]
+ROSTER_RESOURCES 44 ({'cmq7d4b7o000swi207uc9tebk': ['Double, Double', 'All-Seeing Familiar', 'Fire Burn And Cauldron Bubble']}, {'cmq7d4b260007wi20tutudxoa': ['Et Tu, Brute?', 'All Are Punished', 'Revise']}, {})
+CHOICE 44 seat=0 kind=MOVE id=cmq7d7bag00zmwi74j1vohbx7-line-fullText-0-p0 optional=True options=[]
+M5CDY6 seq=44 turn=8 seat=0 MOVE
+FIGURES 45 [('f-0-hero', 'Shakespeare', 13, 0, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 2, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+CHOICE 45 seat=0 kind=MOVE id=cmq7d7bag00zmwi74j1vohbx7-line-fullText-0-p1 optional=True options=[]
+M5CDY6 seq=45 turn=8 seat=0 MOVE
+FIGURES 46 [('f-0-hero', 'Shakespeare', 13, 0, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 4, 5, 5), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+CHOICE 46 seat=0 kind=MOVE id=cmq7d7bag00zmwi74j1vohbx7-line-fullText-0-p2 optional=True options=[]
+M5CDY6 seq=46 turn=8 seat=0 MOVE
+FIGURES 47 [('f-0-hero', 'Shakespeare', 13, 0, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 4, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+M5CDY6 seq=47 turn=8 seat=1 CHOOSE_ONE
+CHOICE 48 seat=1 kind=TARGET_FIGHTER id=sisters-spell-target:48:2 optional=None options=[]
+M5CDY6 seq=48 turn=8 seat=1 TARGET_FIGHTER
+FIGURES 49 [('f-0-hero', 'Shakespeare', 13, 0, 0), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 3, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+ROSTER_RESOURCES 49 ({'cmq7d4b7o000swi207uc9tebk': []}, {'cmq7d4b260007wi20tutudxoa': []}, {})
+M5CDY6 seq=49 turn=8 seat=1 begin maneuver
+M5CDY6 seq=50 turn=8 seat=1 draw without moving
+M5CDY6 seq=51 turn=9 seat=0 begin maneuver
+M5CDY6 seq=52 turn=9 seat=0 Shakespeare moves to M13
+FIGURES 53 [('f-0-hero', 'Shakespeare', 13, 0, 2), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 3, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+M5CDY6 seq=53 turn=9 seat=0 begin maneuver
+M5CDY6 seq=54 turn=9 seat=0 Shakespeare moves to M21
+FIGURES 55 [('f-0-hero', 'Shakespeare', 13, 1, 3), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 3, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+M5CDY6 seq=55 turn=10 seat=1 begin maneuver
+M5CDY6 seq=56 turn=10 seat=1 draw without moving
+M5CDY6 seq=57 turn=10 seat=1 Wayward Sister 1: scheme Prophecy
+ROSTER_RESOURCES 58 ({'cmq7d4b7o000swi207uc9tebk': ['Prophecy']}, {'cmq7d4b260007wi20tutudxoa': []}, {})
+CHOICE 58 seat=1 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0 optional=None options=[]
+M5CDY6 seq=58 turn=10 seat=1 DECK_TOP_PICK
+CHOICE 59 seat=1 kind=DECK_TOP_PICK id=cmq7d7bgf0178wi74hbjr9t16-fullText-0-p0-order optional=None options=[]
+M5CDY6 seq=59 turn=10 seat=1 DECK_TOP_PICK
+M5CDY6 seq=60 turn=11 seat=0 begin maneuver
+M5CDY6 seq=61 turn=11 seat=0 Shakespeare moves to M26
+FIGURES 62 [('f-0-hero', 'Shakespeare', 13, 4, 4), ('f-0-sk0', 'Actor', 0, 0, 1), ('f-0-sk1', 'Actor', 1, 1, 0), ('f-0-sk2', 'Actor', 0, 4, 5), ('f-1-hero', 'Wayward Sister 1', 3, 5, 3), ('f-1-sister2', 'Wayward Sister 2', 0, 5, 3), ('f-1-sister3', 'Wayward Sister 3', 0, 4, 5)]
+M5CDY6 seq=62 turn=11 seat=0 Shakespeare: Horror vs Wayward Sister 1
+M5CDY6 seq=63 turn=11 seat=1 no defense
+FINAL code=M5CDY6 status=FINISHED game=cmx1ddke90009kp0sf28gle38 turn=11 seq=64 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Shakespeare 13
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Actor 1
+FINAL FIGHTER Actor 0
+FINAL FIGHTER Wayward Sister 1 0
+FINAL FIGHTER Wayward Sister 2 0
+FINAL FIGHTER Wayward Sister 3 0
+MATCH_MIXES C:\tmp\shakespeare-wayward-sisters-20261129\duel\match-mixes\final-marmoreal

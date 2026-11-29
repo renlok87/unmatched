@@ -42,8 +42,8 @@ public:
 
   /** The menu / lobby theme (quiet = L1 only in the lobby and after the result). */
   void Menu(int64 TMs, bool bQuiet, TArray<FString>& OutLines);
-  /** A match on MapKey (MARMOREAL / SARPEDON / ...): STG-MATCH-START now, the map theme L1 after it. */
-  void StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines);
+  /** Start the map theme. A fresh match also plays STG-MATCH-START. */
+  void StartMatch(const FString& MapKey, int64 TMs, TArray<FString>& OutLines, bool bPlayIntro = true);
   void CombatBegin(int64 TMs, TArray<FString>& OutLines);
   void CombatEnd(int64 TMs, TArray<FString>& OutLines);
   /** A hero's HP after a change; <= 25 % of its max (and alive) starts the final stand once. */
@@ -54,7 +54,7 @@ public:
   FString Result(ES08MatchOutcome Outcome, const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines);
   /** A sting over the theme (sidekick down, hand limit): duck -6 dB for StingMs. */
   void Sting(const FString& BankId, int32 StingMs, int64 TMs, TArray<FString>& OutLines);
-  void SidekickDown(const FString& OwnHeroKey, int64 TMs, TArray<FString>& OutLines);
+  void SidekickDown(const FString& OwnHeroKey, int32 Sequence, int64 TMs, TArray<FString>& OutLines);
   void SetVoActive(bool bActive, int64 TMs);
   void SetPaused(bool bPaused, int64 TMs);
   void SetDisconnected(bool bDisconnected, int64 TMs, TArray<FString>& OutLines);
@@ -92,6 +92,7 @@ private:
   bool bPaused = false;
   bool bDisconnected = false;
   TArray<FString> Stings;
+  TMap<FString, int32> SidekickStingSequences;
 
   static float Db(float Db) { return FMath::Pow(10.0f, Db / 20.0f); }
   float DuckGain(int64 TMs) const;

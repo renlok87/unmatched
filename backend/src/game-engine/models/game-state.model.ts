@@ -386,6 +386,7 @@ export interface LastEffect {
 export interface GameStateMetadata {
   readonly afterLoveManeuver?: GameStateMetadata['pendingManeuver'];
   readonly shakespeareLines?: Readonly<Record<string, readonly Card[]>>;
+  readonly shakespeareCompletions?: Readonly<Record<string, number>>;
   readonly lineCompletions?: readonly EffectContext[];
   readonly completedLinePlayerId?: string;
   readonly cauldrons?: Readonly<Record<string, readonly Card[]>>;

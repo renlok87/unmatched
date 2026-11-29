@@ -165,6 +165,7 @@ struct FS08DelayedSound {
   FString BankId;      // a bank id, or the VO event for SoundClass "VO"
   FString SoundClass;  // UI / SFX / Music / Ambience / VO
   FString Tag;         // trace tag, or the VO speaker key
+  FString VoiceOwnerId;  // set for a team line; resolve its speaker when it plays
   bool bAnswer = false;
 };
 
@@ -556,10 +557,12 @@ private:
   void PlayBankSfx(const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag, float GainMul = 1.0f);
   void PlayCueBank(const TCHAR* CueId, const FString& Subject, int32 Seq, const FString& BankId);
   void DelaySound(int32 InMs, const FString& BankId, const TCHAR* SoundClass, const TCHAR* Tag);
-  void DelaySoundVo(const FString& Event, const FString& Speaker, int32 InMs, bool bAnswer = false);
+  void DelaySoundVo(const FString& Event, const FString& Speaker, int32 InMs, bool bAnswer = false,
+                    const FString& OwnerId = FString());
   void StartTheme(const FString& Theme);
   void StartAmbience(const FString& MapKey, TArray<FString>& OutLines);
   void OfferVoLine(const FString& Event, const FString& SpeakerKey, bool bAnswer = false, int32 HarpyIndex = 1);
+  void OfferTeamVoLine(const FString& Event, const FString& TeamKey, const FString& OwnerId, bool bAnswer = false);
   FString AudioKeyOf(const FString& FighterId, int32* OutHarpyIndex = nullptr) const;
   FString HeroKeyOfOwner(const FString& OwnerId) const;
   void AudioOnApplied(const FS08Snapshot& Snapshot, const TArray<FS08BoardFighter>& Before);
