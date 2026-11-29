@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SherlockHolmes-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed terminal f21, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
+    "file": "sherlock-death-f21.png",
+    "sha256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-death-settle.json",
+    "proofSHA256": "21831053dedaca04132681ff194d70d68a61841d329ee7d6d28acd4378d2d038",
+    "frame": 21,
+    "fps": 24,
+    "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "7260a1fb166f92c8d35881485d63bc23701d0eda34664a9b5b78289011263c91",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Boots stay planted. Independent smoke appears near the pipe. The head and chest overshoot f21 before rebounding. The one lens is still attached, but its angle and the cape silhouette differ from the exact game End.",
+    "Y": "Single lens and mouth pipe stay attached. Whole-figure yaw shifts both sole patches and keeps the figure too far in profile at f62–63. Both clips pass closest to End at f88, then leave the pose. Each has low audio transients."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X smoke begins around f16–18, broadest f22–37, with a deep overshoot at f53–80. Upper ROI error versus game f21 at f62–63 is 16.90–17.12, best f88 3.52, then 10.37 at f93. Boots and rim register 0 px at sampled frames. Y starts small drift by f8, yaws conspicuously f21–24, with both toe patches shifted at f62 and a static rim. Y upper error is 14.00 at f62 and 3.24 at f88, then 7.27 at f93. AAC peaks −41.1 and −36.4 dBFS respectively."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X sole patches stay fixed, but overshoot persists f53–77. Smoke-like trails at f26–42 and lower audio impulses pass 1.19 and 3.74 s. In Y yaw is already visible at f12, and at f62 the boots move +8,+2 and −6,−2 px with rim ≤1 px. The lens becomes close to the right foreshortening about f88. Neither holds an exact End through f93."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": [
+          41,
+          45
+        ],
+        "seconds": [
+          1.708,
+          1.875
+        ],
+        "motion": "Use only the downward head/chest direction of a restrained bow over fixed supports. Preserve native f21 end, wrist and lens foreshortening. Discard generated timing, amplitude, sleeve/cape changes and smoke.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "No complete source pose or candidate interval qualifies, and the observed smoke was not requested."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/ref.mp4",
+      "sha256": "cfb5a67f783dd780ac912871950d3dd27e7dd213d11bf428d593c09ac80d0603"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/ref.mp4",
+      "sha256": "b30f877386c473cb93d7fa66d5f445356f183c39e9a61be4473320d42c2fced1"
+    }
+  ],
+  "packet": {
+    "packetId": "7260a1fb166f92c8d35881485d63bc23701d0eda34664a9b5b78289011263c91",
+    "clipId": "SherlockHolmes-DeathSettle",
+    "variantMapSha256": "eefdcc14afa240e43389840fcad1ea5599577c16e6b8e0103971fe74494991c4",
+    "payloadSha256": {
+      "brief.md": "8cdf4cbf79a87be2ed4a21972506a6f686400e84cae32fa33b5826d82b64af30",
+      "end.png": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
+      "figure.png": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+      "profile.png": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+      "X-frames.jpg": "0a97d492d0d6d6dc3a6c6c994cdfe6f3827abf9d185d7a9a2a1da54cb8729648",
+      "X.mp4": "e72b1ea01787ad0cf58908c3eecf23e06f96adf46dcf3e91ac2a9f1cf08a99e2",
+      "Y-frames.jpg": "dde3135c88ce9ee3dadbfc582884de370e4a02c6202cf0e53ba5521132b47996",
+      "Y.mp4": "e3c3c3c15b1b775a12a1058c9d95e6b0de46bca48b2182d09f91cf1ef4557bff"
+    }
+  }
+}

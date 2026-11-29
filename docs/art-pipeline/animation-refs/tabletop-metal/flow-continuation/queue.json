@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T09:59:10+00:00",
+  "updatedAt": "2026-11-29T10:03:00+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -9373,9 +9373,551 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/HitReact/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "input": {
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+        "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+        "endPath": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
+        "endSHA256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "sherlock-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
+        "profileCheckSHA256": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.json",
+          "sha256": "b3684b46a243b79920a06530328f7d3bba46d471270ce4ec1c859d44bc6199ca"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "startFrame": {
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
+          "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1"
+        },
+        "endFrame": {
+          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
+          "file": "sherlock-death-f21.png",
+          "sha256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea"
+        },
+        "terminalProof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-death-settle.json",
+        "terminalProofSHA256": "21831053dedaca04132681ff194d70d68a61841d329ee7d6d28acd4378d2d038",
+        "flowAssetProject": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760"
+      },
+      "clip": "SherlockHolmes-DeathSettle",
+      "projectTitle": "Unmatched — Sherlock Holmes DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/bb85275f-a19c-4e00-a178-0ae2706e2843",
+      "status": "verified",
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.5,
+        "exactEndFrom": 2.6,
+        "holdEndUntil": 4.0
+      },
+      "runtimeBaseline": {
+        "sourceGate": "source_identified",
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        },
+        "videoPlan": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+          "sha256": "47cd52ade7312bea46783a68f6e3586ffc7ea0dd13657f723a1aa9edb56aa9ab"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "SherlockHolmes",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+            "sha256": "9778fceb46a2e29d28331c433161e663a8bce1330bc79063c3ed2a6186afe69e"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SM_SherlockHolmes_TabletopMetal_Base.fbx",
+            "sha256": "434a653768389c6d61ee69e4e15350100adb062e72a284b55d9d4eb3c4f5f2e3"
+          }
+        },
+        "activeMeshSource": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
+          "filename": "SK_SherlockHolmes_TabletopMetal.fbx",
+          "sha256": "8f3ffa1ce15c10d1fd3cd8c9da12118bd5b03aecd9ddfa8508e80c59a10c640c"
+        },
+        "animationFBX": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/AM_SherlockHolmes_DeathSettle.fbx",
+          "filename": "AM_SherlockHolmes_DeathSettle.fbx",
+          "sha256": "a837dcc25bc307a5a7edcd6ced73b28a02a35a329ba5d60410a496b1f4214283",
+          "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261129-combat-motion-source/AM_SherlockHolmes_DeathSettle.fbx"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
+          "sha256": "07dc01e29b7214a0cec2fc50e002c7ae220b61d717220e0c876603d0e33dfd3c"
+        },
+        "mirrorUasset": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
+          "filename": "AM_SherlockHolmes_DeathSettle.uasset",
+          "sha256": "07dc01e29b7214a0cec2fc50e002c7ae220b61d717220e0c876603d0e33dfd3c"
+        },
+        "meshUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal.uasset",
+          "sha256": "8194e6e6676dce796cd976aea9b5510ddc7788874e6c11118aad7d5b541082b9"
+        },
+        "skeletonUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.uasset",
+          "sha256": "d17b9e3316f08861322e4b87cddbedbfeb22f8c765b45487dbbeed1e4c72b3a8"
+        },
+        "pedestalUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base.uasset",
+          "sha256": "34db536bb13d948d7f1c74a197bc5db9d2659e7c4038347e14a32e14a606a896"
+        },
+        "authoredKeys": {
+          "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+          "poseFrames": {
+            "0": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              -3.5,
+              -2.0,
+              1.0,
+              -2.5,
+              2.0,
+              -2.5,
+              -3.5
+            ],
+            "13": [
+              6.8,
+              2.72,
+              2.04,
+              8.84,
+              -4.76,
+              -5.44,
+              -4.08
+            ],
+            "18": [
+              10,
+              4,
+              3,
+              13,
+              -7,
+              -8,
+              -6
+            ],
+            "21": [
+              10,
+              4,
+              3,
+              13,
+              -7,
+              -8,
+              -6
+            ]
+          },
+          "scope": "The authored f18 and f21 keys match; the rig holds the same pose at all 13 intervening quarter samples, with both supports and root pinned."
+        },
+        "installedTimingAndEnvelope": {
+          "runtimeAsset": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.AM_SherlockHolmes_DeathSettle",
+          "fps": 24,
+          "intervals": 21,
+          "keys": 22,
+          "seconds": 0.875,
+          "terminalFrame": 21,
+          "terminalTimeSeconds": 0.875,
+          "quarterSamples": 85,
+          "fbxFrames": [
+            1,
+            22
+          ],
+          "boneHierarchy": {
+            "root": null,
+            "chest": "root",
+            "head": "chest",
+            "forearm_r": "chest",
+            "forearm_l": "chest"
+          },
+          "vertices": 19536,
+          "triangles": 35646,
+          "supportVertexCount": 705,
+          "bindVsStockMaxUU": 1.7467412144105235e-05,
+          "f0VsStockMaxUU": 1.7467412144105235e-05,
+          "maxAnimationBindMatrixDelta": 0.0,
+          "lastVsFirstUU": 6.503610269283374,
+          "maxMovementFrame": 18.0,
+          "maxMovementUU": 6.503610269283374,
+          "maxSupportDriftUU": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRootMatrixDrift": 0.0,
+          "minDeckHeightUU": 5.9999969815063325,
+          "pedestalDeckHeightUU": 5.999999865889549,
+          "maxEdgeStretchP99": 1.2258520110489426,
+          "boardScale": 1.5999818181818182,
+          "maxMeshBoardRadiusUU": 24.607400551536585,
+          "pedestalBoardRadiusUU": 33.2796230819267,
+          "maxBoardRadiusUU": 33.2796230819267,
+          "boardRadiusLimitUU": 33.6,
+          "selectedFrames": {
+            "0": {
+              "frame": 0.0,
+              "meshBoardRadiusUU": 23.44903030851872,
+              "minDeckZUU": 5.9999969815063325,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            },
+            "3": {
+              "frame": 3.0,
+              "meshBoardRadiusUU": 22.283872697717044,
+              "minDeckZUU": 5.9999969815063325,
+              "pointDisplacementUU": 1.975957278204875,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0574606793993273
+            },
+            "13": {
+              "frame": 13.0,
+              "meshBoardRadiusUU": 24.175847089168776,
+              "minDeckZUU": 5.9999969815063325,
+              "pointDisplacementUU": 4.4433905279462955,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1579406938023793
+            },
+            "18": {
+              "frame": 18.0,
+              "meshBoardRadiusUU": 24.607400551536585,
+              "minDeckZUU": 5.9999969815063325,
+              "pointDisplacementUU": 6.503610269283374,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.2258520110489426
+            },
+            "21": {
+              "frame": 21.0,
+              "meshBoardRadiusUU": 24.607400551536585,
+              "minDeckZUU": 5.9999969815063325,
+              "pointDisplacementUU": 6.503610269283374,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.2258520110489426
+            }
+          },
+          "terminalHold": {
+            "startFrame": 18,
+            "throughFrame": 21,
+            "quarterSamples": 13,
+            "maxDriftUU": 0.0
+          }
+        },
+        "accessoryScope": "The handheld lens, mouth pipe, hat and cape are visual regions of the original skinned figure. The geometry verification covers the whole mesh, sole contacts and edge stretch; strict accessory relationships are a visual Flow review criterion.",
+        "controlVisualScope": "The native final hold is a standing bow on two fixed feet. The original lens stays visible and appears narrower and more horizontal in the locked projection. Exact accessory rigidity is not isolated by this fused-mesh audit. Both concepts converge to the same f21 and board f18 is the same held pose.",
+        "historicalSourceCheck": {
+          "record": {
+            "path": "docs/game-design/decisions/2026-10-13-licensed-concepts-user-accepted.md",
+            "sha256": "67fbd97834f9077104414250e4352e3c9b9b5f94f99678b9d38aa64e51cba63a"
+          },
+          "note": "The Sherlock Holmes project asset is source_identified and is outside the list of historical licensed-concept holds."
+        },
+        "authorRecipe": {
+          "path": "tools/art/tabletop_metal/author_roster_casts.py",
+          "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+        },
+        "importReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "cookedReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "cookedDeathSettle": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
+          "bytes": 1428,
+          "hash": "0x95b1c581335ffb4bf5d0b756f66eed62b53e735c"
+        },
+        "boardReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "boards": {
+          "Marmoreal": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+            "poseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "poseFrame": 18,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+            }
+          },
+          "Sarpedon": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
+            "poseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+            "poseFrame": 18,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
+              "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+              "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+            }
+          }
+        }
+      },
+      "terminalControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
+        "file": "sherlock-death-f21.png",
+        "sha256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
+        "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-death-settle.json",
+        "proofSHA256": "21831053dedaca04132681ff194d70d68a61841d329ee7d6d28acd4378d2d038",
+        "frame": 21,
+        "fps": 24,
+        "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+      },
+      "variants": [
+        {
+          "id": "SherlockHolmes-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "originatingDirection": "Сдержанно опускает голову и подгибает колени",
+          "motion": "Head-led quiet downward gaze, then one upper-chest follow into f21.",
+          "prompt": "Create a silent four-second 16:9 motion study using the exact silver Sherlock Holmes miniature in the supplied Start and End images. Preserve the same locked camera, grey studio light, full framing, stationary charcoal pedestal and rim throughout. Both boots stay precisely on their original marks. Keep the original planted two-foot stance, with no knee bend, step, hip shift, heel lift or full-figure turn. Keep the original cap, face, cape and long coat. The one original magnifying glass and its round lens stay attached to the right-hand grip on the viewer's left at rest. Match the narrow projected appearance of that same lens at the supplied End without duplication or detachment. The original pipe stays in his mouth and moves only with the head. The left hand stays empty. No smoke, new objects, talking, effects, camera changes, cuts or audio. Hold the exact Start through 0.50 seconds. Ease through one restrained upper-body settle and reach the exact supplied End by 2.60 seconds. Hold the exact End through 4.00 seconds without a rebound or extra gesture. Lead with one measured lowering of the gaze; the upper chest and right forearm follow gently into the exact supplied terminal angle. Keep the magnifier near the right side at the original compact scale, the coat quiet, and the pipe with the mouth through the bow.",
+          "nativeCommonEndFrame": 21,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/run.json",
+            "sha256": "e3615d1603f6440dcb2db96428164da217130521fc77a0d765ff53522025059c"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/ref.mp4",
+            "sha256": "cfb5a67f783dd780ac912871950d3dd27e7dd213d11bf428d593c09ac80d0603"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:00:19.609Z",
+          "downloadedFileSuffix": "b1e93026",
+          "mediaUrl": "https://flow.google.com/project/bb85275f-a19c-4e00-a178-0ae2706e2843/edit/be259ef3-bf17-412f-bbf8-7a6baff9c3ea",
+          "downloadRequestedAt": "2026-11-29T10:01:55.188Z",
+          "downloadedAt": "2026-11-29T10:01:55.990898+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/ref.mp4",
+            "sha256": "cfb5a67f783dd780ac912871950d3dd27e7dd213d11bf428d593c09ac80d0603",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "358714"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 12,
+                "seconds": 0.5
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 76,
+                "seconds": 3.167
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_lowering_gaze_motion_s…_b1e93026.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -68.1,
+              "max_volume": -41.1
+            }
+          },
+          "verifiedAt": "2026-11-29T10:02:02.156Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "7260a1fb166f92c8d35881485d63bc23701d0eda34664a9b5b78289011263c91",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "SherlockHolmes-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "originatingDirection": "Оседает на одну ногу, лупа остаётся читаема сбоку",
+          "motion": "Upper-chest-led quiet settle, with the head following into the same f21.",
+          "prompt": "Create a silent four-second 16:9 motion study using the exact silver Sherlock Holmes miniature in the supplied Start and End images. Preserve the same locked camera, grey studio light, full framing, stationary charcoal pedestal and rim throughout. Both boots stay precisely on their original marks. Keep the original planted two-foot stance, with no knee bend, step, hip shift, heel lift or full-figure turn. Keep the original cap, face, cape and long coat. The one original magnifying glass and its round lens stay attached to the right-hand grip on the viewer's left at rest. Match the narrow projected appearance of that same lens at the supplied End without duplication or detachment. The original pipe stays in his mouth and moves only with the head. The left hand stays empty. No smoke, new objects, talking, effects, camera changes, cuts or audio. Hold the exact Start through 0.50 seconds. Ease through one restrained upper-body settle and reach the exact supplied End by 2.60 seconds. Hold the exact End through 4.00 seconds without a rebound or extra gesture. Begin with a small yielding of the upper chest and a trace of its final turn. The head settles just afterward as part of that same motion. Let the right hand keep the existing magnifier readable and reach its exact End mark. The free hand remains low. Hold the whole pose once it arrives.",
+          "nativeCommonEndFrame": 21,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/run.json",
+            "sha256": "800802d681e8fc6c842a043d4e8c1fb2c04d915f5c15b9c8a3c1daffabe97ddc"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/ref.mp4",
+            "sha256": "b30f877386c473cb93d7fa66d5f445356f183c39e9a61be4473320d42c2fced1"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:00:22.574Z",
+          "downloadedFileSuffix": "a711d342",
+          "mediaUrl": "https://flow.google.com/project/bb85275f-a19c-4e00-a178-0ae2706e2843/edit/e63f652a-f28f-41a9-9dd7-943516855f62",
+          "downloadRequestedAt": "2026-11-29T10:01:36.775Z",
+          "downloadedAt": "2026-11-29T10:01:40.097304+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/ref.mp4",
+            "sha256": "b30f877386c473cb93d7fa66d5f445356f183c39e9a61be4473320d42c2fced1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "360818"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 12,
+                "seconds": 0.5
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 76,
+                "seconds": 3.167
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Sherlock_Holmes_motion_study_a711d342.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.7,
+              "max_volume": -36.4
+            }
+          },
+          "verifiedAt": "2026-11-29T10:02:02.156Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "7260a1fb166f92c8d35881485d63bc23701d0eda34664a9b5b78289011263c91",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/review.json"
+          }
+        }
+      ],
+      "inputUploadConfirmedAt": "2026-11-29T09:59:58.680Z",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "7260a1fb166f92c8d35881485d63bc23701d0eda34664a9b5b78289011263c91",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "SherlockHolmes-DeathSettle-A",
+  "nextGenerationVariant": "Patroclus-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -9391,18 +9933,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
+    "clip": "Patroclus-Idle",
+    "projectTitle": "Unmatched — Patroclus Idle A-B",
+    "projectUrl": null,
+    "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
-      "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
-      "endPath": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
-      "endSHA256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+      "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+      "endPath": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+      "endSHA256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": "sherlock-death-f21.png",
-      "profileCheck": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/side.png",
-      "profileCheckSHA256": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
+      "profileCheckSHA256": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.json",
-        "sha256": "b3684b46a243b79920a06530328f7d3bba46d471270ce4ec1c859d44bc6199ca"
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.json",
+        "sha256": "ad6fe492f68c16db4ffb86a6c500add622b3a056bbd876af73e2296cacbefb0f"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -9411,28 +9957,7 @@
       "resolution": [
         1536,
         864
-      ],
-      "startFrame": {
-        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/gemini-landscape.png",
-        "sha256": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1"
-      },
-      "endFrame": {
-        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
-        "file": "sherlock-death-f21.png",
-        "sha256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea"
-      },
-      "terminalProof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-death-settle.json",
-      "terminalProofSHA256": "21831053dedaca04132681ff194d70d68a61841d329ee7d6d28acd4378d2d038",
-      "flowAssetProject": "https://flow.google.com/project/d2563b73-9655-4427-8378-363192a00760"
-    },
-    "clip": "SherlockHolmes-DeathSettle",
-    "projectTitle": "Unmatched — Sherlock Holmes DeathSettle A-B",
-    "projectUrl": null,
-    "status": "prepared",
-    "referenceTimingSeconds": {
-      "holdStartUntil": 0.5,
-      "exactEndFrom": 2.6,
-      "holdEndUntil": 4.0
+      ]
     },
     "runtimeBaseline": {
       "sourceGate": "source_identified",
@@ -9444,57 +9969,72 @@
         "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
         "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
       },
-      "videoPlan": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "47cd52ade7312bea46783a68f6e3586ffc7ea0dd13657f723a1aa9edb56aa9ab"
+      "runtimeRigBones": {
+        "root": null,
+        "chest": "root",
+        "head": "chest",
+        "forearm_r": "chest",
+        "forearm_l": "chest"
+      },
+      "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.AM_Patroclus_Idle",
+      "runtimeFPS": 24,
+      "runtimeIntervals": 56,
+      "runtimeKeys": 57,
+      "lengthSeconds": 2.3333333333333335,
+      "loop": true,
+      "legacyPlanTiming": {
+        "fps": 24,
+        "intervals": 60,
+        "loop": true,
+        "lastPose": "rest",
+        "contactFrame": null
       },
       "sourceGeometry": {
         "root": "main",
         "kind": "metal_export",
-        "sourceKey": "SherlockHolmes",
+        "sourceKey": "Patroclus",
         "body": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
-          "sha256": "9778fceb46a2e29d28331c433161e663a8bce1330bc79063c3ed2a6186afe69e"
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+          "sha256": "25122911eca594a07777da494266570eca9945891fad1fb3901473ee42324e7e"
         },
         "base": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/SherlockHolmes/SM_SherlockHolmes_TabletopMetal_Base.fbx",
-          "sha256": "434a653768389c6d61ee69e4e15350100adb062e72a284b55d9d4eb3c4f5f2e3"
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SM_Patroclus_TabletopMetal_Base.fbx",
+          "sha256": "a7bd971f6b26f48c23b9f9158ad23e5cdfd35d38253f5a3cfcd2f69d1f339255"
         }
       },
       "activeMeshSource": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/SK_SherlockHolmes_TabletopMetal.fbx",
-        "filename": "SK_SherlockHolmes_TabletopMetal.fbx",
-        "sha256": "8f3ffa1ce15c10d1fd3cd8c9da12118bd5b03aecd9ddfa8508e80c59a10c640c"
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+        "filename": "SK_Patroclus_TabletopMetal.fbx",
+        "sha256": "13aac5738539546108523684884366a345a18e4002883fe122d8824dec049ef6"
       },
       "animationFBX": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/SherlockHolmes/AM_SherlockHolmes_DeathSettle.fbx",
-        "filename": "AM_SherlockHolmes_DeathSettle.fbx",
-        "sha256": "a837dcc25bc307a5a7edcd6ced73b28a02a35a329ba5d60410a496b1f4214283",
-        "path": "art/pipeline-candidates/ASSET-SHERLOCK-HOLMES-001/20261129-combat-motion-source/AM_SherlockHolmes_DeathSettle.fbx"
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_Idle.fbx",
+        "filename": "AM_Patroclus_Idle.fbx",
+        "sha256": "a637dda0a82d3608ebce1f706f747838afa465c5ec4d6cb375b435d5c853a11d",
+        "path": "art/pipeline-candidates/ASSET-PATROCLUS-001/20261129-combat-motion-source/AM_Patroclus_Idle.fbx"
       },
       "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
-        "sha256": "07dc01e29b7214a0cec2fc50e002c7ae220b61d717220e0c876603d0e33dfd3c"
-      },
-      "mirrorUasset": {
-        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
-        "filename": "AM_SherlockHolmes_DeathSettle.uasset",
-        "sha256": "07dc01e29b7214a0cec2fc50e002c7ae220b61d717220e0c876603d0e33dfd3c"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.uasset",
+        "sha256": "79eb94259b67ddcb597e56993031b78ab8cf4ff44b322ba36b82c26075c074f1"
       },
       "meshUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal.uasset",
-        "sha256": "8194e6e6676dce796cd976aea9b5510ddc7788874e6c11118aad7d5b541082b9"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal.uasset",
+        "sha256": "7e42d2703ae99092b4050cb38a97920d44b275d7d8783bfc9a613f3702636ce5"
       },
       "skeletonUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.uasset",
-        "sha256": "d17b9e3316f08861322e4b87cddbedbfeb22f8c765b45487dbbeed1e4c72b3a8"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.uasset",
+        "sha256": "6cd9a2fd374a1f6b3dee987b3a7bca72a4f6750efb0f6889af016fa1db658d63"
       },
       "pedestalUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base.uasset",
-        "sha256": "34db536bb13d948d7f1c74a197bc5db9d2659e7c4038347e14a32e14a606a896"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base.uasset",
+        "sha256": "ec776f6d43face76b6b74b4a3183305a99ec63053a5c416264e22dd36b36f16a"
+      },
+      "authorRecipe": {
+        "path": "tools/art/tabletop_metal/author_roster_casts.py",
+        "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
       },
       "authoredKeys": {
-        "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+        "rotationOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch.",
         "poseFrames": {
           "0": [
             0,
@@ -9505,57 +10045,47 @@
             0,
             0
           ],
-          "3": [
+          "15": [
+            1,
+            2,
+            0,
+            0,
+            5,
+            2,
+            -2
+          ],
+          "36": [
+            -0.7,
+            -1.4,
+            -0.0,
+            -0.0,
             -3.5,
-            -2.0,
-            1.0,
-            -2.5,
-            2.0,
-            -2.5,
-            -3.5
+            -1.4,
+            1.4
           ],
-          "13": [
-            6.8,
-            2.72,
-            2.04,
-            8.84,
-            -4.76,
-            -5.44,
-            -4.08
-          ],
-          "18": [
-            10,
-            4,
-            3,
-            13,
-            -7,
-            -8,
-            -6
-          ],
-          "21": [
-            10,
-            4,
-            3,
-            13,
-            -7,
-            -8,
-            -6
+          "56": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
           ]
         },
-        "scope": "The authored f18 and f21 keys match; the rig holds the same pose at all 13 intervening quarter samples, with both supports and root pinned."
+        "scope": "Primary +/- stock gesture and slight counter-gesture. The pose control uses the exact exported f15 key and f36 is measured in the audit.",
+        "sourceScaleApplication": "The archived roster pose has the unscaled f15 values. f36 applies -0.7 to each of those values."
       },
-      "installedTimingAndEnvelope": {
-        "runtimeAsset": "/Game/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.AM_SherlockHolmes_DeathSettle",
+      "installedEnvelope": {
+        "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.AM_Patroclus_Idle",
         "fps": 24,
-        "intervals": 21,
-        "keys": 22,
-        "seconds": 0.875,
-        "terminalFrame": 21,
-        "terminalTimeSeconds": 0.875,
-        "quarterSamples": 85,
+        "intervals": 56,
+        "keys": 57,
+        "seconds": 2.3333333333333335,
+        "quarterSamples": 225,
         "fbxFrames": [
           1,
-          22
+          57
         ],
         "boneHierarchy": {
           "root": null,
@@ -9564,97 +10094,80 @@
           "forearm_r": "chest",
           "forearm_l": "chest"
         },
-        "vertices": 19536,
-        "triangles": 35646,
-        "supportVertexCount": 705,
-        "bindVsStockMaxUU": 1.7467412144105235e-05,
-        "f0VsStockMaxUU": 1.7467412144105235e-05,
+        "vertices": 22593,
+        "triangles": 45000,
+        "supportVertexCount": 274,
+        "bindVsStockMaxUU": 9.850043921640842e-06,
+        "f0VsStockMaxUU": 9.850043921640842e-06,
         "maxAnimationBindMatrixDelta": 0.0,
-        "lastVsFirstUU": 6.503610269283374,
-        "maxMovementFrame": 18.0,
-        "maxMovementUU": 6.503610269283374,
+        "lastVsFirstUU": 0.0,
+        "maxMovementFrame": 15.0,
+        "maxMovementUU": 0.8301434479491614,
         "maxSupportDriftUU": 0.0,
         "maxPedestalDriftUU": 0.0,
         "maxRootMatrixDrift": 0.0,
-        "minDeckHeightUU": 5.9999969815063325,
-        "pedestalDeckHeightUU": 5.999999865889549,
-        "maxEdgeStretchP99": 1.2258520110489426,
-        "boardScale": 1.5999818181818182,
-        "maxMeshBoardRadiusUU": 24.607400551536585,
-        "pedestalBoardRadiusUU": 33.2796230819267,
-        "maxBoardRadiusUU": 33.2796230819267,
+        "minDeckHeightUU": 4.97609756270039,
+        "pedestalDeckHeightUU": 4.999999888241291,
+        "stockMinimumZUU": 4.9760955651977135,
+        "stockDepthBelowDeckUU": 0.02390432304357759,
+        "maxEdgeStretchP99": 1.0230238947570276,
+        "boardScale": 1.5999767441860466,
+        "maxMeshBoardRadiusUU": 27.881263020858242,
+        "pedestalBoardRadiusUU": 25.958023913101904,
+        "maxBoardRadiusUU": 27.881263020858242,
         "boardRadiusLimitUU": 33.6,
         "selectedFrames": {
           "0": {
             "frame": 0.0,
-            "meshBoardRadiusUU": 23.44903030851872,
-            "minDeckZUU": 5.9999969815063325,
+            "meshBoardRadiusUU": 27.861291324510923,
+            "minDeckZUU": 4.97609756270039,
             "pointDisplacementUU": 0.0,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
             "edgeStretchP99": 1.0
           },
-          "3": {
-            "frame": 3.0,
-            "meshBoardRadiusUU": 22.283872697717044,
-            "minDeckZUU": 5.9999969815063325,
-            "pointDisplacementUU": 1.975957278204875,
+          "15": {
+            "frame": 15.0,
+            "meshBoardRadiusUU": 27.830168318736845,
+            "minDeckZUU": 4.97609756270039,
+            "pointDisplacementUU": 0.8301434479491614,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0574606793993273
+            "edgeStretchP99": 1.0230238947570276
           },
-          "13": {
-            "frame": 13.0,
-            "meshBoardRadiusUU": 24.175847089168776,
-            "minDeckZUU": 5.9999969815063325,
-            "pointDisplacementUU": 4.4433905279462955,
+          "16": {
+            "frame": 16.0,
+            "meshBoardRadiusUU": 27.830543933724428,
+            "minDeckZUU": 4.97609756270039,
+            "pointDisplacementUU": 0.8207206650373559,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1579406938023793
+            "edgeStretchP99": 1.0227611961962817
           },
-          "18": {
-            "frame": 18.0,
-            "meshBoardRadiusUU": 24.607400551536585,
-            "minDeckZUU": 5.9999969815063325,
-            "pointDisplacementUU": 6.503610269283374,
+          "36": {
+            "frame": 36.0,
+            "meshBoardRadiusUU": 27.881263020858242,
+            "minDeckZUU": 4.97609756270039,
+            "pointDisplacementUU": 0.5737251391504716,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.2258520110489426
+            "edgeStretchP99": 1.0160588972807019
           },
-          "21": {
-            "frame": 21.0,
-            "meshBoardRadiusUU": 24.607400551536585,
-            "minDeckZUU": 5.9999969815063325,
-            "pointDisplacementUU": 6.503610269283374,
+          "56": {
+            "frame": 56.0,
+            "meshBoardRadiusUU": 27.861291324510923,
+            "minDeckZUU": 4.97609756270039,
+            "pointDisplacementUU": 0.0,
             "plantedDriftUU": 0.0,
             "pedestalDriftUU": 0.0,
             "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.2258520110489426
+            "edgeStretchP99": 1.0
           }
-        },
-        "terminalHold": {
-          "startFrame": 18,
-          "throughFrame": 21,
-          "quarterSamples": 13,
-          "maxDriftUU": 0.0
         }
-      },
-      "accessoryScope": "The handheld lens, mouth pipe, hat and cape are visual regions of the original skinned figure. The geometry verification covers the whole mesh, sole contacts and edge stretch; strict accessory relationships are a visual Flow review criterion.",
-      "controlVisualScope": "The native final hold is a standing bow on two fixed feet. The original lens stays visible and appears narrower and more horizontal in the locked projection. Exact accessory rigidity is not isolated by this fused-mesh audit. Both concepts converge to the same f21 and board f18 is the same held pose.",
-      "historicalSourceCheck": {
-        "record": {
-          "path": "docs/game-design/decisions/2026-10-13-licensed-concepts-user-accepted.md",
-          "sha256": "67fbd97834f9077104414250e4352e3c9b9b5f94f99678b9d38aa64e51cba63a"
-        },
-        "note": "The Sherlock Holmes project asset is source_identified and is outside the list of historical licensed-concept holds."
-      },
-      "authorRecipe": {
-        "path": "tools/art/tabletop_metal/author_roster_casts.py",
-        "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
       },
       "importReadback": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
@@ -9664,18 +10177,18 @@
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
         "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
       },
-      "cookedDeathSettle": {
-        "path": "../../../Unmatched/Content/PipelineCandidates/SherlockHolmes/H2Anim/AM_SherlockHolmes_DeathSettle.uasset",
-        "bytes": 1428,
-        "hash": "0x95b1c581335ffb4bf5d0b756f66eed62b53e735c"
+      "cookedIdle": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.uasset",
+        "bytes": 1466,
+        "hash": "0x919864290a056a9f8adcfbe281a30a9921d8b233"
       },
-      "boardReadback": {
+      "bothBoardsReceipt": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
         "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
       },
       "boards": {
         "Marmoreal": {
-          "sheet": {
+          "receipt": {
             "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
             "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
           },
@@ -9684,17 +10197,17 @@
             "filename": "bench.trace.log",
             "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
           },
-          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
-          "poseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
-          "poseFrame": 18,
+          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+          "clipPoseTrace": "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-Patroclus clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
           "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
           }
         },
         "Sarpedon": {
-          "sheet": {
+          "receipt": {
             "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
             "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
           },
@@ -9703,58 +10216,108 @@
             "filename": "bench.trace.log",
             "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
           },
-          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-SherlockHolmes mesh=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SK_SherlockHolmes_TabletopMetal mi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Sherlock Holmes hero=1 look=P2 base=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Meshes/SM_SherlockHolmes_TabletopMetal_Base baseMi=/Game/PipelineCandidates/SherlockHolmes/TabletopMetal/Materials/MI_SherlockHolmes_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/SherlockHolmes/Rig/SK_SherlockHolmes_Skeleton.SK_SherlockHolmes_Skeleton clips=4/4 boundsTop=88.00 figureTop=88.00 budget=88.0",
-          "poseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-SherlockHolmes clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
-          "poseFrame": 18,
+          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+          "clipPoseTrace": "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-Patroclus clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
           "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
-            "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
-            "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
           }
         }
+      },
+      "accessoryScope": "The original short sword in the right hand, left-arm round shield, helmet crest and cape are visible in the installed united skinned mesh. This full-mesh audit covers loop, footprint, edge stretch and anchored supports. Check the accessory shapes and grip visually in Flow.",
+      "deckScope": "The lowest stock-cast vertices are already slightly below the pedestal top. The exact active skin matches the source, and Idle adds no below-deck motion or sole drift.",
+      "importLocatorEvidence": {
+        "recipe": {
+          "inputLocator": "C:/tmp/roster-content-20261129/import_roster.py",
+          "filename": "import_roster.py",
+          "sha256": "3f5a26b5f1e8bc85b8006646b2f8dcbffa4633d541a9a147291d4b754bcf2180"
+        },
+        "log": {
+          "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+          "filename": "roster-import.log",
+          "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+        },
+        "entries": [
+          "[2026.11.29-08.59.21:166][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+          "[2026.11.29-08.59.21:859][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_Idle.fbx"
+        ]
+      },
+      "checkoutScope": {
+        "mainArtInput": "C:\\Users\\ren\\WebstormProjects\\unmached\\unmached\\art\\animation-refs\\ASSET-PATROCLUS-001\\tabletop-metal\\Patroclus\\input\\gemini-landscape.png",
+        "branchPackageHashMatches": true,
+        "branchPackage": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_Idle.uasset",
+          "filename": "AM_Patroclus_Idle.uasset",
+          "sha256": "79eb94259b67ddcb597e56993031b78ab8cf4ff44b322ba36b82c26075c074f1"
+        },
+        "branchAlreadyHasCanonicalStudioPNG": false
+      },
+      "frameScope": "Runtime boards captured f16, adjacent to the measured f15 peak; f36 is a measured small authored counter-gesture. The 4-second Flow ideas each isolate one gesture. The game loop lasts 56 intervals and contains both cues.",
+      "videoPlan": {
+        "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+        "sha256": "decae24d7c6884209e0bafc1ae4ac96e5544a8fa3c7945cc2755a3a6ce5a630c"
       }
     },
-    "terminalControl": {
+    "referenceTimingSeconds": {
+      "holdStartUntil": 0.55,
+      "oneAccentAround": 1.38,
+      "exactEndFrom": 2.73,
+      "holdEndUntil": 4.0
+    },
+    "peakControl": {
       "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/sherlock-death-f21.png",
-      "file": "sherlock-death-f21.png",
-      "sha256": "43dff5296da7d82bb9903a2135e3b554ae202fc5ed00e1f01c4212640a6c6bea",
-      "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-death-settle.json",
-      "proofSHA256": "21831053dedaca04132681ff194d70d68a61841d329ee7d6d28acd4378d2d038",
-      "frame": 21,
-      "fps": 24,
-      "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+      "frames": {
+        "15": {
+          "file": "flow-idle-f15.png",
+          "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+          "timeSeconds": 0.625,
+          "inputLocator": "D:/CodexScratch/unmatched/patroclus-idle-current-20261129/patroclus-idle-f15.png",
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png"
+        }
+      },
+      "frame": 15,
+      "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-idle.json",
+      "proofSHA256": "e154c210deb41feb8bc8a7f2e071642fe141828c52f3b18b9ff9fcfc63b6d591",
+      "use": "Compare amplitude against exact game f15 peak. f36 is measured in the proof. Preserve the canonical neutral as both video inputs.",
+      "file": "flow-idle-f15.png",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png",
+      "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+      "fps": 24
     },
     "variants": [
       {
-        "id": "SherlockHolmes-DeathSettle-A",
+        "id": "Patroclus-Idle-A",
         "variant": "A",
         "status": "prepared",
-        "originatingDirection": "Сдержанно опускает голову и подгибает колени",
-        "motion": "Head-led quiet downward gaze, then one upper-chest follow into f21.",
-        "prompt": "Create a silent four-second 16:9 motion study using the exact silver Sherlock Holmes miniature in the supplied Start and End images. Preserve the same locked camera, grey studio light, full framing, stationary charcoal pedestal and rim throughout. Both boots stay precisely on their original marks. Keep the original planted two-foot stance, with no knee bend, step, hip shift, heel lift or full-figure turn. Keep the original cap, face, cape and long coat. The one original magnifying glass and its round lens stay attached to the right-hand grip on the viewer's left at rest. Match the narrow projected appearance of that same lens at the supplied End without duplication or detachment. The original pipe stays in his mouth and moves only with the head. The left hand stays empty. No smoke, new objects, talking, effects, camera changes, cuts or audio. Hold the exact Start through 0.50 seconds. Ease through one restrained upper-body settle and reach the exact supplied End by 2.60 seconds. Hold the exact End through 4.00 seconds without a rebound or extra gesture. Lead with one measured lowering of the gaze; the upper chest and right forearm follow gently into the exact supplied terminal angle. Keep the magnifier near the right side at the original compact scale, the coat quiet, and the pipe with the mouth through the bow.",
-        "nativeCommonEndFrame": 21,
+        "originatingDirection": "Щит по-товарищески чуть подаётся вперёд и возвращается",
+        "nativeFrameForComparison": 15,
+        "nativeComparisonScope": "Exact f15 is the shared installed amplitude check. Each Flow prompt isolates a different lead motion.",
+        "motion": "One restrained readiness cue led by the left shield arm, then exact return.",
+        "prompt": "Create a silent four-second 16:9 tabletop motion reference of this exact original silver Patroclus miniature from the identical supplied Start and End frames. Use the same locked camera, full original framing, grey studio light and stationary charcoal pedestal. Both boot soles stay on their precise opening marks. Keep one original short sword in his right hand, low along the body, and the one original round shield attached to his left arm, nearly edge-on at rest. Keep the original tall helmet crest fixed to the helmet, the cape with its original folds clear of the sword and feet, and the armor and proportions unchanged. Hold the exact Start through 0.55 seconds, make one very small quiet upper-body gesture with its only accent around 1.38 seconds, return to exact stock by 2.73 seconds, then hold through 4.00 seconds. Keep the motion immediately beside the figure. No step, whole-figure rotation, extra object, combat contact, effects, audio, text, camera movement or cuts. Advance the left forearm and attached shield by a barely visible amount with a trace of accompanying chest motion. Keep the shield near its stock angle and the right sword low and quiet. Ease the same shield arm back to exact Start.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/run.json",
-          "sha256": "e3615d1603f6440dcb2db96428164da217130521fc77a0d765ff53522025059c"
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/run.json",
+          "sha256": "cf7372882d3fb65ce41893da2001600d2083439203feda1dad6b5b201bbed419"
         },
-        "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/run.json",
-        "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/A/ref.mp4"
+        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/run.json",
+        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/ref.mp4"
       },
       {
-        "id": "SherlockHolmes-DeathSettle-B",
+        "id": "Patroclus-Idle-B",
         "variant": "B",
         "status": "prepared",
-        "originatingDirection": "Оседает на одну ногу, лупа остаётся читаема сбоку",
-        "motion": "Upper-chest-led quiet settle, with the head following into the same f21.",
-        "prompt": "Create a silent four-second 16:9 motion study using the exact silver Sherlock Holmes miniature in the supplied Start and End images. Preserve the same locked camera, grey studio light, full framing, stationary charcoal pedestal and rim throughout. Both boots stay precisely on their original marks. Keep the original planted two-foot stance, with no knee bend, step, hip shift, heel lift or full-figure turn. Keep the original cap, face, cape and long coat. The one original magnifying glass and its round lens stay attached to the right-hand grip on the viewer's left at rest. Match the narrow projected appearance of that same lens at the supplied End without duplication or detachment. The original pipe stays in his mouth and moves only with the head. The left hand stays empty. No smoke, new objects, talking, effects, camera changes, cuts or audio. Hold the exact Start through 0.50 seconds. Ease through one restrained upper-body settle and reach the exact supplied End by 2.60 seconds. Hold the exact End through 4.00 seconds without a rebound or extra gesture. Begin with a small yielding of the upper chest and a trace of its final turn. The head settles just afterward as part of that same motion. Let the right hand keep the existing magnifier readable and reach its exact End mark. The free hand remains low. Hold the whole pose once it arrives.",
-        "nativeCommonEndFrame": 21,
+        "originatingDirection": "Осторожный перевод взгляда из-за кромки щита",
+        "nativeFrameForComparison": 15,
+        "nativeComparisonScope": "Exact f15 is the shared installed amplitude check. Each Flow prompt isolates a different lead motion.",
+        "motion": "One small head-led check past the shield rim, then exact return.",
+        "prompt": "Create a silent four-second 16:9 tabletop motion reference of this exact original silver Patroclus miniature from the identical supplied Start and End frames. Use the same locked camera, full original framing, grey studio light and stationary charcoal pedestal. Both boot soles stay on their precise opening marks. Keep one original short sword in his right hand, low along the body, and the one original round shield attached to his left arm, nearly edge-on at rest. Keep the original tall helmet crest fixed to the helmet, the cape with its original folds clear of the sword and feet, and the armor and proportions unchanged. Hold the exact Start through 0.55 seconds, make one very small quiet upper-body gesture with its only accent around 1.38 seconds, return to exact stock by 2.73 seconds, then hold through 4.00 seconds. Keep the motion immediately beside the figure. No step, whole-figure rotation, extra object, combat contact, effects, audio, text, camera movement or cuts. Move the helmet and original crest together through one tiny gaze shift past the shield rim. Keep the chest and both arms nearly still. Return the head and gaze to their exact stock angle in a single recovery.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/run.json",
-          "sha256": "800802d681e8fc6c842a043d4e8c1fb2c04d915f5c15b9c8a3c1daffabe97ddc"
+          "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/B/run.json",
+          "sha256": "13960d56ae95e8f8443893ee1596e8a78b2b2fa6b7e3af8e8d53209c8a2fcae5"
         },
-        "resultReceipt": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/run.json",
-        "export": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/DeathSettle/B/ref.mp4"
+        "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/B/run.json",
+        "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/B/ref.mp4"
       }
     ]
   },
@@ -10090,6 +10653,33 @@
         "frame": 21,
         "fps": 24,
         "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+      }
+    },
+    "Patroclus-Idle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-prepared.json",
+        "sha256": "71ac63f3c9b70e70e4b64f511e2607709a83e09cd05c9df21a8e0c2d79820731"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frames": {
+          "15": {
+            "file": "flow-idle-f15.png",
+            "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+            "timeSeconds": 0.625,
+            "inputLocator": "D:/CodexScratch/unmatched/patroclus-idle-current-20261129/patroclus-idle-f15.png",
+            "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png"
+          }
+        },
+        "frame": 15,
+        "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-idle.json",
+        "proofSHA256": "e154c210deb41feb8bc8a7f2e071642fe141828c52f3b18b9ff9fcfc63b6d591",
+        "use": "Compare amplitude against exact game f15 peak. f36 is measured in the proof. Preserve the canonical neutral as both video inputs.",
+        "file": "flow-idle-f15.png",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png",
+        "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+        "fps": 24
       }
     }
   },
