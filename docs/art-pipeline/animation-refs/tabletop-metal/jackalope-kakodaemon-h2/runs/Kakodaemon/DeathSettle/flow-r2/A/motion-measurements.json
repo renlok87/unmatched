@@ -1,0 +1,943 @@
+{
+  "sourceSha256": "0634391f3e55090134f6f051d9a5ac6673ad93fe58d20439f12dbf90a0a70956",
+  "space": "1280x720 video pixels, control PNGs resized with Lanczos",
+  "method": "Unregistered luma differences include lighting and encoding. Horn top tracks the first percentile of bright pixels above luma 170. Blue ring mask requires B-R > 15 and B-G > 4. These are projection measurements.",
+  "roi": {
+    "upper": [
+      480,
+      100,
+      790,
+      409
+    ],
+    "horn": [
+      570,
+      95,
+      768,
+      190
+    ],
+    "lowerSmoke": [
+      523,
+      429,
+      745,
+      568
+    ],
+    "ring": [
+      405,
+      501,
+      875,
+      640
+    ]
+  },
+  "reference": {
+    "startHornTopY": 114.0,
+    "endHornTopY": 143.0,
+    "upperMeanAbsDiffBetweenControlFrames": 16.442,
+    "lowerSmokeMeanAbsDiffBetweenControlFrames": 0.205,
+    "startRing": {
+      "pixelCount": 9132,
+      "bbox": [
+        425,
+        506,
+        854,
+        600
+      ],
+      "centroid": [
+        642.942,
+        559.051
+      ]
+    },
+    "endRing": {
+      "pixelCount": 9139,
+      "bbox": [
+        425,
+        506,
+        854,
+        600
+      ],
+      "centroid": [
+        642.879,
+        559.037
+      ]
+    },
+    "controlRingIoU": 0.99727
+  },
+  "finalVideoRing": {
+    "pixelCount": 9956,
+    "bbox": [
+      424,
+      506,
+      855,
+      601
+    ],
+    "centroid": [
+      643.469,
+      558.869
+    ]
+  },
+  "hold": {
+    "firstFrame": 70,
+    "lastFrame": 93,
+    "maxUpperMeanAbsDiffToFinalVideoFrame": 25.013,
+    "hornTopYRange": [
+      130.0,
+      187.0
+    ],
+    "framesWithoutHornInRoi": [
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ]
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90561,
+      "upperMeanAbsDiffToStartControl": 2.647,
+      "upperMeanAbsDiffToEndControl": 17.551,
+      "upperMeanAbsDiffToFinalVideoFrame": 12.885,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.584
+    },
+    {
+      "frame": 1,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90561,
+      "upperMeanAbsDiffToStartControl": 2.59,
+      "upperMeanAbsDiffToEndControl": 17.605,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.056,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.567
+    },
+    {
+      "frame": 2,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90541,
+      "upperMeanAbsDiffToStartControl": 2.882,
+      "upperMeanAbsDiffToEndControl": 17.743,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.231,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.564
+    },
+    {
+      "frame": 3,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90541,
+      "upperMeanAbsDiffToStartControl": 3.465,
+      "upperMeanAbsDiffToEndControl": 17.953,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.525,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.562
+    },
+    {
+      "frame": 4,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90538,
+      "upperMeanAbsDiffToStartControl": 4.304,
+      "upperMeanAbsDiffToEndControl": 18.253,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.909,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.568
+    },
+    {
+      "frame": 5,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90524,
+      "upperMeanAbsDiffToStartControl": 4.957,
+      "upperMeanAbsDiffToEndControl": 18.458,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.288,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.53
+    },
+    {
+      "frame": 6,
+      "hornTopY": 114.0,
+      "ringIoUWithStartControl": 0.90541,
+      "upperMeanAbsDiffToStartControl": 5.705,
+      "upperMeanAbsDiffToEndControl": 18.759,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.669,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.531
+    },
+    {
+      "frame": 7,
+      "hornTopY": 115.0,
+      "ringIoUWithStartControl": 0.90541,
+      "upperMeanAbsDiffToStartControl": 6.549,
+      "upperMeanAbsDiffToEndControl": 18.969,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.92,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.527
+    },
+    {
+      "frame": 8,
+      "hornTopY": 115.0,
+      "ringIoUWithStartControl": 0.90325,
+      "upperMeanAbsDiffToStartControl": 7.487,
+      "upperMeanAbsDiffToEndControl": 19.204,
+      "upperMeanAbsDiffToFinalVideoFrame": 15.153,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.512
+    },
+    {
+      "frame": 9,
+      "hornTopY": 116.0,
+      "ringIoUWithStartControl": 0.90474,
+      "upperMeanAbsDiffToStartControl": 8.472,
+      "upperMeanAbsDiffToEndControl": 19.275,
+      "upperMeanAbsDiffToFinalVideoFrame": 15.227,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.45
+    },
+    {
+      "frame": 10,
+      "hornTopY": 117.0,
+      "ringIoUWithStartControl": 0.90528,
+      "upperMeanAbsDiffToStartControl": 9.445,
+      "upperMeanAbsDiffToEndControl": 19.345,
+      "upperMeanAbsDiffToFinalVideoFrame": 15.197,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.457
+    },
+    {
+      "frame": 11,
+      "hornTopY": 118.0,
+      "ringIoUWithStartControl": 0.90492,
+      "upperMeanAbsDiffToStartControl": 10.351,
+      "upperMeanAbsDiffToEndControl": 19.189,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.914,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.444
+    },
+    {
+      "frame": 12,
+      "hornTopY": 119.0,
+      "ringIoUWithStartControl": 0.90415,
+      "upperMeanAbsDiffToStartControl": 11.323,
+      "upperMeanAbsDiffToEndControl": 18.946,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.465,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.458
+    },
+    {
+      "frame": 13,
+      "hornTopY": 121.0,
+      "ringIoUWithStartControl": 0.90507,
+      "upperMeanAbsDiffToStartControl": 12.148,
+      "upperMeanAbsDiffToEndControl": 18.508,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.83,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.435
+    },
+    {
+      "frame": 14,
+      "hornTopY": 122.0,
+      "ringIoUWithStartControl": 0.90381,
+      "upperMeanAbsDiffToStartControl": 13.057,
+      "upperMeanAbsDiffToEndControl": 18.102,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.189,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.429
+    },
+    {
+      "frame": 15,
+      "hornTopY": 124.0,
+      "ringIoUWithStartControl": 0.90382,
+      "upperMeanAbsDiffToStartControl": 14.023,
+      "upperMeanAbsDiffToEndControl": 17.572,
+      "upperMeanAbsDiffToFinalVideoFrame": 12.292,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.422
+    },
+    {
+      "frame": 16,
+      "hornTopY": 125.82,
+      "ringIoUWithStartControl": 0.90335,
+      "upperMeanAbsDiffToStartControl": 14.918,
+      "upperMeanAbsDiffToEndControl": 16.905,
+      "upperMeanAbsDiffToFinalVideoFrame": 11.287,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.433
+    },
+    {
+      "frame": 17,
+      "hornTopY": 128.0,
+      "ringIoUWithStartControl": 0.90234,
+      "upperMeanAbsDiffToStartControl": 15.599,
+      "upperMeanAbsDiffToEndControl": 16.003,
+      "upperMeanAbsDiffToFinalVideoFrame": 10.185,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.414
+    },
+    {
+      "frame": 18,
+      "hornTopY": 130.0,
+      "ringIoUWithStartControl": 0.90234,
+      "upperMeanAbsDiffToStartControl": 16.309,
+      "upperMeanAbsDiffToEndControl": 15.09,
+      "upperMeanAbsDiffToFinalVideoFrame": 9.868,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.416
+    },
+    {
+      "frame": 19,
+      "hornTopY": 133.0,
+      "ringIoUWithStartControl": 0.90234,
+      "upperMeanAbsDiffToStartControl": 17.035,
+      "upperMeanAbsDiffToEndControl": 13.95,
+      "upperMeanAbsDiffToFinalVideoFrame": 10.867,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.416
+    },
+    {
+      "frame": 20,
+      "hornTopY": 136.0,
+      "ringIoUWithStartControl": 0.90343,
+      "upperMeanAbsDiffToStartControl": 17.87,
+      "upperMeanAbsDiffToEndControl": 12.904,
+      "upperMeanAbsDiffToFinalVideoFrame": 12.17,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.446
+    },
+    {
+      "frame": 21,
+      "hornTopY": 139.0,
+      "ringIoUWithStartControl": 0.90417,
+      "upperMeanAbsDiffToStartControl": 18.336,
+      "upperMeanAbsDiffToEndControl": 11.535,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.205,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.438
+    },
+    {
+      "frame": 22,
+      "hornTopY": 142.0,
+      "ringIoUWithStartControl": 0.90438,
+      "upperMeanAbsDiffToStartControl": 18.848,
+      "upperMeanAbsDiffToEndControl": 10.835,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.123,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.446
+    },
+    {
+      "frame": 23,
+      "hornTopY": 145.0,
+      "ringIoUWithStartControl": 0.90425,
+      "upperMeanAbsDiffToStartControl": 19.434,
+      "upperMeanAbsDiffToEndControl": 11.463,
+      "upperMeanAbsDiffToFinalVideoFrame": 14.927,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.479
+    },
+    {
+      "frame": 24,
+      "hornTopY": 149.0,
+      "ringIoUWithStartControl": 0.90474,
+      "upperMeanAbsDiffToStartControl": 19.92,
+      "upperMeanAbsDiffToEndControl": 12.633,
+      "upperMeanAbsDiffToFinalVideoFrame": 15.684,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.56
+    },
+    {
+      "frame": 25,
+      "hornTopY": 152.0,
+      "ringIoUWithStartControl": 0.90402,
+      "upperMeanAbsDiffToStartControl": 20.542,
+      "upperMeanAbsDiffToEndControl": 13.655,
+      "upperMeanAbsDiffToFinalVideoFrame": 16.404,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.587
+    },
+    {
+      "frame": 26,
+      "hornTopY": 156.0,
+      "ringIoUWithStartControl": 0.90406,
+      "upperMeanAbsDiffToStartControl": 21.268,
+      "upperMeanAbsDiffToEndControl": 14.653,
+      "upperMeanAbsDiffToFinalVideoFrame": 17.057,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.607
+    },
+    {
+      "frame": 27,
+      "hornTopY": 160.0,
+      "ringIoUWithStartControl": 0.90369,
+      "upperMeanAbsDiffToStartControl": 22.02,
+      "upperMeanAbsDiffToEndControl": 15.387,
+      "upperMeanAbsDiffToFinalVideoFrame": 17.632,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.661
+    },
+    {
+      "frame": 28,
+      "hornTopY": 164.0,
+      "ringIoUWithStartControl": 0.90387,
+      "upperMeanAbsDiffToStartControl": 22.942,
+      "upperMeanAbsDiffToEndControl": 16.205,
+      "upperMeanAbsDiffToFinalVideoFrame": 18.381,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.756
+    },
+    {
+      "frame": 29,
+      "hornTopY": 168.0,
+      "ringIoUWithStartControl": 0.90318,
+      "upperMeanAbsDiffToStartControl": 23.571,
+      "upperMeanAbsDiffToEndControl": 16.737,
+      "upperMeanAbsDiffToFinalVideoFrame": 19.008,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.761
+    },
+    {
+      "frame": 30,
+      "hornTopY": 173.0,
+      "ringIoUWithStartControl": 0.9032,
+      "upperMeanAbsDiffToStartControl": 24.163,
+      "upperMeanAbsDiffToEndControl": 17.419,
+      "upperMeanAbsDiffToFinalVideoFrame": 19.848,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.858
+    },
+    {
+      "frame": 31,
+      "hornTopY": 177.0,
+      "ringIoUWithStartControl": 0.9032,
+      "upperMeanAbsDiffToStartControl": 24.817,
+      "upperMeanAbsDiffToEndControl": 18.279,
+      "upperMeanAbsDiffToFinalVideoFrame": 20.809,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.95
+    },
+    {
+      "frame": 32,
+      "hornTopY": 182.0,
+      "ringIoUWithStartControl": 0.90159,
+      "upperMeanAbsDiffToStartControl": 25.436,
+      "upperMeanAbsDiffToEndControl": 19.039,
+      "upperMeanAbsDiffToFinalVideoFrame": 21.61,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.052
+    },
+    {
+      "frame": 33,
+      "hornTopY": 186.0,
+      "ringIoUWithStartControl": 0.90193,
+      "upperMeanAbsDiffToStartControl": 25.865,
+      "upperMeanAbsDiffToEndControl": 19.827,
+      "upperMeanAbsDiffToFinalVideoFrame": 22.268,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.164
+    },
+    {
+      "frame": 34,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90301,
+      "upperMeanAbsDiffToStartControl": 26.311,
+      "upperMeanAbsDiffToEndControl": 20.699,
+      "upperMeanAbsDiffToFinalVideoFrame": 22.911,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.335
+    },
+    {
+      "frame": 35,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90318,
+      "upperMeanAbsDiffToStartControl": 26.631,
+      "upperMeanAbsDiffToEndControl": 21.289,
+      "upperMeanAbsDiffToFinalVideoFrame": 23.435,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.553
+    },
+    {
+      "frame": 36,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90261,
+      "upperMeanAbsDiffToStartControl": 27.049,
+      "upperMeanAbsDiffToEndControl": 21.95,
+      "upperMeanAbsDiffToFinalVideoFrame": 23.924,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.834
+    },
+    {
+      "frame": 37,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90195,
+      "upperMeanAbsDiffToStartControl": 27.199,
+      "upperMeanAbsDiffToEndControl": 22.417,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.135,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.96
+    },
+    {
+      "frame": 38,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90157,
+      "upperMeanAbsDiffToStartControl": 27.336,
+      "upperMeanAbsDiffToEndControl": 22.818,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.308,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.162
+    },
+    {
+      "frame": 39,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90157,
+      "upperMeanAbsDiffToStartControl": 27.478,
+      "upperMeanAbsDiffToEndControl": 23.085,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.448,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.448
+    },
+    {
+      "frame": 40,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90104,
+      "upperMeanAbsDiffToStartControl": 27.764,
+      "upperMeanAbsDiffToEndControl": 23.5,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.708,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.864
+    },
+    {
+      "frame": 41,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90408,
+      "upperMeanAbsDiffToStartControl": 27.903,
+      "upperMeanAbsDiffToEndControl": 23.71,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.898,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.203
+    },
+    {
+      "frame": 42,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90448,
+      "upperMeanAbsDiffToStartControl": 28.078,
+      "upperMeanAbsDiffToEndControl": 23.897,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.077,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.447
+    },
+    {
+      "frame": 43,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90432,
+      "upperMeanAbsDiffToStartControl": 28.321,
+      "upperMeanAbsDiffToEndControl": 24.098,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.324,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.735
+    },
+    {
+      "frame": 44,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90486,
+      "upperMeanAbsDiffToStartControl": 28.639,
+      "upperMeanAbsDiffToEndControl": 24.357,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.583,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.04
+    },
+    {
+      "frame": 45,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90379,
+      "upperMeanAbsDiffToStartControl": 28.852,
+      "upperMeanAbsDiffToEndControl": 24.466,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.796,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.234
+    },
+    {
+      "frame": 46,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90307,
+      "upperMeanAbsDiffToStartControl": 29.055,
+      "upperMeanAbsDiffToEndControl": 24.636,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.985,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.492
+    },
+    {
+      "frame": 47,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90307,
+      "upperMeanAbsDiffToStartControl": 29.251,
+      "upperMeanAbsDiffToEndControl": 24.849,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.154,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.706
+    },
+    {
+      "frame": 48,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90235,
+      "upperMeanAbsDiffToStartControl": 29.45,
+      "upperMeanAbsDiffToEndControl": 25.045,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.274,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.811
+    },
+    {
+      "frame": 49,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90074,
+      "upperMeanAbsDiffToStartControl": 29.591,
+      "upperMeanAbsDiffToEndControl": 25.163,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.41,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.945
+    },
+    {
+      "frame": 50,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89987,
+      "upperMeanAbsDiffToStartControl": 29.731,
+      "upperMeanAbsDiffToEndControl": 25.3,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.519,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.152
+    },
+    {
+      "frame": 51,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90027,
+      "upperMeanAbsDiffToStartControl": 29.859,
+      "upperMeanAbsDiffToEndControl": 25.441,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.645,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.212
+    },
+    {
+      "frame": 52,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90097,
+      "upperMeanAbsDiffToStartControl": 30.014,
+      "upperMeanAbsDiffToEndControl": 25.604,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.781,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.336
+    },
+    {
+      "frame": 53,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.90099,
+      "upperMeanAbsDiffToStartControl": 30.049,
+      "upperMeanAbsDiffToEndControl": 25.63,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.838,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.227
+    },
+    {
+      "frame": 54,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.8994,
+      "upperMeanAbsDiffToStartControl": 30.131,
+      "upperMeanAbsDiffToEndControl": 25.707,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.919,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.232
+    },
+    {
+      "frame": 55,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89923,
+      "upperMeanAbsDiffToStartControl": 30.182,
+      "upperMeanAbsDiffToEndControl": 25.752,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.966,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.118
+    },
+    {
+      "frame": 56,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89993,
+      "upperMeanAbsDiffToStartControl": 30.271,
+      "upperMeanAbsDiffToEndControl": 25.831,
+      "upperMeanAbsDiffToFinalVideoFrame": 27.039,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.237
+    },
+    {
+      "frame": 57,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89911,
+      "upperMeanAbsDiffToStartControl": 30.224,
+      "upperMeanAbsDiffToEndControl": 25.795,
+      "upperMeanAbsDiffToFinalVideoFrame": 27.026,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.149
+    },
+    {
+      "frame": 58,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89927,
+      "upperMeanAbsDiffToStartControl": 30.234,
+      "upperMeanAbsDiffToEndControl": 25.815,
+      "upperMeanAbsDiffToFinalVideoFrame": 27.042,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.22
+    },
+    {
+      "frame": 59,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89858,
+      "upperMeanAbsDiffToStartControl": 30.188,
+      "upperMeanAbsDiffToEndControl": 25.775,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.99,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.236
+    },
+    {
+      "frame": 60,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89796,
+      "upperMeanAbsDiffToStartControl": 30.161,
+      "upperMeanAbsDiffToEndControl": 25.767,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.961,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.323
+    },
+    {
+      "frame": 61,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.8964,
+      "upperMeanAbsDiffToStartControl": 30.028,
+      "upperMeanAbsDiffToEndControl": 25.643,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.848,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.237
+    },
+    {
+      "frame": 62,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.8959,
+      "upperMeanAbsDiffToStartControl": 29.903,
+      "upperMeanAbsDiffToEndControl": 25.513,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.734,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.184
+    },
+    {
+      "frame": 63,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89607,
+      "upperMeanAbsDiffToStartControl": 29.761,
+      "upperMeanAbsDiffToEndControl": 25.338,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.587,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.085
+    },
+    {
+      "frame": 64,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89657,
+      "upperMeanAbsDiffToStartControl": 29.664,
+      "upperMeanAbsDiffToEndControl": 25.215,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.497,
+      "lowerSmokeMeanAbsDiffToStartControl": 6.008
+    },
+    {
+      "frame": 65,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89447,
+      "upperMeanAbsDiffToStartControl": 29.384,
+      "upperMeanAbsDiffToEndControl": 24.955,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.267,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.751
+    },
+    {
+      "frame": 66,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89693,
+      "upperMeanAbsDiffToStartControl": 29.143,
+      "upperMeanAbsDiffToEndControl": 24.687,
+      "upperMeanAbsDiffToFinalVideoFrame": 26.055,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.649
+    },
+    {
+      "frame": 67,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89657,
+      "upperMeanAbsDiffToStartControl": 28.939,
+      "upperMeanAbsDiffToEndControl": 24.484,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.86,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.504
+    },
+    {
+      "frame": 68,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89777,
+      "upperMeanAbsDiffToStartControl": 28.677,
+      "upperMeanAbsDiffToEndControl": 24.296,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.597,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.408
+    },
+    {
+      "frame": 69,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89683,
+      "upperMeanAbsDiffToStartControl": 28.331,
+      "upperMeanAbsDiffToEndControl": 23.976,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.269,
+      "lowerSmokeMeanAbsDiffToStartControl": 5.102
+    },
+    {
+      "frame": 70,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89683,
+      "upperMeanAbsDiffToStartControl": 28.096,
+      "upperMeanAbsDiffToEndControl": 23.715,
+      "upperMeanAbsDiffToFinalVideoFrame": 25.013,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.923
+    },
+    {
+      "frame": 71,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89683,
+      "upperMeanAbsDiffToStartControl": 27.889,
+      "upperMeanAbsDiffToEndControl": 23.402,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.783,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.603
+    },
+    {
+      "frame": 72,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89701,
+      "upperMeanAbsDiffToStartControl": 27.705,
+      "upperMeanAbsDiffToEndControl": 23.049,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.52,
+      "lowerSmokeMeanAbsDiffToStartControl": 4.319
+    },
+    {
+      "frame": 73,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89595,
+      "upperMeanAbsDiffToStartControl": 27.398,
+      "upperMeanAbsDiffToEndControl": 22.554,
+      "upperMeanAbsDiffToFinalVideoFrame": 24.156,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.941
+    },
+    {
+      "frame": 74,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89607,
+      "upperMeanAbsDiffToStartControl": 26.952,
+      "upperMeanAbsDiffToEndControl": 22.013,
+      "upperMeanAbsDiffToFinalVideoFrame": 23.715,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.616
+    },
+    {
+      "frame": 75,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89611,
+      "upperMeanAbsDiffToStartControl": 26.546,
+      "upperMeanAbsDiffToEndControl": 21.581,
+      "upperMeanAbsDiffToFinalVideoFrame": 23.327,
+      "lowerSmokeMeanAbsDiffToStartControl": 3.211
+    },
+    {
+      "frame": 76,
+      "hornTopY": null,
+      "ringIoUWithStartControl": 0.89591,
+      "upperMeanAbsDiffToStartControl": 26.23,
+      "upperMeanAbsDiffToEndControl": 21.082,
+      "upperMeanAbsDiffToFinalVideoFrame": 22.87,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.866
+    },
+    {
+      "frame": 77,
+      "hornTopY": 187.0,
+      "ringIoUWithStartControl": 0.8958,
+      "upperMeanAbsDiffToStartControl": 25.815,
+      "upperMeanAbsDiffToEndControl": 20.332,
+      "upperMeanAbsDiffToFinalVideoFrame": 22.391,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.508
+    },
+    {
+      "frame": 78,
+      "hornTopY": 182.0,
+      "ringIoUWithStartControl": 0.89547,
+      "upperMeanAbsDiffToStartControl": 25.424,
+      "upperMeanAbsDiffToEndControl": 19.528,
+      "upperMeanAbsDiffToFinalVideoFrame": 21.85,
+      "lowerSmokeMeanAbsDiffToStartControl": 2.224
+    },
+    {
+      "frame": 79,
+      "hornTopY": 177.0,
+      "ringIoUWithStartControl": 0.89618,
+      "upperMeanAbsDiffToStartControl": 24.882,
+      "upperMeanAbsDiffToEndControl": 18.486,
+      "upperMeanAbsDiffToFinalVideoFrame": 21.162,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.971
+    },
+    {
+      "frame": 80,
+      "hornTopY": 172.01,
+      "ringIoUWithStartControl": 0.8968,
+      "upperMeanAbsDiffToStartControl": 24.388,
+      "upperMeanAbsDiffToEndControl": 17.442,
+      "upperMeanAbsDiffToFinalVideoFrame": 20.241,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.857
+    },
+    {
+      "frame": 81,
+      "hornTopY": 168.0,
+      "ringIoUWithStartControl": 0.8968,
+      "upperMeanAbsDiffToStartControl": 23.73,
+      "upperMeanAbsDiffToEndControl": 16.303,
+      "upperMeanAbsDiffToFinalVideoFrame": 19.158,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.717
+    },
+    {
+      "frame": 82,
+      "hornTopY": 164.0,
+      "ringIoUWithStartControl": 0.89716,
+      "upperMeanAbsDiffToStartControl": 23.033,
+      "upperMeanAbsDiffToEndControl": 15.027,
+      "upperMeanAbsDiffToFinalVideoFrame": 18.069,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.686
+    },
+    {
+      "frame": 83,
+      "hornTopY": 160.0,
+      "ringIoUWithStartControl": 0.89716,
+      "upperMeanAbsDiffToStartControl": 22.115,
+      "upperMeanAbsDiffToEndControl": 13.602,
+      "upperMeanAbsDiffToFinalVideoFrame": 17.013,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.683
+    },
+    {
+      "frame": 84,
+      "hornTopY": 156.0,
+      "ringIoUWithStartControl": 0.89821,
+      "upperMeanAbsDiffToStartControl": 21.158,
+      "upperMeanAbsDiffToEndControl": 12.32,
+      "upperMeanAbsDiffToFinalVideoFrame": 16.061,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.692
+    },
+    {
+      "frame": 85,
+      "hornTopY": 152.0,
+      "ringIoUWithStartControl": 0.89857,
+      "upperMeanAbsDiffToStartControl": 20.244,
+      "upperMeanAbsDiffToEndControl": 10.761,
+      "upperMeanAbsDiffToFinalVideoFrame": 15.018,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.683
+    },
+    {
+      "frame": 86,
+      "hornTopY": 148.3,
+      "ringIoUWithStartControl": 0.89857,
+      "upperMeanAbsDiffToStartControl": 19.368,
+      "upperMeanAbsDiffToEndControl": 8.782,
+      "upperMeanAbsDiffToFinalVideoFrame": 13.715,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.677
+    },
+    {
+      "frame": 87,
+      "hornTopY": 145.0,
+      "ringIoUWithStartControl": 0.89857,
+      "upperMeanAbsDiffToStartControl": 18.494,
+      "upperMeanAbsDiffToEndControl": 6.053,
+      "upperMeanAbsDiffToFinalVideoFrame": 12.441,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.681
+    },
+    {
+      "frame": 88,
+      "hornTopY": 143.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 17.65,
+      "upperMeanAbsDiffToEndControl": 3.258,
+      "upperMeanAbsDiffToFinalVideoFrame": 11.056,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.748
+    },
+    {
+      "frame": 89,
+      "hornTopY": 140.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 16.933,
+      "upperMeanAbsDiffToEndControl": 5.717,
+      "upperMeanAbsDiffToFinalVideoFrame": 9.751,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.732
+    },
+    {
+      "frame": 90,
+      "hornTopY": 138.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 16.222,
+      "upperMeanAbsDiffToEndControl": 8.019,
+      "upperMeanAbsDiffToFinalVideoFrame": 8.396,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.739
+    },
+    {
+      "frame": 91,
+      "hornTopY": 135.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 15.354,
+      "upperMeanAbsDiffToEndControl": 9.758,
+      "upperMeanAbsDiffToFinalVideoFrame": 6.581,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.731
+    },
+    {
+      "frame": 92,
+      "hornTopY": 132.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 14.439,
+      "upperMeanAbsDiffToEndControl": 11.203,
+      "upperMeanAbsDiffToFinalVideoFrame": 3.909,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.737
+    },
+    {
+      "frame": 93,
+      "hornTopY": 130.0,
+      "ringIoUWithStartControl": 0.89874,
+      "upperMeanAbsDiffToStartControl": 13.555,
+      "upperMeanAbsDiffToEndControl": 12.205,
+      "upperMeanAbsDiffToFinalVideoFrame": 0.0,
+      "lowerSmokeMeanAbsDiffToStartControl": 1.753
+    }
+  ]
+}

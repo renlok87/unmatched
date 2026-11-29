@@ -1,0 +1,83 @@
+{
+  "id": "Kakodaemon-H2-DeathSettle-R2",
+  "reviewedAt": "2026-11-29",
+  "method": "Two independent descriptive reviews of identical original video samples with reversed blind assignments. Both saw matched Start and End imagery and video f0, f70, f82 and f93. Full sequence numeric comparison spans all 94 decoded frames. No acceptance score assigned.",
+  "candidateEvidence": {
+    "A": {
+      "run": "A/run.json",
+      "sha256": "0634391f3e55090134f6f051d9a5ac6673ad93fe58d20439f12dbf90a0a70956",
+      "endpoints": "A/endpoints.jpg",
+      "endpointsSha256": "277a737fdadba708db480667864aa0b562eec7773e116f007e66ea4b039131e3",
+      "motionMeasurements": "A/motion-measurements.json",
+      "motionMeasurementsSha256": "edaea5b0884eca503f13b30845bd5668d600154473450eb752371d0ee3f6b828",
+      "lastSecondFrames": [
+        70,
+        93
+      ],
+      "lastSecondMaxLumaDifferenceToLastFrame": 25.013,
+      "hornTopStartReferenceY": 114.0,
+      "hornTopEndReferenceY": 143.0,
+      "hornTopFinalVideoFrameY": 130.0
+    },
+    "B": {
+      "run": "B/run.json",
+      "sha256": "cce94b019f1b1ff7e410f3a118eecadbdf323b37d0cec8bd0b00110c604f171e",
+      "endpoints": "B/endpoints.jpg",
+      "endpointsSha256": "8e2feb86ad440a5c7b60124ff2948a08b704d725a8a6ef79f1f25407d0d9e812",
+      "motionMeasurements": "B/motion-measurements.json",
+      "motionMeasurementsSha256": "96bba37dc7a002112c7cf601c7aaac4acf166dbb8afc42005e6ce802b70dfcd0",
+      "lastSecondFrames": [
+        70,
+        93
+      ],
+      "lastSecondMaxLumaDifferenceToLastFrame": 26.627,
+      "hornTopStartReferenceY": 114.0,
+      "hornTopEndReferenceY": 143.0,
+      "hornTopFinalVideoFrameY": 127.0
+    }
+  },
+  "reviews": [
+    {
+      "reviewer": "Independent visual review 1",
+      "assignmentAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "fullClipDecision": "reject-both",
+      "X": "The free arm reaches from f16–36. At f48–70 the near hand projects against the upper smoke; the torso bows below End.",
+      "Y": "The initial bend is more restrained and the free hand stays closer. At f48–70 it also goes too low and the near hand partly disappears against the upper smoke.",
+      "sharedFailure": "Both are below End at f70 and f82, rise between the samples, and are above End by f93. Both retain recognizable horns, base and smoke contact by eye. Overlay alone does not establish 3D intersection.",
+      "preferredCue": "None over the control poses. Y f16–24 is the quietest entry, but the controls already provide the motion direction."
+    },
+    {
+      "reviewer": "Independent visual review 2",
+      "assignmentAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "fullClipDecision": "reject-both",
+      "X": "f16–24 gives a compact lowering, already deeper than End by f36, with the broadest bow at f48–70.",
+      "Y": "Reaches farther with the hand on screen right, drops both hands and bows too deeply from f36–70.",
+      "sharedFailure": "Both rise again by f82 and finish near Start by f93. Pedestal rim and lower smoke contact look stationary, with visible upper smoke changes in the deep fold.",
+      "preferredCue": "X f16–24 is a possible directional cue only. Pose and hold should be authored directly from End."
+    }
+  ],
+  "disposition": {
+    "fullClipDecision": "reject-both",
+    "fullClipWinner": null,
+    "boundedCue": {
+      "candidate": "B",
+      "frames": [
+        16,
+        24
+      ],
+      "seconds": [
+        0.6667,
+        1.0
+      ],
+      "use": "Optional visual cue for the initial movement direction. No motion to transfer."
+    },
+    "next": "Use the existing H2 trial and exact Start/End controls. Preserve the held H2 pose from f16 to f21. Keep R2 originals as comparison evidence.",
+    "basis": "Both independent reviews rejected near-terminal overshoot and rebound. Both pointed to B f16–24 as the quieter entry, with one reviewer finding no incremental value over the exact controls. Neither generated sequence has a stationary final second."
+  }
+}

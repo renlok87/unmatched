@@ -1,0 +1,160 @@
+{
+  "status": "pass",
+  "scope": "Technical lunge on the exact corrected H2 skeleton in a separate Unreal project",
+  "productionEligibility": false,
+  "sourceReference": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/A/ref.mp4",
+    "sha256": "a9348339cd319b073892e404509d928c57636db9cfbc2ed31f9231a37d7fb44e",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          24,
+          36
+        ],
+        "scope": "Use only the forward/down muzzle and upper-chest onset. Compress to one accent at game f7. Lock the jaw shut, keep the ears and antlers rigid, pin all four paws, and author the exact return."
+      }
+    ]
+  },
+  "sourceReviewSHA256": "25f6e228cdcd9cc151f9a07094926da4f08f26bb2594c12b20d630f76b031dca",
+  "fullReferenceDecision": "retake",
+  "settings": {
+    "fps": 24,
+    "intervals": 14,
+    "keys": 15,
+    "loop": false,
+    "accentFrame": 7,
+    "neutralEndpointFrames": [
+      0,
+      14
+    ],
+    "displayScale": 1.6
+  },
+  "geometry": {
+    "samples": 57,
+    "intervalsBetweenSamples": 0.25,
+    "neutralDeckClearanceUU": 0.024859632655806152,
+    "measuredStaticPedestalRadiusUU": 33.60000045884473,
+    "certifiedDesignPedestalRadiusUU": 33.6,
+    "staticPedestalMeasuredExcessOverDesignUU": 4.588447310993615e-07,
+    "maxBodyRadiusUU": 26.82355407708133,
+    "bodyRadiusLimitUU": 33.6,
+    "maxSoleDriftUU": {
+      "fore_paw.L": 0.0002877333276716588,
+      "fore_paw.R": 0.00029756896406013793,
+      "hind_paw.L": 0.0,
+      "hind_paw.R": 0.0
+    },
+    "soleVertexCounts": {
+      "fore_paw.L": 112,
+      "fore_paw.R": 107,
+      "hind_paw.L": 154,
+      "hind_paw.R": 152
+    },
+    "worstDeckClearanceUU": 0.024607099761698947,
+    "maxFixedBoneDriftUU": 0.0002876787167348084,
+    "maxRigidHeadDeviationUU": 2.5636882748045024e-05,
+    "maxCrownDeviationUU": 2.5636882748045024e-05,
+    "crownVertexCount": 2826,
+    "crownMinimumHeadWeight": 1.0,
+    "rigidHeadVertexCount": 6316,
+    "muzzleProxyVertexCount": 315,
+    "maxNeutralHoldVertexDriftUU": 0.0,
+    "endpointVertexDriftUU": [
+      0.0,
+      0.0
+    ],
+    "accent": {
+      "frame": 7.0,
+      "bodyRadiusUU": 26.82355407708133,
+      "deckClearanceUU": 0.024675001343946512,
+      "maxVertexDriftUU": 1.1924367185888185,
+      "soleDriftUU": {
+        "fore_paw.L": 0.00020294767643728103,
+        "fore_paw.R": 0.00021337217880923977,
+        "hind_paw.L": 0.0,
+        "hind_paw.R": 0.0
+      },
+      "fixedBoneDriftUU": 0.00020556280138559876,
+      "rigidHeadDeviationUU": 2.049613810459262e-05,
+      "crownDeviationUU": 2.049613810459262e-05,
+      "chestOffsetUU": [
+        0.22000133991241455,
+        -4.276472509445739e-08,
+        -0.3900027275085449
+      ],
+      "muzzleMedianOffsetUU": [
+        0.42792817137068795,
+        -6.18646733840933e-08,
+        -0.645681562517936
+      ]
+    }
+  },
+  "baselineRebase": {
+    "sourceRelativeToOwnFrame0": true,
+    "exactNeutralTarget": "/Game/PipelineCandidates/TheJackalope/H2Anim/AM_TheJackalope_Idle",
+    "maxUnrebasedNeutralDelta": [
+      0.06044636875925356,
+      0.2752581493116657,
+      1.3113020287391919e-06
+    ],
+    "method": "Transport the source world rotation and translation deltas, preserve scale, pin fixed bones, and convert each world pose to animation tracks against its parent."
+  },
+  "combinedAssemblyStrictRadiusPass": false,
+  "boardRuns": 0,
+  "files": {
+    "AM_TheJackalope_LungeAttack_FlowCueTrial.blend": {
+      "sha256": "9247bee237a9430a3b59c66cddaccfda24597e8fc4fd6aef6f9d30bfd72965ed",
+      "bytes": 1748090
+    },
+    "AM_TheJackalope_LungeAttack_FlowCueTrial.fbx": {
+      "sha256": "6386bbb4af4db440cabf1de5d099a80b5478d0a59ea10edf79eead9f32867ff1",
+      "bytes": 147372
+    },
+    "authoring.json": {
+      "sha256": "d9329bb0edf3fb04b16207e9edcea7cd55eac8559750ce2eb64feeb5b1300d89",
+      "bytes": 48340,
+      "scratchOriginalSHA256": "43aeef565a0447e2bef45c44a7a409b7ed261d190a59829c71afff35165723ca"
+    },
+    "blender-roundtrip.json": {
+      "sha256": "6dd4af1ccb6d55ed5ac6aebf30728c278d81acb90674ba830108a040474c3c01",
+      "bytes": 48781,
+      "scratchOriginalSHA256": "9a2ee4f9035126b5e661a0ec34c0fc1e3123d1ec9012babc16354d1d112b823f"
+    },
+    "unreal-import.json": {
+      "sha256": "fcfa7a738f7037d72ca7ac53bd70b428295c7a19f472dc3939d742ae0a6f8f6b",
+      "bytes": 1819,
+      "scratchOriginalSHA256": "2eea042cef9d0a80a5676304196b2049601860c2e80f91701c1f887a363bd78b"
+    },
+    "unreal-readback.json": {
+      "sha256": "eb92e0ada31fadb4ee0ad366727cd5b4df4299e465875937f1422e62796f0233",
+      "bytes": 1913,
+      "scratchOriginalSHA256": "d823069748a5e697d3b07e616b2676a479f0419410e27f2711970902104f1273"
+    },
+    "unreal-skinned-readback.json": {
+      "sha256": "eadac2bac249092da0906fe3b4b0d918eb0542bf0cb00dee97db318d5426d429",
+      "bytes": 45625,
+      "scratchOriginalSHA256": "5ce960db383e16d30dc939cb0d28aefcae269cffdad0bc6898d2f319c7cf9d51"
+    },
+    "preview-package/AM_TheJackalope_LungeAttack_FlowCueTrial.uasset": {
+      "sha256": "39ac894a1b3cd7c87e1a1e41d0f183bfe79a96d5c029064476944d9b227a830c",
+      "bytes": 42633
+    },
+    "scripts/author_jackalope_lunge.py": {
+      "sha256": "294d8c45c66f2c5ad00b679dfe684874abe329f4fe6f35d08be3f1ba169b677a",
+      "bytes": 19757,
+      "scratchOriginalSHA256": "1e8a3c9d254f790369b15ccfe7a5fe12a32e1b0c7d91da072287127973cec31e"
+    },
+    "scripts/audit_jackalope_lunge_ue_skin.py": {
+      "sha256": "448af5e90c83c108c375749ca4fc4fe32e4e25f3a057a2fb8c8278c079750e7d",
+      "bytes": 6261,
+      "scratchOriginalSHA256": "704903724fd1067a602e53e751fc4645e71876cc1b2d4eb13861556f55a8e2e4"
+    },
+    "scripts/jackalope_lunge_ue.py": {
+      "sha256": "ec95eb1c69cd1853c62239bf52833da6fc8da64f030438095282cfa941d495f6",
+      "bytes": 13210,
+      "scratchOriginalSHA256": "4c0d1015dd3ec8240efba953adadeb74ae2ad8c15874d0bd401ba5e8b39dece9"
+    }
+  }
+}
