@@ -16,6 +16,7 @@ import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { Card, DeckState, HandZone } from '../models/card.model';
 import { stateRandomInt, stateShuffle } from '../engine/rng';
 import { addToCauldron, playerUsesCauldron } from '../engine/sisters';
+import { offerTrickRecovery } from '../engine/loki';
 
 /**
  * Результат операции с колодой
@@ -156,8 +157,12 @@ export class DeckManagementService {
         [userId]: newDiscard,
       },
     };
-    if (!committedCombatCard && playerUsesCauldron(state, userId)) {
-      discarded = addToCauldron({ ...discarded, discardPiles: state.discardPiles }, userId, card);
+    if (!committedCombatCard) {
+      const returned = offerTrickRecovery(discarded, userId, card);
+      if (returned) discarded = returned;
+      else if (playerUsesCauldron(state, userId)) {
+        discarded = addToCauldron({ ...discarded, discardPiles: state.discardPiles }, userId, card);
+      }
     }
     return causedBy && causedBy !== userId && /^And the Beautiful Bess!$/i.test(card.nameEn ?? card.name)
       ? this.drawCards(discarded, userId, 1) : discarded;

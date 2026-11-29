@@ -13,6 +13,9 @@
 
 import { specialRosterEffects } from '../../game-engine/effects/special-roster-effects';
 import { startTitaniaTurn } from '../../game-engine/engine/titania';
+import { startExpansionTurn } from '../../game-engine/engine/expansion-abilities';
+import { startingExpansionCounters } from '../../game-engine/engine/expansion-counters';
+import { isTrick } from '../../game-engine/engine/loki';
 import { BadRequestException, Injectable, Logger, Optional } from '@nestjs/common';
 import { HeroAbilityRegistry } from '../../game-engine/abilities/hero-ability-registry';
 import { PrismaService } from '../../database/prisma.service';
@@ -178,7 +181,7 @@ export class GameInitializationService {
         : null;
 
       const companions: Fighter[] = [...sidekicks, ...otherSisters].map((sk, i) => {
-        const startsInReserve = heroSlug === WUKONG_SLUG;
+        const startsInReserve = heroSlug === WUKONG_SLUG || heroSlug === 'pandora';
         // GD-016: легальная серверная расстановка — сайдкик на отдельной
         // свободной клетке, разделяющей хотя бы одну зону с героем
         const position = startsInReserve ? { x: -1, y: -1 } : reservedStarts
@@ -218,7 +221,8 @@ export class GameInitializationService {
         health: hero.health,
         maxHealth: hero.health,
         position: basePos,
-        effects: heroSlug === 'beowulf' ? [{ type: 'rage', value: 1, duration: 'permanent', source: 'beowulf' }] : [],
+        effects: heroSlug === 'beowulf' ? [{ type: 'rage', value: 1, duration: 'permanent', source: 'beowulf' }]
+          : startingExpansionCounters(heroSlug),
         hasSidekick: sidekicks.length > 0,
         sidekickIds: companions.filter(fighter => fighter.type === FighterType.MINION).map(fighter => fighter.id),
         // Мусор в БД (0/null/NaN/строка) → дефолт 2
@@ -245,7 +249,7 @@ export class GameInitializationService {
           cardType: card.cardType as CardType,
           attackValue: card.attackValue ?? undefined,
           defenseValue: card.defenseValue ?? undefined,
-          boostValue: card.boostValue ?? undefined,
+          boostValue: isTrick(card) ? undefined : card.boostValue ?? undefined,
           // Структурная валидация Json (мусор → UNSUPPORTED-эффект, не падаем).
           // S05 (GD-019): SCHEME-карты с пустым effects, но печатным текстом
           // (Card.text = textEn: A Momentary Glance, Winged Frenzy, …) —
@@ -305,7 +309,7 @@ export class GameInitializationService {
         lastActionBy: 'system',
         version: 1,
         actionsRemaining: ACTIONS_PER_TURN,
-        ...(fighters.some(fighter => fighter.heroSlug === 'bloody-mary') && {
+        ...(fighters.some(fighter => fighter.heroSlug === 'bloody-mary' || fighter.heroSlug === 'golden-bat') && {
           turnStartPositions: Object.fromEntries(fighters.map(fighter => [fighter.id, fighter.position])),
         }),
         // GD-016: явный первый игрок матча — seatOrder 0, виден клиентам
@@ -322,7 +326,7 @@ export class GameInitializationService {
     if (fogSetup.length) state = { ...state, metadata: { ...state.metadata, pendingEffects: fogSetup } };
     state = openWukongTurnChoice(openJekyllTurnChoice(state));
     state = openGenieTurnChoice(state);
-    state = startTitaniaTurn(openHamletTurnChoice(state));
+    state = startExpansionTurn(startTitaniaTurn(openHamletTurnChoice(state)));
     if (fighters.some(fighter => fighter.ownerId === state.currentTurnPlayerId && fighter.heroSlug === 'dracula') && this.abilityRegistry) {
       state = await this.abilityRegistry.triggerOnTurnStartExtended('dracula', state, state.currentTurnPlayerId);
     }

@@ -183,6 +183,12 @@ void UUmScreenRoom::SelBuild() {
   InfoSide = Text(TEXT("InfoSide"), TEXT("type.body"), TEXT("text.secondary"));
   InfoAbility = Text(TEXT("InfoAbility"), TEXT("type.body"), TEXT("text.secondary"));
   InfoAbility->SetAutoWrapText(true);
+  UScrollBox* AbilityScroll = Tree.ConstructWidget<UScrollBox>(UScrollBox::StaticClass(), FName(TEXT("InfoAbilityScroll")));
+  AbilityScroll->SetAllowOverscroll(false);
+  AbilityScroll->SetClipping(EWidgetClipping::ClipToBounds);
+  InfoAbility->RemoveFromParent();
+  AbilityScroll->AddChild(InfoAbility);
+  Sel->AddChild(AbilityScroll);
   TileRow = Tree.ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), FName(TEXT("TileRow")));
   TileRow->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
   Sel->AddChild(TileRow);
@@ -462,12 +468,14 @@ void UUmScreenRoom::SelRefresh() {
       InfoSide->SetText(H->SidekickName.IsEmpty()
                             ? FText::GetEmpty()
                             : FText::FromString(TEXT("+ ") + SidekickLine(H->SidekickName, H->SidekickCount, H->SidekickHp, H->SidekickAttack, true)));
-      // the whole ability, wrapped at the card width by the layout (review recommended 5: no «…»)
-      InfoAbility->SetText(FText::FromString(H->Ability));
     } else {
       InfoStats->SetText(FText::GetEmpty());
       InfoSide->SetText(FText::GetEmpty());
-      InfoAbility->SetText(FText::GetEmpty());
+    }
+    const FText Ability = H && H->bDetails ? FText::FromString(H->Ability) : FText::GetEmpty();
+    if (!InfoAbility->GetText().EqualTo(Ability)) {
+      InfoAbility->SetText(Ability);
+      if (UScrollBox* AbilityScroll = Cast<UScrollBox>(InfoAbility->GetParent())) AbilityScroll->ScrollToStart();
     }
   }
   // ---- tiles
@@ -612,10 +620,11 @@ void UUmScreenRoom::SelLayout() {
   const bool bBothLocked = !Model.OwnHeroId.IsEmpty() && !Model.Slots[1 - FMath::Clamp(Model.OwnSeat, 0, 1)].HeroName.IsEmpty();
   Vis(VsMedal, !bBoard && bBothLocked);
   Vis(InfoCard, !bBoard);
-  for (UWidget* Wd : {static_cast<UWidget*>(InfoName), static_cast<UWidget*>(InfoStats), static_cast<UWidget*>(InfoSide),
-                      static_cast<UWidget*>(InfoAbility)}) {
+  for (UWidget* Wd : {static_cast<UWidget*>(InfoName), static_cast<UWidget*>(InfoStats), static_cast<UWidget*>(InfoSide)}) {
     Vis(Wd, !bBoard);
   }
+  UPanelWidget* AbilityScroll = InfoAbility ? InfoAbility->GetParent() : nullptr;
+  Vis(AbilityScroll, !bBoard, true);
   Vis(TileRow, !bBoard, true);
   Vis(PreviewFrame, bBoard);
   Vis(Preview, bBoard);
@@ -634,8 +643,9 @@ void UUmScreenRoom::SelLayout() {
     P(InfoName, CardX + 24.0f, CardY + 16.0f * K, CardW - 48.0f, 40.0f);
     P(InfoStats, CardX + 24.0f, CardY + 64.0f * K, CardW - 48.0f, 24.0f);
     P(InfoSide, CardX + 24.0f, CardY + 94.0f * K, CardW - 48.0f, 24.0f);
-    P(InfoAbility, CardX + 24.0f, CardY + 130.0f * K, CardW - 48.0f, CardH - 130.0f * K - 60.0f);
-    if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 48.0f);
+    P(AbilityScroll, CardX + 24.0f, CardY + 130.0f * K, CardW - 48.0f,
+      FMath::Max(24.0f, CardH - 130.0f * K - 60.0f));
+    if (InfoAbility) InfoAbility->SetWrapTextAt(CardW - 64.0f);
     // Keep hero tiles and Random above the room footer at every supported viewport height.
     const int32 N = GetTileCount();
     const float G = SelGap * K;

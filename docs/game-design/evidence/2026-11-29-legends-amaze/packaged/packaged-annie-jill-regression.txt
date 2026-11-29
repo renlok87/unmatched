@@ -1,0 +1,116 @@
+ROOM packaged-annie-jill-regression GM8LTH
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Annie Christmas', True], ['Dr. Jill Trent', True]]}
+INITIAL [('f-0-hero', 'Annie Christmas', 14), ('f-0-sk0', 'Charlie', 8)]
+FIGURES 1 [('f-0-hero', 'Annie Christmas', 14, 0, 2), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+GM8LTH seq=1 turn=1 seat=0 begin maneuver
+GM8LTH seq=2 turn=1 seat=0 Annie Christmas moves to M21
+FIGURES 3 [('f-0-hero', 'Annie Christmas', 14, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+GM8LTH seq=3 turn=1 seat=0 begin maneuver
+GM8LTH seq=4 turn=1 seat=0 Annie Christmas moves to M26
+FIGURES 5 [('f-0-hero', 'Annie Christmas', 14, 4, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+GM8LTH seq=5 turn=2 seat=1 CHOOSE_ONE
+GM8LTH seq=6 turn=2 seat=1 Daisy: Ace Fighter vs Annie Christmas
+DEFENSE WINDOW 7 Ace Fighter 5 Annie Christmas
+GM8LTH seq=7 turn=2 seat=0 Annie Christmas defends with Keep Your Hands to Yourself
+FIGURES 9 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+CHOICE 9 seat=0 kind=MOVE id=cmq7d7alf003gwi74y0yeqats:AFTER_COMBAT:0-p0 optional=True options=[]
+GM8LTH seq=9 turn=2 seat=0 MOVE
+FIGURES 10 [('f-0-hero', 'Annie Christmas', 12, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+CHOICE 10 seat=0 kind=MOVE id=cmq7d7alf003gwi74y0yeqats:AFTER_COMBAT:1-p0 optional=True options=[]
+GM8LTH seq=10 turn=2 seat=0 MOVE
+FIGURES 11 [('f-0-hero', 'Annie Christmas', 12, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 6, 3)]
+COMBAT 11 5 3 2 False [('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself'), ('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself'), ('DRAW_CARD', 1, 'APPLIED', 'Ace Fighter')] [('Annie Christmas', 12), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+GM8LTH seq=11 turn=2 seat=1 begin maneuver
+GM8LTH seq=12 turn=2 seat=1 Daisy moves to M26
+FIGURES 13 [('f-0-hero', 'Annie Christmas', 12, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 4, 4)]
+GM8LTH seq=13 turn=3 seat=0 Annie Christmas: Lagniappe vs Daisy
+DEFENSE WINDOW 14 Lagniappe 5 Daisy
+GM8LTH seq=14 turn=3 seat=1 Daisy defends with Indestructible Cloth
+NAMED_REVEAL 14 Annie Christmas Lagniappe
+CHOICE 16 seat=0 kind=CHOOSE_ONE id=cmq7d7al70030wi74t7399a1m:ON_REVEAL:0-p0 optional=True options=[{'index': 0, 'label': '1 урона, 1 карт'}, {'index': 1, 'label': '2 урона, 2 карт'}]
+OPTIONS_PICK 16 0 1 урона, 1 карт
+GM8LTH seq=16 turn=3 seat=0 CHOOSE_ONE
+FIGURES 17 [('f-0-hero', 'Annie Christmas', 11, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 4, 4)]
+COMBAT 17 5 5 0 False [('DAMAGE_GUARD', None, 'APPLIED', 'Indestructible Cloth'), ('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', 1, 'APPLIED', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe')] [('Annie Christmas', 11), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+GM8LTH seq=17 turn=3 seat=0 Charlie: Better Together vs Daisy
+GM8LTH seq=17 turn=3 seat=0 Charlie: Better Together vs Daisy
+DEFENSE WINDOW 18 Better Together 4 Daisy
+GM8LTH seq=18 turn=3 seat=1 Daisy defends with Gyroscopic Jetpack
+CHOICE 20 seat=1 kind=MOVE id=cmq7d7aub00fbwi74cv0i8p7p:AFTER_COMBAT:0-p0 optional=True options=[]
+GM8LTH seq=20 turn=3 seat=1 MOVE
+FIGURES 21 [('f-0-hero', 'Annie Christmas', 11, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+COMBAT 21 4 4 0 False [('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack'), ('HEAL', None, 'NO_TARGETS', 'Better Together')] [('Annie Christmas', 11), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+GM8LTH seq=21 turn=4 seat=1 CHOOSE_ONE
+GM8LTH seq=21 turn=4 seat=1 CHOOSE_ONE
+GM8LTH seq=22 turn=4 seat=1 begin maneuver
+GM8LTH seq=23 turn=4 seat=1 Daisy moves to M26
+FIGURES 24 [('f-0-hero', 'Annie Christmas', 11, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 4, 4)]
+GM8LTH seq=24 turn=4 seat=1 Daisy: Sisters in Arms vs Annie Christmas
+DEFENSE WINDOW 25 Sisters in Arms 3 Annie Christmas
+GM8LTH seq=25 turn=4 seat=0 Annie Christmas defends with Long Shot
+NAMED_REVEAL 25 Dr. Jill Trent Sisters in Arms
+COMBAT 27 3 3 0 False [] [('Annie Christmas', 11), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+GM8LTH seq=27 turn=5 seat=0 Annie Christmas: Striking Beauty vs Daisy
+DEFENSE WINDOW 28 Striking Beauty 1 Daisy
+GM8LTH seq=28 turn=5 seat=1 no defense
+FIGURES 29 [('f-0-hero', 'Annie Christmas', 11, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 4, 4)]
+COMBAT 29 1 0 1 False [('DAMAGE', 2, 'APPLIED', 'Striking Beauty')] [('Annie Christmas', 11), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 3)]
+GM8LTH seq=29 turn=5 seat=0 Annie Christmas: scheme Captain's Orders
+CHOICE 30 seat=0 kind=PLACE id=cmq7d7al6002ywi74el6ucms1:ON_PLAY:0-p0 optional=None options=[]
+GM8LTH seq=30 turn=5 seat=0 PLACE
+CHOICE 31 seat=0 kind=PLACE id=cmq7d7al6002ywi74el6ucms1:ON_PLAY:1-p0 optional=None options=[]
+GM8LTH seq=31 turn=5 seat=0 PLACE
+GM8LTH seq=32 turn=6 seat=1 CHOOSE_ONE
+GM8LTH seq=33 turn=6 seat=1 Daisy: Gyroscopic Jetpack vs Annie Christmas
+DEFENSE WINDOW 34 Gyroscopic Jetpack 4 Annie Christmas
+GM8LTH seq=34 turn=6 seat=0 Annie Christmas defends with Mississippi Queen
+FIGURES 36 [('f-0-hero', 'Annie Christmas', 9, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 4, 4)]
+GM8LTH seq=36 turn=6 seat=1 MOVE
+FIGURES 37 [('f-0-hero', 'Annie Christmas', 9, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 5, 3)]
+COMBAT 37 4 2 2 False [('DAMAGE_GUARD', None, 'APPLIED', 'Mississippi Queen'), ('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack')] [('Annie Christmas', 9), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 3)]
+GM8LTH seq=37 turn=6 seat=1 begin maneuver
+GM8LTH seq=38 turn=6 seat=1 Daisy moves to M26
+GM8LTH seq=39 turn=7 seat=0 begin maneuver
+GM8LTH seq=40 turn=7 seat=0 draw without moving
+GM8LTH seq=41 turn=7 seat=0 Annie Christmas: scheme A Few More Pearls
+GM8LTH seq=42 turn=8 seat=1 CHOOSE_ONE
+GM8LTH seq=42 turn=8 seat=1 CHOOSE_ONE
+GM8LTH seq=43 turn=8 seat=1 begin maneuver
+GM8LTH seq=44 turn=8 seat=1 Daisy moves to M26
+FIGURES 45 [('f-0-hero', 'Annie Christmas', 9, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 4, 4)]
+GM8LTH seq=45 turn=8 seat=1 Daisy: Energizing Spray vs Annie Christmas
+DEFENSE WINDOW 46 Energizing Spray 5 Annie Christmas
+GM8LTH seq=46 turn=8 seat=0 Annie Christmas defends with Mississippi Queen
+FIGURES 48 [('f-0-hero', 'Annie Christmas', 6, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 4, 4)]
+COMBAT 48 5 2 3 False [('DAMAGE_GUARD', None, 'APPLIED', 'Mississippi Queen'), ('GAIN_ACTION', 1, 'APPLIED', 'Energizing Spray')] [('Annie Christmas', 6), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 3)]
+GM8LTH seq=48 turn=8 seat=1 Daisy: Laser Pen vs Annie Christmas
+GM8LTH seq=48 turn=8 seat=1 Daisy: Laser Pen vs Annie Christmas
+DEFENSE WINDOW 49 Laser Pen 2 Annie Christmas
+GM8LTH seq=49 turn=8 seat=0 no defense
+FIGURES 50 [('f-0-hero', 'Annie Christmas', 3, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 3, 4, 4)]
+COMBAT 50 2 0 2 False [('DAMAGE', 1, 'APPLIED', 'Laser Pen')] [('Annie Christmas', 3), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 3)]
+GM8LTH seq=50 turn=9 seat=0 begin maneuver
+GM8LTH seq=51 turn=9 seat=0 draw without moving
+GM8LTH seq=52 turn=9 seat=0 Annie Christmas: Keep Your Hands to Yourself vs Daisy
+DEFENSE WINDOW 53 Keep Your Hands to Yourself 3 Daisy
+GM8LTH seq=53 turn=9 seat=1 Daisy defends with Caught Red-Handed
+FIGURES 55 [('f-0-hero', 'Annie Christmas', 3, 2, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 1, 4, 4)]
+GM8LTH seq=55 turn=9 seat=0 MOVE
+FIGURES 56 [('f-0-hero', 'Annie Christmas', 3, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 1, 4, 4)]
+GM8LTH seq=56 turn=9 seat=0 MOVE
+FIGURES 57 [('f-0-hero', 'Annie Christmas', 3, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 1, 5, 3)]
+COMBAT 57 3 1 2 False [('OPPONENT_DISCARD', 0, 'APPLIED', 'Caught Red-Handed'), ('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself'), ('MOVE', None, 'CHOICE', 'Keep Your Hands to Yourself')] [('Annie Christmas', 3), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 1)]
+GM8LTH seq=57 turn=10 seat=1 CHOOSE_ONE
+GM8LTH seq=57 turn=10 seat=1 CHOOSE_ONE
+GM8LTH seq=58 turn=10 seat=1 begin maneuver
+GM8LTH seq=59 turn=10 seat=1 Daisy moves to M25
+FIGURES 60 [('f-0-hero', 'Annie Christmas', 3, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 1, 2, 4)]
+GM8LTH seq=60 turn=10 seat=1 Daisy: Stasis Diffuser vs Annie Christmas
+DEFENSE WINDOW 61 Stasis Diffuser 3 Annie Christmas
+GM8LTH seq=61 turn=10 seat=0 no defense
+FINAL code=GM8LTH status=FINISHED game=cmx187hu00009nw0stpl3voyg turn=10 seq=62 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Annie Christmas 0
+FINAL FIGHTER Charlie 8
+FINAL FIGHTER Dr. Jill Trent 13
+FINAL FIGHTER Daisy 1

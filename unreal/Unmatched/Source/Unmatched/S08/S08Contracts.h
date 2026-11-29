@@ -159,6 +159,7 @@ struct UNMATCHED_API FS08PendingEffect {
   }
   bool bOptional = false; // true ONLY when the server sends optional:true ("You may …")
   bool bDiscardForValue = false;
+  bool bFlexibleCardCount = false;
   bool bHasAllowedCells = false;
   TArray<FIntPoint> AllowedCells;
   TArray<FString> SelectableCardIds;

@@ -8,6 +8,7 @@ import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { ABILITY_CONFIGS } from '../abilities/ability-config';
 import { GenericHeroAbilityHandler } from '../abilities/generic-hero-ability.handler';
 import { CardEffectExecutorService } from '../effects/card-effect-executor.service';
+import { specialRosterEffects } from '../effects/special-roster-effects';
 import { parseCardEffectTexts, type CardEffectTexts } from '../effects/effect-text-parser';
 import { AdjacencyService } from '../engine/adjacency.service';
 import { CombatResolverService } from '../engine/combat-resolver.service';
@@ -22,6 +23,8 @@ import { applyTerminalState } from '../engine/terminal-state';
 import { addToCauldron, offerSistersSpell } from '../engine/sisters';
 import { addToShakespeareLine, flushShakespeareLine, shakespeareLine, setShakespeareLine } from '../engine/shakespeare';
 import { discardGlamour, startTitaniaTurn } from '../engine/titania';
+import { endExpansionTurn, startExpansionTurn } from '../engine/expansion-abilities';
+import { expansionCounter } from '../engine/expansion-counters';
 import { openWukongTurnChoice } from '../engine/wukong';
 import { canonicalPath, computeReach } from '../movement/canonical-path';
 import { ValueModifierService } from '../engine/value-modifier.service';
@@ -141,6 +144,138 @@ const ctx = (state: GameState, userId: string) => ({
   currentState: state,
   userId,
   now: new Date('2026-11-28T00:00:00.000Z'),
+});
+
+describe('Legends and Tales turn choices', () => {
+  it('persists Blackbeard’s choice, spends a doubloon once and spends one for combat damage only', async () => {
+    const offered = startExpansionTurn(game('blackbeard', 'chupacabra', []));
+    const saved = deserializeGameState(serializeGameState(offered));
+    const pendingId = saved.metadata.pendingEffects?.[0].id!;
+    const answer = { gameId: saved.gameId, effectId: pendingId, optionIndex: 1 };
+    const wrongOwner = await executor.executeResolvePendingEffect(answer, ctx(saved, 'b'));
+    expect(wrongOwner.success).toBe(false);
+    const paid = await executor.executeResolvePendingEffect(answer, ctx(saved, 'a'));
+    expect(paid.success).toBe(true);
+    const state = paid.gameState!;
+    expect(state.metadata.actionsRemaining).toBe(2);
+    expect(expansionCounter(state.fighters[0], 'doubloons')).toBe(1);
+    const duplicate = await executor.executeResolvePendingEffect(answer, ctx(state, 'a'));
+    expect(duplicate.success).toBe(false);
+    const scratched = damageFighter(state.fighters[0], 1);
+    expect(expansionCounter(scratched, 'doubloons')).toBe(1);
+    expect(expansionCounter(damageFighter(scratched, 3, true), 'doubloons')).toBe(0);
+  });
+
+  it('Tesla starts at one coil, charges at turn end and can only move the damaged opponent', () => {
+    const state = game('nikola-tesla', 'golden-bat', []);
+    expect(startExpansionTurn(state)).toBe(state);
+    const charged = endExpansionTurn(state);
+    expect(expansionCounter(charged.fighters[0], 'teslaCoils')).toBe(2);
+    const overflow = startExpansionTurn(charged);
+    expect(overflow.fighters[1].health).toBe(11);
+    expect(overflow.metadata.pendingEffects).toEqual([expect.objectContaining({
+      type: 'MOVE', playerId: 'a', targetsOpponent: true, fighterIds: ['b-hero'], value: 1,
+    })]);
+  });
+
+  it('restores Pandora’s open box and keeps the preview and future draws private', async () => {
+    const base = game('pandora', 'loki', []);
+    const offered = startExpansionTurn({ ...base, metadata: { ...base.metadata,
+      pandoraBoxes: { a: { revealed: [], remaining: ['hope', 'misfortune', 'toil', 'greed'] } },
+    } });
+    const opening = offered.metadata.pendingEffects![0];
+    const answer = { gameId: offered.gameId, effectId: opening.id, optionIndex: 0 };
+    expect((await executor.executeResolvePendingEffect(answer, ctx(offered, 'b'))).success).toBe(false);
+    const opened = (await executor.executeResolvePendingEffect(answer, ctx(offered, 'a'))).gameState!;
+    const restored = deserializeGameState(serializeGameState(opened));
+    const next = restored.metadata.pendingEffects![0];
+    expect(next.pandoraChoice).toBe('REVEAL_OR_STOP');
+    expect(stateService.filterPrivateData(restored, 'a').metadata.pendingEffects![0].options![1].label).toContain('Несчастье');
+    const opponent = stateService.filterPrivateData(restored, 'b').metadata;
+    expect(opponent.pendingEffects![0].options).toBeUndefined();
+    expect(opponent.pandoraBoxes).toBeUndefined();
+    expect((await executor.executeResolvePendingEffect(answer, ctx(restored, 'a'))).success).toBe(false);
+  });
+
+  it('routes a played Trick to the other hand and rejects it as a maneuver boost', async () => {
+    const trick = card('trick', "Trick: Svadilfari's Lure", { cardType: CardType.SCHEME, bannerName: 'Any' });
+    const base = game('loki', 'pandora', [trick]);
+    const start = { ...base, decks: { ...base.decks, a: { cards: [trick], drawPile: [] } } };
+    const played = (await executor.executePlayScheme({ gameId: 'roster', cardId: trick.id }, ctx(start, 'a'))).gameState!;
+    expect(played.handZones.b.cards.map(item => item.id)).toEqual([trick.id]);
+    expect(played.discardPiles.a).toHaveLength(0);
+    const ready: GameState = { ...played, currentTurnPlayerId: 'b', phase: GamePhase.ACTION_MANEUVER,
+      metadata: { ...played.metadata, pendingEffects: [], actionsRemaining: 2 } };
+    const began = (await executor.executeBeginManeuver({ gameId: 'roster', expectedSequenceNumber: ready.sequenceNumber },
+      ctx(ready, 'b'))).gameState!;
+    const invalid = await executor.executeManeuver({ gameId: 'roster',
+      maneuverId: began.metadata.pendingManeuver!.id, boostCardId: trick.id }, ctx(began, 'b'));
+    expect(invalid.success).toBe(false);
+  });
+
+  it('waits for Alpine Fortress to shuffle before drawing and rejects an unavailable card', async () => {
+    const fortress = card('fortress', 'Alpine Fortress', { cardType: CardType.SCHEME,
+      effects: specialRosterEffects('golden-bat', { id: 'fortress', name: 'Alpine Fortress' }, []) });
+    const stored = card('stored', 'Saved card', {});
+    const top = card('top', 'Top card', {});
+    const base = game('golden-bat', 'nikola-tesla', [fortress]);
+    const start = { ...base, discardPiles: { ...base.discardPiles, a: [stored] },
+      decks: { ...base.decks, a: { cards: [top], drawPile: [top] } } };
+    const played = (await executor.executePlayScheme({ gameId: 'roster', cardId: fortress.id }, ctx(start, 'a'))).gameState!;
+    expect(played.handZones.a.cards).toHaveLength(0);
+    const restored = deserializeGameState(serializeGameState(played));
+    const effectId = restored.metadata.pendingEffects![0].id;
+    const argument = { gameId: restored.gameId, effectId, cardIds: [stored.id] };
+    expect((await executor.executeResolvePendingEffect({ ...argument, cardIds: [top.id] }, ctx(restored, 'a'))).success).toBe(false);
+    const drawn = (await executor.executeResolvePendingEffect(argument, ctx(restored, 'a'))).gameState!;
+    expect(drawn.handZones.a.cards.map(item => item.id).sort()).toEqual([stored.id, top.id]);
+    expect((await executor.executeResolvePendingEffect(argument, ctx(drawn, 'a'))).success).toBe(false);
+  });
+
+  it('resumes Caught Red-Handed when only one card remains, including older saved choices', async () => {
+    const caught = card('caught', 'Caught Red-Handed', {
+      effects: specialRosterEffects('dr-jill-trent', { id: 'caught', name: 'Caught Red-Handed' }, []),
+    });
+    const defense = card('defense', 'Defense', { cardType: CardType.DEFENSE, defenseValue: 1 });
+    const left = card('left', 'Last card', {});
+    const start = game('dr-jill-trent', 'annie-christmas', [caught], [defense, left]);
+    const paused = await resolve(await defend(await attack(start, caught.id), defense.id));
+    const pending = paused.metadata.pendingEffects![0];
+    expect(pending).toMatchObject({ type: 'DISCARD_CARDS', playerId: 'b', value: 1 });
+    const restored = deserializeGameState(serializeGameState({
+      ...paused, metadata: { ...paused.metadata, pendingEffects: [{ ...pending, value: 2 }] },
+    }));
+    expect(stateService.filterPrivateData(restored, 'b').metadata.pendingEffects![0].value).toBe(1);
+    const request = { gameId: restored.gameId, effectId: pending.id, cardIds: [left.id] };
+    expect((await executor.executeResolvePendingEffect(request, ctx(restored, 'a'))).success).toBe(false);
+    const accepted = await executor.executeResolvePendingEffect(request, ctx(restored, 'b'));
+    expect(accepted.success).toBe(true);
+    expect(accepted.gameState!.handZones.b.cards).toHaveLength(0);
+    expect(accepted.gameState!.metadata.pendingEffects ?? []).toHaveLength(0);
+  });
+
+  it('lets Annie move both combatants independently with Keep Your Hands to Yourself', async () => {
+    const name = 'Keep Your Hands to Yourself';
+    const defense = card('defense', name, { cardType: CardType.VERSATILE, defenseValue: 2,
+      effects: specialRosterEffects('annie-christmas', { id: 'defense', name }, []) });
+    const strike = card('strike', 'Strike', {});
+    const third = { ...game('dr-jill-trent', 'annie-christmas', []).fighters[1], id: 'charlie',
+      type: FighterType.MINION, position: { x: 2, y: 0 } };
+    const base = game('dr-jill-trent', 'annie-christmas', [strike], [defense]);
+    const cells = [0, 1].map(y => [0, 1, 2].map(x => ({ x, y, type: 'normal' as const })));
+    const start = { ...base, fighters: [...base.fighters, third],
+      boardState: { ...base.boardState, width: 3, height: 2, cells } };
+    const paused = await resolve(await defend(await attack(start, strike.id), defense.id));
+    const first = paused.metadata.pendingEffects![0];
+    expect(first).toMatchObject({ type: 'MOVE', playerId: 'b', fighterIds: ['b-hero'], value: 2, optional: true });
+    const next = await executor.executeDeclinePendingEffect({
+      gameId: paused.gameId, effectId: first.id,
+    }, ctx(paused, 'b'));
+    expect(next.success).toBe(true);
+    expect(next.gameState!.metadata.pendingEffects![0]).toMatchObject({
+      type: 'MOVE', playerId: 'b', fighterIds: ['a-hero'], value: 2, optional: true, targetsOpponent: true,
+    });
+  });
 });
 
 describe('Slings and Arrows public resources', () => {

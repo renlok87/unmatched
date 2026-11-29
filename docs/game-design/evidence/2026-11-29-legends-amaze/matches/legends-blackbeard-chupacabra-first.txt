@@ -1,0 +1,157 @@
+ROOM legends-blackbeard-chupacabra-first GMPWBX
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Blackbeard', True], ['Chupacabra', True]]}
+INITIAL [('f-0-hero', 'Blackbeard', 13), ('f-0-sk0', 'Seadog', 1), ('f-0-sk1', 'Seadog', 1)]
+FIGURES 1 [('f-0-hero', 'Blackbeard', 13, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 14, 5, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+GMPWBX seq=1 turn=1 seat=0 begin maneuver
+GMPWBX seq=2 turn=1 seat=0 Blackbeard moves to M27
+FIGURES 3 [('f-0-hero', 'Blackbeard', 13, 1, 5), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 14, 5, 5)]
+GMPWBX seq=3 turn=1 seat=0 Blackbeard: Avast Ye! vs Chupacabra
+DEFENSE WINDOW 4 Avast Ye! 5 Chupacabra
+GMPWBX seq=4 turn=1 seat=1 no defense
+FIGURES 5 [('f-0-hero', 'Blackbeard', 13, 1, 5), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 9, 5, 5)]
+COMBAT 5 5 0 5 False [('UNSUPPORTED', None, 'MANUAL', 'Avast Ye!'), ('UNSUPPORTED', None, 'MANUAL', 'Avast Ye!')] [('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 9)]
+GMPWBX seq=5 turn=2 seat=1 Chupacabra: scheme Unsettle
+GMPWBX seq=6 turn=2 seat=1 begin maneuver
+GMPWBX seq=7 turn=2 seat=1 Chupacabra moves to M28
+FIGURES 8 [('f-0-hero', 'Blackbeard', 13, 1, 5), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 9, 2, 5)]
+GMPWBX seq=8 turn=3 seat=0 Blackbeard: A brace of primed pistols vs Chupacabra
+DEFENSE WINDOW 9 A brace of primed pistols 2 Chupacabra
+GMPWBX seq=9 turn=3 seat=1 Chupacabra defends with Tooth and tail
+COMBAT 11 2 2 0 False [('UNSUPPORTED', None, 'MANUAL', 'Tooth and tail'), ('UNSUPPORTED', None, 'MANUAL', 'Tooth and tail'), ('UNSUPPORTED', None, 'MANUAL', 'A brace of primed pistols')] [('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 9)]
+GMPWBX seq=11 turn=3 seat=0 Blackbeard: Give no quarter vs Chupacabra
+GMPWBX seq=11 turn=3 seat=0 Blackbeard: Give no quarter vs Chupacabra
+DEFENSE WINDOW 12 Give no quarter 3 Chupacabra
+GMPWBX seq=12 turn=3 seat=1 Chupacabra defends with Feint
+FIGURES 14 [('f-0-hero', 'Blackbeard', 13, 1, 5), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 8, 2, 5)]
+COMBAT 14 3 2 1 True [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 8)]
+GMPWBX seq=14 turn=4 seat=1 Chupacabra: Feeding vs Blackbeard
+DEFENSE WINDOW 15 Feeding 4 Blackbeard
+GMPWBX seq=15 turn=4 seat=0 Blackbeard defends with Intimidating visage
+COMBAT 17 4 4 0 False [('HEAL', 2, 'APPLIED', 'Intimidating visage')] [('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 8)]
+CHOICE 17 seat=1 kind=CHOOSE_ONE id=ability-chupacabra-draw-p0 optional=True options=[{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+OPTIONS_PICK 17 0 Do not draw
+GMPWBX seq=17 turn=4 seat=1 CHOOSE_ONE
+GMPWBX seq=18 turn=4 seat=1 Chupacabra: Blood in the air vs Blackbeard
+DEFENSE WINDOW 19 Blood in the air 4 Blackbeard
+GMPWBX seq=19 turn=4 seat=0 Blackbeard defends with Show a leg!
+FIGURES 21 [('f-0-hero', 'Blackbeard', 11, 1, 5), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 8, 2, 5)]
+COMBAT 21 4 2 2 False [('UNSUPPORTED', None, 'MANUAL', 'Blood in the air'), ('UNSUPPORTED', None, 'MANUAL', 'Show a leg!')] [('Blackbeard', 11), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 8)]
+OPTIONS_PICK 21 0 Do not draw
+GMPWBX seq=21 turn=4 seat=1 CHOOSE_ONE
+GMPWBX seq=22 turn=5 seat=0 Blackbeard: scheme Plunder
+CHOICE 23 seat=0 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn-fullText-0-p0 optional=True options=[]
+GMPWBX seq=23 turn=5 seat=0 MOVE
+FIGURES 24 [('f-0-hero', 'Blackbeard', 11, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 1), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 8, 2, 5)]
+CHOICE 24 seat=0 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn-fullText-0-p1 optional=True options=[]
+GMPWBX seq=24 turn=5 seat=0 MOVE
+FIGURES 25 [('f-0-hero', 'Blackbeard', 11, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 8, 2, 5)]
+CHOICE 25 seat=0 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn-fullText-0-p2 optional=True options=[]
+GMPWBX seq=25 turn=5 seat=0 MOVE
+FIGURES 26 [('f-0-hero', 'Blackbeard', 11, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 8, 2, 5)]
+GMPWBX seq=26 turn=5 seat=0 begin maneuver
+GMPWBX seq=27 turn=5 seat=0 draw without moving
+GMPWBX seq=28 turn=6 seat=1 begin maneuver
+GMPWBX seq=29 turn=6 seat=1 Chupacabra moves to M20
+FIGURES 30 [('f-0-hero', 'Blackbeard', 11, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 8, 0, 3)]
+GMPWBX seq=30 turn=6 seat=1 Chupacabra: Ravenous lunge vs Blackbeard
+DEFENSE WINDOW 31 Ravenous lunge 3 Blackbeard
+GMPWBX seq=31 turn=6 seat=0 no defense
+FIGURES 32 [('f-0-hero', 'Blackbeard', 8, 0, 2), ('f-0-sk0', 'Seadog', 1, 0, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 9, 0, 3)]
+COMBAT 32 3 0 3 False [('HEAL', 1, 'APPLIED', 'Ravenous lunge'), ('UNSUPPORTED', None, 'MANUAL', 'Ravenous lunge')] [('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 9)]
+OPTIONS_PICK 32 0 Do not draw
+GMPWBX seq=32 turn=6 seat=1 CHOOSE_ONE
+GMPWBX seq=33 turn=7 seat=0 Blackbeard: scheme Plunder
+GMPWBX seq=34 turn=7 seat=0 MOVE
+FIGURES 35 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 0, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 9, 0, 3)]
+GMPWBX seq=35 turn=7 seat=0 MOVE
+FIGURES 36 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 9, 0, 3)]
+GMPWBX seq=36 turn=7 seat=0 MOVE
+FIGURES 37 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 2, 4), ('f-1-hero', 'Chupacabra', 9, 0, 3)]
+GMPWBX seq=37 turn=7 seat=0 begin maneuver
+GMPWBX seq=38 turn=7 seat=0 draw without moving
+GMPWBX seq=39 turn=8 seat=1 begin maneuver
+GMPWBX seq=40 turn=8 seat=1 Chupacabra moves to M13
+FIGURES 41 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 2, 4), ('f-1-hero', 'Chupacabra', 9, 0, 2)]
+GMPWBX seq=41 turn=8 seat=1 Chupacabra: Feint vs Blackbeard
+DEFENSE WINDOW 42 Feint 2 Blackbeard
+GMPWBX seq=42 turn=8 seat=0 Blackbeard defends with Fearsome and calculating
+COMBAT 44 2 3 0 False [('UNSUPPORTED', None, 'MANUAL', 'Fearsome and calculating'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 9)]
+OPTIONS_PICK 44 0 Do not draw
+GMPWBX seq=44 turn=8 seat=1 CHOOSE_ONE
+GMPWBX seq=45 turn=9 seat=0 begin maneuver
+GMPWBX seq=46 turn=9 seat=0 Seadog moves to M20
+FIGURES 47 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 9, 0, 2)]
+GMPWBX seq=47 turn=9 seat=0 Seadog: Parley vs Chupacabra
+DEFENSE WINDOW 48 Parley 3 Chupacabra
+GMPWBX seq=48 turn=9 seat=1 no defense
+FIGURES 49 [('f-0-hero', 'Blackbeard', 8, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 6, 0, 2)]
+COMBAT 49 3 0 3 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Parley')] [('Blackbeard', 8), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 6)]
+GMPWBX seq=49 turn=10 seat=1 begin maneuver
+GMPWBX seq=50 turn=10 seat=1 draw without moving
+GMPWBX seq=51 turn=10 seat=1 Chupacabra: Tooth and tail vs Blackbeard
+DEFENSE WINDOW 52 Tooth and tail 2 Blackbeard
+GMPWBX seq=52 turn=10 seat=0 no defense
+FIGURES 53 [('f-0-hero', 'Blackbeard', 6, 0, 1), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 6, 0, 2)]
+COMBAT 53 2 0 2 False [('UNSUPPORTED', None, 'MANUAL', 'Tooth and tail'), ('UNSUPPORTED', None, 'MANUAL', 'Tooth and tail')] [('Blackbeard', 6), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 6)]
+OPTIONS_PICK 53 0 Do not draw
+GMPWBX seq=53 turn=10 seat=1 CHOOSE_ONE
+GMPWBX seq=54 turn=11 seat=0 begin maneuver
+GMPWBX seq=55 turn=11 seat=0 draw without moving
+GMPWBX seq=56 turn=11 seat=0 Blackbeard: scheme Plunder
+GMPWBX seq=57 turn=11 seat=0 MOVE
+FIGURES 58 [('f-0-hero', 'Blackbeard', 6, 0, 0), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 6, 0, 2)]
+GMPWBX seq=58 turn=11 seat=0 MOVE
+FIGURES 59 [('f-0-hero', 'Blackbeard', 6, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 0, 3), ('f-1-hero', 'Chupacabra', 6, 0, 2)]
+GMPWBX seq=59 turn=11 seat=0 MOVE
+FIGURES 60 [('f-0-hero', 'Blackbeard', 6, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 6, 0, 2)]
+GMPWBX seq=60 turn=12 seat=1 begin maneuver
+GMPWBX seq=61 turn=12 seat=1 Chupacabra moves to M07
+FIGURES 62 [('f-0-hero', 'Blackbeard', 6, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 6, 0, 1)]
+GMPWBX seq=62 turn=12 seat=1 Chupacabra: Feeding vs Blackbeard
+DEFENSE WINDOW 63 Feeding 4 Blackbeard
+GMPWBX seq=63 turn=12 seat=0 no defense
+FIGURES 64 [('f-0-hero', 'Blackbeard', 2, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 6, 0, 1)]
+COMBAT 64 4 0 4 False [('GAIN_ACTION', 1, 'APPLIED', 'Feeding'), ('HEAL', None, 'NO_TARGETS', 'Feeding')] [('Blackbeard', 2), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 6)]
+OPTIONS_PICK 64 0 Do not draw
+GMPWBX seq=64 turn=12 seat=1 CHOOSE_ONE
+GMPWBX seq=65 turn=12 seat=1 begin maneuver
+GMPWBX seq=66 turn=12 seat=1 draw without moving
+GMPWBX seq=67 turn=13 seat=0 begin maneuver
+GMPWBX seq=68 turn=13 seat=0 draw without moving
+GMPWBX seq=69 turn=13 seat=0 Blackbeard: Fearsome and calculating vs Chupacabra
+DEFENSE WINDOW 70 Fearsome and calculating 3 Chupacabra
+GMPWBX seq=70 turn=13 seat=1 no defense
+FIGURES 71 [('f-0-hero', 'Blackbeard', 2, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 3, 0, 1)]
+COMBAT 71 3 0 3 False [('UNSUPPORTED', None, 'MANUAL', 'Fearsome and calculating')] [('Blackbeard', 2), ('Seadog', 1), ('Seadog', 1), ('Chupacabra', 3)]
+GMPWBX seq=71 turn=14 seat=1 begin maneuver
+GMPWBX seq=72 turn=14 seat=1 Chupacabra moves to M20
+FIGURES 73 [('f-0-hero', 'Blackbeard', 2, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 1, 1, 3), ('f-1-hero', 'Chupacabra', 3, 0, 3)]
+GMPWBX seq=73 turn=14 seat=1 Chupacabra: Ravenous lunge vs Seadog
+DEFENSE WINDOW 74 Ravenous lunge 3 Seadog
+GMPWBX seq=74 turn=14 seat=0 no defense
+FIGURES 75 [('f-0-hero', 'Blackbeard', 2, 0, 0), ('f-0-sk0', 'Seadog', 1, 2, 0), ('f-0-sk1', 'Seadog', 0, 1, 3), ('f-1-hero', 'Chupacabra', 4, 0, 3)]
+COMBAT 75 3 0 3 False [('HEAL', 1, 'APPLIED', 'Ravenous lunge'), ('UNSUPPORTED', None, 'MANUAL', 'Ravenous lunge')] [('Blackbeard', 2), ('Seadog', 1), ('Seadog', 0), ('Chupacabra', 4)]
+OPTIONS_PICK 75 0 Do not draw
+GMPWBX seq=75 turn=14 seat=1 CHOOSE_ONE
+GMPWBX seq=76 turn=15 seat=0 begin maneuver
+GMPWBX seq=77 turn=15 seat=0 Seadog moves to M02
+FIGURES 78 [('f-0-hero', 'Blackbeard', 2, 0, 0), ('f-0-sk0', 'Seadog', 1, 1, 0), ('f-0-sk1', 'Seadog', 0, 1, 3), ('f-1-hero', 'Chupacabra', 4, 0, 3)]
+GMPWBX seq=78 turn=15 seat=0 Blackbeard: Give no quarter vs Chupacabra
+DEFENSE WINDOW 79 Give no quarter 3 Chupacabra
+GMPWBX seq=79 turn=15 seat=1 Chupacabra defends with Natural toughness
+COMBAT 81 3 3 0 False [('GAIN_ACTION', 1, 'APPLIED', 'Give no quarter')] [('Blackbeard', 2), ('Seadog', 1), ('Seadog', 0), ('Chupacabra', 4)]
+GMPWBX seq=81 turn=15 seat=0 begin maneuver
+GMPWBX seq=82 turn=15 seat=0 draw without moving
+GMPWBX seq=83 turn=16 seat=1 begin maneuver
+GMPWBX seq=84 turn=16 seat=1 draw without moving
+GMPWBX seq=85 turn=16 seat=1 begin maneuver
+GMPWBX seq=86 turn=16 seat=1 draw without moving
+GMPWBX seq=87 turn=17 seat=0 Blackbeard: Avast Ye! vs Chupacabra
+DEFENSE WINDOW 88 Avast Ye! 5 Chupacabra
+GMPWBX seq=88 turn=17 seat=1 no defense
+FINAL code=GMPWBX status=FINISHED game=cmx156pxy0009nw0szqqrgc43 turn=17 seq=89 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Blackbeard 2
+FINAL FIGHTER Seadog 1
+FINAL FIGHTER Seadog 0
+FINAL FIGHTER Chupacabra 0

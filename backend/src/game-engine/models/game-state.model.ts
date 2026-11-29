@@ -156,6 +156,8 @@ export interface EffectContext {
   readonly opposingPrintedValue?: number;
   readonly opposingCardType?: Card['cardType'];
   readonly opposingBoostValue?: number;
+  readonly currentCardValue?: number;
+  readonly currentOpposingValue?: number;
 }
 
 /** A serializable, ordered combat stage paused for a player choice. */
@@ -390,6 +392,7 @@ export interface GameStateMetadata {
   readonly cauldrons?: Readonly<Record<string, readonly Card[]>>;
   readonly cauldronSpellOwner?: string;
   readonly glamours?: Readonly<Record<string, import('../engine/titania').GlamourState>>;
+  readonly pandoraBoxes?: Readonly<Record<string, import('../engine/pandora').PandoraBox>>;
   readonly fixedTurnCardValue?: { readonly playerId: string; readonly value: number };
   readonly lastHandShield?: { readonly playerId: string; readonly cardName: string; readonly sequenceNumber: number };
   /** Maneuver has drawn and spent its action; movement/boost still await the owner. */
@@ -475,6 +478,7 @@ export interface PendingEffect {
   readonly jekyllFighterId?: string;
   readonly wukongSummon?: { readonly heroId: string; readonly cloneId: string; readonly replacesHero?: boolean };
   readonly ignoreDefenseOnDecline?: boolean;
+  readonly declineOpposingValue?: { readonly playerId: string; readonly delta: number };
   readonly yennengaDamage?: import('../engine/yennenga').YennengaDamage;
   readonly damageArcherId?: string;
   readonly declineChoice?: PendingEffect;
@@ -527,6 +531,8 @@ export interface PendingEffect {
   readonly heal?: number;
   /** TARGET_FIGHTER: урон выбранной цели */
   readonly damage?: number;
+  readonly damageTargetsRemaining?: number;
+  readonly healAttackerOnDamageId?: string;
   /** TARGET_FIGHTER: добор владельца выбора ПОСЛЕ урона (Dracula: «If you do,
    *  draw a card»); отказ от выбора — без добора */
   readonly drawAfterDamage?: number;
@@ -539,6 +545,17 @@ export interface PendingEffect {
   };
   readonly recoverCardAfterDiscardId?: string;
   readonly hamletQuestion?: boolean;
+  readonly expansionTurnChoice?: import('../engine/expansion-abilities').ExpansionTurnChoice;
+  readonly lokiRecoveryCardId?: string;
+  readonly lokiInspect?: {
+    readonly ownerId: string;
+    readonly cards: readonly string[];
+    readonly mode: 'BOOST' | 'DISCARD';
+  };
+  readonly pandoraChoice?: import('../engine/pandora').PandoraChoice;
+  readonly nextSchemeEffects?: readonly CardEffect[];
+  readonly flexibleCardCount?: boolean;
+  readonly orderLastCardToBottom?: boolean;
   /** MOVE: путь может проходить через врагов (Winged Frenzy) */
   readonly canPassThroughEnemies?: boolean;
   readonly canPassThroughEnemySidekicks?: boolean;

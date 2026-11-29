@@ -681,7 +681,8 @@ FUmPendingModel Gather(const FUmPendingInput& In) {
       M.PickNeed = In.PickNeed > 0 ? In.PickNeed : (bOrder ? M.Cards.Num() : (H.bHasValue ? H.Value : 2));
       M.PickHave = Ui.PendingCardIds.Num();
       M.bConfirm = true;
-      M.ConfirmWhy = Busy(M.PickHave == M.PickNeed ? FS09Reason() : Count(M.PickNeed, M.PickHave));
+      const bool bValidCount = H.bFlexibleCardCount ? M.PickHave > 0 && M.PickHave <= M.PickNeed : M.PickHave == M.PickNeed;
+      M.ConfirmWhy = Busy(bValidCount ? FS09Reason() : Count(M.PickNeed, M.PickHave));
     } else if (T == TEXT("PLACE") && H.bRestoreFullHealth && In.ReviveLabels.Num() > 1 && Ui.PendingFighterId.IsEmpty()) {
       // Defeated fighters have no clickable figure on the board, and can share the same last cell.
       M.View = EUmPendingView::Modal;

@@ -714,6 +714,7 @@ void ParsePendingEffectEntry(const TSharedRef<FJsonObject>& Obj, FS08PendingEffe
   bool bFlag = false;
   if (Obj->TryGetBoolField(TEXT("optional"), bFlag)) Entry.bOptional = bFlag;
   if (Obj->TryGetBoolField(TEXT("discardForValue"), bFlag)) Entry.bDiscardForValue = bFlag;
+  if (Obj->TryGetBoolField(TEXT("flexibleCardCount"), bFlag)) Entry.bFlexibleCardCount = bFlag;
   Obj->TryGetStringField(TEXT("cardChoice"), Entry.CardChoice);
   int32 Number = 0;
   bool bPresent = false;

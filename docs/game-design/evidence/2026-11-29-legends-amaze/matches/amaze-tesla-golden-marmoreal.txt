@@ -1,0 +1,84 @@
+ROOM amaze-tesla-golden-marmoreal 9BZR7S
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Nikola Tesla', True], ['Golden Bat', True]]}
+INITIAL [('f-0-hero', 'Nikola Tesla', 14)]
+FIGURES 1 [('f-0-hero', 'Nikola Tesla', 14, 0, 2), ('f-1-hero', 'Golden Bat', 18, 5, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+9BZR7S seq=1 turn=1 seat=0 begin maneuver
+9BZR7S seq=2 turn=1 seat=0 Nikola Tesla moves to M27
+FIGURES 3 [('f-0-hero', 'Nikola Tesla', 14, 1, 5), ('f-1-hero', 'Golden Bat', 18, 5, 5)]
+9BZR7S seq=3 turn=1 seat=0 Nikola Tesla: The Alternating Current vs Golden Bat
+DEFENSE WINDOW 4 The Alternating Current 5 Golden Bat
+9BZR7S seq=4 turn=1 seat=1 no defense
+NAMED_REVEAL 4 Nikola Tesla The Alternating Current
+FIGURES 5 [('f-0-hero', 'Nikola Tesla', 14, 1, 5), ('f-1-hero', 'Golden Bat', 13, 5, 5)]
+CHOICE 5 seat=0 kind=CHOOSE_ONE id=cmq7d7b6300umwi74rrn1yq5l:AFTER_COMBAT:0-p0 optional=None options=[{'index': 0, 'label': 'Зарядить обе катушки'}]
+OPTIONS_PICK 5 0 Зарядить обе катушки
+9BZR7S seq=5 turn=1 seat=0 CHOOSE_ONE
+COMBAT 6 5 0 5 False [('CHOOSE_ONE', None, 'CHOICE', 'The Alternating Current'), ('CHANGE_EXPANSION_COUNTER', 2, 'APPLIED', 'The Alternating Current')] [('Nikola Tesla', 14), ('Golden Bat', 13)]
+9BZR7S seq=6 turn=2 seat=1 Golden Bat: scheme Arrive Just in Time
+9BZR7S seq=6 turn=2 seat=1 Golden Bat: scheme Arrive Just in Time
+CHOICE 7 seat=1 kind=PLACE id=cmq7d7ay700kcwi74yi2bq1ri:ON_PLAY:0-p0 optional=None options=[]
+9BZR7S seq=7 turn=2 seat=1 PLACE
+FIGURES 8 [('f-0-hero', 'Nikola Tesla', 14, 1, 5), ('f-1-hero', 'Golden Bat', 13, 0, 0)]
+9BZR7S seq=8 turn=2 seat=1 begin maneuver
+9BZR7S seq=9 turn=2 seat=1 Golden Bat moves to M20
+FIGURES 10 [('f-0-hero', 'Nikola Tesla', 14, 1, 5), ('f-1-hero', 'Golden Bat', 12, 0, 3)]
+CHOICE 10 seat=0 kind=MOVE id=tesla-overflow:f-1-hero:3:10 optional=True options=[]
+9BZR7S seq=10 turn=3 seat=0 MOVE
+FIGURES 11 [('f-0-hero', 'Nikola Tesla', 14, 1, 5), ('f-1-hero', 'Golden Bat', 12, 0, 2)]
+9BZR7S seq=11 turn=3 seat=0 begin maneuver
+9BZR7S seq=12 turn=3 seat=0 Nikola Tesla moves to M20
+FIGURES 13 [('f-0-hero', 'Nikola Tesla', 14, 0, 3), ('f-1-hero', 'Golden Bat', 12, 0, 2)]
+9BZR7S seq=13 turn=3 seat=0 Nikola Tesla: X-Ray Radiation vs Golden Bat
+DEFENSE WINDOW 14 X-Ray Radiation 4 Golden Bat
+9BZR7S seq=14 turn=3 seat=1 Golden Bat defends with Insight of the Ancients
+CHOICE 16 seat=0 kind=CHOOSE_ONE id=cmq7d7b5x00uawi746jjer7n0:DURING_COMBAT:0-p0 optional=True options=[{'index': 0, 'label': 'Разрядить одну катушку'}, {'index': 1, 'label': 'Разрядить обе катушки'}]
+OPTIONS_PICK 16 0 Разрядить одну катушку
+9BZR7S seq=16 turn=3 seat=0 CHOOSE_ONE
+FIGURES 17 [('f-0-hero', 'Nikola Tesla', 14, 0, 3), ('f-1-hero', 'Golden Bat', 11, 0, 2)]
+COMBAT 17 4 3 1 False [('CARD_FROM_DECK', 0, 'APPLIED', 'X-Ray Radiation'), ('CHOOSE_ONE', None, 'CHOICE', 'X-Ray Radiation'), ('CHANGE_EXPANSION_COUNTER', -1, 'APPLIED', 'X-Ray Radiation'), ('CARD_FROM_DECK', 0, 'APPLIED', 'X-Ray Radiation')] [('Nikola Tesla', 14), ('Golden Bat', 11)]
+9BZR7S seq=17 turn=4 seat=1 Golden Bat: Insight of the Ancients vs Nikola Tesla
+9BZR7S seq=17 turn=4 seat=1 Golden Bat: Insight of the Ancients vs Nikola Tesla
+DEFENSE WINDOW 18 Insight of the Ancients 3 Nikola Tesla
+9BZR7S seq=18 turn=4 seat=0 Nikola Tesla defends with Intense Experimentation
+FIGURES 20 [('f-0-hero', 'Nikola Tesla', 12, 0, 3), ('f-1-hero', 'Golden Bat', 11, 0, 2)]
+CHOICE 20 seat=0 kind=CHOOSE_ONE id=cmq7d7b5u00u4wi74a2rfpzdo:AFTER_COMBAT:0-p0 optional=None options=[{'index': 0, 'label': 'Взять одну карту'}, {'index': 1, 'label': 'Разрядить одну катушку и взять две карты'}, {'index': 2, 'label': 'Разрядить обе катушки, взять три карты и восстановить здоровье'}]
+OPTIONS_PICK 20 0 Взять одну карту
+9BZR7S seq=20 turn=4 seat=0 CHOOSE_ONE
+COMBAT 21 5 3 2 False [('CHOOSE_ONE', None, 'CHOICE', 'Intense Experimentation'), ('DRAW_CARD', 1, 'APPLIED', 'Intense Experimentation'), ('RECOVER_RANDOM_DISCARD', None, 'APPLIED', 'Insight of the Ancients')] [('Nikola Tesla', 12), ('Golden Bat', 11)]
+9BZR7S seq=21 turn=4 seat=1 Golden Bat: Insight of the Ancients vs Nikola Tesla
+9BZR7S seq=21 turn=4 seat=1 Golden Bat: Insight of the Ancients vs Nikola Tesla
+DEFENSE WINDOW 22 Insight of the Ancients 3 Nikola Tesla
+9BZR7S seq=22 turn=4 seat=0 Nikola Tesla defends with Intense Experimentation
+FIGURES 24 [('f-0-hero', 'Nikola Tesla', 10, 0, 3), ('f-1-hero', 'Golden Bat', 11, 0, 2)]
+OPTIONS_PICK 24 0 Взять одну карту
+9BZR7S seq=24 turn=4 seat=0 CHOOSE_ONE
+FIGURES 25 [('f-0-hero', 'Nikola Tesla', 10, 0, 3), ('f-1-hero', 'Golden Bat', 10, 0, 2)]
+COMBAT 25 5 3 2 False [('CHOOSE_ONE', None, 'CHOICE', 'Intense Experimentation'), ('DRAW_CARD', 1, 'APPLIED', 'Intense Experimentation'), ('RECOVER_RANDOM_DISCARD', None, 'APPLIED', 'Insight of the Ancients')] [('Nikola Tesla', 10), ('Golden Bat', 10)]
+CHOICE 25 seat=0 kind=MOVE id=tesla-overflow:f-1-hero:5:25 optional=True options=[]
+9BZR7S seq=25 turn=5 seat=0 MOVE
+FIGURES 26 [('f-0-hero', 'Nikola Tesla', 10, 0, 3), ('f-1-hero', 'Golden Bat', 10, 0, 1)]
+9BZR7S seq=26 turn=5 seat=0 Nikola Tesla: 7 Hertz vs Golden Bat
+DEFENSE WINDOW 27 7 Hertz 4 Golden Bat
+9BZR7S seq=27 turn=5 seat=1 no defense
+FIGURES 28 [('f-0-hero', 'Nikola Tesla', 10, 0, 3), ('f-1-hero', 'Golden Bat', 6, 0, 1)]
+CHOICE 28 seat=0 kind=CHOOSE_ONE id=cmq7d7b5y00ucwi74smqnvecg:AFTER_COMBAT:0-p0 optional=True options=[{'index': 0, 'label': 'Разрядить одну катушку'}, {'index': 1, 'label': 'Разрядить обе катушки'}]
+OPTIONS_PICK 28 0 Разрядить одну катушку
+9BZR7S seq=28 turn=5 seat=0 CHOOSE_ONE
+COMBAT 29 4 0 4 False [('CHOOSE_ONE', None, 'CHOICE', '7 Hertz'), ('CHANGE_EXPANSION_COUNTER', -1, 'APPLIED', '7 Hertz'), ('GAIN_ACTION', 1, 'APPLIED', '7 Hertz')] [('Nikola Tesla', 10), ('Golden Bat', 6)]
+9BZR7S seq=29 turn=5 seat=0 Nikola Tesla: Death Ray vs Golden Bat
+9BZR7S seq=29 turn=5 seat=0 Nikola Tesla: Death Ray vs Golden Bat
+DEFENSE WINDOW 30 Death Ray 3 Golden Bat
+9BZR7S seq=30 turn=5 seat=1 no defense
+CHOICE 31 seat=0 kind=CHOOSE_ONE id=cmq7d7b5t00u2wi74ixapmkza:DURING_COMBAT:0-p0 optional=True options=[{'index': 0, 'label': 'Разрядить одну катушку'}]
+OPTIONS_PICK 31 0 Разрядить одну катушку
+9BZR7S seq=31 turn=5 seat=0 CHOOSE_ONE
+FIGURES 32 [('f-0-hero', 'Nikola Tesla', 10, 0, 3), ('f-1-hero', 'Golden Bat', 1, 0, 1)]
+COMBAT 32 5 0 5 False [('CHOOSE_ONE', None, 'CHOICE', 'Death Ray'), ('CHANGE_EXPANSION_COUNTER', -1, 'APPLIED', 'Death Ray'), ('SET_VALUE', 5, 'APPLIED', 'Death Ray')] [('Nikola Tesla', 10), ('Golden Bat', 1)]
+9BZR7S seq=32 turn=5 seat=0 Nikola Tesla: Death Ray vs Golden Bat
+9BZR7S seq=32 turn=5 seat=0 Nikola Tesla: Death Ray vs Golden Bat
+DEFENSE WINDOW 33 Death Ray 3 Golden Bat
+9BZR7S seq=33 turn=5 seat=1 no defense
+FINAL code=9BZR7S status=FINISHED game=cmx177mt5009fnw1qa2yx9vpl turn=5 seq=34 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Nikola Tesla 10
+FINAL FIGHTER Golden Bat 0

@@ -1,4 +1,5 @@
 import { EffectTarget as Target, EffectTiming as Timing, EffectType as Kind, type CardEffect } from '../models/card.model';
+import { legendsAmazeEffects } from './legends-amaze-effects';
 
 interface PrintedCard {
   readonly id: string;
@@ -98,5 +99,5 @@ export function specialRosterEffects(slug: string, card: PrintedCard, base: Card
     if (name === 'whisked away') return [...base.filter(effect => effect.type === Kind.MOVE),
       ...effects(Timing.AFTER_COMBAT, { type: Kind.TITANIA_GLAMOUR, glamourOperation: 'PLACE' })];
   }
-  return base;
+  return legendsAmazeEffects(slug, name, effects) ?? base;
 }

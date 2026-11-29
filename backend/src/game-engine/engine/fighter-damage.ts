@@ -2,6 +2,7 @@ import { FighterType, type Fighter } from '../models/fighter.model';
 import type { GameState } from '../models/game-state.model';
 import { yennengaDamagePending, type ArcherDamage } from './yennenga';
 import { hasGlamour } from './titania';
+import { adjustExpansionCounter } from './expansion-counters';
 
 export function isBeowulf(fighter: Fighter): boolean {
   return fighter.type === FighterType.HERO && (fighter.heroSlug ?? fighter.heroId) === 'beowulf';
@@ -45,13 +46,19 @@ export function changeRage(state: GameState, playerId: string, delta: number): G
 
 /** Apply one damage packet. The caller normalizes defeated players at its action boundary. */
 export function damageFighter(fighter: Fighter, amount: number, combat = false): Fighter {
-  if (amount <= 0 || fighter.health <= 0 || fighter.isDefeated || (!combat && hasGlamour(fighter, 'sleep'))) return fighter;
+  if (amount <= 0 || fighter.health <= 0 || fighter.isDefeated || (!combat &&
+      (hasGlamour(fighter, 'sleep') || fighter.effects.some(effect => effect.type === 'effectDamageShield')))) return fighter;
+  const minimum = fighter.effects.some(effect => effect.type === 'minimumHealth') ? 1 : 0;
+  const health = Math.max(minimum, fighter.health - amount);
+  if (health === fighter.health) return fighter;
   const hamlet = fighter.type === FighterType.HERO && (fighter.heroSlug ?? fighter.heroId) === 'hamlet';
   const tracked = hamlet && !fighter.effects.some(effect => effect.type === 'hamletDamagedThisTurn');
-  const damaged = { ...fighter, health: Math.max(0, fighter.health - amount), ...(tracked && {
+  const damaged = { ...fighter, health, ...(tracked && {
     effects: [...fighter.effects, { type: 'hamletDamagedThisTurn', duration: 'turn' as const }],
   }) };
-  return isBeowulf(damaged) ? adjustBeowulfRage(damaged, 1) : damaged;
+  if (isBeowulf(damaged)) return adjustBeowulfRage(damaged, 1);
+  return combat && fighter.type === FighterType.HERO && (fighter.heroSlug ?? fighter.heroId) === 'blackbeard'
+    ? adjustExpansionCounter(damaged, 'doubloons', -1) : damaged;
 }
 
 export function applyDamagePacket(state: GameState, fighterId: string, amount: number, archers: ArcherDamage = {}, combat = false): GameState {

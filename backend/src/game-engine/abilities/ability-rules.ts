@@ -13,6 +13,7 @@ import { FighterType, getFighterMovement, type Fighter } from '../models/fighter
 import { bannerAllows } from '../validators/game-rules.validator';
 import { isUncancellableCardText } from '../effects/effect-text-parser';
 import { ABILITY_CONFIGS, AbilityConfig } from './ability-config';
+import { isTrick } from '../engine/loki';
 
 /** Конфиг способности по слагу героя (fighter.heroSlug). */
 export function abilityConfigFor(slug: string | undefined): AbilityConfig | undefined {
@@ -29,6 +30,10 @@ export function abilityConfigOfPlayer(state: GameState, playerId: string): Abili
 /** Effective movement for a maneuver by any fighter owned by the player. */
 export function getManeuverMovement(state: GameState, fighter: Fighter): number {
   const base = getFighterMovement(fighter);
+  if ((fighter.heroSlug ?? fighter.heroId) === 'loki') {
+    return base + Object.entries(state.handZones).reduce((count, [ownerId, hand]) =>
+      count + (ownerId === fighter.ownerId ? 0 : hand.cards.filter(isTrick).length), 0);
+  }
   const prefix = abilityConfigOfPlayer(state, fighter.ownerId)?.maneuverDiscardNamePrefix;
   if (!prefix) return base;
   const pile = state.discardPiles[fighter.ownerId] ?? [];

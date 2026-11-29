@@ -90,6 +90,7 @@ export interface SerializedGameState {
     cc?: GameStateMetadata['combatEffectContinuation'];
     cp?: GameStateMetadata['combatResolutionProgress'];
     gl?: GameStateMetadata['glamours'];
+    pb?: GameStateMetadata['pandoraBoxes'];
     am?: GameStateMetadata['afterLoveManeuver'];
     sc?: GameStateMetadata['cauldrons'];
     so?: string;
@@ -317,6 +318,7 @@ export function serializeGameState(state: GameState): SerializedGameState {
       tsp: state.metadata.turnStartPositions as Record<string, { x: number; y: number }> | undefined,
       pe: state.metadata.pendingEffects,
       gl: state.metadata.glamours,
+      pb: state.metadata.pandoraBoxes,
       am: state.metadata.afterLoveManeuver,
       sc: state.metadata.cauldrons,
       so: state.metadata.cauldronSpellOwner,
@@ -481,6 +483,7 @@ export function deserializeGameState(data: SerializedGameState | any): GameState
       turnStartPositions: data.m.tsp,
       pendingEffects: data.m.pe,
       glamours: data.m.gl,
+      pandoraBoxes: data.m.pb,
       afterLoveManeuver: data.m.am,
       cauldrons: data.m.sc,
       cauldronSpellOwner: data.m.so,
@@ -1081,6 +1084,7 @@ export class GameStateService {
     delete publicMetadata.shakespeareCompletions;
     delete publicMetadata.afterLoveManeuver;
     delete publicMetadata.glamours; // Hidden deck order; active glamour is a public fighter effect.
+    delete publicMetadata.pandoraBoxes;
     delete publicMetadata.combatResolutionProgress;
     // DET-1: состояние RNG предсказывает каждую будущую перетасовку и случайный
     // сброс — его не видит никто, даже владелец колоды.
@@ -1097,7 +1101,11 @@ export class GameStateService {
     // Второму игроку отправляем лишь счётчик.
     if (publicMetadata.pendingEffects) {
       publicMetadata.pendingEffects = publicMetadata.pendingEffects.map((effect) => {
-        const { optionEffects, effectContext, card, declineChoice, damageChoiceAfterDiscard, ...choice } = effect;
+        const { optionEffects, effectContext, card, declineChoice, damageChoiceAfterDiscard,
+          lokiInspect, nextSchemeEffects, ...choice } = effect;
+        if (choice.type === 'DISCARD_CARDS' && !choice.optional) {
+          choice.value = Math.min(choice.value ?? 1, state.handZones[choice.playerId]?.cards.length ?? 0);
+        }
         if (choice.playerId === playerId) return choice;
         return {
           ...choice,
