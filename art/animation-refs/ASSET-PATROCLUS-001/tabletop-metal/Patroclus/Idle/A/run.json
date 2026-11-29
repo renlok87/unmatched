@@ -2,20 +2,153 @@
   "id": "Patroclus-Idle-A",
   "clip": "Patroclus-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
     "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
-    "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png"
+    "endPath": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+    "endSHA256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
+    "profileCheckSHA256": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.json",
+      "sha256": "ad6fe492f68c16db4ffb86a6c500add622b3a056bbd876af73e2296cacbefb0f"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткий меч справа, круглый щит слева. Keep one rigid short sword in his own right hand and the original round shield on his left arm. At rest the sword overlaps the body outline and the shield is almost edge-on. Let their original shapes emerge with the matching arm movement. Preserve the tall helmet crest and keep his cape clear of the sword and feet. Щит по-товарищески чуть подаётся вперёд и возвращается. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Create a silent four-second 16:9 tabletop motion reference of this exact original silver Patroclus miniature from the identical supplied Start and End frames. Use the same locked camera, full original framing, grey studio light and stationary charcoal pedestal. Both boot soles stay on their precise opening marks. Keep one original short sword in his right hand, low along the body, and the one original round shield attached to his left arm, nearly edge-on at rest. Keep the original tall helmet crest fixed to the helmet, the cape with its original folds clear of the sword and feet, and the armor and proportions unchanged. Hold the exact Start through 0.55 seconds, make one very small quiet upper-body gesture with its only accent around 1.38 seconds, return to exact stock by 2.73 seconds, then hold through 4.00 seconds. Keep the motion immediately beside the figure. No step, whole-figure rotation, extra object, combat contact, effects, audio, text, camera movement or cuts. Advance the left forearm and attached shield by a barely visible amount with a trace of accompanying chest motion. Keep the shield near its stock angle and the right sword low and quiet. Ease the same shield arm back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46",
+  "peakControl": {
+    "status": "control_prepared",
+    "frames": {
+      "15": {
+        "file": "flow-idle-f15.png",
+        "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+        "timeSeconds": 0.625,
+        "inputLocator": "D:/CodexScratch/unmatched/patroclus-idle-current-20261129/patroclus-idle-f15.png",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png"
+      }
+    },
+    "frame": 15,
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-idle.json",
+    "proofSHA256": "e154c210deb41feb8bc8a7f2e071642fe141828c52f3b18b9ff9fcfc63b6d591",
+    "use": "Compare amplitude against exact game f15 peak. f36 is measured in the proof. Preserve the canonical neutral as both video inputs.",
+    "file": "flow-idle-f15.png",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png",
+    "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+    "fps": 24
+  },
+  "originatingDirection": "Щит по-товарищески чуть подаётся вперёд и возвращается",
+  "nativeFrameForComparison": 15,
+  "nativeComparisonScope": "Exact f15 is the shared installed amplitude check. Each Flow prompt isolates a different lead motion.",
+  "motion": "One restrained readiness cue led by the left shield arm, then exact return.",
+  "historicalDesignReceipt": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/run.json",
+    "sha256": "cf7372882d3fb65ce41893da2001600d2083439203feda1dad6b5b201bbed419"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/ref.mp4",
+    "sha256": "4957b48f2d7233717188c0e72d607e97764a3b1799cb077799754c36996f7579"
+  },
+  "submissionConfirmedAt": "2026-11-29T10:04:20.432Z",
+  "downloadedFileSuffix": "70e2dff1",
+  "mediaUrl": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46/edit/e8143883-310d-439b-8472-cdc3f0e307ee",
+  "downloadRequestedAt": "2026-11-29T10:05:05.754Z",
+  "downloadedAt": "2026-11-29T10:05:07.870688+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/ref.mp4",
+    "sha256": "4957b48f2d7233717188c0e72d607e97764a3b1799cb077799754c36996f7579",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "331413"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 33,
+        "seconds": 1.375
+      },
+      {
+        "frame": 50,
+        "seconds": 2.083
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Silver_miniature_performing_subt…_70e2dff1.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -60.5,
+      "max_volume": -48.1
+    }
+  },
+  "verifiedAt": "2026-11-29T10:05:23.809Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "893c92c5c8bf1d53edc2a72116ef4629bbaf0f09318bce87bb88128179314f01",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткий меч справа, круглый щит слева. Keep one rigid short sword in his own right hand and the original round shield on his left arm. At rest the sword overlaps the body outline and the shield is almost edge-on. Let their original shapes emerge with the matching arm movement. Preserve the tall helmet crest and keep his cape clear of the sword and feet. Щит по-товарищески чуть подаётся вперёд и возвращается. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
 }

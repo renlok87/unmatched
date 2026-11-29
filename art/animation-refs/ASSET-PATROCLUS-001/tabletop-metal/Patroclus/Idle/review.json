@@ -1,0 +1,85 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Patroclus-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed Idle apex f15, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frames": {
+      "15": {
+        "file": "flow-idle-f15.png",
+        "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+        "timeSeconds": 0.625,
+        "inputLocator": "D:/CodexScratch/unmatched/patroclus-idle-current-20261129/patroclus-idle-f15.png",
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png"
+      }
+    },
+    "frame": 15,
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-idle.json",
+    "proofSHA256": "e154c210deb41feb8bc8a7f2e071642fe141828c52f3b18b9ff9fcfc63b6d591",
+    "use": "Compare amplitude against exact game f15 peak. f36 is measured in the proof. Preserve the canonical neutral as both video inputs.",
+    "file": "flow-idle-f15.png",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-idle-f15.png",
+    "sha256": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+    "fps": 24
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "893c92c5c8bf1d53edc2a72116ef4629bbaf0f09318bce87bb88128179314f01",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-figure turn begins before the hold is complete. Both sword and shield become duplicated; boot and rim registration fail.",
+    "Y": "One sword and one shield stay identifiable, but slight whole-figure yaw shifts both feet and changes the shield angle. The pose is still off stock at f66. Both clips pass near stock around f88 and then drift."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X turns f1–3, near sole −5,−1 px at f3; second blade by f13, second shield near f50–54. Y starts f2–4, its chest motion at f40 exceeds native f15, and at f38 boot shifts (+7,+2)/(−4,−1) px versus ~1 px at rim. Suggested only the earliest visually small chest/head direction, with no usable complete motion. AAC max −48.7/−48.1 dBFS X/Y."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X duplicates the sword by f13–33 and shield by f52–76. Y left boot begins shifting by f6, at f40 shifts (+8,+2)/(−5,−1) px versus ≤1 px per axis at rim. The apparent early chest/head cue is already coupled to whole-figure yaw, with no usable bounded cue. No clear audio event."
+    }
+  ],
+  "transfer": {
+    "status": "native_reference_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use stock and exact f15 for fixed supports, one-piece cast geometry and small upper-body movement. One reviewer saw a possible early direction cue, but the second identified it as already coupled to yaw and foot drift."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/A/ref.mp4",
+      "sha256": "4957b48f2d7233717188c0e72d607e97764a3b1799cb077799754c36996f7579"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/Idle/B/ref.mp4",
+      "sha256": "ae66e6118693988bddf211d2f711c49e0afcd4962e00ae68eb654bccd3836c42"
+    }
+  ],
+  "packet": {
+    "packetId": "893c92c5c8bf1d53edc2a72116ef4629bbaf0f09318bce87bb88128179314f01",
+    "clipId": "Patroclus-Idle",
+    "variantMapSha256": "86e3ae1a81f7b978087ba77f68be4854c00eceecb1298bca54a3f7ecfcbec748",
+    "payloadSha256": {
+      "brief.md": "9679875b66ed4bd035132e3774a3e28a9bbddb5dc2d66cd9d837b95f990cfc08",
+      "figure.png": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+      "peak.png": "fa07957a2aac435cad857b754227aa079cfa870b63fdd900c24c442e23a17e64",
+      "profile.png": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+      "X-frames.jpg": "d2e28426061750f3f65a7748ec7d980a0e6899aaea2dddfcdf5029558917b9f2",
+      "X.mp4": "ca14feac2ed673e0e23f9c32195cd546e81fd6ef20db9f078ccde8f3678e57bb",
+      "Y-frames.jpg": "ef3eb390f215a82a698532dbd91705a499ee857926ab6d2713539debc0fc2f3d",
+      "Y.mp4": "8a6f818545cd9ae2c67f80181bdc68e715f2944caf7ba5b0cb0ee4ee08f55754"
+    }
+  }
+}
