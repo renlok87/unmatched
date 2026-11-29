@@ -1,0 +1,54 @@
+{
+  "status": "measured",
+  "scope": "Render LOD0 asset probe and private registry scale candidate",
+  "productionEligibility": false,
+  "boardRunsAtCandidateScale": 0,
+  "priorRuntimeBoardProofs": [
+    "../board-check-idle-lunge/board-verification.json",
+    "../board-check-hit-death/board-verification.json"
+  ],
+  "registryCandidate": {
+    "fighterName": "The Jackalope",
+    "key": "TheJackalope",
+    "stage": "TabletopMetal",
+    "existingBudgetUU": 73.6,
+    "candidateBudgetUU": 73.59,
+    "figureTopUU": 46.0
+  },
+  "bodyComparisons": {
+    "Idle": {
+      "sourceFile": "../Idle/h2-trial/run.json",
+      "observedBodyRadiusUUAtPriorScale": 26.62899467304242,
+      "predictedRadiusUUAtCandidateScale": 26.625376227013835
+    },
+    "LungeAttack": {
+      "sourceFile": "../LungeAttack/h2-trial/run.json",
+      "observedBodyRadiusUUAtPriorScale": 26.82354418463507,
+      "predictedRadiusUUAtCandidateScale": 26.819899302501174
+    },
+    "HitReact": {
+      "sourceFile": "../HitReact/h2-trial/run.json",
+      "observedBodyRadiusUUAtPriorScale": 26.61145927512595,
+      "predictedRadiusUUAtCandidateScale": 26.60784321187192
+    },
+    "DeathSettle": {
+      "sourceFile": "../DeathSettle/h2-trial/run.json",
+      "observedBodyRadiusUUAtPriorScale": 26.61145927512595,
+      "predictedRadiusUUAtCandidateScale": 26.60784321187192
+    }
+  },
+  "files": {
+    "JackalopeFootprint.uproject": {
+      "bytes": 213,
+      "sha256": "de7902e162ee0c816b9b4e80ad4729027917adcc2fad5431a830f2ddfdaa17c7"
+    },
+    "measure_jackalope_render_lod0.py": {
+      "bytes": 3993,
+      "sha256": "3e9949e7a9c65ce3df1289586165a1653d6257a9231726db1461fcd84c5067bf"
+    },
+    "render-lod0-footprint.json": {
+      "bytes": 1952,
+      "sha256": "73b0a9aa2f34821cfa619c65d2cdaaf4fe3b7b061d209d8b91a6db14d50f5209"
+    }
+  }
+}
