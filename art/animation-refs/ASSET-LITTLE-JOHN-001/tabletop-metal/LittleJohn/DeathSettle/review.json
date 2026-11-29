@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleJohn-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "193e4e0f314a8a29edfcfdd120792e972b3ce3695bbeda7ad1dde76d158ea854",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-52.1 dBFS) and Y (-42.9 dBFS) fail silent audio (> -60 dBFS), both break start hold early (f12-f16) with lower-body shift (maxLowerVsStart 6.98 / 8.49), and both overshoot end.png into a deep bow at f52-f76 before rebounding upward in the tail (tailF72_end_maxUpE X=13.12, Y=13.01)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-52.1 dBFS) and Y (-42.9 dBFS) fail silent audio (> -60 dBFS), both break early at f12-f16, both overshoot end.png into a deep bow with heavy lower-body drift across f52-f76 (tailF72_end_maxUpE 13.12 / 13.01, maxLowerVsStart 6.98 / 8.49), and both rebound upward in the tail instead of holding end.png through f95."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f16 (startHoldF0_16_maxUpS 3.60, lo_S 2.49), blows past end.png into a deep forward bow with lower-body shift across f52-f76 (f60 maxUpperVsStart 13.95, f72 up_E 13.12, maxLowerVsStart 6.98), and rebounds upward in tail f80-f93 (f88 up_E 3.48, f93 up_E 8.53; tailF72_end_maxUpE 13.12, tailF85_end_maxLoS 6.43). Non-silent audio (-52.1 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 3.56, f16 6.26; startHoldF0_16_maxUpS 6.26), yaws and overshoots end.png into a deep bow across f52-f76 (f66 maxUpperVsStart 14.45, f72 up_E 13.01, maxLowerVsStart 8.49), and rebounds upward in tail f80-f93 (f88 up_E 3.40, f93 up_E 8.36; tailF72_end_maxUpE 13.01, tailF85_end_maxLoS 5.82). Non-silent audio (-42.9 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_LittleJohn_DeathSettle remains authority. Both variants fail silent audio (-52.1 / -42.9 dBFS), break Start early at f12-f16 with lower-body shift, overshoot end.png into a deep bow across f52-f76, and rebound upward in the tail instead of holding end.png motionless through f95."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/ref.mp4",
+      "sha256": "c39cb763ce1529d41b4284a9dbf8940b7f02378c5657499a90d26d505e5743db"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/ref.mp4",
+      "sha256": "6cc868b7258bc79b57597936f02aba575da5b6d366b94af4d3ad92509ffae88b"
+    }
+  ],
+  "packet": {
+    "packetId": "193e4e0f314a8a29edfcfdd120792e972b3ce3695bbeda7ad1dde76d158ea854",
+    "clipId": "LittleJohn-DeathSettle",
+    "variantMapSha256": "0bacb7db2ab5e5970d5583fbcb0a2799fbba43a7109d43e257e7430a248d9507",
+    "payloadSha256": {
+      "brief.md": "93b2f31889ae1916fdbc517fdccdb341a4533d0970692d4e9a724d75041d69d9",
+      "end.png": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+      "figure.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "metrics.json": "e8849229a70e55c6db3bc30a49dcc963464f3202f2d7d39bf2a5a7063f0c5aff",
+      "profile.png": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+      "X-dense.jpg": "8cbd8ed92c76f6095fbef4f5855700657e165e3ef3868ac5c5dfa907fe9d3850",
+      "X-frames.jpg": "d23770eac48e1dae839945db01be9044aeeb5c665ba77a4ad650d49e7da4f69d",
+      "X.mp4": "98e6fe9dd4f23fdc25496693a96c0cd265830e999b466f07babbd51361a7bc88",
+      "Y-dense.jpg": "f1bc887c34e94971cedd531f3d0ce43b10340c61b86b8093258f9d9d274cec8c",
+      "Y-frames.jpg": "8bf8736708be0aece4c5ee4247428eebf0bca8b92e5d5daa3a96dde74c66e129",
+      "Y.mp4": "2fdbd77778846e14d9f62d9efcedb0867f74ffb1e76bb3e9ea38eb99e4f128c1"
+    }
+  }
+}

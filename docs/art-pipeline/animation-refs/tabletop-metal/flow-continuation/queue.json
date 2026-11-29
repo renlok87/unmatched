@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T20:10:17+00:00",
+  "updatedAt": "2026-11-29T20:29:37+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -34327,9 +34327,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleJohn-Idle",
+      "projectTitle": "Unmatched — LittleJohn Idle A-B",
+      "projectUrl": "https://flow.google.com/project/096658ef-ae0f-4a23-ad26-8df81564f9da",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+        "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+          "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleJohn",
+        "assetId": "ASSET-LITTLE-JOHN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.AM_LittleJohn_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.uasset",
+          "sha256": "b705d38849e95ebcccfd93e505f20d47cf31743ef7d7beb7776acb2bb4ea6280"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_Idle.fbx",
+          "sha256": "7ac7fc9ceb11f13ba6206a99b267d065bb133624187b1d4b46e83007d8bfca33"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json",
+      "variants": [
+        {
+          "id": "LittleJohn-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/ref.mp4",
+            "sha256": "04aaefe72201354fd2dcea016a2add86fe2f7b4273e008d07e5ef229924a0471"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
+            "sha256": "5d8f32e888861b155491ae1b6981322dff376007ebdceb776d73b7d3ccc1c31e"
+          },
+          "submittedAt": "2026-11-29T20:10:24.704Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "d2969cdd",
+          "mediaUrl": "https://flow.google.com/project/096658ef-ae0f-4a23-ad26-8df81564f9da/edit/5adc0429-f5ae-49bc-9fa4-c8d601956105",
+          "downloadRequestedAt": "2026-11-29T20:12:31.054Z",
+          "downloadedAt": "2026-11-29T20:12:29.845560+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/ref.mp4",
+            "sha256": "04aaefe72201354fd2dcea016a2add86fe2f7b4273e008d07e5ef229924a0471",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "405991"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_scans_head_d2969cdd.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -62.2,
+              "max_volume": -22.7
+            }
+          },
+          "verifiedAt": "2026-11-29T20:13:42.975Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "6a00137529e4da0dc8a4fd9f791514eff61ceb15bb51ee3cb755ca351b2093dc",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json"
+          }
+        },
+        {
+          "id": "LittleJohn-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/ref.mp4",
+            "sha256": "d54cd3f3229efe331820d28e66e475175adb5bbd5dd1c8209bcd622d7ad4e331"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
+            "sha256": "08bbd49f18f8b4b905c907574ac86a72c29c7b7e5ed95fe29a4da49b95b0967b"
+          },
+          "submittedAt": "2026-11-29T20:11:33.416Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "f8131a38",
+          "mediaUrl": "https://flow.google.com/project/096658ef-ae0f-4a23-ad26-8df81564f9da/edit/048beddd-0315-406f-9e37-0e5d8a438bc4",
+          "downloadRequestedAt": "2026-11-29T20:12:49.692Z",
+          "downloadedAt": "2026-11-29T20:12:48.670636+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/ref.mp4",
+            "sha256": "d54cd3f3229efe331820d28e66e475175adb5bbd5dd1c8209bcd622d7ad4e331",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "367311"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_breathing_ani…_f8131a38.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.7,
+              "max_volume": -50.2
+            }
+          },
+          "verifiedAt": "2026-11-29T20:13:42.975Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "6a00137529e4da0dc8a4fd9f791514eff61ceb15bb51ee3cb755ca351b2093dc",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-idle-f15.png",
+        "sha256": "cc8507586597e83735cd7e06b7d09e155a99ff85461ecf36be80a942274d58cf",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-idle.json",
+        "proofSHA256": "369ebfaa421821e38fdecefebb06713eeb042f876c8af9103f08c2a04c5f819a",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "6a00137529e4da0dc8a4fd9f791514eff61ceb15bb51ee3cb755ca351b2093dc",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleJohn-LungeAttack",
+      "projectTitle": "Unmatched — LittleJohn LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+        "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+          "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleJohn",
+        "assetId": "ASSET-LITTLE-JOHN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_LungeAttack.AM_LittleJohn_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_LungeAttack.uasset",
+          "sha256": "11c035ef97967bf1198ddd7ad091345500a81317edbbecd20b335b9bee1d1b8c"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_LungeAttack.fbx",
+          "sha256": "2166e715c04c8038a880cd4b553823b5ebb845946330323fb0b96c6d5f92e584"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "LittleJohn-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/ref.mp4",
+            "sha256": "8200216f529cffee2bbe840281d192571198f7588f4951cfd1833a79e44d541c"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/run.json",
+            "sha256": "03cb1fca475b24fac31e388bc53fa26534caa0d5b1f852b316cac28fe4cf969d"
+          },
+          "submittedAt": "2026-11-29T20:14:54.080Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "6bd47a44",
+          "mediaUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b/edit/deaad83d-13f8-4ea9-a998-cf7e61af56a0",
+          "downloadRequestedAt": "2026-11-29T20:17:06.592Z",
+          "downloadedAt": "2026-11-29T20:17:05.424129+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/ref.mp4",
+            "sha256": "8200216f529cffee2bbe840281d192571198f7588f4951cfd1833a79e44d541c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "461173"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_striking_with…_6bd47a44.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -47.2,
+              "max_volume": -19.3
+            }
+          },
+          "verifiedAt": "2026-11-29T20:18:19.985Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "LittleJohn-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/ref.mp4",
+            "sha256": "5c622779354ef94ec78a1dc24359c697f61b69369b651a8f1dda6a95d206356c"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/run.json",
+            "sha256": "e27ac34646acbe00aa5d5eb5af40e8606d483956aeade619eb42ccb2d3054980"
+          },
+          "submittedAt": "2026-11-29T20:16:02.741Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "697259d1",
+          "mediaUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b/edit/18d37021-9eb5-42bb-a470-8edcd212b3d0",
+          "downloadRequestedAt": "2026-11-29T20:17:26.019Z",
+          "downloadedAt": "2026-11-29T20:17:24.974801+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/ref.mp4",
+            "sha256": "5c622779354ef94ec78a1dc24359c697f61b69369b651a8f1dda6a95d206356c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "357148"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_striking_quar…_697259d1.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -70.3,
+              "max_volume": -56.5
+            }
+          },
+          "verifiedAt": "2026-11-29T20:18:19.985Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-lunge-f7.png",
+        "sha256": "9b8824390ccab79ec8d4d277b7a3298e329c9086816d5b91f1e5760e1215b2e3",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-lunge.json",
+        "proofSHA256": "b96cfaa907fa3478e3bca43021ac646abbc8a53a86d184d41ed360ed43818053",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleJohn-HitReact",
+      "projectTitle": "Unmatched — LittleJohn HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/52aa2e45-8bbf-4350-8e35-42657b53d510",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+        "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+          "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleJohn",
+        "assetId": "ASSET-LITTLE-JOHN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_HitReact.AM_LittleJohn_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_HitReact.uasset",
+          "sha256": "0b4730307af1eeb9d80b45ab185f335310e90957047999a9435d5b9bd3cf1fab"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_HitReact.fbx",
+          "sha256": "3f9dc1f5142cc1beda791e11dc1f0b0192300caa42e0c13d1ae1552566e06669"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/review.json",
+      "variants": [
+        {
+          "id": "LittleJohn-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/ref.mp4",
+            "sha256": "35c8cc743a672733e6287b6b6078c61bd0fd84a09679ff1cf5eba647d9edb22e"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/run.json",
+            "sha256": "7c9574e8abacb037850d010bc25f849a8030012f17603d66ee8c49ca425fa333"
+          },
+          "submittedAt": "2026-11-29T20:19:31.553Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "72cf3165",
+          "mediaUrl": "https://flow.google.com/project/52aa2e45-8bbf-4350-8e35-42657b53d510/edit/2c6f68cd-19bf-4530-90c6-b6b1098e1f77",
+          "downloadRequestedAt": "2026-11-29T20:21:41.922Z",
+          "downloadedAt": "2026-11-29T20:21:40.708403+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/ref.mp4",
+            "sha256": "35c8cc743a672733e6287b6b6078c61bd0fd84a09679ff1cf5eba647d9edb22e",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "384115"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_flinches_on_p…_72cf3165.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -37.1,
+              "max_volume": -12.0
+            }
+          },
+          "verifiedAt": "2026-11-29T20:22:55.633Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "485a641f5f92437d7f5f743212eec938f334d8311ade902c0157757a96b48369",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/review.json"
+          }
+        },
+        {
+          "id": "LittleJohn-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/ref.mp4",
+            "sha256": "ede02d69e28fee021b6eef33c5b5aeb94b082e0af282a163e5d7f1e721e49823"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/run.json",
+            "sha256": "83ee8c414cf9b2a9b938a5bfd90ab6c2d669af1448775977ff21430a48be5d5b"
+          },
+          "submittedAt": "2026-11-29T20:20:37.894Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "67be7b61",
+          "mediaUrl": "https://flow.google.com/project/52aa2e45-8bbf-4350-8e35-42657b53d510/edit/61415923-0221-45c1-b4a3-d93f457a99e0",
+          "downloadRequestedAt": "2026-11-29T20:22:02.090Z",
+          "downloadedAt": "2026-11-29T20:22:00.600825+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/ref.mp4",
+            "sha256": "ede02d69e28fee021b6eef33c5b5aeb94b082e0af282a163e5d7f1e721e49823",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "409869"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_woodsman_flinching_fro…_67be7b61.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -56.4,
+              "max_volume": -17.8
+            }
+          },
+          "verifiedAt": "2026-11-29T20:22:55.633Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "485a641f5f92437d7f5f743212eec938f334d8311ade902c0157757a96b48369",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-hit-f2.png",
+        "sha256": "558929ea7a6c48f75f709770d9baf4812c8eb5ba6c652adfa419168f3d520142",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-hit-react.json",
+        "proofSHA256": "a8c86b400967bbad53c9a4c41cf4d1cffcdc786379705a499e10f489b1b7a2a9",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "485a641f5f92437d7f5f743212eec938f334d8311ade902c0157757a96b48369",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleJohn-DeathSettle",
+      "projectTitle": "Unmatched — LittleJohn DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/f2e9b4ec-efd7-4ee4-9abf-501300cd0a61",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+        "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+        "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-death-f21.png",
+        "endSHA256": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "little-john-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+        "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+          "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleJohn",
+        "assetId": "ASSET-LITTLE-JOHN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_DeathSettle.AM_LittleJohn_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_DeathSettle.uasset",
+          "sha256": "886f9a988572b967e1d2dd55f7af42dfb565c1dabd055be211f7c52b47d28926"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_DeathSettle.fbx",
+          "sha256": "0d69c770709e0dd85564162fd20d7aa67bf8599c2ccc8db1a9ef1b33a5caa814"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "LittleJohn-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/ref.mp4",
+            "sha256": "c39cb763ce1529d41b4284a9dbf8940b7f02378c5657499a90d26d505e5743db"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/run.json",
+            "sha256": "75d2bcfb0da03a3e93c29ea723cdd2d78459276e9aa22a99ff7933c42aab0925"
+          },
+          "submittedAt": "2026-11-29T20:24:46.498Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "701b0c22",
+          "mediaUrl": "https://flow.google.com/project/f2e9b4ec-efd7-4ee4-9abf-501300cd0a61/edit/33823799-88e8-40a3-8a79-53e95aa45b35",
+          "downloadRequestedAt": "2026-11-29T20:27:03.935Z",
+          "downloadedAt": "2026-11-29T20:27:02.427380+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/ref.mp4",
+            "sha256": "c39cb763ce1529d41b4284a9dbf8940b7f02378c5657499a90d26d505e5743db",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "393473"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Woodsman_miniature_bowing_head_701b0c22.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.5,
+              "max_volume": -52.1
+            }
+          },
+          "verifiedAt": "2026-11-29T20:28:39.985Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "193e4e0f314a8a29edfcfdd120792e972b3ce3695bbeda7ad1dde76d158ea854",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "LittleJohn-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/ref.mp4",
+            "sha256": "6cc868b7258bc79b57597936f02aba575da5b6d366b94af4d3ad92509ffae88b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/run.json",
+            "sha256": "18939b1c7d0ca2583a68909d6a0cb490d5d28fd1f016383bbd0c63d67e6e587a"
+          },
+          "submittedAt": "2026-11-29T20:26:02.761Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a4e02446",
+          "mediaUrl": "https://flow.google.com/project/f2e9b4ec-efd7-4ee4-9abf-501300cd0a61/edit/4da5e871-5496-4951-9ec3-ab012decb48f",
+          "downloadRequestedAt": "2026-11-29T20:27:47.976Z",
+          "downloadedAt": "2026-11-29T20:27:46.809389+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/ref.mp4",
+            "sha256": "6cc868b7258bc79b57597936f02aba575da5b6d366b94af4d3ad92509ffae88b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "435339"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Woodsman_miniature_dropping_shou…_a4e02446.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.1,
+              "max_volume": -42.9
+            }
+          },
+          "verifiedAt": "2026-11-29T20:28:39.985Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "193e4e0f314a8a29edfcfdd120792e972b3ce3695bbeda7ad1dde76d158ea854",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-death-f21.png",
+        "sha256": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-death-settle.json",
+        "proofSHA256": "247e9e429f2055c8ae140344e66ba2831c956029720f6473e91e0dca190d7e5a",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "193e4e0f314a8a29edfcfdd120792e972b3ce3695bbeda7ad1dde76d158ea854",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "LittleJohn-Idle-A",
+  "nextGenerationVariant": "Wiglaf-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -34345,22 +35421,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "LittleJohn-Idle",
-    "projectTitle": "Unmatched — LittleJohn Idle A-B",
+    "clip": "Wiglaf-Idle",
+    "projectTitle": "Unmatched — Wiglaf Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
-      "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
-      "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
-      "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+      "sha256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
+      "endPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.png",
+      "endSHA256": "4a5ab5d1f92c51bf98689c7ef0d50d47ab1e8ef8e437d917d4be72f76ff13925",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
-      "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+      "profileCheck": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/side.png",
+      "profileCheckSHA256": "453ffe89c7dd932c21f2ef83e9eb54733e68b90fb7be66888e972de7ab5df0ee",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
-        "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+        "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/gemini-landscape.json",
+        "sha256": "6ed163787cdeb7607c72a82f05deadc62e705698c0907ca9343b6b83e6d72cac"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -34372,10 +35448,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "LittleJohn",
-      "assetId": "ASSET-LITTLE-JOHN-001",
+      "fighterKey": "Wiglaf",
+      "assetId": "ASSET-WIGLAF-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.AM_LittleJohn_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_Idle.AM_Wiglaf_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -34383,12 +35459,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.uasset",
-        "sha256": "b705d38849e95ebcccfd93e505f20d47cf31743ef7d7beb7776acb2bb4ea6280"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Wiglaf/H2Anim/AM_Wiglaf_Idle.uasset",
+        "sha256": "d7514b234293af41d8c6414577f76ef6847812e1ef4a7ffd595a7528506020f0"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_Idle.fbx",
-        "sha256": "7ac7fc9ceb11f13ba6206a99b267d065bb133624187b1d4b46e83007d8bfca33"
+        "path": "art/pipeline-candidates/ASSET-WIGLAF-001/20261129-combat-motion-source/AM_Wiglaf_Idle.fbx",
+        "sha256": "e4775dccfd4fd12117825d6078f27ac20f8b35c86a615a52c79df445a158c880"
       }
     },
     "referenceTimingSeconds": {
@@ -34397,36 +35473,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/review.json",
     "variants": [
       {
-        "id": "LittleJohn-Idle-A",
+        "id": "Wiglaf-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
-          "sha256": "5d8f32e888861b155491ae1b6981322dff376007ebdceb776d73b7d3ccc1c31e"
+          "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/A/run.json",
+          "sha256": "f9857f9c129910571b3d4f51a8201b7430ba57573941e37229053d03df0b8d47"
         }
       },
       {
-        "id": "LittleJohn-Idle-B",
+        "id": "Wiglaf-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver medieval Norse warrior tabletop miniature in the identical supplied Start and End images. Keep his pointed nasal helm, shoulder-length wavy hair, sculpted face and closed mouth, clasped shoulder cloak over belted armored tunic, single small bearded hand-axe held downward in his right hand, single round boar-embossed shield held on his left arm, wrapped boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
-          "sha256": "08bbd49f18f8b4b905c907574ac86a72c29c7b7e5ed95fe29a4da49b95b0967b"
+          "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/Idle/B/run.json",
+          "sha256": "9650b5d450145943b870fc5415f399f5ea43cc40076b4d3c36c3611176b6f8c9"
         }
       }
     ],
@@ -34435,10 +35511,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-idle-f15.png",
-      "sha256": "cc8507586597e83735cd7e06b7d09e155a99ff85461ecf36be80a942274d58cf",
-      "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-idle.json",
-      "proofSHA256": "369ebfaa421821e38fdecefebb06713eeb042f876c8af9103f08c2a04c5f819a",
+      "path": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/wiglaf-idle-f15.png",
+      "sha256": "e27f43e64b987e01df6f9946f9c72c5c14c7ed0b9b9effb10674b20bdb109917",
+      "proof": "art/animation-refs/ASSET-WIGLAF-001/tabletop-metal/Wiglaf/input/flow-native-idle.json",
+      "proofSHA256": "70697b13947e60bd43e90927f0a20194f9f64ed72fe4f21bc3ee34f59a0711d1",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -36063,6 +37139,62 @@
         "sha256": "a07383a5557da5a7fba74b797b4c9cdb8d987b9f54876bb7d0fb074fb7471ce8",
         "proof": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/flow-native-death-settle.json",
         "proofSHA256": "44d39468161b16ba48894b6269b1200e35abf0d0cf27dc7d459ab0927825de46",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "LittleJohn-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-idle-f15.png",
+        "sha256": "cc8507586597e83735cd7e06b7d09e155a99ff85461ecf36be80a942274d58cf",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-idle.json",
+        "proofSHA256": "369ebfaa421821e38fdecefebb06713eeb042f876c8af9103f08c2a04c5f819a",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "LittleJohn-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-lunge-f7.png",
+        "sha256": "9b8824390ccab79ec8d4d277b7a3298e329c9086816d5b91f1e5760e1215b2e3",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-lunge.json",
+        "proofSHA256": "b96cfaa907fa3478e3bca43021ac646abbc8a53a86d184d41ed360ed43818053",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "LittleJohn-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-hit-f2.png",
+        "sha256": "558929ea7a6c48f75f709770d9baf4812c8eb5ba6c652adfa419168f3d520142",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-hit-react.json",
+        "proofSHA256": "a8c86b400967bbad53c9a4c41cf4d1cffcdc786379705a499e10f489b1b7a2a9",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "LittleJohn-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-death-f21.png",
+        "sha256": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+        "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-death-settle.json",
+        "proofSHA256": "247e9e429f2055c8ae140344e66ba2831c956029720f6473e91e0dca190d7e5a",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

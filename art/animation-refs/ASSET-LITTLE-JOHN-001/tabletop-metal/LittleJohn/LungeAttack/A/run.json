@@ -2,20 +2,150 @@
   "id": "LittleJohn-LungeAttack-A",
   "clip": "LittleJohn-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
     "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
-    "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png"
+    "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+    "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+      "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинный посох справа, опорная стойка. Короткий толчок верхним концом посоха. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b",
+  "runtimeBaseline": {
+    "fighterKey": "LittleJohn",
+    "assetId": "ASSET-LITTLE-JOHN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_LungeAttack.AM_LittleJohn_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_LungeAttack.uasset",
+      "sha256": "11c035ef97967bf1198ddd7ad091345500a81317edbbecd20b335b9bee1d1b8c"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_LungeAttack.fbx",
+      "sha256": "2166e715c04c8038a880cd4b553823b5ebb845946330323fb0b96c6d5f92e584"
+    }
+  },
+  "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+  "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/ref.mp4",
+    "sha256": "8200216f529cffee2bbe840281d192571198f7588f4951cfd1833a79e44d541c"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/run.json",
+    "sha256": "03cb1fca475b24fac31e388bc53fa26534caa0d5b1f852b316cac28fe4cf969d"
+  },
+  "submittedAt": "2026-11-29T20:14:54.080Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "6bd47a44",
+  "mediaUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b/edit/deaad83d-13f8-4ea9-a998-cf7e61af56a0",
+  "downloadRequestedAt": "2026-11-29T20:17:06.592Z",
+  "downloadedAt": "2026-11-29T20:17:05.424129+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/ref.mp4",
+    "sha256": "8200216f529cffee2bbe840281d192571198f7588f4951cfd1833a79e44d541c",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "461173"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 60,
+        "seconds": 2.5
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_woodsman_striking_with…_6bd47a44.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -47.2,
+      "max_volume": -19.3
+    }
+  },
+  "verifiedAt": "2026-11-29T20:18:19.985Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинный посох справа, опорная стойка. Короткий толчок верхним концом посоха. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/48169fb0-3ed4-48c5-8d31-92c2d3b80b9b"
 }

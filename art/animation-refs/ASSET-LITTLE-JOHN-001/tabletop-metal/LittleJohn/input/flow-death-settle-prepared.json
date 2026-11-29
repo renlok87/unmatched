@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "LittleJohn-DeathSettle",
+  "projectTitle": "Unmatched — LittleJohn DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-death-f21.png",
+    "endSHA256": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "little-john-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+    "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+      "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "LittleJohn",
+    "assetId": "ASSET-LITTLE-JOHN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_DeathSettle.AM_LittleJohn_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_DeathSettle.uasset",
+      "sha256": "886f9a988572b967e1d2dd55f7af42dfb565c1dabd055be211f7c52b47d28926"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_DeathSettle.fbx",
+      "sha256": "0d69c770709e0dd85564162fd20d7aa67bf8599c2ccc8db1a9ef1b33a5caa814"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "LittleJohn-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/A/run.json",
+        "sha256": "75d2bcfb0da03a3e93c29ea723cdd2d78459276e9aa22a99ff7933c42aab0925"
+      }
+    },
+    {
+      "id": "LittleJohn-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/DeathSettle/B/run.json",
+        "sha256": "18939b1c7d0ca2583a68909d6a0cb490d5d28fd1f016383bbd0c63d67e6e587a"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-death-f21.png",
+    "sha256": "c477f52c16b492faf517475aa35cb1d6a254461deb4c9ca3fe524bfa066ac183",
+    "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-death-settle.json",
+    "proofSHA256": "247e9e429f2055c8ae140344e66ba2831c956029720f6473e91e0dca190d7e5a",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

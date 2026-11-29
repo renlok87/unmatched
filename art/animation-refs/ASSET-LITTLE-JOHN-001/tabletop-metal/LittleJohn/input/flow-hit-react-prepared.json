@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "LittleJohn-HitReact",
+  "projectTitle": "Unmatched — LittleJohn HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+    "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+      "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "LittleJohn",
+    "assetId": "ASSET-LITTLE-JOHN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_HitReact.AM_LittleJohn_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_HitReact.uasset",
+      "sha256": "0b4730307af1eeb9d80b45ab185f335310e90957047999a9435d5b9bd3cf1fab"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_HitReact.fbx",
+      "sha256": "3f9dc1f5142cc1beda791e11dc1f0b0192300caa42e0c13d1ae1552566e06669"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/review.json",
+  "variants": [
+    {
+      "id": "LittleJohn-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/run.json",
+        "sha256": "7c9574e8abacb037850d010bc25f849a8030012f17603d66ee8c49ca425fa333"
+      }
+    },
+    {
+      "id": "LittleJohn-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/run.json",
+        "sha256": "83ee8c414cf9b2a9b938a5bfd90ab6c2d669af1448775977ff21430a48be5d5b"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-hit-f2.png",
+    "sha256": "558929ea7a6c48f75f709770d9baf4812c8eb5ba6c652adfa419168f3d520142",
+    "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-hit-react.json",
+    "proofSHA256": "a8c86b400967bbad53c9a4c41cf4d1cffcdc786379705a499e10f489b1b7a2a9",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

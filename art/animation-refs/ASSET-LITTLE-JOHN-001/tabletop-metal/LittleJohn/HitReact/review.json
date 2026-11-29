@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleJohn-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "485a641f5f92437d7f5f743212eec938f334d8311ade902c0157757a96b48369",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-17.8 dBFS) and Y (-12.0 dBFS) fail silent audio (> -60 dBFS), X performs a prolonged deep crouch with pedestal drift (3.96) and late f80 recovery plus tail jump (tailF72_end_maxUpE 10.79), and Y breaks early at f12, adds cartoon impact VFX at f24, and drifts in the tail (6.67)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-17.8 dBFS) and Y (-12.0 dBFS) fail silent audio (> -60 dBFS), X crouches deep past f72 with a 3.96 pedestal spike and tail jump (tailF72_end_maxUpE 10.79), and Y breaks early at f12, spawns cartoon shockwave lines at f24, and drifts in the tail (6.67)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 (startHoldF0_16_maxUpS 2.30), breaks at f24 (up_S 4.82) into a prolonged deep forward crouch across f36-f68 peaking late at f56 (maxUpperVsStart 16.59, maxLowerVsStart 6.34, maxPedestalVsStart 3.96), lingers past f72 (tailF72_end_maxUpE 10.79), settles briefly at f80-f88 (3.02-3.27), and jumps out in tail at f92-f93 (up_E 4.99-5.97, tailF85_end_maxLoS 4.16). Loud audio (-17.8 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 5.46, startHoldF0_16_maxUpS 11.16), peaks early at f22 (maxUpperVsStart 15.15) while adding cartoon shock/impact lines above the head at f24 and spark particles at f52/f72, and drifts out in tail (f80 5.25, f93 6.67; tailF72_end_maxUpE 6.67, tailF85_end_maxLoS 4.33). Loud audio (-12.0 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_LittleJohn_HitReact remains authority. Both variants fail silent audio (-17.8 / -12.0 dBFS); X performs a prolonged deep crouch past f72 with pedestal drift and tail jump; Y breaks early at f12, spawns cartoon impact VFX above the head, and drifts in the tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/A/ref.mp4",
+      "sha256": "35c8cc743a672733e6287b6b6078c61bd0fd84a09679ff1cf5eba647d9edb22e"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/HitReact/B/ref.mp4",
+      "sha256": "ede02d69e28fee021b6eef33c5b5aeb94b082e0af282a163e5d7f1e721e49823"
+    }
+  ],
+  "packet": {
+    "packetId": "485a641f5f92437d7f5f743212eec938f334d8311ade902c0157757a96b48369",
+    "clipId": "LittleJohn-HitReact",
+    "variantMapSha256": "97a07a2f54da8220624cc5a6f17c608f42d68c963d3055089a6865325a987c37",
+    "payloadSha256": {
+      "brief.md": "4f080ad12cf3ec011be2a896cf327532a42d5536b2a434e27dad2393ec096542",
+      "end.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "figure.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "metrics.json": "c4ce569eb9cc4183e7c240bd159eba0b4c869bfa378ef3c63a9d4b1bee309fef",
+      "native-f2.png": "558929ea7a6c48f75f709770d9baf4812c8eb5ba6c652adfa419168f3d520142",
+      "profile.png": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+      "X-dense.jpg": "81ae285370061d409c7d0cadb5462f9a89297098bab4fee7824cc87bd0e74c43",
+      "X-frames.jpg": "6fa114d0be6bc06632216544987f402fa900ce9ce46b18da8605df71ee2562c9",
+      "X.mp4": "994ba3d3bed511747eba0672bd2e82639f682c5a919d35eb556e7c58920102ad",
+      "Y-dense.jpg": "f59f430ae8dfba32a82eda9621ed6142f305f04cfc486eb9fdea344a216cd853",
+      "Y-frames.jpg": "836d85482d0a69ba25c821fa6fed807d481fce5f445f2f4bd361c6b2feca378c",
+      "Y.mp4": "e4887bda562a4acb183296e3d789d4245eeb530772df6680a07699cfefdd1cd7"
+    }
+  }
+}

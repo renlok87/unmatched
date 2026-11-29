@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleJohn-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "6a00137529e4da0dc8a4fd9f791514eff61ceb15bb51ee3cb755ca351b2093dc",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-22.7 dBFS) and Y (-50.2 dBFS) fail silent audio (> -60 dBFS), and both exhibit continuous turntable yaw from f0-f8 with heavy lower-body rotation (maxLowerVsStart X=8.83, Y=6.86), late f48-f56 peaks, and non-returning tails (tailF72_end_maxUpE X=9.40, Y=8.13)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-22.7 dBFS) and Y (-50.2 dBFS) fail silent audio (> -60 dBFS), both break early from f4-f8 with heavy lower-body yaw/slide (maxLowerVsStart 8.83 / 6.86), both peak late (f56 / f48) instead of f34, and both fail to hold Start in the tail (tailF72_end_maxUpE 9.40 / 8.13)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 4.52, lo_S 3.03; startHoldF0_16_maxUpS 7.69) into continuous whole-body turntable yaw peaking late at f56 (maxUpperVsStart 11.20, maxLowerVsStart 8.83), and fails to return/hold in tail (tailF72_end_maxUpE 9.40, f88 up_E 3.31 jumps to f93 6.55, tailF85_end_maxLoS 4.40, maxBgVsStart 3.05). Loud audio (-22.7 dBFS).",
+    "Y": "Breaks early from f4-f8 (f8 up_S 4.81, lo_S 3.17; startHoldF0_16_maxUpS 7.08) into continuous whole-body turntable yaw peaking late at f48 (maxUpperVsStart 9.95, maxLowerVsStart 6.86), and fails to return/hold in tail (tailF72_end_maxUpE 8.13, f88 up_E 3.19 drifts to f93 5.02, tailF85_end_maxLoS 3.51, maxBgVsStart 3.08). Non-silent audio (-50.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_LittleJohn_Idle remains authority. Both variants fail silent audio (-22.7 / -50.2 dBFS) and exhibit continuous whole-body turntable yaw from f0-f8 with heavy lower-body rotation, late f48-f56 peaks, and non-returning tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/ref.mp4",
+      "sha256": "04aaefe72201354fd2dcea016a2add86fe2f7b4273e008d07e5ef229924a0471"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/ref.mp4",
+      "sha256": "d54cd3f3229efe331820d28e66e475175adb5bbd5dd1c8209bcd622d7ad4e331"
+    }
+  ],
+  "packet": {
+    "packetId": "6a00137529e4da0dc8a4fd9f791514eff61ceb15bb51ee3cb755ca351b2093dc",
+    "clipId": "LittleJohn-Idle",
+    "variantMapSha256": "c7a9d48e9a873a2f7d95bcea03da073af9d8b5f26d1efb1858fedf156d2afce2",
+    "payloadSha256": {
+      "brief.md": "9582fbaf9282e487cc6ef20bb35944a4afa207549fe5e54fae5ec080827fa0f5",
+      "end.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "figure.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "metrics.json": "0bd21077fb1f13aa9eb6393b514715df287c12ebc08e1497a13dc17a245f1b6f",
+      "native-f15.png": "cc8507586597e83735cd7e06b7d09e155a99ff85461ecf36be80a942274d58cf",
+      "profile.png": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+      "X-dense.jpg": "a7e55fe95ed1aa1fb43201dac2638ce0f81bd103694e4062fdce1cd0e9cc3400",
+      "X-frames.jpg": "b3e5d72b62f5e705c7c96b928fa879ece901ae4d1c58bd6dcace5879c2de1a96",
+      "X.mp4": "329afdcd8de8054daf6011315eb2977e1960e18c7a21c3bac4dc055e80307e1f",
+      "Y-dense.jpg": "36f4edfa7a1eafe5738ed4f1aa88a8865df8c6e290da195cf418729a4540deae",
+      "Y-frames.jpg": "25ebf3cb594a1c70dc85413576ce893fd9fb96792cd86397dc76698e84cd6e46",
+      "Y.mp4": "95eb0b2ee682e19e651a024373ef729f252bafe26a0331cfb930666e803e5ef4"
+    }
+  }
+}

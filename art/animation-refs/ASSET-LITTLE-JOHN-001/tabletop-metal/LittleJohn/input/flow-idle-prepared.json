@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "LittleJohn-Idle",
+  "projectTitle": "Unmatched — LittleJohn Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "sha256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "endPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.png",
+    "endSHA256": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/side.png",
+    "profileCheckSHA256": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/gemini-landscape.json",
+      "sha256": "add659cef1e29344aeca76dce93975b32c7885fe05ae4e239f21f54cb4cae8c1"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "LittleJohn",
+    "assetId": "ASSET-LITTLE-JOHN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.AM_LittleJohn_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleJohn/H2Anim/AM_LittleJohn_Idle.uasset",
+      "sha256": "b705d38849e95ebcccfd93e505f20d47cf31743ef7d7beb7776acb2bb4ea6280"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-JOHN-001/20261129-combat-motion-source/AM_LittleJohn_Idle.fbx",
+      "sha256": "7ac7fc9ceb11f13ba6206a99b267d065bb133624187b1d4b46e83007d8bfca33"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/review.json",
+  "variants": [
+    {
+      "id": "LittleJohn-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/A/run.json",
+        "sha256": "5d8f32e888861b155491ae1b6981322dff376007ebdceb776d73b7d3ccc1c31e"
+      }
+    },
+    {
+      "id": "LittleJohn-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver bearded woodsman quarterstaff tabletop miniature in the identical supplied Start and End images. Keep his shoulder-length wavy hair, full beard, closed mouth, hooded cloak and rope-belted belted tunic with waist pouch, single tall rough wooden quarterstaff held upright in his right hand resting on the pedestal, empty left hand, laced leather boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/Idle/B/run.json",
+        "sha256": "08bbd49f18f8b4b905c907574ac86a72c29c7b7e5ed95fe29a4da49b95b0967b"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/little-john-idle-f15.png",
+    "sha256": "cc8507586597e83735cd7e06b7d09e155a99ff85461ecf36be80a942274d58cf",
+    "proof": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/input/flow-native-idle.json",
+    "proofSHA256": "369ebfaa421821e38fdecefebb06713eeb042f876c8af9103f08c2a04c5f819a",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

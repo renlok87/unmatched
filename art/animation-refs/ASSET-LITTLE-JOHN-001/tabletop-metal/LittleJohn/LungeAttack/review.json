@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleJohn-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-56.5 dBFS) and Y (-19.3 dBFS) fail silent audio (> -60 dBFS), X is a non-attacking turntable yaw, and Y breaks early at f16, peaks late at f42-f56, and returns late at f84 (tailF72_end_maxUpE 13.51). Y is preferred for timing_cue_only for its clean quarterstaff thrust arc."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-56.5 dBFS) and Y (-19.3 dBFS) fail silent audio (> -60 dBFS), X is a non-strike turntable yaw peaking at f56 (maxLowerVsStart 6.67) with non-returning tail (7.84), and Y breaks early at f16, peaks late at f42 (mad 17.12) with sideways thrust, and lingers past f72 (13.51)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 (startHoldF0_16_maxUpS 2.29), breaks at f24 (up_S 4.74, lo_S 3.10) into a slow non-attacking turntable yaw with quarterstaff grounded peaking late at f56 (maxUpperVsStart 9.52, maxLowerVsStart 6.67), and fails to return/hold in tail (tailF72_end_maxUpE 7.84, f88 up_E 3.09 drifts to f93 4.87, tailF85_end_maxLoS 3.70). Non-silent audio (-56.5 dBFS).",
+    "Y": "Breaks early at f16 (startHoldF0_16_maxUpS 6.67), executes a horizontal/two-handed quarterstaff thrust peaking late at f42-f56 (f42 maxUpperVsStart 17.12, maxLowerVsStart 5.47, maxPedestalVsStart 2.39), lingers past f72 (tailF72_end_maxUpE 13.51), and only recovers at f84 (up_S 3.14). Loud audio (-19.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_LittleJohn_LungeAttack remains authority. Both variants fail silent audio (-56.5 / -19.3 dBFS); X performs a non-strike turntable yaw with non-returning tail; Y breaks early at f16, peaks late at f42, and lingers past f72 (primary noted f16-f84 quarterstaff thrust as timing_cue_only, adversarial rejected due to sideways thrust direction, early break, and late f84 return)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/A/ref.mp4",
+      "sha256": "8200216f529cffee2bbe840281d192571198f7588f4951cfd1833a79e44d541c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-JOHN-001/tabletop-metal/LittleJohn/LungeAttack/B/ref.mp4",
+      "sha256": "5c622779354ef94ec78a1dc24359c697f61b69369b651a8f1dda6a95d206356c"
+    }
+  ],
+  "packet": {
+    "packetId": "69d5accc5dff2c08ecb5f4b3f54421c3885abaa13a35ce1dbfb6bffaf834f91a",
+    "clipId": "LittleJohn-LungeAttack",
+    "variantMapSha256": "98120d1846354a6a3173d8f76bc10575de27cc227b930a02ef6dc14a88924f55",
+    "payloadSha256": {
+      "brief.md": "8e8024c703d4a2077125f1dfe40042ca72a299c5e4e183065ada9c8b0d435994",
+      "end.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "figure.png": "46cd359c1d9e9c6fbb601bc0e898b8ede9d88416d765d38e3594ff25577b0266",
+      "metrics.json": "33266860f937b9fd7b26dd1d5d8d0293417847ee67494351dfa0836db2e78462",
+      "native-f7.png": "9b8824390ccab79ec8d4d277b7a3298e329c9086816d5b91f1e5760e1215b2e3",
+      "profile.png": "d8d4b6e8a35809feae3046ba503a6bc953bafe1ecd6427db75cc9a64582151c0",
+      "X-dense.jpg": "6dc1207569c019a93b6bd036f728b230b0f60e5b002e7d0abd70b57939ad26c3",
+      "X-frames.jpg": "a5d1280cdaaa2c24a67cc700d42bc7b04f9ab6377dea2af449c8a5f1631a99ad",
+      "X.mp4": "8de6a674b9fcc0bec3d360d6620c5dce1b725634cba417ed24bbf46ad1979168",
+      "Y-dense.jpg": "32daf30c40ea7259ac4adc58ad78e79a687408adcd3cbd98f37c08cce154b1e2",
+      "Y-frames.jpg": "8c2423a028b3288f1667156a22594ca32dd40f60b7ea7a4db800221fc0d3e0c8",
+      "Y.mp4": "c89d930faed309038faa5b2ef324140b9fa49453c78883b197826e73b788e30c"
+    }
+  }
+}
