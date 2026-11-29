@@ -421,6 +421,33 @@ bool FUmPendingModalTest::RunTest(const FString&) {
   if (TestEqual(TEXT("Two authoritative choices"), One.PendingChoice.Options.Num(), 2)) {
     TestEqual(TEXT("Original option index"), One.PendingChoice.Options[1].Index, 1);
   }
+  FS08PendingEffect Question;
+  Question.Id = TEXT("hamlet-question:f-0-hero:1:1");
+  Question.Type = TEXT("CHOOSE_ONE");
+  Question.PlayerId = OneIn.ViewerId;
+  Question.Text = TEXT("Выберите ответ Гамлета");
+  Question.Options = {{1, TEXT("Не быть")}, {0, TEXT("Быть")}};
+  One.PendingChoice = Question;
+  One.PendingQueue = {Question};
+  const FUmPendingModel QuestionEn = UmHudPending::Gather(OneIn);
+  TestEqual(TEXT("English Question title"), QuestionEn.Title, FString(TEXT("Hamlet's Question")));
+  TestEqual(TEXT("English Question prompt"), QuestionEn.Text, FString(TEXT("Choose Hamlet's answer.")));
+  TestTrue(TEXT("English labels use each server option index"),
+           QuestionEn.Options == TArray<FString>{TEXT("Not to be"), TEXT("To be")});
+  OneIn.bRu = true;
+  const FUmPendingModel QuestionRu = UmHudPending::Gather(OneIn);
+  TestEqual(TEXT("Russian Question prompt"), QuestionRu.Text, Question.Text);
+  TestTrue(TEXT("Russian labels use server order"),
+           QuestionRu.Options == TArray<FString>{TEXT("Не быть"), TEXT("Быть")});
+  TestEqual(TEXT("Server index stays unchanged"), One.PendingChoice.Options[0].Index, 1);
+
+  One.PendingChoice.Id = TEXT("hamlet-question-damage:f-0-hero:1:2");
+  One.PendingChoice.Type = TEXT("TARGET_FIGHTER");
+  One.PendingChoice.Text = TEXT("Нанесите 2 урона одному из своих бойцов");
+  One.PendingQueue = {One.PendingChoice};
+  TestTrue(TEXT("Russian Question cost"), UmHudPending::Gather(OneIn).Text.StartsWith(One.PendingChoice.Text));
+  OneIn.bRu = false;
+  TestTrue(TEXT("English Question cost"), UmHudPending::Gather(OneIn).Text.StartsWith(TEXT("Deal 2 damage to one of your fighters.")));
   // ---- the number ▲▼ ----
   FUmNumberModel NM;
   NM.Min = 1;
