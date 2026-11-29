@@ -1,0 +1,89 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-DeathSettle-Flow-R4",
+  "packetId": "f03032277c12515db3299713bcc6d44a2cf0c60b91601fd5367e0a65f3de12f9",
+  "packet": {
+    "packetId": "f03032277c12515db3299713bcc6d44a2cf0c60b91601fd5367e0a65f3de12f9",
+    "clipId": "Wolf-H2-DeathSettle-Flow-R4",
+    "variantMapSha256": "6bb568d84797df2fcd4999f53f9cb2dc4286ea570d47575f84d0cdc4994b4beb",
+    "payloadSha256": {
+      "X.mp4": "edb5107a4ddc5042e99ecdddcca62b606aadb590ea131e3bcb82478247315abd",
+      "Y.mp4": "35e8f88af246973e1c0908cc5630e9cd52a8aba1277ef38609daf8d91f6c34d0",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "203c60c8072772d5cd91c094cdf213c3852c90a012a3b3de57f8228092b49c49",
+      "Y-frames.jpg": "0e431b3dbcd75dcfefb5e45c75e0b8c53eb4e80c3c72a97c937310d0049f9dd8",
+      "brief.md": "8af4860f8acfb040d1d6e1c1dc1a5b4dd2e6b78eb301e7e3adbc1446cbc54914",
+      "end.png": "0b4ad75ba0439798008dfa0c4f695033f1e085631e9fb3eb6d4fd267e86d75f0"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "Both preserve the side rim at native pixel precision. Three clearly visible toe patches shift 0–1 px and the partially occluded rear inner paw has a weak apparent 2 px maximum. The projected tail-to-hind-leg channel narrows in both, as in the target still.",
+        "X f68–73 reaches 125–140 native px below target with mostly straight forelegs. Y f54–63 reaches 150–170 px below and projects across the far foreleg. The rump lowers mainly during muzzle recovery.",
+        "Both are closest to the target at f88 (3.667 s). By f93, X/Y rise approximately 15–25 px above target. The clips end during motion with no hold."
+      ],
+      "packetId": "f03032277c12515db3299713bcc6d44a2cf0c60b91601fd5367e0a65f3de12f9",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "The pedestal registers zero integer-pixel shift in three regions over 94 frames each. Foot ROI registrations are stable, with the hidden hind paw lower confidence. Tail remains visible, with its root occluded.",
+        "Target muzzle y≈384. X f70–73 reaches y≈517–520 and Y f56–64 reaches y≈552–555. Both recover to target at f88, then X reaches y≈369–371 and Y reaches y≈356–360 at f93. Head and ruff MAE to target rises from 4.4 at f88 to 11.6 in X and 13.2 in Y at f93.",
+        "Uniformly sampling 21 intervals skips exact f88 and puts X’s lower-body motion in only the last 3–4 intervals. Key a coordinated descent and reach the terminal stance by interval 17–18 to leave a hold."
+      ],
+      "packetId": "f03032277c12515db3299713bcc6d44a2cf0c60b91601fd5367e0a65f3de12f9",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "evidence": [
+        "Y offers earlier load and visibly more progressive bending at f70–88. X has cleaner lower silhouettes at the deep dip and a target-like f88 still. In both, the most stable beat is the wrong deep pose and f88 remains a moving pose. Both then lift past target.",
+        "Y f70–88 can inform screen-left hind and center foreleg bends. Use Y f76–88 for the screen-right carpus because the muzzle no longer obscures it. X f82–88 gives more abrupt ankle landmarks. Avoid inferring actual contact forces, body path, tail clearance in 3D or head trajectory from those windows."
+      ],
+      "packetId": "f03032277c12515db3299713bcc6d44a2cf0c60b91601fd5367e0a65f3de12f9",
+      "choice": "retake"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "movementExcerpts": [
+    {
+      "variant": "A",
+      "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R4/A/ref.mp4",
+      "sha256": "2429c3dc8aa55e36a79134c9b7dbbcf55693c9bb2d1c331a9918c0102e0298bb",
+      "frames": [
+        70,
+        88
+      ],
+      "seconds": [
+        2.917,
+        3.667
+      ],
+      "scope": "Lower limb bending only. Use f76–88 for the screen-right carpus."
+    },
+    {
+      "variant": "B",
+      "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R4/B/ref.mp4",
+      "sha256": "544a24da6c5e959eb7befdf5280e2ec7f945a03309f7b6fec12040f6a083344c",
+      "frames": [
+        88,
+        88
+      ],
+      "seconds": [
+        3.667,
+        3.667
+      ],
+      "scope": "Planted terminal shape as a single still."
+    }
+  ],
+  "retakeBrief": "Lead with coordinated chest and pelvis lowering, preserve all four contacts, give the neck one shallow arc that stops at end.png, and reserve the final portion for a fixed pose.",
+  "audioObservation": "The original files include audio. Measured peaks: −42.5 dB (A), −48.9 dB (B)."
+}
