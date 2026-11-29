@@ -112,8 +112,14 @@ def verified_pairs(plan, selected):
                 raise ValueError(f"Invalid run receipts for {key}")
             if finished[0]["input"] != finished[1]["input"]:
                 raise ValueError(f"Different input in {key}")
-            if finished[0]["settings"] != finished[1]["settings"]:
-                message = f"Different Gemini settings in {key}; excluded from blind comparison"
+            provider = finished[0].get("provider")
+            if (
+                not isinstance(provider, str)
+                or not provider.strip()
+                or provider != finished[1].get("provider")
+                or finished[0]["settings"] != finished[1]["settings"]
+            ):
+                message = f"Missing or different providers or generation settings in {key}; excluded from blind comparison"
                 if selected:
                     raise ValueError(message)
                 print(message, file=sys.stderr)
