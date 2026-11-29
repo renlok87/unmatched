@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T17:38:08+00:00",
+  "updatedAt": "2026-11-29T17:42:26+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -26795,9 +26795,278 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "BessHoudini-Idle",
+      "projectTitle": "Unmatched — BessHoudini Idle A-B",
+      "projectUrl": "https://flow.google.com/project/73321a97-a9ff-4eb9-b9ce-2ce368a2fe85",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.png",
+        "sha256": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+        "endPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.png",
+        "endSHA256": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/side.png",
+        "profileCheckSHA256": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.json",
+          "sha256": "c374d570d8ab295a585e6f182c8e03c25a278b653b558ba2dd589aa9b5f99f41"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "BessHoudini",
+        "assetId": "ASSET-BESS-HOUDINI-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle.AM_BessHoudini_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle.uasset",
+          "sha256": "b72e968136b41228df912d80a502bbba23fc3db8519355791d7199c72a712874"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261129-combat-motion-source/AM_BessHoudini_Idle.fbx",
+          "sha256": "eef6e4a95ce45ed0bfee8d0997f7cb0e735fa4bb5aa8b57b70938f363ce9d549"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/review.json",
+      "variants": [
+        {
+          "id": "BessHoudini-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/ref.mp4",
+            "sha256": "8a4dcd069c79917f72d20ff6ad6174fc0b97d91bb7c15f217125ed8a337dfdc2"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/run.json",
+            "sha256": "763c361b478ec2f5a0258450e06e9da72a58f88e41b4d33f096b72820558d440"
+          },
+          "submittedAt": "2026-11-29T17:38:04Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "0e506521",
+          "mediaUrl": "https://flow.google.com/project/73321a97-a9ff-4eb9-b9ce-2ce368a2fe85/edit/9aa35be4-5be7-4467-9b67-4af7cf107bd1",
+          "downloadRequestedAt": "2026-11-29T17:40:18Z",
+          "downloadedAt": "2026-11-29T17:40:17.964581+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/ref.mp4",
+            "sha256": "8a4dcd069c79917f72d20ff6ad6174fc0b97d91bb7c15f217125ed8a337dfdc2",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "448840"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_moving_head_sli…_0e506521.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.6,
+              "max_volume": -45.4
+            }
+          },
+          "verifiedAt": "2026-11-29T17:41:30.095Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fb4034b0f7452998e5269151444743012808f70f816e9f61405451d67b9f4851",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/review.json"
+          }
+        },
+        {
+          "id": "BessHoudini-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/ref.mp4",
+            "sha256": "29fa177a19a9bc36cd06d021a69447bc3ab1fef2ed015de12d40a089c726535b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/run.json",
+            "sha256": "ed15f1a8c7d3b3e430625c1a62ad0ea5c2d0f741bee92966211fb8164b5250b0"
+          },
+          "submittedAt": "2026-11-29T17:39:15Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "62925d68",
+          "mediaUrl": "https://flow.google.com/project/73321a97-a9ff-4eb9-b9ce-2ce368a2fe85/edit/a4ecce08-dc35-4509-947a-bd079726db18",
+          "downloadRequestedAt": "2026-11-29T17:40:34Z",
+          "downloadedAt": "2026-11-29T17:40:34.515269+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/ref.mp4",
+            "sha256": "29fa177a19a9bc36cd06d021a69447bc3ab1fef2ed015de12d40a089c726535b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "315166"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_stage_assistant_breath…_62925d68.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -68.2,
+              "max_volume": -42.6
+            }
+          },
+          "verifiedAt": "2026-11-29T17:41:30.095Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "fb4034b0f7452998e5269151444743012808f70f816e9f61405451d67b9f4851",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-idle-f15.png",
+        "sha256": "f7c384ab1939d39a8702a4f2fcd164dbbb07e22dd0ca28281b79dfb22187caab",
+        "proof": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/flow-native-idle.json",
+        "proofSHA256": "4e0c631a954f7e5deebb1ec0addcc45ddf784ad847d00bb7b587a1535a813df3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "fb4034b0f7452998e5269151444743012808f70f816e9f61405451d67b9f4851",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "BessHoudini-Idle-A",
+  "nextGenerationVariant": "BessHoudini-LungeAttack-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -26813,8 +27082,8 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "BessHoudini-Idle",
-    "projectTitle": "Unmatched — BessHoudini Idle A-B",
+    "clip": "BessHoudini-LungeAttack",
+    "projectTitle": "Unmatched — BessHoudini LungeAttack A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
@@ -26843,70 +27112,70 @@
       "fighterKey": "BessHoudini",
       "assetId": "ASSET-BESS-HOUDINI-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle.AM_BessHoudini_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_LungeAttack.AM_BessHoudini_LungeAttack",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 15,
+      "runtimeIntervals": 14,
+      "runtimeKeys": 15,
+      "runtimeLoop": false,
+      "durationSeconds": 0.5833333333333334,
+      "nativeBoardFrame": 7,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_Idle.uasset",
-        "sha256": "b72e968136b41228df912d80a502bbba23fc3db8519355791d7199c72a712874"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_LungeAttack.uasset",
+        "sha256": "ac89064d2f90363704bd0465348569b65b8e41115843a24c7af318f12fd7ccba"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261129-combat-motion-source/AM_BessHoudini_Idle.fbx",
-        "sha256": "eef6e4a95ce45ed0bfee8d0997f7cb0e735fa4bb5aa8b57b70938f363ce9d549"
+        "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261129-combat-motion-source/AM_BessHoudini_LungeAttack.fbx",
+        "sha256": "47d2470f8b45d8fe9a465012031371223bcb884146ff3a3bd89459d7a96be31d"
       }
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.7,
-      "oneAccentAround": 1.4,
-      "exactEndFrom": 2.25,
+      "holdStartUntil": 1.1,
+      "oneAccentAround": 1.45,
+      "exactEndFrom": 1.9,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/review.json",
     "variants": [
       {
-        "id": "BessHoudini-Idle-A",
+        "id": "BessHoudini-LungeAttack-A",
         "variant": "A",
         "status": "prepared",
-        "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/run.json",
+        "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+        "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+        "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/run.json",
-          "sha256": "763c361b478ec2f5a0258450e06e9da72a58f88e41b4d33f096b72820558d440"
+          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/A/run.json",
+          "sha256": "72ab8e7ad7cd9aa3d121602435c5c89bac5610f4ed176f06da2a342f2b9beef7"
         }
       },
       {
-        "id": "BessHoudini-Idle-B",
+        "id": "BessHoudini-LungeAttack-B",
         "variant": "B",
         "status": "prepared",
-        "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/run.json",
+        "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+        "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/run.json",
-          "sha256": "ed15f1a8c7d3b3e430625c1a62ad0ea5c2d0f741bee92966211fb8164b5250b0"
+          "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/LungeAttack/B/run.json",
+          "sha256": "c15a157365c16ea911e08f61f29328f4519350de6fe2e98802b8c72fdf08ce3e"
         }
       }
     ],
     "peakControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 7,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-idle-f15.png",
-      "sha256": "f7c384ab1939d39a8702a4f2fcd164dbbb07e22dd0ca28281b79dfb22187caab",
-      "proof": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/flow-native-idle.json",
-      "proofSHA256": "4e0c631a954f7e5deebb1ec0addcc45ddf784ad847d00bb7b587a1535a813df3",
+      "timeSeconds": 0.2916666666666667,
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-lunge-f7.png",
+      "sha256": "a2e342637b7ca04b2230607f6fe2d81177be06fd833bca0e07b9017f14c35d9b",
+      "proof": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/flow-native-lunge.json",
+      "proofSHA256": "d1268e0d74beb62804772925cf2750f85fb57d7f6db7d10734e277824ffd6494",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -28140,6 +28409,20 @@
         "proof": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/flow-native-death-settle.json",
         "proofSHA256": "f67525b06a1dc0ff0d3af2faca7cead9e8c2a5b9c472668e7f42bcec35880b8b",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "BessHoudini-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-idle-f15.png",
+        "sha256": "f7c384ab1939d39a8702a4f2fcd164dbbb07e22dd0ca28281b79dfb22187caab",
+        "proof": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/flow-native-idle.json",
+        "proofSHA256": "4e0c631a954f7e5deebb1ec0addcc45ddf784ad847d00bb7b587a1535a813df3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
       }
     }
   },

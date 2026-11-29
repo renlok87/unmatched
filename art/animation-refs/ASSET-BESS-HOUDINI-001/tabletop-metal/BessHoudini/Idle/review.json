@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BessHoudini-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fb4034b0f7452998e5269151444743012808f70f816e9f61405451d67b9f4851",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-45.4 dBFS) and Y (-42.6 dBFS) exceed -60 dBFS audio limit, both break Start early (startHoldF0_16_maxUpS X=7.79, Y=4.85) and miss f54 return (tailF72_end_maxUpE X=8.21, Y=5.53); X also performs a full turntable spin."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-45.4 / -42.6 dBFS > -60 dBFS), break Start before f16 (startHoldF0_16_maxUpS 7.79 / 4.85), exhibit prohibited turntable yaw (90-degree spin in X), and fail to return and hold Start through f95 (tailF72_end_maxUpE 8.21 / 5.53)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -45.4 dBFS). Breaks Start immediately at f4 (up_S=5.65, startHoldF0_16_maxUpS=7.79) into a full 90-degree turntable spin to side profile across f52-f72 (maxUpperVsStart f58 mad=8.74, maxLowerVsStart=6.34, maxPedestalVsStart=2.60) and fails f54 return and tail hold (tailF72_end_maxUpE=8.21, f93 up_E=6.77, tailF85_end_maxLoS=3.78, maxBgS=3.07).",
+    "Y": "Non-silent audio (max -42.6 dBFS). Holds f0-f4 then breaks Start early at f8-f16 (up_S 3.38->4.85, startHoldF0_16_maxUpS=4.85), peaks late at f43 (mad=7.11, maxLowerVsStart=3.59), misses f54 return (f52 up_E=6.84, f56 up_S=6.73), and fails tail hold (tailF72_end_maxUpE=5.53, f93 up_E=4.00, maxPedestalVsStart=2.08, maxBgS=3.10)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_BessHoudini_Idle remains authority. Both X and Y fail silent audio (-45.4 / -42.6 dBFS), break Start before f16, and fail f54 return and tail hold; X performs a full turntable spin while primary noted Y f8-f72 subtle breath cue and adversarial rejected cues due to early break, yaw, and tail mismatch."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/A/ref.mp4",
+      "sha256": "8a4dcd069c79917f72d20ff6ad6174fc0b97d91bb7c15f217125ed8a337dfdc2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/Idle/B/ref.mp4",
+      "sha256": "29fa177a19a9bc36cd06d021a69447bc3ab1fef2ed015de12d40a089c726535b"
+    }
+  ],
+  "packet": {
+    "packetId": "fb4034b0f7452998e5269151444743012808f70f816e9f61405451d67b9f4851",
+    "clipId": "BessHoudini-Idle",
+    "variantMapSha256": "9250852cb95c621d22e43fe1b30ac19c52a0dc95f310faf7b16e1e3dd410c209",
+    "payloadSha256": {
+      "brief.md": "86d8b2ffb5c9a5fe895dfd562a002af6f2ef2444dfd167a8a06dda9dd448bc69",
+      "end.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "figure.png": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+      "metrics.json": "aa3ea9ed979799583d0a6724f3d7b4da8353092e4b283fb72fd74e1664917eba",
+      "native-f15.png": "f7c384ab1939d39a8702a4f2fcd164dbbb07e22dd0ca28281b79dfb22187caab",
+      "profile.png": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+      "X-dense.jpg": "4f18ec30cb9d986a0577b0f226794e7f58bcbca10e35b6f91c24934d7b46127b",
+      "X-frames.jpg": "7e8efc7f8b47fdc95b1434461bbf57f32a679fcdcaa22c2aa14169daa370fd8e",
+      "X.mp4": "16569d5af8d588ff1860362c4f25d770231b2af713c6088c273c8f16e5e2e2b9",
+      "Y-dense.jpg": "58f6b9331f80fc645ee724af45d12e1c3a92091419360eee83da328489673c5d",
+      "Y-frames.jpg": "ecab163939c05fcb23e9381d5f902b1b8112a7a6b56180ce04f73ce996296033",
+      "Y.mp4": "491ea69888d8c85136119e28255f0f4114686730b8f73ba0ffe70bfb0b22ed9c"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "BessHoudini-DeathSettle",
+  "projectTitle": "Unmatched — BessHoudini DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.png",
+    "sha256": "21b84e3331b79bbfff667fd246da59ffce32ec3c948f36e7d98f80e7f64f0a5e",
+    "endPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-death-f21.png",
+    "endSHA256": "49f727b941b533ba1c6dceac96449fe115f944220c4a0194b65ce16e4be570cc",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "bess-houdini-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/side.png",
+    "profileCheckSHA256": "10741d997bbebf7fc4cd9296efb32f871e2bc9a23d6dd70a7d0c5bc15321b62d",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/gemini-landscape.json",
+      "sha256": "c374d570d8ab295a585e6f182c8e03c25a278b653b558ba2dd589aa9b5f99f41"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "BessHoudini",
+    "assetId": "ASSET-BESS-HOUDINI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_DeathSettle.AM_BessHoudini_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/BessHoudini/H2Anim/AM_BessHoudini_DeathSettle.uasset",
+      "sha256": "a3eeecddc56ce55ca670a7aea8ff8760b723fe1960e4e979d90a6af236953307"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BESS-HOUDINI-001/20261129-combat-motion-source/AM_BessHoudini_DeathSettle.fbx",
+      "sha256": "2c8ec88ee74f6654b31e015a68ff05068aa846ecbeb601a4b98afe7ec2e73f3b"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "BessHoudini-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/A/run.json",
+        "sha256": "2b0856070355e6249d2a328b9ed66686594bc71a9747261b36c58d5b6e733bf5"
+      }
+    },
+    {
+      "id": "BessHoudini-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver vintage stage assistant tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, bobbed wavy hair with beaded headband and single upright feather on the left side, tailored cropped jacket over fringed layered dress, right hand holding the single large keyring with four hanging keys, empty left hand, both ankle-strap heeled shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/DeathSettle/B/run.json",
+        "sha256": "d95463556d16e5f5c52417cfc0b10779accdea62c3113442a47ae6dc74e90063"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/bess-houdini-death-f21.png",
+    "sha256": "49f727b941b533ba1c6dceac96449fe115f944220c4a0194b65ce16e4be570cc",
+    "proof": "art/animation-refs/ASSET-BESS-HOUDINI-001/tabletop-metal/BessHoudini/input/flow-native-death-settle.json",
+    "proofSHA256": "fc89f3870024ac36c1beea55979c838a9a2eb13ba73832bd85ccc3f9d48f2fbe",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}
