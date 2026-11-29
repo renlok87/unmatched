@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:42:35+00:00",
+  "updatedAt": "2026-11-29T10:44:56+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -17003,9 +17003,263 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Bigfoot-DeathSettle",
+      "projectTitle": "Unmatched — Bigfoot DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "flowAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+        "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+          "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Bigfoot",
+        "assetId": "ASSET-BIGFOOT-001",
+        "installedIdle": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+          "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+        },
+        "rig": {
+          "root": null
+        },
+        "nativeDeathSettleAvailable": false,
+        "targetPlanTiming": {
+          "fps": 24,
+          "intervals": 21,
+          "lastPose": "terminal"
+        },
+        "implementationGate": "Articulated skin and a final in-game pose need verification before motion transfer."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "Bigfoot-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Небольшое оседание груди и подбородка.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let the chest and chin lower slightly as one weighted motion. The original long hands remain empty and low; keep the shape of the back and the fur consistent. Both knees stay close to their original pose.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
+            "sha256": "149637dca9c13bd26587d748b5003590c85f7c4050520c3c05807c6fc703dfd3"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/ref.mp4",
+            "sha256": "4eb5870d220975e2e73a73e5de7723260b5bf4bfe83ae849b40cbdeabe426745"
+          },
+          "submittedAt": "2026-11-29T10:42:14.715Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a965af9c",
+          "mediaUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806/edit/b0e140d8-babb-4e19-87c1-4bcd25c5f73a",
+          "downloadRequestedAt": "2026-11-29T10:43:05.799Z",
+          "downloadedAt": "2026-11-29T10:43:08.892598+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/ref.mp4",
+            "sha256": "4eb5870d220975e2e73a73e5de7723260b5bf4bfe83ae849b40cbdeabe426745",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "464331"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 53,
+                "seconds": 2.208
+              },
+              {
+                "frame": 77,
+                "seconds": 3.208
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Silver_Bigfoot_tabletop_miniatur…_a965af9c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -67.0,
+              "max_volume": -46.3
+            }
+          },
+          "verifiedAt": "2026-11-29T10:43:25.398Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "Bigfoot-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Небольшое опускание плеча и длинной руки.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let one shoulder and its already low empty arm relax a fraction first, then let the chin settle. Keep the opposite hand low and unchanged. Both soles bear weight without a shift or step.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+            "sha256": "8c124198c7e3780f20b78197f60195b7176c4c7e91ad6ce92cd3c6a1ae12daaa"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4",
+            "sha256": "ec9abf44b57682c6292286118f36b8c72b2cacbe62a090e20741ffc325004a59"
+          },
+          "submittedAt": "2026-11-29T10:42:18.608Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "a30020f8",
+          "mediaUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806/edit/74e2df8f-75bf-4b3c-972c-ed3219cebf46",
+          "downloadRequestedAt": "2026-11-29T10:43:13.533Z",
+          "downloadedAt": "2026-11-29T10:43:15.748437+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4",
+            "sha256": "ec9abf44b57682c6292286118f36b8c72b2cacbe62a090e20741ffc325004a59",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "470780"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 53,
+                "seconds": 2.208
+              },
+              {
+                "frame": 77,
+                "seconds": 3.208
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Bigfoot_miniature_holding_pose_a30020f8.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -71.4,
+              "max_volume": -53.8
+            }
+          },
+          "verifiedAt": "2026-11-29T10:43:25.398Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json"
+          }
+        }
+      ],
+      "referenceClass": "concept_only",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Bigfoot-DeathSettle-A",
+  "nextGenerationVariant": "RobinHood-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -17021,19 +17275,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Bigfoot-DeathSettle",
-    "projectTitle": "Unmatched — Bigfoot DeathSettle A-B",
-    "projectUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806",
+    "clip": "RobinHood-Idle",
+    "projectTitle": "Unmatched — RobinHood Idle A-B",
+    "projectUrl": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613",
     "status": "rendering",
     "input": {
-      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
-      "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+      "sha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+      "endPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+      "endSHA256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
       "flowAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
-      "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png",
+      "profileCheckSHA256": "61197f000e3945acbc56585d2da4fe354915bd6769bb75d97b91fb21fa5e2ce3",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
-        "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.json",
+        "sha256": "ca3b4e65377b5c8dc62544058a0296bbe7ba337f576519187fb704bde3f2e339"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -17043,69 +17300,109 @@
         1536,
         864
       ],
-      "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
+      "flowAssetProject": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613"
     },
     "runtimeBaseline": {
-      "fighterKey": "Bigfoot",
-      "assetId": "ASSET-BIGFOOT-001",
-      "installedIdle": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
-        "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+      "checkedAtCommit": "1a02d8303865d957a05e96cce1dead1e2fa4f7c6",
+      "fighterKey": "RobinHood",
+      "assetId": "ASSET-ROBIN-HOOD-001",
+      "sourceGate": "source_identified",
+      "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.AM_RobinHood_Idle",
+      "runtimeBoneCount": 5,
+      "runtimeFPS": 24,
+      "runtimeIntervals": 56,
+      "runtimeKeys": 57,
+      "runtimeLoop": true,
+      "durationSeconds": 2.3333333333333335,
+      "nativeBoardFrame": 16,
+      "nativeBoardFrameSeconds": 0.6666666666666666,
+      "installedAnimation": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_Idle.uasset",
+        "sha256": "17df6ff1ee4d182efc90ec0a47299c556a41a01f78d9fdead79ccbbf270dee0a"
       },
-      "rig": {
-        "root": null
+      "boardProof": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+        "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+        "boards": [
+          "Marmoreal",
+          "Sarpedon"
+        ],
+        "frame": 16,
+        "rootDeltaUU": 0
       },
-      "nativeDeathSettleAvailable": false,
-      "targetPlanTiming": {
+      "legacyPlanTiming": {
         "fps": 24,
-        "intervals": 21,
-        "lastPose": "terminal"
+        "intervals": 60,
+        "loop": true,
+        "lastPose": "rest",
+        "contactFrame": null
       },
-      "implementationGate": "Articulated skin and a final in-game pose need verification before motion transfer."
+      "legacyPlanHandoff": {
+        "currentClips": "idle_only",
+        "rigAction": "skin_for_animation"
+      },
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261129-combat-motion-source/AM_RobinHood_Idle.fbx",
+        "sha256": "d098578a15fa02cc40564b75e914ec55451abb2bcaa56a2196a1e55db2a9518d"
+      }
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 0.7,
-      "exactEndFrom": 2.2,
-      "holdEndUntil": 4
+      "holdStartUntil": 1.25,
+      "oneAccentAround": 1.48,
+      "exactEndFrom": 1.75,
+      "holdEndUntil": 4,
+      "maxMotionWindow": 0.5,
+      "minimumStillFraction": 0.875
     },
-    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json",
     "variants": [
       {
-        "id": "Bigfoot-DeathSettle-A",
+        "id": "RobinHood-Idle-A",
         "variant": "A",
         "status": "submitted",
-        "boundedDirection": "Небольшое оседание груди и подбородка.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let the chest and chin lower slightly as one weighted motion. The original long hands remain empty and low; keep the shape of the back and the fur consistent. Both knees stay close to their original pose.",
+        "boundedDirection": "Короткий наклон головы, руки и лук неподвижны.",
+        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Tip his head a little as if listening and immediately return it. Keep both hands, bow, quiver, chest and hips steady. Keep all arrows in the quiver.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
-          "sha256": "149637dca9c13bd26587d748b5003590c85f7c4050520c3c05807c6fc703dfd3"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
+          "sha256": "2a5ee0e097e399f13795f9d828728d3cb3894bd3dedf826daea67add1758c4c7"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/A/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:42:14.715Z",
+        "submittedAt": "2026-11-29T10:44:31.233Z",
         "inputVerified": true
       },
       {
-        "id": "Bigfoot-DeathSettle-B",
+        "id": "RobinHood-Idle-B",
         "variant": "B",
         "status": "submitted",
-        "boundedDirection": "Небольшое опускание плеча и длинной руки.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let one shoulder and its already low empty arm relax a fraction first, then let the chin settle. Keep the opposite hand low and unchanged. Both soles bear weight without a shift or step.",
+        "boundedDirection": "Лёгкое расслабление правого плеча.",
+        "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the two identical supplied Start and End images. Preserve both soles on their original marks, the original full round pedestal, fixed camera, scale and lighting. Keep the original upright longbow and continuous string in his left hand, the quiver fixed behind his right shoulder and the original clothing. Hold exact Start through 1.25 s. Make one very small upper-body motion near 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Keep it silent. Let the right shoulder relax by a fraction, then come back into place naturally. Hold both hands low in their original positions and pin the bow and quiver. Keep his head facing the same way.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
-          "sha256": "8c124198c7e3780f20b78197f60195b7176c4c7e91ad6ce92cd3c6a1ae12daaa"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
+          "sha256": "def7d00370aca2a8608f60c1d4dfd88256c8367c24365432a20aa899a1a5dacd"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/B/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:42:18.608Z",
+        "submittedAt": "2026-11-29T10:44:34.420Z",
         "inputVerified": true
       }
     ],
-    "referenceClass": "concept_only"
+    "peakControl": {
+      "status": "control_prepared",
+      "frame": 15,
+      "fps": 24,
+      "timeSeconds": 0.625,
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-idle-f15.png",
+      "sha256": "19ddef48a8a1ec9010651f0a1f7c80d20f53ee26781b4aca88d39d797c468477",
+      "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-idle.json",
+      "proofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9",
+      "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
+    },
+    "inputUploadConfirmedAt": "2026-11-29T10:44:26.833Z"
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -17771,6 +18068,24 @@
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
         "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
         "use": "Exact neutral in Start. No native terminal reference; concept only."
+      }
+    },
+    "RobinHood-Idle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-idle-prepared.json",
+        "sha256": "636ea5470bb94a7bfc886361166ba8c5ba6cfeadc331dfa6af4460fb56d509e5"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-idle-f15.png",
+        "sha256": "19ddef48a8a1ec9010651f0a1f7c80d20f53ee26781b4aca88d39d797c468477",
+        "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-idle.json",
+        "proofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9",
+        "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
       }
     }
   },

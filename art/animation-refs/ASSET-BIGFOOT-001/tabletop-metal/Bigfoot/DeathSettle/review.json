@@ -1,0 +1,76 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Bigfoot-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and side profile for a concept without an installed terminal pose, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "referenceClass": "concept_only",
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "By f9 X near sole shifts ~11 px and Y ~9 px. X mostly yaws without a separate settle. Y's head and chest lower across f37–55, but continue past f53 and the whole figure turns to the end. X and Y final images differ considerably from their own f53. Y f40–46 suggests direction only."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X silhouette top remains at stock height at f53. Y has a visible descent but reaches deepest f59, then lifts and turns. Y f38–41 head/chest down ~11 px, rim stationary but both toe patches slide ~2 px. No terminal hold. Quiet audio in both."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Early, sustained whole-figure yaw displaces the soles, with little separate chest descent.",
+    "Y": "Visible head and chest descent occurs during a full turn, late peak and continued drift, leaving no fixed end pose."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "startFrame": 40,
+        "endFrame": 41,
+        "startSeconds": 1.667,
+        "endSeconds": 1.708,
+        "allowed": "Direction of a slight head and chest descent only. Re-author against fixed soles with no source trajectory or terminal-pose transfer.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "A future articulated rig needs its own authored terminal posture and a held end; pin both soles and preserve exact camera and pedestal."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/A/ref.mp4",
+      "sha256": "4eb5870d220975e2e73a73e5de7723260b5bf4bfe83ae849b40cbdeabe426745"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4",
+      "sha256": "ec9abf44b57682c6292286118f36b8c72b2cacbe62a090e20741ffc325004a59"
+    }
+  ],
+  "packet": {
+    "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+    "clipId": "Bigfoot-DeathSettle",
+    "variantMapSha256": "8537317bcecf61f49ddc4ceed0aa1cdbcd6a3003ee90ba6b13e51d2e0009009a",
+    "payloadSha256": {
+      "brief.md": "f6395b0404be203a66c11ff43a97ab3080da8948c48c1c899865dd91e0caa08b",
+      "figure.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "profile.png": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+      "X-frames.jpg": "b82454e0fea136f4635bf7eaa52e87ef1fce31828d52a347fdffa98dde49c51c",
+      "X.mp4": "782699ed423e6de0a1a67bc0c134ba7ad820dc982cdb9b2ef3b30146c168b1b7",
+      "Y-frames.jpg": "e1f62e0cfa4069dd700b0e93fdb137ddafd75deff9970de51c58a7b1a3ad6e12",
+      "Y.mp4": "ab193d325fdbb14bf3f0d440b2bb93fcbab44e0cdaee7a7c632616356afd0c25"
+    }
+  }
+}

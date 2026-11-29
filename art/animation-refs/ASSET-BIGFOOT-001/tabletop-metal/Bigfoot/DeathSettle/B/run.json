@@ -2,20 +2,147 @@
   "id": "Bigfoot-DeathSettle-B",
   "clip": "Bigfoot-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
     "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
-    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png"
+    "flowAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Опускает одно плечо и переносит массу на согнутое колено. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature beginning in the supplied Start frame. Preserve the original heavy sculpted fur, closed mouth, broad flat feet, empty hands and full round base. Fixed camera, scale and lighting. Both soles stay supported on their original marks and the pedestal rim stays fixed. Hold the starting pose through 0.70 s. Slowly reach one small lower terminal posture by 2.20 s and hold that exact posture through 4.00 s. Keep the shot silent. Let one shoulder and its already low empty arm relax a fraction first, then let the chin settle. Keep the opposite hand low and unchanged. Both soles bear weight without a shift or step.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806",
+  "runtimeBaseline": {
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "installedIdle": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "rig": {
+      "root": null
+    },
+    "nativeDeathSettleAvailable": false,
+    "targetPlanTiming": {
+      "fps": 24,
+      "intervals": 21,
+      "lastPose": "terminal"
+    },
+    "implementationGate": "Articulated skin and a final in-game pose need verification before motion transfer."
+  },
+  "referenceClass": "concept_only",
+  "boundedDirection": "Небольшое опускание плеча и длинной руки.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+    "sha256": "8c124198c7e3780f20b78197f60195b7176c4c7e91ad6ce92cd3c6a1ae12daaa"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4",
+    "sha256": "ec9abf44b57682c6292286118f36b8c72b2cacbe62a090e20741ffc325004a59"
+  },
+  "submittedAt": "2026-11-29T10:42:18.608Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "a30020f8",
+  "mediaUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806/edit/74e2df8f-75bf-4b3c-972c-ed3219cebf46",
+  "downloadRequestedAt": "2026-11-29T10:43:13.533Z",
+  "downloadedAt": "2026-11-29T10:43:15.748437+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/ref.mp4",
+    "sha256": "ec9abf44b57682c6292286118f36b8c72b2cacbe62a090e20741ffc325004a59",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "470780"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 53,
+        "seconds": 2.208
+      },
+      {
+        "frame": 77,
+        "seconds": 3.208
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Bigfoot_miniature_holding_pose_a30020f8.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -71.4,
+      "max_volume": -53.8
+    }
+  },
+  "verifiedAt": "2026-11-29T10:43:25.398Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "2cdd7e3719e572c259be14cd3cf6a4270217c4c9ac690991ab175b3483e21676",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Опускает одно плечо и переносит массу на согнутое колено. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/7c9fdc43-482c-4ec5-bd18-8448be9a3806"
 }
