@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WilliamShakespeare-DeathSettle",
+  "projectTitle": "Unmatched — WilliamShakespeare DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.png",
+    "sha256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+    "endPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/william-shakespeare-death-f21.png",
+    "endSHA256": "3474c70c6d4bd016f347f74e7e7fb793357dcf615f62f7005346b68d45b48c7f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "william-shakespeare-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/side.png",
+    "profileCheckSHA256": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.json",
+      "sha256": "d31c291e5785820c6c84d60da94ad6c4b17cff706405ded79180fd5841176382"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WilliamShakespeare",
+    "assetId": "ASSET-WILLIAM-SHAKESPEARE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_DeathSettle.AM_WilliamShakespeare_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_DeathSettle.uasset",
+      "sha256": "e67b2b831a67cc92394745e13387b87edc74895b28dfc8776f9dcca896c9c1f5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261129-combat-motion-source/AM_WilliamShakespeare_DeathSettle.fbx",
+      "sha256": "3f30a8b808aae384f921d443b9729c99e81755cb8e959cdf9dcefcb97645dbfd"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "WilliamShakespeare-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/A/run.json",
+        "sha256": "a75cb08c1363c9c31964336ea6f3a575911c927b123964c0b3e234e1299708b1"
+      }
+    },
+    {
+      "id": "WilliamShakespeare-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/B/run.json",
+        "sha256": "b4686deec17c432f5b9b94d69f3eed142a57ac1cd4c72f48dbbd82d2ee832a22"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/william-shakespeare-death-f21.png",
+    "sha256": "3474c70c6d4bd016f347f74e7e7fb793357dcf615f62f7005346b68d45b48c7f",
+    "proof": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/flow-native-death-settle.json",
+    "proofSHA256": "1647b2889e7ecda027a9a5a47c6f7ed32f772eda54503d068746ade6de9b205d",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

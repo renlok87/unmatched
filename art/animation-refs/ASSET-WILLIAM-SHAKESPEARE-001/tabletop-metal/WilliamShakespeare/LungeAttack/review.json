@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WilliamShakespeare-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "049c2fcc026fe4553410eaeeb7d01b8175ded6a50b533d9e31ffb64e4b46d724",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-50.4 dBFS) and Y (-29.2 dBFS) fail silent audio (> -60 dBFS), X is a non-attacking turntable yaw from f0 with late f84 settle (tailF72_end_maxUpE 7.05), and Y breaks early at f12 and peaks early at f20 with pedestal spike (3.07). Y is preferred for timing_cue_only for its compact f8-f40 quill strike."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-50.4 dBFS) and Y (-29.2 dBFS) fail silent audio (> -60 dBFS), X is a non-strike turntable yaw from f0 with late f84 settle (tailF72_end_maxUpE 7.05), and Y breaks early at f12 and peaks early at f20 (mad 12.45) with a 3.07 pedestal spike and quill deformation at f24."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 3.76, startHoldF0_16_maxUpS 7.49) into a non-attacking whole-body turntable yaw peaking late at f44 (maxUpperVsStart 10.96, maxLowerVsStart 4.26) without a quill strike, lingering past f72 (tailF72_end_maxUpE 7.05) and settling only at f84 (2.94, f93 3.45). Non-silent audio (-50.4 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 6.54, startHoldF0_16_maxUpS 8.89), executes a compact quill strike peaking early at f20 (maxUpperVsStart 12.45, maxPedestalVsStart 3.07, maxLowerVsStart 3.24) with quill bending/deformation at f24, recovers f40-f88 (2.24-2.95), then drifts slightly at f92-f93 (3.73-3.87, tailF72_end_maxUpE 3.87). Loud audio (-29.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WilliamShakespeare_LungeAttack remains authority. Both variants fail silent audio (-50.4 / -29.2 dBFS); X is a non-strike turntable yaw from f0; Y breaks early at f12 and peaks early at f20 with a 3.07 pedestal spike and quill deformation (primary noted f8-f40 quill strike as timing_cue_only, adversarial rejected due to pedestal spike, early timing, and quill deformation)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/LungeAttack/A/ref.mp4",
+      "sha256": "18f5d9cd3581b7c8fb6f6cf9d3a39ba119e6913996dfce489e15d11ed0ee8fd2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/LungeAttack/B/ref.mp4",
+      "sha256": "d1d652e0091fc9f280ee0447c79ceddcd09c176349b1855a59b41f063759c4d4"
+    }
+  ],
+  "packet": {
+    "packetId": "049c2fcc026fe4553410eaeeb7d01b8175ded6a50b533d9e31ffb64e4b46d724",
+    "clipId": "WilliamShakespeare-LungeAttack",
+    "variantMapSha256": "3de38378b7b5e6dc6f3b9dd1c9e7fd48198b4b6623a941d52f14422949ae2e0c",
+    "payloadSha256": {
+      "brief.md": "1b04af0373973012c8e414801dc86aea3193e2c4f17c1689caa04197cd91ce53",
+      "end.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "figure.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "metrics.json": "b61fe800bd0de8a6b97dea4aeba79644e0d58f3d889e2b14124732e73fafe528",
+      "native-f7.png": "59ad0115d81567f965e27a686cf01fb1087bdc8afb71ee46f2bad1ab03bc91bf",
+      "profile.png": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+      "X-dense.jpg": "16e036d18177a8b9a454085b67ee88e8991aa414877615f815c3f49d455fe848",
+      "X-frames.jpg": "6641330d7272b4a3884989b93cd0eb9c5069dfd0fa8089cea599d03c3d560a0e",
+      "X.mp4": "b4e043343fd19febda081bd3ee0bcf3f69e7da74c0a6964f6a9cf0b72a9b8d20",
+      "Y-dense.jpg": "1a59ecf60d0370c42981f7e6aa85d7eb7322d0e3e8377fcbdc6b620b315d457d",
+      "Y-frames.jpg": "81517d4900c791dec1fedb7045a27e1f5ec8f2400aef37b8eda3410ab4550014",
+      "Y.mp4": "56a116cdf7f0e0769291877169000279df5f592190a09bd3a7c178f5ded959d4"
+    }
+  }
+}

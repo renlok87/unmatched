@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WilliamShakespeare-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "a480b70c0ae44d02e4ebdab8fac0896329289b169d67e697b5dadec9743ede56",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-42.5 dBFS) and Y (-31.1 dBFS) fail silent audio (> -60 dBFS), X is a non-returning turntable yaw from f0, and Y peaks late at f48 and drifts in the tail (tailF72_end_maxUpE 5.76). Y is preferred for timing_cue_only for its clean f0-f16 hold and f16-f72 idle arc."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-42.5 dBFS) and Y (-31.1 dBFS) fail silent audio (> -60 dBFS), X breaks immediately from f0 into a turntable yaw (maxLowerVsStart 4.92) with non-returning tail (7.66), and Y peaks late at f48 (mad 10.36) and fails to hold Start in the tail (5.76)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 3.79, startHoldF0_16_maxUpS 7.03) into continuous whole-body turntable yaw peaking late at f44 (maxUpperVsStart 9.69, maxLowerVsStart 4.92), and fails to return/hold in tail (tailF72_end_maxUpE 7.66, f88 up_E 3.23 drifts to f93 4.76). Non-silent audio (-42.5 dBFS).",
+    "Y": "Holds f0-f16 cleanly (startHoldF0_16_maxUpS 2.36), breaks at f20 (up_S 3.12), performs an idle accent peaking late at f48 (maxUpperVsStart 10.36, maxLowerVsStart 3.79, maxPedestalVsStart 2.12), dips near Start at f72 (up_E 3.75), then drifts back out in tail f76-f93 (f80 5.63, f88 3.20, f93 5.76; tailF72_end_maxUpE 5.76). Non-silent audio (-31.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WilliamShakespeare_Idle remains authority. Both variants fail silent audio (-42.5 / -31.1 dBFS) and fail to hold Start in the tail; X is a turntable yaw from f0; Y peaks late at f48 and drifts in the tail (primary noted f16-f72 idle arc as timing_cue_only, adversarial rejected due to late peak and tail drift)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/A/ref.mp4",
+      "sha256": "142ba662026aba56048777919b9352d711c5e66294d2889924e5382bb07cd098"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/B/ref.mp4",
+      "sha256": "c3ddb25dbfc7b96fc86786295085927f0e8039d55d438e3d21d9fd0409ee1350"
+    }
+  ],
+  "packet": {
+    "packetId": "a480b70c0ae44d02e4ebdab8fac0896329289b169d67e697b5dadec9743ede56",
+    "clipId": "WilliamShakespeare-Idle",
+    "variantMapSha256": "21bd7760813091d4941984ac7b68e3be76a1f78b44f67968e8639704a99292bf",
+    "payloadSha256": {
+      "brief.md": "dbad0508fe53d983a6ec28c4d824d35cac6ca592925b2e0ca98082b1f3beaed4",
+      "end.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "figure.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "metrics.json": "2e060343554c61a8532ee284130344a305d3173f0e1e30ccd0ef159a7c3c84ae",
+      "native-f15.png": "df82940c55ea76995e89e7662b4ce8c93d88b38f397858ca29fed945e6e138e2",
+      "profile.png": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+      "X-dense.jpg": "32a18387811721630dfd61dd8e0606363a7f750bcec971d073477efc1b96aa44",
+      "X-frames.jpg": "d27118bfeebaf899d462bbdbc3ee5bf87af47c8b45d56220c71058e882f51371",
+      "X.mp4": "269fbca17ed7ed395e988eeb9df9a908d8d9f9ec6880fd2637002480aa5d8e5e",
+      "Y-dense.jpg": "09c0d2a30b855f7de681405988de4ad3be5dedfeaefae71e04639ccfcdc83fd1",
+      "Y-frames.jpg": "e19f1a2d262fcf7da956327ef3b6d404e7a136c379dba413af37a2dfbe2b7628",
+      "Y.mp4": "ca1337131191e523cd60277b243486bb8944a29e616b3875b8e55ca79f633415"
+    }
+  }
+}

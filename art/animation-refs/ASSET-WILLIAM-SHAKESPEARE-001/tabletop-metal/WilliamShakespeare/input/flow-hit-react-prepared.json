@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WilliamShakespeare-HitReact",
+  "projectTitle": "Unmatched — WilliamShakespeare HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.png",
+    "sha256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+    "endPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.png",
+    "endSHA256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/side.png",
+    "profileCheckSHA256": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.json",
+      "sha256": "d31c291e5785820c6c84d60da94ad6c4b17cff706405ded79180fd5841176382"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WilliamShakespeare",
+    "assetId": "ASSET-WILLIAM-SHAKESPEARE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_HitReact.AM_WilliamShakespeare_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_HitReact.uasset",
+      "sha256": "3e423ff4a1f32c82467d9d4854caf6f22b124c21fdc0278cb1ea4ca545aee5df"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261129-combat-motion-source/AM_WilliamShakespeare_HitReact.fbx",
+      "sha256": "9321ca5aa229f33c321eac3068a8bde921683730728faf34ee5053122fe06ec9"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/review.json",
+  "variants": [
+    {
+      "id": "WilliamShakespeare-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature in the identical supplied Start and End images. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/A/run.json",
+        "sha256": "13e8a5b0ae9e11608cfad220b6bd25677e1d7c4543f19706bd7e76972d48bb84"
+      }
+    },
+    {
+      "id": "WilliamShakespeare-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature in the identical supplied Start and End images. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/B/run.json",
+        "sha256": "7fa6ea0a86b9aebda0986d5391788a42defc87bac98ffc86b47feb281ca9336f"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/william-shakespeare-hit-f2.png",
+    "sha256": "e8e103454e24bfccad4bafb36a75a410a92517cdc37f1c730ee95b2b0080c80a",
+    "proof": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/flow-native-hit-react.json",
+    "proofSHA256": "893377200cf03ff757b3c74e85b5364b12d9679e3e29d340cbbe27d92bc346e5",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

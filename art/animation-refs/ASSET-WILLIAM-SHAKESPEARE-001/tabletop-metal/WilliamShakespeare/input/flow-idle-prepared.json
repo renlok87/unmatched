@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WilliamShakespeare-Idle",
+  "projectTitle": "Unmatched — WilliamShakespeare Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.png",
+    "sha256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+    "endPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.png",
+    "endSHA256": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/side.png",
+    "profileCheckSHA256": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/gemini-landscape.json",
+      "sha256": "d31c291e5785820c6c84d60da94ad6c4b17cff706405ded79180fd5841176382"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WilliamShakespeare",
+    "assetId": "ASSET-WILLIAM-SHAKESPEARE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_Idle.AM_WilliamShakespeare_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WilliamShakespeare/H2Anim/AM_WilliamShakespeare_Idle.uasset",
+      "sha256": "5ee37900d69e71dd757ef4fa3737a7aea232d46d0592918ef959bb97feeed86b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WILLIAM-SHAKESPEARE-001/20261129-combat-motion-source/AM_WilliamShakespeare_Idle.fbx",
+      "sha256": "58e53f304683c27384f35e22fa1b76d6eb45a281360c0033778d3067d23dae80"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/review.json",
+  "variants": [
+    {
+      "id": "WilliamShakespeare-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature in the identical supplied Start and End images. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/A/run.json",
+        "sha256": "67814e28e490456bf60021e38eec51f9adc642ac2868a09b36de5930182ae044"
+      }
+    },
+    {
+      "id": "WilliamShakespeare-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver Renaissance playwright tabletop miniature in the identical supplied Start and End images. Keep his receding wavy hair, sculpted bearded face, closed mouth, flat collar, embroidered buttoned doublet, puffed breeches, shoulder cloak, buckled shoes planted on their marks, single upright feather quill held in his right hand, single open hardcover book held in his left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/Idle/B/run.json",
+        "sha256": "3030bfbbf7884675a2d02f5970f17299835a70bbb0f5ce4df0029107d59a129a"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/william-shakespeare-idle-f15.png",
+    "sha256": "df82940c55ea76995e89e7662b4ce8c93d88b38f397858ca29fed945e6e138e2",
+    "proof": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/flow-native-idle.json",
+    "proofSHA256": "3992f550a2cdb40520058ea054884b3d101f5509c3a71a78e2919dce6cd91b04",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

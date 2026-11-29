@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WilliamShakespeare-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9677be3083a71d794d48d000099b29f2907aefa053a9fe56ba013299a354aae6",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-31.4 dBFS) and Y (-7.6 dBFS) fail silent audio (> -60 dBFS), both break early at f20 and peak early (f23-f29) instead of f32-f34, both jump in the tail at f92-f93 (tailF72_end_maxUpE X=7.37, Y=7.12), X over-crouches with maxPedestalVsStart 4.77, and Y adds cartoon impact VFX at f24."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-31.4 dBFS) and Y (-7.6 dBFS) fail silent audio (> -60 dBFS), both break early at f20 and jump in the tail at f92-f93 (tailF72_end_maxUpE 7.37 / 7.12), X has a 4.77 pedestal spike and deep crouch (lo_S 6.98), and Y adds cartoon impact lines at f24 and floor dust at f30-f36."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.37), breaks early at f20 (up_S 11.79) into a deep forward crouch/hunch peaking early at f29 (maxUpperVsStart 16.24, maxLowerVsStart 6.98, maxPedestalVsStart 4.77), recovers f44-f88 (3.05-2.30), then jumps out in tail at f92-f93 (up_E 6.31-7.37, tailF72_end_maxUpE 7.37, tailF85_end_maxLoS 3.49). Non-silent audio (-31.4 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.37), breaks early at f20 (up_S 9.20, maxPedestalVsStart 2.55) and peaks early at f23 (maxUpperVsStart 12.95) while spawning cartoon impact lines around head/shoulders at f24 and floor dust at f30-f36, recovers f40-f88 (2.35-3.09), then jumps out in tail at f92-f93 (up_E 6.24-7.12, tailF72_end_maxUpE 7.12, tailF85_end_maxLoS 3.13, maxBgVsStart 3.19). Loud audio (-7.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WilliamShakespeare_HitReact remains authority. Both variants fail silent audio (-31.4 / -7.6 dBFS), break early at f20, peak early (f23-f29), and jump in the tail at f92-f93; X over-crouches with a 4.77 pedestal spike; Y adds cartoon impact lines and floor dust VFX."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/A/ref.mp4",
+      "sha256": "d5b6fa7e990c5ca1778f76f8211a15b3cfcb4624e96468e58215d6c9242fd435"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/HitReact/B/ref.mp4",
+      "sha256": "33193e9c408b8261b2547c4187d957a7e670c03217f5f71be454f69a7acc47a7"
+    }
+  ],
+  "packet": {
+    "packetId": "9677be3083a71d794d48d000099b29f2907aefa053a9fe56ba013299a354aae6",
+    "clipId": "WilliamShakespeare-HitReact",
+    "variantMapSha256": "0de8185b5db35337f919f648094acfba004ddbd93c334f7cdcb2e29d10b262ff",
+    "payloadSha256": {
+      "brief.md": "f2f3248757cccc1e97e0b47b895a73dc0979be49173a48c58626cbacbe63ec42",
+      "end.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "figure.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "metrics.json": "82f85fd4861c375a70080aabd9330e65a31cbd4fa11d07626f0235a9858483cc",
+      "native-f2.png": "e8e103454e24bfccad4bafb36a75a410a92517cdc37f1c730ee95b2b0080c80a",
+      "profile.png": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+      "X-dense.jpg": "bd0d2d2bf5ee80b17a33e28228ac25678379171d28d1c2b646a467838df536ad",
+      "X-frames.jpg": "fcc1bbdedc7f3fb1c4b49c61f3c7e13df1959540f27f3bf8c1f64a260df28e5a",
+      "X.mp4": "05591375b98c2d7cb89cffc08f5aa7da1c5d8e9557256f3ba588e9f0b359ecc0",
+      "Y-dense.jpg": "a6cdab4aa1b0ec150be6b31297d4469e8dfaa4d375a2dda816e2b04f1b8997d3",
+      "Y-frames.jpg": "2eccbf41aa74efd0fbca040b3a5e722adce726aa1b1f336f2d641f388eb72ce5",
+      "Y.mp4": "96fc3661322c224fe2e99c70f60b68d5b3db5fb2d13c098ed2652e0e0a4fa234"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WilliamShakespeare-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "77614fd783fac4d301340db455a8908e0f35c0dc682ce66a15da3a0a3d52acf8",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-32.5 dBFS) and Y (-0.2 dBFS) fail silent audio (> -60 dBFS), Y breaks early at f12, and both overshoot end.png across f52-f76 before rebounding upward in the tail instead of settling and holding end.png through f95 (tailF72_end_maxUpE X=12.03, Y=13.17)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-32.5 dBFS) and Y (-0.2 dBFS) fail silent audio (> -60 dBFS), both overshoot end.png into a deep forward bow across f52-f76 (mad 14.12 / 16.21; tailF72_end_maxUpE 12.03 / 13.17), and both rise back up in the tail instead of holding end.png motionless through f95 (f93 up_E 7.31 / 7.35)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 (startHoldF0_16_maxUpS 2.43), breaks at f28 (up_S 4.43), passes near end.png at f44 (up_E 6.95) then overshoots into a deeper bow across f52-f76 (f72 maxUpperVsStart 14.12, up_E 12.03, maxBgVsStart 3.03), and rebounds upward in tail f80-f93 (f88 up_E 3.47, f93 up_E 7.31, tailF72_end_maxUpE 12.03). Non-silent audio (-32.5 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 4.10, startHoldF0_16_maxUpS 6.69), passes near end.png at f20 (up_E 7.85) then overshoots into a deep forward bow across f32-f76 (f60 maxUpperVsStart 16.21, up_E 14.97; f72 up_E 13.17, maxBgVsStart 3.09), and rebounds upward in tail f80-f93 (f88 up_E 3.50, f93 up_E 7.35, tailF72_end_maxUpE 13.17). Clipping loud audio (-0.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WilliamShakespeare_DeathSettle remains authority. Both variants fail silent audio (-32.5 / -0.2 dBFS), overshoot end.png into a deep forward bow across f52-f76, and rise back up in the tail instead of holding end.png motionless through f95."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/A/ref.mp4",
+      "sha256": "94970daf07309fbd8d3854ce28a91a80677242dccca786220d46a09cad99859b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/B/ref.mp4",
+      "sha256": "ce799bd92609be227206317de35c533ffc19ce33a58ba731a08d3fcce067c13c"
+    }
+  ],
+  "packet": {
+    "packetId": "77614fd783fac4d301340db455a8908e0f35c0dc682ce66a15da3a0a3d52acf8",
+    "clipId": "WilliamShakespeare-DeathSettle",
+    "variantMapSha256": "2c8a7d01e024d18d548fe1114e6fb7b918c1d74edf7f39465e6baaf1a578227f",
+    "payloadSha256": {
+      "brief.md": "7cdb0a9a762f578fee01853a781622a3b714f391e7b908430c0e5ae16cbaa694",
+      "end.png": "3474c70c6d4bd016f347f74e7e7fb793357dcf615f62f7005346b68d45b48c7f",
+      "figure.png": "2a4854083f4bfcbb9ec63006841b535a903a5b13c03143bdb4cb26e543857b8d",
+      "metrics.json": "f1542952257a8c500de5afaf32fda5f03c2c5ba1d67b899cfedb68196b82a556",
+      "profile.png": "4ab69ccfe2b55bb062d6d4e2cf543de3bbb45bb2d90d8487793b6d31f991d90f",
+      "X-dense.jpg": "181fe2f5bd6e7fdd39777141c3a9afcb795d333d39b22b93556f445121f4068b",
+      "X-frames.jpg": "a885cdf5ecdcd61d95ba597a8bf001eb59282c8a7f6223234c34b26de6474eee",
+      "X.mp4": "c3fbfc86b17d10af03b60ca2f02ce9b53b74d394442371ae5ea5c0fd8a7c943e",
+      "Y-dense.jpg": "2de3ef19740810e089475b043cc6512300829c802e38c631abec9b469676c713",
+      "Y-frames.jpg": "777f6003f95902c7d63c4b4d4e28f084eb1cebdd8a15c0124f00aa7196a98c0f",
+      "Y.mp4": "5bde57651530b14a4b90fb201f28bed6dc9980ef9904198456c30b617d0a880e"
+    }
+  }
+}
