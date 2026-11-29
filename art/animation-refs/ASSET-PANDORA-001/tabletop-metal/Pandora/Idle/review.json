@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Pandora-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "3dea95a094bca95d075cc950c3656637d65bfa5ecc9d1c02291dfc7d933b2907",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-43.8 dBFS) and Y (-37.0 dBFS) fail silent audio (> -60 dBFS), both exhibit whole-body turntable yaw from f0-f16 (maxLowerVsStart X=13.28, Y=8.46) with late f56-f60 peaks and non-returning tails (tailF72_end_maxUpE X=9.49, Y=5.61), and X hallucinates a second chest/wisp across f44-f72."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-43.8 dBFS) and Y (-37.0 dBFS) fail silent audio (> -60 dBFS), both perform whole-body turntable yaw rotations (maxLowerVsStart 13.28 / 8.46) with non-returning tails (tailF72_end_maxUpE 9.49 / 5.61), and X duplicates the chest/wisp prop across f52-f82."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 5.54, lo_S 6.55; startHoldF0_16_maxUpS 8.24) into a severe whole-body turntable yaw peaking late at f60 (maxUpperVsStart 10.08, maxLowerVsStart 13.28) while duplicating/hallucinating a second chest and wisp on her other side across f44-f82, and fails to return/hold in tail (tailF72_end_maxUpE 9.49, f88 3.28 jumps to f93 6.80, tailF85_end_maxLoS 7.75). Non-silent audio (-43.8 dBFS).",
+    "Y": "Breaks early by f12-f16 (startHoldF0_16_maxUpS 3.24, f16 lo_S 2.98) into a whole-body turntable yaw peaking late at f56 (maxUpperVsStart 6.86, maxLowerVsStart 8.46), and fails to return/hold in tail (tailF72_end_maxUpE 5.61, f88 3.05 drifts to f93 4.20, tailF85_end_maxLoS 3.76, maxBgVsStart 3.03). Non-silent audio (-37.0 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Pandora_Idle remains authority. Both variants fail silent audio (-43.8 / -37.0 dBFS) and exhibit whole-body turntable yaw from f0-f16 with heavy lower-body rotation (13.28 / 8.46), late f56-f60 peaks, and non-returning tails; X also duplicates the chest/wisp prop across f44-f82."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/ref.mp4",
+      "sha256": "90c7360b1fc8ad4f318550affcde34b04414a7d7cffcd236a3947393919db087"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/ref.mp4",
+      "sha256": "0dbdefb83f790118f0b2318e6b1b00ed9fa9177a480812bdbee86030d60a0902"
+    }
+  ],
+  "packet": {
+    "packetId": "3dea95a094bca95d075cc950c3656637d65bfa5ecc9d1c02291dfc7d933b2907",
+    "clipId": "Pandora-Idle",
+    "variantMapSha256": "7df8cb515842e6470bbae30f46b02533b4ec717a4cdff5ce393326e9ee7f228e",
+    "payloadSha256": {
+      "brief.md": "6bd80e67d69d7705393d3002ea3edd2a69d9a1a333ba10f378ada9d19437c6eb",
+      "end.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "figure.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "metrics.json": "d0e0bdb27fe7508c380cb414e41eaa08ab859a10543526b33a3c2eed8562affb",
+      "native-f15.png": "bed6125c27f3dba0670320fdbf8616aa8a54172374559d4f08c6003ef388d240",
+      "profile.png": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+      "X-dense.jpg": "4109221e2c7d10b1cd80488d5f52d9ba0947e0a6a85d2f270eb42868f1967a05",
+      "X-frames.jpg": "bb8bb0626a22ea0548f77df996fab4e4b2bd71b2375bed5209be8df354e3ce9b",
+      "X.mp4": "6dc22aae467ae9e222a46e5d15e51530b8cb8fee47ef66a4d9de5a00fa9ccb94",
+      "Y-dense.jpg": "304fc2ee6a84f2e6daaf48a55f063cdc1955b511e757cda267220b4460abe4dd",
+      "Y-frames.jpg": "c33f202aaa3119f71ac9c0a0d5160e9404b3fdbdb28d18a267080938517a2ff1",
+      "Y.mp4": "f3a3eb93e1463a1cb454f68075fdd72f6b0b9150f1af8fb3aacc0f577183a447"
+    }
+  }
+}

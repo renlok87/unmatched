@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Pandora-Idle",
+  "projectTitle": "Unmatched — Pandora Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+    "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+      "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Pandora",
+    "assetId": "ASSET-PANDORA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.AM_Pandora_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.uasset",
+      "sha256": "f5035212fb317c184e0c8b7bcf7129291ac488d523370dde2671dffc95b6820e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_Idle.fbx",
+      "sha256": "fe5dafb18bf0cb48592a8f46aec37e67f7ada2a9c0c4ab9b0177de8d63c59a35"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json",
+  "variants": [
+    {
+      "id": "Pandora-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
+        "sha256": "516c3e12a305ff718c3e6eb5a739f3a509d1ec832384420684dd95ccf017f3a1"
+      }
+    },
+    {
+      "id": "Pandora-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
+        "sha256": "6ad3e999e201a1d71b547ef96b5047c62f9a4d34cb715d685724446995639cd7"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-idle-f15.png",
+    "sha256": "bed6125c27f3dba0670320fdbf8616aa8a54172374559d4f08c6003ef388d240",
+    "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-idle.json",
+    "proofSHA256": "ce2d3270649acf6b2d6b3fd0aecd5aed2079e5fcde3a176bd096efc2ff82e9ec",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

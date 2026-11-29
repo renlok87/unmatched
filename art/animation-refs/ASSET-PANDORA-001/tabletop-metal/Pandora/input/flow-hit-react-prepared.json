@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Pandora-HitReact",
+  "projectTitle": "Unmatched — Pandora HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+    "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+      "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Pandora",
+    "assetId": "ASSET-PANDORA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_HitReact.AM_Pandora_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_HitReact.uasset",
+      "sha256": "9e118c409a3999a57c4790c7d7273ebb1d010d05cc892b5196cd670ad78ad8f2"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_HitReact.fbx",
+      "sha256": "793b84c4935b57885582519aef96acd687caaf3859517c807f0dc73c78944392"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Pandora-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/run.json",
+        "sha256": "6a91abd8d6d655bfaa0680e46fc33a21f691a31fc10e14ff08baa59d925a0269"
+      }
+    },
+    {
+      "id": "Pandora-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/run.json",
+        "sha256": "281b7433e74ca8f6f8341ac5e971b66ee627b17196044d10550f97c20df7d677"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-hit-f2.png",
+    "sha256": "cf7468fdeb96db2201677c5a2ffcda266314e8a47fea283edcf363b344c7e0b4",
+    "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-hit-react.json",
+    "proofSHA256": "10c1cdc2e5cc322f2883cbac11564508affb47325347ac6edaf0a22f17014e36",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Pandora-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "3fc7be9dc3778e350feff28f30eb5c01cd0bf42c4d73992bd8d076597e8230aa",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.9 dBFS) and Y (-26.8 dBFS) fail silent audio (> -60 dBFS), X breaks early at f16 and peaks early at f27 with pedestal/lower shift (3.28 / 6.80), and Y turns into a sideways yaw peaking at f50 with non-returning tail (10.88). X is preferred for timing_cue_only for its compact f12-f48 strike and clean f48-f93 hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants have non-silent audio (X -29.9 dBFS, Y -26.8 dBFS > -60 dBFS), plus X breaks early (f16 3.71), shifts pedestal/feet (3.28/6.80), and double-beats (f40 5.47), while Y has severe sideways yaw/foot-slide (11.52) and fails tail recovery (10.88 / f93 7.42)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f12, breaks early at f16 (startHoldF0_16_maxUpS 3.71), peaks early at f27 (maxUpperVsStart 10.82, maxLowerVsStart 6.80, maxPedestalVsStart 3.28) with a secondary beat at f40 (up_S 5.47, ped_S 2.78), then recovers by f44-f48 (2.90-2.19) and holds Start through f93 (tailF72_end_maxUpE 2.89). Loud audio (-29.9 dBFS).",
+    "Y": "Holds f0-f20 (startHoldF0_16_maxUpS 2.58), punches forward at f28-f32 (10.10-11.84) then pivots into a 90-degree sideways yaw across f44-f62 (f50 maxUpperVsStart 14.57, maxLowerVsStart 11.52, maxPedestalVsStart 2.98), and fails tail return (tailF72_end_maxUpE 10.88, f93 up_E 7.42, tailF85_end_maxLoS 7.30). Loud audio (-26.8 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Pandora_LungeAttack remains authority. Both variants fail silent audio (-29.9 / -26.8 dBFS); Y pivots into a severe 90-degree sideways yaw with non-returning tail; X breaks early at f16 with pedestal/foot shift (3.28 / 6.80) and f40 double-beat (primary noted f12-f48 strike as timing_cue_only, adversarial rejected due to early break, pedestal/foot shift, and double-beat)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/ref.mp4",
+      "sha256": "c6511ed9d978334dd219cea3857a0c4b10b7f03218cd0bc64b7bfedfe8c092f1"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/ref.mp4",
+      "sha256": "7521b0c6beb7b4e159ffc0b57d3fd4e6f2b88d91d2f9975306d6075bb05bdd49"
+    }
+  ],
+  "packet": {
+    "packetId": "3fc7be9dc3778e350feff28f30eb5c01cd0bf42c4d73992bd8d076597e8230aa",
+    "clipId": "Pandora-LungeAttack",
+    "variantMapSha256": "102ab196d86eebf46846158ee0454016ab145f784024547650be8e863b3369c5",
+    "payloadSha256": {
+      "brief.md": "2c43cc47ec7d1aa92dd405e0df188bad9df42890d2bcb98344176b11032b7350",
+      "end.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "figure.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "metrics.json": "db10e131bcc8a833bea07fd31881d197a5e2a08db82ca10dedb852981ac1b19c",
+      "native-f7.png": "4e9199bf6e54b759a47b36481cc7013ff17a8c0d9c69a0b4355a4b0ee200428a",
+      "profile.png": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+      "X-dense.jpg": "6731522d2bd5354243e776e46185e4be8d239a49420a21b91825a2b9e1204762",
+      "X-frames.jpg": "9b0ff90e70f3eb4518f7a73d44fc46ae56c1740af3dd480901b7677fea6cd3d2",
+      "X.mp4": "b437d790946e2f88f6615ab54cd0aee4da0d40721d35685de2093fe4d3f49b8b",
+      "Y-dense.jpg": "f205c643a0533270bf1aae86070a56d6ad177daa38f9c3a7200ecf63faafa693",
+      "Y-frames.jpg": "5cab65c6ad415ace8e6ca0eb4ac68a19e1549ec12bb02dc6c4729b0c21e91088",
+      "Y.mp4": "cc7d90cda8ca4665cbcc47d79449465872b3479f04a6044754307a6444ae807d"
+    }
+  }
+}

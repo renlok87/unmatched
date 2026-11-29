@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Pandora-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "bace13ae3f5994ed97531bd9f6dd4b060324883127df8235a8203ff55242018c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-39.0 dBFS) and Y (-40.7 dBFS) fail silent audio (> -60 dBFS), and both overshoot end.png at f60-f76 and rise in the tail instead of holding end.png through f95 (tailF72_end_maxUpE X=9.88, Y=8.71). Y is preferred for timing_cue_only for its clean f24-f52 settle onto end.png."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -39.0 dBFS, Y -40.7 dBFS > -60 dBFS), and both overshoot end.png after f32/f48 into a deeper f68-f72 bow before rebounding through f93 (tailF72_end_maxUpE X=9.88, Y=8.71; f93 up_E X=6.49, Y=7.06)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.26), breaks at f20 (up_S 3.06), passes near end.png at f32 (up_E 5.40) then overshoots into a deeper bow across f48-f76 (f68 maxUpperVsStart 11.92, up_E 10.01), passes f88 (up_E 3.25) and rebounds upward in tail (f93 up_E 6.49, tailF72_end_maxUpE 9.88). Non-silent audio (-39.0 dBFS).",
+    "Y": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.23), breaks at f28 (up_S 3.13) and passes nearest end.png at f48-f52 (up_E 4.42-4.95, lo_S<=2.23, ped_S<=1.59) before overshooting into a deeper bow across f60-f76 (f72 maxUpperVsStart 11.63, up_E 8.71), then rebounds upward in tail (f88 up_E 3.21, f93 up_E 7.06, tailF72_end_maxUpE 8.71). Non-silent audio (-40.7 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Pandora_DeathSettle remains authority. Both variants fail silent audio (-39.0 / -40.7 dBFS), overshoot end.png into a deeper f68-f72 bow, and rebound upward in the tail instead of holding end.png motionless through f95 (primary noted Y f24-f52 planted settle as timing_cue_only, adversarial rejected due to subsequent overshoot and tail rebound)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/ref.mp4",
+      "sha256": "6e8b3bf11b56a77266a2e9d3b0bdb60058aacffdd8ca7ef7fd135f8307af6021"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/ref.mp4",
+      "sha256": "51e235a1098ecbc96998bcd463341511bc173e1319db7bc87d933a30fc2a62a5"
+    }
+  ],
+  "packet": {
+    "packetId": "bace13ae3f5994ed97531bd9f6dd4b060324883127df8235a8203ff55242018c",
+    "clipId": "Pandora-DeathSettle",
+    "variantMapSha256": "0cfc185258d27268ddafe4c4e2758de66d4926e9e13b895a8af12251a87a79a5",
+    "payloadSha256": {
+      "brief.md": "f3040d9a091748094ff1d059167b5e6359c0154847664b94415f09bb09f8e2fc",
+      "end.png": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+      "figure.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "metrics.json": "b41a72018c8c2507bfefcf9d1390154dbc1eb1a4b608b734ff858e95ed363cec",
+      "profile.png": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+      "X-dense.jpg": "136149a2c94a60b5c83525ae536e4a2ba4afaad73edca56da5504fe6bf27cb99",
+      "X-frames.jpg": "47325379ca848f2999afd28e189a075c89f2768f1d462149596f2004afcaa05f",
+      "X.mp4": "51af363b427768b966e462ef8b63c3eefda07a3c2e3a8c492ba6790c0b2de83c",
+      "Y-dense.jpg": "e95ddaa558ea1438bd7604599b06aae3d9e92b2e09c51adc5a9f5e36de854e19",
+      "Y-frames.jpg": "ff72a7d5fd34f82d6860c59f97523438baaa417547e3dbc27fd38ac8edb26938",
+      "Y.mp4": "e266bc974322ab481e0f078d510011fea6223ae1df0fbc1293d8e0da24ae32c3"
+    }
+  }
+}

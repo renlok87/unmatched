@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T23:18:58+00:00",
+  "updatedAt": "2026-11-29T23:39:10+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -38631,9 +38631,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Pandora-Idle",
+      "projectTitle": "Unmatched — Pandora Idle A-B",
+      "projectUrl": "https://flow.google.com/project/e7194e9e-6e1d-4300-91f3-247046d47c0b",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+        "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+          "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Pandora",
+        "assetId": "ASSET-PANDORA-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.AM_Pandora_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.uasset",
+          "sha256": "f5035212fb317c184e0c8b7bcf7129291ac488d523370dde2671dffc95b6820e"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_Idle.fbx",
+          "sha256": "fe5dafb18bf0cb48592a8f46aec37e67f7ada2a9c0c4ab9b0177de8d63c59a35"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json",
+      "variants": [
+        {
+          "id": "Pandora-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/ref.mp4",
+            "sha256": "90c7360b1fc8ad4f318550affcde34b04414a7d7cffcd236a3947393919db087"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
+            "sha256": "516c3e12a305ff718c3e6eb5a739f3a509d1ec832384420684dd95ccf017f3a1"
+          },
+          "submittedAt": "2026-11-29T23:19:05Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "6f6ad12a",
+          "mediaUrl": "https://flow.google.com/project/e7194e9e-6e1d-4300-91f3-247046d47c0b/edit/c635a293-4d89-42d5-bcdd-b3d2f349b754",
+          "downloadRequestedAt": "2026-11-29T23:21:21Z",
+          "downloadedAt": "2026-11-29T23:21:22.693058+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/ref.mp4",
+            "sha256": "90c7360b1fc8ad4f318550affcde34b04414a7d7cffcd236a3947393919db087",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "500237"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Statue_turning_head_subtly_6f6ad12a.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -68.6,
+              "max_volume": -43.8
+            }
+          },
+          "verifiedAt": "2026-11-29T23:22:47.552Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3dea95a094bca95d075cc950c3656637d65bfa5ecc9d1c02291dfc7d933b2907",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json"
+          }
+        },
+        {
+          "id": "Pandora-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/ref.mp4",
+            "sha256": "0dbdefb83f790118f0b2318e6b1b00ed9fa9177a480812bdbee86030d60a0902"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
+            "sha256": "6ad3e999e201a1d71b547ef96b5047c62f9a4d34cb715d685724446995639cd7"
+          },
+          "submittedAt": "2026-11-29T23:20:06Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "18179c1d",
+          "mediaUrl": "https://flow.google.com/project/e7194e9e-6e1d-4300-91f3-247046d47c0b/edit/5f482c30-cfa4-452b-ba9d-2da34dc0a75d",
+          "downloadRequestedAt": "2026-11-29T23:21:44Z",
+          "downloadedAt": "2026-11-29T23:21:45.343663+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/ref.mp4",
+            "sha256": "0dbdefb83f790118f0b2318e6b1b00ed9fa9177a480812bdbee86030d60a0902",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "327680"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Sculpted_maiden_holding_small_chest_18179c1d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -64.2,
+              "max_volume": -37.0
+            }
+          },
+          "verifiedAt": "2026-11-29T23:22:47.552Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3dea95a094bca95d075cc950c3656637d65bfa5ecc9d1c02291dfc7d933b2907",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-idle-f15.png",
+        "sha256": "bed6125c27f3dba0670320fdbf8616aa8a54172374559d4f08c6003ef388d240",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-idle.json",
+        "proofSHA256": "ce2d3270649acf6b2d6b3fd0aecd5aed2079e5fcde3a176bd096efc2ff82e9ec",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "3dea95a094bca95d075cc950c3656637d65bfa5ecc9d1c02291dfc7d933b2907",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Pandora-LungeAttack",
+      "projectTitle": "Unmatched — Pandora LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/30ac27b4-f098-49ab-97b8-cdf7c18ac383",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+        "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+          "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Pandora",
+        "assetId": "ASSET-PANDORA-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_LungeAttack.AM_Pandora_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_LungeAttack.uasset",
+          "sha256": "1b7543ede53835b1593e6fa6a7bc3cbee56b4ca57b93dba66d6c5c6bdf905066"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_LungeAttack.fbx",
+          "sha256": "2fa983fb2fe7075ce323d4eda771efa2d379e9c8e3d77fc82bf074fef3c470a6"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "Pandora-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/ref.mp4",
+            "sha256": "c6511ed9d978334dd219cea3857a0c4b10b7f03218cd0bc64b7bfedfe8c092f1"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/run.json",
+            "sha256": "3e68e65cd070ed7ed1bf6b6cfd02681498d772005255e793b3a14ac70c717f90"
+          },
+          "submittedAt": "2026-11-29T23:24:06Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "7fee9899",
+          "mediaUrl": "https://flow.google.com/project/30ac27b4-f098-49ab-97b8-cdf7c18ac383/edit/09da9df7-43d5-42cf-a774-0410936b77b0",
+          "downloadRequestedAt": "2026-11-29T23:26:00Z",
+          "downloadedAt": "2026-11-29T23:26:01.143115+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/ref.mp4",
+            "sha256": "c6511ed9d978334dd219cea3857a0c4b10b7f03218cd0bc64b7bfedfe8c092f1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "321435"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_thrusting_weapon_7fee9899.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.7,
+              "max_volume": -29.9
+            }
+          },
+          "verifiedAt": "2026-11-29T23:27:30.070Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3fc7be9dc3778e350feff28f30eb5c01cd0bf42c4d73992bd8d076597e8230aa",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "Pandora-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/ref.mp4",
+            "sha256": "7521b0c6beb7b4e159ffc0b57d3fd4e6f2b88d91d2f9975306d6075bb05bdd49"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/run.json",
+            "sha256": "a2afe781ba54c7b1dba6a2aa8a4f8823bffcf4700736718012b5df978e64eb52"
+          },
+          "submittedAt": "2026-11-29T23:25:03Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "f3bc1657",
+          "mediaUrl": "https://flow.google.com/project/30ac27b4-f098-49ab-97b8-cdf7c18ac383/edit/63645f4e-6316-4be7-9b62-ea516b416526",
+          "downloadRequestedAt": "2026-11-29T23:26:23Z",
+          "downloadedAt": "2026-11-29T23:26:24.705293+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/ref.mp4",
+            "sha256": "7521b0c6beb7b4e159ffc0b57d3fd4e6f2b88d91d2f9975306d6075bb05bdd49",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "451876"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Greek_maiden_miniature_striking_…_f3bc1657.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -60.2,
+              "max_volume": -26.8
+            }
+          },
+          "verifiedAt": "2026-11-29T23:27:30.070Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3fc7be9dc3778e350feff28f30eb5c01cd0bf42c4d73992bd8d076597e8230aa",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-lunge-f7.png",
+        "sha256": "4e9199bf6e54b759a47b36481cc7013ff17a8c0d9c69a0b4355a4b0ee200428a",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-lunge.json",
+        "proofSHA256": "7aa482be275d2032f973a123056ebe553f03cafb3afdf6bd3b1766241cba9fe7",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "3fc7be9dc3778e350feff28f30eb5c01cd0bf42c4d73992bd8d076597e8230aa",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Pandora-HitReact",
+      "projectTitle": "Unmatched — Pandora HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/2a67a493-24c3-4954-ba00-4ca3891f2a59",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+        "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+          "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Pandora",
+        "assetId": "ASSET-PANDORA-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_HitReact.AM_Pandora_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_HitReact.uasset",
+          "sha256": "9e118c409a3999a57c4790c7d7273ebb1d010d05cc892b5196cd670ad78ad8f2"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_HitReact.fbx",
+          "sha256": "793b84c4935b57885582519aef96acd687caaf3859517c807f0dc73c78944392"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/review.json",
+      "variants": [
+        {
+          "id": "Pandora-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/ref.mp4",
+            "sha256": "b50b2fc4b14c2aab2d35ddef44838c82f8eb7f771933636851fb2f136524075b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/run.json",
+            "sha256": "6a91abd8d6d655bfaa0680e46fc33a21f691a31fc10e14ff08baa59d925a0269"
+          },
+          "submittedAt": "2026-11-29T23:28:31Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "e9db6021",
+          "mediaUrl": "https://flow.google.com/project/2a67a493-24c3-4954-ba00-4ca3891f2a59/edit/949b59c8-ecbe-4d0c-80be-d3e8fc3593d4",
+          "downloadRequestedAt": "2026-11-29T23:30:28Z",
+          "downloadedAt": "2026-11-29T23:30:29.556951+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/ref.mp4",
+            "sha256": "b50b2fc4b14c2aab2d35ddef44838c82f8eb7f771933636851fb2f136524075b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "386445"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Statue_flinching_in_studio_shot_e9db6021.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -67.1,
+              "max_volume": -45.6
+            }
+          },
+          "verifiedAt": "2026-11-29T23:31:45.397Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f17adb69017cff2ae58508fe14030bd1d8df4eddc087e6a50b955a95c2a54952",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/review.json"
+          }
+        },
+        {
+          "id": "Pandora-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/ref.mp4",
+            "sha256": "09f93032503b1612a666a50788a7283d4c4e162d523f9688555936a4ceecc990"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/run.json",
+            "sha256": "281b7433e74ca8f6f8341ac5e971b66ee627b17196044d10550f97c20df7d677"
+          },
+          "submittedAt": "2026-11-29T23:29:32Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c495da66",
+          "mediaUrl": "https://flow.google.com/project/2a67a493-24c3-4954-ba00-4ca3891f2a59/edit/dedf7f29-765b-4cc0-ab41-f53f147b99b6",
+          "downloadRequestedAt": "2026-11-29T23:30:49Z",
+          "downloadedAt": "2026-11-29T23:30:50.995157+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/ref.mp4",
+            "sha256": "09f93032503b1612a666a50788a7283d4c4e162d523f9688555936a4ceecc990",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "358033"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_statue_flinching_from_…_c495da66.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -24.6,
+              "max_volume": -9.2
+            }
+          },
+          "verifiedAt": "2026-11-29T23:31:45.397Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f17adb69017cff2ae58508fe14030bd1d8df4eddc087e6a50b955a95c2a54952",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-hit-f2.png",
+        "sha256": "cf7468fdeb96db2201677c5a2ffcda266314e8a47fea283edcf363b344c7e0b4",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-hit-react.json",
+        "proofSHA256": "10c1cdc2e5cc322f2883cbac11564508affb47325347ac6edaf0a22f17014e36",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "f17adb69017cff2ae58508fe14030bd1d8df4eddc087e6a50b955a95c2a54952",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Pandora-DeathSettle",
+      "projectTitle": "Unmatched — Pandora DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/bfe9ccac-0011-4c71-8f65-963e26692173",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+        "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+        "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-death-f21.png",
+        "endSHA256": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "pandora-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+        "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+          "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "Pandora",
+        "assetId": "ASSET-PANDORA-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_DeathSettle.AM_Pandora_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_DeathSettle.uasset",
+          "sha256": "69c0416ceb75ecfaaa2357717e4249becac924bee754b422990487628749d7e9"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_DeathSettle.fbx",
+          "sha256": "9484ac33a3a20d58546f15442eafe46e8f1dddfca26a497232f4b8e2988b13d6"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "Pandora-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/ref.mp4",
+            "sha256": "6e8b3bf11b56a77266a2e9d3b0bdb60058aacffdd8ca7ef7fd135f8307af6021"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/run.json",
+            "sha256": "396f2527503df0accebef6c94b0419a64eb537768b6ad9cb7c6d809ae5f02360"
+          },
+          "submittedAt": "2026-11-29T23:33:28Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "004a97fb",
+          "mediaUrl": "https://flow.google.com/project/bfe9ccac-0011-4c71-8f65-963e26692173/edit/3ab9652e-2da3-462d-92d1-6d618e4edc49",
+          "downloadRequestedAt": "2026-11-29T23:35:35Z",
+          "downloadedAt": "2026-11-29T23:35:36.369787+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/ref.mp4",
+            "sha256": "6e8b3bf11b56a77266a2e9d3b0bdb60058aacffdd8ca7ef7fd135f8307af6021",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "351230"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Greek_maiden_miniature_bowing_head_004a97fb.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.9,
+              "max_volume": -39.0
+            }
+          },
+          "verifiedAt": "2026-11-29T23:37:13.710Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "bace13ae3f5994ed97531bd9f6dd4b060324883127df8235a8203ff55242018c",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "Pandora-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/ref.mp4",
+            "sha256": "51e235a1098ecbc96998bcd463341511bc173e1319db7bc87d933a30fc2a62a5"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/run.json",
+            "sha256": "9822b489ef08e2fa10b8d6b1a665a32be131025feefd0d6a1125d205eafd6431"
+          },
+          "submittedAt": "2026-11-29T23:34:33Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "cff3b901",
+          "mediaUrl": "https://flow.google.com/project/bfe9ccac-0011-4c71-8f65-963e26692173/edit/4fccc445-d273-4037-a4a5-574f1d7b9de5",
+          "downloadRequestedAt": "2026-11-29T23:36:02Z",
+          "downloadedAt": "2026-11-29T23:36:03.550136+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/ref.mp4",
+            "sha256": "51e235a1098ecbc96998bcd463341511bc173e1319db7bc87d933a30fc2a62a5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "326203"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Statue_dropping_shoulders_and_torso_cff3b901.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.6,
+              "max_volume": -40.7
+            }
+          },
+          "verifiedAt": "2026-11-29T23:37:13.710Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "bace13ae3f5994ed97531bd9f6dd4b060324883127df8235a8203ff55242018c",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-death-f21.png",
+        "sha256": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-death-settle.json",
+        "proofSHA256": "92c408ea16396f6c8f62394aedf0be4d0831e62985ea8e2f9aa540eaef15676f",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "bace13ae3f5994ed97531bd9f6dd4b060324883127df8235a8203ff55242018c",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Pandora-Idle-A",
+  "nextGenerationVariant": "WaywardSister-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -38649,22 +39725,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Pandora-Idle",
-    "projectTitle": "Unmatched — Pandora Idle A-B",
+    "clip": "WaywardSister-Idle",
+    "projectTitle": "Unmatched — WaywardSister Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
-      "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
-      "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
-      "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.png",
+      "sha256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.png",
+      "endSHA256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
-      "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+      "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/side.png",
+      "profileCheckSHA256": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
-        "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.json",
+        "sha256": "a7ccf06db437e374883fef82575d2065b8826ed0052075016aa6ce035d234090"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -38676,10 +39752,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "Pandora",
-      "assetId": "ASSET-PANDORA-001",
+      "fighterKey": "WaywardSister",
+      "assetId": "ASSET-WAYWARD-SISTER-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.AM_Pandora_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_Idle.AM_WaywardSister_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -38687,12 +39763,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_Idle.uasset",
-        "sha256": "f5035212fb317c184e0c8b7bcf7129291ac488d523370dde2671dffc95b6820e"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_Idle.uasset",
+        "sha256": "3b16792f409edfe908013fc25ec2e6d96bc0733fb4a7b975529667621eb6c46b"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_Idle.fbx",
-        "sha256": "fe5dafb18bf0cb48592a8f46aec37e67f7ada2a9c0c4ab9b0177de8d63c59a35"
+        "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261129-combat-motion-source/AM_WaywardSister_Idle.fbx",
+        "sha256": "e51bffd611e81b16cfc55b5a953e59ee9c7aa51e9e36f8f09cf1ef3156e02dc5"
       }
     },
     "referenceTimingSeconds": {
@@ -38701,36 +39777,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/review.json",
     "variants": [
       {
-        "id": "Pandora-Idle-A",
+        "id": "WaywardSister-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver hooded crone witch tabletop miniature in the identical supplied Start and End images. Keep her pointed hood, weathered face, long loose braids, patched tattered layered robes, small hanging waist cauldron, boots planted on their marks, single tall gnarled crook staff upright in her right hand resting on the pedestal, outstretched empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/A/run.json",
-          "sha256": "516c3e12a305ff718c3e6eb5a739f3a509d1ec832384420684dd95ccf017f3a1"
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/A/run.json",
+          "sha256": "266ddb216ecc996bc370448ac9117ae23e99381eacb2e9c1a1e39e60079d95b0"
         }
       },
       {
-        "id": "Pandora-Idle-B",
+        "id": "WaywardSister-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver hooded crone witch tabletop miniature in the identical supplied Start and End images. Keep her pointed hood, weathered face, long loose braids, patched tattered layered robes, small hanging waist cauldron, boots planted on their marks, single tall gnarled crook staff upright in her right hand resting on the pedestal, outstretched empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/Idle/B/run.json",
-          "sha256": "6ad3e999e201a1d71b547ef96b5047c62f9a4d34cb715d685724446995639cd7"
+          "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/B/run.json",
+          "sha256": "ec7c089545b05335fe3ef14bd2a9024754754d54744125a5e1d9df442131f6ea"
         }
       }
     ],
@@ -38739,10 +39815,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-idle-f15.png",
-      "sha256": "bed6125c27f3dba0670320fdbf8616aa8a54172374559d4f08c6003ef388d240",
-      "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-idle.json",
-      "proofSHA256": "ce2d3270649acf6b2d6b3fd0aecd5aed2079e5fcde3a176bd096efc2ff82e9ec",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/wayward-sister-idle-f15.png",
+      "sha256": "461a17ae4a0f7d7049a5a5b54d233d0b70ccc997ba51bdb527deb94f5b54c207",
+      "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/flow-native-idle.json",
+      "proofSHA256": "d7fc82f4be96bd9b87a887839d18fb120bd4c12dce8623bc51ff093d2d8b8aee",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -40591,6 +41667,62 @@
         "sha256": "3474c70c6d4bd016f347f74e7e7fb793357dcf615f62f7005346b68d45b48c7f",
         "proof": "art/animation-refs/ASSET-WILLIAM-SHAKESPEARE-001/tabletop-metal/WilliamShakespeare/input/flow-native-death-settle.json",
         "proofSHA256": "1647b2889e7ecda027a9a5a47c6f7ed32f772eda54503d068746ade6de9b205d",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "Pandora-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-idle-f15.png",
+        "sha256": "bed6125c27f3dba0670320fdbf8616aa8a54172374559d4f08c6003ef388d240",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-idle.json",
+        "proofSHA256": "ce2d3270649acf6b2d6b3fd0aecd5aed2079e5fcde3a176bd096efc2ff82e9ec",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Pandora-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-lunge-f7.png",
+        "sha256": "4e9199bf6e54b759a47b36481cc7013ff17a8c0d9c69a0b4355a4b0ee200428a",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-lunge.json",
+        "proofSHA256": "7aa482be275d2032f973a123056ebe553f03cafb3afdf6bd3b1766241cba9fe7",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Pandora-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-hit-f2.png",
+        "sha256": "cf7468fdeb96db2201677c5a2ffcda266314e8a47fea283edcf363b344c7e0b4",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-hit-react.json",
+        "proofSHA256": "10c1cdc2e5cc322f2883cbac11564508affb47325347ac6edaf0a22f17014e36",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "Pandora-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-death-f21.png",
+        "sha256": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+        "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-death-settle.json",
+        "proofSHA256": "92c408ea16396f6c8f62394aedf0be4d0831e62985ea8e2f9aa540eaef15676f",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

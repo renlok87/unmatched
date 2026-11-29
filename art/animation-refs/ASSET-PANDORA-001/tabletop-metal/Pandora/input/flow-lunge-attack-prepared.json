@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Pandora-LungeAttack",
+  "projectTitle": "Unmatched — Pandora LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "endSHA256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+    "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+      "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Pandora",
+    "assetId": "ASSET-PANDORA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_LungeAttack.AM_Pandora_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_LungeAttack.uasset",
+      "sha256": "1b7543ede53835b1593e6fa6a7bc3cbee56b4ca57b93dba66d6c5c6bdf905066"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_LungeAttack.fbx",
+      "sha256": "2fa983fb2fe7075ce323d4eda771efa2d379e9c8e3d77fc82bf074fef3c470a6"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "Pandora-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/A/run.json",
+        "sha256": "3e68e65cd070ed7ed1bf6b6cfd02681498d772005255e793b3a14ac70c717f90"
+      }
+    },
+    {
+      "id": "Pandora-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/LungeAttack/B/run.json",
+        "sha256": "a2afe781ba54c7b1dba6a2aa8a4f8823bffcf4700736718012b5df978e64eb52"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-lunge-f7.png",
+    "sha256": "4e9199bf6e54b759a47b36481cc7013ff17a8c0d9c69a0b4355a4b0ee200428a",
+    "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-lunge.json",
+    "proofSHA256": "7aa482be275d2032f973a123056ebe553f03cafb3afdf6bd3b1766241cba9fe7",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

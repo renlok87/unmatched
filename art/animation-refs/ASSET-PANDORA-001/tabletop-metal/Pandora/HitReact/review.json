@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Pandora-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "f17adb69017cff2ae58508fe14030bd1d8df4eddc087e6a50b955a95c2a54952",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-9.2 dBFS) and Y (-45.6 dBFS) fail silent audio (> -60 dBFS), both exhibit heavy lower-body rubbery bending (maxLowerVsStart X=9.00, Y=9.11) and tail non-return (tailF72_end_maxUpE X=5.43, Y=7.88), X breaks early at f12 and jumps at f92-f93, and Y peaks late at f52 with a f72 secondary beat."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -9.2 dBFS, Y -45.6 dBFS > -60 dBFS); X breaks early (f12-f16 8.47), peaks early (f26 14.00), and drifts at f92-f93 (5.43 / lo_S 5.92), while Y peaks far too late at f52 (13.35) and lingers past f44 through f80 (tailF72_end_maxUpE 7.88)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f12-f16 (f12 up_S 4.46, startHoldF0_16_maxUpS 8.47), leans/bends broadly peaking early at f26 (maxUpperVsStart 14.00, maxLowerVsStart 9.00), recovers f44-f88 (2.45-2.95), then breaks/jumps out in tail at f92-f93 (up_E 4.67-5.43, tailF72_end_maxUpE 5.43, tailF85_end_maxLoS 5.92). Loud audio (-9.2 dBFS).",
+    "Y": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.27), breaks at f28 (up_S 3.45) into a slow deep hunch peaking late at f52 (maxUpperVsStart 13.35, maxLowerVsStart 9.11, maxPedestalVsStart 2.90), lingers with a secondary beat through f72-f80 (f72 up_E 7.88, f76 7.02, f80 4.67), and settles only at f84 (3.02; tailF72_end_maxUpE 7.88). Non-silent audio (-45.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Pandora_HitReact remains authority. Both variants fail silent audio (-9.2 / -45.6 dBFS) with heavy lower-body bending (9.00 / 9.11); X breaks early at f12, peaks early at f26, and jumps at f92-f93; Y peaks late at f52 and lingers past f44 through f80."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/A/ref.mp4",
+      "sha256": "b50b2fc4b14c2aab2d35ddef44838c82f8eb7f771933636851fb2f136524075b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/HitReact/B/ref.mp4",
+      "sha256": "09f93032503b1612a666a50788a7283d4c4e162d523f9688555936a4ceecc990"
+    }
+  ],
+  "packet": {
+    "packetId": "f17adb69017cff2ae58508fe14030bd1d8df4eddc087e6a50b955a95c2a54952",
+    "clipId": "Pandora-HitReact",
+    "variantMapSha256": "4fea0c97aff70c135712f479c7a01e0aaadf8a2a534b0b64ef8d3cb25162c65f",
+    "payloadSha256": {
+      "brief.md": "b8da8fbccf9484ba23cb0c8bc0dacc6ef1afd0fda8da471b1a00c697a10d8213",
+      "end.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "figure.png": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+      "metrics.json": "ce9b95bf4f864b1161eecf48ebb2f48873232f2ab1f19d14e5f98ac9db55f4d8",
+      "native-f2.png": "cf7468fdeb96db2201677c5a2ffcda266314e8a47fea283edcf363b344c7e0b4",
+      "profile.png": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+      "X-dense.jpg": "699c8f0fbdcff2c6a9d320c0e00798700c62f0d3a8b314bbb00a45100c18745d",
+      "X-frames.jpg": "34bb864528704096f9a3a94b5e440b7edc5cba49f99ead1a8249cd8c0e979081",
+      "X.mp4": "302af9990d8a415c2f0894169507f885f32ca5c90fb7508245987f02a0b53ddf",
+      "Y-dense.jpg": "3cffa218d03c6009e8eac7a9710c653a54a978178786d345a71582b2d88e3147",
+      "Y-frames.jpg": "8423d26d4290339a2656040b2b01c9d7d8f22044da1713c2238ccaec227eca57",
+      "Y.mp4": "e1abe6835b83e5d68aa476026f43aa555fc530f68bbbb9ed7bf882559d803bd1"
+    }
+  }
+}

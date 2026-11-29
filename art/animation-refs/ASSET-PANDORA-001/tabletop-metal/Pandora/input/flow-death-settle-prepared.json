@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Pandora-DeathSettle",
+  "projectTitle": "Unmatched — Pandora DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.png",
+    "sha256": "34eccb94c693db383e1b52215a8ead2928031a4bf9e13d43d79678d142d50e0f",
+    "endPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-death-f21.png",
+    "endSHA256": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "pandora-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/side.png",
+    "profileCheckSHA256": "4e2c827f71a108c9821a15fd41b6f33b370d02f4cf4d14cf1ddb8ced57ea0531",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/gemini-landscape.json",
+      "sha256": "a2a913807ba722e550cd0fa63acb8904e399357fad13f1305c670362f218d206"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Pandora",
+    "assetId": "ASSET-PANDORA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Pandora/H2Anim/AM_Pandora_DeathSettle.AM_Pandora_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Pandora/H2Anim/AM_Pandora_DeathSettle.uasset",
+      "sha256": "69c0416ceb75ecfaaa2357717e4249becac924bee754b422990487628749d7e9"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PANDORA-001/20261129-combat-motion-source/AM_Pandora_DeathSettle.fbx",
+      "sha256": "9484ac33a3a20d58546f15442eafe46e8f1dddfca26a497232f4b8e2988b13d6"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Pandora-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/A/run.json",
+        "sha256": "396f2527503df0accebef6c94b0419a64eb537768b6ad9cb7c6d809ae5f02360"
+      }
+    },
+    {
+      "id": "Pandora-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver classical Greek maiden tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided classical hair, draped pleated gown and shoulder folds, strapped sandals planted on their marks, single small ornate lidded chest with rising sculpted wisp cradled in both hands at chest height, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/DeathSettle/B/run.json",
+        "sha256": "9822b489ef08e2fa10b8d6b1a665a32be131025feefd0d6a1125d205eafd6431"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/pandora-death-f21.png",
+    "sha256": "856db5ab74ad76a9bbec1867ae92c81f7202ea38d835370d210953e4e6c82094",
+    "proof": "art/animation-refs/ASSET-PANDORA-001/tabletop-metal/Pandora/input/flow-native-death-settle.json",
+    "proofSHA256": "92c408ea16396f6c8f62394aedf0be4d0831e62985ea8e2f9aa540eaef15676f",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}
