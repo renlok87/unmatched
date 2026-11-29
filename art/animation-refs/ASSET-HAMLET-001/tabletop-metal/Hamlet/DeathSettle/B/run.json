@@ -2,20 +2,151 @@
   "id": "Hamlet-DeathSettle-B",
   "clip": "Hamlet-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
     "sha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
-    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png"
+    "endPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-death-f21.png",
+    "endSHA256": "09230fb3065fca85a68d7eec1417ef287f9ec2acfe7d86b2d302bdf32437052c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "hamlet-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
+    "profileCheckSHA256": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.json",
+      "sha256": "dea3417d6ba08e871ab96c7632fb3f9c5e9c7c000f947d2c3bea3774ad409249"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Рапира справа, череп слева, хват виден с профильной стороны. Складывается в низкую стойку, рапира сбоку, череп у груди. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/ebf52b6e-7355-4cc0-8a37-ae6642e5d2a8",
+  "runtimeBaseline": {
+    "fighterKey": "Hamlet",
+    "assetId": "ASSET-HAMLET-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_DeathSettle.AM_Hamlet_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_DeathSettle.uasset",
+      "sha256": "96e01ff7a71d86f13e9d387241b7e2c2decef5e26732fe8b1b7a40716ff2b8f8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261129-combat-motion-source/AM_Hamlet_DeathSettle.fbx",
+      "sha256": "766c4f63d458cdbd9c02684c3fb1c21086d561a9d8e2f298ae8baf8445305458"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/ref.mp4",
+    "sha256": "7a033eb5bd1586bf1832a466018ff4a6cf1c0c8331a076a59ddff7bf39af1563"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/run.json",
+    "sha256": "17bd5760f893204e9e105c03ee4212ab7ad2db092a938756d87df9defe77b5d2"
+  },
+  "submittedAt": "2026-11-29T22:54:54.825Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "4f89e27f",
+  "mediaUrl": "https://flow.google.com/project/ebf52b6e-7355-4cc0-8a37-ae6642e5d2a8/edit/e816db69-a151-4878-b5bd-dadbf0c350c6",
+  "downloadRequestedAt": "2026-11-29T22:56:17.044Z",
+  "downloadedAt": "2026-11-29T22:56:16.048674+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/ref.mp4",
+    "sha256": "7a033eb5bd1586bf1832a466018ff4a6cf1c0c8331a076a59ddff7bf39af1563",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "334890"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_prince_dropping_torso_…_4f89e27f.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -63.3,
+      "max_volume": -42.6
+    }
+  },
+  "verifiedAt": "2026-11-29T22:57:23.316Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "129d3690e8d3408ff09af2c623c96b652c382c4497befc5c2b9e2646e7448734",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Рапира справа, череп слева, хват виден с профильной стороны. Складывается в низкую стойку, рапира сбоку, череп у груди. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/ebf52b6e-7355-4cc0-8a37-ae6642e5d2a8"
 }

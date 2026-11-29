@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Hamlet-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9bc456ed833038d795a2bb9e24f06f1e7e74c7308f83c3ae24efa73d9a84c56f",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-48.4 dBFS) and Y (-23.3 dBFS) fail silent audio (> -60 dBFS), X is a non-attacking turntable yaw with non-returning tail (8.54), and Y breaks early at f12 and peaks early at f24 with a pedestal spike (maxPedestalVsStart 4.54). Y is preferred for timing_cue_only for its compact f12-f40 rapier strike and clean f40-f93 hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-48.4 dBFS) and Y (-23.3 dBFS) fail silent audio (> -60 dBFS), X is a non-strike turntable yaw from f0 with non-returning tail (8.54), and Y breaks early at f12 with a 4.54 pedestal spike at f24 and double-beat at f36."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 3.90, startHoldF0_16_maxUpS 7.23) into a non-attacking whole-body turntable yaw peaking late at f48 (maxUpperVsStart 10.86, maxLowerVsStart 7.26) without lifting the rapier, and fails to return/hold in tail (tailF72_end_maxUpE 8.54, f88 3.26 drifts to f93 5.15, tailF85_end_maxLoS 3.66). Non-silent audio (-48.4 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 4.62, startHoldF0_16_maxUpS 6.51), performs a compact horizontal rapier strike peaking early at f24 (maxUpperVsStart 10.82, maxLowerVsStart 4.30) with a severe pedestal spike (maxPedestalVsStart 4.54) and secondary beat at f36 (6.49), then recovers by f40 (up_S 2.33) and holds f40-f93 (tailF72_end_maxUpE 3.06). Loud audio (-23.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Hamlet_LungeAttack remains authority. Both variants fail silent audio (-48.4 / -23.3 dBFS); X is a non-strike turntable yaw with non-returning tail; Y breaks early at f12 with a 4.54 pedestal spike at f24 (primary noted f12-f40 rapier strike as timing_cue_only, adversarial rejected due to severe pedestal spike, early timing, and f36 double-beat)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/A/ref.mp4",
+      "sha256": "c26801803ed4cba36841206825b9224b0778107dab9af03e717c881c2d4c4d7a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/B/ref.mp4",
+      "sha256": "241e5da02e428955891aa2f764eebc62297a2a794e148406b0ab602409289aa8"
+    }
+  ],
+  "packet": {
+    "packetId": "9bc456ed833038d795a2bb9e24f06f1e7e74c7308f83c3ae24efa73d9a84c56f",
+    "clipId": "Hamlet-LungeAttack",
+    "variantMapSha256": "0bb6025dadd4f33633ee8a7d83595ea05acba990ed868008d5f3a88beea4a983",
+    "payloadSha256": {
+      "brief.md": "655d7923f348fca8020676d71dc52a31d3e8e3925d43ca5c989f21f689a24ab1",
+      "end.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "figure.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "metrics.json": "1b02d82ff4126c4f87bafe4efff934afbaa7c206bf14e4e3907ca335a9bb7ffa",
+      "native-f7.png": "2e48d5274c9f8359962214643e6a40f88cd7b3472c38f47e21e29db60e216bfd",
+      "profile.png": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+      "X-dense.jpg": "94badabc6f226534b2d1ef3c8d591d4f6e48fc2b561316c690935504f86f93f8",
+      "X-frames.jpg": "e5ca1f4f38c5154dff3ed0bcc1c74164591cf228e356271b946b96e36c49060d",
+      "X.mp4": "4b8dae639ac865cb938714d9a7af4937d17bb5a98d70decd8f30b35787f213d1",
+      "Y-dense.jpg": "abc6f1b33c431f81bfb81c8dc9f04aaed96f379157d88a5bdfc689f814492284",
+      "Y-frames.jpg": "61307c0996ece370f9bc40540bf62ae557acc4bea5065c838f45ed57fbe84d29",
+      "Y.mp4": "be649d5b07eb0c2d593eace97da663f917b4a7046c5cda6d2f52e075a2140bb4"
+    }
+  }
+}

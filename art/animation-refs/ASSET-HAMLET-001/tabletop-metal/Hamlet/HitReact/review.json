@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Hamlet-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "e37553df7d11e89f8fadcf74671a6c6af95ffc6eac433aaaab29c20f5146d3ff",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-37.9 dBFS) and Y (-28.6 dBFS) fail silent audio (> -60 dBFS), both break early at f20 and peak early (f22-f28) with severe pedestal spikes (maxPedestalVsStart X=5.20, Y=4.34) while raising the rapier instead of a compact HitReact flinch, and Y adds cartoon impact VFX at f24."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-37.9 dBFS) and Y (-28.6 dBFS) fail silent audio (> -60 dBFS), both break early at f20 with severe pedestal spikes (maxPedestalVsStart 5.20 / 4.34) and oversized rapier-raising swings instead of a compact f32-f34 recoil, and Y adds cartoon starburst VFX at f24."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.40), breaks early at f20 (up_S 9.02, ped_S 5.17) and peaks early at f28 (maxUpperVsStart 9.22, maxPedestalVsStart 5.20, maxLowerVsStart 3.26) while swinging/raising the rapier up over the shoulder at f24 (blurred at f30), then recovers by f36 (2.27) and holds f36-f93 (tailF72_end_maxUpE 3.00). Non-silent audio (-37.9 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.34), breaks early at f20 (up_S 4.62), peaks early at f22 (maxUpperVsStart 16.22, maxPedestalVsStart 4.34, maxLowerVsStart 3.99) while raising the rapier and spawning cartoon starburst impact lines around the torso at f24 (blurred at f30), then recovers by f36-f40 (2.73-2.36) and holds tail cleanly (tailF72_end_maxUpE 2.98). Loud audio (-28.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Hamlet_HitReact remains authority. Both variants fail silent audio (-37.9 / -28.6 dBFS), break early at f20 with severe pedestal spikes (5.20 / 4.34) while raising the rapier instead of a compact f32-f34 recoil, and Y spawns cartoon starburst impact VFX at f24."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/A/ref.mp4",
+      "sha256": "dfee80e1bff3384874c793756f01a5ed65c9cb1a57a97685dce6f89f3dfb3e05"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/B/ref.mp4",
+      "sha256": "cf9e09f53a61bfb124c7a00bc281f66612ad407cede56dc0df0641cc9ee7d106"
+    }
+  ],
+  "packet": {
+    "packetId": "e37553df7d11e89f8fadcf74671a6c6af95ffc6eac433aaaab29c20f5146d3ff",
+    "clipId": "Hamlet-HitReact",
+    "variantMapSha256": "4595b7a4af39eebf660b0babaa3131453100a1b2c3a0564dbbeeb130849a173b",
+    "payloadSha256": {
+      "brief.md": "2c7218966c1dcdeb331f89399d11360d4dcc3f7982e4294e90da33ea6431be7c",
+      "end.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "figure.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "metrics.json": "5a79bfc77f70ddf9544655ae69aa1dbfcc6ad35f77601879676f791f13f08494",
+      "native-f2.png": "fa4de8d4afedaebd068970e89ba3540e3887df034b5eb6f2eef3ecffd6474820",
+      "profile.png": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+      "X-dense.jpg": "bcbe40a144763f172b91eaffa4e35ec478211618101591f895d721a0f67e674d",
+      "X-frames.jpg": "824f26fe82dff1e207c396d8666acca2c6fd6a5b18f35835ee608922df8da388",
+      "X.mp4": "5a97bdbef64ae7fa311b1649e0ada897a555d6357ed91581d26b428c47155058",
+      "Y-dense.jpg": "6e014d1b2aff9d4f96bd7e56c1113b97d1398c99377f23de01216261c6cbb9f7",
+      "Y-frames.jpg": "0c2d95b10cddfebc30acfa64a332728deb4200e54de516cdb977f47f4e918ddb",
+      "Y.mp4": "7e786814673e460c8b378a9e704b2fdd9ced585ec97414110db945c1596158a9"
+    }
+  }
+}

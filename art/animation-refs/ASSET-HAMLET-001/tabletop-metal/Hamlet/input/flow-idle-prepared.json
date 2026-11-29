@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Hamlet-Idle",
+  "projectTitle": "Unmatched — Hamlet Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "sha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "endPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "endSHA256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
+    "profileCheckSHA256": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.json",
+      "sha256": "dea3417d6ba08e871ab96c7632fb3f9c5e9c7c000f947d2c3bea3774ad409249"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Hamlet",
+    "assetId": "ASSET-HAMLET-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_Idle.AM_Hamlet_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_Idle.uasset",
+      "sha256": "c555fbd0dbdb40fb9928b7b9daf5b26b73268514a8722fba61087fa0586da2b5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261129-combat-motion-source/AM_Hamlet_Idle.fbx",
+      "sha256": "dc7d7f5fe257701bdcdc6a8756c3077197cde7e8410fa3e0983c203cdafe0148"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/review.json",
+  "variants": [
+    {
+      "id": "Hamlet-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/A/run.json",
+        "sha256": "4fe29def857913f61a608e408a6adac1f97e14f62fd7428962f1c69871c03fb1"
+      }
+    },
+    {
+      "id": "Hamlet-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/B/run.json",
+        "sha256": "c2274bcb40af908e4c2d31bea6f0298b47320bf1285afb688cdf2ecd2af7729b"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-idle-f15.png",
+    "sha256": "d0b34214d538d93622204a7eb467fdb08a6490856d8a82ee1be6b58f9d4784d7",
+    "proof": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/flow-native-idle.json",
+    "proofSHA256": "2e946fbcc6a3a069dde97303477f0cfa1b657e1e7d9f51dd6a4a757f872fab2c",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

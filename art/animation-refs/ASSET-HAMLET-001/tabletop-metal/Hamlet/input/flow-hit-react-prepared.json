@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Hamlet-HitReact",
+  "projectTitle": "Unmatched — Hamlet HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "sha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "endPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "endSHA256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
+    "profileCheckSHA256": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.json",
+      "sha256": "dea3417d6ba08e871ab96c7632fb3f9c5e9c7c000f947d2c3bea3774ad409249"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Hamlet",
+    "assetId": "ASSET-HAMLET-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_HitReact.AM_Hamlet_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_HitReact.uasset",
+      "sha256": "2502b9d6d58be4e0d4d5ad3d64549a775350d81e50f1a7b499b7f1c23e09809b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261129-combat-motion-source/AM_Hamlet_HitReact.fbx",
+      "sha256": "4ac26735ced166aa741dab5c99d8dd8528bdf38cca208e08ca437d53dbaa4ec0"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Hamlet-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/A/run.json",
+        "sha256": "cc3c51d19337c1bbc34405afbbd14bb882bc1fb8aea1ee277563315a4bd2a00e"
+      }
+    },
+    {
+      "id": "Hamlet-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/HitReact/B/run.json",
+        "sha256": "cf4db4d0b97de5c7c93aa7492ff4d8f39e71cefc17d07c181d51cefddef8dcf8"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-hit-f2.png",
+    "sha256": "fa4de8d4afedaebd068970e89ba3540e3887df034b5eb6f2eef3ecffd6474820",
+    "proof": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/flow-native-hit-react.json",
+    "proofSHA256": "747e317f03143895e3e79bbce86f5c0aaf1719e14beb0d17e1cdd7cf375a22a4",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

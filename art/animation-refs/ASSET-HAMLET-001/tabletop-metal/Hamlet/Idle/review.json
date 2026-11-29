@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Hamlet-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "5d2ffa5e1a05498e2e313f73f65adf9cd7df6cc9bbab4074e34dd9be33dec6f3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-49.3 dBFS) and Y (-48.5 dBFS) fail silent audio (> -60 dBFS), and both exhibit continuous turntable yaw from f0-f16 with heavy lower-body rotation (maxLowerVsStart X=7.68, Y=6.49), late f44-f56 peaks, and non-returning tails (tailF72_end_maxUpE X=8.41, Y=7.97)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-49.3 dBFS) and Y (-48.5 dBFS) fail silent audio (> -60 dBFS), both break early (f0 / f12) into a whole-body turntable yaw (maxLowerVsStart 7.68 / 6.49), both peak late (f44 / f56) instead of f34, and both fail to hold Start in the tail (tailF72_end_maxUpE 8.41 / 7.97)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f0-f4 (f4 up_S 4.44, lo_S 2.95; startHoldF0_16_maxUpS 8.26) into continuous whole-body turntable yaw peaking late at f44 (maxUpperVsStart 11.03, maxLowerVsStart 7.68), and fails to return/hold in tail (tailF72_end_maxUpE 8.41, f88 up_E 3.23 drifts to f93 5.12, tailF85_end_maxLoS 3.67). Non-silent audio (-49.3 dBFS).",
+    "Y": "Breaks early at f12-f16 (f12 up_S 3.39, lo_S 2.47; startHoldF0_16_maxUpS 4.40) into continuous whole-body turntable yaw peaking late at f56 (maxUpperVsStart 9.76, maxLowerVsStart 6.49), and fails to return/hold in tail (tailF72_end_maxUpE 7.97, f88 up_E 3.17 drifts to f93 5.22, tailF85_end_maxLoS 3.59). Non-silent audio (-48.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Hamlet_Idle remains authority. Both variants fail silent audio (-49.3 / -48.5 dBFS) and exhibit continuous whole-body turntable yaw from f0-f16 with heavy lower-body rotation, late f44-f56 peaks, and non-returning tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/A/ref.mp4",
+      "sha256": "a52e46caeb21af6464c6313eb195616b8b6a934be3c4ba2ab46e1f96ebb38fa7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/Idle/B/ref.mp4",
+      "sha256": "4451a06bf7550c82fd86a17c088a9a649cadd830e041ef813fd99f6e27a57e9c"
+    }
+  ],
+  "packet": {
+    "packetId": "5d2ffa5e1a05498e2e313f73f65adf9cd7df6cc9bbab4074e34dd9be33dec6f3",
+    "clipId": "Hamlet-Idle",
+    "variantMapSha256": "1f998cb37468a78d85703e38f986d1367d9bf00b96c78d9b647c112086bde9c6",
+    "payloadSha256": {
+      "brief.md": "3de2d4b30b890d0a2dea4044e86e8565d0bb86f1c5346c28d73444b3ed4adc49",
+      "end.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "figure.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "metrics.json": "f8a5242039ec22fe1211412d4c5acfd289a8bc18f2f945ba4eecd1091eee3e8d",
+      "native-f15.png": "d0b34214d538d93622204a7eb467fdb08a6490856d8a82ee1be6b58f9d4784d7",
+      "profile.png": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+      "X-dense.jpg": "951ff5fc5c9552c948faeff6799603862508c82fa8973889a3e9aebdeba82c11",
+      "X-frames.jpg": "01ec2561e7ae4fd37a71ec333dab92fc7bbe1d6d08d64bffdcea02a651ac1567",
+      "X.mp4": "353bb2492012d53da8aa8b9e2e69a63a33323264d35e39465f5d0208984f3f6d",
+      "Y-dense.jpg": "68b6b2763be97cb736bb9b9eceba3b0aeb644776427ac29ea985b06a1bde6b50",
+      "Y-frames.jpg": "67a519101639c645f8d26757cb443af80072275d05df1fab4093369551a356d1",
+      "Y.mp4": "2cc2fd1a40109a4817d6165572cd325a29b09bef6e29bc597bfbd7e200c34100"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Hamlet-LungeAttack",
+  "projectTitle": "Unmatched — Hamlet LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "sha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "endPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "endSHA256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
+    "profileCheckSHA256": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.json",
+      "sha256": "dea3417d6ba08e871ab96c7632fb3f9c5e9c7c000f947d2c3bea3774ad409249"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Hamlet",
+    "assetId": "ASSET-HAMLET-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_LungeAttack.AM_Hamlet_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_LungeAttack.uasset",
+      "sha256": "fccf69ef51a517bb475be4a348cb1403d6f09427ecae01ec99bed207da8fb934"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261129-combat-motion-source/AM_Hamlet_LungeAttack.fbx",
+      "sha256": "3455d0ce4010cf2e0b76f37579fa0bf4d7ddf2e47b1e2cf70114011cd708191d"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "Hamlet-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/A/run.json",
+        "sha256": "09b4e8898d64876adbcbe16c27844983ce05e2f2e62fa5053edda4902771be2a"
+      }
+    },
+    {
+      "id": "Hamlet-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature in the identical supplied Start and End images. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/LungeAttack/B/run.json",
+        "sha256": "ad69d084e89320f5486486ee599136645563512857dfef1d856e8084b41ed8ec"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-lunge-f7.png",
+    "sha256": "2e48d5274c9f8359962214643e6a40f88cd7b3472c38f47e21e29db60e216bfd",
+    "proof": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/flow-native-lunge.json",
+    "proofSHA256": "e5c4268fae7535f535b9284dd04202bba2ee49b9a13f83492f0bc83f29718191",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

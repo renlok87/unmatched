@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Hamlet-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "129d3690e8d3408ff09af2c623c96b652c382c4497befc5c2b9e2646e7448734",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-42.6 dBFS) and Y (-41.6 dBFS) fail silent audio (> -60 dBFS), and both fail to hold end.png in the tail (rebounding at f92-f93; tailF72_end_maxUpE X=8.17, Y=12.77). X is preferred for timing_cue_only because f20-f56 settles cleanly without Y's deep-bow overshoot."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-42.6 dBFS) and Y (-41.6 dBFS) fail silent audio (> -60 dBFS), X misses end.png across f52-f76 and rebounds in the tail (tailF72_end_maxUpE 8.17, tailF85_end_maxLoS 5.08), and Y overshoots end.png into a deep bow across f44-f76 (mad 15.62; tailF72_end_maxUpE 12.77) before rising back up in the tail."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f20 cleanly (startHoldF0_16_maxUpS 2.30, f20 up_S 2.34), breaks at f24 (up_S 4.09), settles near end.png around f52-f56 (up_E 6.55-6.40) then drifts deeper across f68-f76 (f72 maxUpperVsStart 13.54, up_E 7.67), dips near end.png at f88 (up_E 3.29), and rebounds upward at f92-f93 (up_E 7.66-8.17, tailF72_end_maxUpE 8.17, tailF85_end_maxLoS 5.08, maxPedestalVsStart 2.63). Non-silent audio (-42.6 dBFS).",
+    "Y": "Holds f0-f16 (startHoldF0_16_maxUpS 2.44), breaks at f20 (up_S 4.90), passes near end.png at f32 (up_E 8.18) then blows past into a deep forward bow across f44-f76 (f60 maxUpperVsStart 15.62, up_E 14.15, maxLowerVsStart 3.85; f72 up_E 12.77), and rebounds upward in tail f80-f93 (f88 up_E 3.41, f93 up_E 7.75, tailF72_end_maxUpE 12.77). Non-silent audio (-41.6 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Hamlet_DeathSettle remains authority. Both variants fail silent audio (-42.6 / -41.6 dBFS) and rebound upward in the tail instead of holding end.png through f95; Y overshoots end.png into a deep bow across f44-f76; X misses exact end.png across f52-f76 and rebounds at f92-f93 (primary noted f20-f56 planted settle as timing_cue_only, adversarial rejected due to missing end.png and tail rebound)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/A/ref.mp4",
+      "sha256": "93ada87e0abf6372c29a0b00ee1b68a4aa0ebe1c6dcaea95fd898749e2c62250"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/ref.mp4",
+      "sha256": "7a033eb5bd1586bf1832a466018ff4a6cf1c0c8331a076a59ddff7bf39af1563"
+    }
+  ],
+  "packet": {
+    "packetId": "129d3690e8d3408ff09af2c623c96b652c382c4497befc5c2b9e2646e7448734",
+    "clipId": "Hamlet-DeathSettle",
+    "variantMapSha256": "3c1bf77b78e2b2f600ff7e452aad95a13752cdf10589a742183aa5c35ac8b43b",
+    "payloadSha256": {
+      "brief.md": "a8a270a1fb0e473781919149be2fbef90ec75cb75a8433bbffa8c62bdbb052dd",
+      "end.png": "09230fb3065fca85a68d7eec1417ef287f9ec2acfe7d86b2d302bdf32437052c",
+      "figure.png": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+      "metrics.json": "c77eba0b9a66de8f3bed934e8988fffb6adef8acc3e1539ccef6865228843752",
+      "profile.png": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+      "X-dense.jpg": "6c312caa2a631defbc34b2f2ba5bff5ceb6ac98eb9a4761ee685adab44e1050b",
+      "X-frames.jpg": "08fdb36d2b1e4b821d15d50b040d7e85ea84f12275c1f1ad5e15e0cc928c793c",
+      "X.mp4": "c3a975e621d4b69086cf3ac6a67205e23d34686b66a1a368e0fb5fd018905d69",
+      "Y-dense.jpg": "9eb0739abe35068b89e41907f770e67b3f0925eed8d03805aad8ca54631d4f68",
+      "Y-frames.jpg": "12c2ac158357a26272048a88c2aac832881a13266869b3790dd2b347ed990f65",
+      "Y.mp4": "de25c58d8709ecfc663542cc1a6c5ad5afd55a86439ce36b59fdf73d658c4dde"
+    }
+  }
+}

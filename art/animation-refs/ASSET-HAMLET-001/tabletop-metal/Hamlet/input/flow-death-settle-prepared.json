@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Hamlet-DeathSettle",
+  "projectTitle": "Unmatched — Hamlet DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.png",
+    "sha256": "7925e99ee75de7afe7562850d45f7347e8aa7bbdd148d2c99f3bf6ee802a52e8",
+    "endPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-death-f21.png",
+    "endSHA256": "09230fb3065fca85a68d7eec1417ef287f9ec2acfe7d86b2d302bdf32437052c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "hamlet-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/side.png",
+    "profileCheckSHA256": "1f8bb785d46e5ce9689329415c4ee47b660f4dae4241b93224d17f9f24d6d824",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/gemini-landscape.json",
+      "sha256": "dea3417d6ba08e871ab96c7632fb3f9c5e9c7c000f947d2c3bea3774ad409249"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Hamlet",
+    "assetId": "ASSET-HAMLET-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_DeathSettle.AM_Hamlet_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Hamlet/H2Anim/AM_Hamlet_DeathSettle.uasset",
+      "sha256": "96e01ff7a71d86f13e9d387241b7e2c2decef5e26732fe8b1b7a40716ff2b8f8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HAMLET-001/20261129-combat-motion-source/AM_Hamlet_DeathSettle.fbx",
+      "sha256": "766c4f63d458cdbd9c02684c3fb1c21086d561a9d8e2f298ae8baf8445305458"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Hamlet-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/A/run.json",
+        "sha256": "8a402821bfae5285691ff42ab17d52d5675856413a9e5df6ccdef6089c36c50d"
+      }
+    },
+    {
+      "id": "Hamlet-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver Renaissance prince tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his wavy hair, sculpted face, closed mouth, pleated ruff collar, ornate doublet, puffed breeches, shoulder cloak, cuffed leather boots planted on their marks, single downward-pointing basket-hilt rapier in his right hand touching the pedestal, single sculpted skull held upright in his raised left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/DeathSettle/B/run.json",
+        "sha256": "17bd5760f893204e9e105c03ee4212ab7ad2db092a938756d87df9defe77b5d2"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/hamlet-death-f21.png",
+    "sha256": "09230fb3065fca85a68d7eec1417ef287f9ec2acfe7d86b2d302bdf32437052c",
+    "proof": "art/animation-refs/ASSET-HAMLET-001/tabletop-metal/Hamlet/input/flow-native-death-settle.json",
+    "proofSHA256": "a2cfecb4f0455f2a7160e5a2d470d40d332f603272bf926fda01b9e3a6867f5c",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}
