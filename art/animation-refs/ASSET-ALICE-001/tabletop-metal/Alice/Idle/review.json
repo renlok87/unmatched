@@ -1,0 +1,87 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Alice-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral for the existing one-bone rigid model, with no native motion apex, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "no-distinct-runtime-peak",
+    "nativeFrame": null,
+    "checkedRepresentativeFrame": 12,
+    "sourceStartFrame": 0,
+    "sourceEndFrame": 24,
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+    "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+    "scope": "Runtime Idle is a rigid 1-second fallback. The exact same stock still anchors all native frames. A/B are motion concepts for a future articulated rig.",
+    "proof": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+      "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+    },
+    "readback": {
+      "quarterFrameSamples": 97,
+      "maxMeshDriftUU": 0,
+      "maxPedestalDriftUU": 0,
+      "maxSoleDriftUU": {
+        "left_foot": 0.0,
+        "right_foot": 0.0
+      }
+    }
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "ea99cb13e8c3149f3e9aea2102c771dad45f0a800507398dcd4ffc3b33abe7c1",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "The original low sword survives, but the empty left forearm rises to face height and the boot patches drift. The pose remains off stock at the neutral deadline.",
+    "Y": "Costume, sword, empty hand, scale and rim are visually preserved. The subtle head movement is coupled to torso, skirt and shoe drift; there is no isolated head or elbow gesture. Neither holds neutral after briefly approaching it near f88."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X near boot +3 px by f13 and about +6 through f22–70, empty forearm extends f31–36 and stays high at f66. Y near boot +10 px and sword crop +7 at f32, near boot +8 at f66. No isolated head or elbow action. X AAC −37 dBFS with weak transients; Y −59.9 and no discrete event."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X raises the wrong (empty) forearm f32–78, still up at f66. Y starts before f13; at f38 the head tracks +1,0 px while shoulder +4,0, waist +5,0, skirt +7,−2 and boot roughly +8. Y f24–38 suggests a down-and-out gaze as an authoring idea only, not an isolated live cue."
+    }
+  ],
+  "transfer": {
+    "status": "stock_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "The optional small gaze direction is a manually authored concept only; neither original isolates a direction/pose from drift. Game Idle is rigid, no synthetic apex and no transfer without future articulation."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/Idle/A/ref.mp4",
+      "sha256": "bc114d9433dfc1fe0ade52dff02b8c865c12ec777aba91323f4d027daadcbd75"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/Idle/B/ref.mp4",
+      "sha256": "dd364e613488e79e6d8ce6dce2a71ac3dcb86bc00248e640b13d3b52131cbb88"
+    }
+  ],
+  "packet": {
+    "packetId": "ea99cb13e8c3149f3e9aea2102c771dad45f0a800507398dcd4ffc3b33abe7c1",
+    "clipId": "Alice-Idle",
+    "variantMapSha256": "dc86d9ae244d142a7ea7f9eb7507daa1ee7dde4bd56b57b05f63d6cd1b1b8b66",
+    "payloadSha256": {
+      "brief.md": "3f4b27e307e2fa818aebb7ef10fb8968dd767bb80f6dded3eff1bdf2012e8971",
+      "figure.png": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+      "profile.png": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+      "X-frames.jpg": "ddaacf38c50d107b9c6066cb7c95293a85fb77b95b2f313eb6696fd452440c4c",
+      "X.mp4": "51990ac5ca8e9d183aefc6dce77a0e056ca0655e5c3952dbcda51eb8bbd84257",
+      "Y-frames.jpg": "dbbf9bfbc99a952be4458f84b7a63910ee18c42f82ef5e972f8ce7d200e865f0",
+      "Y.mp4": "7a2391c02a147474effd29ef255db095fec3d891553507866e21e865ff0ccb4f"
+    }
+  }
+}
