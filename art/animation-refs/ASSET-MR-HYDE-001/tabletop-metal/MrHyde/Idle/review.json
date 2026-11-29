@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "MrHyde-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "2d878de990a12aded37b18f3b8e6a86049617588d3bfb9c289e2f81f47108750",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-49.9 dBFS) and Y (-49.3 dBFS) exceed -60 dBFS audio limit, X exhibits severe turntable yaw (maxLowerVsStart 13.86), and Y peaks late at f56 instead of f32-f34 and fails to hold motionless by f54 (tailF72_end_maxUpE 8.20). Y is preferred for timing_cue_only due to planted feet and clean upper-body idle."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-49.9 dBFS) and Y (-49.3 dBFS) fail silent audio (> -60 dBFS), X performs a full-body yaw rotation from f0 (maxLowerVsStart 13.86), Y creeps early and peaks late at f56 (mad 11.72), and both fail to return and hold Start in the tail (tailF72_end_maxUpE 13.44 / 8.20)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -49.9 dBFS). Immediate Start break from f0-f4 (f4 up_S=7.43, startHoldF0_16_maxUpS=12.22) into a full-body turntable yaw rotation peaking at f48 (mad=17.45, maxLowerVsStart=13.86, maxPedestalVsStart=2.93), failing f54 return and tail hold (tailF72_end_maxUpE=13.44, f93 up_E=9.20, tailF85_end_maxLoS=7.29).",
+    "Y": "Non-silent audio (max -49.3 dBFS). Keeps boots planted and pedestal locked (maxLowerVsStart=2.47, maxPedestalVsStart=2.07), but creeps early at f4-f12 (startHoldF0_16_maxUpS=3.92), peaks 22f late at f56 (mad=11.72 vs f32-f34 target and f54 return), and fails tail hold (f72 up_E=8.20, f88=3.15, f93=4.34, tailF72_end_maxUpE=8.20, maxBgS=3.00)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_MrHyde_Idle remains authority. Both X and Y fail silent audio (-49.9 / -49.3 dBFS) and miss f32-f34/f54 timing; X performs a full-body yaw from f0, while primary noted Y f20-f88 planted-feet upper-body accent and adversarial rejected cues due to early f4-f12 creep, 22f late f56 peak, and tail drift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/ref.mp4",
+      "sha256": "d86374fdd490a4e4bab8bce9138df067f098f30f3928090c6d25ad66d41139c8"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/ref.mp4",
+      "sha256": "66b88423b7eb7950f90a8733fe888518197ef2aecddce94d71091a2af03b32cd"
+    }
+  ],
+  "packet": {
+    "packetId": "2d878de990a12aded37b18f3b8e6a86049617588d3bfb9c289e2f81f47108750",
+    "clipId": "MrHyde-Idle",
+    "variantMapSha256": "08cb68bb637ccaeb1175bafb9a594650c21472b4b6f19af2f1ee412302fa430b",
+    "payloadSha256": {
+      "brief.md": "e9b624ae6225cf31474708605e739208dd6814f524c88869912ed22680efee63",
+      "end.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "figure.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "metrics.json": "18da3f05fe8fa64f9998912d406dd3d8c3f5b72dfdd9906951de6cb5b18a3059",
+      "native-f15.png": "adad3c392d7543264482b98336da5ea2b9aa7cefd07dd8839a8fcb15b2bf13f5",
+      "profile.png": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+      "X-dense.jpg": "429be4675f636b865e19bd151abb28a47f11c8d352b11fee90d67c69eca4723d",
+      "X-frames.jpg": "bb780a2d75ad7f93f6b3676db8691b26e36863029b4097d0d6879be3c03836d4",
+      "X.mp4": "29bf3173c4eb71d74579d206eb7f1266ebba88f526de51c1d011ae4b1d9b9c02",
+      "Y-dense.jpg": "0cb498d3f9f532b48bfb9d840b3764d44bc467547b78b38259013f30a560a866",
+      "Y-frames.jpg": "0168c4c64874cbd92d890d9d0955b8d037b8bf13bccd1d3d8153c2368526ba2d",
+      "Y.mp4": "6d82304ce7af7bbe8f18e69c81b84f11a6071aa25556362f00d130ac5a306b26"
+    }
+  }
+}

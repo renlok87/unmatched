@@ -2,20 +2,151 @@
   "id": "MrHyde-DeathSettle-B",
   "clip": "MrHyde-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
     "sha256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
-    "profileCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png"
+    "endPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/mr-hyde-death-f21.png",
+    "endSHA256": "a07383a5557da5a7fba74b797b4c9cdb8d987b9f54876bb7d0fb074fb7471ce8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "mr-hyde-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png",
+    "profileCheckSHA256": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.json",
+      "sha256": "d3e3abf525788d10f128b9ef3c96e06ffd2f9c7d341f3754079339857192eafd"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные кулаки, согнутая спина, отдельная форма Jekyll & Hyde. Заваливает массу к одной ноге, оставляя оба кулака низко. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/7bef248c-7236-4dfb-a902-b8a49ab453df",
+  "runtimeBaseline": {
+    "fighterKey": "MrHyde",
+    "assetId": "ASSET-MR-HYDE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_DeathSettle.AM_MrHyde_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_DeathSettle.uasset",
+      "sha256": "9c34d2889283e1617ec2b0e581ca0d6cc3cd04dfa21a220d53da9ae67b84392f"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261129-combat-motion-source/AM_MrHyde_DeathSettle.fbx",
+      "sha256": "a410a4c5b4d8b919091c6e8aa449e7c5fa4d815d22e69a0ac87fea084e458042"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/ref.mp4",
+    "sha256": "8f2f1fedd905c3b2b04efab8ae3407b74c9ecf49934dcc423004bc7d219e63cb"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/run.json",
+    "sha256": "19aff3a398283932b551d03abfceb3b2454ce4edbd4be97d9fa6798552d4b6c5"
+  },
+  "submittedAt": "2026-11-29T20:07:03.804Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "9f8d0851",
+  "mediaUrl": "https://flow.google.com/project/7bef248c-7236-4dfb-a902-b8a49ab453df/edit/39d6e4c2-f51d-438f-878c-80ae688c48d0",
+  "downloadRequestedAt": "2026-11-29T20:08:25.658Z",
+  "downloadedAt": "2026-11-29T20:08:24.270569+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/ref.mp4",
+    "sha256": "8f2f1fedd905c3b2b04efab8ae3407b74c9ecf49934dcc423004bc7d219e63cb",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "398633"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_brute_dropping_shoulders_9f8d0851.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -68.1,
+      "max_volume": -47.6
+    }
+  },
+  "verifiedAt": "2026-11-29T20:09:12.631Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "fcb994c2f8179c5f320a251afb2e98a4a32f1a22f5beffb1a775244d2a4b524c",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные кулаки, согнутая спина, отдельная форма Jekyll & Hyde. Заваливает массу к одной ноге, оставляя оба кулака низко. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/7bef248c-7236-4dfb-a902-b8a49ab453df"
 }

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "MrHyde-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "5cbdee357cfd927015e3828fa9a66c73529916e7c9faf0d11dfbd4ccd8d8859c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-28.8 dBFS) and Y (-36.4 dBFS) fail silent audio (> -60 dBFS), X has a prolonged double-strike with severe lower-body/pedestal drift (13.68 / 4.31) and late f84 settle, and Y breaks early at f12 and jumps in the tail at f92-f93 (tailF72_end_maxUpE 8.27). Y is preferred for timing_cue_only for its single-strike f12-f40 arc."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-28.8 dBFS) and Y (-36.4 dBFS) fail silent audio (> -60 dBFS), X has a massive double-beat yaw with sliding boots and pedestal drift (mad 20.40, maxLowerVsStart 13.68, maxPedestalVsStart 4.31, tailF72_end_maxUpE 14.02), and Y breaks early at f12, peaks at f26 (3.11 ped_S), and jumps in the tail (8.27)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -28.8 dBFS). Holds f0-f24 cleanly (startHoldF0_16_maxUpS=2.36), punches at f28-f36 (up_S=16.46), then pivots into a massive second-beat yaw/lunge across f44-f68 (f55 mad=20.40, maxLowerVsStart=13.68, maxPedestalVsStart=4.31), lingering past f72 (tailF72_end_maxUpE=14.02) until f84.",
+    "Y": "Non-silent audio (max -36.4 dBFS). Breaks Start early at f12-f16 (startHoldF0_16_maxUpS=8.32 vs f26 hold), peaks early at f26 (mad=18.55, maxPedestalVsStart=3.11, f28 lo_S=4.96), recovers cleanly f40-f84 (up_S 2.40-2.78), then jumps out in tail at f92-f93 (up_E 7.25->8.27, tailF72_end_maxUpE=8.27, tailF85_end_maxLoS=6.48)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_MrHyde_LungeAttack remains authority. Both X and Y fail silent audio (-28.8 / -36.4 dBFS); X performs a massive double-beat yaw with sliding boots and ped_S=4.31, while primary noted Y f12-f40 single-punch arc and adversarial rejected cues due to 14f early break, ped_S=3.11, and f92-f93 tail jump."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/LungeAttack/A/ref.mp4",
+      "sha256": "6066f3df53dea8e5b969727004a1eded307f634220533b3c7cdb85fd511d84e8"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/LungeAttack/B/ref.mp4",
+      "sha256": "a20d32fa3b0b60c676876fb448580b7046a49c97041af3d776b787c4a03d8e2c"
+    }
+  ],
+  "packet": {
+    "packetId": "5cbdee357cfd927015e3828fa9a66c73529916e7c9faf0d11dfbd4ccd8d8859c",
+    "clipId": "MrHyde-LungeAttack",
+    "variantMapSha256": "c63f4259e103d9ca8bf06a008c53389544ab5b87675bdf99ad2b7bd789769f13",
+    "payloadSha256": {
+      "brief.md": "9fafc761bfbb5ed47398fca6c0d79bb7a00a75121cb0e74bf0396e6ec7f6b085",
+      "end.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "figure.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "metrics.json": "5945330f5c342a6bbdd5d7438966db3b839bbb8e4cbdb2fce1bd1d4d4eca5e99",
+      "native-f7.png": "8ee17b754370ddb4946800b453a523aefa0d615934d4f1bc5ab256e9eb18c001",
+      "profile.png": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+      "X-dense.jpg": "992488e5709a06b4c155bc3da4a51d1e3b6b6e1f924b476ae9c0ef8b65ea0de9",
+      "X-frames.jpg": "c10a2a74f26d204265323f7ce8429af8652b5eab266b131dc31db568c42302b8",
+      "X.mp4": "fceeef919a23b23f85e8860caadfc7a78343ffcbef2a7b0a4b9fe7a4b199d7b7",
+      "Y-dense.jpg": "78af279354a5d76f7f3479a24c5e2a8e86903ca9adb9338b08620d0347f150bc",
+      "Y-frames.jpg": "fb531b1d060a63aa126d846569153582ede83968141a2b66d6c8bb2fd5790824",
+      "Y.mp4": "9d0dc15c4a7eabef098591492319e9711175bed3fc4fc0ce54e787805fd1d3e4"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "MrHyde-Idle",
+  "projectTitle": "Unmatched — MrHyde Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+    "sha256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+    "endPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+    "endSHA256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png",
+    "profileCheckSHA256": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.json",
+      "sha256": "d3e3abf525788d10f128b9ef3c96e06ffd2f9c7d341f3754079339857192eafd"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "MrHyde",
+    "assetId": "ASSET-MR-HYDE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle.AM_MrHyde_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle.uasset",
+      "sha256": "8d753676c4ea18469843543a2a3298006b6dc8ac836240e9f8bdca954c0ced6c"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261129-combat-motion-source/AM_MrHyde_Idle.fbx",
+      "sha256": "7d6c93abe5f7c6693e45ff37bb166a2d06649a3ba64aa106e73f9cb83d66fb1b"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/review.json",
+  "variants": [
+    {
+      "id": "MrHyde-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/run.json",
+        "sha256": "b08959a0488bfb14c248d5acbfb8ff773ef1468fef4f3a322dbc89ec1e886220"
+      }
+    },
+    {
+      "id": "MrHyde-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/run.json",
+        "sha256": "41d82f63a1a26200fad66a2b6267578a3971e22a462d0e28eb80ea4109e7c7cf"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/mr-hyde-idle-f15.png",
+    "sha256": "adad3c392d7543264482b98336da5ea2b9aa7cefd07dd8839a8fcb15b2bf13f5",
+    "proof": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/flow-native-idle.json",
+    "proofSHA256": "71bc1bbd7400e91462cbe00c452f00a01144f00205a293902e2568b6d861edee",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

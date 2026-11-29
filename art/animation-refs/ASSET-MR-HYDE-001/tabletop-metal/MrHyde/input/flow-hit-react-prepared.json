@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "MrHyde-HitReact",
+  "projectTitle": "Unmatched — MrHyde HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+    "sha256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+    "endPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+    "endSHA256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png",
+    "profileCheckSHA256": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.json",
+      "sha256": "d3e3abf525788d10f128b9ef3c96e06ffd2f9c7d341f3754079339857192eafd"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "MrHyde",
+    "assetId": "ASSET-MR-HYDE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_HitReact.AM_MrHyde_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_HitReact.uasset",
+      "sha256": "d182efc7f2bbed56b72a5607c96aca4b0b6d33dfe4fed4d8e9f5cdb8d40bcc31"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261129-combat-motion-source/AM_MrHyde_HitReact.fbx",
+      "sha256": "bd9a96a71387171ece2ee95be9b18313a76733d407f8277da0639288b4698236"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/review.json",
+  "variants": [
+    {
+      "id": "MrHyde-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/A/run.json",
+        "sha256": "0567fadbbe53e49baf34e4b7b0d7e62a3f4dc8b27d61ace519550bebda8e1432"
+      }
+    },
+    {
+      "id": "MrHyde-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/B/run.json",
+        "sha256": "23dc635c485759f9615f1cd3111f72f6faff840f3cdbfdf52b69a75f0a36c796"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/mr-hyde-hit-f2.png",
+    "sha256": "e517f0594f3b12efda850a11839e7b7d2474f4a82afa38849a32ea4507475fc9",
+    "proof": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/flow-native-hit-react.json",
+    "proofSHA256": "30e176e9cbd39bae86e6cb6ea68ac695c252c4d9cb6da43325383b13f9fa38dc",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

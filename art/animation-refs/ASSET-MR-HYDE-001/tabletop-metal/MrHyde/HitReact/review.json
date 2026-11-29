@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "MrHyde-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "0083e978337f01a85f6148f0876af35302c9c4b3019d901768de496c1148fb99",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.6 dBFS) and Y (-31.5 dBFS) fail silent audio (> -60 dBFS), both break start hold early by f16 with pedestal drift (maxPedestalVsStart X=3.39, Y=3.17) and large lower-body shift (9.21 / 7.03), X adds faint particles and fails to hold tail (tailF72_end_maxUpE 8.04), and Y over-crouches relative to native-f2.png."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.6 dBFS) and Y (-31.5 dBFS) fail silent audio (> -60 dBFS), both break early at f16 with oversized crouch/pedestal spikes (mad 17.94 / 18.87, lo_S 9.21 / 7.03, ped_S 3.39 / 3.17), X lingers past f56 and jumps to 8.04 in the tail, and Y misses f44 recovery (11.05)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks early at f16 (startHoldF0_16_maxUpS 9.36), peaks early at f22 (maxUpperVsStart 17.94, maxPedestalVsStart 3.39) with faint spark/dust particles at f24, lingers in a wide shifted crouch across f36-f60 (f44 up_S 12.05, maxLowerVsStart 9.21), dips to 3.38 at f72, then fails to hold tail (f80 7.17, f93 8.04; tailF72_end_maxUpE 8.04, tailF85_end_maxLoS 6.04). Loud audio (-24.6 dBFS).",
+    "Y": "Breaks early at f16 (startHoldF0_16_maxUpS 5.43), crouches deep with wide arms across f24-f36 peaking at f32 (maxUpperVsStart 18.87, maxLowerVsStart 7.03, maxPedestalVsStart 3.17) vs subtle native-f2.png, misses f44 recovery (11.05) and recovers late at f52 (2.85), then holds f52-f93 cleanly (tailF72_end_maxUpE 2.98). Non-silent audio (-31.5 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed MrHyde HitReact remains authority. Both variants fail silent audio (-24.6 / -31.5 dBFS), break Start early at f16 with pedestal drift and oversized crouch/lower-body shift vs subtle native-f2.png, and miss f44 recovery (X also adds faint particles and jumps back out in the tail)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/A/ref.mp4",
+      "sha256": "7f116a4b30ca7046f654cd900104aed3aea85aa847e7a876d8f42648ec01fa2c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/HitReact/B/ref.mp4",
+      "sha256": "af318cdfb9ed33ae610563c4ea3db5a0606b7d1b0885ccbcd9279ee7050dddc8"
+    }
+  ],
+  "packet": {
+    "packetId": "0083e978337f01a85f6148f0876af35302c9c4b3019d901768de496c1148fb99",
+    "clipId": "MrHyde-HitReact",
+    "variantMapSha256": "2d8a5f5c86003eb54e5c072d561c6225db38d55e0917eaeb3cc30b24c12815c5",
+    "payloadSha256": {
+      "brief.md": "dbb9eaf6dab7f374b32dc8df3e12de7dcb595ae8c084a42c389148eb680b0ba4",
+      "end.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "figure.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "metrics.json": "3c2b2a33eb80917393297ab8d6cf36c141e5f931e71ed78645c64ecb8320cdba",
+      "native-f2.png": "e517f0594f3b12efda850a11839e7b7d2474f4a82afa38849a32ea4507475fc9",
+      "profile.png": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+      "X-dense.jpg": "d884d5826091026d7c13c95d6cbdf2739a80026d0308b4f6312b244701e315ba",
+      "X-frames.jpg": "ac3eaa850e5195d63b86f3e685344f0fee94a5fc5c8d9981273b8f8df7b45029",
+      "X.mp4": "7ad13fe78c052240dd0658ebb42764d2272cc53028b0044e77b8eb3fea8a1a1b",
+      "Y-dense.jpg": "1a96a65dd55286272dd3c2233e4751d447798e0631be62cf96a80ed5a2f782ad",
+      "Y-frames.jpg": "7ac105cd16bccca5e7f0a6897569e35e8aa072fb41095cae3202c3539751e9dd",
+      "Y.mp4": "7ae2ec5631889a71d9313fcba8183810dbae75dc150b983648447af182357b93"
+    }
+  }
+}

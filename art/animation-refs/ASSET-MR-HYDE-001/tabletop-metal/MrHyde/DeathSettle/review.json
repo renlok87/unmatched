@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "MrHyde-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "fcb994c2f8179c5f320a251afb2e98a4a32f1a22f5beffb1a775244d2a4b524c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-47.6 dBFS) and Y (-34.8 dBFS) fail silent audio (> -60 dBFS), and both overshoot end.png into a deep crouch/bow at f52-f76 before rising back up in the tail instead of settling and holding end.png through f95 (tailF72_end_maxUpE X=17.35, Y=14.16)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-47.6 dBFS) and Y (-34.8 dBFS) fail silent audio (> -60 dBFS), both overshoot end.png past f53 into a deep crouch (mad 21.21 / 19.79; tailF72_end_maxUpE 17.35 / 14.16), and both rebound upward in the tail instead of holding end.png motionless through f95 (tailF85_end_maxLoS 3.91 / 7.54)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 (startHoldF0_16_maxUpS 2.38), breaks at f28 (up_S 3.18), blows past end.png into a deep crouch/bow across f52-f76 (f70 maxUpperVsStart 21.21, f72 up_E 17.35, maxLowerVsStart 5.70), and rebounds upward in the tail f80-f93 (f88 up_E 3.37, f93 up_E 6.92; tailF72_end_maxUpE 17.35, tailF85_end_maxLoS 3.91). Non-silent audio (-47.6 dBFS).",
+    "Y": "Holds f0-f20 (startHoldF0_16_maxUpS 2.40), breaks at f24 (up_S 5.34), blows past end.png into a deep crouch/bow across f48-f76 (f64 maxUpperVsStart 19.79, f68 up_E 15.24, f72 up_E 14.16), and rebounds upward in the tail f80-f93 (f88 up_E 3.25, f93 up_E 9.61; maxLowerVsStart 7.54, maxPedestalVsStart 2.76, tailF72_end_maxUpE 14.16, tailF85_end_maxLoS 7.54). Non-silent audio (-34.8 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_MrHyde_DeathSettle remains authority. Both variants fail silent audio (-47.6 / -34.8 dBFS), overshoot end.png past f53 into a deep crouch/bow across f48-f76, and rebound upward in the tail instead of settling and holding end.png motionless through f95."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/A/ref.mp4",
+      "sha256": "c80e14ff667cbe164bdf07f96ee072218c2216ca6f3e81de36fb1c0cdf3cdcf9"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/DeathSettle/B/ref.mp4",
+      "sha256": "8f2f1fedd905c3b2b04efab8ae3407b74c9ecf49934dcc423004bc7d219e63cb"
+    }
+  ],
+  "packet": {
+    "packetId": "fcb994c2f8179c5f320a251afb2e98a4a32f1a22f5beffb1a775244d2a4b524c",
+    "clipId": "MrHyde-DeathSettle",
+    "variantMapSha256": "2aaa062e4ff4e4d3d246b777abd4d43d448d27bbf2514e125c2147fd50866ced",
+    "payloadSha256": {
+      "brief.md": "a792967e3fe2a85e3f895f240e25a09cb8130bb58ed16cce88398d0046da6f2b",
+      "end.png": "a07383a5557da5a7fba74b797b4c9cdb8d987b9f54876bb7d0fb074fb7471ce8",
+      "figure.png": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "metrics.json": "2f120ceaa0ee8560d1331d8474f6bbf858175e637c4b782a74e503ec79782f1c",
+      "profile.png": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
+      "X-dense.jpg": "748ad539316cb40271714789a5b7090765bb836b14be5f02b42371e285797908",
+      "X-frames.jpg": "ab51497099b8af2b5c55c8f80acf398e5b2f5fa8c0af291f78b4ca277752f596",
+      "X.mp4": "b3f8737edea3e889e19cb0ef9f0bd96f2bae546031b6abfcc4e299af349785fc",
+      "Y-dense.jpg": "e7d718e0844365fd0bd92476bebc83e2c0eb050aafbf97b671e24b0382b6adc4",
+      "Y-frames.jpg": "187449b5feabc77abde92acec779c40ff928884eae7fe41f7302ac21667b0c24",
+      "Y.mp4": "f75dd69682a69e97b014aad86f40e4c45cdba46e45514f07499a26eee1b78584"
+    }
+  }
+}
