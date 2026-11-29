@@ -1,0 +1,87 @@
+ROOM final-loki-sarpedon 9FPQEU
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Chupacabra', True], ['Loki', True]]}
+INITIAL [('f-0-hero', 'Chupacabra', 14)]
+TRICK_HANDS 1 [[], ["Trick: Baldr's downfall", "TRICK: SVADILFARI'S LURE"]]
+FIGURES 1 [('f-0-hero', 'Chupacabra', 14, 2, 2), ('f-1-hero', 'Loki', 16, 5, 4)]
+9FPQEU seq=1 turn=1 seat=0 Chupacabra: scheme Unsettle
+9FPQEU seq=2 turn=1 seat=0 begin maneuver
+9FPQEU seq=3 turn=1 seat=0 Chupacabra moves to S35
+FIGURES 4 [('f-0-hero', 'Chupacabra', 14, 4, 4), ('f-1-hero', 'Loki', 16, 5, 4)]
+9FPQEU seq=4 turn=2 seat=1 Loki: scheme TRICK: SVADILFARI'S LURE
+TRICK_HANDS 5 [["TRICK: SVADILFARI'S LURE"], ["Trick: Baldr's downfall"]]
+ADVERSARIAL placement-illegal-target 5 5
+ADVERSARIAL placement-wrong-player 5 5
+ADVERSARIAL placement-repeat-confirmation 5 6
+9FPQEU seq=5 turn=2 seat=1 PLACE
+FIGURES 6 [('f-0-hero', 'Chupacabra', 14, 6, 3), ('f-1-hero', 'Loki', 16, 5, 4)]
+9FPQEU seq=6 turn=2 seat=1 Loki: Trick: Baldr's downfall vs Chupacabra
+TRICK_HANDS 7 [["TRICK: SVADILFARI'S LURE"], []]
+9FPQEU seq=7 turn=2 seat=0 Chupacabra defends with Natural toughness
+TRICK_HANDS 9 [["TRICK: SVADILFARI'S LURE", "Trick: Baldr's downfall"], []]
+FIGURES 9 [('f-0-hero', 'Chupacabra', 13, 6, 3), ('f-1-hero', 'Loki', 16, 5, 4)]
+COMBAT 9 4 3 1 False [('RETURN_TO_HAND', None, 'APPLIED', 'Natural toughness'), ('DRAW_CARD', 1, 'APPLIED', "Trick: Baldr's downfall")] [('Chupacabra', 13), ('Loki', 16)]
+9FPQEU seq=9 turn=3 seat=0 Chupacabra: Feeding vs Loki
+ADVERSARIAL wrong-attack-card 9 9
+9FPQEU seq=10 turn=3 seat=1 Loki defends with MALICIOUS FLYTING
+FIGURES 12 [('f-0-hero', 'Chupacabra', 13, 6, 3), ('f-1-hero', 'Loki', 15, 5, 4)]
+COMBAT 12 4 3 1 False [('DRAW_CARD', 1, 'APPLIED', 'MALICIOUS FLYTING')] [('Chupacabra', 13), ('Loki', 15)]
+CHUPACABRA_HUNGER 12 draw [{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+ADVERSARIAL chupacabra-hunger-unknown-option 12 12
+ADVERSARIAL chupacabra-hunger-wrong-player 12 12
+ADVERSARIAL chupacabra-hunger-reconnect-pending 12 12
+ADVERSARIAL chupacabra-hunger-repeat-confirmation 12 13
+9FPQEU seq=12 turn=3 seat=0 CHOOSE_ONE
+9FPQEU seq=13 turn=3 seat=0 Chupacabra: Blood in the air vs Loki
+9FPQEU seq=14 turn=3 seat=1 Loki defends with MALICIOUS FLYTING
+9FPQEU seq=14 turn=3 seat=1 Loki defends with MALICIOUS FLYTING
+9FPQEU seq=14 turn=3 seat=1 Loki defends with MALICIOUS FLYTING
+HARNESS_RESUME card detail was open over the defense input. Closed it with its X and continued the same room.
+TRICK_HANDS 17 [["TRICK: SVADILFARI'S LURE", "Trick: Baldr's downfall"], []]
+FIGURES 17 [('f-0-hero', 'Chupacabra', 13, 6, 3), ('f-1-hero', 'Loki', 11, 5, 4)]
+COMBAT 16 4 0 4 False [('BOOST', None, 'CHOICE', 'Blood in the air')] [('Chupacabra', 13), ('Loki', 11)]
+9FPQEU seq=17 turn=4 seat=1 Loki: Looking for trouble vs Chupacabra
+9FPQEU seq=18 turn=4 seat=0 no defense
+FIGURES 19 [('f-0-hero', 'Chupacabra', 9, 6, 3), ('f-1-hero', 'Loki', 11, 5, 4)]
+COMBAT 19 4 0 4 False [('REVEALED_CARD_CHOICE', None, 'NO_TARGETS', 'Looking for trouble')] [('Chupacabra', 9), ('Loki', 11)]
+9FPQEU seq=19 turn=4 seat=1 Loki: MALICIOUS FLYTING vs Chupacabra
+9FPQEU seq=20 turn=4 seat=0 no defense
+FIGURES 21 [('f-0-hero', 'Chupacabra', 6, 6, 3), ('f-1-hero', 'Loki', 11, 5, 4)]
+COMBAT 21 3 0 3 False [('DRAW_CARD', 1, 'APPLIED', 'MALICIOUS FLYTING')] [('Chupacabra', 6), ('Loki', 11)]
+9FPQEU seq=21 turn=5 seat=0 Chupacabra: Feeding vs Loki
+9FPQEU seq=22 turn=5 seat=1 no defense
+FIGURES 23 [('f-0-hero', 'Chupacabra', 7, 6, 3), ('f-1-hero', 'Loki', 7, 5, 4)]
+COMBAT 23 4 0 4 False [('GAIN_ACTION', 1, 'APPLIED', 'Feeding'), ('HEAL', 1, 'APPLIED', 'Feeding')] [('Chupacabra', 7), ('Loki', 7)]
+CHUPACABRA_HUNGER 23 draw [{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+9FPQEU seq=23 turn=5 seat=0 CHOOSE_ONE
+9FPQEU seq=24 turn=5 seat=0 Chupacabra: Feint vs Loki
+9FPQEU seq=25 turn=5 seat=1 no defense
+FIGURES 26 [('f-0-hero', 'Chupacabra', 7, 6, 3), ('f-1-hero', 'Loki', 5, 5, 4)]
+COMBAT 26 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Chupacabra', 7), ('Loki', 5)]
+CHUPACABRA_HUNGER 26 decline [{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+9FPQEU seq=26 turn=5 seat=0 CHOOSE_ONE
+9FPQEU seq=27 turn=5 seat=0 Chupacabra: Feint vs Loki
+9FPQEU seq=28 turn=5 seat=1 no defense
+FIGURES 29 [('f-0-hero', 'Chupacabra', 7, 6, 3), ('f-1-hero', 'Loki', 3, 5, 4)]
+COMBAT 29 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Chupacabra', 7), ('Loki', 3)]
+CHUPACABRA_HUNGER 29 draw [{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+9FPQEU seq=29 turn=5 seat=0 CHOOSE_ONE
+9FPQEU seq=30 turn=6 seat=1 Loki: LAEVATEINN vs Chupacabra
+9FPQEU seq=31 turn=6 seat=0 no defense
+ADVERSARIAL printed-choice-unknown-option 32 32
+ADVERSARIAL printed-choice-wrong-player 32 32
+ADVERSARIAL printed-choice-repeat-confirmation 32 33
+9FPQEU seq=32 turn=6 seat=1 CHOOSE_ONE
+TRICK_HANDS 33 [["Trick: Baldr's downfall"], ["TRICK: SVADILFARI'S LURE"]]
+FIGURES 33 [('f-0-hero', 'Chupacabra', 5, 6, 3), ('f-1-hero', 'Loki', 3, 5, 4)]
+COMBAT 33 2 0 2 False [('LOKI_TRICK', None, 'CHOICE', 'LAEVATEINN')] [('Chupacabra', 5), ('Loki', 3)]
+9FPQEU seq=33 turn=6 seat=1 Loki: scheme TRICK: SVADILFARI'S LURE
+TRICK_HANDS 34 [["Trick: Baldr's downfall", "TRICK: SVADILFARI'S LURE"], []]
+9FPQEU seq=34 turn=6 seat=1 PLACE
+FIGURES 35 [('f-0-hero', 'Chupacabra', 5, 5, 5), ('f-1-hero', 'Loki', 3, 5, 4)]
+9FPQEU seq=35 turn=7 seat=0 Chupacabra: Trick: Baldr's downfall vs Loki
+9FPQEU seq=35 turn=7 seat=0 Chupacabra: Trick: Baldr's downfall vs Loki
+TRICK_HANDS 36 [["TRICK: SVADILFARI'S LURE"], []]
+9FPQEU seq=36 turn=7 seat=1 no defense
+FINAL code=9FPQEU status=FINISHED game=cmx1g4fn700a1o60s3fz5in0x turn=7 seq=37 winner=cmq7d4b260007wi20tutudxoa
+FINAL FIGHTER Chupacabra 5
+FINAL FIGHTER Loki 0
