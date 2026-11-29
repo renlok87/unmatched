@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BloodyMary-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral, side profile and exact installed studio recoil f2, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "834277471f49adf45c19fabdd4f7cece0497f8178294aa28eb6f18e6da5598a3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X raises the mirror before the intended window and covers the face at f44–55; it only returns near stock f79–80. Y opens the spare hand away from the mirror by f33–34 and returns near stock only f87–88. Hem and rim near the target remain mostly fixed. X f20–24 supports direction of a tiny two-handed lift only."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "At f34 X mirror edge is +7 px right and 23 px high, unlike the native f2 left/up recoil. X recovers monitor positions about f79. Y releases one grasp through much of f34–72. The visible toe, train and rim are registered f20–24 in X; unmeasured full contact and occluded sole. Both have audible AAC peaks."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Early, large sustained lift obscures the face and delays neutral recovery; the mirror remains visually supported by both hands.",
+    "Y": "One grip releases during an extended sideways display, delaying recovery."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "startFrame": 20,
+        "endFrame": 24,
+        "startSeconds": 0.8333333333333334,
+        "endSeconds": 1,
+        "allowed": "Use only the direction of a tiny two-handed vertical guard lift, with native f2 amplitude and exact grips. Do not transfer tracks or cover the face.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "The verified native f2 remains the authority for recoil direction, timing and support. Preserve stock feet, hem and original dual mirror grip."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/A/ref.mp4",
+      "sha256": "6f38fe3d55a26da918518b1ad39487a8c0995de4549d1775fea6782e8e7090e7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/B/ref.mp4",
+      "sha256": "07cac7733cca8e2f815a35302adcd8503470a2f595ecd862377e73db92a27d4e"
+    }
+  ],
+  "packet": {
+    "packetId": "834277471f49adf45c19fabdd4f7cece0497f8178294aa28eb6f18e6da5598a3",
+    "clipId": "BloodyMary-HitReact",
+    "variantMapSha256": "a2a29fc294ff75fb09574d1995167b7a4265e865ba27941baafa80e342e874ac",
+    "payloadSha256": {
+      "brief.md": "2c9365f61ebb7b757a1379c8af20dd46164374ac340844592d3d7d5871e9f3ab",
+      "end.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "figure.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "native-f2.png": "330386ea4e288a0856a9916102de51cf74cd494a8cdbc58ad446bd20c98241ee",
+      "profile.png": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+      "X-frames.jpg": "2c08ccddfa673d33eecb276e5b3dd8427665b2f39b6b081da61fc3b71bece46c",
+      "X.mp4": "1e1ffaa186414d4344b1a6b70c52d8ae066c32674400fea96935d0643b97cf0e",
+      "Y-frames.jpg": "57cb0bfcdbf3866ef4c09d34aec85d182e46351a34a92b687e0eaf55e70c7986",
+      "Y.mp4": "a5105a8f5662db61fcfc598820dce049cfe916caccde07dbc440430a9258f337"
+    }
+  }
+}
