@@ -4,12 +4,14 @@
 
 | Фигура | Стартовый кадр 16:9 | Контрольные ракурсы |
 | --- | --- | --- |
-| Какодемон | [Вход для Gemini](inputs/Kakodaemon/gemini-landscape.png) | [Три четверти](inputs/Kakodaemon/metal-still.png) · [Профиль](inputs/Kakodaemon/side.png) |
-| Джекалоп | [Вход для Gemini](inputs/TheJackalope/gemini-landscape.png) | [Три четверти](inputs/TheJackalope/metal-still.png) · [Профиль](inputs/TheJackalope/side.png) |
+| Какодемон | [Стартовый кадр Flow](inputs/Kakodaemon/gemini-landscape.png) | [Три четверти](inputs/Kakodaemon/metal-still.png) · [Профиль](inputs/Kakodaemon/side.png) |
+| Джекалоп | [Стартовый кадр Flow](inputs/TheJackalope/gemini-landscape.png) | [Три четверти](inputs/TheJackalope/metal-still.png) · [Профиль](inputs/TheJackalope/side.png) |
 
 Для каждой фигуры подготовлены варианты A/B покоя, атаки, реакции на попадание и поражения. Варианты одной пары используют один кадр и одинаковые настройки. Первым в очереди стоит `Kakodaemon-H2-Idle-A`. Промпты и хэши входов лежат в `runs/<Key>/<Clip>/<A или B>/run.json`. [Состояние очереди](gemini-progress.json).
 
-Генерация запланирована в десктопном приложении Gemini. После фактической отправки команда `submitted` принимает `--client desktop`. Если исходный MP4 ещё недоступен, прогон остаётся в ожидании скачивания.
+Видео генерируются в Google Flow в рабочем профиле Natalya в Chrome. Для пилота выбраны Veo 3.1 Lite, Frames, 720p, 16:9, 4 секунды, один результат на запрос. Перед отправкой сверить эти параметры в интерфейсе. После отправки сохранить адрес проекта через `submitted --client chrome --url <адрес>`. После появления ролика отметить `ready`, скачать исходный MP4 и проверить его через `ingest`. Имя файла журнала `gemini-progress.json` сохранено для существующего инструмента очереди.
+
+При проверке 29 ноября окно «Безопасность Windows» для UnrealGame перекрыло ввод в авторизованном Chrome. Загрузка кадра и генерация первого варианта ещё не отправлены. После закрытия окна начать с `Kakodaemon-H2-Idle-A`.
 
 | Действие | Вариант A | Вариант B |
 | --- | --- | --- |
@@ -26,7 +28,7 @@
 
 Для переноса выбранного движения Джекалопа в изолированный Unreal используйте FBX с исправленными весами лап из `ueHandoff.rigDonor`. На нём проверены восемь проб подъёма лапы с двухзвенной IK и нейтральная поза на Marmoreal и Sarpedon. Хэши кадров Gemini привязаны к FBX, с которого сняты кадры. [Проверка весов](../../../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/report.json) · [ArtView](../../../../../art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-paw-weight-correction/ue-artview.json).
 
-Кадры воспроизводятся штатным Blender-рендером через [адаптер материала](render_team_inputs.py). Из корня проекта с исходными FBX и инструментами выполните один запуск для контрольных ракурсов и один запуск с `--landscape` для Gemini. Адаптер переносит параметры ободка из штатного шейдера Unreal и сохраняет исходную геометрию.
+Кадры воспроизводятся штатным Blender-рендером через [адаптер материала](render_team_inputs.py). Из корня проекта с исходными FBX и инструментами выполните один запуск для контрольных ракурсов и один запуск с `--landscape` для Flow. Адаптер переносит параметры ободка из штатного шейдера Unreal и сохраняет исходную геометрию.
 
 ```powershell
 $plan = 'docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/video-plan.json'

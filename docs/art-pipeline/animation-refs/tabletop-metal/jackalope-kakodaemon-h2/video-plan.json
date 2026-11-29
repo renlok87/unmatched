@@ -7,20 +7,25 @@
     "metalWorktree": "."
   },
   "generation": {
-    "provider": "Google Gemini",
+    "provider": "Google Flow",
+    "browser": "Google Chrome",
+    "client": "Google Chrome",
+    "chromeProfile": "Natalya (Работа)",
     "mode": "image_to_video",
-    "videoSource": "download_from_gemini_response",
+    "videoSource": "original_download_from_flow_project",
     "pilotSettings": {
-      "modeLabel": "Neon",
-      "durationSeconds": 10,
+      "modeLabel": "Veo 3.1 Lite",
+      "durationSeconds": 4,
       "aspectRatio": "16:9",
-      "format": "Video"
+      "format": "Video",
+      "resolution": "720p",
+      "inputMode": "Frames",
+      "outputsPerRequest": 1
     },
-    "notes": "Record the actual mode when submitting in the Gemini desktop app. Keep the run pending download until the original MP4 is available.",
-    "client": "Gemini desktop app"
+    "notes": "Use the same verified starting PNG and generation settings for A and B. Verify the selected model and options in the official Flow composer before submitting. Record the visible project URL and the original download for each variant."
   },
   "videoBrief": {
-    "targetSeconds": 10,
+    "targetSeconds": 4,
     "audio": false,
     "camera": "locked_profile_or_three_quarter",
     "renderInput": "one repaired satin silver mini and its painted team pedestal on a neutral studio background",
