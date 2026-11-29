@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-DeathSettle-Flow-R2",
+  "packetId": "87d59dbd7c627e23f05cc54e4bc878447912263aff2e900fd674f042f7f17101",
+  "packet": {
+    "packetId": "87d59dbd7c627e23f05cc54e4bc878447912263aff2e900fd674f042f7f17101",
+    "clipId": "TheJabberwock-H2-DeathSettle-Flow-R2",
+    "variantMapSha256": "1117daa2c80725b21679a61957314909afc5f33c5c9325858579f52b29caf73d",
+    "payloadSha256": {
+      "X.mp4": "c47b05f7053e8294658175d992fac10a999984d95167c3c3a026205eebecb3f2",
+      "Y.mp4": "4c058729d22ce290a4337239a8c88e900d6ae4e7d0c75e799f0d47c1a3a10962",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "bd59c0c1784e04a7985a07741bab7ee2545d14e06610d8b404873ef09430f807",
+      "Y-frames.jpg": "4db31f4db3cb4574c1ecbaada510caf4ba079b6e29dd16324888070680cfd058",
+      "brief.md": "f2ea717fad8d1402a912ccaea8ac29d4c5bfa9ef5f2af6144c90656906c39a82",
+      "end.png": "b84e18083479b4897ba318d6c097602694f1e0095cb84f224a39011d41ed322e"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X begins with a small pelvis and chest sink and neck follow in frames 16–24, while the wings are largely folded. At 1.50–3.00 s the wings open and curl, the head drops below End and the foreclaws lose visible clearance.",
+        "Y extends the tail left of the rim from 0.83 s. At 1.83 s the tip reaches x≈341 while the rim is at x≈438 pixels. It opens the wings and deep-bows from about 1.50 to 2.83 s.",
+        "The pedestal and near hind toe patches are stationary. The far toe is obscured during the deepest bow. Both clips reach the closest End match around frame 88 (3.67 s) and change again by frame 93."
+      ],
+      "packetId": "87d59dbd7c627e23f05cc54e4bc878447912263aff2e900fd674f042f7f17101",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X approaches the desired crown height around 0.83–1.00 s before continuing below it. At frame 68 (2.83 s), the crown is near y233 while the exact End is y158.",
+        "Y's tail sweeps and changes shape from about 0.67 to 3.17 s. At frame 68 its crown is near y215 and it is still moving. Both only approach End near frame 88.",
+        "The rim stays within 1 projected pixel per axis. The far hind sole changes silhouette or overlaps the foreclaws, so both hind contacts cannot be certified from the clip."
+      ],
+      "packetId": "87d59dbd7c627e23f05cc54e4bc878447912263aff2e900fd674f042f7f17101",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "In both contact sheets the deepest frame has visible wing opening and a head position below the canonical End. Y also swings the tail past the plinth edge. Speed changes would preserve those invalid poses.",
+        "X gives a usable sequence for the first trunk and neck motion. The physical checks and the fixed End need to come from the canonical rig."
+      ],
+      "packetId": "87d59dbd7c627e23f05cc54e4bc878447912263aff2e900fd674f042f7f17101",
+      "choice": "retake",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow-R2/A/ref.mp4",
+    "sha256": "ea304b11d20d2a33d26f2d11d9fd15a12db2b9f5d499222110ff5efea5dd5106",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          24
+        ],
+        "scope": "Early small pelvis and chest sink followed by a short neck movement. Use only the initial order and easing."
+      }
+    ],
+    "rigTiming": "Use 22 samples over 21 intervals at 24 fps. Keep the root and both hind soles pinned, the wings folded and the tail and claws clear. End in the existing verified terminal pose."
+  },
+  "retakeBrief": "Use the exact standing and crouched controls. Confine the motion to a shallow monotonic pelvis and chest sink with a brief neck lag. Hold both folded wing contours, original tail length, both sole marks and claw clearance. Match End by 2.8 seconds and hold.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −28.9 dBFS in A and −34.1 dBFS in B."
+}
