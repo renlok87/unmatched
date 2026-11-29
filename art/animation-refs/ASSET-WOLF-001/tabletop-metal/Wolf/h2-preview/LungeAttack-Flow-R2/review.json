@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-LungeAttack-Flow-R2",
+  "packetId": "07906600a594624bcd8372cbedb7531270402839eefa5ea42e5e89f6463d527c",
+  "packet": {
+    "packetId": "07906600a594624bcd8372cbedb7531270402839eefa5ea42e5e89f6463d527c",
+    "clipId": "Wolf-H2-LungeAttack-Flow-R2",
+    "variantMapSha256": "17594d5c3bd3502e4e2efbeb6eddfe1f0fcb6d5e8c59363b0dd50da81ba06919",
+    "payloadSha256": {
+      "X.mp4": "38965a7fba4fbb7ff3e618bbce55554779c6412ecd06fb6ba811b5516eddecc6",
+      "Y.mp4": "16e209150403c33a9f8468509edf7866d52de0e3882fc21c2d8c3087598a96cf",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "232653d7aed98a29846df23c1acb670462b58c5f0e3a3634fc0dfa2096a2aaae",
+      "Y-frames.jpg": "f93dad21a387e88a47d63f305037026e5de50eb04be37e64a1496f224b5f4079",
+      "brief.md": "c3ad2afa13e235627deb1bfbb14b2cd4cf91a85be7b6e273efcfa577f9ddaee4",
+      "end.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X keeps four soles in place within 1 px and has a compact initial shoulder and muzzle cue in frames 16–27. It peaks at 1.13 s, dips again at 2.67 s and repeatedly opens the mouth.",
+        "Y raises the near forepaw by 0.83–1.0 s and puts it down around 2.17–2.29 s. One far rear sole is partly occluded. The jaw visibly opens and the body remains bowed at 2.29 s.",
+        "Neutral appears in X around 3.58–3.75 s and in Y around 2.92–3.67 s. Both drift again at the end."
+      ],
+      "packetId": "07906600a594624bcd8372cbedb7531270402839eefa5ea42e5e89f6463d527c",
+      "choice": "retake",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X keeps all paws planted and the tracked rim patches stationary. It opens the jaw in separate accents around 0.67, 1.50–1.67 and 3.17 s and lowers the upper body again after 2.29 s.",
+        "Y shows the clearer first shoulder-to-muzzle direction at 0.67–0.95 s. Its near forepaw stays raised until roughly 2.17 s, and the jaw separates during the downward phase. The far hind contact is hard to confirm.",
+        "Both miss the exact standing pose by 2.30 s and drift late. Y reaches near-neutral around 3.00 s before moving again."
+      ],
+      "packetId": "07906600a594624bcd8372cbedb7531270402839eefa5ea42e5e89f6463d527c",
+      "choice": "retake",
+      "boundedChoice": "Y"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "X is the more defensible timing cue for a compact attack with all four soles fixed. The short initial shoulder and muzzle direction can be keyed on the canonical rig without importing the later head dips or mouth movement.",
+        "Y gives a clearer anticipatory bend. Reusing its visible dynamics also requires replacing its sustained paw lift and jaw opening. Both originals require an authored return to exact neutral."
+      ],
+      "packetId": "07906600a594624bcd8372cbedb7531270402839eefa5ea42e5e89f6463d527c",
+      "choice": "retake",
+      "boundedChoice": "X"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/LungeAttack-Flow-R2/A/ref.mp4",
+    "sha256": "a5f92eef35c320fbd75974f9034916abac3c69f36f9e526f91f06b22c69b8ddf",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          27
+        ],
+        "scope": "Initial planted shoulder compression and forward-down muzzle direction. Use one impulse and reuse only the upper-body direction. The authored jaw remains closed throughout."
+      }
+    ],
+    "rigTiming": "Canonical Wolf neutral at f0 and f14, contact at f7, 24 fps. Pin all four soles and root. Check maximum radius 33.60 UU through the entire clip."
+  },
+  "retakeBrief": "Match the neutral reference and keep all four limbs and the plinth still. Use one brief upper-body thrust with a closed jaw followed by exact neutral. Remove the second dip and final movement.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peaks are −31.8 dBFS in A and −34.4 dBFS in B."
+}
