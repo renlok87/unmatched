@@ -1,0 +1,421 @@
+{
+  "schema": "unmatched.tabletop.porter-installed-lunge-stills/1",
+  "status": "pass",
+  "sourceGate": "source_identified",
+  "sourceRoster": {
+    "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+    "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+  },
+  "registry": {
+    "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+    "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+  },
+  "sourceStudioRecipe": {
+    "path": "tools/art/render_tabletop_gemini_input.py",
+    "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+  },
+  "studioStartEnd": {
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+    "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+  },
+  "studioReceipt": {
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.json",
+    "sha256": "f42d9dba57fb57c960627197217707f9e282392f5da14410597f01bfb824a474"
+  },
+  "sourceGeometry": {
+    "root": "main",
+    "kind": "metal_export",
+    "sourceKey": "ThePorter",
+    "body": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+      "sha256": "bb26d01bbb1b81d29d3ad9ad7c3dcd4ae0c6ccf27ccf0746664192fb16768f38"
+    },
+    "base": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SM_ThePorter_TabletopMetal_Base.fbx",
+      "sha256": "a2320fb70c8463cbd7d265af698c24a47fd4f73c56a067c8b2d6beaa0608f919"
+    }
+  },
+  "activeMeshSource": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+    "filename": "SK_ThePorter_TabletopMetal.fbx",
+    "sha256": "cb7c24d100ca44fc7ed76bbb354a6abd2b0e5492f9845bacb44ab8925e31394b"
+  },
+  "motionSourceFBX": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_LungeAttack.fbx",
+    "filename": "AM_ThePorter_LungeAttack.fbx",
+    "sha256": "166fbfa8f8cde55668dad7a7f5f391d8f82aada01f8151d92f495953babac940"
+  },
+  "motionAuthoringReport": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/motion-report.json",
+    "filename": "motion-report.json",
+    "sha256": "f53910a4860df8fa367afda1bb41baf6b1dc53e66c31c4d64e5dd762fae8299d"
+  },
+  "authorRecipe": {
+    "path": "tools/art/tabletop_metal/author_roster_casts.py",
+    "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+  },
+  "authorRotationImplementation": {
+    "path": "tools/art/tabletop_metal/author_cobble_and_fog_casts.py",
+    "sha256": "49e1e32f8f3c360338b24449aaacbdb4331793b82abdf11398d57138611ca2b9"
+  },
+  "installedAnimationPackage": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
+    "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+  },
+  "installedMesh": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
+    "sha256": "6a09b05b149b48408838e57a29e74ba22c00962e1c7abb58d76d06ed6871c493"
+  },
+  "installedPedestal": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
+    "sha256": "cc0617dd0759c06bd9c87975e8e1fedfc6a726e9295fce9639465ca2958c6567"
+  },
+  "installedSkeleton": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.uasset",
+    "sha256": "d4e172eb6f6f5435a677cd25fe7d3289a298478bac60c36811ab6b628b79b4e6"
+  },
+  "importReadback": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+    "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+  },
+  "cookedReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+    "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+  },
+  "bothBoardsReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+    "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+  },
+  "motion": {
+    "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.AM_ThePorter_LungeAttack",
+    "fps": 24,
+    "intervals": 14,
+    "keys": 15,
+    "seconds": 0.5833333333333334,
+    "contactFrame": 7,
+    "contactTimeSeconds": 0.2916666666666667,
+    "quarterSamples": 57,
+    "fbxFrames": [
+      1,
+      15
+    ],
+    "boneHierarchy": {
+      "root": null,
+      "chest": "root",
+      "head": "chest",
+      "forearm_r": "chest",
+      "forearm_l": "chest"
+    },
+    "vertices": 22580,
+    "triangles": 44999,
+    "supportVertexCount": 304,
+    "bindVsStockMaxUU": 1.3000281606387829e-05,
+    "f0VsStockMaxUU": 1.3000281606387829e-05,
+    "maxAnimationBindMatrixDelta": 0.0,
+    "lastVsFirstUU": 0.0,
+    "maxMovementFrame": 7.0,
+    "maxMovementUU": 3.911674274415481,
+    "maxSupportDriftUU": 0.0,
+    "maxPedestalDriftUU": 0.0,
+    "maxRootMatrixDrift": 0.0,
+    "minDeckHeightUU": 4.999999450416763,
+    "pedestalDeckHeightUU": 4.999999888241291,
+    "maxEdgeStretchP99": 1.1309646992257079,
+    "boardScale": 1.5999777777777777,
+    "maxMeshBoardRadiusUU": 29.27022063364344,
+    "pedestalBoardRadiusUU": 25.958040682094936,
+    "maxBoardRadiusUU": 29.27022063364344,
+    "boardRadiusLimitUU": 33.6,
+    "selectedFrames": {
+      "0": {
+        "frame": 0.0,
+        "meshBoardRadiusUU": 27.891159898043128,
+        "minDeckZUU": 4.999999450416763,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      },
+      "3": {
+        "frame": 3.0,
+        "meshBoardRadiusUU": 27.273863698959154,
+        "minDeckZUU": 4.999999450416763,
+        "pointDisplacementUU": 1.705036853816361,
+        "plantedDriftUU": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0530920022290495
+      },
+      "7": {
+        "frame": 7.0,
+        "meshBoardRadiusUU": 29.27022063364344,
+        "minDeckZUU": 4.999999450416763,
+        "pointDisplacementUU": 3.911674274415481,
+        "plantedDriftUU": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1309646992257079
+      },
+      "10": {
+        "frame": 10.0,
+        "meshBoardRadiusUU": 28.729472112730985,
+        "minDeckZUU": 4.999999450416763,
+        "pointDisplacementUU": 2.358187454577881,
+        "plantedDriftUU": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0766558652861267
+      },
+      "14": {
+        "frame": 14.0,
+        "meshBoardRadiusUU": 27.891159898043128,
+        "minDeckZUU": 4.999999450416763,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      }
+    }
+  },
+  "resolution": [
+    1536,
+    864
+  ],
+  "viewDirection": [
+    0.8577452898025513,
+    -0.4631824791431427,
+    0.223013773560524
+  ],
+  "renderedFrames": {
+    "7": {
+      "file": "theporter-lunge-f07.png",
+      "sha256": "f31f1581fbba213c19521a59e24a72d21bcca80bc44cd66ba2a1d8500c7f439e",
+      "pedestalRegistration": {
+        "left": {
+          "rectangle": [
+            542,
+            657,
+            579,
+            732
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "rmse8Bit": 0.348886638879776,
+          "zeroOffsetRmse8Bit": 0.348886638879776
+        },
+        "front": {
+          "rectangle": [
+            686,
+            731,
+            847,
+            782
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "rmse8Bit": 0.25702744722366333,
+          "zeroOffsetRmse8Bit": 0.25702744722366333
+        },
+        "right": {
+          "rectangle": [
+            958,
+            658,
+            992,
+            731
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "rmse8Bit": 0.258614718914032,
+          "zeroOffsetRmse8Bit": 0.258614718914032
+        }
+      },
+      "outsideLightingMeanAbsRGB8Bit": {
+        "left": 0.0823369100689888,
+        "right": 0.06916478276252747
+      },
+      "figureRegionLumaDeltaOver10Fraction": 0.2848059422882476
+    }
+  },
+  "neutralReconstructionEvidence": {
+    "inputLocator": "D:/CodexScratch/unmatched/theporter-idle-current-20261129/native-control-proof.json",
+    "filename": "native-control-proof.json",
+    "sha256": "ac10de6cafe69e212fda5edefdf347f54d572021ffe54ab35fa4b742eaf36064"
+  },
+  "neutralComparison": {
+    "meanAbsRGB8Bit": 0.0,
+    "maxAbsRGB8Bit": 0.0,
+    "fractionChannelsAbsErrorAbove1": 0.0
+  },
+  "lighting": {
+    "Key": {
+      "location": [
+        0.8098530173301697,
+        0.5848938226699829,
+        1.3047631978988647
+      ],
+      "size": 0.8998367190361023,
+      "energy": 40.80918884277344
+    },
+    "Fill": {
+      "location": [
+        0.5848938226699829,
+        -0.8998367190361023,
+        0.8098530173301697
+      ],
+      "size": 0.7873571515083313,
+      "energy": 25.26283073425293
+    },
+    "Rim": {
+      "location": [
+        -0.6073898077011108,
+        -0.13497550785541534,
+        1.0348122119903564
+      ],
+      "size": 0.6748775243759155,
+      "energy": 29.1494197845459
+    },
+    "Front reflection": {
+      "location": [
+        0.854844868183136,
+        0.044991835951805115,
+        0.5174061059951782
+      ],
+      "size": 0.8098530769348145,
+      "energy": 10.68812084197998
+    }
+  },
+  "camera": {
+    "location": [
+      3.852762460708618,
+      -2.0804920196533203,
+      1.218271255493164
+    ],
+    "euler": [
+      1.3458913564682007,
+      1.5025790389699978e-08,
+      1.0756632089614868
+    ],
+    "orthoScale": 1.1279237270355225
+  },
+  "worktreePackageEvidence": {
+    "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
+    "filename": "AM_ThePorter_LungeAttack.uasset",
+    "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+  },
+  "boards": {
+    "Marmoreal": {
+      "sheet": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+        "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+      },
+      "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+      "poseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+      "poseFrame": 7,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+        "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+        "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+      }
+    },
+    "Sarpedon": {
+      "sheet": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+        "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+      },
+      "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+      "poseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+      "poseFrame": 7,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+        "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+        "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+      }
+    }
+  },
+  "importLocatorEvidence": {
+    "sourceLog": {
+      "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+      "filename": "roster-import.log",
+      "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+    },
+    "entries": [
+      "[2026.11.29-08.59.20:198][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+      "[2026.11.29-08.59.20:834][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_LungeAttack.fbx"
+    ],
+    "recipe": {
+      "inputLocator": "C:/tmp/roster-content-20261129/import_roster.py",
+      "filename": "import_roster.py",
+      "sha256": "3f5a26b5f1e8bc85b8006646b2f8dcbffa4633d541a9a147291d4b754bcf2180"
+    }
+  },
+  "authoredKeys": {
+    "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+    "poseFrames": {
+      "0": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        -3.44,
+        -3.01,
+        -0.43,
+        0.43,
+        2.58,
+        -6.02,
+        1.29
+      ],
+      "7": [
+        8,
+        7,
+        1,
+        -1,
+        -6,
+        14,
+        -3
+      ],
+      "10": [
+        4.8,
+        4.2,
+        0.6,
+        -0.6,
+        -3.6,
+        8.4,
+        -1.8
+      ],
+      "14": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scope": "The exact f7 contact has the greatest motion. Both lower supports and the root stay pinned."
+  },
+  "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
+  "controlVisualScope": "At native f7 the club tilts slightly forward and lower in the frame with the upper-body turn. This is closer to A in direction. B uses the same compact measured amplitude as a benchmark for a distinct upward concept."
+}

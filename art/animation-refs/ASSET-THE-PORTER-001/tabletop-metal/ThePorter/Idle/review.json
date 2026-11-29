@@ -1,0 +1,103 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ThePorter-Idle",
+  "packetId": "7aff4456544b25fc408b4cce71b947cc1931ae1cd67d7a51cfbe151f8c93761d",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact installed f15/f36 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frames": {
+      "15": {
+        "file": "flow-idle-f15.png",
+        "sha256": "f2e37f73392e3da643f413e9f8daa5fc218dc6c88083051b92db6d2aef72e116",
+        "timeSeconds": 0.625,
+        "inputLocator": "D:/CodexScratch/unmatched/theporter-idle-current-20261129/theporter-idle-f15.png",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-idle-f15.png"
+      },
+      "36": {
+        "file": "flow-idle-f36.png",
+        "sha256": "cdb4b3aa6e1630aa8ffeb272b2ff5f37ad691c765b6ec0b6719a2ee391a3fe51",
+        "timeSeconds": 1.5,
+        "inputLocator": "D:/CodexScratch/unmatched/theporter-idle-current-20261129/theporter-idle-f36.png",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-idle-f36.png"
+      }
+    },
+    "frame": 15,
+    "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-idle.json",
+    "proofSHA256": "ac10de6cafe69e212fda5edefdf347f54d572021ffe54ab35fa4b742eaf36064",
+    "use": "Compare amplitude against exact game f15 (peak) and f36 (counter-gesture). Preserve the canonical neutral as both video inputs."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "sharedObservation": {
+    "X": "Exaggerated head and chest dip near f34–40, visible front relief and grip changes, near left boot shifts, secondary opposite sway f64–81. Closest neutral in late f85–89, then drifts.",
+    "Y": "Early yaw moves both boots, swings the club in front of the garment and turns the wicker load toward profile. At f66 the turn is still visible. It nears neutral at f88 before further drift."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X onset f13–15, chest pixel MAE 30.72 at f34 vs native f15 8.38 and f36 6.44. Example X shoe patch (−6,−1) px at f34 vs stable rim. Y toe patches (+11,+2)/(−5,−2) at f20 and main torso/pack crest f42–48."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X left shoe about −5 px during f30–42 and (+7,+2) at f70 with a stationary rim. Y grip shifts about +7 px by f6, left boot (+12,+2) f24, right boot (−11,−4) f42. Both drift again after approaching neutral near the end."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          14,
+          15
+        ],
+        "seconds": [
+          0.583,
+          0.625
+        ],
+        "motion": "Qualitative easing of the first subtle nod and chest yield. Use f15/f36 for geometry and amplitude."
+      }
+    ],
+    "rigNotes": "Raw low-level AAC peaks −51.8/−52.2 dBFS and no distinct audio effect corroborated. Keep basket, grip, sole marks and native range."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/Idle/A/ref.mp4",
+      "sha256": "cd0956ed960481672dbb387031273315b376169edc101ff014bb7c6491b087ae"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/Idle/B/ref.mp4",
+      "sha256": "d5375c8015d0ab62b6033bf21ee4b95bc31a4d0c3c6ab46bd6481fa8c16c05a0"
+    }
+  ],
+  "packet": {
+    "packetId": "7aff4456544b25fc408b4cce71b947cc1931ae1cd67d7a51cfbe151f8c93761d",
+    "clipId": "ThePorter-Idle",
+    "variantMapSha256": "b693a67cd880314d14ff13b9f15de85ebc939c6ad605ddad976cd2448b76b0be",
+    "payloadSha256": {
+      "brief.md": "31690c26b18ac991887cff7213ec5745da14dddc6a4f54f30cd3c0ec799df2e6",
+      "figure.png": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+      "native-f15.png": "f2e37f73392e3da643f413e9f8daa5fc218dc6c88083051b92db6d2aef72e116",
+      "native-f36.png": "cdb4b3aa6e1630aa8ffeb272b2ff5f37ad691c765b6ec0b6719a2ee391a3fe51",
+      "profile.png": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+      "X-frames.jpg": "cf68466075f89ba07a5eff12e7175c6bf4d4e716c18e9f820539320a2c071757",
+      "X.mp4": "4ac184d4cd00eb1933c241a0b9b901c59a6ac0222feef56b9de568a45e100a53",
+      "Y-frames.jpg": "026d234dd7ec94f3db91fe43be5cfea2d14d0f23feed47a4c0b14efed32b5318",
+      "Y.mp4": "5e2846dbb125595a7af9130d9726149fd4c44da41c19978826d8e5ec050ebc9b"
+    }
+  }
+}
