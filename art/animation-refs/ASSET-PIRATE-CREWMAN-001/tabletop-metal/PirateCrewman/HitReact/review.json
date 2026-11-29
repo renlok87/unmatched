@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "PirateCrewman-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "1684d74e741395648a714919abdb7188f07199c79456b1cf5767dfc6944ca26c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.1 dBFS) and Y (-20.5 dBFS) fail silent audio (<= -60 dBFS), and both break Start at f12 instead of holding through f26 (startHoldF0_16_maxUpS X=13.09, Y=15.05) with oversized flinches and pedestal spikes (maxPedestalVsStart X=4.89, Y=2.98; f24 blur in Y)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-30.1 / -20.5 dBFS > -60 dBFS) and break Start 14f early at f12 (startHoldF0_16_maxUpS 13.09 / 15.05 vs f26 hold), with maxPedestalVsStart 4.89 in X and severe f24 motion blur + double-beat hunch (mad 16.74, maxLowerVsStart 5.39) in Y."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -30.1 dBFS). Severe early Start break at f12 (up_S=8.61, startHoldF0_16_maxUpS=13.09 vs f26 hold) into an oversized defensive guard pose peaking at f19 (mad=14.50) with pedestal/lower-body jump (maxPedestalVsStart=4.89, f16 ped_S=4.63, maxLowerVsStart=4.57), returning completely by f28 (up_S=2.27) before the f32-f34 target window; tail steady (tailF72_end_maxUpE=2.90, maxBgS=2.92).",
+    "Y": "Non-silent audio (max -20.5 dBFS). Severe early Start break at f12 (up_S=8.83, startHoldF0_16_maxUpS=15.05 vs f26 hold), peaking at f20 (mad=16.74) with heavy upper-body/axe motion blur at f24 (step_up=12.83, maxPedestalVsStart=2.98), followed by a second oversized hunch across f28-f32 (up_S 16.43->15.27, maxLowerVsStart=5.39) before recovering at f44-f93 (tailF72_end_maxUpE=2.88, maxBgS=2.90)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_PirateCrewman_HitReact remains authority. Both X and Y fail silent audio (-30.1 / -20.5 dBFS) and break Start 14f early at f12 with oversized flinches (X peaks at f19 with ped_S=4.89 and finishes before f32; Y has heavy f24 motion blur and a double-beat hunch)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/A/ref.mp4",
+      "sha256": "e0cbfb5360653e6a9ea02d7119e14a6a7fbf00a47f2438f4687132f6a9db8540"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/B/ref.mp4",
+      "sha256": "af31cf2e2a0c2fc28ce22c64c1372878a207e05b55227b400627a2f0d31fe65a"
+    }
+  ],
+  "packet": {
+    "packetId": "1684d74e741395648a714919abdb7188f07199c79456b1cf5767dfc6944ca26c",
+    "clipId": "PirateCrewman-HitReact",
+    "variantMapSha256": "1a6d200056cc419503503f4a8b73b19181b0c1847d27b94980ec8b7921738f96",
+    "payloadSha256": {
+      "brief.md": "bf25816f03b766df37200f54f993d41525faa60a2f55643696100b2771c3df7d",
+      "end.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "figure.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "metrics.json": "547a0f8c67f3787db599d260ae46ed060e665317fefa890105c72bf6449796aa",
+      "native-f2.png": "565fea0bec8672139237d04f45ac7f2134c7f07c6a9a231d81c1459c4fc88efc",
+      "profile.png": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+      "X-dense.jpg": "3256cbe179c675729ebf9eec1bd5831cbbc801c007758d51304870efad646837",
+      "X-frames.jpg": "fcaf10b2f942dc4fbc7b38c0fcd200c14ca6b4a5e3fcecbfbb9ebb31ae37f994",
+      "X.mp4": "55ce13985d3aa2f6f58167976d5d839182cc0f0c3e553b82a207b8bac8d68055",
+      "Y-dense.jpg": "076f352f9036b235a5bd61f6a2a675de9d815dfdfba694ea2579fa658a4b7230",
+      "Y-frames.jpg": "fb085c9688443c26501d0ad6f488cfa9c0aeaed2c0bd05cff41896a4063d24b9",
+      "Y.mp4": "829cd272be3e1af1b6fcd6f96d24e3ce0a87e08d4824c5aac3a25da2626af689"
+    }
+  }
+}

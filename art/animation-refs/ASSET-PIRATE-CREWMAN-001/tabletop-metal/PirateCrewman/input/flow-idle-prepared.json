@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "PirateCrewman-Idle",
+  "projectTitle": "Unmatched — PirateCrewman Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.png",
+    "sha256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+    "endPath": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.png",
+    "endSHA256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/side.png",
+    "profileCheckSHA256": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.json",
+      "sha256": "89bc9e8c0200fcf6443ef982d74503b8bddd2716c21644faca6f84a69dbf45ad"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "PirateCrewman",
+    "assetId": "ASSET-PIRATE-CREWMAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_Idle.AM_PirateCrewman_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_Idle.uasset",
+      "sha256": "3e9b78b33eae5e4638c9d0070a7ed76f62491e777e57bdeb0966493fed9bc8f2"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261129-combat-motion-source/AM_PirateCrewman_Idle.fbx",
+      "sha256": "7fd8ac91c4db10ca444411a47ebaf527f67aa614acc19873cbbbb7ac2dbe776f"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/review.json",
+  "variants": [
+    {
+      "id": "PirateCrewman-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver barefoot deckhand sailor tabletop miniature in the identical supplied Start and End images. Keep his knotted headscarf bandana, bearded weathered face, closed mouth, rolled-sleeve open shirt, knotted waist sash and ragged trousers, single small boarding axe held upright in his right hand, empty left hand, both bare feet planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/A/run.json",
+        "sha256": "735e47d949d617a2ffdd9b0d582a58d9e98b70e0bc4a53c0c4599d1bc4b18e69"
+      }
+    },
+    {
+      "id": "PirateCrewman-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver barefoot deckhand sailor tabletop miniature in the identical supplied Start and End images. Keep his knotted headscarf bandana, bearded weathered face, closed mouth, rolled-sleeve open shirt, knotted waist sash and ragged trousers, single small boarding axe held upright in his right hand, empty left hand, both bare feet planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/B/run.json",
+        "sha256": "0c216f4669f7133d62f5c770d42134c3863e34c7754a3d9b9b41f62c097bfc26"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/pirate-crewman-idle-f15.png",
+    "sha256": "e4d2211eab54ae6b2370a13a12a533afc3c84fcdc54db1ca2980b770df6d2966",
+    "proof": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/flow-native-idle.json",
+    "proofSHA256": "0d7acb0bbe61517e6fd92240aed506660065e5e2e06382b25d272d799fb10f67",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

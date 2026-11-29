@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "PirateCrewman-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "aa4656980418a553346e3cb828ef1f8d33bd0700d5ee89132929c81ee6720300",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-26.6 dBFS) and Y (-0.5 dBFS) fail silent audio (<= -60 dBFS), both execute oversized late cross-body swings (mad 18.17 / 20.90) instead of a compact f34-f35 strike with f45-f46 recovery (tailF72_end_maxUpE 12.32 / 9.72), and X never returns to Start (f93 up_E 9.69)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-26.6 / -0.5 dBFS > -60 dBFS), perform oversized two-handed swings vs native-f7.png, miss f34-f35 peak and f45-f46 return (mad 18.17 / 20.90, tailF72_end_maxUpE 12.32 / 9.72), and exhibit stance/pedestal shift (maxLowerVsStart 8.11 / 5.62, maxPedestalVsStart 3.93 / 2.57)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -26.6 dBFS). Holds f0-f24 (up_S 2.23-2.47), then executes an oversized two-handed cross-body axe swing peaking late at f48-f54 (mad=18.17 at f54) with stance yaw and pedestal shift (maxLowerVsStart=8.11, maxPedestalVsStart=3.93 at f64), and never returns to Start (tailF72_end_maxUpE=12.32, f93 up_E=9.69, tailF85_end_maxLoS=6.61, maxBgS=3.03).",
+    "Y": "Non-silent audio (max -0.5 dBFS). Breaks Start early at f24 (up_S=3.74 vs f26 hold) into an oversized two-handed cross-body axe slash peaking late at f40 (mad=20.90, maxLowerVsStart=5.62, maxPedestalVsStart=2.57, axe motion blur at f52), lingering through f62-f72 (tailF72_end_maxUpE=9.72) before returning around f80-f93 (f93 up_E=3.09, maxBgS=2.95)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_PirateCrewman_LungeAttack remains authority. Both X and Y fail silent audio (-26.6 / -0.5 dBFS) and perform oversized two-handed cross-body axe swings with stance/pedestal shift and missed f34-f35/f45-f46 timing (X never returns to Start; Y lingers through f72)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/LungeAttack/A/ref.mp4",
+      "sha256": "51aec5b2038eacb0efa951b42a5728ce17fa9df16b8e3e69826b8efd59e61ae4"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/LungeAttack/B/ref.mp4",
+      "sha256": "b367040a8db3546021f328e04decca7339a863ef25b580de0dcc8b2d06b1d39f"
+    }
+  ],
+  "packet": {
+    "packetId": "aa4656980418a553346e3cb828ef1f8d33bd0700d5ee89132929c81ee6720300",
+    "clipId": "PirateCrewman-LungeAttack",
+    "variantMapSha256": "b7bacb7fb9991a042b9936544a41aa1cd3d98dd8e7c8f20e2d2551b716b9738b",
+    "payloadSha256": {
+      "brief.md": "63ac2e59379d5bca9960ea7b8296e6e4ac657a0fa46ce15ff450a9a2200e3752",
+      "end.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "figure.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "metrics.json": "d0e8cf0328b3a41303e4e9da8db549f1df68510aecc58bc3c864fe1013447df2",
+      "native-f7.png": "9cdf618e0ea8c10b9e0c03501d5e7f4b63bba4816862e4f80637a2b62230efb4",
+      "profile.png": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+      "X-dense.jpg": "0eaeb5900651634753e70f5363cef737c93d20cd504866f6acce15ec101631e8",
+      "X-frames.jpg": "16c0a6ce9196455eeabe0190c454e7682f572ff6d2892f35737fad3f5ba542d4",
+      "X.mp4": "1a507b0a350d4993d97cca81e14f9c65bd5bd616caa135ae9ed324f339ed5cc0",
+      "Y-dense.jpg": "f506eea2c494ddd79ae306005690a8774d13417190d952800f20e1a29ac47f05",
+      "Y-frames.jpg": "4ee0fde2a6f4072b0dd2c0932a81cf70dfc3b8f0b1bfef0df5879970536a599b",
+      "Y.mp4": "3caf98f6a8bb30907e94e9ad48198017a153bd3ea4702c9ac75a798ce2893df7"
+    }
+  }
+}

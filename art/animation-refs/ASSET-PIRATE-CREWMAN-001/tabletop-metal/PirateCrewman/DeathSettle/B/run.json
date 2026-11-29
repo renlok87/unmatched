@@ -2,20 +2,151 @@
   "id": "PirateCrewman-DeathSettle-B",
   "clip": "PirateCrewman-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.png",
     "sha256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
-    "profileCheck": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/side.png"
+    "endPath": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/pirate-crewman-death-f21.png",
+    "endSHA256": "9b3d80d006fa1e77e72d1490cace0ced702928d8d26b051018f39bf45e31b2e9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "pirate-crewman-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/side.png",
+    "profileCheckSHA256": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.json",
+      "sha256": "89bc9e8c0200fcf6443ef982d74503b8bddd2716c21644faca6f84a69dbf45ad"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Абордажный топор справа, устойчивая морская стойка. Оседает низко с опущенным локтем топора. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver barefoot deckhand sailor tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his knotted headscarf bandana, bearded weathered face, closed mouth, rolled-sleeve open shirt, knotted waist sash and ragged trousers, single small boarding axe held upright in his right hand, empty left hand, both bare feet planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/34ea4da0-afd6-49df-8b60-32f5648cc361",
+  "runtimeBaseline": {
+    "fighterKey": "PirateCrewman",
+    "assetId": "ASSET-PIRATE-CREWMAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_DeathSettle.AM_PirateCrewman_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_DeathSettle.uasset",
+      "sha256": "a353ae97ed0411d9d98c54d839dc6e4158f118d7249cbcd8eb53fb2810b151fa"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261129-combat-motion-source/AM_PirateCrewman_DeathSettle.fbx",
+      "sha256": "7c9a4bbf633af40a9cf38dda54e57f0b5459f63e9529091e5887ad911d4ed940"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/ref.mp4",
+    "sha256": "5322b8d176ec55259f012508a25daf1601df126f02c25d7329a049bd8bcf95f7"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/run.json",
+    "sha256": "e844bee4b4b6be041f601ff1d8fc2625b21b913dad5e92384301bca0e1befd66"
+  },
+  "submittedAt": "2026-11-29T18:23:58.578Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "1ec20c3e",
+  "mediaUrl": "https://flow.google.com/project/34ea4da0-afd6-49df-8b60-32f5648cc361/edit/589c7f42-eec8-4952-8b88-d1918bea6d20",
+  "downloadRequestedAt": "2026-11-29T18:25:19.373Z",
+  "downloadedAt": "2026-11-29T18:25:18.284012+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/ref.mp4",
+    "sha256": "5322b8d176ec55259f012508a25daf1601df126f02c25d7329a049bd8bcf95f7",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "382649"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Sailor_miniature_dropping_upper_…_1ec20c3e.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.8,
+      "max_volume": -30.6
+    }
+  },
+  "verifiedAt": "2026-11-29T18:26:30.015Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "d195940e5d36a8dd093209a7d1e1a04f6798a11617ebe95ef6015538d52f1781",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Абордажный топор справа, устойчивая морская стойка. Оседает низко с опущенным локтем топора. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/34ea4da0-afd6-49df-8b60-32f5648cc361"
 }

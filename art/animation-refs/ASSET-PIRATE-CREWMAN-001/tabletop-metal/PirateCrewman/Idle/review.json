@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "PirateCrewman-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "bbb79997cf3fc29fefa32093e28bf04d06f988cb41245d391c9c70d32c3719ea",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-50.0 dBFS) and Y (-48.7 dBFS) fail silent audio (<= -60 dBFS), both break Start by f16 (startHoldF0_16_maxUpS X=11.78, Y=3.32) and miss f54 return (tailF72_end_maxUpE X=12.04, Y=3.84); X also performs a full turntable spin."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-50.0 / -48.7 dBFS > -60 dBFS); X performs a full turntable spin (mad 14.65, maxLowerVsStart 10.83, tailF72_end_maxUpE 12.04), while Y breaks early at f16, peaks late at f44, and misses f54 return (tailF72_end_maxUpE 3.84)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -50.0 dBFS). Breaks Start immediately at f4 (up_S=7.46, startHoldF0_16_maxUpS=11.78) into a full 360-degree turntable spin (back view at f44-f52, maxUpperVsStart f40 mad=14.65, maxLowerVsStart=10.83, maxPedestalVsStart=3.13) and fails f54 return and tail hold (tailF72_end_maxUpE=12.04, f93 up_E=8.77, tailF85_end_maxLoS=6.33).",
+    "Y": "Non-silent audio (max -48.7 dBFS). Preserves 3/4 silhouette, boarding axe, and planted bare feet (maxLowerVsStart=2.02, maxPedestalVsStart=2.05) with subtle head-turn/breath accent (preferred concept by both reviewers), but breaks Start slightly early at f16 (up_S=3.32), peaks late at f44 (mad=7.23 vs f32-f34 target), and returns late around f76-f80 (f52 up_S=6.63, tailF72_end_maxUpE=3.84, f93 up_E=2.95, maxBgS=2.94)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_PirateCrewman_Idle remains authority. Both X and Y fail silent audio (-50.0 / -48.7 dBFS); X performs a full turntable spin while both reviewers preferred Y's planted-feet subtle idle concept (primary noted f12-f80 cue, adversarial withheld cue due to early f16 break, late f44 peak, and missed f54 return)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/A/ref.mp4",
+      "sha256": "1bd070cb6959c1c589eddab72a7a7caabf055d72b0b534719c4139ded6cf0674"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/Idle/B/ref.mp4",
+      "sha256": "58d04f2ccc6d3b045dee13c7c4e017571858e50bb442ac20862c204d39ae2320"
+    }
+  ],
+  "packet": {
+    "packetId": "bbb79997cf3fc29fefa32093e28bf04d06f988cb41245d391c9c70d32c3719ea",
+    "clipId": "PirateCrewman-Idle",
+    "variantMapSha256": "49f0859d56c39eff38f1e00f576045aa21bc664db7cac3d9282829d4363a6e34",
+    "payloadSha256": {
+      "brief.md": "006c0a19ea2da0c4fac030fe4329e2f8409abb663cc186c1087c07e65adf70c0",
+      "end.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "figure.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "metrics.json": "148050a0a4e081479a629b02514f8be9dbb2ff1a7d17068fce4ccf8c966ff9a9",
+      "native-f15.png": "e4d2211eab54ae6b2370a13a12a533afc3c84fcdc54db1ca2980b770df6d2966",
+      "profile.png": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+      "X-dense.jpg": "0447c29640b9c853681cb6f625dc245f6e62d84fd11957610bea183e883a69ee",
+      "X-frames.jpg": "615e6b116c4f3af17f63fd6d381737a8c926fc88c573390acec3cfc90e53f30d",
+      "X.mp4": "7e4707f97fe6f3e6deb49b8736f71e304eeca841b567f63b963f21687a65b5dd",
+      "Y-dense.jpg": "103e05bb4e1152aed0b84095e52941635aa855a0368a49348172184747c10315",
+      "Y-frames.jpg": "8509bee00bf2f23f7994657a7a441cc89809b5ef301e3fa7790ca640bffbba99",
+      "Y.mp4": "d43898f539269f3a3d6dc7d002b931282247443cd9e4b02c003666fc3f1033f1"
+    }
+  }
+}

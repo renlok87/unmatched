@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "PirateCrewman-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "d195940e5d36a8dd093209a7d1e1a04f6798a11617ebe95ef6015538d52f1781",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-30.6 dBFS) and Y (-40.1 dBFS) fail silent audio (<= -60 dBFS), and both overshoot end.png into a deep crouch (f52-f72 up_E 14.60 / 13.39) then rise back up in the tail instead of holding exact end.png through f95 (tailF72_end_maxUpE X=14.45, Y=13.39)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-30.6 / -40.1 dBFS > -60 dBFS), overshoot end.png into a deep crouch/bow (up_E 14.60 / 13.39), and stand back up in the tail instead of settling and holding end.png through f95 (tailF72_end_maxUpE 14.45 / 13.39)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -30.6 dBFS). Over-holds Start through f24 (up_S=2.26), breaks late at f28 (up_S=5.71), passes near end.png at f36 (up_E=6.13), then overshoots into a deep crouch/bow across f52-f72 (f68 mad=15.76, up_E=14.60, maxLowerVsStart=4.95) before standing back up f76-f93 (tailF72_end_maxUpE=14.45, f93 up_E=8.50, tailF85_end_maxLoS=4.95, maxPedS=2.35, maxBgS=3.00).",
+    "Y": "Non-silent audio (max -40.1 dBFS). Holds Start through f16-f20 (startHoldF0_16_maxUpS=2.27), breaks at f24 (up_S=4.55), passes near end.png at f32 (up_E=6.10), then overshoots into a deep bow across f52-f72 (f72 mad=14.56, up_E=13.39) before standing back up f76-f93 (tailF72_end_maxUpE=13.39, f93 up_E=7.32). maxLowerVsStart=2.77, maxPedS=2.26, maxBgS=3.10."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_PirateCrewman_DeathSettle remains authority. Both X and Y fail silent audio (-30.6 / -40.1 dBFS), overshoot end.png into a deep crouch/bow across f52-f72 (up_E 14.60 / 13.39), and rise back up in the tail. Primary noted Y f20-f32 planted-feet bow onset while adversarial rejected cues due to severe overshoot and non-holding tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/A/ref.mp4",
+      "sha256": "bb30b986ed653531004ed75325825c908daa58636b52ab6ed76615d7ce663b7d"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/DeathSettle/B/ref.mp4",
+      "sha256": "5322b8d176ec55259f012508a25daf1601df126f02c25d7329a049bd8bcf95f7"
+    }
+  ],
+  "packet": {
+    "packetId": "d195940e5d36a8dd093209a7d1e1a04f6798a11617ebe95ef6015538d52f1781",
+    "clipId": "PirateCrewman-DeathSettle",
+    "variantMapSha256": "aa0479fd81f0bdce8db03e2b4198c882eb9559c856ce7aea1602184bbdea6520",
+    "payloadSha256": {
+      "brief.md": "5e2ea63da86e144ee070c722e435c4c9a6eeeb81f6c5fae12e24399e5aae7b34",
+      "end.png": "9b3d80d006fa1e77e72d1490cace0ced702928d8d26b051018f39bf45e31b2e9",
+      "figure.png": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+      "metrics.json": "583171ba3ec1cdd31dbb58d2202e538df2854ae735aff61e5b47144dc797367c",
+      "profile.png": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+      "X-dense.jpg": "5c4edd2dbfb7382acffe60b12bf069f5302416940ca0d05cd9e93528c0c9d567",
+      "X-frames.jpg": "8fcf8e5897365b0c8c67b07d53af6e2e3e10e9f2a84c642ae1fd80419d1b2f4b",
+      "X.mp4": "58f6da03bc22b5905e6c916a5e6fd68596e9d363441ea4bcabe9a0783f3a6685",
+      "Y-dense.jpg": "dd34ac3422ba7395142f88079aa001f697c93081f867379769a566efea27767e",
+      "Y-frames.jpg": "0558e63bea5abd59087fbdf29368049cdf1132a0f85d3ee90f5ea175b1590fe5",
+      "Y.mp4": "5b2a126fdbb3bf812f9f7b2d861178d40752f2f0d88115365451c979b390cf82"
+    }
+  }
+}

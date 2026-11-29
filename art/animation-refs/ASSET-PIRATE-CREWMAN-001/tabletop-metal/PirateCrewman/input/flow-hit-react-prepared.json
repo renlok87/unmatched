@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "PirateCrewman-HitReact",
+  "projectTitle": "Unmatched — PirateCrewman HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.png",
+    "sha256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+    "endPath": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.png",
+    "endSHA256": "3814985715566307721e12717b2bf72d3f28397026d8dad67647e01a5b6d94c0",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/side.png",
+    "profileCheckSHA256": "6dd26301ffa79231cfc72ea643d8092fb2001b68cdc41ba701bdc7099ff52cc8",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/gemini-landscape.json",
+      "sha256": "89bc9e8c0200fcf6443ef982d74503b8bddd2716c21644faca6f84a69dbf45ad"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "PirateCrewman",
+    "assetId": "ASSET-PIRATE-CREWMAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_HitReact.AM_PirateCrewman_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/PirateCrewman/H2Anim/AM_PirateCrewman_HitReact.uasset",
+      "sha256": "62842780b5e5a977cae57dbe9a5de06527052a40bb8fb3364545f2aa9ea1b799"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-PIRATE-CREWMAN-001/20261129-combat-motion-source/AM_PirateCrewman_HitReact.fbx",
+      "sha256": "522bdacd1b44f6b343f9a37c70474806ddf3597d0822090cf2fef944acec3732"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/review.json",
+  "variants": [
+    {
+      "id": "PirateCrewman-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver barefoot deckhand sailor tabletop miniature in the identical supplied Start and End images. Keep his knotted headscarf bandana, bearded weathered face, closed mouth, rolled-sleeve open shirt, knotted waist sash and ragged trousers, single small boarding axe held upright in his right hand, empty left hand, both bare feet planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/A/run.json",
+        "sha256": "4137f311256d9116f447add3ac58eb48be2c09f56006f2bf454660974c741a77"
+      }
+    },
+    {
+      "id": "PirateCrewman-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver barefoot deckhand sailor tabletop miniature in the identical supplied Start and End images. Keep his knotted headscarf bandana, bearded weathered face, closed mouth, rolled-sleeve open shirt, knotted waist sash and ragged trousers, single small boarding axe held upright in his right hand, empty left hand, both bare feet planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/HitReact/B/run.json",
+        "sha256": "5dfe5ed04564903598a4206f33209580b3b40377f1c43d0c73281dad82de5a39"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/pirate-crewman-hit-f2.png",
+    "sha256": "565fea0bec8672139237d04f45ac7f2134c7f07c6a9a231d81c1459c4fc88efc",
+    "proof": "art/animation-refs/ASSET-PIRATE-CREWMAN-001/tabletop-metal/PirateCrewman/input/flow-native-hit-react.json",
+    "proofSHA256": "beba633bb1ac7a9d405c584e00c9689ec9a7809b22f37fb5ab96af4340b8f47d",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}
