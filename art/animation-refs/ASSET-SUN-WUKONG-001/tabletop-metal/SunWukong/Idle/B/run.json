@@ -2,20 +2,150 @@
   "id": "SunWukong-Idle-B",
   "clip": "SunWukong-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.png",
     "sha256": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
-    "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/side.png"
+    "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.png",
+    "endSHA256": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/side.png",
+    "profileCheckSHA256": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.json",
+      "sha256": "c29360004ee0f8ff094bfcf5f59f3bf14e75c1eb15ce850ae04aa14933d75461"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Посох справа, хвост и обруч остаются частью силуэта. Уверенно расправляет грудь, хвост движется малой амплитудой. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the supplied matching Start and End images. Keep his sculpted monkey-king face, crown band and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall ornate staff upright in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let his upper chest and armored shoulders rise almost imperceptibly and settle cleanly, keeping the right hand closed on the upright staff and left arm quiet.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/1b20dc56-52ef-49d9-801f-bb11a8c298f8",
+  "runtimeBaseline": {
+    "fighterKey": "SunWukong",
+    "assetId": "ASSET-SUN-WUKONG-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle.AM_SunWukong_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle.uasset",
+      "sha256": "67a58a52010832a2f66a4c220a1c456fe3e4dfe58b7f0cf5dac1a11d6d90cd92"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukong_Idle.fbx",
+      "sha256": "26c80714f4127c97d8c67ffaf9db24f162cdf010fb883fcc60651658bf6b57de"
+    }
+  },
+  "boundedDirection": "Лёгкий подъём груди и плеч при неподвижном посохе и хвосте.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/run.json",
+    "sha256": "05a5249bb6ce9f795710afa618af87acb4aa2a62260106ac68034de46250ca1f"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/ref.mp4",
+    "sha256": "92a13e642cd2579323e164f341e67a0496e9d9da4f8ccd7c3eaf8ba5961b6b5b"
+  },
+  "submittedAt": "2026-11-29T12:37:04Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "48819f9b",
+  "mediaUrl": "https://flow.google.com/project/1b20dc56-52ef-49d9-801f-bb11a8c298f8/edit/7041a561-c3d1-4247-ae23-f07c5df30f39",
+  "downloadRequestedAt": "2026-11-29T12:38:12Z",
+  "downloadedAt": "2026-11-29T12:38:12.058047+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/ref.mp4",
+    "sha256": "92a13e642cd2579323e164f341e67a0496e9d9da4f8ccd7c3eaf8ba5961b6b5b",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "389212"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 16,
+        "seconds": 0.667
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 54,
+        "seconds": 2.25
+      },
+      {
+        "frame": 74,
+        "seconds": 3.083
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Armored_monkey_warrior_miniature…_48819f9b.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -64.3,
+      "max_volume": -26.3
+    }
+  },
+  "verifiedAt": "2026-11-29T12:40:43.638Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "8387dd6c17b824fd4f2637f9b9a15d6a4afdc943080e99e3bf2c7b91ce31e6e0",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Посох справа, хвост и обруч остаются частью силуэта. Уверенно расправляет грудь, хвост движется малой амплитудой. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/1b20dc56-52ef-49d9-801f-bb11a8c298f8"
 }

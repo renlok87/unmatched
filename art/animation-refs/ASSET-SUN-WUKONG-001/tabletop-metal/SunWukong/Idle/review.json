@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukong-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "8387dd6c17b824fd4f2637f9b9a15d6a4afdc943080e99e3bf2c7b91ce31e6e0",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y reject strictly on motion, timing, and audio: instead of a locked-feet subtle poise/breathing idle peaking ~1.40s and returning cleanly by ~2.25s (per figure.png and native-f15.png), both execute a large ~45 deg turntable-like body yaw toward viewer right with sliding/pivoting feet and curled tail swinging behind the staff (f16-f72), peak around f48-f52 (2.00-2.17s, up_S 11.96/12.20, lo_S 8.90/9.07), fail to return at the tail (rebounding to up_S 6.33/6.22 at f93), and carry -26.3/-26.4 dBFS audio spikes."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y exhibit severe whole-body turntable yaw with sliding feet and staff bottom, curled tail morphing onto camera-left behind the staff, pedestal/background drift (ped_S up to 2.30/2.33, bg_S up to 3.07/2.89), non-return past 2.25s with end-of-clip rebound at f88-f93 (tailF72_end_maxUpE 10.42/10.42), and > -60 dBFS audio spikes (-26.3/-26.4 dBFS). Neither contains a usable subtle-idle direction cue window."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start through f12 (up_S 2.27-2.44), breaks early at f16 (up_S 5.09) into a ~45 deg whole-body turntable yaw peaking at f52 (up_S 11.96, lo_S 8.90), slides feet/staff, shifts tail to camera-left, rebounds at f92-f93 (up_S 6.33, tailF72_end_maxUpE 10.42, ped_S 2.30, bg_S 3.07), audio max -26.3 dBFS.",
+    "Y": "Breaks Start hold immediately from f04 (up_S 5.03, f16 9.35) into the same ~45 deg whole-body turntable yaw peaking at f48 (up_S 12.20, lo_S 9.07), slides feet/staff, shifts tail to camera-left, rebounds at f92-f93 (up_S 6.22, tailF72_end_maxUpE 10.42, ped_S 2.33, bg_S 2.89), audio max -26.4 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukong_Idle remains authority. Both Veo Lite candidates performed whole-body turntable yaw with sliding feet/staff, tail morphing, tail rebound, and audible spikes."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/A/ref.mp4",
+      "sha256": "4faabc7f7250e5b1cdd7bced09c4fa33ea5bae30ca046e4e70978aea3cb32ac7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/ref.mp4",
+      "sha256": "92a13e642cd2579323e164f341e67a0496e9d9da4f8ccd7c3eaf8ba5961b6b5b"
+    }
+  ],
+  "packet": {
+    "packetId": "8387dd6c17b824fd4f2637f9b9a15d6a4afdc943080e99e3bf2c7b91ce31e6e0",
+    "clipId": "SunWukong-Idle",
+    "variantMapSha256": "3ab65a48596d9da93630b53f89ef7dbe115212774afb88d4a27ea30b9a7739da",
+    "payloadSha256": {
+      "brief.md": "fbfd3b748e035cffd5f03bd37c8a7946f6e9ac4470af1cad9bb4bac074044fed",
+      "end.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "figure.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "metrics.json": "db1164409af17bf7e2907806b28a1c7c621ec2283b90cc71a199f3a1aedf22f6",
+      "native-f15.png": "e310b6a158a035f97a4fbe4b34cb5d42fffc69c7a112aa9f50eca8c02749bf88",
+      "profile.png": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+      "X-dense.jpg": "13bbbc2b86428d26a6c202c3b082e90daf0bcf70b2a2081657e53d9f3a6e72a2",
+      "X-frames.jpg": "a4736cfa1dd04328069335c883ed1a9a0c30f03df49ed6242dd1924fa25a5335",
+      "X.mp4": "d38cae619674ba961fd2020769f91480972cf8fcce2f671a706d4be95c8276e5",
+      "Y-dense.jpg": "94b5876c33d5c57f31dd12c8139e8e28cc0ef39c5b17a89d4a430bedb8be9fab",
+      "Y-frames.jpg": "ceac25afafc880df1ff6f836e1c91dc182c4ab1093c3ec65cec2ed7656a55212",
+      "Y.mp4": "accc17828e18c484a0f2f16518afb1ec49172a502aefd43e7af7cf4e0ca0b010"
+    }
+  }
+}

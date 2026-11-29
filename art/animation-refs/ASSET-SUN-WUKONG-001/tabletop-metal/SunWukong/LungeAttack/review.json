@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukong-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "c096db5fb0d3ffe7c99e40c05c8a6fc905365774d12e3e9c005d3452a4c283ba",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required. Neither candidate produces a silent, compact, front-facing forward strike peaking near f35 and returning by f46 as in figure.png and native-f7.png. X breaks Start early (f12 up_S=9.28) into a ~90 deg turntable yaw spin with foot/pedestal drift (maxLoS=10.53, maxPedS=4.37), non-returning tail (f72 up_S=11.13, f93=7.33), and -33.9 dBFS audio. Y holds Start through f20 and returns by f72-f93 (tailF72_end_maxUpE=3.11), but executes a late oversized two-handed horizontal swing peaking at f51 (mad=18.33, maxLoS=7.68) with staff blur/lift, sideways foot pivot, and -28.6 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail strictly: X breaks Start at f12 (up_S=9.28) into a ~90 deg clockwise yaw with heavy blur, sliding feet (maxLoS=10.53), pedestal drift (maxPedS=4.37), non-return through f93 (tailF72_end_maxUpE=11.13), and -33.9 dBFS audio. Y breaks slightly early at f24, lifts staff off pedestal into a late ~90 deg sideways two-handed bat swing at f44-f52 (peak f51 mad=18.33, maxLoS=7.68, maxPedS=2.20), and has -28.6 dBFS audio. Neither provides a compact forward-strike cue."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start early at f12 (up_S=9.28) into a ~90 deg turntable yaw spin (f24-f52, peak f27 mad=14.19) with sliding feet (maxLoS=10.53), pedestal drift (maxPedS=4.37), uncurling tail, non-return through f93 (tailF72_end_maxUpE=11.13), and -33.9 dBFS audio spike.",
+    "Y": "Holds Start through f20 (startHoldF0_16_maxUpS=2.41) and settles back by f72-f93 (tailF72_end_maxUpE=3.11), but pulls staff off pedestal at f24-f36 into a late ~90 deg sideways two-handed swing peaking at f51 (mad=18.33, maxLoS=7.68, maxPedS=2.20) with staff blur/distortion and -28.6 dBFS audio spike."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SunWukong_LungeAttack remains authority. X performs a non-returning turntable yaw; Y lifts the staff off the pedestal into a late sideways two-handed swing with foot pivot."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/LungeAttack/A/ref.mp4",
+      "sha256": "285deb3a589193c56a2d78e41382fbaa96b0517374eaaccfb828a442074fcc58"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/LungeAttack/B/ref.mp4",
+      "sha256": "b7ba72a3eb19f1f77269c5f270cc55c39052de36f7de25929849a169894bdf32"
+    }
+  ],
+  "packet": {
+    "packetId": "c096db5fb0d3ffe7c99e40c05c8a6fc905365774d12e3e9c005d3452a4c283ba",
+    "clipId": "SunWukong-LungeAttack",
+    "variantMapSha256": "85718826779a68aa6e9e17928b56c5927a1af207f5ccadd77290a0e771535dd4",
+    "payloadSha256": {
+      "brief.md": "0e12dbbfee90739728b801c391c048c2f88cb8d5591d2af2089ced755bdc7b8d",
+      "end.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "figure.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "metrics.json": "1b85ee66cb6a2d67ef7378f875a24ad07b53bbfd3e5efb1f3913f054ed216893",
+      "native-f7.png": "207ce9fb3aa6de0230efe07c761db0db588c538dbf13d50bd748ef2ccbb0ab86",
+      "profile.png": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+      "X-dense.jpg": "c470d6a7c11706cd87349a86d450a336af976a58ae4c56e288bf75c93d02a113",
+      "X-frames.jpg": "6452b2d166656dbaaa5a4ee8c35a564cb5aed7174ba7f7d4dbc5c66e068626ba",
+      "X.mp4": "ac7961c24668f2b37ae01e03ed1ed610cf39ea6b95be5d142a8c92459a7d3ff4",
+      "Y-dense.jpg": "a47b014841f9a98d3c2940876b5886ebb11f8e00b47b7c470b1f0534af2dd523",
+      "Y-frames.jpg": "1eb1566c91235f4341f576b7fafc5df014b313e7656e60d77352ed1f1632c4a2",
+      "Y.mp4": "d08e68e4bbef389609921d846413bbc9acf88c7c8c00d4a8cf1a20b696bcfc52"
+    }
+  }
+}

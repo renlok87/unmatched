@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukong-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9a08d7419c6aa392ea21ab4660e8bea56dda005fd833d709dba099dc901872a4",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y fail DeathSettle requirements: neither settles onto end.png by f53 or holds motionless through f95 (both overshoot into a deep crouch/fold at f52-f68, up_E ~11.8, then rebound upright across f68-f95 with tailF72_end_maxUpE 11.08 / 10.40), show late pedestal/bg drift (ped_S 2.11 / 2.46, bg_S 2.89 / 3.01), and carry audio > -60 dBFS (-35.7 / -41.0 dBFS). X respects the Start hold through f17 (startHoldF0_16_maxUpS=2.44) and provides a clean initial forward bow cue in f20-f36 (up_E drops to 7.49) without Y extreme waist-fold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y must be retaken: severe overshoot past end.png into deep crouch/fold (f52-f68, up_E 11.79 / 11.85), upright rebound through f72-f95 (tailF72_end_maxUpE 11.08 / 10.40), pedestal/bg drift (ped_S 2.11 / 2.46), and audio > -60 dBFS (-35.7 / -41.0 dBFS). X is preferred solely for direction_cue_only in f20-f36: clean Start hold through f16 (2.44) followed by smooth forward head/shoulder bow toward end.png (up_E 10.80->7.49) with grounded staff and steady pedestal (ped_S 1.31-1.45)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start cleanly through f16-f17 (startHoldF0_16_maxUpS=2.44), bows smoothly toward end.png across f20-f36 (up_E=7.49, ped_S 1.31-1.45) with staff and feet anchored, then overshoots into a deep crouch at f44-f68 (up_S=13.14, up_E=11.79) and rebounds upright across f72-f95 (tailF72_end_maxUpE=11.08, maxPedS=2.11, bg_S=2.89, audio max -35.7 dBFS).",
+    "Y": "Breaks Start early at f16 (startHoldF0_16_maxUpS=4.38), passes end.png around f28-f32 (up_E=6.09-6.75), folds sharply at the waist at f52-f64 (up_S=13.08, up_E=11.85), and rebounds strongly upright across f68-f95 (tailF72_end_maxUpE=10.40, maxPedS=2.46, bg_S=3.01, audio max -41.0 dBFS)."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": "f20-f36",
+        "note": "Both reviewers unanimously selected X f20-f36 as a clean initial forward head/shoulder bow toward end.png after a locked f00-f17 Start hold, with vertical staff and feet anchored before f40+ crouch overshoot and upright rebound.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Native installed AM_SunWukong_DeathSettle remains authority; X f20-f36 serves as initial bow settle cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/DeathSettle/A/ref.mp4",
+      "sha256": "88a0030bf6f0277a8168749ce4a91d51b626e0a2fe78b4468d0d4cb1b2610cfd"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/DeathSettle/B/ref.mp4",
+      "sha256": "c2738d038f515b0414c450423c062f6b443b0ed727e92ee8e9f87f2e03181836"
+    }
+  ],
+  "packet": {
+    "packetId": "9a08d7419c6aa392ea21ab4660e8bea56dda005fd833d709dba099dc901872a4",
+    "clipId": "SunWukong-DeathSettle",
+    "variantMapSha256": "429e7b55f4893fa3bf0b0bbb72f205246fefb71e60c2053106da1938505fbdc5",
+    "payloadSha256": {
+      "brief.md": "6d103eb9b332d1eca74af46323c4e99a4e843734430381b9ea5091c1f1e30017",
+      "end.png": "db1b161a1346ffe7b482db1aae317dc175419ff07299d0a4fa1d0e9c6d6308ec",
+      "figure.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "metrics.json": "c480782aefab25884bb0b63c5411ccaeb2f5eb4bd60cc1a85dc16ff6f1482a8b",
+      "profile.png": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+      "X-dense.jpg": "56fb905118ecadf0db2fbbb6087b854f8c84a172c5c3bd76e6de79d715240ab2",
+      "X-frames.jpg": "15183c3f4d8de42fcf2450c114714f93d54b29d4c0e66737d728d10dd309b7ec",
+      "X.mp4": "742d7574a92c3c1f07740c74095dfca0fdc7e1c3cafbf0c3587f34b8f991f171",
+      "Y-dense.jpg": "20c1b3390f23e3ab551c956f29367b91bef4b674684c68c64269b478fcf2a071",
+      "Y-frames.jpg": "f59b458ce218735be764997fec317948dcb9af99fb6a71e14aa85dc4a70b3242",
+      "Y.mp4": "dd883546d052a1d7dc758fa60bd2990e74479bd4894943412f2e8c7da089450d"
+    }
+  }
+}

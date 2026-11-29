@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SunWukong-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "f8581e99a216344a9b48774e0ff2d64be5c4808272f9a16077c3f4d2fad14029",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y fail strict rejection checks due to audible audio (> -60 dBFS: X -26.4, Y -33.4), non-returning late motion through f93 (tailF72_end_maxUpE 9.06/9.22), and pedestal/background drift (maxPedS 2.93/3.93). X breaks Start early (f12 up_S=6.65, peak f25 mad=13.52) with an unprompted horizontal left-arm raise. Y holds Start cleanly through f20 (up_S<=2.68) and executes a restrained hunched recoil at f24-f36 (up_S=12.35) with staff and feet planted before f44+ arm-lift and second hunch."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Neither candidate passes: audible spikes (-26.4 / -33.4 dBFS), early Start break before f28, pedestal/bg drift (maxPedS 2.93/3.93, bg_S 3.00/3.05), failure to return by f44, and heavy 3-4s tail lurching (tailF72_end_maxUpE 9.06/9.22). X waves its left arm horizontally off-model; Y offers a compact direction_cue_only torso/shoulder flinch in f20-f28 (ped_S 1.43-1.63) with staff and feet anchored prior to oversized f34-f36 crouch and later rebound cycles."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start early by f12 (up_S=6.65, f16=9.66, peak f25 mad=13.52) with an off-model horizontal left-arm swing, oscillates through the tail (f76 up_S=9.05, f93=7.03, tailF72_end_maxUpE=9.06), maxPedS=2.93, bg_S=3.00, audio max -26.4 dBFS.",
+    "Y": "Holds Start cleanly through f16-f20 (up_S<=2.68) and produces a compact anchored torso/shoulder flinch (f20-f28) deepening into a crouch at f34-f36 (up_S=12.35) with feet and vertical staff planted, then fails return with f44+ left-arm swing, second crouch at f59 (mad=12.72), f92-f93 lurch (tailF72_end_maxUpE=9.22), maxPedS=3.93, bg_S=3.05, audio max -33.4 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": "f20-f28",
+        "note": "Both reviewers preferred Y conceptually; f20-f28 (extending toward f34-f36 recoil) provides a compact torso/shoulder flinch with vertical staff and feet anchored on the pedestal before f44+ arm-lift and secondary crouch cycles.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native installed AM_SunWukong_HitReact remains authority; Y f20-f28 serves as directional shoulder/chest recoil cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/HitReact/A/ref.mp4",
+      "sha256": "66f9b214b2238165332fe5caefd8a3f04b8182c97f0de406d7aada29f8583adc"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/HitReact/B/ref.mp4",
+      "sha256": "b9463ec6bf62dc24c71a9eb91b1d4d0ab5f57954cce09d57356f3187cf1dd10e"
+    }
+  ],
+  "packet": {
+    "packetId": "f8581e99a216344a9b48774e0ff2d64be5c4808272f9a16077c3f4d2fad14029",
+    "clipId": "SunWukong-HitReact",
+    "variantMapSha256": "21507c8121a1f53d6f0d37f4b03867222dceaf02b9100e9a2f804155e32e7a7f",
+    "payloadSha256": {
+      "brief.md": "25d9d9cc0e69088d28361c91aa657da8d246babdedd2ed211fcb016dbb4e2fef",
+      "end.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "figure.png": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "metrics.json": "fb25282a08e1f3b31f6cb2c2b3bdf76c0114e33482e2ba14cd7ee85857ad4f1e",
+      "native-f2.png": "8147398f568ec1bfc89dd248d7fe3165b39ab7439d76e31238fc1ba398bdefbe",
+      "profile.png": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+      "X-dense.jpg": "395c5f63bd52a544c245f9b4adefc53ccb2fa780e5144477c0da23ed68135313",
+      "X-frames.jpg": "264bcb0b3711656907de74e625b8001f1726826e9a82fb1138c85a32ea733334",
+      "X.mp4": "2a347e77a2cb5d66cec324c5f025cda54b0ff0576b7f10f20a4ed5380be058c7",
+      "Y-dense.jpg": "785ffe5c064241a157b4ab1e2c0a0f0241698f2fafc1c2db5fcec8f25fa0d10a",
+      "Y-frames.jpg": "54a3b1dbe690c960d7776faa76cd979b33e0dd7a44c07711b1144626bff55d83",
+      "Y.mp4": "79bef7e4341192f6aac2e7868891c0b1491677848613a6bd120347ffe875a93e"
+    }
+  }
+}
