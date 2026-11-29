@@ -1,0 +1,79 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJabberwock-H2-DeathSettle-Flow",
+  "packetId": "497bcf7c48cebcd6dc3b3239cb29ea1ede3ad8c5de109664573ecf1df6015622",
+  "packet": {
+    "packetId": "497bcf7c48cebcd6dc3b3239cb29ea1ede3ad8c5de109664573ecf1df6015622",
+    "clipId": "TheJabberwock-H2-DeathSettle-Flow",
+    "variantMapSha256": "888893200b75118f4f6fbc607b856d4d62a6cf28c535bdf4c23ac7612261a94a",
+    "payloadSha256": {
+      "X.mp4": "834ea6e4f2ada88a29878aa8c1637d349c2df9962987b3198f19e98223b51b48",
+      "Y.mp4": "410f0f8e94b07690d031c63cc8ff69b2074e0e8604c41ad009b913da7cdaca75",
+      "figure.png": "4b4b0862b3812de5a5d99c248a4d33a10480f88fbad753dbe3bee6eaa12babfc",
+      "profile.png": "c25052900244c4380156f58f924ebd5dffe932168eba220a37c68360e1b4babc",
+      "X-frames.jpg": "a5c84394c35fd64f57ecba565428d87f68cdfbb2a7d9a8955804939b56c3d2c4",
+      "Y-frames.jpg": "002966199e7dad36517eb4c6bce249f762d26bc43df037630e07ccf91b2dbcf8",
+      "brief.md": "9535e81e3f4394a0f9f903ef9da90da055a3419c708bafaebbf051325b67e586",
+      "end.png": "b84e18083479b4897ba318d6c097602694f1e0095cb84f224a39011d41ed322e"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "evidence": [
+        "X unfolds both wings from f20 to f40 (0.83–1.67 s). The head drops well below the supplied End at f48–68, then rises again through f72–88.",
+        "Y preserves more of the folded-wing silhouette. Its tail straightens, changes shape and exits the projected pedestal at f24–67. Near the peak at f48–52, the tail reaches x≈254 while the left pedestal rim stays near x≈439 in the 1280 px frame.",
+        "Neither reaches a stable full End pose by f67 (2.79 s). Both come closest near f88 and still show small head movement by f93. Only Y f52–67 is useful as a body-first, neck-second cue."
+      ],
+      "choice": "retake",
+      "packetId": "497bcf7c48cebcd6dc3b3239cb29ea1ede3ad8c5de109664573ecf1df6015622",
+      "boundedChoice": "Y"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X widely unfolds the wings around 1–2 s. At 2.50 s the top of the head is at y≈313 compared with y≈158 in the End image. It rises and matches that screen height at about 3.58–3.67 s, leaving roughly 0.3 s.",
+        "Y gradually nears the End head height by 2.50 s, but substantially changes its tail silhouette at 1.50–2.50 s and is still folding the tail back at 2.75–3.25 s.",
+        "The pedestal and primary visible plantar landmarks stay within roughly one pixel. X changes the silhouettes of the far toes at the deepest point. X f54–65 illustrates the direction of chest and neck descent only."
+      ],
+      "choice": "retake",
+      "packetId": "497bcf7c48cebcd6dc3b3239cb29ea1ede3ad8c5de109664573ecf1df6015622",
+      "boundedChoice": "X"
+    },
+    {
+      "profile": "Codex adversarial cross-check",
+      "evidence": [
+        "X cannot be salvaged by cutting the recovery. The preceding low peak is below the verified endpoint and the wings unfold before it. A rescale would not reproduce the authored End.",
+        "Y is a better guide to the one-way transition. Carry over only the sequence of trunk compression and neck lag. Preserve the fixed fore/aft pedestal footprint and re-author the tail from the measured H2 pose.",
+        "A near match in the last frame gives no evidence of a 1.2-second hold. In both sources the final interval still contains major changes in silhouette."
+      ],
+      "choice": "retake",
+      "packetId": "497bcf7c48cebcd6dc3b3239cb29ea1ede3ad8c5de109664573ecf1df6015622",
+      "boundedChoice": "Y"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "boundedConcept": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/DeathSettle-Flow/A/ref.mp4",
+    "sha256": "2f69bbda848a76db683bc982306cd88dca5ac4645e8c91b3e48a0fa1150f91f4",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          52,
+          67
+        ],
+        "scope": "Subtle torso-first settle with neck lag only"
+      }
+    ],
+    "rigTiming": "22 samples in 21 intervals at 24 fps. Freeze root, planted hind soles and folded wings. Use the tested canonical End pose and author the tail clearance instead of following the video."
+  },
+  "retakeBrief": "One slow direct crouch only. Folded wing silhouettes and the short curved tail remain fixed relative to the torso. Both hind soles stay pinned. Reach the verified End without overshoot and hold it for the last 1.2 seconds.",
+  "audioObservation": "Both originals carry unintended AAC tracks. Peak levels are −29.8 dBFS in A and −14.4 dBFS in B."
+}
