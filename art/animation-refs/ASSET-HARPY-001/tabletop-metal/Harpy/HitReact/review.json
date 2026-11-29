@@ -1,0 +1,80 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Harpy-HitReact",
+  "packetId": "623fe2524dd665f85553cb99610c60a8a8c34ee150c315ef586f3ba36562c380",
+  "reviewProtocol": "Two independent blind reviews compared all 94 frames against the same neutral and supplemental exact game f3. X/Y were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "sharedObservation": "Игровой f3 задаёт один компактный откат груди и головы вверх-назад. Оба ролика начинают с наклона вперёд и раскрытия крыльев. К f48 (2 с) исходная стойка не восстановлена. Подставка выглядит неподвижной, точную фиксацию опоры по контурам подтвердить нельзя.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "623fe2524dd665f85553cb99610c60a8a8c34ee150c315ef586f3ba36562c380",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Начало f18–20. На целевом f27–28 подбородок идёт вниз и крылья расходятся. Первый наклон достигает пика f34–36, затем отдельный подъём на f40–49. Крылья остаются открытыми на f52–62. Близкая к исходной стойка держится с f78.",
+        "Y": "Начало f10–12. На f24–34 корпус наклоняется вперёд-вниз, на f37–54 крылья идут широко вниз. На f48 крылья ещё раскрыты. Нейтраль приблизительно с f74–90, на f93 небольшой сдвиг."
+      },
+      "cue": null
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "623fe2524dd665f85553cb99610c60a8a8c34ee150c315ef586f3ba36562c380",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Гребень опускается до y157 на f34, ширина 484 px на f35. На f42–58 следует отдельный подъём, меняется контур носков. Близко к нейтрали около f78.",
+        "Y": "На f27 ширина до 780 px и гребень около y205 в проекции 720p. На f48 ширина ещё 432 px, крылья опущены, между f36 и f46 меняется контур пальцев. Нейтраль около f74 и новое отклонение на f92–93."
+      },
+      "cue": null
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [],
+    "rigNotes": "Опора — пик f3 с небольшим подъёмом груди и головы и сложенными крыльями. Первый импульс и возврат можно задавать отдельно точными кадрами."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/A/ref.mp4",
+      "sha256": "c12db245434a490c956aad5350b36001b4a3bd5c8b36a8f4ccca07de1c9063d0"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/B/ref.mp4",
+      "sha256": "0c8bc0e49a5781d26a227b674a2ba67e6d6213481ad98a9f4db975e1c2e0ef6c"
+    }
+  },
+  "packet": {
+    "packetId": "623fe2524dd665f85553cb99610c60a8a8c34ee150c315ef586f3ba36562c380",
+    "clipId": "Harpy-HitReact",
+    "variantMapSha256": "89695f32e2d60873ecdbc7a3c3c0bacfea9c3070cf18cd8b1e353a3cae8b0202",
+    "payloadSha256": {
+      "X.mp4": "023056a1da2885e39a82a9eb9e2fed8061f9d3c95fb810423701c8d0e124362c",
+      "Y.mp4": "940b85699f0a8cd195c0469758b942a40fe1ba20097f81aa7296a41f97225240",
+      "figure.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+      "profile.png": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+      "X-frames.jpg": "a730516a09c3e51bc980e6a07c2c8917b4791ac78d2232b39ce69221f968af4b",
+      "Y-frames.jpg": "444f63b170dafdd67cbdc82f3b5777cb28a8bc041c32006bee3e2afab0e6a3ea",
+      "brief.md": "cb80ece9c7597fb34c5f95fc0708e41d38e7e509d98985fd8e6d8a400d8bd26d",
+      "end.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+    }
+  },
+  "gamePeakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.png",
+    "sha256": "cabdafc557fc9fc44745da79929686e3c3d4bd2f4e7e78a5371db66065606282",
+    "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.json",
+    "frame": 3,
+    "fps": 24,
+    "use": "Supplemental reference for blind review and exact endpoint for a segmented retake."
+  }
+}

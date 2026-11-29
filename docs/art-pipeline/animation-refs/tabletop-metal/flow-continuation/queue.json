@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T12:53:01+05:00",
+  "updatedAt": "2026-11-29T12:59:03+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -546,18 +546,126 @@
         "runtimeNeutralReturnFrame": 14,
         "proposedGeneration": "Use the exact neutral and f7 poses as the two endpoints for each phase. Explicitly name the near unbanded talon on screen left and the far cuffed foot on screen right."
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Harpy-HitReact",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Harpy HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/e8bf8022-fb78-4b16-ba74-ebd5cec71517",
+      "input": {
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+        "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+        "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
+        "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+        "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+        "endSHA256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+        "flowAssetProject": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87",
+        "flowAssetName": "gemini-landscape.png"
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "runtimeBaseline": {
+        "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
+        "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
+        "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-HitReact.json",
+        "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "fps": 24,
+        "authoredPeakKeyFrame": 2,
+        "neutralReturnFrame": 10,
+        "rootMotionEnabled": false,
+        "feetPlanted": "both",
+        "measuredMeshPeakFrame": 3
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.png",
+        "sha256": "cabdafc557fc9fc44745da79929686e3c3d4bd2f4e7e78a5371db66065606282",
+        "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.json",
+        "frame": 3,
+        "fps": 24,
+        "use": "Supplemental reference for blind review and exact endpoint for a segmented retake."
+      },
+      "status": "verified",
+      "variants": [
+        {
+          "id": "Harpy-HitReact-A",
+          "status": "verified",
+          "motion": "Один короткий откат корпуса с акцентом на ближнем сложенном крыле.",
+          "prompt": "Four-second reference of this exact silver tabletop Harpy, with the identical supplied neutral pose as Start and End. Keep the camera, gray studio, round pedestal and both taloned feet fixed. This is a single small recoil of a metal sculpture. Keep both layered wings folded and attached exactly as shown. Preserve the shape of the beak, crest, feathers and legs. Hold neutral to 0.8 seconds, make one brief backward jolt of the chest and head around 1.15 seconds, ease directly back to neutral by 2 seconds, and hold. No jumps, steps, rotation, extra limbs, feather changes, camera motion, sound or effects. Let the base of the folded wing on the left side of the image tilt back slightly once at the jolt. Keep the far wing nearly still.",
+          "variant": "A",
+          "submissionConfirmedAt": "2026-11-29T07:55:37.117Z",
+          "mediaUrl": "https://flow.google.com/project/e8bf8022-fb78-4b16-ba74-ebd5cec71517/edit/658ce79d-e0a9-4994-9528-f76203d11e10",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/A/ref.mp4",
+            "sha256": "c12db245434a490c956aad5350b36001b4a3bd5c8b36a8f4ccca07de1c9063d0"
+          }
+        },
+        {
+          "id": "Harpy-HitReact-B",
+          "status": "verified",
+          "motion": "Оба сложенных крыла слегка уходят назад вместе с коротким откатом корпуса.",
+          "prompt": "Four-second reference of this exact silver tabletop Harpy, with the identical supplied neutral pose as Start and End. Keep the camera, gray studio, round pedestal and both taloned feet fixed. This is a single small recoil of a metal sculpture. Keep both layered wings folded and attached exactly as shown. Preserve the shape of the beak, crest, feathers and legs. Hold neutral to 0.8 seconds, make one brief backward jolt of the chest and head around 1.15 seconds, ease directly back to neutral by 2 seconds, and hold. No jumps, steps, rotation, extra limbs, feather changes, camera motion, sound or effects. Let both folded wings pull back a little at the shoulder during the jolt and return together. Keep the motion compact and balanced.",
+          "variant": "B",
+          "submissionConfirmedAt": "2026-11-29T07:55:58.066Z",
+          "mediaUrl": "https://flow.google.com/project/e8bf8022-fb78-4b16-ba74-ebd5cec71517/edit/1a0306e5-765d-4677-97a5-f6b5d1456495",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/B/ref.mp4",
+            "sha256": "0c8bc0e49a5781d26a227b674a2ba67e6d6213481ad98a9f4db975e1c2e0ef6c"
+          }
+        }
+      ],
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "623fe2524dd665f85553cb99610c60a8a8c34ee150c315ef586f3ba36562c380",
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/review.json"
+      },
+      "retakePreparation": {
+        "status": "control_prepared",
+        "neutralFrame": {
+          "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+          "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+        },
+        "peakFrame": {
+          "status": "control_prepared",
+          "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.png",
+          "sha256": "cabdafc557fc9fc44745da79929686e3c3d4bd2f4e7e78a5371db66065606282",
+          "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.json",
+          "frame": 3,
+          "fps": 24,
+          "use": "Supplemental reference for blind review and exact endpoint for a segmented retake."
+        },
+        "runtimeNeutralReturnFrame": 10,
+        "proposedGeneration": "Render neutral to exact game f3, then f3 to neutral. Crop each phase around its single motion and retain the fixed base and feet."
+      }
     }
   ],
-  "nextGenerationVariant": "Harpy-HitReact-A",
+  "nextGenerationVariant": "Harpy-DeathSettle-A",
   "nextPair": {
-    "clip": "Harpy-HitReact",
+    "clip": "Harpy-DeathSettle",
     "input": {
       "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
       "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
       "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
       "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
-      "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
-      "endSHA256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+      "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.png",
+      "endSHA256": "0b5baa208275497213d1c7118c27857cdb6c2e6ad1b3420cfba215cfb156bcb7",
+      "terminalProof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-deathsettle-terminal.json",
+      "terminalProofSHA256": "51b4c86bdb9b90e73d30e9baf66114a72233c34295745714d1236fe2fa9ef657"
     },
     "settings": {
       "mode": "Video",
@@ -570,42 +678,56 @@
       "quotedCreditsPerGeneration": 5
     },
     "runtimeBaseline": {
+      "videoPlan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
       "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
       "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
-      "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-HitReact.json",
-      "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+      "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-DeathSettle.json",
       "fps": 24,
-      "authoredPeakKeyFrame": 2,
-      "neutralReturnFrame": 10,
-      "rootMotionEnabled": false,
-      "feetPlanted": "both",
-      "measuredMeshPeakFrame": 3
+      "intervals": 21,
+      "terminalFrame": 21,
+      "terminalTimeSeconds": 0.875,
+      "bodyRootMotionUU": 0.0,
+      "plantedSoleVertices": {
+        "L": 169,
+        "R": 151
+      },
+      "terminalSoleDriftUU": {
+        "L": 1.1515888535922606e-05,
+        "R": 9.380490762257764e-06
+      },
+      "sampledWholeClipSoleDriftMaxUU": {
+        "L": 0.015299016366618845,
+        "R": 0.015563283592198154
+      },
+      "maxBoardRadiusUU": 32.83168497892974,
+      "boardRadiusLimitUU": 33.6,
+      "boardScale": 1.5
+    },
+    "referenceTimingSeconds": {
+      "holdStartUntil": 0.55,
+      "exactEndFrom": 2.15,
+      "holdEndUntil": 4
     },
     "variants": [
       {
-        "id": "Harpy-HitReact-A",
-        "status": "prepared",
-        "motion": "Один короткий откат корпуса с акцентом на ближнем сложенном крыле.",
-        "prompt": "Four-second reference of this exact silver tabletop Harpy, with the identical supplied neutral pose as Start and End. Keep the camera, gray studio, round pedestal and both taloned feet fixed. This is a single small recoil of a metal sculpture. Keep both layered wings folded and attached exactly as shown. Preserve the shape of the beak, crest, feathers and legs. Hold neutral to 0.8 seconds, make one brief backward jolt of the chest and head around 1.15 seconds, ease directly back to neutral by 2 seconds, and hold. No jumps, steps, rotation, extra limbs, feather changes, camera motion, sound or effects. Let the base of the folded wing on the left side of the image tilt back slightly once at the jolt. Keep the far wing nearly still.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/A/run.json"
+        "id": "Harpy-DeathSettle-A",
+        "status": "submitted",
+        "motion": "Оседает на согнутых ногах со сложенными крыльями",
+        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with a small compression through the bent knees and a forward-down bow of the chest. The head and both compact wings follow together as the bow deepens, each reaching its exact angle in End.",
+        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/A/run.json",
+        "submissionConfirmedAt": "2026-11-29T07:58:37.831Z"
       },
       {
-        "id": "Harpy-HitReact-B",
-        "status": "prepared",
-        "motion": "Оба сложенных крыла слегка уходят назад вместе с коротким откатом корпуса.",
-        "prompt": "Four-second reference of this exact silver tabletop Harpy, with the identical supplied neutral pose as Start and End. Keep the camera, gray studio, round pedestal and both taloned feet fixed. This is a single small recoil of a metal sculpture. Keep both layered wings folded and attached exactly as shown. Preserve the shape of the beak, crest, feathers and legs. Hold neutral to 0.8 seconds, make one brief backward jolt of the chest and head around 1.15 seconds, ease directly back to neutral by 2 seconds, and hold. No jumps, steps, rotation, extra limbs, feather changes, camera motion, sound or effects. Let both folded wings pull back a little at the shoulder during the jolt and return together. Keep the motion compact and balanced.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/HitReact/B/run.json"
+        "id": "Harpy-DeathSettle-B",
+        "status": "submitted",
+        "motion": "Снижает корпус и оставляет одно крыло чуть раскрытым у основания",
+        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature. Use the supplied upright pose as Start and the supplied f21 bowed pose as End. Both taloned feet stay planted on their same two marks. Lock the entire round pedestal, camera, framing, gray studio and lighting. Preserve the silver figure, both feathered wings and the original talons. Hold Start to 0.55 seconds. Make one smooth, grounded settle from 0.55 to 2.15 seconds. Reach the exact supplied End by 2.15 seconds and hold that pose still for the rest of the clip. Keep the head and wings clear of the deck. No stepping, hopping, wing flap, full wing spread, rebound, camera move, cuts, effects or sound. Lead with the head and chest folding forward and down. During the same settle, let the wing at image right rotate gently up to the raised angle already present in End while the other wing draws in close. Stop both wings once when the supplied End is reached.",
+        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/DeathSettle/B/run.json",
+        "submissionConfirmedAt": "2026-11-29T07:58:54.684Z"
       }
     ],
-    "peakControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.png",
-      "sha256": "cabdafc557fc9fc44745da79929686e3c3d4bd2f4e7e78a5371db66065606282",
-      "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-hitreact-peak.json",
-      "frame": 3,
-      "fps": 24,
-      "use": "Supplemental reference for blind review and exact endpoint for a segmented retake."
-    }
+    "projectUrl": "https://flow.google.com/project/25cac30e-c856-43f2-adca-498fd483747e",
+    "status": "submitted"
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
