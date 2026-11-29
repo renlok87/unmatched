@@ -2,20 +2,143 @@
   "id": "Patroclus-HitReact-A",
   "clip": "Patroclus-HitReact",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
     "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
-    "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png"
+    "endPath": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+    "endSHA256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
+    "profileCheckSHA256": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.json",
+      "sha256": "ad6fe492f68c16db4ffb86a6c500add622b3a056bbd876af73e2296cacbefb0f"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткий меч справа, круглый щит слева. Keep one rigid short sword in his own right hand and the original round shield on his left arm. At rest the sword overlaps the body outline and the shield is almost edge-on. Let their original shapes emerge with the matching arm movement. Preserve the tall helmet crest and keep his cape clear of the sword and feet. Щит поднимается, плечо принимает удар. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Make one silent four-second 16:9 tabletop motion reference of the exact original silver Patroclus miniature in the supplied identical Start and End images. Keep the original fixed camera, grey studio light, full framing, charcoal pedestal and rim. Keep both boots on their exact opening marks. Keep the helmet crest with the head and the cape with its original folds. The one existing short sword stays low in the same right-hand grip on the viewer's left. The original round shield remains attached to the left forearm on the viewer's right. Both retain their size, shape, orientation at rest and number. Hold the exact Start through 0.56 seconds. Give one very small upper-body recoil around 1.15 seconds, recover directly to the supplied neutral by 2.52 seconds, then hold through 4.00 seconds. The sword stays clear of the shield, cape, feet and base; the shield stays beside his body. No step, spin, visible opponent, impact flash, prop change, repeated jolt, extra gesture, audio or camera movement. Let one quick shoulder-led recoil carry the left forearm and shield a trace upward as the chest yields. Keep the shield near its existing edge-on angle and the short sword low. Let the posture settle straight back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/ec14341f-70b1-4a7c-892b-5680e517668f",
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "97a12418aa3d7fc7dc9cd9fa91318e597bbfe24138cd82f60d7e5522edee935b",
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-hitreact.json",
+    "proofSHA256": "197cd341bbdf6bd1005c6b9065cc10cf7bfc63981e7e1064929affe43077863a",
+    "frame": 2,
+    "fps": 24,
+    "use": "Exact native f2 is the shared recoil amplitude comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "originatingDirection": "Щит поднимается, плечо принимает удар",
+  "motion": "A short shield-side shoulder recoil with a slightly raised guard and direct return.",
+  "nativeCommonApexFrame": 2,
+  "historicalDesignReceipt": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/run.json",
+    "sha256": "d6b5c824354f94df4f5b1c82b121fe8b6217227b5b262c378a068410ae757718"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/ref.mp4",
+    "sha256": "bd147741309d379bea2edf13f20242fb72118e3e694e32ab39418da9254234c5"
+  },
+  "submissionConfirmedAt": "2026-11-29T10:07:54.261Z",
+  "downloadedFileSuffix": "3ab459ae",
+  "mediaUrl": "https://flow.google.com/project/ec14341f-70b1-4a7c-892b-5680e517668f/edit/7cc4db21-57c9-40db-b03b-6ccc8ed361dd",
+  "downloadRequestedAt": "2026-11-29T10:08:45.128Z",
+  "downloadedAt": "2026-11-29T10:08:47.862478+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/ref.mp4",
+    "sha256": "bd147741309d379bea2edf13f20242fb72118e3e694e32ab39418da9254234c5",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "391515"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 45,
+        "seconds": 1.875
+      },
+      {
+        "frame": 61,
+        "seconds": 2.542
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_performing_shou…_3ab459ae.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.1,
+      "max_volume": -22.4
+    }
+  },
+  "verifiedAt": "2026-11-29T10:09:04.155Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "b340a0a67f2db68a9f6e77775600f8cb3cae8233d073a7cdb6715b46074f4871",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткий меч справа, круглый щит слева. Keep one rigid short sword in his own right hand and the original round shield on his left arm. At rest the sword overlaps the body outline and the shield is almost edge-on. Let their original shapes emerge with the matching arm movement. Preserve the tall helmet crest and keep his cape clear of the sword and feet. Щит поднимается, плечо принимает удар. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/ec14341f-70b1-4a7c-892b-5680e517668f"
 }

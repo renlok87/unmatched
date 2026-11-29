@@ -1,0 +1,379 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "input": {
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+    "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+    "endPath": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/patroclus-death-f21.png",
+    "endSHA256": "529df7db158a6671d8fb23a8577f1511d69ddcd54f0b4d6ecc0c559436cf4e46",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "patroclus-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/side.png",
+    "profileCheckSHA256": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.json",
+      "sha256": "ad6fe492f68c16db4ffb86a6c500add622b3a056bbd876af73e2296cacbefb0f"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "startFrame": {
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/gemini-landscape.png",
+      "sha256": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8"
+    },
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/patroclus-death-f21.png",
+      "file": "patroclus-death-f21.png",
+      "sha256": "529df7db158a6671d8fb23a8577f1511d69ddcd54f0b4d6ecc0c559436cf4e46"
+    },
+    "terminalProof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-death-settle.json",
+    "terminalProofSHA256": "f72e477d3d0c832509b5ae724020b5134fe10fd4528d17cb74b1e93bea34f7f4",
+    "flowAssetProject": "https://flow.google.com/project/9ca43c69-ddb9-4fd7-a998-87832537dd46"
+  },
+  "clip": "Patroclus-DeathSettle",
+  "projectTitle": "Unmatched — Patroclus DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.5,
+    "exactEndFrom": 2.62,
+    "holdEndUntil": 4.0
+  },
+  "runtimeBaseline": {
+    "sourceGate": "source_identified",
+    "registry": {
+      "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+      "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+    },
+    "roster": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+      "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+    },
+    "videoPlan": {
+      "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+      "sha256": "81ca2b446616c1549fc81d1dd9b477d031a5e3f908a103ec7880e0936a5e8743"
+    },
+    "sourceGeometry": {
+      "root": "main",
+      "kind": "metal_export",
+      "sourceKey": "Patroclus",
+      "body": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+        "sha256": "25122911eca594a07777da494266570eca9945891fad1fb3901473ee42324e7e"
+      },
+      "base": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/Patroclus/SM_Patroclus_TabletopMetal_Base.fbx",
+        "sha256": "a7bd971f6b26f48c23b9f9158ad23e5cdfd35d38253f5a3cfcd2f69d1f339255"
+      }
+    },
+    "activeMeshSource": {
+      "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/SK_Patroclus_TabletopMetal.fbx",
+      "filename": "SK_Patroclus_TabletopMetal.fbx",
+      "sha256": "13aac5738539546108523684884366a345a18e4002883fe122d8824dec049ef6"
+    },
+    "animationFBX": {
+      "inputLocator": "C:/tmp/roster-content-20261129/fit2/Patroclus/AM_Patroclus_DeathSettle.fbx",
+      "filename": "AM_Patroclus_DeathSettle.fbx",
+      "sha256": "395c62a5d0d78716ab1661f7f06a511c48546a5077883339015edacd44635eb3",
+      "path": "art/pipeline-candidates/ASSET-PATROCLUS-001/20261129-combat-motion-source/AM_Patroclus_DeathSettle.fbx"
+    },
+    "animationUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_DeathSettle.uasset",
+      "sha256": "0e2d0cfb63438c4fd10f3c528acb51bbf7a70ad7efc1504fd635f78707101db9"
+    },
+    "mirrorUasset": {
+      "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_DeathSettle.uasset",
+      "filename": "AM_Patroclus_DeathSettle.uasset",
+      "sha256": "0e2d0cfb63438c4fd10f3c528acb51bbf7a70ad7efc1504fd635f78707101db9"
+    },
+    "meshUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal.uasset",
+      "sha256": "7e42d2703ae99092b4050cb38a97920d44b275d7d8783bfc9a613f3702636ce5"
+    },
+    "skeletonUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.uasset",
+      "sha256": "6cd9a2fd374a1f6b3dee987b3a7bca72a4f6750efb0f6889af016fa1db658d63"
+    },
+    "pedestalUasset": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base.uasset",
+      "sha256": "ec776f6d43face76b6b74b4a3183305a99ec63053a5c416264e22dd36b36f16a"
+    },
+    "authoredKeys": {
+      "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+      "poseFrames": {
+        "0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "3": [
+          -3.5,
+          -2.5,
+          2.0,
+          -2.0,
+          2.5,
+          -3.5,
+          -1.5
+        ],
+        "13": [
+          6.8,
+          -2.72,
+          -2.72,
+          8.16,
+          -3.4,
+          -4.76,
+          2.72
+        ],
+        "18": [
+          10,
+          -4,
+          -4,
+          12,
+          -5,
+          -7,
+          4
+        ],
+        "21": [
+          10,
+          -4,
+          -4,
+          12,
+          -5,
+          -7,
+          4
+        ]
+      },
+      "scope": "The authored f18 and f21 keys match. All 13 inclusive quarter samples hold the same pose, with both supports and root pinned."
+    },
+    "installedTimingAndEnvelope": {
+      "runtimeAsset": "/Game/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_DeathSettle.AM_Patroclus_DeathSettle",
+      "fps": 24,
+      "intervals": 21,
+      "keys": 22,
+      "seconds": 0.875,
+      "terminalFrame": 21,
+      "terminalTimeSeconds": 0.875,
+      "quarterSamples": 85,
+      "fbxFrames": [
+        1,
+        22
+      ],
+      "boneHierarchy": {
+        "root": null,
+        "chest": "root",
+        "head": "chest",
+        "forearm_r": "chest",
+        "forearm_l": "chest"
+      },
+      "vertices": 22593,
+      "triangles": 45000,
+      "supportVertexCount": 274,
+      "bindVsStockMaxUU": 9.850043921640842e-06,
+      "f0VsStockMaxUU": 9.850043921640842e-06,
+      "maxAnimationBindMatrixDelta": 0.0,
+      "lastVsFirstUU": 5.229144078084582,
+      "maxMovementFrame": 18.0,
+      "maxMovementUU": 5.229144078084582,
+      "maxSupportDriftUU": 0.0,
+      "maxPedestalDriftUU": 0.0,
+      "maxRootMatrixDrift": 0.0,
+      "minDeckHeightUU": 4.97609756270039,
+      "pedestalDeckHeightUU": 4.999999888241291,
+      "stockMinimumZUU": 4.9760955651977135,
+      "stockDepthBelowDeckUU": 0.02390432304357759,
+      "maxEdgeStretchP99": 1.1247946372755004,
+      "boardScale": 1.5999767441860466,
+      "maxMeshBoardRadiusUU": 27.996579851620265,
+      "pedestalBoardRadiusUU": 25.958023913101904,
+      "maxBoardRadiusUU": 27.996579851620265,
+      "boardRadiusLimitUU": 33.6,
+      "selectedFrames": {
+        "0": {
+          "frame": 0.0,
+          "meshBoardRadiusUU": 27.861291324510923,
+          "minDeckZUU": 4.97609756270039,
+          "pointDisplacementUU": 0.0,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.0
+        },
+        "3": {
+          "frame": 3.0,
+          "meshBoardRadiusUU": 27.996579851620265,
+          "minDeckZUU": 4.97609756270039,
+          "pointDisplacementUU": 1.560106862602408,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.037246566917396
+        },
+        "13": {
+          "frame": 13.0,
+          "meshBoardRadiusUU": 27.598187158318236,
+          "minDeckZUU": 4.97609756270039,
+          "pointDisplacementUU": 3.555432498377153,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.0845541756499633
+        },
+        "18": {
+          "frame": 18.0,
+          "meshBoardRadiusUU": 27.451659795754093,
+          "minDeckZUU": 4.97609756270039,
+          "pointDisplacementUU": 5.229144078084582,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.1247946372755004
+        },
+        "21": {
+          "frame": 21.0,
+          "meshBoardRadiusUU": 27.451659795754093,
+          "minDeckZUU": 4.97609756270039,
+          "pointDisplacementUU": 5.229144078084582,
+          "plantedDriftUU": 0.0,
+          "pedestalDriftUU": 0.0,
+          "rootMatrixDrift": 0.0,
+          "edgeStretchP99": 1.1247946372755004
+        }
+      },
+      "terminalHold": {
+        "startFrame": 18,
+        "throughFrame": 21,
+        "quarterSamples": 13,
+        "durationSeconds": 0.125,
+        "maxDriftUU": 0.0
+      }
+    },
+    "accessoryScope": "The original short sword in the right hand, left-arm round shield, helmet crest and cape are visible in the installed united skinned mesh. This full-mesh audit covers loop, footprint, edge stretch and anchored supports. Check the accessory shapes and grip visually in Flow.",
+    "controlVisualScope": "The native final hold settles the head and upper torso with both feet planted, with the sword low and the shield beside the left forearm. The board f18 pose matches the f21 End. Both concepts use it as the exact common anchor.",
+    "deckScope": "The lowest stock-cast vertices are already slightly below the pedestal top. The exact active skin matches the source, and Idle adds no below-deck motion or sole drift.",
+    "authorRecipe": {
+      "path": "tools/art/tabletop_metal/author_roster_casts.py",
+      "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+    },
+    "importReadback": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+      "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+    },
+    "cookedReceipt": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+      "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+    },
+    "cookedDeathSettle": {
+      "path": "../../../Unmatched/Content/PipelineCandidates/Patroclus/H2Anim/AM_Patroclus_DeathSettle.uasset",
+      "bytes": 1402,
+      "hash": "0x8215e52a43d6f09f177d4e4595444e98f758b5fd"
+    },
+    "boardReadback": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+    },
+    "boards": {
+      "Marmoreal": {
+        "sheet": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+          "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+        },
+        "trace": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+          "filename": "bench.trace.log",
+          "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+        },
+        "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+        "poseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-Patroclus clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+        "poseFrame": 18,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
+          "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+          "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+        }
+      },
+      "Sarpedon": {
+        "sheet": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+          "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+        },
+        "trace": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+          "filename": "bench.trace.log",
+          "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+        },
+        "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Patroclus mesh=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SK_Patroclus_TabletopMetal mi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Patroclus hero=0 look=P2 base=/Game/PipelineCandidates/Patroclus/TabletopMetal/Meshes/SM_Patroclus_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Patroclus/TabletopMetal/Materials/MI_Patroclus_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Patroclus/Rig/SK_Patroclus_Skeleton.SK_Patroclus_Skeleton clips=4/4 boundsTop=68.81 figureTop=68.80 budget=68.8",
+        "poseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-Patroclus clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+        "poseFrame": 18,
+        "runtimeK1": {
+          "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
+          "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+          "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+        }
+      }
+    }
+  },
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/patroclus-death-f21.png",
+    "file": "patroclus-death-f21.png",
+    "sha256": "529df7db158a6671d8fb23a8577f1511d69ddcd54f0b4d6ecc0c559436cf4e46",
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-death-settle.json",
+    "proofSHA256": "f72e477d3d0c832509b5ae724020b5134fe10fd4528d17cb74b1e93bea34f7f4",
+    "frame": 21,
+    "fps": 24,
+    "use": "Use the original stock PNG as Start and the exact native f21 as common End. Both board f18 assets show the same held pose."
+  },
+  "variants": [
+    {
+      "id": "Patroclus-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "originatingDirection": "Опускается под поднятым щитом на одно колено",
+      "motion": "Head-led compact yielding under the shield, into the supplied two-foot terminal.",
+      "prompt": "Make one silent four-second 16:9 tabletop motion reference of the exact original silver Patroclus miniature shown in the supplied Start and End images. Use the same locked camera, complete framing, grey studio illumination and stationary round charcoal pedestal. Both boots stay on the original marks. Preserve his standing two-foot stance, original high helmet crest attached to the head, armor and cape folds. The one original short sword stays low in the original right-hand grip. The one original round shield stays on the left forearm near its original edge-on angle. Keep their original shapes and positions relative to the hands, with the cape clear and no shape change, dropped props, step, kneel, heel lift, collapse, camera change, extra gesture or effects. Hold exact Start through 0.50 seconds. Move through one small upper-body settle. Reach the exact supplied End by 2.62 seconds and hold it steadily through 4.00 seconds. Begin with a small lowering of the head, the helmet crest moving with it as one piece. Let the upper chest and guarded forearm follow gently into the exact End. Keep the sword low at the same right side and finish with the original planted stance.",
+      "nativeCommonEndFrame": 21,
+      "historicalDesignReceipt": {
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/A/run.json",
+        "sha256": "8cb1ebde05c4830352dc2fda5bc1471254c035d8725e5914bb6038e9a324e37d"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/A/run.json",
+      "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/A/ref.mp4"
+    },
+    {
+      "id": "Patroclus-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "originatingDirection": "Оставляет щит сбоку и замирает в низкой стойке",
+      "motion": "Shield-side chest-led settle; head follows to the same End.",
+      "prompt": "Make one silent four-second 16:9 tabletop motion reference of the exact original silver Patroclus miniature shown in the supplied Start and End images. Use the same locked camera, complete framing, grey studio illumination and stationary round charcoal pedestal. Both boots stay on the original marks. Preserve his standing two-foot stance, original high helmet crest attached to the head, armor and cape folds. The one original short sword stays low in the original right-hand grip. The one original round shield stays on the left forearm near its original edge-on angle. Keep their original shapes and positions relative to the hands, with the cape clear and no shape change, dropped props, step, kneel, heel lift, collapse, camera change, extra gesture or effects. Hold exact Start through 0.50 seconds. Move through one small upper-body settle. Reach the exact supplied End by 2.62 seconds and hold it steadily through 4.00 seconds. Begin with one restrained yielding of the left shield-side shoulder and chest. Allow the head to follow softly within the same settling gesture. The shield remains attached at the side and only moves within the range established by the supplied End. Keep the right hand low and stop at the identical End silhouette.",
+      "nativeCommonEndFrame": 21,
+      "historicalDesignReceipt": {
+        "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/B/run.json",
+        "sha256": "f03af98afb3624a001c65aa093524b4cef4b89076273d9f4719e3b0809963ba8"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/B/run.json",
+      "export": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/DeathSettle/B/ref.mp4"
+    }
+  ]
+}

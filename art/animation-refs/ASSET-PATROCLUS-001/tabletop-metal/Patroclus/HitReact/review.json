@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Patroclus-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and exact installed recoil apex f2, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-hitreact-f02.png",
+    "file": "flow-hitreact-f02.png",
+    "sha256": "97a12418aa3d7fc7dc9cd9fa91318e597bbfe24138cd82f60d7e5522edee935b",
+    "proof": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/input/flow-native-hitreact.json",
+    "proofSHA256": "197cd341bbdf6bd1005c6b9065cc10cf7bfc63981e7e1064929affe43077863a",
+    "frame": 2,
+    "fps": 24,
+    "use": "Exact native f2 is the shared recoil amplitude comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "b340a0a67f2db68a9f6e77775600f8cb3cae8233d073a7cdb6715b46074f4871",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "Whole-figure yaw pulls both boot marks away from stock, turns the shield toward the viewer and extends the low sword. No compact f2 action.",
+    "Y": "The boots are largely stable, but a prominent right-arm sword swing goes overhead and across the torso instead of a small f2 recoil. Strong distinct audio transient in the sword sweep."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X at f28 boot shifts (−11,−3)/(+3,+2) px, rim ≤1 px. X still turned f61–64. Y holds until f13, starts f14–15 and nears stock from f58 to about f90. Right sword goes overhead f28–38 and crosses the torso f44–50. The ~1.75 s transient peaks −22.4 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X f22 boots displaced −8,−2 and +3,+1 px; broad shape/yaw f33–70. Y boots mostly within 1 px, but the sword rises f20–27, above helmet f27–40, crosses face/torso f40–49. AAC −22.22 dBFS around 1.79 s. Y f14–15 can serve only as a start marker before sword lift dominates."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": [
+          14,
+          15
+        ],
+        "seconds": [
+          0.583,
+          0.625
+        ],
+        "motion": "Use only for start timing after the still hold. One reviewer also identified an approximate return near f58; use game f2 for actual trajectory and stock geometry.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "No usable generated direction or pose. Camera movement is minor but cannot account for either relative foot drift or the oversized sword arc."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/A/ref.mp4",
+      "sha256": "bd147741309d379bea2edf13f20242fb72118e3e694e32ab39418da9254234c5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-PATROCLUS-001/tabletop-metal/Patroclus/HitReact/B/ref.mp4",
+      "sha256": "e833fcda0cb1800cd5c1c9f55c0532b8c24b6dae777cf0bdb87259abe0598833"
+    }
+  ],
+  "packet": {
+    "packetId": "b340a0a67f2db68a9f6e77775600f8cb3cae8233d073a7cdb6715b46074f4871",
+    "clipId": "Patroclus-HitReact",
+    "variantMapSha256": "932cd14fb788ab851311d41cc893da5228dfabd93b24ab467e128f73449b8467",
+    "payloadSha256": {
+      "brief.md": "01fdb4b193920e9240a0d7eb20e777b099b07acbe381c18768d927399a6e7f4c",
+      "figure.png": "ffa543034d516a288ea26dbd0a3f03fbbc7d3ff1a311309cb6b1c12e7c36a2f8",
+      "peak.png": "97a12418aa3d7fc7dc9cd9fa91318e597bbfe24138cd82f60d7e5522edee935b",
+      "profile.png": "039a662faac320a20f73bece5858693b7d98e09ccd80d61119424cba399e6586",
+      "X-frames.jpg": "a0cb90852193c0f58ecb39d5fd850781d858d0b0b14ef0557ca04604c9f4cc05",
+      "X.mp4": "d461b4c5efdbf49c07eedb2176e9d25607be8107e283fbdf9ebc87336ec8f217",
+      "Y-frames.jpg": "b0391e416e8e6309ebd6112fc051f09267160778687ee847319215c55e32dd42",
+      "Y.mp4": "30a731f59d582f7231233f936aa059a9d81ab7ac93142a3e573cc4767d662384"
+    }
+  }
+}
