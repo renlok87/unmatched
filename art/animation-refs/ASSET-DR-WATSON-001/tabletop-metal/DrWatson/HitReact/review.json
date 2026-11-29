@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrWatson-HitReact",
+  "packetId": "05b335c15eee05e751786ef5ce0f6c83742302e64942d39e842aa144f4082f36",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the shared neutral and installed HitReact f2. Reviewers submitted their findings before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.png",
+    "sha256": "4e65c534152d8df318d1e19b8abf6ae6ccf0a37a2d4775368d44b44b4b0e52dc",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-hitreact-peak.json",
+    "proofSHA256": "e056a16e45a9808bfdb4b0e42f2f35161def2e7c2f1c04239e135b903cd85fe4",
+    "frame": 2,
+    "fps": 24,
+    "use": "Supplemental reaction amplitude control"
+  },
+  "sharedObservation": {
+    "X": "Starts f16–18. Its right hand crosses the face and the cast prop changes shape around f24–30. It holds an extended arm through about f56–59 and misses the f55 neutral target. Near rest at about f82 followed by renewed hand motion f90–93.",
+    "Y": "Closer return timing. Its forearm covers the face and the enlarged prop crosses above the bowler around f26–39. The exact f2 keeps the face visible and the prop below the hat. It returns around f54–55, then has minor late drift.",
+    "both": "The bag remains on the left side with limited swing and shoes stay visually on the disk. Image registration varies locally by a few pixels. Both files have sound transients. No discrete visual flash was confirmed."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "closerTiming": "Y",
+      "evidence": "X holds long prop f30–56 and drifts f90–93; Y snaps up at f26–28, returns near neutral at f54–55."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "closerTiming": "Y",
+      "evidence": "X reverses head direction at f24–30 before holding the long prop at f30–59. Y's high pose occludes face, with rim and shoes slightly shifted."
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "variant": "A",
+        "frames": [
+          19,
+          22
+        ],
+        "seconds": [
+          0.792,
+          0.917
+        ],
+        "motion": "Small shoulder and head reaction direction before the grip silhouette changes."
+      },
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          17,
+          19
+        ],
+        "seconds": [
+          0.708,
+          0.792
+        ],
+        "motion": "Direction of the first short upward and screen-left response."
+      }
+    ],
+    "rigNotes": "The two cues are independent. Use the compact f2 pose with its original grips, visible face, and planted supports. Neither reviewer accepted generated timing or amplitude as a package."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/A/ref.mp4",
+      "sha256": "9bc23fb350e8d5dee2429b759ce19a8e616a26c3078c6a8017683cc4830fe1d3",
+      "audioLevelsDBFS": {
+        "mean_volume": -59.1,
+        "max_volume": -21.2
+      }
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/HitReact/B/ref.mp4",
+      "sha256": "569b73e881c40cedc3352afb222d6131c9492dfabba4de4a6142266dfdc57f48",
+      "audioLevelsDBFS": {
+        "mean_volume": -49.3,
+        "max_volume": -14.2
+      }
+    }
+  ],
+  "packet": {
+    "packetId": "05b335c15eee05e751786ef5ce0f6c83742302e64942d39e842aa144f4082f36",
+    "clipId": "DrWatson-HitReact",
+    "variantMapSha256": "117a6927d2338ba83f2405f5e8156ffc7381b35d10d2689d54f5529f09b1f215",
+    "payloadSha256": {
+      "brief.md": "8509566d00b67de18938665495c33cd2a39a4ed289e678acef39afee3f3b604e",
+      "figure.png": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "peak.png": "4e65c534152d8df318d1e19b8abf6ae6ccf0a37a2d4775368d44b44b4b0e52dc",
+      "profile.png": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+      "X-frames.jpg": "772e8f32f1005af4ea295c5383ac6141e306a1352743c02e9cbb66ce6b481b87",
+      "X.mp4": "0d3b360271b234e8d12ab7336005c3bd427b1b382625a9c3a135ee556c5017b3",
+      "Y-frames.jpg": "d68ecd7a3d9bc2e1e3e140ede5557167e19e9f2fddf8e4a1ec4fb466f480fb8d",
+      "Y.mp4": "2673fb8a07f7cd6f5b3ceadf321815c5dc9805c7f9bd916bb4fe0b54e81d1587"
+    }
+  }
+}
