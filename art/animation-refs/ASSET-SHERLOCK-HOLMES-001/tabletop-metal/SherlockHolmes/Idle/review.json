@@ -1,0 +1,101 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SherlockHolmes-Idle",
+  "packetId": "355e39f811472349ebebf6f40f059c0960181fe6d07ec0f76f8c77f7488fd4e2",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact installed f15/f36 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "frames": {
+      "15": {
+        "file": "flow-idle-f15.png",
+        "sha256": "c847475588d17a2808643b7f809d4267b175b9481dfceb41452415d4523eea30",
+        "timeSeconds": 0.625,
+        "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f15.png",
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f15.png"
+      },
+      "36": {
+        "file": "flow-idle-f36.png",
+        "sha256": "2343ec44402d55faaaf4e45b80adcd04e979daabffb61216606a4e6944ca6c55",
+        "timeSeconds": 1.5,
+        "inputLocator": "D:/CodexScratch/unmatched/sherlock-idle-current-20261129/sherlock-idle-f36.png",
+        "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-idle-f36.png"
+      }
+    },
+    "frame": 15,
+    "proof": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/input/flow-native-idle.json",
+    "proofSHA256": "85053e411714ec1660d95f5a17b754bdf5bb39a8adc66fb760e9fffbd86b3871",
+    "use": "Compare amplitude against exact game f15 (peak) and f36 (counter-gesture). Preserve the canonical neutral as both video inputs."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sharedObservation": {
+    "X": "The body, cape, pipe and lens turn into profile with both boots moving relative to the rim. Still turned at f65–66. Approaches neutral near f88, then moves again.",
+    "Y": "The right hand raises the lens well above the intended chest height through most of the clip, including the neutral deadline, and shifts the cape along with the arm. Both soles and rim remain stable."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X onset f19–20, near/far toes shift about (+11,+2)/(−10,−2) px at f38, crest f52–57. Y lifts clearly by f15–17, above hat f38–61, returns close to f0 only f87–93. Raw AAC peaks −20.7/−28.9 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X already shifts a boot by f22 and its lens, pipe and cape no longer hold the original silhouette. Y soles and rim stable within 1 px, circular lens crosses face f27–36 and stays above eye level f34–58. Both have distinct AAC transients."
+    }
+  ],
+  "transfer": {
+    "status": "onset_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          18
+        ],
+        "seconds": [
+          0.75
+        ],
+        "motion": "An optional onset timing marker before the full-body yaw. Use the exact installed f15/f36 for motion shape and range."
+      }
+    ],
+    "rigNotes": "Keep the magnifier at chest height, the pipe attached and soles fixed. Neither has a transferable pose window."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/A/ref.mp4",
+      "sha256": "8f7c586af93ca45bbc5c2570df51f255792084d7acea20414db562e1fb5c9f3d"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SHERLOCK-HOLMES-001/tabletop-metal/SherlockHolmes/Idle/B/ref.mp4",
+      "sha256": "12a364834186696d741ad1fa13bac1b014e03ccab78798e51e779bc9faa50415"
+    }
+  ],
+  "packet": {
+    "packetId": "355e39f811472349ebebf6f40f059c0960181fe6d07ec0f76f8c77f7488fd4e2",
+    "clipId": "SherlockHolmes-Idle",
+    "variantMapSha256": "4a0f550571f5e54bfe0123319c8889b63e7de6792525093cfe2c80ce388459f3",
+    "payloadSha256": {
+      "brief.md": "a03eba95cf8428cc33e2f847509a657c2c8abc28f9951f09153b28fd14e3fa9d",
+      "figure.png": "e9932a91bbc718227bd8219fd139f20669baae67057dbfb218d7cb6396c76fb1",
+      "native-f15.png": "c847475588d17a2808643b7f809d4267b175b9481dfceb41452415d4523eea30",
+      "native-f36.png": "2343ec44402d55faaaf4e45b80adcd04e979daabffb61216606a4e6944ca6c55",
+      "profile.png": "9b7c0bfbd058486d9bc64a361d2cec4f8287d97391888c535b2b9a971a747c28",
+      "X-frames.jpg": "3caefbbd6e81ff61f6fdea743dea9511b9cd41fd66089f2d202fe3e7dc74ad0f",
+      "X.mp4": "513cda5f1328fb43e7050078baa07630dff7a819dadfb844ab30eb02cdf0adf1",
+      "Y-frames.jpg": "a6570bd1127880229c2071d45ac4d1a178e2826ccaa1a9986684216db6f5308b",
+      "Y.mp4": "9db8509cc318520ff6d77b967ce804c1a11ac7065b59e053f2114351d6663bb2"
+    }
+  }
+}
