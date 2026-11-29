@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJackalope-H2-LungeAttack",
+  "packetId": "cfb863b22a75e293e76b52e53a65d5dc4f6e0291283fab7962c90db4db98bef0",
+  "packet": {
+    "clipId": "TheJackalope-H2-LungeAttack",
+    "frameNumbers": [
+      0,
+      8,
+      16,
+      24,
+      36,
+      48,
+      60,
+      72,
+      82,
+      93
+    ],
+    "payloadSha256": {
+      "X.jpg": "e16ca12a31fc8bac839a7da6b19a74e9d927a00fd3f0ffc00496daebcd836750",
+      "Y.jpg": "3e5c8a3039b8fa9e5c1f740461fae8db968f8d0509ac89a2567cda7117923840"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "cfb863b22a75e293e76b52e53a65d5dc4f6e0291283fab7962c90db4db98bef0",
+      "packet": {
+        "clipId": "TheJackalope-H2-LungeAttack",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "e16ca12a31fc8bac839a7da6b19a74e9d927a00fd3f0ffc00496daebcd836750",
+          "Y.jpg": "3e5c8a3039b8fa9e5c1f740461fae8db968f8d0509ac89a2567cda7117923840"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "X",
+      "variantMapRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "evidence": [
+        "X begins a forward/down muzzle move in f24–36. It holds too long, and f60–72 add a raised open-jaw accent and a changed ear projection.",
+        "Y lifts the forepaw f24–36, plants at a visibly different point at f48, and reaches outward again at f60–72. Constant three supports are unproven."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "eba1c7895c2293b6288928c2e5be78568574098bf221f94c1fef1ae6ef38cc65",
+      "packet": {
+        "clipId": "TheJackalope-H2-LungeAttack",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "3e5c8a3039b8fa9e5c1f740461fae8db968f8d0509ac89a2567cda7117923840",
+          "Y.jpg": "e16ca12a31fc8bac839a7da6b19a74e9d927a00fd3f0ffc00496daebcd836750"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "Y",
+      "variantMapRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "evidence": [
+        "X extends the near paw twice, f24–36 and f60–72. At f48 the front paw silhouettes shift relative to the rim.",
+        "Y looks steadier at the paws through the first accent. Later the jaw opens, the chin rises and the far ear loses its separate contour. f82–93 look close to neutral."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "evidenceScope": "Two independent blind visual checks of ten native frames. Contact between sampling times must be checked on H2.",
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/LungeAttack/A/ref.mp4",
+    "sha256": "a9348339cd319b073892e404509d928c57636db9cfbc2ed31f9231a37d7fb44e",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          24,
+          36
+        ],
+        "scope": "Use only the forward/down muzzle and upper-chest onset. Compress to one accent at game f7. Lock the jaw shut, keep the ears and antlers rigid, pin all four paws, and author the exact return."
+      }
+    ]
+  },
+  "retakeBrief": "One short forward impulse and one direct return. Keep the jaw fully closed, keep every paw fixed in the muzzle version, and omit the bow hold and second accent.",
+  "audioObservation": "Unintended AAC tracks peak at -27.9 dBFS in A, -24.2 dBFS in B."
+}

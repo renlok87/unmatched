@@ -1,0 +1,116 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "TheJackalope-H2-Idle",
+  "packetId": "9e4964994c785da8c49dc80de8c252bfb3f8953b73310f0d26c3eb670db050b2",
+  "packet": {
+    "clipId": "TheJackalope-H2-Idle",
+    "frameNumbers": [
+      0,
+      8,
+      16,
+      24,
+      36,
+      48,
+      60,
+      72,
+      82,
+      93
+    ],
+    "payloadSha256": {
+      "X.jpg": "2908114e01ba2a7c213a0e550ee63579e7cdb6489e70f44b65fc07d4258829d8",
+      "Y.jpg": "f27985049cc6f4114795ba2566819d0432b0f3f882ce59f2cce853a21ceeec72"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "9e4964994c785da8c49dc80de8c252bfb3f8953b73310f0d26c3eb670db050b2",
+      "packet": {
+        "clipId": "TheJackalope-H2-Idle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "2908114e01ba2a7c213a0e550ee63579e7cdb6489e70f44b65fc07d4258829d8",
+          "Y.jpg": "f27985049cc6f4114795ba2566819d0432b0f3f882ce59f2cce853a21ceeec72"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "X",
+      "variantMapRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      },
+      "evidence": [
+        "X keeps the contacts and the gold rim steady at sampled frames. The head lifts too high by f36 and the far ear merges with the antler in projection around f48–60.",
+        "Y yaws the whole torso f24–60 and shifts paw positions in projection. At f93 it is turned farther right than at f0 or f82."
+      ]
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "f3db699ec2c042c303364a3a9dd814854044e7d7fc45bb77d6af1926c2cdd4d5",
+      "packet": {
+        "clipId": "TheJackalope-H2-Idle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "f27985049cc6f4114795ba2566819d0432b0f3f882ce59f2cce853a21ceeec72",
+          "Y.jpg": "2908114e01ba2a7c213a0e550ee63579e7cdb6489e70f44b65fc07d4258829d8"
+        }
+      },
+      "choice": "retake",
+      "boundedChoice": "Y",
+      "variantMapRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      },
+      "evidence": [
+        "X swings conspicuously toward image-left f36–60, changes the torso and haunch silhouette and shifts the outer paw silhouettes. It comes close to neutral later.",
+        "Y has a usable head and upper-chest lift at f16–24. The muzzle rises too far and an ear reads nearly horizontal from f36–60. The gold rim and paw contacts look steady; f82–93 look close to f0."
+      ]
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "evidenceScope": "Ten native frames per original, independently blind-labelled for each review. Projected stability does not verify contacts between samples.",
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/Idle/A/ref.mp4",
+    "sha256": "0edbdece422169c67501c50b5d52d9eb736d1acf63636b6f25b308c188ff4806",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          24
+        ],
+        "scope": "Use only the small onset of muzzle/chest lift. Keep all paws pinned, keep the ear and antler silhouette readable, then author the exact return."
+      }
+    ]
+  },
+  "retakeBrief": "Show one low-amplitude chest breath and small head lift. Keep ears and antlers separated in projection, keep all four paws and the gold rim fixed, hold the original neutral at the end.",
+  "audioObservation": "Flow included AAC despite the silent brief. Peaks −41.5 dBFS in A and −69.5 dBFS in B."
+}
