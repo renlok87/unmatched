@@ -1,0 +1,92 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Alice-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral for the static figure, with no native recoil clip, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "unavailable",
+    "nativeFrame": null,
+    "stockNeutral": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+      "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21"
+    },
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+    "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+    "proof": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+      "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+    }
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "52482717f09b856054a417721e77dfe0043a215cedb4863ee74cceca7dedf143",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "The chest and head begin to move before the opening pause expires. A second, larger action opens both arms and disturbs the raised sword grip. The final neutral drifts again.",
+    "Y": "The early head twitch has visible radial debris and distortion. Later whole-body yaw moves the boot patches before the neutral deadline. No final neutral hold."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X begins f11–12, then a second chest/arm lift at f29–34. Near neutral f59–75 and renewed drift thereafter. X f11–14 can suggest chin direction only. Y particles f22–24, then yaw f30–60 and near boot +11 px by f47. X/Y AAC −17.7/−20.8 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X lifts the empty hand and sword grip through f29–47 and near boot ends −8 px. Y f20–27 distorts face and hair, with particles f22–24, then starts a second whole turn from f32. At f42 near boot moves +8 px. Separate audible events near 2.49 s in X and 1.01 s in Y."
+    }
+  ],
+  "transfer": {
+    "status": "concept_direction_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": [
+          11,
+          14
+        ],
+        "seconds": [
+          0.458,
+          0.583
+        ],
+        "motion": "Potential authored direction only: slight chin movement toward the collar. Keep stock arms and rig controls; do not transfer timing, key poses or the generated trajectory.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "The current one-bone Idle cannot articulate this concept. The second review corroborated the idea of a short chin recoil, but found no clean key pose or track."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/HitReact/A/ref.mp4",
+      "sha256": "0ec6c55b196e0b3ef70ed344c549284eb3c40ac67c817d0334698ec24a1364f2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/HitReact/B/ref.mp4",
+      "sha256": "ebda12d18566aa2e55d424f156c9fa2f3bb911e814dd5c539a13b7dc26215413"
+    }
+  ],
+  "packet": {
+    "packetId": "52482717f09b856054a417721e77dfe0043a215cedb4863ee74cceca7dedf143",
+    "clipId": "Alice-HitReact",
+    "variantMapSha256": "bd1693dff05110e49c0928e685edcce98a8c971d4d1163be00a9ad086ec33e72",
+    "payloadSha256": {
+      "brief.md": "2615fdb0064aa92c752c20ecef692cf739ce73c8b39fb8b29cf7b55e2245ec42",
+      "figure.png": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+      "profile.png": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+      "X-frames.jpg": "56145f064694110b4bd4fe254c0288f999f52b8f9c3969bc1c9232700627551a",
+      "X.mp4": "868b323168e6f961daca03ebd71a1051dec00aa2816541239cdac58751c6a4b0",
+      "Y-frames.jpg": "8201c48d745cb438f72df2cc99fbd6bf9a1ff9b602bd81e9d12d210e09db55a4",
+      "Y.mp4": "50d1fe8636d9dfe7c394f5b3b2944c36fb4f3c2161d7afbdeb3b752c09380cd7"
+    }
+  }
+}
