@@ -1,0 +1,133 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Beowulf-HitReact",
+  "packetId": "26b3574668e716e036bfaf3bacf33f3234ca97d7225b3e534ade39866c22fb91",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames with the exact installed f3 still and shield f2 timing. X/Y aliases revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-hitreact-peak.png",
+    "sha256": "3976ca382fa81a0e85622aee6410355913b9b960f3cad402906a98d6c31c8eab",
+    "proof": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/input/flow-hitreact-peak.json",
+    "proofSHA256": "9aacd30a32c43d8c718ab082623fdd7f03fcd9376c8db6a81eed1ba273667435",
+    "frame": 3,
+    "fps": 24,
+    "use": "Supplemental exact installed game head peak f3 for review. Flow uses neutral for both Start and End."
+  },
+  "sharedObservation": "Оба варианта поднимают меч выше головы вместо короткой отдачи корпуса. В X долго сохраняется высокий блок, в Y корпус наклоняется вперёд и меняются опоры. Оба пропускают возврат к 2,30 с. Камера и подставка визуально стабильны. Ретайминг сохраняет неверную траекторию и повторное движение.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "26b3574668e716e036bfaf3bacf33f3234ca97d7225b3e534ade39866c22fb91",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начало f12–14, меч пересекает голову к f27, высокий блок f31–52 сохраняется на f55. Близкая нейтраль f73–88, затем движение f90–93.",
+        "Y": "Начало f16–18, наклон вперёд при поднятом мече и низком щите на f27. Верхний жест f37–51, более широкая стойка f55–66, почти нейтраль f88. На основном движении меняется контур ботинка."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          19,
+          22
+        ],
+        "seconds": [
+          0.792,
+          0.917
+        ],
+        "motion": "Направление небольшого подъёма левого щита до большого выноса; ход меча и головы проверять по ригу."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "26b3574668e716e036bfaf3bacf33f3234ca97d7225b3e534ade39866c22fb91",
+      "verdict": "retake",
+      "preferred": "X",
+      "findings": {
+        "X": "Начало f12–13. На f27 кончик выше и по другую сторону от игрового f3. На f30–54 высокий щит и сильное укорочение меча в проекции. Повторный подъём меча f55–60. Близко к нейтрали f73–88, затем меняются ботинки.",
+        "Y": "Начало f16–18, меч меняет направление над шлемом на f38–51. На f55 подошвы смещаются на 6 и 5 px по горизонтали относительно диска. Близкая нейтраль f88, затем снова меняется стойка."
+      },
+      "cue": {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          12,
+          16
+        ],
+        "seconds": [
+          0.5,
+          0.667
+        ],
+        "motion": "Направление малого подъёма левого щита при визуально неизменных опорах и диске."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          19,
+          22
+        ],
+        "seconds": [
+          0.792,
+          0.917
+        ],
+        "motion": "Направление небольшого подъёма левого щита до большого выноса; ход меча и головы проверять по ригу."
+      },
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          12,
+          16
+        ],
+        "seconds": [
+          0.5,
+          0.667
+        ],
+        "motion": "Направление малого подъёма левого щита при визуально неизменных опорах и диске."
+      }
+    ],
+    "rigNotes": "Общее наблюдение — направление малого подъёма левого щита, но рецензенты выбрали разные участки. Опережение щитом на f2, отдачу головы f3 и положение меча брать из игры."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/HitReact/B/ref.mp4",
+      "sha256": "9f7c6af8c0d59f2f3809d44cfc4f065256b94c4b6b23cd14d39dd0c75555df41"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-BEOWULF-001/tabletop-metal/Beowulf/HitReact/A/ref.mp4",
+      "sha256": "e8b430cba43035a3100000ada3b3d1a6b6ac394fafde09af50c6ff08936afe5f"
+    }
+  },
+  "packet": {
+    "packetId": "26b3574668e716e036bfaf3bacf33f3234ca97d7225b3e534ade39866c22fb91",
+    "clipId": "Beowulf-HitReact",
+    "variantMapSha256": "0eee18111705252fcdeb3bef61341493a003606add82618ed72eb4c39fd67bac",
+    "payloadSha256": {
+      "X.mp4": "c21951557ee30ca170bc7c1084209a4735650f4e5ae740464dd4444dd1d7b38e",
+      "Y.mp4": "5329d8c9105a1f4ce0e15576794aa3db04a9beec8940b47149e1f2a04e68be40",
+      "figure.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9",
+      "profile.png": "b4ff2bfdda84a2435764a1aaa13d342882bc569aded083a414219009a8e8b5b6",
+      "X-frames.jpg": "ff481ce552c453290939a5ef3eb5fd3df5b8009fd9345ef10eb0d13a5f1e85b4",
+      "Y-frames.jpg": "ea44a26d8c124df4f73c08a1c8a46de6f90b1261f184c37c3af955b5296b51f7",
+      "brief.md": "b9a38b1ec236741c1593a54c720fed7bba1bc4e9950344d014bb4616ee450a01",
+      "end.png": "8486287360fb47013b580510733be15fd3e52942de14c64024b8937fcbf377c9"
+    }
+  }
+}
