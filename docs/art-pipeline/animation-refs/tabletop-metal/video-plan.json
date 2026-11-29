@@ -2054,7 +2054,7 @@
         {
           "id": "Alice-DeathSettle",
           "type": "DeathSettle",
-          "status": "planned",
+          "status": "retake",
           "gameTiming": {
             "fps": 24,
             "intervals": 21,
@@ -2123,8 +2123,8 @@
         "landscapeSha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": "Проверить контакт торца топора с верхом подставки."
       },
       "clips": [
@@ -2134,7 +2134,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -2143,14 +2143,14 @@
             {
               "id": "Huntsman-Idle-A",
               "letter": "A",
-              "direction": "Переносит плечевой вес на топор и возвращается",
+              "direction": "Короткий перевод взгляда при неподвижных руках и топоре",
               "video": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/ref.mp4",
               "meta": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/run.json"
             },
             {
               "id": "Huntsman-Idle-B",
               "letter": "B",
-              "direction": "Осматривает цель, удерживая торец на подставке",
+              "direction": "Едва заметное расслабление свободной левой кисти",
               "video": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/ref.mp4",
               "meta": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/run.json"
             }

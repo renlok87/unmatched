@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:19:25+00:00",
+  "updatedAt": "2026-11-29T10:21:46+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -13208,9 +13208,388 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/HitReact/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Alice-DeathSettle",
+      "projectTitle": "Unmatched — Alice DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/8a8ed656-b37d-4133-8526-f967b3b10346",
+      "status": "verified",
+      "scope": "concept-only",
+      "input": {
+        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+        "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+        "endPath": null,
+        "endSHA256": null,
+        "profileCheck": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/side.png",
+        "profileCheckSHA256": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": null,
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.json",
+          "sha256": "86f74c4cbe8dacc1e35818c5db0356abf453ae501943e3f66d009bf47b397f89"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "viewDirection": [
+          0.8577452898025513,
+          -0.4631824791431427,
+          0.223013773560524
+        ],
+        "attachmentMode": "start-only",
+        "endFrameInstruction": "Leave End empty. The terminal bow is a proposed video pose.",
+        "profileCheckUsage": "Reference for review only.",
+        "flowAssetProject": "https://flow.google.com/project/ed1a4df0-74da-4f04-95a6-c9200652c2be"
+      },
+      "runtimeBaseline": {
+        "checkedAtCommit": "46f1663360e87a40db2fb945635e050fb2fb4655",
+        "fighterKey": "Alice",
+        "assetId": "ASSET-ALICE-001",
+        "fighterRegistry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "videoPlan": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+          "sha256": "009afdc5f54afe3e8c9930a06e90425d7ec3c2c2fc018bed7efc39f873827dc5"
+        },
+        "sourceGate": {
+          "state": "source_identified",
+          "note": "Original tabletop design from Carroll sources; the earlier commercial-edition styling is not used.",
+          "tripoJobId": "ea4da65a-758f-4c37-be04-48a76572aa17",
+          "registry": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+            "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+          },
+          "upstreamSource": {
+            "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/source/alice-h2-tripo-ea4da65a-parts11.glb",
+            "sha256": "117688c8dfd5273d4386238dcfeca06e0142ea4a744dace5d87d4e0c3ca6672f",
+            "bytes": 47845652
+          },
+          "upstreamRawGLBOpened": false,
+          "tripoReceipt": {
+            "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/reports/tripo-run.json",
+            "sha256": "636e0836a3813c127e3c1ab86fa743b80c137ca8aecea60b9f3a58b90f8adcb7"
+          }
+        },
+        "sourceGeometry": {
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Alice/SK_Alice_TabletopMetal.fbx",
+            "sha256": "85401fdd64448ba507bea05baaae6527b3d8c90bd7e892a8b7b7d48d0866d3aa"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Alice/SM_Alice_TabletopMetal_Base.fbx",
+            "sha256": "3f5f290f230efc30741410a9aa94b4c2af8184ac64f97e4661cc8babb4d08d4c"
+          }
+        },
+        "runtimeAssets": {
+          "body": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal.uasset",
+            "sha256": "6d4aeeae02e796d284424eee09803ac0272bbbe7119ad193f4146889aaadff32"
+          },
+          "base": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base.uasset",
+            "sha256": "09625c2eb76908ebb89de44accc24e2a31c23ea2b22715fc27b9926898c3dc3d"
+          },
+          "skeleton": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.uasset",
+            "sha256": "f22b8a1b90b3cc18d8867efd6814471dd432e85b732f7f53136b0966cad4502b"
+          },
+          "idle": {
+            "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/H2Anim/AM_Alice_Idle.uasset",
+            "sha256": "22fa72853667e5731af463b594ed9e9e0bdc8d045e9130b155edbf7db3904997"
+          }
+        },
+        "observedAnimationPackages": [
+          "AM_Alice_Idle.uasset"
+        ],
+        "boneNames": [
+          "root"
+        ],
+        "idleOnly": true,
+        "deathSettleInstalled": false,
+        "deathSettleBoardFramesFound": false,
+        "existingBoardEvidence": {
+          "Marmoreal": {
+            "image": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-Alice.png",
+              "sha256": "1245009b8ad0612823a83046f6e9c580bf9922c00857fa7b3f25e2506df7d5a5"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/trace.txt",
+              "sha256": "6c3236e24629e1e2f89f9907c1fafb86d3259195407d90761273a22072071c94"
+            },
+            "loadedTrace": "2026.11.27-11.53.13 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0",
+            "scope": "Archived scale-80 ArtView K2 stock capture. No indexed Idle peak or BIG/SMALL toggle sampled."
+          },
+          "Sarpedon": {
+            "image": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/sarpedon/K2-Alice.png",
+              "sha256": "dd3829a60a19a6ef55cd1e1e2983fe43289227af663fd2f23c447d88c2ec38b6"
+            },
+            "trace": {
+              "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/sarpedon/trace.txt",
+              "sha256": "7fd0ae15f4b09b54eca22ac44146f5c41ff2bb7ff9375c3902816fca86c10914"
+            },
+            "loadedTrace": "2026.11.27-11.53.49 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0",
+            "scope": "Archived scale-80 ArtView K2 stock capture. No indexed Idle peak or BIG/SMALL toggle sampled."
+          }
+        },
+        "staticEnvelope": {
+          "bodyBoardUU": 24.438027134042958,
+          "pedestalBoardUU": 33.279622388012434,
+          "limitUU": 33.6,
+          "trackedUEBodyBoardUU": 24.43802700743546,
+          "trackedUEPedestalBoardUU": 33.27962295530142,
+          "scale": 1.5999817848205566
+        },
+        "relatedRigidIdleProof": {
+          "path": "../alice-idle-current-20261129/rigid-idle-proof.json",
+          "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+        },
+        "gameTimingPlan": {
+          "fps": 24,
+          "intervals": 21,
+          "loop": false,
+          "lastPose": "terminal",
+          "contactFrame": null
+        },
+        "timingScope": "Twenty-one intervals at 24 fps are planned for future authoring, with a terminal pose. The current root-only Idle only supplies the opening still."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "terminalHoldFrom": 2.1,
+        "holdTerminalUntil": 4.0,
+        "maxMotionWindow": 1.0,
+        "minimumTerminalHoldSeconds": 1.9
+      },
+      "terminalControl": {
+        "status": "unavailable",
+        "nativeFrame": null,
+        "verifiedImage": null,
+        "scope": "Start-frame-only concept. The bowed end to be generated has no native comparison frame.",
+        "proof": {
+          "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+          "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+        }
+      },
+      "priorPreparedReceipts": [
+        {
+          "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/run.json",
+          "sha256": "122ca77b5d304f7c13cfe549f1896b252dd8b2ed418d5bccdafe5fea1ec2b71f"
+        },
+        {
+          "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/run.json",
+          "sha256": "ba300754bf49cf6fa2f5d44c327cfbe7e1a5d2deecb320273dd9a7f9cd508e2c"
+        }
+      ],
+      "reviewPath": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/review.json",
+      "reviewGates": [
+        "Same model, scale, perspective, light, dress silhouette and pedestal rim.",
+        "No sliding soles, hand motion or change to the lowered sword grip.",
+        "One smooth modest bow. Steady distinct terminal held from 2.10 s through the final frame."
+      ],
+      "variants": [
+        {
+          "id": "Alice-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "plannedDirection": "Опускается на согнутое колено, меч остаётся сбоку юбки",
+          "boundedDirection": "Низкий угол головы при неподвижной груди.",
+          "motion": "A slight head-led bow. Keep the chest and shoulders quiet.",
+          "prompt": "One silent locked studio shot of the exact silver Alice miniature in the supplied Start frame. Match the original face, layered skirt, camera, light, scale and complete silver pedestal rim. Keep both boots, hips and both hands at their original marks. Her original sword stays rigid, lowered outside the skirt. Hold exact Start to 1.10 s. Ease into one tiny bow, reach it by 2.10 s and hold that same bowed pose still until 4.00 s. Lower the chin a few degrees with one smooth head motion. Keep the chest and shoulders still. Finish with the chin gently lowered and her face still recognizable.",
+          "resultReceipt": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/ref.mp4",
+            "sha256": "61990e68e4dc8838eeabfb668a2387e25cb9b82dd7f1fc91bc0dab5430e45031"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:18:56.251Z",
+          "downloadedFileSuffix": "d4f611c0",
+          "mediaUrl": "https://flow.google.com/project/8a8ed656-b37d-4133-8526-f967b3b10346/edit/9afc0cca-0ff3-438c-a627-a0ddd4ed3aa7",
+          "downloadRequestedAt": "2026-11-29T10:19:48.479Z",
+          "downloadedAt": "2026-11-29T10:19:51.676881+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/ref.mp4",
+            "sha256": "61990e68e4dc8838eeabfb668a2387e25cb9b82dd7f1fc91bc0dab5430e45031",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "389069"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 37,
+                "seconds": 1.542
+              },
+              {
+                "frame": 50,
+                "seconds": 2.083
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Silver_miniature_performing_bow_d4f611c0.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -24.6,
+              "max_volume": -12.0
+            }
+          },
+          "verifiedAt": "2026-11-29T10:20:11.152Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "9e2c9608e3d863699888014f42015ae3a59db36502e7b7aa788fc7c86a4d84dd",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "Alice-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "plannedDirection": "Сгибает обе ноги, рука с мечом спокойно опускается",
+          "boundedDirection": "Малый наклон верхней части груди.",
+          "motion": "One small chest-led bow. The head follows with the original neck angle.",
+          "prompt": "One silent locked studio shot of the exact silver Alice miniature in the supplied Start frame. Match the original face, layered skirt, camera, light, scale and complete silver pedestal rim. Keep both boots, hips and both hands at their original marks. Her original sword stays rigid, lowered outside the skirt. Hold exact Start to 1.10 s. Ease into one tiny bow, reach it by 2.10 s and hold that same bowed pose still until 4.00 s. Let the upper chest incline forward a trace, with the head following at the original neck angle. Leave the lower body and layered skirt fixed. Finish with one modest forward bow.",
+          "resultReceipt": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/ref.mp4",
+            "sha256": "e56992f5e5c87fb0c863ce170ae7835f94e8bcb7b7388bfdd684df352d6ff682"
+          },
+          "submissionConfirmedAt": "2026-11-29T10:19:00.867Z",
+          "downloadedFileSuffix": "e64d9b1c",
+          "mediaUrl": "https://flow.google.com/project/8a8ed656-b37d-4133-8526-f967b3b10346/edit/ed40c3bb-b218-4bff-b3fa-a0547e71a400",
+          "downloadRequestedAt": "2026-11-29T10:19:59.698Z",
+          "downloadedAt": "2026-11-29T10:20:02.361469+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/ref.mp4",
+            "sha256": "e56992f5e5c87fb0c863ce170ae7835f94e8bcb7b7388bfdd684df352d6ff682",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "386065"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 37,
+                "seconds": 1.542
+              },
+              {
+                "frame": 50,
+                "seconds": 2.083
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_performing_bow_e64d9b1c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.7,
+              "max_volume": -49.8
+            }
+          },
+          "verifiedAt": "2026-11-29T10:20:11.152Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "9e2c9608e3d863699888014f42015ae3a59db36502e7b7aa788fc7c86a4d84dd",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/review.json"
+          }
+        }
+      ],
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "9e2c9608e3d863699888014f42015ae3a59db36502e7b7aa788fc7c86a4d84dd",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Alice-DeathSettle-A",
+  "nextGenerationVariant": "Huntsman-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -13226,212 +13605,441 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Alice-DeathSettle",
-    "projectTitle": "Unmatched — Alice DeathSettle A-B",
-    "projectUrl": "https://flow.google.com/project/8a8ed656-b37d-4133-8526-f967b3b10346",
+    "clip": "Huntsman-Idle",
+    "projectTitle": "Unmatched — Huntsman Idle A-B",
+    "projectUrl": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6",
     "status": "rendering",
-    "scope": "concept-only",
     "input": {
-      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
-      "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
-      "endPath": null,
-      "endSHA256": null,
-      "profileCheck": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/side.png",
-      "profileCheckSHA256": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+      "sha256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
+      "endPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.png",
+      "endSHA256": "71efd079893c9ea2808e302f0783c0f2cba1d52488d3ad6f6377e5c28b5534c6",
       "flowAssetName": "gemini-landscape.png",
-      "flowEndAssetName": null,
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/side.png",
+      "profileCheckSHA256": "aeb63849761d77a354bfa796831106681e5391bdbefbb52d64b43a0280ee1043",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.json",
-        "sha256": "86f74c4cbe8dacc1e35818c5db0356abf453ae501943e3f66d009bf47b397f89"
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/gemini-landscape.json",
+        "sha256": "5fb06323ee287d500a7444f3457ef8ccc87cb9d4ab5a8c8baf9592977fd8fcb9"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
         "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
       },
-      "viewDirection": [
-        0.8577452898025513,
-        -0.4631824791431427,
-        0.223013773560524
+      "resolution": [
+        1536,
+        864
       ],
-      "attachmentMode": "start-only",
-      "endFrameInstruction": "Leave End empty. The terminal bow is a proposed video pose.",
-      "profileCheckUsage": "Reference for review only.",
-      "flowAssetProject": "https://flow.google.com/project/ed1a4df0-74da-4f04-95a6-c9200652c2be"
+      "flowAssetProject": "https://flow.google.com/project/18261dad-0ad9-4e5d-a88d-d74f8e569db6"
     },
     "runtimeBaseline": {
-      "checkedAtCommit": "46f1663360e87a40db2fb945635e050fb2fb4655",
-      "fighterKey": "Alice",
-      "assetId": "ASSET-ALICE-001",
-      "fighterRegistry": {
+      "checkedAtCommit": "baf5568fecf3bb5f99f80d012b490a25642a4bcf",
+      "fighterKey": "Huntsman",
+      "assetId": "ASSET-HUNTSMAN-001",
+      "ownerHeroSlug": "little-red",
+      "role": "sidekick",
+      "sourceGate": "source_identified",
+      "registry": {
         "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
         "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
       },
-      "videoPlan": {
-        "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "009afdc5f54afe3e8c9930a06e90425d7ec3c2c2fc018bed7efc39f873827dc5"
+      "roster": {
+        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+        "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
       },
-      "sourceGate": {
-        "state": "source_identified",
-        "note": "Original tabletop design from Carroll sources; the earlier commercial-edition styling is not used.",
-        "tripoJobId": "ea4da65a-758f-4c37-be04-48a76572aa17",
-        "registry": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
-          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
-        },
-        "upstreamSource": {
-          "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/source/alice-h2-tripo-ea4da65a-parts11.glb",
-          "sha256": "117688c8dfd5273d4386238dcfeca06e0142ea4a744dace5d87d4e0c3ca6672f",
-          "bytes": 47845652
-        },
-        "upstreamRawGLBOpened": false,
-        "tripoReceipt": {
-          "path": "art/pipeline-candidates/ASSET-ALICE-001/20261127-h2-tripo/reports/tripo-run.json",
-          "sha256": "636e0836a3813c127e3c1ab86fa743b80c137ca8aecea60b9f3a58b90f8adcb7"
-        }
+      "runtimeRigBones": {
+        "root": null,
+        "chest": "root",
+        "head": "chest",
+        "forearm_r": "chest",
+        "forearm_l": "chest"
       },
-      "sourceGeometry": {
-        "body": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Alice/SK_Alice_TabletopMetal.fbx",
-          "sha256": "85401fdd64448ba507bea05baaae6527b3d8c90bd7e892a8b7b7d48d0866d3aa"
-        },
-        "base": {
-          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Alice/SM_Alice_TabletopMetal_Base.fbx",
-          "sha256": "3f5f290f230efc30741410a9aa94b4c2af8184ac64f97e4661cc8babb4d08d4c"
-        }
-      },
-      "runtimeAssets": {
-        "body": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal.uasset",
-          "sha256": "6d4aeeae02e796d284424eee09803ac0272bbbe7119ad193f4146889aaadff32"
-        },
-        "base": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base.uasset",
-          "sha256": "09625c2eb76908ebb89de44accc24e2a31c23ea2b22715fc27b9926898c3dc3d"
-        },
-        "skeleton": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.uasset",
-          "sha256": "f22b8a1b90b3cc18d8867efd6814471dd432e85b732f7f53136b0966cad4502b"
-        },
-        "idle": {
-          "path": "unreal/Unmatched/Content/PipelineCandidates/Alice/H2Anim/AM_Alice_Idle.uasset",
-          "sha256": "22fa72853667e5731af463b594ed9e9e0bdc8d045e9130b155edbf7db3904997"
-        }
-      },
-      "observedAnimationPackages": [
-        "AM_Alice_Idle.uasset"
-      ],
-      "boneNames": [
-        "root"
-      ],
-      "idleOnly": true,
-      "deathSettleInstalled": false,
-      "deathSettleBoardFramesFound": false,
-      "existingBoardEvidence": {
-        "Marmoreal": {
-          "image": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/K2-Alice.png",
-            "sha256": "1245009b8ad0612823a83046f6e9c580bf9922c00857fa7b3f25e2506df7d5a5"
-          },
-          "trace": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/marmoreal/trace.txt",
-            "sha256": "6c3236e24629e1e2f89f9907c1fafb86d3259195407d90761273a22072071c94"
-          },
-          "loadedTrace": "2026.11.27-11.53.13 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0",
-          "scope": "Archived scale-80 ArtView K2 stock capture. No indexed Idle peak or BIG/SMALL toggle sampled."
-        },
-        "Sarpedon": {
-          "image": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/sarpedon/K2-Alice.png",
-            "sha256": "dd3829a60a19a6ef55cd1e1e2983fe43289227af663fd2f23c447d88c2ec38b6"
-          },
-          "trace": {
-            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/batch-04/sarpedon/trace.txt",
-            "sha256": "7fd0ae15f4b09b54eca22ac44146f5c41ff2bb7ff9375c3902816fca86c10914"
-          },
-          "loadedTrace": "2026.11.27-11.53.49 ARTPREVIEW heroesV2 fighter=f-0-hero mesh=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal mi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_P1 yaw=270.0 scale=1.6000 name=Alice hero=1 look=P1 base=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SM_Alice_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Alice/TabletopMetal/Materials/MI_Alice_TabletopMetal_Base_P1 skeleton=/Game/PipelineCandidates/Alice/TabletopMetal/Meshes/SK_Alice_TabletopMetal_Skeleton.SK_Alice_TabletopMetal_Skeleton clips=1/4 boundsTop=88.01 figureTop=88.00 budget=88.0",
-          "scope": "Archived scale-80 ArtView K2 stock capture. No indexed Idle peak or BIG/SMALL toggle sampled."
-        }
-      },
-      "staticEnvelope": {
-        "bodyBoardUU": 24.438027134042958,
-        "pedestalBoardUU": 33.279622388012434,
-        "limitUU": 33.6,
-        "trackedUEBodyBoardUU": 24.43802700743546,
-        "trackedUEPedestalBoardUU": 33.27962295530142,
-        "scale": 1.5999817848205566
-      },
-      "relatedRigidIdleProof": {
-        "path": "../alice-idle-current-20261129/rigid-idle-proof.json",
-        "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
-      },
-      "gameTimingPlan": {
+      "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_Idle.AM_Huntsman_Idle",
+      "runtimeFPS": 24,
+      "runtimeIntervals": 56,
+      "runtimeKeys": 57,
+      "durationSeconds": 2.3333333333333335,
+      "runtimeLoop": true,
+      "legacyPlanTiming": {
         "fps": 24,
-        "intervals": 21,
-        "loop": false,
-        "lastPose": "terminal",
+        "intervals": 60,
+        "loop": true,
+        "lastPose": "rest",
         "contactFrame": null
       },
-      "timingScope": "Twenty-one intervals at 24 fps are planned for future authoring, with a terminal pose. The current root-only Idle only supplies the opening still."
+      "legacyPlanHandoff": {
+        "currentClips": "idle_only",
+        "rigAction": "skin_for_animation",
+        "notes": "Проверить контакт торца топора с верхом подставки."
+      },
+      "sourceGeometry": {
+        "root": "main",
+        "kind": "metal_export",
+        "sourceKey": "Huntsman",
+        "body": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+          "sha256": "3b57cdd0c99be061fe73771e60b2bdd11a43869d6cc9f77d566edbf1b54629da"
+        },
+        "base": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-04/exports/Huntsman/SM_Huntsman_TabletopMetal_Base.fbx",
+          "sha256": "87db8bbba5476304566bcd27f88319f96aad04b96c07eac70312d42b4b463f40"
+        }
+      },
+      "activeMeshSource": {
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+        "filename": "SK_Huntsman_TabletopMetal.fbx",
+        "sha256": "1c539f90c65150934fd60e57bfc4dfa936c27c843ed65fc98bba33444fbbdcd5"
+      },
+      "animationFBX": {
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_Idle.fbx",
+        "filename": "AM_Huntsman_Idle.fbx",
+        "sha256": "fb99b352acc87f5a1937230e6a2ca4aca60f95e14ac5b69a330bc486c1ee1446",
+        "path": "art/pipeline-candidates/ASSET-HUNTSMAN-001/20261129-combat-motion-source/AM_Huntsman_Idle.fbx"
+      },
+      "animationUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_Idle.uasset",
+        "sha256": "12bbebc5993dd12bff2bd003326e1a0c46c84db9b4cd93ac4c6c720052463ed6"
+      },
+      "meshUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal.uasset",
+        "sha256": "e6e6afed2a1afa5137adc1450fba38ef9fc1ce8e43c0256d604e0f967a9f4c17"
+      },
+      "skeletonUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.uasset",
+        "sha256": "fd46f922acf034f45c4d23047938ca9836b7c5ae00669440096a2c1915f1954d"
+      },
+      "pedestalUasset": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base.uasset",
+        "sha256": "ef9ebf94f0e66ee1e3e2a9d1deb5c0dbfff0f53dd02ede135a127b49327a030a"
+      },
+      "nativeReadback": {
+        "runtimeAsset": "/Game/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_Idle.AM_Huntsman_Idle",
+        "fps": 24,
+        "intervals": 56,
+        "keys": 57,
+        "seconds": 2.3333333333333335,
+        "quarterSamples": 225,
+        "fbxFrames": [
+          1,
+          57
+        ],
+        "boneHierarchy": {
+          "root": null,
+          "chest": "root",
+          "head": "chest",
+          "forearm_r": "chest",
+          "forearm_l": "chest"
+        },
+        "vertices": 22627,
+        "triangles": 45000,
+        "supportVertexCount": 363,
+        "bindVsStockMaxUU": 1.2283909687740135e-05,
+        "f0VsStockMaxUU": 1.2283909687740135e-05,
+        "maxAnimationBindMatrixDelta": 0.0,
+        "lastVsFirstUU": 0.0,
+        "maxMovementFrame": 15.0,
+        "maxMovementUU": 0.6734966826630422,
+        "maxSupportDriftUU": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRootMatrixDrift": 0.0,
+        "individualContacts": {
+          "counts": {
+            "left_foot": 8,
+            "right_foot": 13,
+            "axe": 9
+          },
+          "maxDriftUU": {
+            "left_foot": 0.0,
+            "right_foot": 0.0,
+            "axe": 0.0
+          }
+        },
+        "axeShaftCore": {
+          "count": 1051,
+          "maxDriftUU": 0.0,
+          "zBandUU": [
+            7,
+            28
+          ],
+          "scope": "Author's central planted shaft mask. Not a full blade or hand mask."
+        },
+        "emptyWristNeighborhood": {
+          "count": 99,
+          "restPositionUU": [
+            3.0,
+            10.0,
+            25.0
+          ],
+          "maxDriftUU": 0.4359935545188202,
+          "selectionRadiusUU": 2
+        },
+        "maxLocalRightForearmAngleDeg": 0.0,
+        "minDeckHeightUU": 4.992974721377005,
+        "pedestalDeckHeightUU": 4.999999888241291,
+        "maxEdgeStretchP99": 1.0434863036067055,
+        "boardScale": 1.5999777777777777,
+        "maxMeshBoardRadiusUU": 27.65313356955726,
+        "pedestalBoardRadiusUU": 25.958040682094936,
+        "maxBoardRadiusUU": 27.65313356955726,
+        "boardRadiusLimitUU": 33.6,
+        "selectedFrames": {
+          "0": {
+            "frame": 0.0,
+            "meshBoardRadiusUU": 27.482341378027243,
+            "minDeckZUU": 4.992974721377005,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "anchorDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            },
+            "axeShaftCoreDriftUU": 0.0,
+            "emptyWristSurfaceDriftUU": 0.0,
+            "localRightForearmAngleDeg": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          },
+          "15": {
+            "frame": 15.0,
+            "meshBoardRadiusUU": 27.65313356955726,
+            "minDeckZUU": 4.992974721377005,
+            "pointDisplacementUU": 0.6734966826630422,
+            "plantedDriftUU": 0.0,
+            "anchorDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            },
+            "axeShaftCoreDriftUU": 0.0,
+            "emptyWristSurfaceDriftUU": 0.4359935545188202,
+            "localRightForearmAngleDeg": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0434863036067055
+          },
+          "16": {
+            "frame": 16.0,
+            "meshBoardRadiusUU": 27.651269299986833,
+            "minDeckZUU": 4.992974721377005,
+            "pointDisplacementUU": 0.6659203184951635,
+            "plantedDriftUU": 0.0,
+            "anchorDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            },
+            "axeShaftCoreDriftUU": 0.0,
+            "emptyWristSurfaceDriftUU": 0.43112722218640087,
+            "localRightForearmAngleDeg": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.043002880934236
+          },
+          "36": {
+            "frame": 36.0,
+            "meshBoardRadiusUU": 27.36364312961433,
+            "minDeckZUU": 4.992974721377005,
+            "pointDisplacementUU": 0.4668130067793594,
+            "plantedDriftUU": 0.0,
+            "anchorDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            },
+            "axeShaftCoreDriftUU": 0.0,
+            "emptyWristSurfaceDriftUU": 0.30616889766053873,
+            "localRightForearmAngleDeg": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.030395861506302
+          },
+          "56": {
+            "frame": 56.0,
+            "meshBoardRadiusUU": 27.482341378027243,
+            "minDeckZUU": 4.992974721377005,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "anchorDriftUU": {
+              "left_foot": 0.0,
+              "right_foot": 0.0,
+              "axe": 0.0
+            },
+            "axeShaftCoreDriftUU": 0.0,
+            "emptyWristSurfaceDriftUU": 0.0,
+            "localRightForearmAngleDeg": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          }
+        }
+      },
+      "authoredDirections": {
+        "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
+        "primaryKey": 15,
+        "recipeAnglesDeg": [
+          1,
+          -1,
+          0,
+          1,
+          5,
+          0,
+          -3
+        ],
+        "counterKey": 36,
+        "counterAnglesDeg": [
+          -0.7,
+          0.7,
+          -0.0,
+          -0.7,
+          -3.5,
+          -0.0,
+          2.1
+        ],
+        "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
+      },
+      "importReadback": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+      },
+      "originalImportLocator": {
+        "log": {
+          "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+          "filename": "roster-import.log",
+          "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+        },
+        "entries": [
+          "[2026.11.29-08.59.22:204][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/SK_Huntsman_TabletopMetal.fbx",
+          "[2026.11.29-08.59.22:740][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/Huntsman/AM_Huntsman_Idle.fbx"
+        ]
+      },
+      "cookedReceipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+        "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+      },
+      "cookedIdle": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/Huntsman/H2Anim/AM_Huntsman_Idle.uasset",
+        "bytes": 1413,
+        "hash": "0x22bcc333629707d7e88b91378abf970c5ead58eb"
+      },
+      "bothBoardsReceipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+        "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+      },
+      "boards": {
+        "Marmoreal": {
+          "receipt": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+          },
+          "trace": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+            "filename": "bench.trace.log",
+            "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+          },
+          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+          "clipPoseTrace": "2026.11.29-09.04.08 ARTPREVIEW clippose fighter=qa-Huntsman clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
+          "runtimeK1": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "ddb8a509a580cd8c57f3e36f2d2b921d3f69b30013e9e79982f11f341b8e4b69"
+          }
+        },
+        "Sarpedon": {
+          "receipt": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+          },
+          "trace": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+            "filename": "bench.trace.log",
+            "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+          },
+          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-Huntsman mesh=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SK_Huntsman_TabletopMetal mi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Huntsman hero=0 look=P2 base=/Game/PipelineCandidates/Huntsman/TabletopMetal/Meshes/SM_Huntsman_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Huntsman/TabletopMetal/Materials/MI_Huntsman_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Huntsman/Rig/SK_Huntsman_Skeleton.SK_Huntsman_Skeleton clips=4/4 boundsTop=72.01 figureTop=72.00 budget=72.0",
+          "clipPoseTrace": "2026.11.29-09.04.38 ARTPREVIEW clippose fighter=qa-Huntsman clip=Idle frame=16 t=0.667 len=2.333 rootDeltaUU=0.00",
+          "poseFrame": 16,
+          "runtimeK1": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-Idle-f16-1920x1080.png",
+            "filename": "bench-K1-Idle-f16-1920x1080.png",
+            "sha256": "a31a48b057ccca9ddd912a432c0dbff015aa607ffb97268c3eb17888985794b0"
+          }
+        }
+      },
+      "deckScope": {
+        "neutralMinZUU": 4.992974721377005,
+        "poseMinMinusDeckUU": -0.007025166864286447,
+        "note": "The tiny stock deck overlap remains constant throughout the clip."
+      },
+      "accessoryScope": "Measured the axe butt, the author-defined shaft core and a 2 UU surface neighborhood around the empty left wrist. The combined mesh lacks a separate rigid-body certificate for the full axe blade."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 1.1,
-      "terminalHoldFrom": 2.1,
-      "holdTerminalUntil": 4.0,
-      "maxMotionWindow": 1.0,
-      "minimumTerminalHoldSeconds": 1.9
+      "holdStartUntil": 1.25,
+      "oneAccentAround": 1.48,
+      "exactEndFrom": 1.75,
+      "holdEndUntil": 4.0,
+      "maxMotionWindow": 0.5,
+      "minimumStillFraction": 0.875
     },
-    "terminalControl": {
-      "status": "unavailable",
-      "nativeFrame": null,
-      "verifiedImage": null,
-      "scope": "Start-frame-only concept. The bowed end to be generated has no native comparison frame.",
-      "proof": {
-        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
-        "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
-      }
-    },
-    "priorPreparedReceipts": [
-      {
-        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/run.json",
-        "sha256": "122ca77b5d304f7c13cfe549f1896b252dd8b2ed418d5bccdafe5fea1ec2b71f"
+    "peakControl": {
+      "status": "control_prepared",
+      "frame": 15,
+      "timeSeconds": 0.625,
+      "frames": {
+        "15": {
+          "inputLocator": "D:/CodexScratch/unmatched/huntsman-idle-current-20261129/huntsman-idle-f15.png",
+          "filename": "huntsman-idle-f15.png",
+          "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+          "file": "flow-idle-f15.png",
+          "timeSeconds": 0.625,
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png"
+        }
       },
-      {
-        "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/run.json",
-        "sha256": "ba300754bf49cf6fa2f5d44c327cfbe7e1a5d2deecb320273dd9a7f9cd508e2c"
-      }
-    ],
-    "reviewPath": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/review.json",
-    "reviewGates": [
-      "Same model, scale, perspective, light, dress silhouette and pedestal rim.",
-      "No sliding soles, hand motion or change to the lowered sword grip.",
-      "One smooth modest bow. Steady distinct terminal held from 2.10 s through the final frame."
-    ],
+      "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-idle.json",
+      "proofSHA256": "bc6a7e5610cbfb6d5334ce4d7da9f156ecb4ddfd16bb41049b442280f0dadd93",
+      "use": "Use the f15 PNG only to compare the exact installed clip amplitude. Both Flow frame slots receive the original neutral.",
+      "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png",
+      "file": "flow-idle-f15.png",
+      "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+      "fps": 24
+    },
+    "reviewPath": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/review.json",
     "variants": [
       {
-        "id": "Alice-DeathSettle-A",
+        "id": "Huntsman-Idle-A",
         "variant": "A",
         "status": "submitted",
-        "plannedDirection": "Опускается на согнутое колено, меч остаётся сбоку юбки",
-        "boundedDirection": "Низкий угол головы при неподвижной груди.",
-        "motion": "A slight head-led bow. Keep the chest and shoulders quiet.",
-        "prompt": "One silent locked studio shot of the exact silver Alice miniature in the supplied Start frame. Match the original face, layered skirt, camera, light, scale and complete silver pedestal rim. Keep both boots, hips and both hands at their original marks. Her original sword stays rigid, lowered outside the skirt. Hold exact Start to 1.10 s. Ease into one tiny bow, reach it by 2.10 s and hold that same bowed pose still until 4.00 s. Lower the chin a few degrees with one smooth head motion. Keep the chest and shoulders still. Finish with the chin gently lowered and her face still recognizable.",
-        "resultReceipt": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/run.json",
-        "export": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T10:18:56.251Z"
+        "plannedDirection": "Переносит плечевой вес на топор и возвращается",
+        "boundedDirection": "Короткий перевод взгляда.",
+        "motion": "One shallow head turn and immediate return.",
+        "prompt": "Four seconds of the exact original silver Huntsman miniature. Use the supplied identical Start and End frames. Keep the same locked camera, framing, backdrop, scale, boots and entire pedestal rim. Both boot soles and the axe butt stay fixed on their original spots. His right hand keeps the exact grip; the single axe shaft and axe head stay still beside his right shoulder. Preserve the fur cap and coat. Hold exact Start to 1.25 s. Make just the tiny motion described next and return exactly by 1.75 s. Hold that pose to 4.00 s. Around 1.48 s, turn his head a few degrees and return. Keep both hands and the upper body still. Keep the shot silent.",
+        "previousPreparedReceipt": {
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/run.json",
+          "sha256": "3a590d9683dc534ee5cb207c8a7380cc7354f00bdd7dec96f7a7c10d928723b7"
+        },
+        "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/run.json",
+        "export": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/A/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T10:21:27.813Z"
       },
       {
-        "id": "Alice-DeathSettle-B",
+        "id": "Huntsman-Idle-B",
         "variant": "B",
         "status": "submitted",
-        "plannedDirection": "Сгибает обе ноги, рука с мечом спокойно опускается",
-        "boundedDirection": "Малый наклон верхней части груди.",
-        "motion": "One small chest-led bow. The head follows with the original neck angle.",
-        "prompt": "One silent locked studio shot of the exact silver Alice miniature in the supplied Start frame. Match the original face, layered skirt, camera, light, scale and complete silver pedestal rim. Keep both boots, hips and both hands at their original marks. Her original sword stays rigid, lowered outside the skirt. Hold exact Start to 1.10 s. Ease into one tiny bow, reach it by 2.10 s and hold that same bowed pose still until 4.00 s. Let the upper chest incline forward a trace, with the head following at the original neck angle. Leave the lower body and layered skirt fixed. Finish with one modest forward bow.",
-        "resultReceipt": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/run.json",
-        "export": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T10:19:00.867Z"
+        "plannedDirection": "Осматривает цель, удерживая торец на подставке",
+        "boundedDirection": "Короткое расслабление свободной кисти.",
+        "motion": "One small release at the empty left wrist and immediate return.",
+        "prompt": "Four seconds of the exact original silver Huntsman miniature. Use the supplied identical Start and End frames. Keep the same locked camera, framing, backdrop, scale, boots and entire pedestal rim. Both boot soles and the axe butt stay fixed on their original spots. His right hand keeps the exact grip; the single axe shaft and axe head stay still beside his right shoulder. Preserve the fur cap and coat. Hold exact Start to 1.25 s. Make just the tiny motion described next and return exactly by 1.75 s. Hold that pose to 4.00 s. Around 1.48 s, relax the original empty left wrist a trace and return. Keep his head and shoulders still. Keep the shot silent.",
+        "previousPreparedReceipt": {
+          "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/run.json",
+          "sha256": "cf5781d23fa68938d71e47c33c94b8c1c63fd7e796f804de52a0e270cc0e54b6"
+        },
+        "resultReceipt": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/run.json",
+        "export": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/Idle/B/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T10:21:31.450Z"
       }
-    ]
+    ],
+    "inputUploadConfirmedAt": "2026-11-29T10:21:06.783Z"
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -13935,6 +14543,35 @@
           "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
           "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
         }
+      }
+    },
+    "Huntsman-Idle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-prepared.json",
+        "sha256": "97fbca4375b6319230c0ec693fb9b04f623c50296ca353357df447eada918caf"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "timeSeconds": 0.625,
+        "frames": {
+          "15": {
+            "inputLocator": "D:/CodexScratch/unmatched/huntsman-idle-current-20261129/huntsman-idle-f15.png",
+            "filename": "huntsman-idle-f15.png",
+            "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+            "file": "flow-idle-f15.png",
+            "timeSeconds": 0.625,
+            "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png"
+          }
+        },
+        "proof": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-native-idle.json",
+        "proofSHA256": "bc6a7e5610cbfb6d5334ce4d7da9f156ecb4ddfd16bb41049b442280f0dadd93",
+        "use": "Use the f15 PNG only to compare the exact installed clip amplitude. Both Flow frame slots receive the original neutral.",
+        "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/input/flow-idle-f15.png",
+        "file": "flow-idle-f15.png",
+        "sha256": "8e4b2f2828770bcefd7a2f80bb72d30d70dc2b9ca19376fc67ed04ff57ffdcd4",
+        "fps": 24
       }
     }
   },

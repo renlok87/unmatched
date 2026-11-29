@@ -1,0 +1,88 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Alice-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock Start only, with no native terminal pose, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "unavailable",
+    "nativeFrame": null,
+    "verifiedImage": null,
+    "scope": "Start-frame-only concept. The bowed end to be generated has no native comparison frame.",
+    "proof": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+      "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+    }
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "9e2c9608e3d863699888014f42015ae3a59db36502e7b7aa788fc7c86a4d84dd",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "A real small bow appears by the target, but early whole-figure yaw displaces the boot and the terminal head/body pose continues moving. The original sword remains attached.",
+    "Y": "The bow likewise arrives but is followed by renewed rotation and a more upright head. Both finish turned from the shared Start. Y also generates sustained prominent audio."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "Both whole-figure yaw already near f3, boot ~−7 px at f9. X local bow f27–48, Y f28–51. Relative to own f50 in whole silhouette ROI: X 5.04/Y 5.68 at f55, X 19.34/Y 19.60 at f93. Both raise the head later, X around f70–82 and Y around f65–82. No independent VFX. X AAC −49.8 dBFS, Y mean −24.6 / max −12.0."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "Both near boot −4,−1 px by f5. Sword, skirt and hips turn together. Upper crop between f50 and f93 differs 16.60 X / 16.77 Y. Y sustained audio peaks near 1.71 and 2.93 s. X f32–39 shows downward head direction only after the boot slide began."
+    }
+  ],
+  "transfer": {
+    "status": "concept_direction_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": [
+          34,
+          39
+        ],
+        "seconds": [
+          1.417,
+          1.625
+        ],
+        "motion": "Only the idea of a slight chin descent toward the collar. Re-key it on a future articulated rig with fixed shoulders, hands, pelvis, sword and soles. Do not copy endpoint, angle, motion duration or foot trajectory.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Start-only removed the usual forced neutral near the end but did not lock the terminal bow. The installed figure has no native terminal clip."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/A/ref.mp4",
+      "sha256": "61990e68e4dc8838eeabfb668a2387e25cb9b82dd7f1fc91bc0dab5430e45031"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/DeathSettle/B/ref.mp4",
+      "sha256": "e56992f5e5c87fb0c863ce170ae7835f94e8bcb7b7388bfdd684df352d6ff682"
+    }
+  ],
+  "packet": {
+    "packetId": "9e2c9608e3d863699888014f42015ae3a59db36502e7b7aa788fc7c86a4d84dd",
+    "clipId": "Alice-DeathSettle",
+    "variantMapSha256": "8a06dd5ea72a9eafb4d41fbca6ecd98dad4234a3a934ce846b79be7655719f03",
+    "payloadSha256": {
+      "brief.md": "2f63821fc73d69c2920559034a4b667d0a5e24ecb067d26f4c00af7d5daa0dad",
+      "figure.png": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+      "profile.png": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+      "X-frames.jpg": "c2e11241894de064ef80e2d45e3981bd27d322d775e640df7578d40ab50de672",
+      "X.mp4": "14b5cfeaf27fd439a4c7f4b1a689a37f54203ff8a8672a3590fa2d49d85e8bc0",
+      "Y-frames.jpg": "07bdac66ce46807db9f0949b22e86a0696ef3931e3626931e603abecc43e2610",
+      "Y.mp4": "35e6167b315ca169c1bc40dc2a6bc7db3fc2d5501c47f268ae75a08f3686450c"
+    }
+  }
+}
