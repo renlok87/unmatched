@@ -1,0 +1,85 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Bigfoot-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral, side profile and rigid installed idle baseline, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X yaws from f3 and pushes the near sole about 12 px off by f42. Y pulses early, opens the jaw, returns late and resumes whole-body movement after f88. Y f11–13 has a small pre-jaw upper-chest direction cue."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X hip and far sole still move at f42. Y's chest is 4 px high at f42 and nears neutral around f56–58 before a final drift. In Y f42–50 both soles and rim stay pinned, hip within 1 px, with a shallow return of chest and shoulders. Light AAC signal in both."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Yaw and foot slide start during the hold and continue beyond the planned reset.",
+    "Y": "Small pulse initially retains support. It opens the mouth, misses the reset, and shifts the whole figure again before the end."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "startFrame": 11,
+        "endFrame": 13,
+        "startSeconds": 0.458,
+        "endSeconds": 0.542,
+        "allowed": "Small direction of chest and shoulder lift only; keep jaw and hands fixed.",
+        "variant": "B"
+      },
+      {
+        "alias": "Y",
+        "startFrame": 42,
+        "endFrame": 50,
+        "startSeconds": 1.75,
+        "endSeconds": 2.083,
+        "allowed": "Shallow chest and shoulder return only; no wrist, jaw or timeline transfer.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Current native rig has only a root. Use any cue as a design note after articulation, with hips and soles pinned."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4",
+      "sha256": "72bbe0e55d11ecaa79d6e4e73d8fa297f2f021d8e62fc4a69f3216348881a0dc"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4",
+      "sha256": "bb1cd323ecca492b0a522cc7cb49487fe274e005e496da25c514745e70baa6dd"
+    }
+  ],
+  "packet": {
+    "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+    "clipId": "Bigfoot-Idle",
+    "variantMapSha256": "2b6e0a8f113cadb4ab66b8179c2d3faba559fee087079043da0e6f26ef084b06",
+    "payloadSha256": {
+      "brief.md": "8bd5858550ff0a592ae87882972a73ecfc3d5f7094fa228a8a2e791ac50cc4d3",
+      "end.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "figure.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "profile.png": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+      "X-frames.jpg": "5bb7e6e105c1bb9bbfc8c157bd55ccffbdb7e61af9b4cabf19ac363e58124019",
+      "X.mp4": "7088ebca5b661464a6b04fd44618e59876050651aa2ee3a9650c11f6fbcea460",
+      "Y-frames.jpg": "f023c40c6236f066ec659edd0eeffd70f01e23d1d588fb382a54b80863f18ddd",
+      "Y.mp4": "dffb76ecd7486165a96df638d2c90bb2802e9ce93607d01b1f485cb5ae24a925"
+    }
+  }
+}

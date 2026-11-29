@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:37:20+00:00",
+  "updatedAt": "2026-11-29T10:39:18+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -16211,9 +16211,286 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-HUNTSMAN-001/tabletop-metal/Huntsman/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "Bigfoot-Idle",
+      "projectTitle": "Unmatched — Bigfoot Idle A-B",
+      "projectUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+        "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+          "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
+      },
+      "runtimeBaseline": {
+        "checkedAtCommit": "afc09652b613b1af7a81145d6c369841b20d1f97",
+        "fighterKey": "Bigfoot",
+        "assetId": "ASSET-BIGFOOT-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.AM_Bigfoot_Idle",
+        "runtimeRigBones": {
+          "root": null
+        },
+        "runtimeFPS": 24,
+        "runtimeIntervals": 24,
+        "runtimeKeys": 25,
+        "runtimeLoop": true,
+        "durationSeconds": 1,
+        "sourceFrameRange": [
+          2,
+          26
+        ],
+        "animationFBX": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/Bigfoot/AM_Bigfoot_Idle.fbx",
+          "sha256": "3843ebbd755c02829158c99dcc7e7561392416b7f9a093c702a6ccb6896ee23b"
+        },
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+          "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+        },
+        "legacyPlanTiming": {
+          "fps": 24,
+          "intervals": 60,
+          "loop": true,
+          "lastPose": "rest",
+          "contactFrame": null
+        },
+        "nativeControl": "One root bone, with each source frame checked in the neutral rigid pose. Use the same stock Start and End."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.25,
+        "oneAccentAround": 1.48,
+        "exactEndFrom": 1.75,
+        "holdEndUntil": 4,
+        "maxMotionWindow": 0.5,
+        "minimumStillFraction": 0.875
+      },
+      "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json",
+      "variants": [
+        {
+          "id": "Bigfoot-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткое расслабление плеча со стороны камеры.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Let the shoulder on the left side of the frame soften a fraction and allow the original long forearm there to follow slightly, then immediately release back. Keep the other arm, neck and hips fixed.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+            "sha256": "fb87701be1ffb1473168c9995ce444fc178b026512993348a3d6af8b7d1b7e48"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4",
+            "sha256": "72bbe0e55d11ecaa79d6e4e73d8fa297f2f021d8e62fc4a69f3216348881a0dc"
+          },
+          "submittedAt": "2026-11-29T10:37:06.646Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "060e4c6f",
+          "mediaUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e/edit/ec6fd051-886e-4163-9d2a-6b0b4190964f",
+          "downloadRequestedAt": "2026-11-29T10:38:09.743Z",
+          "downloadedAt": "2026-11-29T10:38:09.862225+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4",
+            "sha256": "72bbe0e55d11ecaa79d6e4e73d8fa297f2f021d8e62fc4a69f3216348881a0dc",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "348106"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Silver_Bigfoot_miniature_tiny_mo…_060e4c6f.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.1,
+              "max_volume": -47.4
+            }
+          },
+          "verifiedAt": "2026-11-29T10:38:25.485Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json"
+          }
+        },
+        {
+          "id": "Bigfoot-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкое дыхание и наклон подбородка.",
+          "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Give one trace of chest expansion with a slight chin tip, then return immediately. Keep both original arms, hips and head direction fixed.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+            "sha256": "03fee24361dd586c97fdbdfe40829641aa5c7f717feb94570330bde9fe9151c1"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4",
+            "sha256": "bb1cd323ecca492b0a522cc7cb49487fe274e005e496da25c514745e70baa6dd"
+          },
+          "submittedAt": "2026-11-29T10:37:10.074Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "3921b48d",
+          "mediaUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e/edit/a8bfa78d-6b53-47c9-8a1e-e621665b8073",
+          "downloadRequestedAt": "2026-11-29T10:38:17.057Z",
+          "downloadedAt": "2026-11-29T10:38:19.501672+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4",
+            "sha256": "bb1cd323ecca492b0a522cc7cb49487fe274e005e496da25c514745e70baa6dd",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "332180"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_Bigfoot_tiny_upper-bod…_3921b48d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.6,
+              "max_volume": -41.7
+            }
+          },
+          "verifiedAt": "2026-11-29T10:38:25.485Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json"
+          }
+        }
+      ],
+      "inputUploadConfirmedAt": "2026-11-29T10:36:54.469Z",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Bigfoot-Idle-A",
+  "nextGenerationVariant": "Bigfoot-LungeAttack-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -16229,9 +16506,9 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "Bigfoot-Idle",
-    "projectTitle": "Unmatched — Bigfoot Idle A-B",
-    "projectUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e",
+    "clip": "Bigfoot-LungeAttack",
+    "projectTitle": "Unmatched — Bigfoot LungeAttack A-B",
+    "projectUrl": "https://flow.google.com/project/994f391f-10a7-4c67-95eb-298010f657cd",
     "status": "rendering",
     "input": {
       "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
@@ -16257,86 +16534,67 @@
       "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
     },
     "runtimeBaseline": {
-      "checkedAtCommit": "afc09652b613b1af7a81145d6c369841b20d1f97",
       "fighterKey": "Bigfoot",
       "assetId": "ASSET-BIGFOOT-001",
-      "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.AM_Bigfoot_Idle",
-      "runtimeRigBones": {
-        "root": null
-      },
-      "runtimeFPS": 24,
-      "runtimeIntervals": 24,
-      "runtimeKeys": 25,
-      "runtimeLoop": true,
-      "durationSeconds": 1,
-      "sourceFrameRange": [
-        2,
-        26
-      ],
-      "animationFBX": {
-        "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/Bigfoot/AM_Bigfoot_Idle.fbx",
-        "sha256": "3843ebbd755c02829158c99dcc7e7561392416b7f9a093c702a6ccb6896ee23b"
-      },
-      "installedAnimation": {
+      "installedIdle": {
         "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
         "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
       },
-      "legacyPlanTiming": {
-        "fps": 24,
-        "intervals": 60,
-        "loop": true,
-        "lastPose": "rest",
-        "contactFrame": null
+      "rig": {
+        "root": null
       },
-      "nativeControl": "One root bone, with each source frame checked in the neutral rigid pose. Use the same stock Start and End."
+      "nativeLungeAvailable": false,
+      "targetPlanTiming": {
+        "fps": 24,
+        "intervals": 14,
+        "contactFrame": 7
+      },
+      "implementationGate": "Articulated skin and exact in-game contact still need verification before a reference transfer."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 1.25,
-      "oneAccentAround": 1.48,
-      "exactEndFrom": 1.75,
-      "holdEndUntil": 4,
-      "maxMotionWindow": 0.5,
-      "minimumStillFraction": 0.875
+      "holdStartUntil": 1.1,
+      "oneAccentAround": 1.45,
+      "exactEndFrom": 1.9,
+      "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/review.json",
     "variants": [
       {
-        "id": "Bigfoot-Idle-A",
+        "id": "Bigfoot-LungeAttack-A",
         "variant": "A",
         "status": "submitted",
-        "boundedDirection": "Короткое расслабление плеча со стороны камеры.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Let the shoulder on the left side of the frame soften a fraction and allow the original long forearm there to follow slightly, then immediately release back. Keep the other arm, neck and hips fixed.",
+        "boundedDirection": "Короткая низкая подача ближнего предплечья.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the identical supplied Start and End frames. Preserve the heavy sculpted fur, long empty arms, broad flat feet and complete round pedestal rim. Lock camera, lighting, hips and both soles on their marks. Hold exact Start through 1.10 s. Make one compact upper-body action around 1.45 s and return to exact Start by 1.90 s. Hold that position through 4.00 s. Keep it silent. Send the near forearm and empty hand a short distance forwards and low in one deliberate beat. Keep the upper arm close to the original silhouette and let the arm settle on the return. Keep the other arm still.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
-          "sha256": "fb87701be1ffb1473168c9995ce444fc178b026512993348a3d6af8b7d1b7e48"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/run.json",
+          "sha256": "13fa7c8a5193f8287207a79f6d3e52cf4c4780d9959b2ae209df70c507f9efd6"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:37:06.646Z",
+        "submittedAt": "2026-11-29T10:38:58.744Z",
         "inputVerified": true
       },
       {
-        "id": "Bigfoot-Idle-B",
+        "id": "Bigfoot-LungeAttack-B",
         "variant": "B",
         "status": "submitted",
-        "boundedDirection": "Лёгкое дыхание и наклон подбородка.",
-        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Give one trace of chest expansion with a slight chin tip, then return immediately. Keep both original arms, hips and head direction fixed.",
+        "boundedDirection": "Короткая подача груди с небольшим движением ближней кисти.",
+        "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the identical supplied Start and End frames. Preserve the heavy sculpted fur, long empty arms, broad flat feet and complete round pedestal rim. Lock camera, lighting, hips and both soles on their marks. Hold exact Start through 1.10 s. Make one compact upper-body action around 1.45 s and return to exact Start by 1.90 s. Hold that position through 4.00 s. Keep it silent. Press the upper chest subtly forwards once, letting the original near empty hand follow it a fraction. Keep the original shoulder width, lower body and far hand still. Return smoothly as one unit.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
-          "sha256": "03fee24361dd586c97fdbdfe40829641aa5c7f717feb94570330bde9fe9151c1"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
+          "sha256": "dd4ac968b0383e12fcb269ba5e7e0d379f052c89e0e9ec53346504ee6ceb3c74"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:37:10.074Z",
+        "submittedAt": "2026-11-29T10:39:02.039Z",
         "inputVerified": true
       }
     ],
-    "inputUploadConfirmedAt": "2026-11-29T10:36:54.469Z"
+    "referenceClass": "concept_only"
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -16966,6 +17224,18 @@
         "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
         "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
         "use": "Identical neutral in both frame slots."
+      }
+    },
+    "Bigfoot-LungeAttack": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/flow-lunge-attack-prepared.json",
+        "sha256": "0dd3682561c319b8c18363a408a66fa166e325c68a443d9d8f21a63ee00654c0"
+      },
+      "neutralControl": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+        "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+        "use": "Identical neutral in both frame slots. Concept only."
       }
     }
   },

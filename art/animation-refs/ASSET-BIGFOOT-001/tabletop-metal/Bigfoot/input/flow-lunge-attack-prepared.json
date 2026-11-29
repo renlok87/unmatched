@@ -1,0 +1,100 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Bigfoot-LungeAttack",
+  "projectTitle": "Unmatched — Bigfoot LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "installedIdle": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "rig": {
+      "root": null
+    },
+    "nativeLungeAvailable": false,
+    "targetPlanTiming": {
+      "fps": 24,
+      "intervals": 14,
+      "contactFrame": 7
+    },
+    "implementationGate": "Articulated skin and exact in-game contact still need verification before a reference transfer."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "Bigfoot-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткая низкая подача ближнего предплечья.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the identical supplied Start and End frames. Preserve the heavy sculpted fur, long empty arms, broad flat feet and complete round pedestal rim. Lock camera, lighting, hips and both soles on their marks. Hold exact Start through 1.10 s. Make one compact upper-body action around 1.45 s and return to exact Start by 1.90 s. Hold that position through 4.00 s. Keep it silent. Send the near forearm and empty hand a short distance forwards and low in one deliberate beat. Keep the upper arm close to the original silhouette and let the arm settle on the return. Keep the other arm still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/run.json",
+        "sha256": "13fa7c8a5193f8287207a79f6d3e52cf4c4780d9959b2ae209df70c507f9efd6"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/ref.mp4"
+      }
+    },
+    {
+      "id": "Bigfoot-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Короткая подача груди с небольшим движением ближней кисти.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the identical supplied Start and End frames. Preserve the heavy sculpted fur, long empty arms, broad flat feet and complete round pedestal rim. Lock camera, lighting, hips and both soles on their marks. Hold exact Start through 1.10 s. Make one compact upper-body action around 1.45 s and return to exact Start by 1.90 s. Hold that position through 4.00 s. Keep it silent. Press the upper chest subtly forwards once, letting the original near empty hand follow it a fraction. Keep the original shoulder width, lower body and far hand still. Return smoothly as one unit.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
+        "sha256": "dd4ac968b0383e12fcb269ba5e7e0d379f052c89e0e9ec53346504ee6ceb3c74"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/ref.mp4"
+      }
+    }
+  ],
+  "referenceClass": "concept_only"
+}

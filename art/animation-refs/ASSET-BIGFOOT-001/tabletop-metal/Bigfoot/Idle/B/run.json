@@ -2,20 +2,166 @@
   "id": "Bigfoot-Idle-B",
   "clip": "Bigfoot-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
     "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
-    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Дышит животом и пригибает голову, стопы тяжёлые. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the supplied identical Start and End frames. Preserve the original sculpted fur, long empty arms, broad flat feet and full round pedestal. Keep the camera, framing, lighting, hips, both soles and pedestal rim completely fixed. Hold exact Start through 1.25 s. Give one tiny upper-body motion around 1.48 s, return completely to exact Start by 1.75 s and hold still through 4.00 s. Keep the shot silent. Give one trace of chest expansion with a slight chin tip, then return immediately. Keep both original arms, hips and head direction fixed.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e",
+  "runtimeBaseline": {
+    "checkedAtCommit": "afc09652b613b1af7a81145d6c369841b20d1f97",
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.AM_Bigfoot_Idle",
+    "runtimeRigBones": {
+      "root": null
+    },
+    "runtimeFPS": 24,
+    "runtimeIntervals": 24,
+    "runtimeKeys": 25,
+    "runtimeLoop": true,
+    "durationSeconds": 1,
+    "sourceFrameRange": [
+      2,
+      26
+    ],
+    "animationFBX": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/Bigfoot/AM_Bigfoot_Idle.fbx",
+      "sha256": "3843ebbd755c02829158c99dcc7e7561392416b7f9a093c702a6ccb6896ee23b"
+    },
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "legacyPlanTiming": {
+      "fps": 24,
+      "intervals": 60,
+      "loop": true,
+      "lastPose": "rest",
+      "contactFrame": null
+    },
+    "nativeControl": "One root bone, with each source frame checked in the neutral rigid pose. Use the same stock Start and End."
+  },
+  "boundedDirection": "Лёгкое дыхание и наклон подбородка.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+    "sha256": "03fee24361dd586c97fdbdfe40829641aa5c7f717feb94570330bde9fe9151c1"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4",
+    "sha256": "bb1cd323ecca492b0a522cc7cb49487fe274e005e496da25c514745e70baa6dd"
+  },
+  "submittedAt": "2026-11-29T10:37:10.074Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "3921b48d",
+  "mediaUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e/edit/a8bfa78d-6b53-47c9-8a1e-e621665b8073",
+  "downloadRequestedAt": "2026-11-29T10:38:17.057Z",
+  "downloadedAt": "2026-11-29T10:38:19.501672+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/ref.mp4",
+    "sha256": "bb1cd323ecca492b0a522cc7cb49487fe274e005e496da25c514745e70baa6dd",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "332180"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 36,
+        "seconds": 1.5
+      },
+      {
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_Bigfoot_tiny_upper-bod…_3921b48d.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.6,
+      "max_volume": -41.7
+    }
+  },
+  "verifiedAt": "2026-11-29T10:38:25.485Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "c6b0a45d3e2a9b2ea70ad6709c04b8834e423eafeb0cd094378d02bfebfbeeb1",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Дышит животом и пригибает голову, стопы тяжёлые. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
 }
