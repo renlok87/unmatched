@@ -31,7 +31,7 @@ export interface Position {
 export interface FighterEffect {
   readonly type: string;
   readonly value?: number;
-  readonly duration?: 'permanent' | 'turn' | 'round';
+  readonly duration?: 'permanent' | 'turn' | 'round' | 'combat';
   readonly expiresAt?: number;
   readonly source?: string;
 }

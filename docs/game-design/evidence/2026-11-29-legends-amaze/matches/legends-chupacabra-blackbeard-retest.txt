@@ -1,0 +1,143 @@
+ROOM legends-chupacabra-blackbeard-retest PNJE6U
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Chupacabra', True], ['Blackbeard', True]]}
+INITIAL [('f-0-hero', 'Chupacabra', 14)]
+FIGURES 1 [('f-0-hero', 'Chupacabra', 14, 2, 2), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+PNJE6U seq=1 turn=1 seat=0 Chupacabra: scheme Traveler of the night
+CHOICE 2 seat=0 kind=MOVE id=cmq7d7aqa00a3wi74dqssrsty:ON_PLAY:0-p0 optional=True options=[]
+PNJE6U seq=2 turn=1 seat=0 MOVE
+FIGURES 3 [('f-0-hero', 'Chupacabra', 14, 2, 1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+PNJE6U seq=3 turn=1 seat=0 begin maneuver
+PNJE6U seq=4 turn=1 seat=0 Chupacabra moves to S31
+FIGURES 5 [('f-0-hero', 'Chupacabra', 14, 3, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+PNJE6U seq=5 turn=1 seat=0 Chupacabra: scheme Unsettle
+PNJE6U seq=6 turn=2 seat=1 CHOOSE_ONE
+PNJE6U seq=6 turn=2 seat=1 CHOOSE_ONE
+PNJE6U seq=7 turn=2 seat=1 Blackbeard: Queen Anne's revenge vs Chupacabra
+DEFENSE WINDOW 8 Queen Anne's revenge 7 Chupacabra
+PNJE6U seq=8 turn=2 seat=0 Chupacabra defends with Natural toughness
+CHOICE 10 seat=0 kind=CHOOSE_ONE id=cmq7d7ao40077wi7482q2x030:DURING_COMBAT:0:ransom:9 optional=None options=[{'index': 0, 'label': 'Сохранить дублоны'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}, {'index': 2, 'label': 'Заплатить дублоны (2)'}]
+OPTIONS_PICK 10 0 Сохранить дублоны
+PNJE6U seq=10 turn=2 seat=0 CHOOSE_ONE
+FIGURES 11 [('f-0-hero', 'Chupacabra', 10, 3, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+COMBAT 11 7 3 4 False [('BLACKBEARD_RANSOM', None, 'CHOICE', "Queen Anne's revenge"), ('RETURN_TO_HAND', None, 'APPLIED', 'Natural toughness')] [('Chupacabra', 10), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+PNJE6U seq=11 turn=2 seat=1 Blackbeard: A brace of primed pistols vs Chupacabra
+PNJE6U seq=11 turn=2 seat=1 Blackbeard: A brace of primed pistols vs Chupacabra
+DEFENSE WINDOW 12 A brace of primed pistols 2 Chupacabra
+PNJE6U seq=12 turn=2 seat=0 Chupacabra defends with Ravenous lunge
+FIGURES 14 [('f-0-hero', 'Chupacabra', 12, 3, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 14 seat=0 kind=CHOOSE_ONE id=cmq7d7anu006pwi74ll7n6yri:AFTER_COMBAT:0:ransom:13 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (2)'}]
+OPTIONS_PICK 14 0 Принять эффект
+PNJE6U seq=14 turn=2 seat=0 CHOOSE_ONE
+CHOICE 15 seat=1 kind=TARGET_FIGHTER id=cmq7d7anu006pwi74ll7n6yri:AFTER_COMBAT:0:effect:DAMAGE-s14-p1 optional=None options=[]
+PNJE6U seq=15 turn=2 seat=1 TARGET_FIGHTER
+FIGURES 16 [('f-0-hero', 'Chupacabra', 9, 3, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+COMBAT 16 2 3 0 False [('HEAL', 2, 'APPLIED', 'Ravenous lunge'), ('BLACKBEARD_RANSOM', None, 'CHOICE', 'A brace of primed pistols'), ('DAMAGE', 3, 'CHOICE', 'A brace of primed pistols')] [('Chupacabra', 9), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+PNJE6U seq=16 turn=2 seat=1 Blackbeard: Show a leg! vs Chupacabra
+PNJE6U seq=16 turn=2 seat=1 Blackbeard: Show a leg! vs Chupacabra
+DEFENSE WINDOW 17 Show a leg! 2 Chupacabra
+PNJE6U seq=17 turn=2 seat=0 Chupacabra defends with Natural toughness
+COMBAT 19 2 3 0 False [('RETURN_DEFEATED', None, 'APPLIED', 'Show a leg!')] [('Chupacabra', 9), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+PNJE6U seq=19 turn=3 seat=0 begin maneuver
+PNJE6U seq=20 turn=3 seat=0 Chupacabra moves to S35
+FIGURES 21 [('f-0-hero', 'Chupacabra', 9, 4, 4), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+PNJE6U seq=21 turn=3 seat=0 Chupacabra: Feeding vs Seadog
+DEFENSE WINDOW 22 Feeding 4 Seadog
+PNJE6U seq=22 turn=3 seat=1 Seadog defends with No prey, no pay
+CHOICE 24 seat=1 kind=BOOST_CHOICE id=cmq7d7ao30075wi74qiu75d8y-during-0-boost-23 optional=True options=[]
+PNJE6U seq=24 turn=3 seat=1 BOOST_CHOICE
+COMBAT 25 4 5 0 False [('BOOST', None, 'CHOICE', 'No prey, no pay'), ('DRAW_CARD', 1, 'APPLIED', 'No prey, no pay')] [('Chupacabra', 9), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+CHOICE 25 seat=0 kind=CHOOSE_ONE id=ability-chupacabra-draw-p0 optional=True options=[{'index': 0, 'label': 'Do not draw'}, {'index': 1, 'label': 'Draw 1 card'}]
+OPTIONS_PICK 25 0 Do not draw
+PNJE6U seq=25 turn=3 seat=0 CHOOSE_ONE
+PNJE6U seq=26 turn=4 seat=1 CHOOSE_ONE
+PNJE6U seq=27 turn=4 seat=1 Blackbeard: scheme Plunder
+CHOICE 28 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p0 optional=True options=[]
+PNJE6U seq=28 turn=4 seat=1 MOVE
+FIGURES 29 [('f-0-hero', 'Chupacabra', 9, 4, 4), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 29 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p1 optional=True options=[]
+PNJE6U seq=29 turn=4 seat=1 MOVE
+FIGURES 30 [('f-0-hero', 'Chupacabra', 9, 4, 4), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 30 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p2 optional=True options=[]
+PNJE6U seq=30 turn=4 seat=1 MOVE
+FIGURES 31 [('f-0-hero', 'Chupacabra', 9, 4, 4), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PNJE6U seq=31 turn=4 seat=1 begin maneuver
+PNJE6U seq=32 turn=4 seat=1 draw without moving
+PNJE6U seq=33 turn=4 seat=1 begin maneuver
+PNJE6U seq=34 turn=4 seat=1 draw without moving
+PNJE6U seq=35 turn=5 seat=0 begin maneuver
+PNJE6U seq=36 turn=5 seat=0 Chupacabra moves to S36
+FIGURES 37 [('f-0-hero', 'Chupacabra', 9, 5, 5), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PNJE6U seq=37 turn=5 seat=0 Chupacabra: Ambush vs Seadog
+DEFENSE WINDOW 38 Ambush 2 Seadog
+PNJE6U seq=38 turn=5 seat=1 no defense
+FIGURES 39 [('f-0-hero', 'Chupacabra', 9, 5, 5), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+COMBAT 39 5 0 5 False [('BOOST', 3, 'APPLIED', 'Ambush')] [('Chupacabra', 9), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+OPTIONS_PICK 39 0 Do not draw
+PNJE6U seq=39 turn=5 seat=0 CHOOSE_ONE
+PNJE6U seq=40 turn=6 seat=1 CHOOSE_ONE
+PNJE6U seq=41 turn=6 seat=1 begin maneuver
+PNJE6U seq=42 turn=6 seat=1 draw without moving
+PNJE6U seq=43 turn=6 seat=1 Blackbeard: scheme Scourge of the seven seas
+CHOICE 44 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:ransom:43 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 44 0 Принять эффект
+PNJE6U seq=44 turn=6 seat=0 CHOOSE_ONE
+CHOICE 45 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:summon:ransom:44 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 45 0 Принять эффект
+PNJE6U seq=45 turn=6 seat=0 CHOOSE_ONE
+CHOICE 46 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:gain:ransom:45 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 46 0 Принять эффект
+PNJE6U seq=46 turn=6 seat=0 CHOOSE_ONE
+PNJE6U seq=47 turn=6 seat=1 begin maneuver
+PNJE6U seq=48 turn=6 seat=1 draw without moving
+PNJE6U seq=49 turn=6 seat=1 Blackbeard: Queen Anne's revenge vs Chupacabra
+DEFENSE WINDOW 50 Queen Anne's revenge 7 Chupacabra
+PNJE6U seq=50 turn=6 seat=0 Chupacabra defends with Feint
+CHOICE 52 seat=0 kind=CHOOSE_ONE id=cmq7d7ao40077wi7482q2x030:DURING_COMBAT:0:ransom:51 optional=None options=[{'index': 0, 'label': 'Сохранить дублоны'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}, {'index': 2, 'label': 'Заплатить дублоны (2)'}, {'index': 3, 'label': 'Заплатить дублоны (3)'}]
+OPTIONS_PICK 52 0 Сохранить дублоны
+PNJE6U seq=52 turn=6 seat=0 CHOOSE_ONE
+FIGURES 53 [('f-0-hero', 'Chupacabra', 4, 5, 5), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+COMBAT 53 7 2 5 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint'), ('BLACKBEARD_RANSOM', None, 'CHOICE', "Queen Anne's revenge")] [('Chupacabra', 4), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 0)]
+PNJE6U seq=53 turn=7 seat=0 Chupacabra: scheme Traveler of the night
+PNJE6U seq=53 turn=7 seat=0 Chupacabra: scheme Traveler of the night
+PNJE6U seq=54 turn=7 seat=0 MOVE
+FIGURES 55 [('f-0-hero', 'Chupacabra', 4, 5, 4), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+PNJE6U seq=55 turn=7 seat=0 begin maneuver
+PNJE6U seq=56 turn=7 seat=0 Chupacabra moves to S25
+FIGURES 57 [('f-0-hero', 'Chupacabra', 4, 6, 3), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+PNJE6U seq=57 turn=7 seat=0 Chupacabra: Feeding vs Blackbeard
+DEFENSE WINDOW 58 Feeding 4 Blackbeard
+PNJE6U seq=58 turn=7 seat=1 no defense
+FIGURES 59 [('f-0-hero', 'Chupacabra', 4, 6, 3), ('f-1-hero', 'Blackbeard', 9, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+COMBAT 59 4 0 4 False [('GAIN_ACTION', 1, 'APPLIED', 'Feeding'), ('HEAL', None, 'NO_TARGETS', 'Feeding')] [('Chupacabra', 4), ('Blackbeard', 9), ('Seadog', 1), ('Seadog', 0)]
+OPTIONS_PICK 59 0 Do not draw
+PNJE6U seq=59 turn=7 seat=0 CHOOSE_ONE
+PNJE6U seq=60 turn=7 seat=0 begin maneuver
+PNJE6U seq=61 turn=7 seat=0 draw without moving
+PNJE6U seq=62 turn=8 seat=1 begin maneuver
+PNJE6U seq=63 turn=8 seat=1 draw without moving
+PNJE6U seq=64 turn=8 seat=1 Seadog: Parley vs Chupacabra
+DEFENSE WINDOW 65 Parley 3 Chupacabra
+PNJE6U seq=65 turn=8 seat=0 no defense
+CHOICE 66 seat=0 kind=CHOOSE_ONE id=cmq7d7any006xwi74vk8lkrb8:ON_REVEAL:0:ransom:65 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (2)'}]
+OPTIONS_PICK 66 0 Принять эффект
+PNJE6U seq=66 turn=8 seat=0 CHOOSE_ONE
+FIGURES 67 [('f-0-hero', 'Chupacabra', 1, 6, 3), ('f-1-hero', 'Blackbeard', 9, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 0, 5, 4)]
+COMBAT 67 3 0 3 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Parley'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Parley')] [('Chupacabra', 1), ('Blackbeard', 9), ('Seadog', 1), ('Seadog', 0)]
+PNJE6U seq=67 turn=9 seat=0 begin maneuver
+PNJE6U seq=68 turn=9 seat=0 draw without moving
+PNJE6U seq=69 turn=9 seat=0 begin maneuver
+PNJE6U seq=70 turn=9 seat=0 draw without moving
+PNJE6U seq=71 turn=10 seat=1 begin maneuver
+PNJE6U seq=72 turn=10 seat=1 draw without moving
+PNJE6U seq=73 turn=10 seat=1 Blackbeard: Avast Ye! vs Chupacabra
+DEFENSE WINDOW 74 Avast Ye! 5 Chupacabra
+PNJE6U seq=74 turn=10 seat=0 Chupacabra defends with Natural toughness
+CHOICE 76 seat=0 kind=CHOOSE_ONE id=cmq7d7anw006twi740yplz2co:ON_REVEAL:0:ransom:75 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+OPTIONS_PICK 76 0 Принять эффект
+PNJE6U seq=76 turn=10 seat=0 CHOOSE_ONE
+FINAL code=PNJE6U status=FINISHED game=cmx15fzdm0001nw0snup5tgpj turn=10 seq=77 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Chupacabra 0
+FINAL FIGHTER Blackbeard 9
+FINAL FIGHTER Seadog 1
+FINAL FIGHTER Seadog 0

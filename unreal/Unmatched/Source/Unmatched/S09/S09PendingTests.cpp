@@ -455,6 +455,31 @@ bool FS09PendingDeckTopTest::RunTest(const FString&) {
               Revealed[i].InstanceId);
   }
 
+  FS09CommandUi PairUi;
+  PairUi.Mode = ES09CommandMode::PendingChoice;
+  PairUi.PendingChoice.Id = TEXT("quite-a-pair");
+  PairUi.PendingChoice.Type = TEXT("REVEALED_CARD_CHOICE");
+  PairUi.PendingChoice.CardChoice = TEXT("REVEAL_MATCHING_PAIR");
+  const auto MakeCard = [](const TCHAR* Id, const TCHAR* Name) {
+    TSharedPtr<FJsonObject> Card = MakeShared<FJsonObject>();
+    Card->SetStringField(TEXT("id"), Id);
+    Card->SetStringField(TEXT("cardId"), Name);
+    Card->SetStringField(TEXT("name"), Name);
+    Card->SetStringField(TEXT("nameRu"), Name);
+    Card->SetStringField(TEXT("cardType"), TEXT("SCHEME"));
+    Card->SetStringField(TEXT("bannerName"), TEXT("Annie Christmas"));
+    Card->SetStringField(TEXT("text"), TEXT(""));
+    return MakeShared<FJsonValueObject>(Card);
+  };
+  PairUi.PendingChoice.RevealedCards = MakeShared<FJsonValueArray>(TArray<TSharedPtr<FJsonValue>>{
+      MakeCard(TEXT("orders-1"), TEXT("Captain's Orders")), MakeCard(TEXT("lagniappe"), TEXT("Lagniappe")),
+      MakeCard(TEXT("orders-2"), TEXT("Captain's Orders"))});
+  TestTrue(TEXT("Quite a Pair accepts the first card"), PairUi.TogglePendingCard(TEXT("orders-1"), OwnerView, Reason));
+  TestFalse(TEXT("Quite a Pair rejects a different title"), PairUi.TogglePendingCard(TEXT("lagniappe"), OwnerView, Reason));
+  TestFalse(TEXT("Quite a Pair is incomplete after rejection"), PairUi.ConfirmPendingChoice(OwnerView, false, Command, Reason));
+  TestTrue(TEXT("Quite a Pair accepts a second copy"), PairUi.TogglePendingCard(TEXT("orders-2"), OwnerView, Reason));
+  TestTrue(TEXT("Quite a Pair confirms two exact copies"), PairUi.ConfirmPendingChoice(OwnerView, false, Command, Reason));
+
   // PICK (opponent): revealedCards never shipped - the seat cannot pick and
   // stays out of the choice mode entirely.
   FS09CommandUi OpponentUi;

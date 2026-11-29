@@ -1,0 +1,149 @@
+ROOM amaze-jill-annie-sarpedon LG3YHB
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Dr. Jill Trent', True], ['Annie Christmas', True]]}
+INITIAL [('f-0-hero', 'Dr. Jill Trent', 13), ('f-0-sk0', 'Daisy', 6)]
+FIGURES 1 [('f-0-hero', 'Dr. Jill Trent', 13, 2, 2), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 14, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+LG3YHB seq=1 turn=1 seat=0 CHOOSE_ONE
+LG3YHB seq=2 turn=1 seat=0 Daisy: scheme Helpful Assistant
+LG3YHB seq=3 turn=1 seat=0 begin maneuver
+LG3YHB seq=4 turn=1 seat=0 Dr. Jill Trent moves to S31
+FIGURES 5 [('f-0-hero', 'Dr. Jill Trent', 13, 3, 4), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 14, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=5 turn=2 seat=1 Charlie: Quite a Pair vs Dr. Jill Trent
+DEFENSE WINDOW 6 Quite a Pair 3 Dr. Jill Trent
+LG3YHB seq=6 turn=2 seat=0 Dr. Jill Trent defends with Gyroscopic Jetpack
+NAMED_REVEAL 6 Annie Christmas Quite a Pair
+CHOICE 8 seat=1 kind=REVEALED_CARD_CHOICE id=cmq7d7alc003awi74x39jvvx8:ON_REVEAL:0-s7-p0 optional=True options=[]
+REVEALED ["Captain's Orders", 'Lagniappe', "Captain's Orders", 'Lagniappe']
+LG3YHB seq=8 turn=2 seat=1 REVEALED_CARD_CHOICE
+REVEALED ["Captain's Orders", 'Lagniappe', "Captain's Orders", 'Lagniappe']
+LG3YHB seq=8 turn=2 seat=1 REVEALED_CARD_CHOICE
+REVEALED ["Captain's Orders", 'Lagniappe', "Captain's Orders", 'Lagniappe']
+LG3YHB seq=8 turn=2 seat=1 REVEALED_CARD_CHOICE
+Traceback (most recent call last):
+RuntimeError: Stalled action seq 8 in LG3YHB
+FIGURES 8 [('f-0-hero', 'Dr. Jill Trent', 13, 3, 4), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 14, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+ROSTER_RESOURCES 8 ({}, {}, {})
+LG3YHB seq=8 turn=2 seat=1 REVEALED_CARD_CHOICE
+FIGURES 9 [('f-0-hero', 'Dr. Jill Trent', 12, 3, 4), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 14, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 9 5 4 1 False [('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Quite a Pair')] [('Dr. Jill Trent', 12), ('Daisy', 6), ('Annie Christmas', 14), ('Charlie', 8)]
+LG3YHB seq=9 turn=2 seat=1 Annie Christmas: scheme Captain's Orders
+LG3YHB seq=9 turn=2 seat=1 Annie Christmas: scheme Captain's Orders
+CHOICE 10 seat=1 kind=PLACE id=cmq7d7al6002ywi74el6ucms1:ON_PLAY:0-p0 optional=None options=[]
+LG3YHB seq=10 turn=2 seat=1 PLACE
+CHOICE 11 seat=1 kind=PLACE id=cmq7d7al6002ywi74el6ucms1:ON_PLAY:1-p0 optional=None options=[]
+LG3YHB seq=11 turn=2 seat=1 PLACE
+LG3YHB seq=12 turn=3 seat=0 CHOOSE_ONE
+LG3YHB seq=13 turn=3 seat=0 begin maneuver
+LG3YHB seq=14 turn=3 seat=0 Dr. Jill Trent moves to S36
+FIGURES 15 [('f-0-hero', 'Dr. Jill Trent', 12, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 14, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=15 turn=3 seat=0 Dr. Jill Trent: Energizing Spray vs Annie Christmas
+DEFENSE WINDOW 16 Energizing Spray 5 Annie Christmas
+LG3YHB seq=16 turn=3 seat=1 no defense
+FIGURES 17 [('f-0-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 9, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 17 5 0 5 False [('JILL_GADGET', 0, 'APPLIED', 'Energizing Spray'), ('GAIN_ACTION', 1, 'APPLIED', 'Energizing Spray'), ('JILL_GADGET', 1, 'APPLIED', 'Energizing Spray')] [('Dr. Jill Trent', 13), ('Daisy', 6), ('Annie Christmas', 9), ('Charlie', 8)]
+LG3YHB seq=17 turn=3 seat=0 Dr. Jill Trent: Utility Belt vs Annie Christmas
+LG3YHB seq=17 turn=3 seat=0 Dr. Jill Trent: Utility Belt vs Annie Christmas
+DEFENSE WINDOW 18 Utility Belt 3 Annie Christmas
+LG3YHB seq=18 turn=3 seat=1 no defense
+FIGURES 19 [('f-0-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 6, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+CHOICE 19 seat=0 kind=CHOOSE_ONE id=cmq7d7au400ezwi7410oxa6j2-after-0-p0 optional=None options=[{'index': 0, 'label': 'Jill Trent recovers 1 health'}, {'index': 1, 'label': 'Move Jill Trent 1 space'}, {'index': 2, 'label': 'Draw 1 card'}]
+OPTIONS_PICK 19 0 Jill Trent recovers 1 health
+LG3YHB seq=19 turn=3 seat=0 CHOOSE_ONE
+COMBAT 20 3 0 3 False [('JILL_GADGET', 0, 'APPLIED', 'Utility Belt'), ('CHOOSE_ONE', None, 'CHOICE', 'Utility Belt'), ('HEAL', 1, 'APPLIED', 'Utility Belt'), ('JILL_GADGET', 1, 'APPLIED', 'Utility Belt')] [('Dr. Jill Trent', 13), ('Daisy', 6), ('Annie Christmas', 6), ('Charlie', 8)]
+LG3YHB seq=20 turn=4 seat=1 Annie Christmas: Lagniappe vs Dr. Jill Trent
+LG3YHB seq=20 turn=4 seat=1 Annie Christmas: Lagniappe vs Dr. Jill Trent
+DEFENSE WINDOW 21 Lagniappe 5 Dr. Jill Trent
+LG3YHB seq=21 turn=4 seat=0 Dr. Jill Trent defends with Stasis Diffuser
+NAMED_REVEAL 21 Annie Christmas Lagniappe
+CHOICE 23 seat=1 kind=CHOOSE_ONE id=cmq7d7al70030wi74t7399a1m:ON_REVEAL:0-p0 optional=True options=[{'index': 0, 'label': '1 урона, 1 карт'}, {'index': 1, 'label': '2 урона, 2 карт'}]
+OPTIONS_PICK 23 0 1 урона, 1 карт
+LG3YHB seq=23 turn=4 seat=1 CHOOSE_ONE
+FIGURES 24 [('f-0-hero', 'Dr. Jill Trent', 9, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 5, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 24 7 3 4 False [('SET_OPPONENT_CARD_VALUE', 5, 'APPLIED', 'Stasis Diffuser'), ('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', 1, 'APPLIED', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe')] [('Dr. Jill Trent', 9), ('Daisy', 6), ('Annie Christmas', 5), ('Charlie', 8)]
+LG3YHB seq=24 turn=4 seat=1 Annie Christmas: Lagniappe vs Dr. Jill Trent
+LG3YHB seq=24 turn=4 seat=1 Annie Christmas: Lagniappe vs Dr. Jill Trent
+DEFENSE WINDOW 25 Lagniappe 5 Dr. Jill Trent
+LG3YHB seq=25 turn=4 seat=0 Dr. Jill Trent defends with Stasis Diffuser
+OPTIONS_PICK 27 0 1 урона, 1 карт
+LG3YHB seq=27 turn=4 seat=1 CHOOSE_ONE
+FIGURES 28 [('f-0-hero', 'Dr. Jill Trent', 5, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 4, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 28 7 3 4 False [('SET_OPPONENT_CARD_VALUE', 5, 'APPLIED', 'Stasis Diffuser'), ('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', 1, 'APPLIED', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe')] [('Dr. Jill Trent', 5), ('Daisy', 6), ('Annie Christmas', 4), ('Charlie', 8)]
+LG3YHB seq=28 turn=5 seat=0 CHOOSE_ONE
+LG3YHB seq=28 turn=5 seat=0 CHOOSE_ONE
+LG3YHB seq=29 turn=5 seat=0 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+DEFENSE WINDOW 30 Battle of Wits 2 Annie Christmas
+LG3YHB seq=30 turn=5 seat=1 no defense
+NAMED_REVEAL 30 Dr. Jill Trent Battle of Wits
+FIGURES 31 [('f-0-hero', 'Dr. Jill Trent', 5, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 2, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 31 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 0, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits')] [('Dr. Jill Trent', 5), ('Daisy', 6), ('Annie Christmas', 2), ('Charlie', 8)]
+LG3YHB seq=31 turn=5 seat=0 Dr. Jill Trent: Caught Red-Handed vs Annie Christmas
+LG3YHB seq=31 turn=5 seat=0 Dr. Jill Trent: Caught Red-Handed vs Annie Christmas
+DEFENSE WINDOW 32 Caught Red-Handed 1 Annie Christmas
+LG3YHB seq=32 turn=5 seat=1 no defense
+FIGURES 33 [('f-0-hero', 'Dr. Jill Trent', 5, 5, 5), ('f-0-sk0', 'Daisy', 6, 1, 3), ('f-1-hero', 'Annie Christmas', 1, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+CHOICE 33 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:1-32 optional=None options=[]
+LG3YHB seq=33 turn=5 seat=1 DISCARD_CARDS
+COMBAT 34 1 0 1 False [('JILL_GADGET', 0, 'APPLIED', 'Caught Red-Handed'), ('OPPONENT_DISCARD', 2, 'CHOICE', 'Caught Red-Handed'), ('JILL_GADGET', 0, 'APPLIED', 'Caught Red-Handed')] [('Dr. Jill Trent', 5), ('Daisy', 6), ('Annie Christmas', 1), ('Charlie', 8)]
+LG3YHB seq=34 turn=6 seat=1 Annie Christmas: scheme Captain's Orders
+LG3YHB seq=34 turn=6 seat=1 Annie Christmas: scheme Captain's Orders
+LG3YHB seq=35 turn=6 seat=1 PLACE
+LG3YHB seq=36 turn=6 seat=1 PLACE
+LG3YHB seq=37 turn=6 seat=1 begin maneuver
+LG3YHB seq=38 turn=6 seat=1 draw without moving
+LG3YHB seq=39 turn=6 seat=1 begin maneuver
+LG3YHB seq=40 turn=6 seat=1 draw without moving
+LG3YHB seq=41 turn=7 seat=0 CHOOSE_ONE
+LG3YHB seq=42 turn=7 seat=0 begin maneuver
+LG3YHB seq=43 turn=7 seat=0 draw without moving
+LG3YHB seq=44 turn=7 seat=0 begin maneuver
+LG3YHB seq=45 turn=7 seat=0 Daisy moves to S21
+FIGURES 46 [('f-0-hero', 'Dr. Jill Trent', 5, 5, 5), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 1, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=46 turn=8 seat=1 Annie Christmas: scheme A Few More Pearls
+FIGURES 47 [('f-0-hero', 'Dr. Jill Trent', 3, 5, 5), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 1, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=47 turn=8 seat=1 begin maneuver
+LG3YHB seq=48 turn=8 seat=1 draw without moving
+LG3YHB seq=49 turn=9 seat=0 CHOOSE_ONE
+LG3YHB seq=50 turn=9 seat=0 Dr. Jill Trent: Gyroscopic Jetpack vs Annie Christmas
+DEFENSE WINDOW 51 Gyroscopic Jetpack 4 Annie Christmas
+LG3YHB seq=51 turn=9 seat=1 Annie Christmas defends with Better Together
+FIGURES 53 [('f-0-hero', 'Dr. Jill Trent', 3, 5, 5), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 2, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+CHOICE 53 seat=0 kind=MOVE id=cmq7d7aub00fbwi74cv0i8p7p:AFTER_COMBAT:0-p0 optional=True options=[]
+LG3YHB seq=53 turn=9 seat=0 MOVE
+FIGURES 54 [('f-0-hero', 'Dr. Jill Trent', 3, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 2, 5, 4), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 54 4 4 0 False [('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack'), ('HEAL', 1, 'APPLIED', 'Better Together'), ('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack'), ('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack')] [('Dr. Jill Trent', 3), ('Daisy', 6), ('Annie Christmas', 2), ('Charlie', 8)]
+LG3YHB seq=54 turn=9 seat=0 begin maneuver
+LG3YHB seq=55 turn=9 seat=0 Dr. Jill Trent moves to S36
+LG3YHB seq=56 turn=10 seat=1 begin maneuver
+LG3YHB seq=57 turn=10 seat=1 Annie Christmas moves to S36
+FIGURES 58 [('f-0-hero', 'Dr. Jill Trent', 3, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 2, 5, 5), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=58 turn=10 seat=1 Annie Christmas: scheme A Few More Pearls
+FIGURES 59 [('f-0-hero', 'Dr. Jill Trent', 1, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 2, 5, 5), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+LG3YHB seq=59 turn=11 seat=0 CHOOSE_ONE
+LG3YHB seq=59 turn=11 seat=0 CHOOSE_ONE
+LG3YHB seq=60 turn=11 seat=0 Dr. Jill Trent: Caught Red-Handed vs Annie Christmas
+DEFENSE WINDOW 61 Caught Red-Handed 1 Annie Christmas
+LG3YHB seq=61 turn=11 seat=1 no defense
+FIGURES 62 [('f-0-hero', 'Dr. Jill Trent', 1, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 1, 5, 5), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+CHOICE 62 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:1-61 optional=None options=[]
+LG3YHB seq=62 turn=11 seat=1 DISCARD_CARDS
+LG3YHB seq=62 turn=11 seat=1 DISCARD_CARDS
+LG3YHB seq=62 turn=11 seat=1 DISCARD_CARDS
+Traceback (most recent call last):
+RuntimeError: Stalled action seq 62 in LG3YHB
+FIGURES 62 [('f-0-hero', 'Dr. Jill Trent', 1, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 1, 5, 5), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 54 4 4 0 False [('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack'), ('HEAL', 1, 'APPLIED', 'Better Together'), ('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack'), ('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack')] [('Dr. Jill Trent', 1), ('Daisy', 6), ('Annie Christmas', 1), ('Charlie', 8)]
+ROSTER_RESOURCES 62 ({}, {}, {})
+CHOICE 62 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:1-61 optional=None options=[]
+LG3YHB seq=62 turn=11 seat=1 DISCARD_CARDS
+FIGURES 63 [('f-0-hero', 'Dr. Jill Trent', 2, 4, 4), ('f-0-sk0', 'Daisy', 6, 3, 2), ('f-1-hero', 'Annie Christmas', 1, 5, 5), ('f-1-sk0', 'Charlie', 8, 6, 3)]
+COMBAT 63 1 0 1 False [('JILL_GADGET', 0, 'APPLIED', 'Caught Red-Handed'), ('OPPONENT_DISCARD', 2, 'CHOICE', 'Caught Red-Handed'), ('JILL_GADGET', 1, 'APPLIED', 'Caught Red-Handed')] [('Dr. Jill Trent', 2), ('Daisy', 6), ('Annie Christmas', 1), ('Charlie', 8)]
+LG3YHB seq=63 turn=11 seat=0 begin maneuver
+LG3YHB seq=64 turn=11 seat=0 Daisy moves to S31
+LG3YHB seq=65 turn=12 seat=1 begin maneuver
+LG3YHB seq=66 turn=12 seat=1 draw without moving
+LG3YHB seq=67 turn=12 seat=1 Annie Christmas: scheme A Few More Pearls
+FINAL code=LG3YHB status=FINISHED game=cmx16nc9t0009nw0sn2su6cc4 turn=12 seq=68 winner=cmq7d4b5s000lwi2085yo8l01
+FINAL FIGHTER Dr. Jill Trent 0
+FINAL FIGHTER Daisy 6
+FINAL FIGHTER Annie Christmas 1
+FINAL FIGHTER Charlie 8

@@ -2524,11 +2524,10 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
       OutReason = TEXT("revealed cards are not available to this seat");
       return false;
     }
-    bool bKnown = false;
-    for (const FS09CardView& Card : Revealed) {
-      if (Card.InstanceId == InstanceId) { bKnown = true; break; }
-    }
-    if (!bKnown) {
+    const FS09CardView* Candidate = Revealed.FindByPredicate([&InstanceId](const FS09CardView& Card) {
+      return Card.InstanceId == InstanceId;
+    });
+    if (!Candidate) {
       OutReason = TEXT("pick must be one of the revealed card instances");
       return false;
     }
@@ -2542,6 +2541,15 @@ bool FS09CommandUi::TogglePendingCard(const FString& InstanceId,
     if (PendingCardIds.Num() >= Limit) {
       OutReason = FString::Printf(TEXT("already picked the limit (%d)"), Limit);
       return false;
+    }
+    if (PendingChoice.CardChoice == TEXT("REVEAL_MATCHING_PAIR") && !PendingCardIds.IsEmpty()) {
+      const FS09CardView* First = Revealed.FindByPredicate([this](const FS09CardView& Card) {
+        return Card.InstanceId == PendingCardIds[0];
+      });
+      if (!First || First->Name != Candidate->Name) {
+        OutReason = TEXT("reveal two cards with the same title");
+        return false;
+      }
     }
     PendingCardIds.Add(InstanceId); // ORDER: pick sequence = return order
     return true;
@@ -2665,12 +2673,16 @@ bool FS09CommandUi::ConfirmPendingChoice(const FS08Snapshot& Snapshot, bool bDec
     const bool bOrder = PendingChoice.Mode == TEXT("ORDER");
     const int32 Need = bOrder ? Revealed.Num()
                               : (PendingChoice.bHasValue ? PendingChoice.Value : 2);
-    if (PendingCardIds.Num() != Need) {
+    const int32 Have = PendingCardIds.Num();
+    const bool bValidCount = PendingChoice.bFlexibleCardCount ? Have > 0 && Have <= Need : Have == Need;
+    if (!bValidCount) {
       OutReason = bOrder
           ? FString::Printf(TEXT("order ALL %d revealed cards (%d picked)"),
-                            Need, PendingCardIds.Num())
+                            Need, Have)
+          : PendingChoice.bFlexibleCardCount
+          ? FString::Printf(TEXT("pick one to %d revealed cards (%d chosen)"), Need, Have)
           : FString::Printf(TEXT("pick exactly %d revealed cards (%d chosen)"),
-                            Need, PendingCardIds.Num());
+                            Need, Have);
       return false;
     }
     TSet<FString> Allowed;

@@ -68,6 +68,8 @@ export interface CardEffect {
   /** «You may …» — игрок может отказаться (MVP: авто-применение выгодных;
    *  DRAW_CARD — выбор «не добирать / добрать») */
   readonly optional?: boolean;
+  /** Resolve each scheme effect before finding the next effect's targets. */
+  readonly waitForChoice?: boolean;
   /** RULE-01: «(This effect cannot be canceled.)» — эффект исполняется и на
    *  отменённой карте */
   readonly uncancellable?: boolean;
@@ -81,6 +83,14 @@ export interface CardEffect {
   readonly immobilizeAfterPlace?: boolean;
   readonly cauldronOperation?: 'RECOVER' | 'REFILL' | 'DECK_TOP' | 'REMEDY' | 'REVEAL_TOP_FOR_BOOST';
   readonly glamourOperation?: 'RECOVER' | 'DRAW' | 'CANCEL' | 'SET_VALUE' | 'PLACE';
+  readonly expansionCounter?: import('../engine/expansion-counters').ExpansionCounter;
+  readonly gadgetOperation?: 'BOOST' | 'HEAL' | 'CANCEL';
+  readonly opposingPrintedMultiplier?: number;
+  readonly ransomCost?: number;
+  readonly ransomEffect?: CardEffect;
+  readonly afterRansom?: readonly CardEffect[];
+  readonly trickOperation?: 'SWAP_VALUES' | 'SINDRI_BET' | 'RECOVER_OWNER_DISCARD' | 'REVEAL_HAND' |
+    'DISCARD_BORROWER' | 'HEAL_OWNER';
   readonly excludeZonesOfFighterName?: string;
   readonly drawOnDecline?: number;
   /** Откуда берётся BOOST-карта (для type BOOST) */
@@ -101,7 +111,10 @@ export interface CardEffect {
   readonly damageFromTopBoost?: boolean;
   readonly returnArcherOnDecline?: boolean;
   readonly reviveAsAttacker?: boolean;
+  readonly repositionIfAllAlive?: boolean;
   readonly deckRemainderToBottom?: boolean;
+  readonly opponentDeckOrder?: 'TOP' | 'LAST_TO_BOTTOM';
+  readonly deckOperation?: 'REVEAL_TOP' | 'DISCARD_TOP' | 'BOOST_FROM_TOP_AND_DISCARD' | 'BOOST_FROM_BOTTOM' | 'BOTTOM_TO_TOP';
   /** Варианты выбора для type CHOOSE_ONE («Choose one: …») */
   readonly options?: ChooseOption[];
   /** Сколько опций выбирает игрок для CHOOSE_ONE (default 1; «choose 2 different effects» = 2) */
@@ -126,6 +139,7 @@ export interface CardEffect {
   readonly replaceDefenderOnSwap?: boolean;
   readonly recoverSourceAfterDiscard?: boolean;
   readonly chooseTarget?: boolean;
+  readonly maxTargets?: number;
   readonly rageCost?: number;
   /** Исходное предложение текста — для лога/manualEffects */
   readonly text?: string;
@@ -160,6 +174,8 @@ export type EffectConditionKind =
   | 'HAND_COUNT_AT_MOST'
   | 'HAND_COUNT_AT_LEAST'
   | 'HEALTH_AT_MOST'
+  | 'IS_FIGHTER_NAMED'
+  | 'HAS_ENEMY_IN_ZONE'
   // «started this turn in a different space» (Momentous Shift и др.)
   | 'MOVED_THIS_TURN'
   | 'FIRST_ACTION'
@@ -172,6 +188,9 @@ export type EffectConditionKind =
   | 'OPPONENT_IS_FLANKED'
   | 'OPPONENT_PLAYED_VERSATILE'
   | 'OPPONENT_PLAYED_DEFENSE'
+  | 'OPPONENT_PLAYED_TRICK'
+  | 'OPPONENT_HAS_MORE_CARDS'
+  | 'IS_TRICK_OWNER'
   | 'SHARES_ZONE_WITH_ALLY'
   // зонные условия (C1, мультизонность): пересечение зон клеток бойцов
   | 'SHARES_ZONE_WITH_OPPONENT'
@@ -196,6 +215,7 @@ export interface ChooseOption {
   readonly label: string;
   readonly effects: CardEffect[];
   readonly requiredRage?: number;
+  readonly requiredCoils?: number;
 }
 
 /**
@@ -208,6 +228,7 @@ export type CountSource =
   | 'LIVING_CLONES'
   // «equal to the number of cards in your hand» (вместе с SET_VALUE 0)
   | 'CARDS_IN_HAND'
+  | 'OPPONENT_HAND_SIZE'
   // «for each other VOYAGE card in your discard pile» (namePrefix)
   | 'DISCARD_NAME_PREFIX'
   | 'RAGE'
@@ -218,6 +239,8 @@ export type CountSource =
   | 'HORROR_IN_LINE'
   | 'ALLIES_ADJACENT_TO_OPPONENT'
   | 'GLAMOUR_DISCARD'
+  | 'PANDORA_REVEALED_MISERIES'
+  | 'TRICKS_IN_OPPONENT_HAND'
   | 'DAMAGE_TAKEN';
 
 export interface CountSpec {
@@ -256,6 +279,7 @@ export type CardChoice =
   | 'RECOVER_WUKONG_FORM'
   | 'BOTTOM_FROM_OPPONENT_HAND'
   | 'RECOVER_COMBAT_BOOST'
+  | 'RECOVER_ON_TOP_FROM_DISCARD'
   | 'BOTTOM_AND_DRAW'
   | 'RECOVER_CAULDRON'
   | 'MOVE_DISCARD_TO_CAULDRON'
@@ -263,12 +287,16 @@ export type CardChoice =
   | 'INSPECT_OPPONENT_HAND'
   | 'DISCARD_FROM_OPPONENT_HAND'
   | 'SHUFFLE_NON_SCHEME_FROM_DISCARD'
+  | 'SHUFFLE_ANY_FROM_DISCARD'
+  | 'SHUFFLE_NAMED_FROM_DISCARD'
+  | 'REVEAL_MATCHING_PAIR'
   | 'SHUFFLE_FROM_OPPONENT_HAND'
   | 'CHOOSE_OPPONENT_DISCARD_OR_DAMAGE'
   | 'DISCARD_SELECTED_OR_DAMAGE'
   | 'STACK_FROM_HAND'
   | 'REPLACE_ATTACK'
   | 'REPLACE_OWN_ATTACK'
+  | 'REPLACE_OPPOSING_DEFENSE'
   | 'REVEAL_HAND_SHIELD'
   | 'DISCARD_OWN_AND_DAMAGE_HERO';
 
@@ -277,10 +305,14 @@ export enum EffectType {
   MODIFY_ATTACK = 'MODIFY_ATTACK',
   MODIFY_DEFENSE = 'MODIFY_DEFENSE',
   DAMAGE = 'DAMAGE',
+  DAMAGE_GUARD = 'DAMAGE_GUARD',
   HEAL = 'HEAL',
   MOVE = 'MOVE',
   PLACE = 'PLACE',
   DRAW_CARD = 'DRAW_CARD',
+  RECOVER_RANDOM_DISCARD = 'RECOVER_RANDOM_DISCARD',
+  COMPARE_TOP_BOOSTS = 'COMPARE_TOP_BOOSTS',
+  CARD_FROM_DECK = 'CARD_FROM_DECK',
   DISCARD = 'DISCARD',
   // +N к значению СВОЕЙ карты; роль (атака/защита) решается в бою — для VERSATILE
   MODIFY_VALUE = 'MODIFY_VALUE',
@@ -354,6 +386,10 @@ export enum EffectType {
   SISTERS_CAULDRON = 'SISTERS_CAULDRON',
   SHAKESPEARE_LINE_CARD = 'SHAKESPEARE_LINE_CARD',
   TITANIA_GLAMOUR = 'TITANIA_GLAMOUR',
+  CHANGE_EXPANSION_COUNTER = 'CHANGE_EXPANSION_COUNTER',
+  BLACKBEARD_RANSOM = 'BLACKBEARD_RANSOM',
+  LOKI_TRICK = 'LOKI_TRICK',
+  JILL_GADGET = 'JILL_GADGET',
   RETURN_OPPOSING_COMBAT_CARD = 'RETURN_OPPOSING_COMBAT_CARD',
   // маркер нераспознанного текста: не исполняется, едет в manualEffects + warn
   UNSUPPORTED = 'UNSUPPORTED',
@@ -387,11 +423,13 @@ export enum EffectTarget {
   FLANKED_ENEMIES = 'FLANKED_ENEMIES',
   OTHERS_IN_FIGHTER_ZONE = 'OTHERS_IN_FIGHTER_ZONE',
   ALL_ALLIES = 'ALL_ALLIES',
+  OTHER_ALLIES = 'OTHER_ALLIES',
   // противник в текущем бою
   OPPOSING_FIGHTER = 'OPPOSING_FIGHTER',
   // «each opposing fighter adjacent to your fighter»
   ENEMIES_ADJACENT_TO_SELF = 'ENEMIES_ADJACENT_TO_SELF',
   FIGHTERS_ADJACENT_TO_SELF = 'FIGHTERS_ADJACENT_TO_SELF',
+  SELF_AND_ADJACENT_ALLIES = 'SELF_AND_ADJACENT_ALLIES',
   // один смежный враг (MVP: первый валидный + warn, до pendingEffects)
   ADJACENT_ENEMY = 'ADJACENT_ENEMY',
   ENEMIES_ON_FOG = 'ENEMIES_ON_FOG',
@@ -404,6 +442,7 @@ export enum EffectTarget {
   OPPONENT_PLAYER = 'OPPONENT_PLAYER',
   EACH_OPPONENT_PLAYER = 'EACH_OPPONENT_PLAYER',
   OPPONENT_HERO = 'OPPONENT_HERO',
+  OWN_HERO = 'OWN_HERO',
   OPPONENT_FIGHTERS_IN_ZONE = 'OPPONENT_FIGHTERS_IN_ZONE',
   // «Move each of your fighters…» — все живые свои бойцы (последовательно)
   EACH_OWN_FIGHTER = 'EACH_OWN_FIGHTER',

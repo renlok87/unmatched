@@ -22,6 +22,7 @@
 #include "S08MusicDirector.h"
 #include "S08UserSettings.h"
 #include "S08VoDirector.h"
+#include "Sound/SoundWave.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FS08AudioBankTest, "Unmatched.S08.Audio.Bank",
                                  EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
@@ -68,6 +69,27 @@ bool FS08AudioBankTest::RunTest(const FString&) {
     }
   }
   TestTrue("Oda's fallen-guard motif is registered", S08AudioBank::Find(TEXT("STG-SIDEKICK-DOWN-ODANOBUNAGA")) != nullptr);
+  TSet<FString> ExpansionCues;
+  const auto TestExpansionCue = [&](const FString& Key) {
+    const TArray<FString>* Motif = S08AudioBank::Find(Key);
+    if (!TestTrue(Key + TEXT(" has one musical cue"), Motif && Motif->Num() == 1)) return;
+    const FString& Path = (*Motif)[0];
+    TestFalse(Key + TEXT(" uses a distinct sound"), ExpansionCues.Contains(Path));
+    ExpansionCues.Add(Path);
+    const USoundWave* Wave = LoadObject<USoundWave>(nullptr, *Path);
+    if (TestNotNull(Key + TEXT(" sound loads"), Wave)) {
+      TestTrue(Key + TEXT(" one-shot duration"), Wave->Duration >= 1.5f && Wave->Duration <= 4.f);
+    }
+  };
+  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("CHUPACABRA"), TEXT("LOKI"), TEXT("PANDORA"),
+                            TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT")}) {
+    for (const TCHAR* Event : {TEXT("SELECT"), TEXT("WIN"), TEXT("LOSE")}) {
+      TestExpansionCue(FString::Printf(TEXT("STG-%s-%s"), Event, Hero));
+    }
+  }
+  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("ANNIECHRISTMAS"), TEXT("DRJILLTRENT")}) {
+    TestExpansionCue(FString(TEXT("STG-SIDEKICK-DOWN-")) + Hero);
+  }
   TestEqual("Tomoe's ranged attack sound", S08AudioBank::HitType(TEXT("TOMOEGOZEN")), FString(TEXT("ARROW")));
   const FS08VoLine* L = S08AudioBank::FindVoLine(TEXT("ARTHUR-ATTACK-02"));
   TestTrue("a line with EN and RU", L && L->En == TEXT("For Camelot!") && !L->Ru.IsEmpty());

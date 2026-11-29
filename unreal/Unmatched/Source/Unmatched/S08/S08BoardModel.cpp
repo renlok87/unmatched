@@ -792,6 +792,15 @@ bool FS08BoardModel::DecodeFighters(const TSharedPtr<FJsonValue>& FightersValue,
               Name = FString::Printf(TEXT("RAGE %d/3"), FMath::Clamp(Rage, 0, 3));
             }
           }
+          if (Name == TEXT("doubloons") || Name == TEXT("teslaCoils") || Name == TEXT("jillGadget")) {
+            int32 ResourceValue = 0;
+            bool bValuePresent = false;
+            if (FS08Contracts::ReadIntLike(EffectObject->ToSharedRef(), TEXT("value"), ResourceValue, bValuePresent) && bValuePresent) {
+              if (Name == TEXT("doubloons")) Name = FString::Printf(TEXT("DOUBLOONS %d/3"), FMath::Clamp(ResourceValue, 0, 3));
+              else if (Name == TEXT("teslaCoils")) Name = FString::Printf(TEXT("COILS %d/2"), FMath::Clamp(ResourceValue, 0, 2));
+              else Name = ResourceValue == 0 ? TEXT("HYPNORAY BLASTER") : TEXT("ULTRABIOTIC TONIC");
+            }
+          }
         }
         if (Name.RemoveFromStart(TEXT("basket-"))) Name = TEXT("BASKET ") + Name;
         Name.TrimStartAndEndInline();

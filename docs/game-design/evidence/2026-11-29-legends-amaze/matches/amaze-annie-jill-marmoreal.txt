@@ -1,0 +1,238 @@
+ROOM amaze-annie-jill-marmoreal KATMEZ
+READY {'board': 'c121b47f8d6eb28daccb76d05', 'players': [['Annie Christmas', True], ['Dr. Jill Trent', True]]}
+INITIAL [('f-0-hero', 'Annie Christmas', 14), ('f-0-sk0', 'Charlie', 8)]
+FIGURES 1 [('f-0-hero', 'Annie Christmas', 14, 0, 2), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+ROSTER_RESOURCES 1 ({}, {}, {})
+KATMEZ seq=1 turn=1 seat=0 Annie Christmas: scheme Captain's Orders
+KATMEZ seq=2 turn=1 seat=0 begin maneuver
+KATMEZ seq=3 turn=1 seat=0 Annie Christmas moves to M21
+FIGURES 4 [('f-0-hero', 'Annie Christmas', 14, 1, 3), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+KATMEZ seq=4 turn=1 seat=0 begin maneuver
+KATMEZ seq=5 turn=1 seat=0 Annie Christmas moves to M26
+FIGURES 6 [('f-0-hero', 'Annie Christmas', 14, 4, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+KATMEZ seq=6 turn=2 seat=1 CHOOSE_ONE
+KATMEZ seq=7 turn=2 seat=1 Daisy: Energizing Spray vs Annie Christmas
+DEFENSE WINDOW 8 Energizing Spray 5 Annie Christmas
+KATMEZ seq=8 turn=2 seat=0 Annie Christmas defends with Better Together
+FIGURES 10 [('f-0-hero', 'Annie Christmas', 13, 4, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+COMBAT 10 5 4 1 False [('HEAL', None, 'NO_TARGETS', 'Better Together'), ('GAIN_ACTION', 1, 'APPLIED', 'Energizing Spray')] [('Annie Christmas', 13), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+KATMEZ seq=10 turn=2 seat=1 Daisy: Laser Pen vs Annie Christmas
+DEFENSE WINDOW 11 Laser Pen 2 Annie Christmas
+KATMEZ seq=11 turn=2 seat=0 Annie Christmas defends with Better Together
+FIGURES 13 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 0, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+COMBAT 13 2 4 0 False [('HEAL', None, 'NO_TARGETS', 'Better Together'), ('DAMAGE', 1, 'APPLIED', 'Laser Pen')] [('Annie Christmas', 12), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+KATMEZ seq=13 turn=2 seat=1 Daisy: Caught Red-Handed vs Annie Christmas
+DEFENSE WINDOW 14 Caught Red-Handed 1 Annie Christmas
+KATMEZ seq=14 turn=2 seat=0 Annie Christmas defends with Keep Your Hands to Yourself
+CHOICE 16 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:0-15 optional=None options=[]
+KATMEZ seq=16 turn=2 seat=0 DISCARD_CARDS
+COMBAT 17 1 3 0 False [('MOVE', None, 'NO_TARGETS', 'Keep Your Hands to Yourself'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Caught Red-Handed')] [('Annie Christmas', 12), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+KATMEZ seq=17 turn=3 seat=0 begin maneuver
+KATMEZ seq=18 turn=3 seat=0 Charlie moves to M09
+FIGURES 19 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+KATMEZ seq=19 turn=3 seat=0 Annie Christmas: Quite a Pair vs Daisy
+DEFENSE WINDOW 20 Quite a Pair 3 Daisy
+KATMEZ seq=20 turn=3 seat=1 Daisy defends with Indestructible Cloth
+CHOICE 22 seat=0 kind=REVEALED_CARD_CHOICE id=cmq7d7alc003awi74x39jvvx8:ON_REVEAL:0-s21-p0 optional=True options=[]
+REVEALED ['Mississippi Queen', 'Mississippi Queen']
+KATMEZ seq=22 turn=3 seat=0 REVEALED_CARD_CHOICE
+COMBAT 23 3 5 0 False [('DAMAGE_GUARD', None, 'APPLIED', 'Indestructible Cloth'), ('REVEALED_CARD_CHOICE', None, 'CHOICE', 'Quite a Pair')] [('Annie Christmas', 12), ('Charlie', 8), ('Dr. Jill Trent', 13), ('Daisy', 6)]
+KATMEZ seq=23 turn=4 seat=1 CHOOSE_ONE
+KATMEZ seq=23 turn=4 seat=1 CHOOSE_ONE
+KATMEZ seq=24 turn=4 seat=1 begin maneuver
+KATMEZ seq=25 turn=4 seat=1 Dr. Jill Trent moves to M22
+FIGURES 26 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 3, 3), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+KATMEZ seq=26 turn=4 seat=1 begin maneuver
+KATMEZ seq=27 turn=4 seat=1 Dr. Jill Trent moves to M17
+FIGURES 28 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 3), ('f-1-sk0', 'Daisy', 6, 5, 3)]
+KATMEZ seq=28 turn=5 seat=0 begin maneuver
+KATMEZ seq=29 turn=5 seat=0 draw without moving
+KATMEZ seq=30 turn=5 seat=0 Annie Christmas: scheme A Few More Pearls
+FIGURES 31 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 8, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 3), ('f-1-sk0', 'Daisy', 4, 5, 3)]
+KATMEZ seq=31 turn=6 seat=1 CHOOSE_ONE
+KATMEZ seq=32 turn=6 seat=1 Dr. Jill Trent: Battle of Wits vs Charlie
+DEFENSE WINDOW 33 Battle of Wits 2 Charlie
+KATMEZ seq=33 turn=6 seat=0 no defense
+FIGURES 34 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 3, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 3), ('f-1-sk0', 'Daisy', 4, 5, 3)]
+COMBAT 34 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 3, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', None, 'NO_TARGETS', 'Battle of Wits')] [('Annie Christmas', 12), ('Charlie', 3), ('Dr. Jill Trent', 13), ('Daisy', 4)]
+KATMEZ seq=34 turn=6 seat=1 Dr. Jill Trent: Battle of Wits vs Charlie
+DEFENSE WINDOW 35 Battle of Wits 2 Charlie
+KATMEZ seq=35 turn=6 seat=0 no defense
+FIGURES 36 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 3), ('f-1-sk0', 'Daisy', 4, 5, 3)]
+COMBAT 36 2 0 2 False [('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 3, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', None, 'NO_TARGETS', 'Battle of Wits')] [('Annie Christmas', 12), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 4)]
+KATMEZ seq=36 turn=7 seat=0 begin maneuver
+KATMEZ seq=37 turn=7 seat=0 draw without moving
+KATMEZ seq=38 turn=7 seat=0 Annie Christmas: scheme A Few More Pearls
+FIGURES 39 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 2, 3), ('f-1-sk0', 'Daisy', 2, 5, 3)]
+KATMEZ seq=39 turn=8 seat=1 CHOOSE_ONE
+KATMEZ seq=40 turn=8 seat=1 begin maneuver
+KATMEZ seq=41 turn=8 seat=1 Dr. Jill Trent moves to M30
+FIGURES 42 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 4, 5), ('f-1-sk0', 'Daisy', 2, 5, 3)]
+KATMEZ seq=42 turn=8 seat=1 begin maneuver
+KATMEZ seq=43 turn=8 seat=1 Dr. Jill Trent moves to M31
+FIGURES 44 [('f-0-hero', 'Annie Christmas', 12, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 2, 5, 3)]
+KATMEZ seq=44 turn=9 seat=0 begin maneuver
+KATMEZ seq=45 turn=9 seat=0 draw without moving
+KATMEZ seq=46 turn=9 seat=0 Annie Christmas: Better Together vs Daisy
+DEFENSE WINDOW 47 Better Together 4 Daisy
+KATMEZ seq=47 turn=9 seat=1 Daisy defends with Indestructible Cloth
+COMBAT 49 4 5 0 False [('DAMAGE_GUARD', None, 'APPLIED', 'Indestructible Cloth'), ('HEAL', None, 'NO_TARGETS', 'Better Together')] [('Annie Christmas', 12), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 2)]
+KATMEZ seq=49 turn=10 seat=1 CHOOSE_ONE
+KATMEZ seq=50 turn=10 seat=1 Daisy: Sisters in Arms vs Annie Christmas
+DEFENSE WINDOW 51 Sisters in Arms 3 Annie Christmas
+KATMEZ seq=51 turn=10 seat=0 Annie Christmas defends with Mississippi Queen
+FIGURES 53 [('f-0-hero', 'Annie Christmas', 11, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 2, 5, 3)]
+COMBAT 53 3 2 1 False [('DAMAGE_GUARD', None, 'NO_TARGETS', 'Mississippi Queen')] [('Annie Christmas', 11), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 2)]
+KATMEZ seq=53 turn=10 seat=1 begin maneuver
+KATMEZ seq=54 turn=10 seat=1 draw without moving
+KATMEZ seq=55 turn=11 seat=0 begin maneuver
+KATMEZ seq=56 turn=11 seat=0 draw without moving
+KATMEZ seq=57 turn=11 seat=0 Annie Christmas: Lagniappe vs Daisy
+DEFENSE WINDOW 58 Lagniappe 5 Daisy
+KATMEZ seq=58 turn=11 seat=1 no defense
+CHOICE 59 seat=0 kind=CHOOSE_ONE id=cmq7d7al70030wi74t7399a1m:ON_REVEAL:0-p0 optional=True options=[{'index': 0, 'label': '1 урона, 1 карт'}, {'index': 1, 'label': '2 урона, 2 карт'}]
+OPTIONS_PICK 59 0 1 урона, 1 карт
+KATMEZ seq=59 turn=11 seat=0 CHOOSE_ONE
+FIGURES 60 [('f-0-hero', 'Annie Christmas', 11, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 5), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 60 5 0 5 False [('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', None, 'NO_TARGETS', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe')] [('Annie Christmas', 11), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+KATMEZ seq=60 turn=12 seat=1 CHOOSE_ONE
+KATMEZ seq=60 turn=12 seat=1 CHOOSE_ONE
+KATMEZ seq=61 turn=12 seat=1 begin maneuver
+KATMEZ seq=62 turn=12 seat=1 Dr. Jill Trent moves to M23
+FIGURES 63 [('f-0-hero', 'Annie Christmas', 11, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+KATMEZ seq=63 turn=12 seat=1 Dr. Jill Trent: Utility Belt vs Annie Christmas
+DEFENSE WINDOW 64 Utility Belt 3 Annie Christmas
+KATMEZ seq=64 turn=12 seat=0 Annie Christmas defends with Mississippi Queen
+FIGURES 66 [('f-0-hero', 'Annie Christmas', 10, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 13, 5, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+CHOICE 66 seat=1 kind=CHOOSE_ONE id=cmq7d7au400ezwi7410oxa6j2-after-0-p0 optional=None options=[{'index': 0, 'label': 'Jill Trent recovers 1 health'}, {'index': 1, 'label': 'Move Jill Trent 1 space'}, {'index': 2, 'label': 'Draw 1 card'}]
+OPTIONS_PICK 66 0 Jill Trent recovers 1 health
+KATMEZ seq=66 turn=12 seat=1 CHOOSE_ONE
+COMBAT 67 3 2 1 False [('DAMAGE_GUARD', None, 'NO_TARGETS', 'Mississippi Queen'), ('JILL_GADGET', 0, 'APPLIED', 'Utility Belt'), ('CHOOSE_ONE', None, 'CHOICE', 'Utility Belt'), ('HEAL', None, 'NO_TARGETS', 'Utility Belt'), ('JILL_GADGET', 0, 'APPLIED', 'Utility Belt')] [('Annie Christmas', 10), ('Charlie', 0), ('Dr. Jill Trent', 13), ('Daisy', 0)]
+KATMEZ seq=67 turn=13 seat=0 Annie Christmas: Striking Beauty vs Dr. Jill Trent
+KATMEZ seq=67 turn=13 seat=0 Annie Christmas: Striking Beauty vs Dr. Jill Trent
+DEFENSE WINDOW 68 Striking Beauty 1 Dr. Jill Trent
+KATMEZ seq=68 turn=13 seat=1 no defense
+FIGURES 69 [('f-0-hero', 'Annie Christmas', 10, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 8, 5, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 69 3 0 3 False [('DAMAGE', 2, 'APPLIED', 'Striking Beauty')] [('Annie Christmas', 10), ('Charlie', 0), ('Dr. Jill Trent', 8), ('Daisy', 0)]
+KATMEZ seq=69 turn=13 seat=0 begin maneuver
+KATMEZ seq=70 turn=13 seat=0 draw without moving
+KATMEZ seq=71 turn=14 seat=1 CHOOSE_ONE
+KATMEZ seq=72 turn=14 seat=1 begin maneuver
+KATMEZ seq=73 turn=14 seat=1 draw without moving
+KATMEZ seq=74 turn=14 seat=1 Dr. Jill Trent: Utility Belt vs Annie Christmas
+DEFENSE WINDOW 75 Utility Belt 3 Annie Christmas
+KATMEZ seq=75 turn=14 seat=0 Annie Christmas defends with Slick Talker
+CHOICE 77 seat=0 kind=CHOOSE_ONE id=cmq7d7ala0036wi74p0gj291x:ON_REVEAL:0-p0 optional=True options=[{'index': 0, 'label': 'Поменять бойцов'}]
+OPTIONS_PICK 77 0 Поменять бойцов
+KATMEZ seq=77 turn=14 seat=0 CHOOSE_ONE
+OPTIONS_PICK 78 0 Jill Trent recovers 1 health
+KATMEZ seq=78 turn=14 seat=1 CHOOSE_ONE
+COMBAT 79 3 3 0 False [('CHOOSE_ONE', None, 'CHOICE', 'Slick Talker'), ('JILL_GADGET', 0, 'APPLIED', 'Utility Belt'), ('CHOOSE_ONE', None, 'CHOICE', 'Utility Belt'), ('HEAL', None, 'NO_TARGETS', 'Utility Belt'), ('JILL_GADGET', 0, 'APPLIED', 'Utility Belt')] [('Annie Christmas', 10), ('Charlie', 0), ('Dr. Jill Trent', 8), ('Daisy', 0)]
+KATMEZ seq=79 turn=15 seat=0 begin maneuver
+KATMEZ seq=80 turn=15 seat=0 draw without moving
+KATMEZ seq=80 turn=15 seat=0 draw without moving
+KATMEZ seq=81 turn=15 seat=0 Annie Christmas: Lagniappe vs Dr. Jill Trent
+KATMEZ seq=81 turn=15 seat=0 Annie Christmas: Lagniappe vs Dr. Jill Trent
+DEFENSE WINDOW 82 Lagniappe 5 Dr. Jill Trent
+KATMEZ seq=82 turn=15 seat=1 Dr. Jill Trent defends with Hypnotist
+OPTIONS_PICK 84 0 1 урона, 1 карт
+KATMEZ seq=84 turn=15 seat=0 CHOOSE_ONE
+FIGURES 85 [('f-0-hero', 'Annie Christmas', 10, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 5, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 85 5 3 2 False [('JILL_GADGET', 0, 'APPLIED', 'Hypnotist'), ('CHOOSE_ONE', None, 'CHOICE', 'Lagniappe'), ('DAMAGE', None, 'NO_TARGETS', 'Lagniappe'), ('DRAW_CARD', 1, 'APPLIED', 'Lagniappe')] [('Annie Christmas', 10), ('Charlie', 0), ('Dr. Jill Trent', 6), ('Daisy', 0)]
+KATMEZ seq=85 turn=16 seat=1 CHOOSE_ONE
+KATMEZ seq=85 turn=16 seat=1 CHOOSE_ONE
+KATMEZ seq=86 turn=16 seat=1 begin maneuver
+KATMEZ seq=87 turn=16 seat=1 draw without moving
+KATMEZ seq=88 turn=16 seat=1 Dr. Jill Trent: Gyroscopic Jetpack vs Annie Christmas
+DEFENSE WINDOW 89 Gyroscopic Jetpack 4 Annie Christmas
+KATMEZ seq=89 turn=16 seat=0 Annie Christmas defends with Long Shot
+FIGURES 91 [('f-0-hero', 'Annie Christmas', 9, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 5, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+CHOICE 91 seat=1 kind=MOVE id=cmq7d7aub00fbwi74cv0i8p7p:AFTER_COMBAT:0-p0 optional=True options=[]
+KATMEZ seq=91 turn=16 seat=1 MOVE
+FIGURES 92 [('f-0-hero', 'Annie Christmas', 9, 4, 4), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 92 4 3 1 False [('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack'), ('MOVE', None, 'CHOICE', 'Gyroscopic Jetpack'), ('JILL_GADGET', 0, 'APPLIED', 'Gyroscopic Jetpack')] [('Annie Christmas', 9), ('Charlie', 0), ('Dr. Jill Trent', 6), ('Daisy', 0)]
+KATMEZ seq=92 turn=17 seat=0 begin maneuver
+KATMEZ seq=93 turn=17 seat=0 draw without moving
+KATMEZ seq=94 turn=17 seat=0 begin maneuver
+KATMEZ seq=95 turn=17 seat=0 Annie Christmas moves to M23
+FIGURES 96 [('f-0-hero', 'Annie Christmas', 9, 5, 3), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+KATMEZ seq=96 turn=18 seat=1 CHOOSE_ONE
+KATMEZ seq=97 turn=18 seat=1 begin maneuver
+KATMEZ seq=98 turn=18 seat=1 draw without moving
+KATMEZ seq=99 turn=18 seat=1 Dr. Jill Trent: Laser Pen vs Annie Christmas
+DEFENSE WINDOW 100 Laser Pen 2 Annie Christmas
+KATMEZ seq=100 turn=18 seat=0 Annie Christmas defends with Keep Your Hands to Yourself
+FIGURES 102 [('f-0-hero', 'Annie Christmas', 8, 5, 3), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 102 2 3 0 False [('JILL_GADGET', 0, 'APPLIED', 'Laser Pen'), ('MOVE', None, 'NO_TARGETS', 'Keep Your Hands to Yourself'), ('DAMAGE', 1, 'APPLIED', 'Laser Pen'), ('JILL_GADGET', 0, 'APPLIED', 'Laser Pen')] [('Annie Christmas', 8), ('Charlie', 0), ('Dr. Jill Trent', 6), ('Daisy', 0)]
+KATMEZ seq=102 turn=19 seat=0 begin maneuver
+KATMEZ seq=103 turn=19 seat=0 draw without moving
+KATMEZ seq=104 turn=19 seat=0 begin maneuver
+KATMEZ seq=105 turn=19 seat=0 draw without moving
+KATMEZ seq=106 turn=20 seat=1 CHOOSE_ONE
+KATMEZ seq=107 turn=20 seat=1 begin maneuver
+KATMEZ seq=108 turn=20 seat=1 draw without moving
+KATMEZ seq=109 turn=20 seat=1 Dr. Jill Trent: Battle of Wits vs Annie Christmas
+DEFENSE WINDOW 110 Battle of Wits 2 Annie Christmas
+KATMEZ seq=110 turn=20 seat=0 Annie Christmas defends with Long Shot
+FIGURES 112 [('f-0-hero', 'Annie Christmas', 6, 5, 3), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 6, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 112 5 3 2 False [('JILL_GADGET', 3, 'APPLIED', 'Battle of Wits'), ('COMPARE_TOP_BOOSTS', 0, 'APPLIED', 'Battle of Wits'), ('JILL_GADGET', 0, 'APPLIED', 'Battle of Wits')] [('Annie Christmas', 6), ('Charlie', 0), ('Dr. Jill Trent', 6), ('Daisy', 0)]
+KATMEZ seq=112 turn=21 seat=0 begin maneuver
+KATMEZ seq=113 turn=21 seat=0 draw without moving
+KATMEZ seq=114 turn=21 seat=0 begin maneuver
+KATMEZ seq=115 turn=21 seat=0 draw without moving
+KATMEZ seq=116 turn=22 seat=1 CHOOSE_ONE
+KATMEZ seq=117 turn=22 seat=1 begin maneuver
+KATMEZ seq=118 turn=22 seat=1 draw without moving
+KATMEZ seq=119 turn=22 seat=1 begin maneuver
+KATMEZ seq=120 turn=22 seat=1 draw without moving
+KATMEZ seq=121 turn=23 seat=0 Annie Christmas: Striking Beauty vs Dr. Jill Trent
+DEFENSE WINDOW 122 Striking Beauty 1 Dr. Jill Trent
+KATMEZ seq=122 turn=23 seat=1 no defense
+FIGURES 123 [('f-0-hero', 'Annie Christmas', 6, 5, 3), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 3, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 123 1 0 1 False [('DAMAGE', 2, 'APPLIED', 'Striking Beauty')] [('Annie Christmas', 6), ('Charlie', 0), ('Dr. Jill Trent', 3), ('Daisy', 0)]
+KATMEZ seq=123 turn=23 seat=0 begin maneuver
+KATMEZ seq=124 turn=23 seat=0 draw without moving
+KATMEZ seq=125 turn=24 seat=1 CHOOSE_ONE
+KATMEZ seq=126 turn=24 seat=1 Dr. Jill Trent: Stasis Diffuser vs Annie Christmas
+DEFENSE WINDOW 127 Stasis Diffuser 3 Annie Christmas
+KATMEZ seq=127 turn=24 seat=0 Annie Christmas defends with Quite a Pair
+COMBAT 129 3 3 0 False [('REVEALED_CARD_CHOICE', 0, 'APPLIED', 'Quite a Pair'), ('SET_OPPONENT_CARD_VALUE', 3, 'APPLIED', 'Stasis Diffuser'), ('JILL_GADGET', 0, 'APPLIED', 'Stasis Diffuser'), ('JILL_GADGET', 0, 'APPLIED', 'Stasis Diffuser')] [('Annie Christmas', 6), ('Charlie', 0), ('Dr. Jill Trent', 3), ('Daisy', 0)]
+KATMEZ seq=129 turn=24 seat=1 begin maneuver
+KATMEZ seq=130 turn=24 seat=1 draw without moving
+KATMEZ seq=131 turn=25 seat=0 begin maneuver
+KATMEZ seq=132 turn=25 seat=0 draw without moving
+KATMEZ seq=133 turn=25 seat=0 begin maneuver
+KATMEZ seq=134 turn=25 seat=0 draw without moving
+KATMEZ seq=135 turn=26 seat=1 CHOOSE_ONE
+KATMEZ seq=136 turn=26 seat=1 begin maneuver
+KATMEZ seq=137 turn=26 seat=1 draw without moving
+KATMEZ seq=138 turn=26 seat=1 Dr. Jill Trent: Caught Red-Handed vs Annie Christmas
+DEFENSE WINDOW 139 Caught Red-Handed 1 Annie Christmas
+KATMEZ seq=139 turn=26 seat=0 Annie Christmas defends with Slick Talker
+OPTIONS_PICK 141 0 Поменять бойцов
+KATMEZ seq=141 turn=26 seat=0 CHOOSE_ONE
+CHOICE 142 seat=0 kind=DISCARD_CARDS id=discard-choice-cmq7d7aua00f9wi74o8enukrm:AFTER_COMBAT:0-141 optional=None options=[]
+KATMEZ seq=142 turn=26 seat=0 DISCARD_CARDS
+COMBAT 143 1 3 0 False [('CHOOSE_ONE', None, 'CHOICE', 'Slick Talker'), ('JILL_GADGET', 0, 'APPLIED', 'Caught Red-Handed'), ('OPPONENT_DISCARD', 1, 'CHOICE', 'Caught Red-Handed'), ('JILL_GADGET', 0, 'APPLIED', 'Caught Red-Handed')] [('Annie Christmas', 6), ('Charlie', 0), ('Dr. Jill Trent', 3), ('Daisy', 0)]
+KATMEZ seq=143 turn=27 seat=0 begin maneuver
+KATMEZ seq=144 turn=27 seat=0 draw without moving
+KATMEZ seq=145 turn=27 seat=0 begin maneuver
+KATMEZ seq=146 turn=27 seat=0 draw without moving
+KATMEZ seq=147 turn=28 seat=1 CHOOSE_ONE
+KATMEZ seq=148 turn=28 seat=1 begin maneuver
+KATMEZ seq=149 turn=28 seat=1 draw without moving
+KATMEZ seq=150 turn=28 seat=1 Dr. Jill Trent: Laser Pen vs Annie Christmas
+DEFENSE WINDOW 151 Laser Pen 2 Annie Christmas
+KATMEZ seq=151 turn=28 seat=0 Annie Christmas defends with Mississippi Queen
+FIGURES 153 [('f-0-hero', 'Annie Christmas', 5, 5, 3), ('f-0-sk0', 'Charlie', 0, 2, 1), ('f-1-hero', 'Dr. Jill Trent', 3, 6, 3), ('f-1-sk0', 'Daisy', 0, 5, 3)]
+COMBAT 153 2 2 0 False [('DAMAGE_GUARD', None, 'NO_TARGETS', 'Mississippi Queen'), ('JILL_GADGET', 0, 'APPLIED', 'Laser Pen'), ('DAMAGE', 1, 'APPLIED', 'Laser Pen'), ('JILL_GADGET', 0, 'APPLIED', 'Laser Pen')] [('Annie Christmas', 5), ('Charlie', 0), ('Dr. Jill Trent', 3), ('Daisy', 0)]
+KATMEZ seq=153 turn=29 seat=0 begin maneuver
+KATMEZ seq=154 turn=29 seat=0 draw without moving
+KATMEZ seq=155 turn=29 seat=0 Annie Christmas: Better Together vs Dr. Jill Trent
+DEFENSE WINDOW 156 Better Together 4 Dr. Jill Trent
+KATMEZ seq=156 turn=29 seat=1 no defense
+FINAL code=KATMEZ status=FINISHED game=cmx15ubx80009nw0sjq9f1q5g turn=29 seq=157 winner=cmq7d4b3z000ewi205ca0fphl
+FINAL FIGHTER Annie Christmas 5
+FINAL FIGHTER Charlie 0
+FINAL FIGHTER Dr. Jill Trent 0
+FINAL FIGHTER Daisy 0

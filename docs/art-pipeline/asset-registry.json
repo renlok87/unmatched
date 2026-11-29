@@ -5336,22 +5336,36 @@
     },
     {
       "id": "ASSET-GOLDEN-BAT-001",
-      "name": "GoldenBat (герой), новая фигура скилла 3d-model-pipeline",
+      "name": "Golden Bat",
       "category": "hero",
       "contentKey": null,
       "manifest06Row": null,
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "live-packaged-probe",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
-      "source3d": [],
-      "layers": [],
+      "source3d": [
+        {"path": "art/pipeline-candidates/ASSET-GOLDEN-BAT-001/20261129-tabletop-metal/golden-bat-sculpt.blend", "root": "repo", "kind": "file", "expect": "exists", "role": "Редактируемая скульптура Blender"}
+      ],
+      "layers": [
+        {
+          "layer": "TabletopMetal и витрина Golden Bat",
+          "stage": "live-packaged-probe",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/GoldenBat/TabletopMetal/Meshes/SK_GoldenBat_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Игровой меш"},
+            {"path": "/Game/PipelineCandidates/GoldenBat/HPLD/SM_GoldenBat_HP_Showcase", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Витрина"},
+            {"path": "docs/game-design/evidence/2026-11-29-legends-amaze/ue-motion-readback.json", "root": "repo", "kind": "file", "expect": "exists", "role": "Клипы и привязки Unreal"}
+          ]
+        }
+      ],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-golden-bat-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Независимая художественная приёмка фигуры и витрины.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
@@ -5361,6 +5375,42 @@
         {"path": "art/imagegen/concept-golden-bat-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},
         {"path": "/Game/PipelineCandidates/GoldenBat/H2LD", "root": "repo", "kind": "ue-asset", "expect": "planned", "role": "импорт этапа 7"}
       ]
+    },
+    {
+      "id": "ASSET-KAKODAEMON-001",
+      "name": "Kakodaemon",
+      "category": "sidekick",
+      "contentKey": null,
+      "manifest06Row": null,
+      "backlog": [],
+      "parent": "ASSET-PANDORA-001",
+      "instances": 2,
+      "status": "технически импортировано",
+      "stage": "live-packaged-probe",
+      "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
+      "sourceImages": {"recommended": []},
+      "source3d": [],
+      "layers": [
+        {
+          "layer": "TabletopMetal",
+          "stage": "live-packaged-probe",
+          "status": "технически импортировано",
+          "owner": "pipeline",
+          "paths": [
+            {"path": "/Game/PipelineCandidates/Kakodaemon/TabletopMetal/Meshes/SK_Kakodaemon_TabletopMetal", "root": "repo", "kind": "ue-asset", "expect": "exists", "role": "Игровой меш двух помощников"},
+            {"path": "docs/game-design/evidence/2026-11-29-legends-amaze/ue-motion-readback.json", "root": "repo", "kind": "file", "expect": "exists", "role": "Клипы и привязки Unreal"}
+          ]
+        }
+      ],
+      "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
+      "nextStep": "Проверка размещения, гибели и повторного призыва обоих помощников на доске.",
+      "blocker": null,
+      "doneCriteria": "Четыре клипа на одном риге. У каждого помощника свой игровой идентификатор, HP и положение.",
+      "acceptanceEvidence": [],
+      "evidence": [
+        {"path": "art/pipeline-candidates/ASSET-KAKODAEMON-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "Заявка фигуры"}
+      ],
+      "plannedPaths": []
     },
     {
       "id": "ASSET-JERSEY-DEVIL-001",
@@ -5567,19 +5617,20 @@
       "backlog": [],
       "parent": null,
       "instances": 1,
-      "status": "предложено",
-      "stage": "planned",
+      "status": "технически импортировано",
+      "stage": "live-packaged-probe",
       "ownership": {"existingFiles": "pipeline", "nextCandidates": "pipeline", "acceptance": "pipeline"},
       "sourceImages": {"recommended": []},
       "source3d": [],
       "layers": [],
       "manifest06": {"verificationStatusIn06": null, "drift": null, "proposedChange": null},
-      "nextStep": "Этап 1a скилла 3d-model-pipeline: концепт в работе (Codex, art/imagegen/concept-pandora-codex/); затем 1b/1c — виды front/side/back и лист.",
-      "blocker": "Нет: заявка этапа 0 заполнена (asset-card.yaml), гейты стопа не сработали. Этапы 2+ отложены пользователем 2026-10-13.",
+      "nextStep": "Игровая проверка ящика Пандоры и обоих помощников на двух досках.",
+      "blocker": null,
       "doneCriteria": "Этапы 0–7 скилла 3d-model-pipeline: ue-import-report passed, автотесты S08 PASS, кадры -Bench обеих досок осмотрены.",
       "acceptanceEvidence": [],
       "evidence": [
-        {"path": "art/pipeline-candidates/ASSET-PANDORA-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "заявка этапа 0"}
+        {"path": "art/pipeline-candidates/ASSET-PANDORA-001/asset-card.yaml", "root": "repo", "kind": "file", "expect": "exists", "role": "Заявка фигуры"},
+        {"path": "docs/game-design/evidence/2026-11-29-legends-amaze/ue-motion-readback.json", "root": "repo", "kind": "file", "expect": "exists", "role": "Клипы и привязки Unreal"}
       ],
       "plannedPaths": [
         {"path": "art/imagegen/concept-pandora-codex", "root": "repo", "kind": "file", "expect": "planned", "role": "концепт-лист этапа 1"},

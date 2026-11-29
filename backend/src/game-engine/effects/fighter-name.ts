@@ -15,8 +15,11 @@ export function fighterNameMatches(fighterName: string, effectName: string): boo
   };
   const f = fighterName.trim().toLowerCase();
   const alias = effectName.trim().toLowerCase();
-  const aliases: Record<string, string> = { holmes: 'sherlock holmes', ali: 'muhammad ali', houdini: 'harry houdini' };
+  const aliases: Record<string, string> = {
+    holmes: 'sherlock holmes', ali: 'muhammad ali', houdini: 'harry houdini',
+    annie: 'annie christmas', 'jill trent': 'dr. jill trent', tesla: 'nikola tesla', 'sea dog': 'seadog',
+  };
   const e = aliases[alias] ?? alias;
   const fBase = fighterName.replace(/\s+\d+$/, '').trim().toLowerCase();
-  return fBase === e || f === e || stem(fighterName) === stem(alias);
+  return fBase === e || f === e || stem(fighterName) === stem(alias) || stem(fighterName) === stem(e);
 }
