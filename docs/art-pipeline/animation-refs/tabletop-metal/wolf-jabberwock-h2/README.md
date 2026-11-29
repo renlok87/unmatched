@@ -14,6 +14,8 @@
 
 Пара реакции Бармаглота из Flow снята в Veo 3.1 Lite. В обоих вариантах по 94 кадра и один и тот же файл для Start и End. Полный ролик требует пересъёмки. A добавляет второй рывок и меняет силуэт груди и хвоста. B сохраняет фигуру лучше, но раскрывает крыло, удлиняет движение и выводит хвост за подставку в проекции. Для постановки на H2 выбраны отдельные подсказки B: небольшой наклон головы и запаздывание крыла на кадрах 20–24, направление складывания на кадрах 74–82. Короткое сжатие корпуса ставится на риге. [Слепой отбор реакции](../../../../../art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/review.json).
 
+Для пересъёмки реакции Бармаглота подготовлен промежуточный кадр акцента из H2. Он использует тот же ракурс, свет и размер 1536×864, что и нейтральный кадр. Края подставки совпали в трёх контрольных областях. [Кадр акцента](../../../../../art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/jabberwock-hit-accent-native.png) · [Замеры кадра](../../../../../art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/jabberwock-hit-accent.json).
+
 Для обеих фигур сняты нейтральный вид, профиль и стартовый кадр 16:9. Квитанции рядом с кадрами связывают каждый хэш с геометрией H2, проверенной на Marmoreal и Sarpedon.
 
 | Фигура | Действие | Вариант A | Вариант B |
@@ -70,6 +72,14 @@ Antigravity через Unreal Assistant создал Level Sequence с FK Contro
 Сохранённый AnimSequence заново открыт в Unreal. Проверены 57 поз с шагом в четверть кадра и совпадение хэшей 24 исходных пакетов. Диаметр фигуры достигает 78,36% клетки. Все 661 вершина опоры остаются на месте. Хвост и ведущая лапа проходят мимо обоих крыльев. Маркер `TechnicalContact` стоит на кадре 7. Игровой notify, VFX, SFX и допуск всей анимации остаются этапами после пересъёмки полной пары.
 
 [Пять кадров пробы](jabberwock-lunge-timing-probe/poses.jpg) · [Протокол](jabberwock-lunge-timing-probe/run.json) · [FBX анимации](jabberwock-lunge-timing-probe/AM_TheJabberwock_LungeAttack_TimingProbe.fbx).
+
+## Проба HitReact Бармаглота в Unreal Engine
+
+Для пробы на H2 использованы подсказки варианта B. Короткое сжатие корпуса поставлено на риге. В клипе 11 отсчётов при 24 кадрах/с и длительность 0,417 с. Акцент головы на кадре 3, исходная стойка с кадра 8 до конца. Повторный импорт и открытие подтвердили совпадение хэшей 24 исходных пакетов.
+
+Проверка 41 позы после экспорта из Unreal подтвердила неподвижность 661 опорной вершины и габарит 78,59% клетки. В проверенных участках крылья не пересекались с хвостом и челюстью. На Marmoreal и Sarpedon проверены кадры 0, 2, 3, 6 и 10. По 10 кадров на доску снято за два запуска изолированного клиента. Полная постановка Flow остаётся на пересъёмке.
+
+[Marmoreal](jabberwock-hitreact-timing-probe/marmoreal.jpg) · [Sarpedon](jabberwock-hitreact-timing-probe/sarpedon.jpg) · [Замеры и трассы](jabberwock-hitreact-timing-probe/run.json) · [FBX анимации](jabberwock-hitreact-timing-probe/AM_TheJabberwock_HitReact_TimingProbe.fbx).
 
 ## Проба Idle Волка в Unreal Engine
 
