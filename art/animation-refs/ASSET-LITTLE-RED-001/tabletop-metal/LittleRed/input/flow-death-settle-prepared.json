@@ -1,0 +1,123 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "LittleRed-DeathSettle",
+  "projectTitle": "Unmatched — LittleRed DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+    "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+    "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-death-f21.png",
+    "endSHA256": "6f414d26f6223120549447f441f5178c836873ad0c5576e563858d96b740672c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "little-red-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+    "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+      "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "LittleRed",
+    "assetId": "ASSET-LITTLE-RED-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_DeathSettle.AM_LittleRed_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_DeathSettle.uasset",
+      "sha256": "c0679c95b7caa737b87de6cb1ff677caef24803873048cd9576530e6bc9ba568"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_DeathSettle.fbx",
+      "sha256": "b6599a2c0f80c837f398c93efae09136150414cac8d796dc71958e9201bc4c56"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 18,
+      "rootDeltaUU": 0
+    },
+    "scope": "Native DeathSettle maxDisplacement=2.97194 UU, supportDrift=0.0 UU across 504 planted vertices.",
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "LittleRed-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы под капюшоном и груди в точную финальную позу.",
+      "prompt": "Four seconds of the exact silver Little Red tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Lower her hooded chin first a small amount, then let her upper chest settle smoothly into the supplied End while both arms, hatchet and basket move directly into the exact End pose.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/A/run.json",
+        "sha256": "2285754342b3e97a6992a06945b562a3d55a9000801fbc908ad43256b2033997"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "LittleRed-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание от плеч к точной финальной позе с удержанием.",
+      "prompt": "Four seconds of the exact silver Little Red tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders, followed by the upper chest and hooded head, settling directly into the exact supplied End pose and holding completely still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/B/run.json",
+        "sha256": "b8431e74e52c36f48e324399881c4d4a52b53cbb42d9af5795e1d4f6e462ea6c"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/DeathSettle/B/ref.mp4"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-death-f21.png",
+    "sha256": "6f414d26f6223120549447f441f5178c836873ad0c5576e563858d96b740672c",
+    "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-death-settle.json",
+    "proofSHA256": "9963138d56124b55ec2d1da8932c405b887148ea9010a2df4c9169efeb7264c8",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

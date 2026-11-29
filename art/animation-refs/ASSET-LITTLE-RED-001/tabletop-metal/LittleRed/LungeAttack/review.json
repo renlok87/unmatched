@@ -1,0 +1,81 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleRed-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y break the f00-f26 Start hold and peak ~10 frames early (X at f26 maxUpperVsStart=18.3, startHoldF0_16=12.74; Y at f25 mad=16.45, startHoldF0_16=10.31) before returning by f36-f44. Both shift lower-body/pedestal during lunge (X lo_S=6.73, ped_S=4.24; Y lo_S=7.57, ped_S=5.56 with f24 smear & f30 hatchet occlusion plus f92-f93 tail jump). Both have non-silent audio (-28.1 dBFS X, -20.3 dBFS Y). X f08-f36 provides a coherent right-arm wind-up/slash arc direction cue only."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail timing, anchor, and silent-audio gates: X winds up by f08 (up_S=9.62), peaks f26 (18.3) with lo_S=6.73/ped_S=4.24 at f24, settles cleanly f52-f93 (tailUpE=2.94) with -28.1 dBFS peak. Y peaks f25 (16.45) with heavier lo_S=7.57/ped_S=5.56, hatchet merge at f30, late f92-f93 drift (up_S=5.94, lo_S=4.6), and -20.3 dBFS peak."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Coherent right-hand hatchet wind-up and forward slash preserving silhouettes (f08-f36) with clean f52-f93 settle (tailUpE=2.94), but fires ~10 frames early (peak f26 vs f35), breaks f00-f26 Start hold, shifts lower/pedestal at f24, and peaks at -28.1 dBFS.",
+    "Y": "Fires ~10 frames early (peak f25) with heavier pedestal/lower shift (ped_S=5.56), hatchet blur/occlusion at f24-f30, late f92-f93 pose jump (up_S=5.94), and -20.3 dBFS audio spike."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "startFrame": 8,
+        "endFrame": 36,
+        "startSeconds": 0.3333333333333333,
+        "endSeconds": 1.5,
+        "allowed": "Right-arm hatchet wind-up and forward strike arc direction cue only; must be retimed ~10 frames later to peak near f35 with locked boots/skirt/pedestal/basket and silent audio.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native AM_LittleRed_LungeAttack f7 remains authority for grounded feet/pedestal. Drive f27-f46 lunge from right shoulder/forearm swing while pinning boots, skirt hem, left basket, and pedestal rim."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/ref.mp4",
+      "sha256": "e30a85aa509df4f61091b4870bf5bbc02e92b22efe56edb890a107e49b51442c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/ref.mp4",
+      "sha256": "362b185f880297fb0f42e0d76b9428be5b227a4c6e137d9b8c9a1d837f0dedb1"
+    }
+  ],
+  "packet": {
+    "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+    "clipId": "LittleRed-LungeAttack",
+    "variantMapSha256": "41b36e49e812a45fbbd495bbec9e865a8b396ef691900700aff88366723ec00d",
+    "payloadSha256": {
+      "brief.md": "a15479e07a6f1be9ce81cab0354ca313391e295aa175679932993b310415a15b",
+      "end.png": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+      "figure.png": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+      "metrics.json": "d1e34afff4ccafb3cb7364b3f80e26191c164d2ecbeb1634ecd2ac749beb8b32",
+      "native-f7.png": "e812f40a9d18c944d9af95aed15a3131469284bb24c5a54389d0397fe329554c",
+      "profile.png": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+      "X-dense.jpg": "dbbde9aa78869b4c4e4e339620c85744df617adba71e29a8d2ad7ab5d55afbad",
+      "X-frames.jpg": "cc50aa6a443fd750e7ba3c60a13a8f83528a332eb81adb58c199c76ebdb530a6",
+      "X.mp4": "5ca2bf14ebac3d5827b93a904f1e15c2ebca9af80ebdb1baca69bb5e7d8ebd25",
+      "Y-dense.jpg": "d27e359d582a9d8feabedeacacd7656a031593404bdd6f2b8e9cfd0eed8a80be",
+      "Y-frames.jpg": "e7b412d5c2dbbf172a2fd9423e902d184cc35fdf1c182469ea1a3683f95ec846",
+      "Y.mp4": "e61458674432f55048cfafaa66e9285e7c0d4334ef008f1cb779dd6173d55473"
+    }
+  }
+}

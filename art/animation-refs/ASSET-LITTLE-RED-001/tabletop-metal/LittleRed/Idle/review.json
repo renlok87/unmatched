@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "LittleRed-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "b37ecac026a7af1e2a0fee0238063344a6d47803dfab823929e1889674c75d67",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Neither X nor Y satisfies the f00-f30 Start hold, f35-36 upper-body-only accent, or f42-f93 motionless hold. X drifts from f00 (up_S 2.38->8.38 at f30) to a late f44 peak (up_S 9.71, lo_S 8.67) and never settles (f93 up_E 4.43, ped_S 2.27, bg_S 2.99). Y breaks Start hold early (f24 peak up_S 5.94, lo_S 4.64), dips at f36 (2.81) instead of accenting, then sways again peaking at f60 (up_S 7.26, lo_S 5.85) with tail drift through f93 (up_E 4.07, ped_S 2.19). Both stay silent and keep core silhouette/props intact."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail timing, lower-body anchor, and end-hold gates despite silent audio (X -60.7/-49.0 dBFS; Y -69.9/-55.8 dBFS) and intact hood/hatchet/basket/boots. X startHoldF0_16_maxUpS=6.57, f30=8.38, peaks f44 (9.71, maxLoS=8.67, maxPedS=2.27, maxBg=3.02), tailF72_end_maxUpE=7.15. Y startHoldF0_16_maxUpS=5.07 (f24=5.94), trough at f36 (2.81), second sway at f60 (7.26, maxLoS=5.85, maxPedS=2.19, maxBg=2.90), tailF72_end_maxUpE=6.33."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Silent with intact sculpt/props, but drifts immediately from f00 into a broad full-body sway peaking late at f44 (up_S=9.71, lo_S=8.67) and never settles across f42-f93 (ped_S=2.27, bg_S=3.02).",
+    "Y": "Silent with slightly smaller amplitude and intact sculpt/props, but sways twice (f24 up_S=5.94, f60 up_S=7.26, lo_S=5.85) with a trough at f36 and persistent tail/background drift through f93."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_LittleRed_Idle (maxDisplacement=0.83 UU, 0.0 UU support drift) remains authority. Both Flow candidates couple upper-body motion to lower-body/pedestal/background drift without isolated f35-36 accent."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/ref.mp4",
+      "sha256": "b44691b67ace2c2deded89a28627a950ec26d8feee33ceb3fa8618a5fb80dea5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/ref.mp4",
+      "sha256": "e28e49ee1d961322ffd6a3ff23883ee22afef1c34c5655f9e2a4f9e84b8d82c0"
+    }
+  ],
+  "packet": {
+    "packetId": "b37ecac026a7af1e2a0fee0238063344a6d47803dfab823929e1889674c75d67",
+    "clipId": "LittleRed-Idle",
+    "variantMapSha256": "821983c1670af701993cfc1a0e90f17977b8236c88d5ccc5f596f2fefcd0d53f",
+    "payloadSha256": {
+      "brief.md": "5755bbe247d1e948c04cdc92258bffddfedff86cfae77eaa8a3ca16d8dfd95ac",
+      "end.png": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+      "figure.png": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+      "metrics.json": "8df92ffa7aa192b4d6709d8dba42248fcd04aa6025b02c81d6562f73569546aa",
+      "native-f15.png": "4c9a696c391ded787e308730687d4552652c122d9fab274f036f7d848dd005c7",
+      "profile.png": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+      "X-dense.jpg": "ef5cea2d6d76549675bf094c97585122d67a9960c9717d721f8d048329bb0b65",
+      "X-frames.jpg": "1939acdf3ee1b8fe44e0081fd6377d76f8379428569ce28e56712ffd97358cec",
+      "X.mp4": "c0db88a610ccaf42374b41cdb3a039de2d1f611d281d3ac7f4af200a1db5e1ba",
+      "Y-dense.jpg": "f525e7ff7b5224ff53188b06f1dca68442886b6bc274809dc4e1b1701e74acb1",
+      "Y-frames.jpg": "5b5c743b4afaac63f045f9d85db971e0da75295c37e5c90743c8061876b8eca0",
+      "Y.mp4": "28fde2a36e17b3ac1da168dd2671d4e68ae4d80454e5dd898666da6e7b4d1b11"
+    }
+  }
+}

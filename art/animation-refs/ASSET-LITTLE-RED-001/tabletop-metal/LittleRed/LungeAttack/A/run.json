@@ -2,20 +2,161 @@
   "id": "LittleRed-LungeAttack-A",
   "clip": "LittleRed-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
     "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
-    "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png"
+    "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+    "endSHA256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+    "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+      "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Ручной топор справа, корзина на левом предплечье. Короткий быстрый срез топором сбоку от корзины. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the identical supplied Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press her upper chest slightly forward and swing the right forearm and short hatchet forward in one crisp compact arc, then return cleanly while the left hand keeps the basket low and steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb",
+  "runtimeBaseline": {
+    "fighterKey": "LittleRed",
+    "assetId": "ASSET-LITTLE-RED-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_LungeAttack.AM_LittleRed_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_LungeAttack.uasset",
+      "sha256": "0f7a0fc5d3b5f3e3867d0821244c24d9822249264afc5f2b41269067e4149aa5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_LungeAttack.fbx",
+      "sha256": "c9c7fd9b17e2163fc4b3c9381382063d246af64cf9169c0d4034bb327138d8ed"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 7,
+      "rootDeltaUU": 0
+    },
+    "scope": "Native LungeAttack maxDisplacement=3.98101 UU, supportDrift=0.0 UU across 504 planted vertices."
+  },
+  "boundedDirection": "Короткий рубящий выпад правым предплечьем с топором и быстрый возврат.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/run.json",
+    "sha256": "6e0d8f73fee40cb1017d5b0aee519be5367e99054e8bf6fb88105906268fddc8"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/ref.mp4",
+    "sha256": "e30a85aa509df4f61091b4870bf5bbc02e92b22efe56edb890a107e49b51442c"
+  },
+  "submittedAt": "2026-11-29T12:28:46.000Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "c9aa13ac",
+  "mediaUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb/edit/d51ae407-da19-4ddd-9a6b-2d6c18e5ce4b",
+  "downloadRequestedAt": "2026-11-29T12:31:05.000Z",
+  "downloadedAt": "2026-11-29T12:31:05.340751+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/ref.mp4",
+    "sha256": "e30a85aa509df4f61091b4870bf5bbc02e92b22efe56edb890a107e49b51442c",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "382117"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 26,
+        "seconds": 1.083
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_swinging_hatchet_c9aa13ac.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -56.3,
+      "max_volume": -28.1
+    }
+  },
+  "verifiedAt": "2026-11-29T12:31:46.580Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Ручной топор справа, корзина на левом предплечье. Короткий быстрый срез топором сбоку от корзины. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb"
 }

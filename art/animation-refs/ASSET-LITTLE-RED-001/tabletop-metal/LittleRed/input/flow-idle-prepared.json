@@ -1,0 +1,125 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "LittleRed-Idle",
+  "projectTitle": "Unmatched — LittleRed Idle A-B",
+  "projectUrl": "https://flow.google.com/project/dfe9307d-d7ee-4313-a936-955ec2d6f92a",
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+    "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+    "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+    "endSHA256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+    "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+      "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "LittleRed",
+    "assetId": "ASSET-LITTLE-RED-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_Idle.AM_LittleRed_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_Idle.uasset",
+      "sha256": "0300de2c9d7315084c13a34e7c1fa9ffd151450f64d2e645cb1f3239cfc1a485"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_Idle.fbx",
+      "sha256": "7a68a6a425bc6f3062929eb20a6aa0f1f6d92cf800c51e6b9a2d707f9053b4d6"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 16,
+      "rootDeltaUU": 0
+    },
+    "scope": "Native Idle maxDisplacement=0.83027 UU, supportDrift=0.0 UU across 504 planted vertices."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.25,
+    "oneAccentAround": 1.48,
+    "exactEndFrom": 1.75,
+    "holdEndUntil": 4,
+    "maxMotionWindow": 0.5,
+    "minimumStillFraction": 0.875
+  },
+  "reviewPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/review.json",
+  "variants": [
+    {
+      "id": "LittleRed-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Крошечный поворот головы под капюшоном с неподвижной корзиной.",
+      "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the supplied matching Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn her hooded head slightly as if glancing cautiously and return smoothly, keeping her shoulders, right-hand hatchet and left-hand basket nearly still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/run.json",
+        "sha256": "968e537168065f054dff1b5652b48bace4e5666fd55a16a8bcf8969744c3a427"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "LittleRed-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный вдох грудью с зафиксированными топором и корзиной.",
+      "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the supplied matching Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let her upper chest rise almost imperceptibly with a tiny settle of the cloak shoulders and return cleanly, keeping the hatchet upright and the basket steady.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/run.json",
+        "sha256": "02bb8d5ae7d07cd84ca2286f0636de313a02ec2258399063430f664d08749572"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/ref.mp4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-idle-f15.png",
+    "sha256": "4c9a696c391ded787e308730687d4552652c122d9fab274f036f7d848dd005c7",
+    "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-idle.json",
+    "proofSHA256": "f89c3e21295a01af689032b178c3d22fad263767e041b39d2daeca0e5b8639d9",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

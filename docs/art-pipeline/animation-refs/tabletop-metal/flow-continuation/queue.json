@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T11:56:27+00:00",
+  "updatedAt": "2026-11-29T12:36:10+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -18695,15 +18695,684 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleRed-Idle",
+      "projectTitle": "Unmatched — LittleRed Idle A-B",
+      "projectUrl": "https://flow.google.com/project/dfe9307d-d7ee-4313-a936-955ec2d6f92a",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "endSHA256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+        "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+          "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleRed",
+        "assetId": "ASSET-LITTLE-RED-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_Idle.AM_LittleRed_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 16,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_Idle.uasset",
+          "sha256": "0300de2c9d7315084c13a34e7c1fa9ffd151450f64d2e645cb1f3239cfc1a485"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_Idle.fbx",
+          "sha256": "7a68a6a425bc6f3062929eb20a6aa0f1f6d92cf800c51e6b9a2d707f9053b4d6"
+        },
+        "boardProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+          "boards": [
+            "Marmoreal",
+            "Sarpedon"
+          ],
+          "frame": 16,
+          "rootDeltaUU": 0
+        },
+        "scope": "Native Idle maxDisplacement=0.83027 UU, supportDrift=0.0 UU across 504 planted vertices."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.25,
+        "oneAccentAround": 1.48,
+        "exactEndFrom": 1.75,
+        "holdEndUntil": 4,
+        "maxMotionWindow": 0.5,
+        "minimumStillFraction": 0.875
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/review.json",
+      "variants": [
+        {
+          "id": "LittleRed-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Крошечный поворот головы под капюшоном с неподвижной корзиной.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the supplied matching Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn her hooded head slightly as if glancing cautiously and return smoothly, keeping her shoulders, right-hand hatchet and left-hand basket nearly still.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/run.json",
+            "sha256": "968e537168065f054dff1b5652b48bace4e5666fd55a16a8bcf8969744c3a427"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/ref.mp4",
+            "sha256": "b44691b67ace2c2deded89a28627a950ec26d8feee33ceb3fa8618a5fb80dea5"
+          },
+          "submittedAt": "2026-11-29T12:24:03.000Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "68563a34",
+          "mediaUrl": "https://flow.google.com/asb/ANqvLOZ3x4fI6fuBBRKa_S5bQTFYiEpbx_0QQ3vq0E5vOSeF2cDcrdk91HZ4vpo9MT_nlcLeG24BBANdQ8px2X8XkStFy-dVWxzJS-sOy020icmEceM4_oLHnSvGTLvOeMPuR61ImgXFEleR88u3WLD-Zcwg6jsv1qNzZsFxcfoecw",
+          "downloadRequestedAt": "2026-11-29T12:26:34.000Z",
+          "downloadedAt": "2026-11-29T12:26:34.358329+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/ref.mp4",
+            "sha256": "b44691b67ace2c2deded89a28627a950ec26d8feee33ceb3fa8618a5fb80dea5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "362055"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figurine_turning_head_68563a34.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -60.7,
+              "max_volume": -49.0
+            }
+          },
+          "verifiedAt": "2026-11-29T12:27:34.004Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "b37ecac026a7af1e2a0fee0238063344a6d47803dfab823929e1889674c75d67",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/review.json"
+          }
+        },
+        {
+          "id": "LittleRed-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Едва заметный вдох грудью с зафиксированными топором и корзиной.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the supplied matching Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let her upper chest rise almost imperceptibly with a tiny settle of the cloak shoulders and return cleanly, keeping the hatchet upright and the basket steady.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/run.json",
+            "sha256": "02bb8d5ae7d07cd84ca2286f0636de313a02ec2258399063430f664d08749572"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/ref.mp4",
+            "sha256": "e28e49ee1d961322ffd6a3ff23883ee22afef1c34c5655f9e2a4f9e84b8d82c0"
+          },
+          "submittedAt": "2026-11-29T12:24:18.000Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "f32df6aa",
+          "mediaUrl": "https://flow.google.com/asb/ANqvLOYLpBPfxP_Hua8bSbHK2B4b9ensAYXiqNoBjIhg-4QkTdMt8G6Y6VhJAqwpMnoHGWER4cQg6dbwbbWRU4r305OPJe_GLlf_S1aqeqRjdzu2WL7i_87DHvSKiQafSPG7jplW29YjU3BgCsPnySpS4TShIKn-jL0Ot5yx2b24Bw",
+          "downloadRequestedAt": "2026-11-29T12:26:15.000Z",
+          "downloadedAt": "2026-11-29T12:26:15.213601+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/ref.mp4",
+            "sha256": "e28e49ee1d961322ffd6a3ff23883ee22afef1c34c5655f9e2a4f9e84b8d82c0",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "341046"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_subtle_movement…_f32df6aa.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -69.9,
+              "max_volume": -55.8
+            }
+          },
+          "verifiedAt": "2026-11-29T12:27:34.004Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "b37ecac026a7af1e2a0fee0238063344a6d47803dfab823929e1889674c75d67",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-idle-f15.png",
+        "sha256": "4c9a696c391ded787e308730687d4552652c122d9fab274f036f7d848dd005c7",
+        "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-idle.json",
+        "proofSHA256": "f89c3e21295a01af689032b178c3d22fad263767e041b39d2daeca0e5b8639d9",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "b37ecac026a7af1e2a0fee0238063344a6d47803dfab823929e1889674c75d67",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleRed-LungeAttack",
+      "projectTitle": "Unmatched — LittleRed LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "endSHA256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+        "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+          "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleRed",
+        "assetId": "ASSET-LITTLE-RED-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_LungeAttack.AM_LittleRed_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_LungeAttack.uasset",
+          "sha256": "0f7a0fc5d3b5f3e3867d0821244c24d9822249264afc5f2b41269067e4149aa5"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_LungeAttack.fbx",
+          "sha256": "c9c7fd9b17e2163fc4b3c9381382063d246af64cf9169c0d4034bb327138d8ed"
+        },
+        "boardProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+          "boards": [
+            "Marmoreal",
+            "Sarpedon"
+          ],
+          "frame": 7,
+          "rootDeltaUU": 0
+        },
+        "scope": "Native LungeAttack maxDisplacement=3.98101 UU, supportDrift=0.0 UU across 504 planted vertices."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "LittleRed-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий рубящий выпад правым предплечьем с топором и быстрый возврат.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the identical supplied Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press her upper chest slightly forward and swing the right forearm and short hatchet forward in one crisp compact arc, then return cleanly while the left hand keeps the basket low and steady.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/run.json",
+            "sha256": "6e0d8f73fee40cb1017d5b0aee519be5367e99054e8bf6fb88105906268fddc8"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/ref.mp4",
+            "sha256": "e30a85aa509df4f61091b4870bf5bbc02e92b22efe56edb890a107e49b51442c"
+          },
+          "submittedAt": "2026-11-29T12:28:46.000Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c9aa13ac",
+          "mediaUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb/edit/d51ae407-da19-4ddd-9a6b-2d6c18e5ce4b",
+          "downloadRequestedAt": "2026-11-29T12:31:05.000Z",
+          "downloadedAt": "2026-11-29T12:31:05.340751+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/ref.mp4",
+            "sha256": "e30a85aa509df4f61091b4870bf5bbc02e92b22efe56edb890a107e49b51442c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "382117"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_swinging_hatchet_c9aa13ac.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -56.3,
+              "max_volume": -28.1
+            }
+          },
+          "verifiedAt": "2026-11-29T12:31:46.580Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "LittleRed-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот правого плеча вперёд с подачей топора и возвратом.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the identical supplied Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Lead with a small forward rotation of her right shoulder and upper torso so the upright hatchet advances in one clean beat, then reset smoothly with the basket held steady at her left side.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/run.json",
+            "sha256": "f55b80bed63282ccbfa67c9d88c71f0c08c26dba0a4024b5fea4e6f5096f7720"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/ref.mp4",
+            "sha256": "362b185f880297fb0f42e0d76b9428be5b227a4c6e137d9b8c9a1d837f0dedb1"
+          },
+          "submittedAt": "2026-11-29T12:29:00.000Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "56537ba3",
+          "mediaUrl": "https://flow.google.com/project/31b84f34-2ec1-40dc-96c2-020a89bfddeb/edit/d9323db2-ba80-4c7e-a4ab-3980f505e6e5",
+          "downloadRequestedAt": "2026-11-29T12:30:32.000Z",
+          "downloadedAt": "2026-11-29T12:30:32.250310+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/ref.mp4",
+            "sha256": "362b185f880297fb0f42e0d76b9428be5b227a4c6e137d9b8c9a1d837f0dedb1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "370557"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 26,
+                "seconds": 1.083
+              },
+              {
+                "frame": 35,
+                "seconds": 1.458
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_striking_with_h…_56537ba3.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -55.8,
+              "max_volume": -20.3
+            }
+          },
+          "verifiedAt": "2026-11-29T12:31:46.580Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-lunge-f7.png",
+        "sha256": "e812f40a9d18c944d9af95aed15a3131469284bb24c5a54389d0397fe329554c",
+        "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-lunge.json",
+        "proofSHA256": "7f1c01ab2756c47e11dd333dfdfdb46b477fd98eb292185ead069732c0fd24ca",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "68cbbcc512163f7ee759674d4083cb0b92895e244c0876f23b0821436e579fa8",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/LungeAttack/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "LittleRed-Idle-A",
+  "nextGenerationVariant": "SunWukong-Idle-A",
   "nextPair": {
-    "clip": "LittleRed-Idle",
-    "status": "planned",
-    "figure": "LittleRed",
-    "assetId": "ASSET-LITTLE-RED-001",
-    "note": "Next planned figure after completing all 4 BloodyMary clips (66 pairs / 132 variants verified)."
+    "schema": "unmatched.tabletop.flow-pair/1",
+    "provider": "Google Flow",
+    "browser": "Google Chrome",
+    "chromeProfile": "Natalya (Работа)",
+    "settings": {
+      "mode": "Video",
+      "type": "Frames",
+      "model": "Veo 3.1 - Lite",
+      "durationSeconds": 4,
+      "aspectRatio": "16:9",
+      "resolution": "720p",
+      "outputCount": 1,
+      "quotedCreditsPerGeneration": 5
+    },
+    "clip": "SunWukong-Idle",
+    "projectTitle": "Unmatched — SunWukong Idle A-B",
+    "projectUrl": null,
+    "status": "prepared",
+    "input": {
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.png",
+      "sha256": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "endPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.png",
+      "endSHA256": "12c79744ab8a54a0049246e503ca96253a1719453ed4965f54a08bc6b10e2f3c",
+      "flowAssetName": "gemini-landscape.png",
+      "flowEndAssetName": "gemini-landscape.png",
+      "profileCheck": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/side.png",
+      "profileCheckSHA256": "7619ff65d4487d56ae7c4d01267306b9a71016016351ad49aec9c5a3b1f97d28",
+      "studioReceipt": {
+        "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/gemini-landscape.json",
+        "sha256": "c29360004ee0f8ff094bfcf5f59f3bf14e75c1eb15ce850ae04aa14933d75461"
+      },
+      "studioRecipe": {
+        "path": "tools/art/render_tabletop_gemini_input.py",
+        "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+      },
+      "resolution": [
+        1536,
+        864
+      ]
+    },
+    "runtimeBaseline": {
+      "fighterKey": "SunWukong",
+      "assetId": "ASSET-SUN-WUKONG-001",
+      "sourceGate": "source_identified",
+      "runtimeAsset": "/Game/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle.AM_SunWukong_Idle",
+      "runtimeFPS": 24,
+      "runtimeIntervals": 56,
+      "runtimeKeys": 57,
+      "runtimeLoop": true,
+      "durationSeconds": 2.3333333333333335,
+      "nativeBoardFrame": 16,
+      "installedAnimation": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/SunWukong/H2Anim/AM_SunWukong_Idle.uasset",
+        "sha256": "67a58a52010832a2f66a4c220a1c456fe3e4dfe58b7f0cf5dac1a11d6d90cd92"
+      },
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-SUN-WUKONG-001/20261129-combat-motion-source/AM_SunWukong_Idle.fbx",
+        "sha256": "26c80714f4127c97d8c67ffaf9db24f162cdf010fb883fcc60651658bf6b57de"
+      }
+    },
+    "referenceTimingSeconds": {
+      "holdStartUntil": 1.25,
+      "oneAccentAround": 1.48,
+      "exactEndFrom": 1.75,
+      "holdEndUntil": 4,
+      "maxMotionWindow": 0.5,
+      "minimumStillFraction": 0.875
+    },
+    "reviewPath": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/review.json",
+    "variants": [
+      {
+        "id": "SunWukong-Idle-A",
+        "variant": "A",
+        "status": "prepared",
+        "boundedDirection": "Короткий поворот головы с выверенной опорой на вертикальный посох.",
+        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the supplied matching Start and End images. Keep his sculpted monkey-king face, crown band and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall ornate staff upright in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn his head slightly to scan forward and return cleanly, keeping the upright staff tip planted on the pedestal and his torso steady.",
+        "previousPreparedReceipt": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/A/run.json",
+          "sha256": "a64fb78f1d5333007b48b1d40447189e3be24f45935173acc60cc43b6cf27770"
+        },
+        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/A/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/A/ref.mp4"
+        }
+      },
+      {
+        "id": "SunWukong-Idle-B",
+        "variant": "B",
+        "status": "prepared",
+        "boundedDirection": "Лёгкий подъём груди и плеч при неподвижном посохе и хвосте.",
+        "prompt": "Four seconds of the exact silver armored monkey warrior tabletop miniature in the supplied matching Start and End images. Keep his sculpted monkey-king face, crown band and spiky hair, closed mouth, layered ornate armor and curled tail behind his left hip, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall ornate staff upright in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let his upper chest and armored shoulders rise almost imperceptibly and settle cleanly, keeping the right hand closed on the upright staff and left arm quiet.",
+        "previousPreparedReceipt": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/run.json",
+          "sha256": "05a5249bb6ce9f795710afa618af87acb4aa2a62260106ac68034de46250ca1f"
+        },
+        "resultReceipt": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/run.json",
+        "export": {
+          "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/Idle/B/ref.mp4"
+        }
+      }
+    ],
+    "peakControl": {
+      "status": "control_prepared",
+      "frame": 15,
+      "fps": 24,
+      "timeSeconds": 0.625,
+      "path": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/sun-wukong-idle-f15.png",
+      "sha256": "e310b6a158a035f97a4fbe4b34cb5d42fffc69c7a112aa9f50eca8c02749bf88",
+      "proof": "art/animation-refs/ASSET-SUN-WUKONG-001/tabletop-metal/SunWukong/input/flow-native-idle.json",
+      "proofSHA256": "04fb05d74b14f33ba8f3b42cce2a6d1cd262ac82a45987f9273384af1c9e793f",
+      "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+    }
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -19516,6 +20185,34 @@
         "proofSHA256": "bb0783c9ea61e65db7bb05624df819e5a4e5a98cdd94bec005a51b60ca7e90ed",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
+    },
+    "LittleRed-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-idle-f15.png",
+        "sha256": "4c9a696c391ded787e308730687d4552652c122d9fab274f036f7d848dd005c7",
+        "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-idle.json",
+        "proofSHA256": "f89c3e21295a01af689032b178c3d22fad263767e041b39d2daeca0e5b8639d9",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "LittleRed-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-lunge-f7.png",
+        "sha256": "e812f40a9d18c944d9af95aed15a3131469284bb24c5a54389d0397fe329554c",
+        "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-lunge.json",
+        "proofSHA256": "7f1c01ab2756c47e11dd333dfdfdb46b477fd98eb292185ead069732c0fd24ca",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
     }
   },
   "retakePilots": [
@@ -19538,6 +20235,16 @@
       "reason": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again.",
       "receipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/flow-incomplete.json",
       "projectUrl": "https://flow.google.com/project/4b7521d7-4215-471f-ada7-18058fb48c3a"
+    },
+    "LittleRed": {
+      "figure": "LittleRed",
+      "status": "hold_new_Flow_submissions_for_this_source",
+      "clip": "LittleRed-HitReact",
+      "variant": "LittleRed-HitReact-B",
+      "observedAt": "2026-11-29T12:35:00Z",
+      "reason": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again.",
+      "receipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/flow-incomplete.json",
+      "projectUrl": "https://flow.google.com/project/de83f95d-e925-4bdc-ae49-ffc569c7c822"
     }
   },
   "incompletePairs": {
@@ -19683,6 +20390,207 @@
         "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
       },
       "incompleteAttemptPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/flow-incomplete.json"
+    },
+    "LittleRed-HitReact": {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "LittleRed-HitReact",
+      "projectTitle": "Unmatched — LittleRed HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/de83f95d-e925-4bdc-ae49-ffc569c7c822",
+      "status": "provider_blocked_incomplete",
+      "input": {
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "sha256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "endPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.png",
+        "endSHA256": "54537c9ad3dce5dafea3af42c03ba800af4b6a58e64dbdb1d53416895d48481d",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/side.png",
+        "profileCheckSHA256": "7e59442bb27c37a99a45ea4bf18cfbc877c7e88b43a18466be296b9cf8bb629c",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/gemini-landscape.json",
+          "sha256": "4213e85ef8c0903f4b31dd4ec802ae5b5a489db97c27871f3dfdddd45d8a8216"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "LittleRed",
+        "assetId": "ASSET-LITTLE-RED-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_HitReact.AM_LittleRed_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/LittleRed/H2Anim/AM_LittleRed_HitReact.uasset",
+          "sha256": "aedb656d03afb3436806b42214d4cb21b95f7875b8611a2fe2d66b28bf4b71a7"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-LITTLE-RED-001/20261129-combat-motion-source/AM_LittleRed_HitReact.fbx",
+          "sha256": "87caf17624d4fba04a9545215193a7c6eb6f9c8b5c68443355516db1ad942a27"
+        },
+        "boardProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+          "boards": [
+            "Marmoreal",
+            "Sarpedon"
+          ],
+          "frame": 2,
+          "rootDeltaUU": 0
+        },
+        "scope": "Native HitReact maxDisplacement=4.91138 UU, supportDrift=0.0 UU across 504 planted vertices."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.18,
+        "oneAccentAround": 1.42,
+        "exactEndFrom": 1.82,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/review.json",
+      "variants": [
+        {
+          "id": "LittleRed-HitReact-A",
+          "variant": "A",
+          "status": "file_verified",
+          "boundedDirection": "Короткий откат верхней части груди и головы назад с сохранением хватов.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the identical supplied Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.18 s. Show one restrained recoil near 1.42 s, return to exact Start by 1.82 s and hold through 4.00 s. Silent locked studio shot. Let her upper chest and hooded head recoil slightly backward in one short beat and recover cleanly, keeping both feet planted, the right-hand hatchet upright and the left-hand basket gripped.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/run.json",
+            "sha256": "9b0790d113e3f8133e0c19ad80c5a45a94ea31c74214c47dedea30a19563260e"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/ref.mp4",
+            "sha256": "fbeef354306010ca34259587800b48366e85a4d7882186aff82145624024f7b9"
+          },
+          "submittedAt": "2026-11-29T12:33:10.000Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "87875925",
+          "mediaUrl": "https://flow.google.com/project/de83f95d-e925-4bdc-ae49-ffc569c7c822/edit/cc7ed864-6f21-4d69-9b01-efc05f7e344c",
+          "downloadRequestedAt": "2026-11-29T12:34:46.000Z",
+          "downloadedAt": "2026-11-29T12:34:46.115512+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/ref.mp4",
+            "sha256": "fbeef354306010ca34259587800b48366e85a4d7882186aff82145624024f7b9",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "314623"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 28,
+                "seconds": 1.167
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 44,
+                "seconds": 1.833
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figurine_recoiling_sli…_87875925.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.5,
+              "max_volume": -28.9
+            }
+          },
+          "verifiedAt": "2026-11-29T12:36:10+00:00"
+        },
+        {
+          "id": "LittleRed-HitReact-B",
+          "variant": "B",
+          "status": "blocked",
+          "boundedDirection": "Короткое поджатие плеч назад с мгновенным возвратом в исходную стойку.",
+          "prompt": "Four seconds of the exact silver Little Red tabletop miniature in the identical supplied Start and End images. Keep her sculpted hooded face and closed mouth, pointed cloak hood, laced bodice and layered skirt, both laced boot soles planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single short hatchet upright in her right hand and the single woven covered basket hanging from her left hand intact. Hold exact Start through 1.18 s. Show one restrained recoil near 1.42 s, return to exact Start by 1.82 s and hold through 4.00 s. Silent locked studio shot. Draw both shoulders briefly back and slightly inward as the hatchet guards close to her side, then settle immediately back into exact Start without opening either hand grip.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/B/run.json",
+            "sha256": "67abf1104b1695faf1a37d71fb593d92a0905e549eb969c91d32d3b298fbf5ac"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/B/ref.mp4"
+          },
+          "submittedAt": "2026-11-29T12:33:23.000Z",
+          "inputVerified": true,
+          "mediaUrl": "https://flow.google.com/project/de83f95d-e925-4bdc-ae49-ffc569c7c822/edit/c1e24568-91db-4cd8-b450-0f2c5db37b01",
+          "blocker": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again.",
+          "providerObservation": {
+            "state": "failed",
+            "reasonCode": "third_party_content_provider",
+            "observedAt": "2026-11-29T12:35:00Z"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/little-red-hit-f2.png",
+        "sha256": "bf2f9d9bcdc6288ab87184ef32d13e79c73d7c004be4f326a708efe4c6fb0a1a",
+        "proof": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/input/flow-native-hit-react.json",
+        "proofSHA256": "cab148abfd954ac7dc363409e6d97f6e73866e8adda6efb27c9899e3b0aafb9f",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "incompleteAttemptPath": "art/animation-refs/ASSET-LITTLE-RED-001/tabletop-metal/LittleRed/HitReact/flow-incomplete.json"
     }
   }
 }
