@@ -409,6 +409,14 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   Trail.bValid = false;
   TestEqual("no trail, no push", S08AudioCues::PushedFighters(Trail, OwnerOf).Num(), 0);
 
+  for (const TCHAR* Name : {TEXT("Dracula"), TEXT("Invisible Man"), TEXT("Shakespeare"),
+                           TEXT("The Wayward Sisters")}) {
+    const FString Key = S08AudioBank::CharacterKey(Name);
+    TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
+              S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
+  }
+  TestEqual("no selection voice for an unknown hero", S08AudioCues::HeroSelectVoiceDelayMs(FString()), INDEX_NONE);
+
   // Medusa's gaze head and the placement cascade
   TestTrue("gaze head", S08AudioCues::IsMedusaGazeHead(TEXT("ability-medusa-target-p3")));
   TestFalse("another head", S08AudioCues::IsMedusaGazeHead(TEXT("card-effect-17")));

@@ -1119,9 +1119,6 @@ void AS08FlowGameMode::PlayHeroSelectSting(const FString& HeroName) {
   const FString Bank = FString::Printf(TEXT("STG-SELECT-%s"), *Key);
   if (S08AudioBank::Find(Bank)) PlayBankSfx(Bank, TEXT("Music"), TEXT("select"));
   DelayedSounds.RemoveAll([](const FS08DelayedSound& D) { return D.SoundClass == TEXT("VO") && D.BankId == TEXT("SELECT"); });
-  if ((Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN")) &&
-      S08AudioBank::Find(FString::Printf(TEXT("VO-%s-SELECT"), *Key))) {
-    // Their select stings are 1.9 s. Leave room for the voice to play on its own.
-    DelaySoundVo(TEXT("SELECT"), Key, 2000);
-  }
+  const int32 VoiceDelayMs = S08AudioCues::HeroSelectVoiceDelayMs(Key);
+  if (VoiceDelayMs != INDEX_NONE) DelaySoundVo(TEXT("SELECT"), Key, VoiceDelayMs);
 }

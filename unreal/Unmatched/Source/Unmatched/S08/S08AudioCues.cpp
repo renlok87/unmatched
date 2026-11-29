@@ -2,9 +2,18 @@
 
 #include "../S09/S09OpponentView.h"
 #include "S08FlowController.h"
+#include "S08AudioBank.h"
 
 bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
   return HeadId.StartsWith(TEXT("ability-medusa-target"), ESearchCase::IgnoreCase);
+}
+
+int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
+  if (Key != TEXT("DRACULA") && Key != TEXT("INVISIBLEMAN") && Key != TEXT("WILLIAMSHAKESPEARE") &&
+      Key != TEXT("WAYWARDSISTER")) {
+    return INDEX_NONE;
+  }
+  return S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT")) ? 2000 : INDEX_NONE;
 }
 
 TArray<FString> S08AudioCues::PushedFighters(const FS09LastMovement& Trail,
