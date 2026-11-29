@@ -2,20 +2,150 @@
   "id": "Ashigaru-LungeAttack-B",
   "clip": "Ashigaru-LungeAttack",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
     "sha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
-    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "endSHA256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
+    "profileCheckSHA256": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.json",
+      "sha256": "1c9b97ba06d76b9384e85d16625627f594362b3a2261989c630bb369ac65e347"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная яри справа, спинное знамя закреплено. Укол из-за короткого отвода древка, знамя остаётся в габарите. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/d02408dd-5010-4c13-a1a8-7995236239a3",
+  "runtimeBaseline": {
+    "fighterKey": "Ashigaru",
+    "assetId": "ASSET-ASHIGARU-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_LungeAttack.AM_Ashigaru_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_LungeAttack.uasset",
+      "sha256": "526c1e7858cfb89ca36fc0458404da7743d8233d7a1e3b34039c448d307932fe"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261129-combat-motion-source/AM_Ashigaru_LungeAttack.fbx",
+      "sha256": "d5b7bb826ebb0377c0101135b21bc010324faa8a5b8c109d77d9548e7ee3eb6b"
+    }
+  },
+  "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+  "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/ref.mp4",
+    "sha256": "b4a892ac36d863611bb3eeee99a5bdc7dde165e23d18f65299839dc9a092cf9c"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/run.json",
+    "sha256": "8ca8eeb35de0be64679d48370d594dbfc2fe7bdc608f053a2053c8fece72ed6b"
+  },
+  "submittedAt": "2026-11-29T13:35:51Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "1755c7e0",
+  "mediaUrl": "https://flow.google.com/project/d02408dd-5010-4c13-a1a8-7995236239a3/edit/71fd8f00-86bc-4e6d-8bf3-51117cd29172",
+  "downloadRequestedAt": "2026-11-29T13:37:32Z",
+  "downloadedAt": "2026-11-29T13:37:31.822314+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/ref.mp4",
+    "sha256": "b4a892ac36d863611bb3eeee99a5bdc7dde165e23d18f65299839dc9a092cf9c",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "247158"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 24,
+        "seconds": 1.0
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Armored_soldier_striking_with_spear_1755c7e0.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.3,
+      "max_volume": -42.1
+    }
+  },
+  "verifiedAt": "2026-11-29T13:38:22.109Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "ce707be5fb69836acb26e4a2789dddda8afb12ed4aca10444ecc5eb226865189",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная яри справа, спинное знамя закреплено. Укол из-за короткого отвода древка, знамя остаётся в габарите. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/d02408dd-5010-4c13-a1a8-7995236239a3"
 }

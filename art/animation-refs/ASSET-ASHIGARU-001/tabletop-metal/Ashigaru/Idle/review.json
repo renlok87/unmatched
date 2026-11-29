@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Ashigaru-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "e1e106b4390d377de4a5bcdcb57c6b6ccfc4cdcf6566fd8bc7845deeb1afcd52",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: both X and Y peak around f52-f53 (2.17-2.21s) when they should already be back at Start by f54, exhibit non-returning tail motion and pedestal/bg drift (ped_S 2.06/2.35, bg_S 3.05/3.00), and fail silence (-55.0 / -49.2 dBFS). X is closer in restraint than Y (which yaws strongly and unfurls/swings the back sashimono banner broadside), but neither offers a clean isolated cue window."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strict gates: > -60 dBFS audio (-55.0 / -49.2 dBFS), late peak at f52-f53 (up_S 6.42 / 9.45) instead of f34 with f54 return, lower-body/pedestal/bg drift (lo_S 4.10/5.96), and non-returning tails through f93 (up_S 3.58 / 5.42). X preserves geometry better but drifts globally; Y suffers sashimono banner morphing/unfurling across f30-f62, yaw, and tail rebound."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Drifts early during Start hold (up_S 2.23->3.00 by f16), peaks late at f52 (mad=6.42, maxLoS=4.10, maxPedS=2.06, bg_S=3.05) with global/exposure drift rather than isolated accent, fails tail return (tailF72_end_maxUpE=4.96, f93=3.58), audio max -55.0 dBFS.",
+    "Y": "Holds Start through f16 (2.27), then yaws right and morphs/unfurls the back sashimono banner broadside across f30-f62 peaking at f53 (mad=9.45, maxLoS=5.96, maxPedS=2.35), rebounds late at f93 (up_S=5.42, bg_S=3.00), audio max -49.2 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Ashigaru_Idle remains authority. X shows global drift peaking late at f52; Y yaws and morphs the back sashimono banner."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/A/ref.mp4",
+      "sha256": "c9be743e1a791e754dff1e1d3de9173a1def022b0ca570209393612a416cf75c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/B/ref.mp4",
+      "sha256": "8736618b5e682714153cae1d744acc96b73cb4a53449699223cbaea6a554058c"
+    }
+  ],
+  "packet": {
+    "packetId": "e1e106b4390d377de4a5bcdcb57c6b6ccfc4cdcf6566fd8bc7845deeb1afcd52",
+    "clipId": "Ashigaru-Idle",
+    "variantMapSha256": "b84f285a3dc05f85d7ed4532647e1a32e06d57a0e6b9b64737ccb7ce3181d51d",
+    "payloadSha256": {
+      "brief.md": "b99c79c7405d5d79896947defa05a8a9326020239c72f636694274ead46e0a99",
+      "end.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "figure.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "metrics.json": "75235ca191cd1d787d10a2d3ea89999e0eaee2928b4a6244e945bc342b266505",
+      "native-f15.png": "1404a53e0becf511bc051159cfbca99d0d87cd51d0d796d152326ed7f4bffb69",
+      "profile.png": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+      "X-dense.jpg": "0fd89618853b3f74e6a1cf7ed9a73c5002796e950e7dd15b39ec487f16574422",
+      "X-frames.jpg": "478c388a07bbaf62898b39acb4f2ecf2b29d043efd274a85c46343c1034e4d48",
+      "X.mp4": "843c55aefcb8aec813c293c2b5d59aad3a97b5e920d0bbbec0124622d7c19065",
+      "Y-dense.jpg": "1be78291f2ae37c760cfcb9f418eb3d82f92bad205d344292c4bf25c0f7dc515",
+      "Y-frames.jpg": "fdc4b778c5ff4ef370a1c9899fce2a2aa3efeebcd2665aff8f2ad3efae9fa670",
+      "Y.mp4": "e554b5a511c47b7206a3803ca6384238620a302975358c0fdaa78e42b8571a98"
+    }
+  }
+}

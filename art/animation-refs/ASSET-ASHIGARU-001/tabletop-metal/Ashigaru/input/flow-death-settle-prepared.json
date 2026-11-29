@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Ashigaru-DeathSettle",
+  "projectTitle": "Unmatched — Ashigaru DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "sha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "endPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/ashigaru-death-f21.png",
+    "endSHA256": "8aefebfe81b728b1307f4bbac582e749ef5d59e30880dc1c321342d2c5f7227c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "ashigaru-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
+    "profileCheckSHA256": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.json",
+      "sha256": "1c9b97ba06d76b9384e85d16625627f594362b3a2261989c630bb369ac65e347"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Ashigaru",
+    "assetId": "ASSET-ASHIGARU-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_DeathSettle.AM_Ashigaru_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_DeathSettle.uasset",
+      "sha256": "e96ac09487c63d78749a198d3f53ea66470fc7ab2827cc434024e15a13f26d82"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261129-combat-motion-source/AM_Ashigaru_DeathSettle.fbx",
+      "sha256": "623e690bc87b553d2dc46716b9f2262369856299487a5a3f9835b12ca01a84b1"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Ashigaru-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/A/run.json",
+        "sha256": "f7b8f608229f5dda4c4ea5c3572064050dac370d8bc82c0b3521d1604b98a853"
+      }
+    },
+    {
+      "id": "Ashigaru-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/run.json",
+        "sha256": "9b69759124361a7ff62a7e08a4037390d92be03a13d1f23876c0bd12b90e22f0"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/ashigaru-death-f21.png",
+    "sha256": "8aefebfe81b728b1307f4bbac582e749ef5d59e30880dc1c321342d2c5f7227c",
+    "proof": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/flow-native-death-settle.json",
+    "proofSHA256": "1268af5ea4494ffaaf737026146976720b3806f67fce09f4467d4556e76ff838",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

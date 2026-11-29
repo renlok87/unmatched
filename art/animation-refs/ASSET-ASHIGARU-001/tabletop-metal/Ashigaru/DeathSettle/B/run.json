@@ -2,20 +2,151 @@
   "id": "Ashigaru-DeathSettle-B",
   "clip": "Ashigaru-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
     "sha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
-    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/ashigaru-death-f21.png",
+    "endSHA256": "8aefebfe81b728b1307f4bbac582e749ef5d59e30880dc1c321342d2c5f7227c",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "ashigaru-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
+    "profileCheckSHA256": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.json",
+      "sha256": "1c9b97ba06d76b9384e85d16625627f594362b3a2261989c630bb369ac65e347"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная яри справа, спинное знамя закреплено. Подгибает одно колено, древко опускается сбоку. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/6ae83942-ad9d-4aaf-a4b2-04f8a07dbd31",
+  "runtimeBaseline": {
+    "fighterKey": "Ashigaru",
+    "assetId": "ASSET-ASHIGARU-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_DeathSettle.AM_Ashigaru_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_DeathSettle.uasset",
+      "sha256": "e96ac09487c63d78749a198d3f53ea66470fc7ab2827cc434024e15a13f26d82"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261129-combat-motion-source/AM_Ashigaru_DeathSettle.fbx",
+      "sha256": "623e690bc87b553d2dc46716b9f2262369856299487a5a3f9835b12ca01a84b1"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/ref.mp4",
+    "sha256": "df66d7a7d0e9f19ff71e7d4090f6b932b034325c60b60e03924e38c205c9885c"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/run.json",
+    "sha256": "9b69759124361a7ff62a7e08a4037390d92be03a13d1f23876c0bd12b90e22f0"
+  },
+  "submittedAt": "2026-11-29T13:45:17Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "1ba8e7c3",
+  "mediaUrl": "https://flow.google.com/project/6ae83942-ad9d-4aaf-a4b2-04f8a07dbd31/edit/c1dafe2b-64d6-4b6c-8381-c8ce9cd93ec6",
+  "downloadRequestedAt": "2026-11-29T13:46:43Z",
+  "downloadedAt": "2026-11-29T13:46:42.777452+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/ref.mp4",
+    "sha256": "df66d7a7d0e9f19ff71e7d4090f6b932b034325c60b60e03924e38c205c9885c",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "353828"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 53,
+        "seconds": 2.208
+      },
+      {
+        "frame": 74,
+        "seconds": 3.083
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_soldier_lowering_torso_1ba8e7c3.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.1,
+      "max_volume": -29.3
+    }
+  },
+  "verifiedAt": "2026-11-29T13:47:27.929Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "A",
+    "packetId": "a7c1db0d9ebbfc690f26add4f480d299e1234d309a62c2a58eb83936c087ba2b",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная яри справа, спинное знамя закреплено. Подгибает одно колено, древко опускается сбоку. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/6ae83942-ad9d-4aaf-a4b2-04f8a07dbd31"
 }

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Ashigaru-HitReact",
+  "projectTitle": "Unmatched — Ashigaru HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "sha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "endPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "endSHA256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
+    "profileCheckSHA256": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.json",
+      "sha256": "1c9b97ba06d76b9384e85d16625627f594362b3a2261989c630bb369ac65e347"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Ashigaru",
+    "assetId": "ASSET-ASHIGARU-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_HitReact.AM_Ashigaru_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_HitReact.uasset",
+      "sha256": "9d9701504eb112bd78b2528e7fd009443f0cee6a5c7ae0cfc7f1127cd972a5ad"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261129-combat-motion-source/AM_Ashigaru_HitReact.fbx",
+      "sha256": "737edd7442c37335278217e7b7bb995a42726ee1c6742d9502ae170867b4dbac"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Ashigaru-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/A/run.json",
+        "sha256": "d7e2c7e59d78213851d161ee0afa79b6e1cb259b85412d9872a9ad1b140b649c"
+      }
+    },
+    {
+      "id": "Ashigaru-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/B/run.json",
+        "sha256": "63fa0232f4a09f38b5e996ff1a520281492dec459293f3ed9623beeb8968c880"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/ashigaru-hit-f2.png",
+    "sha256": "b6eb236773780873177845bf2b6a7b1fc5f865c2997b78c14def65a1cdaee747",
+    "proof": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/flow-native-hit-react.json",
+    "proofSHA256": "84a243f171730945873e14b38d0a63e7479234fc1e27edb266befbb63c36983c",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Ashigaru-Idle",
+  "projectTitle": "Unmatched — Ashigaru Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "sha256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "endPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.png",
+    "endSHA256": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/side.png",
+    "profileCheckSHA256": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/gemini-landscape.json",
+      "sha256": "1c9b97ba06d76b9384e85d16625627f594362b3a2261989c630bb369ac65e347"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Ashigaru",
+    "assetId": "ASSET-ASHIGARU-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_Idle.AM_Ashigaru_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Ashigaru/H2Anim/AM_Ashigaru_Idle.uasset",
+      "sha256": "ea598f8e1b839b22f41f1f15f064dfdf66b9527620fd10e4000800d97fc24870"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ASHIGARU-001/20261129-combat-motion-source/AM_Ashigaru_Idle.fbx",
+      "sha256": "129aba25917819c5cd493a40d7e3f43a9ffc46709130b030570167873a270c67"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/review.json",
+  "variants": [
+    {
+      "id": "Ashigaru-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/A/run.json",
+        "sha256": "47fea0a091446b8b24c759e1fb72e1c130bdbbc446b7674f891bf25075f88c4d"
+      }
+    },
+    {
+      "id": "Ashigaru-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver armored foot soldier tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, conical jingasa war hat, vertical back sashimono banner behind his left shoulder, layered lamellar tunic and armored greaves, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall upright yari spear in his right hand resting on the pedestal and his empty left hand intact. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/Idle/B/run.json",
+        "sha256": "b0ab5f9896ac560a8dbdd13dabd0c4f86ec11635859992fc90e2982a7b21c92f"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/ashigaru-idle-f15.png",
+    "sha256": "1404a53e0becf511bc051159cfbca99d0d87cd51d0d796d152326ed7f4bffb69",
+    "proof": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/input/flow-native-idle.json",
+    "proofSHA256": "c9259b08a8da2a3e30cb623e9fea97a6465cae8fb37842227e1200cdf761c911",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

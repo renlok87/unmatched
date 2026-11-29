@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Ashigaru-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "a7c1db0d9ebbfc690f26add4f480d299e1234d309a62c2a58eb83936c087ba2b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: neither settles onto exact end.png motionless across f53-f95 (both pass through target early ~f28-f36, overshoot into deep slump through f72-f76, and rebound upward f76-f95 with tailF72_end_maxUpE 10.85 / 9.18), plus > -60 dBFS audio (-29.3 / -37.9 dBFS). Y is preferred as direction_cue_only in f18-f32 for its cleaner initial forward bow toward end.png (up_E=5.93 at f28, ped_S=1.48) with upright yari spear and intact identity."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Strict retake: neither holds exact end.png across f53-f95, both overshoot deeply past end.png and rebound late (tailF72_end_maxUpE 10.85 / 9.18, maxLoS 6.25 / 5.58, maxPedS 2.63 / 2.23), and both violate silence (-29.3 / -37.9 dBFS). Y f20-f32 provides a usable forward-bow direction cue toward end.png (up_E 8.33->5.93, ped_S 1.40-1.57) with vertical spear before f36+ overshoot."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start f00-f17 (2.22), bows through f32-f35 (up_E=7.18), overshoots into deep slump through f76 (up_S=11.22, up_E=10.85, maxLoS=6.25), then rebounds sharply upward through f95 (up_E=8.82 at f93, maxPedS=2.63), audio max -29.3 dBFS.",
+    "Y": "Holds Start f00-f17 (2.22), bows cleanly forward toward end.png across f20-f32 (up_E=5.93 at f28, ped_S 1.40-1.57) with upright spear and intact jingasa/banner, then overshoots into deep slump f40-f70 (up_S=10.75, up_E=10.24, maxLoS=5.58) and rebounds upward through f95 (tailF72_end_maxUpE=9.18, maxPedS=2.23), audio max -37.9 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": "f20-f32",
+        "note": "Both reviewers unanimously selected Y f18-f32 / f20-f32 as a clean initial forward bow of head, jingasa, and sashimono toward end.png (up_E 5.93, ped_S 1.40-1.57) with upright yari spear anchored before f36+ slump overshoot and late rebound.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native installed AM_Ashigaru_DeathSettle remains authority; Y f20-f32 serves as initial forward bow onset cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/A/ref.mp4",
+      "sha256": "5f3d0c4f05ec826881c73db5d7370c10643ac744cd700e4e0695a16cd297519d"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/DeathSettle/B/ref.mp4",
+      "sha256": "df66d7a7d0e9f19ff71e7d4090f6b932b034325c60b60e03924e38c205c9885c"
+    }
+  ],
+  "packet": {
+    "packetId": "a7c1db0d9ebbfc690f26add4f480d299e1234d309a62c2a58eb83936c087ba2b",
+    "clipId": "Ashigaru-DeathSettle",
+    "variantMapSha256": "051355f16859297f4a8ac7e2dcfe580918e54f06225d9f413c8fd12f8ce26382",
+    "payloadSha256": {
+      "brief.md": "2545d722b4433857e274e89eb3e771dcadf561ea4eda1b2d1bd1db162036a24b",
+      "end.png": "8aefebfe81b728b1307f4bbac582e749ef5d59e30880dc1c321342d2c5f7227c",
+      "figure.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "metrics.json": "0949473d773a6332845058bdbc4d33f75d2b0f519f08021fb331a58a0a29e302",
+      "profile.png": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+      "X-dense.jpg": "ec8349fd5f17bca0b6d3a242c859a77a68801d8bfd83c4236b7d6029abd09d63",
+      "X-frames.jpg": "c2067c932d50c65ede91d045b6f28334e1e4673c5d221370f6c06a42eac609a5",
+      "X.mp4": "b442c8715c7d4d4a04f90d0c3b79122f4fbe3246e86f4488b549e17e1e6d3a46",
+      "Y-dense.jpg": "ce9334d5a07bb09b3b91eb7072cc4382c2cb8e88f49bc1fb6269a9f585d09f7a",
+      "Y-frames.jpg": "1fccac49e4dafc9c3afd08c06a2d5b2c72b3aed982279fbd4d2dedbb2e5b6297",
+      "Y.mp4": "72d15e1cf79615e74cf591112609baa1b5234e39e9cb61d33961ece393303843"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Ashigaru-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "917622377e4c23346077b15127672ca8eee3212b41dc95b2858a1f355c1d1ed8",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: both fail silence (-29.3 / -27.0 dBFS), fail f26 Start hold, and fail to deliver a crisp recoil at f32-34 recovering by f44. X executes an off-brief sideways spear-thrust/lunge with ~90 deg yaw, foot slide (lo_S=9.73, ped_S=6.07), and unfurled banner peaking at f56 (up_S=15.75). Y keeps spear/stance anchored better (preferred staging concept) but spends motion on an early f16-f26 left-arm raise (peak f19 mad=9.38) before tail drift/banner shift at f92-f95 (up_S=8.27)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Strict retake for both: X completely breaks silhouette, yaw, stance, spear, banner, timing (f56 mad=15.75, ped_S=6.07), and audio (-29.3 dBFS). Y keeps feet/spear anchored conceptually but breaks early at f12-f16 with an off-brief left-arm raise (f19 mad=9.38), audible peak (-27.0 dBFS), and severe late tail drift/banner morphing at f92-f95 (up_S=8.27, lo_S=5.27, ped_S=2.62), leaving no clean recoil cue window."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start by f20 (up_S=9.90) into a sideways spear-thrust/yaw lifting spear off pedestal (maxLoS=9.73, maxPedS=6.07) and unfurling banner peaking at f56 (mad=15.75, tailF72_end_maxUpE=8.84), audio max -29.3 dBFS.",
+    "Y": "Keeps spear and stance grounded better than X, but breaks Start early at f12-f16 with an outward left-arm raise peaking at f19 (mad=9.38), returns near f44 (2.18), then breaks pose with banner widening/drift at f92-f95 (up_S=8.27, lo_S=5.27, ped_S=2.62), audio max -27.0 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Ashigaru_HitReact remains authority. X performs a sideways spear-thrust with yaw; Y performs an early left-arm raise and late f92-f95 banner drift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/A/ref.mp4",
+      "sha256": "2f4d11770052daf04b3744ed01469d0291dcb26a9df17650762963b668aebc2b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/HitReact/B/ref.mp4",
+      "sha256": "3b9e3cff860523044ddaa6bec3084bda2d91be977b5bc4242d7b7d79cd6ca125"
+    }
+  ],
+  "packet": {
+    "packetId": "917622377e4c23346077b15127672ca8eee3212b41dc95b2858a1f355c1d1ed8",
+    "clipId": "Ashigaru-HitReact",
+    "variantMapSha256": "6820c897e4cc8c7d3d5e88d63251eeb4193c896291b0a8648299a73dd8ef8944",
+    "payloadSha256": {
+      "brief.md": "936e75dfc91a8cadd0d55d4e26a61a770db35e79216a85516cdedad7261a74d4",
+      "end.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "figure.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "metrics.json": "dbc20b9795cf32bc888f48458330a6c738e4ffac131986ba501c08e857a4b123",
+      "native-f2.png": "b6eb236773780873177845bf2b6a7b1fc5f865c2997b78c14def65a1cdaee747",
+      "profile.png": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+      "X-dense.jpg": "54ab7e637cc6df5da5e4a5a60355eb4cdc600a531fa42093bccf6358c2c3320c",
+      "X-frames.jpg": "38ddda6ae0183e8035b4e0677244faae97ddb46c942814fff0a262d064d13af7",
+      "X.mp4": "d4a20ddbba62a19ff364e56f5062b9d451d69fbde3c5cd4fca1e8ff83c0c2607",
+      "Y-dense.jpg": "73d6e348c571467a5a28807b366769e3143e54d3296972d5497f6b04e2cafd13",
+      "Y-frames.jpg": "06d242501a35d5b0144e5cf3366a02b0cac3215a2e26b16296d46f97ee496c36",
+      "Y.mp4": "994597623ec4e1adcb67cbee0db65951caffba3f69aab6cbeafc3d69d7c89832"
+    }
+  }
+}

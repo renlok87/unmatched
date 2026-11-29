@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Ashigaru-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "ce707be5fb69836acb26e4a2789dddda8afb12ed4aca10444ecc5eb226865189",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y miss the required f26-f46 forward lunge strike entirely—staying frozen across the 1.45s strike window (up_S ~2.08-2.17)—then suffer late non-returning background/pedestal/exposure drift through f93 (X bg_S=3.24, ped_S=2.08, up_S=4.76; Y bg_S=3.10, ped_S=1.87, up_S=2.94) alongside > -60 dBFS audio (-19.4 / -42.1 dBFS)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail strictly: dead/absent strike in f26-f46 (f32-f36 up_S 2.08-2.17, step_up<=0.21), audio > -60 dBFS (X mean -58.8/max -19.4; Y max -42.1 dBFS), and monotonic non-returning tail drift through f93 (X up_S 4.76, lo_S 3.54, bg_S 3.24; Y up_S 2.94, bg_S 3.10). No usable strike window."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Static across f00-f48 with zero forward lunge near f35 (up_S 2.08-2.17), then drifts late across f48-f93 (up_S=4.76, lo_S=3.54, ped_S=2.08, bg_S=3.24), audio mean -58.8 / max -19.4 dBFS.",
+    "Y": "Static across f00-f36 with zero forward lunge near f35 (up_S 2.09-2.10), then exhibits monotonic pedestal/background/figure drift through f93 (up_S=2.94, lo_S=2.01, ped_S=1.87, bg_S=3.10), audio max -42.1 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Ashigaru_LungeAttack remains authority. Both Flow candidates stay frozen across the f26-f46 strike window and only drift late in the tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/A/ref.mp4",
+      "sha256": "51845696e1ce1094797de9cf4b8d36ca132419d2efeb426417e9b8ddcfb0fbd5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ASHIGARU-001/tabletop-metal/Ashigaru/LungeAttack/B/ref.mp4",
+      "sha256": "b4a892ac36d863611bb3eeee99a5bdc7dde165e23d18f65299839dc9a092cf9c"
+    }
+  ],
+  "packet": {
+    "packetId": "ce707be5fb69836acb26e4a2789dddda8afb12ed4aca10444ecc5eb226865189",
+    "clipId": "Ashigaru-LungeAttack",
+    "variantMapSha256": "9731a83e278ebfc25a2f05adfdf96f7140b736a86b11a5be7910ebe6c814a1f3",
+    "payloadSha256": {
+      "brief.md": "e9c6f567ab9b508b70b95fd058a1116efc98323bee816601868debb2973eb930",
+      "end.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "figure.png": "99eb50a63501e7735d42d13b6aa081a6dfab82065314b2f0b36ddd72d61b2790",
+      "metrics.json": "e30acc84ff356e1d45e3faacc14497ac40bf24dba4dece5c4c60d61d46046c38",
+      "native-f7.png": "67e631f76fd238246645c50af1896a42f215ee592901dcd57bdbd2af912d44ed",
+      "profile.png": "814c0ae201be4052200c5168f294aa63a2a74ec40bbe0dacad0c8ae5e38be614",
+      "X-dense.jpg": "ab39939e3faef197db84d6f363356b054acfc568e1d256bc31d8d83008307ee0",
+      "X-frames.jpg": "233cd5bc11b05cee18769034a48d5b1e99a2efe0455f2e9e167057a7fbc399f0",
+      "X.mp4": "64d803ab82aaf50df8df82fc3f65a6608dfc5bca2f07e2758495c0fd6830cc8c",
+      "Y-dense.jpg": "db9a00e4f202ecd32c0c6719669c72fc03a366a5956f54ea577f1437b886fd39",
+      "Y-frames.jpg": "29cb78bbe0f6fed8256ac1601f6df219ff6ac5404cca5e70acca9669cc387060",
+      "Y.mp4": "c58e1640c3f039cef41d590c9a4e104103cc80401e6a20a924b5495c575b1618"
+    }
+  }
+}
