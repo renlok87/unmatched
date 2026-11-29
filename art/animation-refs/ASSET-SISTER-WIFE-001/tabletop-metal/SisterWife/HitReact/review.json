@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SisterWife-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "283f2be7eef1d5f90a5380e4f093c0e07fadd3d3aa2313cd7a0aa620bc3b8cff",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-0.4 dBFS) and Y (-29.7 dBFS) fail silent audio (<= -60 dBFS); X has maxPedestalVsStart 5.75 and a delayed sideways fold lingering through f68 (tailF72_end_maxUpE 7.23); Y breaks early at f20 with skirt-base shift (maxLowerVsStart 10.79) and breaks again at f92-f93 (tailF85_end_maxLoS 10.73)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-0.4 / -29.7 dBFS > -60 dBFS); X spikes maxPedestalVsStart 5.75 at f30 and folds into an oversized waist-bow lingering f44-f68 (mad 15.91, tailF72_end_maxUpE 7.23); Y breaks early at f20, yaws (maxLowerVsStart 10.79), and breaks tail at f92-f93 (tailF85_end_maxLoS 10.73)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -0.4 dBFS). Holds f0-f24 (up_S 2.13-2.33), spikes pedestal at f28-f36 (f30 maxPedestalVsStart=5.75) with wide-flung arms, then folds deeply sideways across f44-f68 (f60 mad=15.91, maxLowerVsStart=12.05) and misses f44 recovery until f76-f80 (tailF72_end_maxUpE=7.23, f93 up_E=3.09, maxBgS=2.97).",
+    "Y": "Non-silent audio (max -29.7 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.29), breaks early at f20-f24 (up_S 3.74->11.05 vs f26 hold) into a yawed flinch peaking early at f28 (mad=11.82, maxLowerVsStart=10.79, maxPedestalVsStart=2.33), settles f44-f84, then breaks out of Start again at f92-f93 with skirt-base yaw (f93 up_E=5.41, lo_S=10.73, tailF72_end_maxUpE=5.41, tailF85_end_maxLoS=10.73, maxBgS=3.09)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SisterWife_HitReact remains authority. Both X and Y fail silent audio (-0.4 / -29.7 dBFS); X spikes maxPedestalVsStart=5.75 and bends into a delayed sideways fold lingering through f68; Y breaks early at f20 with skirt-base yaw and breaks tail at f92-f93."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/ref.mp4",
+      "sha256": "fe4e8154f1e40b44b17e50f82238edbddfe1220463eb0729dfbca5edffc6fc75"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/ref.mp4",
+      "sha256": "e88f140e18ad11fa4749879944815d9a4eac08b191c858f513a0eb024d900666"
+    }
+  ],
+  "packet": {
+    "packetId": "283f2be7eef1d5f90a5380e4f093c0e07fadd3d3aa2313cd7a0aa620bc3b8cff",
+    "clipId": "SisterWife-HitReact",
+    "variantMapSha256": "b7d90893f9c674960304c2da75b791eed0b3fc74e8f528f19611648569064c5e",
+    "payloadSha256": {
+      "brief.md": "4f07416793d45572f129aabda7796a84902a31f8cb372286a68af6ff5f3c3047",
+      "end.png": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "figure.png": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "metrics.json": "31bac020b05ccff1703387e73c670554a1843bf2b0d2926a6ea19cdb068eebfa",
+      "native-f2.png": "52d1aca1d32f6fd0c0d9ee01fcb7c9808e19d58f1fe521d28d73cacc5297d837",
+      "profile.png": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+      "X-dense.jpg": "463cdacff88f46442600c87ffc7634a9c1e3a6afb3584530d1711c60d91adf16",
+      "X-frames.jpg": "54521cd5770772b457be337452f9f81da686d7ef7ee8dc944c4f88203c259baa",
+      "X.mp4": "ebd08f27ee42e616b9c19a9e0fa9f5b1bf1ba8368e2fd84f753e6cd10f69e526",
+      "Y-dense.jpg": "e53dd6161c2aee76b78cb5c3a28edc4f799deada468da518f2f224530fe6dfc5",
+      "Y-frames.jpg": "654c526f913b0ba7f3b5fd2a0e1dc92ab122f40c2109ad765ececa28a05c6d09",
+      "Y.mp4": "de6bb1960b4e9f77b105662a1ea815df6a037d9df5c1333e2039e2bd9e4699a5"
+    }
+  }
+}

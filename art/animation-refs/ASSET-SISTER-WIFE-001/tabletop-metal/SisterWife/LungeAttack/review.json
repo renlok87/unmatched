@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SisterWife-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "8c5425b34a110c186ed730019ea986ed8416fd2ff59af58f67db7ef36c7b817d",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-47.7 dBFS) and Y (-7.9 dBFS) fail silent audio (<= -60 dBFS), both exhibit severe turntable yaw/skirt-base rotation (maxLowerVsStart 15.26 / 13.04) and miss f34-f35/f45-f46 strike timing (tailF72_end_maxUpE 10.39 / 12.70); X never returns (tailF85_end_maxLoS 14.14) and Y over-holds past f36 with f62 motion blur."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-47.7 / -7.9 dBFS > -60 dBFS), execute 90-degree turntable yaws with massive skirt-base rotation (maxLowerVsStart 15.26 / 13.04), and completely miss f34-f35/f45-f46 timing and tail recovery (tailF72_end_maxUpE 10.39 / 12.70; f62 blur in Y)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -47.7 dBFS). Breaks Start slightly early at f24 (up_S=3.47 vs f26 hold) into a full 90-degree clockwise turntable yaw to side/back profile across f44-f82 (f52 mad=11.93, maxLowerVsStart=15.26, maxPedestalVsStart=2.69) and never returns to Start (tailF72_end_maxUpE=10.39, f93 up_E=8.49, tailF85_end_maxLoS=14.14, maxBgS=2.89).",
+    "Y": "Non-silent audio (max -7.9 dBFS). Over-holds Start through f36 (up_S=2.50, missing f34-f35 strike completely), then breaks 18f late at f44 (up_S=6.59) into a blurred spinning 90-degree yawed strike (f62 arm/sleeve motion blur, f66 mad=14.18, maxLowerVsStart=13.04, maxPedestalVsStart=2.46, tailF72_end_maxUpE=12.70) returning only at f88-f93 (f93 up_E=3.18, maxBgS=2.99)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SisterWife_LungeAttack remains authority. Both X and Y fail silent audio (-47.7 / -7.9 dBFS), perform 90-degree turntable yaws with massive skirt-base rotation (maxLowerVsStart 15.26 / 13.04), and miss f34-f35/f45-f46 strike timing (X never returns; Y over-holds through f36 with f62 blur)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/ref.mp4",
+      "sha256": "51e8a11e7b51f1f0edaf1546f3404e973f4a1b876dcf459ce535a015a08a660a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/ref.mp4",
+      "sha256": "497c416e33c9773c5defa16e7a38778e0dcefc94ae2b58f071b15b893fe4ae67"
+    }
+  ],
+  "packet": {
+    "packetId": "8c5425b34a110c186ed730019ea986ed8416fd2ff59af58f67db7ef36c7b817d",
+    "clipId": "SisterWife-LungeAttack",
+    "variantMapSha256": "c63c3d625e89a1803e03a6f8f33f9590bcf7e183909068ed8def1018e28207e9",
+    "payloadSha256": {
+      "brief.md": "188ae9f0b4038372a6e206b1a3ffe88dc8a340b96a45d429f8e17ca87b1eb9eb",
+      "end.png": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "figure.png": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "metrics.json": "1ae8937030dcdc1d8e99a61f0c8691404d310bece83db37f1409b87c72c8c063",
+      "native-f7.png": "f3d41cff66a28793aa51dc5573f569dfbe18ce3a7806e6f970c44640f9726e79",
+      "profile.png": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+      "X-dense.jpg": "fbff979c243a9c2f4cbeb03a45a3f53e53400fa9532d8ef8a3abc99f63fd07ab",
+      "X-frames.jpg": "7d774178f3290dae67e6080d6f082e8b607a5d9740e216b984208a378900b5d8",
+      "X.mp4": "996bc6ce7cb934c20b161eaed511edeb67f06c3e5e55424cae274ac2fb6f8ecf",
+      "Y-dense.jpg": "a57d10abfffc741ea907ed5e8f58b15441ebfc6ce956f9039f3dc30006470795",
+      "Y-frames.jpg": "604c4e9d6b207cced2a97cbe76fdc9131a79868f2c59c7aa93835850f038dcea",
+      "Y.mp4": "36c919dd2ee8b62b4c9ecde4d896e94f6d7fbfcdbf8789743c565c715b5fdcf5"
+    }
+  }
+}

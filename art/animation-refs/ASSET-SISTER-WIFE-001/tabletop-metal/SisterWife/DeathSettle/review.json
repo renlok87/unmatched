@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "SisterWife-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-36.1 dBFS) and Y (-35.1 dBFS) fail silent audio (<= -60 dBFS), both overshoot end.png at f60-f76 and fail to hold end.png through f95 (tailF72_end_maxUpE X=8.01, Y=8.76), and X also triggers a f92-f93 skirt-base jump (maxLowerVsStart 14.18)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-36.1 / -35.1 dBFS > -60 dBFS), overshoot end.png at f64-f72 instead of holding end.png through f95, and rise back up in the tail (tailF72_end_maxUpE 8.01 / 8.76; plus tailF85_end_maxLoS 14.18 at f92-f93 in X)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -36.1 dBFS). Over-holds Start through f20 (up_S=2.33), breaks at f24 (up_S=3.17), passes near end.png at f52 (up_E=5.28), overshoots across f64-f76 (f72 mad=11.08, up_E=7.51), then rises and snaps/rotates skirt base at f92-f93 (f93 up_E=8.01, lo_S=14.18, ped_S=2.80, tailF72_end_maxUpE=8.01, tailF85_end_maxLoS=14.18).",
+    "Y": "Non-silent audio (max -35.1 dBFS). Over-holds Start through f24 (up_S=2.41), breaks late at f28 (up_S=3.66), misses f52-f53 settle (f52 up_E=6.98), overshoots at f64-f76 (f72 mad=11.52, up_E=8.76, maxLowerVsStart=7.40), and rises back up in tail (f88 up_E=3.22, f93 up_E=6.84, tailF72_end_maxUpE=8.76, tailF85_end_maxLoS=4.62, maxPedS=2.13, maxBgS=2.88)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_SisterWife_DeathSettle remains authority. Both X and Y fail silent audio (-36.1 / -35.1 dBFS), overshoot end.png at f64-f72, and rise back up in tail (plus X snaps skirt-base to lo_S=14.18 at f92-f93). Primary noted Y f24-f56 bow onset while adversarial rejected cues due to late break, overshoot, and non-holding tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4",
+      "sha256": "a6819d7865a9f1f51d3a0a0a80bb2ad7b1e2bb51d24a6b07ed54679da96b2a9b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/ref.mp4",
+      "sha256": "d7ab83de5255a6cc6645fdc27b029fad0922694a2b2f7400e2d5f8ca0b44d6d6"
+    }
+  ],
+  "packet": {
+    "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+    "clipId": "SisterWife-DeathSettle",
+    "variantMapSha256": "009df94c9aa8584f227b51f140ce015d37bcf5fd654b4eef5ab8025af59c4332",
+    "payloadSha256": {
+      "brief.md": "535bb8bc6596a15dadce25eca718c3f114b11bf7ef8699f23af64caa44b58fee",
+      "end.png": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+      "figure.png": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "metrics.json": "1316f8aef710c132ef7e55c9b2e19771b760aa8096bbf5e9f6271c6ec182e76a",
+      "profile.png": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+      "X-dense.jpg": "cf9733206099ee1f5012405b12b7bd5bd593b1e918f43ea0a260de1573a2589e",
+      "X-frames.jpg": "03796f54f9a8c856b48b9be0be0c103c8c915ab97cdf9af31560faa5863497a5",
+      "X.mp4": "65227163be35c7d929ec0f4c9283c8ffb99d7b0f3921ce0d0c3c75c8bd230839",
+      "Y-dense.jpg": "6fc79fb887ee807f774b98fc0fa6a16da43531442ed897526649e551110addde",
+      "Y-frames.jpg": "0d20bb3bdf443efb70924a5fcf7cc93d540281f7f012778dce26df59a6701887",
+      "Y.mp4": "67c04363db85a71e4c828a5ea436bc0eae8750124f374eb9feb624b8f50a2b41"
+    }
+  }
+}

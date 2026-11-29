@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T18:48:34+00:00",
+  "updatedAt": "2026-11-29T19:09:27+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -30023,9 +30023,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SisterWife-Idle",
+      "projectTitle": "Unmatched — SisterWife Idle A-B",
+      "projectUrl": "https://flow.google.com/project/5627eb09-a520-4205-8120-8251ce6e9299",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "endSHA256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+        "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+          "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SisterWife",
+        "assetId": "ASSET-SISTER-WIFE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.AM_SisterWife_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.uasset",
+          "sha256": "5e63cb6acbf916581f62492342b74c515fc4cbe334b4a864319e5ab4a4c5504f"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_Idle.fbx",
+          "sha256": "03490e0f683174ec0382c4cc65d059ea4972b67ce2a02f0339303ea397865b62"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json",
+      "variants": [
+        {
+          "id": "SisterWife-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/ref.mp4",
+            "sha256": "5a9c52888cdd2f5d8c524db4de074f1ce5ea29fd7a090ad5e4d15359b65466be"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
+            "sha256": "0af39dc7dfec9a1886f69fc0f42d3abcf3f420dbfb2cfdf931e5cce156e8f41a"
+          },
+          "submittedAt": "2026-11-29T18:48:31.797Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "ce799055",
+          "mediaUrl": "https://flow.google.com/project/5627eb09-a520-4205-8120-8251ce6e9299/edit/4f4e2a79-5c66-4a26-9224-02163262ac2a",
+          "downloadRequestedAt": "2026-11-29T18:50:35.564Z",
+          "downloadedAt": "2026-11-29T18:50:34.236156+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/ref.mp4",
+            "sha256": "5a9c52888cdd2f5d8c524db4de074f1ce5ea29fd7a090ad5e4d15359b65466be",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "398742"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_turning_head_ce799055.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -69.6,
+              "max_volume": -42.8
+            }
+          },
+          "verifiedAt": "2026-11-29T18:52:07.060Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "415e64ddee4645222383bc0f0b55aa261e3a2dca1701da0593dda3df814b1f51",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json"
+          }
+        },
+        {
+          "id": "SisterWife-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/ref.mp4",
+            "sha256": "12f0f39d8076b09732a5d0f2a7d1ec90911dd2a4fa2cca4ea4ec9a054ef7124d"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
+            "sha256": "ee149543b257d2b1eff58dc56a4662d0f6f46010d21144b5673796523937d521"
+          },
+          "submittedAt": "2026-11-29T18:49:39.817Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "7b3e4873",
+          "mediaUrl": "https://flow.google.com/project/5627eb09-a520-4205-8120-8251ce6e9299/edit/ea91f2be-fe9f-497a-826b-786fae768e6c",
+          "downloadRequestedAt": "2026-11-29T18:51:02.827Z",
+          "downloadedAt": "2026-11-29T18:51:01.665614+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/ref.mp4",
+            "sha256": "12f0f39d8076b09732a5d0f2a7d1ec90911dd2a4fa2cca4ea4ec9a054ef7124d",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "350537"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Gothic_bridal_miniature_breathin…_7b3e4873.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.4,
+              "max_volume": -28.3
+            }
+          },
+          "verifiedAt": "2026-11-29T18:52:07.060Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "415e64ddee4645222383bc0f0b55aa261e3a2dca1701da0593dda3df814b1f51",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-idle-f15.png",
+        "sha256": "080b52d2c4d3303ec7758e58192dd2efe340e178eb4a1cd93a1e27c8a2951eba",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-idle.json",
+        "proofSHA256": "df195aeedb66a786c42fe1b2a047f57ad57303656036e282d19e840775366886",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "415e64ddee4645222383bc0f0b55aa261e3a2dca1701da0593dda3df814b1f51",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SisterWife-LungeAttack",
+      "projectTitle": "Unmatched — SisterWife LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/07c5c9ee-9a5e-49e7-b004-c5337d42ec0f",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "endSHA256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+        "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+          "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SisterWife",
+        "assetId": "ASSET-SISTER-WIFE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_LungeAttack.AM_SisterWife_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_LungeAttack.uasset",
+          "sha256": "e9436af194f88d02810aa9954e09454e8cfd4f107fc9f7d39b481d5fea977e8f"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_LungeAttack.fbx",
+          "sha256": "b842c549d8b60ed65a09e66cba8abebffeecd2d562f74bdc35aaebc6cf7f91e6"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "SisterWife-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/ref.mp4",
+            "sha256": "51e8a11e7b51f1f0edaf1546f3404e973f4a1b876dcf459ce535a015a08a660a"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/run.json",
+            "sha256": "1051a8d20d74ca4de510c43d0fdd54cf125ee88bfce9e7088146e34ef5d6dc23"
+          },
+          "submittedAt": "2026-11-29T18:52:53.542Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "ce4c47e7",
+          "mediaUrl": "https://flow.google.com/project/07c5c9ee-9a5e-49e7-b004-c5337d42ec0f/edit/cfbf714a-5844-49f3-b8fa-3be6aa342d38",
+          "downloadRequestedAt": "2026-11-29T18:55:08.661Z",
+          "downloadedAt": "2026-11-29T18:55:07.606582+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/ref.mp4",
+            "sha256": "51e8a11e7b51f1f0edaf1546f3404e973f4a1b876dcf459ce535a015a08a660a",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "408764"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_performing_…_ce4c47e7.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -38.3,
+              "max_volume": -7.9
+            }
+          },
+          "verifiedAt": "2026-11-29T18:56:47.378Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "8c5425b34a110c186ed730019ea986ed8416fd2ff59af58f67db7ef36c7b817d",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "SisterWife-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/ref.mp4",
+            "sha256": "497c416e33c9773c5defa16e7a38778e0dcefc94ae2b58f071b15b893fe4ae67"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/run.json",
+            "sha256": "4408ab263283acfae93a74a963815d187a1f33813d4db746f1c826264cad5139"
+          },
+          "submittedAt": "2026-11-29T18:54:12.030Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "067f320c",
+          "mediaUrl": "https://flow.google.com/project/07c5c9ee-9a5e-49e7-b004-c5337d42ec0f/edit/20ec1b57-9d1f-468d-8966-9333c604a984",
+          "downloadRequestedAt": "2026-11-29T18:55:37.294Z",
+          "downloadedAt": "2026-11-29T18:55:35.861559+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/ref.mp4",
+            "sha256": "497c416e33c9773c5defa16e7a38778e0dcefc94ae2b58f071b15b893fe4ae67",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "464360"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_striking_fo…_067f320c.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.6,
+              "max_volume": -47.7
+            }
+          },
+          "verifiedAt": "2026-11-29T18:56:47.378Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "8c5425b34a110c186ed730019ea986ed8416fd2ff59af58f67db7ef36c7b817d",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-lunge-f7.png",
+        "sha256": "f3d41cff66a28793aa51dc5573f569dfbe18ce3a7806e6f970c44640f9726e79",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-lunge.json",
+        "proofSHA256": "b4d4f22be1b10d844efa2dfe4ee808c31a447368eec898e2c1c9823a60cb1db3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "8c5425b34a110c186ed730019ea986ed8416fd2ff59af58f67db7ef36c7b817d",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SisterWife-HitReact",
+      "projectTitle": "Unmatched — SisterWife HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/f0abe59e-728d-4a86-aadf-2622a8b150c9",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "endSHA256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+        "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+          "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SisterWife",
+        "assetId": "ASSET-SISTER-WIFE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_HitReact.AM_SisterWife_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_HitReact.uasset",
+          "sha256": "8fe0478a62717a7d8e173093d80b1ac3172184d914404191f411aca3cfe2ae3c"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_HitReact.fbx",
+          "sha256": "98b604e3bebb9e8267c564bbe97771894af5850b2c16d16d9a878430ca29c052"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/review.json",
+      "variants": [
+        {
+          "id": "SisterWife-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/ref.mp4",
+            "sha256": "fe4e8154f1e40b44b17e50f82238edbddfe1220463eb0729dfbca5edffc6fc75"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/run.json",
+            "sha256": "7fe44369e234ca3a48d0b27d45a67a2173cbe419deea847ee4712af24d1ea185"
+          },
+          "submittedAt": "2026-11-29T18:57:56.748Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "b34e2c7d",
+          "mediaUrl": "https://flow.google.com/project/f0abe59e-728d-4a86-aadf-2622a8b150c9/edit/a3b6b2d1-fd75-47b4-b9eb-9afcd56bae17",
+          "downloadRequestedAt": "2026-11-29T19:00:04.931Z",
+          "downloadedAt": "2026-11-29T19:00:03.799082+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/ref.mp4",
+            "sha256": "fe4e8154f1e40b44b17e50f82238edbddfe1220463eb0729dfbca5edffc6fc75",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "356021"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_flinching_o…_b34e2c7d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.9,
+              "max_volume": -29.7
+            }
+          },
+          "verifiedAt": "2026-11-29T19:01:40.573Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "283f2be7eef1d5f90a5380e4f093c0e07fadd3d3aa2313cd7a0aa620bc3b8cff",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/review.json"
+          }
+        },
+        {
+          "id": "SisterWife-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/ref.mp4",
+            "sha256": "e88f140e18ad11fa4749879944815d9a4eac08b191c858f513a0eb024d900666"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/run.json",
+            "sha256": "9b2e790ee1a02f57cbdfe8b0a12d82db784c6633a87bf4fa563897050a9e3e21"
+          },
+          "submittedAt": "2026-11-29T18:59:04.603Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "44045e50",
+          "mediaUrl": "https://flow.google.com/project/f0abe59e-728d-4a86-aadf-2622a8b150c9/edit/6fa138f1-8e76-43b2-a07b-8463d28d94dc",
+          "downloadRequestedAt": "2026-11-29T19:00:36.581Z",
+          "downloadedAt": "2026-11-29T19:00:35.411066+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/ref.mp4",
+            "sha256": "e88f140e18ad11fa4749879944815d9a4eac08b191c858f513a0eb024d900666",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "391345"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_flinching_o…_44045e50.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -17.4,
+              "max_volume": -0.4
+            }
+          },
+          "verifiedAt": "2026-11-29T19:01:40.573Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "283f2be7eef1d5f90a5380e4f093c0e07fadd3d3aa2313cd7a0aa620bc3b8cff",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-hit-f2.png",
+        "sha256": "52d1aca1d32f6fd0c0d9ee01fcb7c9808e19d58f1fe521d28d73cacc5297d837",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-hit-react.json",
+        "proofSHA256": "5e2de989532c5ae2d34503c4dfee3245963f9d9c12ff6020dae12988423790c7",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "283f2be7eef1d5f90a5380e4f093c0e07fadd3d3aa2313cd7a0aa620bc3b8cff",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "SisterWife-DeathSettle",
+      "projectTitle": "Unmatched — SisterWife DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+        "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+        "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+        "endSHA256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "sister-wife-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+        "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+          "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "SisterWife",
+        "assetId": "ASSET-SISTER-WIFE-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.AM_SisterWife_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.uasset",
+          "sha256": "2060ba0725a1a7051e9195c9847c30eb6e95a0d4849936eca2971a152f75471c"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_DeathSettle.fbx",
+          "sha256": "c0dd3a95a8200a6989abdebf5c09634c7b93dc28ca247e4ed16f324c741055e1"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "SisterWife-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4",
+            "sha256": "a6819d7865a9f1f51d3a0a0a80bb2ad7b1e2bb51d24a6b07ed54679da96b2a9b"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+            "sha256": "154d22fefda8d8dee0dcad1b6d687700c8df99a9e3bb94cd798ae8e76968d2b9"
+          },
+          "submittedAt": "2026-11-29T19:03:29.038Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "ce50089d",
+          "mediaUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01/edit/4fa23b64-8743-46f2-a8fa-87ddbef29f55",
+          "downloadRequestedAt": "2026-11-29T19:06:13.722Z",
+          "downloadedAt": "2026-11-29T19:06:12.627922+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4",
+            "sha256": "a6819d7865a9f1f51d3a0a0a80bb2ad7b1e2bb51d24a6b07ed54679da96b2a9b",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "340565"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_bowing_head_ce50089d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.2,
+              "max_volume": -36.1
+            }
+          },
+          "verifiedAt": "2026-11-29T19:08:11.808Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "SisterWife-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/ref.mp4",
+            "sha256": "d7ab83de5255a6cc6645fdc27b029fad0922694a2b2f7400e2d5f8ca0b44d6d6"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/run.json",
+            "sha256": "378c983c82b8ef80787cd3b6eb908cc960b0ddd6d3cf41c7da05bd74251e3e68"
+          },
+          "submittedAt": "2026-11-29T19:05:12.511Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "5886b9fa",
+          "mediaUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01/edit/9ee1d8ab-15b6-46d4-84d7-d7baa7605d68",
+          "downloadRequestedAt": "2026-11-29T19:07:02.113Z",
+          "downloadedAt": "2026-11-29T19:07:00.887141+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/ref.mp4",
+            "sha256": "d7ab83de5255a6cc6645fdc27b029fad0922694a2b2f7400e2d5f8ca0b44d6d6",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "331497"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_noblewoman_lowering_sh…_5886b9fa.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.3,
+              "max_volume": -35.1
+            }
+          },
+          "verifiedAt": "2026-11-29T19:08:11.808Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+        "sha256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-death-settle.json",
+        "proofSHA256": "8ffbaeaff550117dd4110f5f985ad14ae1ab1eff7a99c4592eb103b4e4316041",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "SisterWife-Idle-A",
+  "nextGenerationVariant": "InvisibleMan-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -30041,22 +31117,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "SisterWife-Idle",
-    "projectTitle": "Unmatched — SisterWife Idle A-B",
+    "clip": "InvisibleMan-Idle",
+    "projectTitle": "Unmatched — InvisibleMan Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
-      "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
-      "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
-      "endSHA256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+      "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+      "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
-      "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+      "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+      "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
-        "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+        "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -30068,10 +31144,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "SisterWife",
-      "assetId": "ASSET-SISTER-WIFE-001",
+      "fighterKey": "InvisibleMan",
+      "assetId": "ASSET-INVISIBLE-MAN-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.AM_SisterWife_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.AM_InvisibleMan_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -30079,12 +31155,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.uasset",
-        "sha256": "5e63cb6acbf916581f62492342b74c515fc4cbe334b4a864319e5ab4a4c5504f"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.uasset",
+        "sha256": "710c7f1a93997446c5bdbe3874a9017330017754ae4eb96266f4b9802793866b"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_Idle.fbx",
-        "sha256": "03490e0f683174ec0382c4cc65d059ea4972b67ce2a02f0339303ea397865b62"
+        "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_Idle.fbx",
+        "sha256": "8a75ea25e5976ab802693880849ec8695ddd541fc483c04a0c55e12eda47d974"
       }
     },
     "referenceTimingSeconds": {
@@ -30093,36 +31169,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json",
     "variants": [
       {
-        "id": "SisterWife-Idle-A",
+        "id": "InvisibleMan-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
-          "sha256": "0af39dc7dfec9a1886f69fc0f42d3abcf3f420dbfb2cfdf931e5cce156e8f41a"
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+          "sha256": "c0d89bebba11c78fa4008f921e9b8f5dbcd97d4081b94551589d8e5289b9e5e9"
         }
       },
       {
-        "id": "SisterWife-Idle-B",
+        "id": "InvisibleMan-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
-          "sha256": "ee149543b257d2b1eff58dc56a4662d0f6f46010d21144b5673796523937d521"
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+          "sha256": "5d49e84f64eda986406ab58d6938806b94a93fdfa5e51b9cd37fb6835f7bc58b"
         }
       }
     ],
@@ -30131,10 +31207,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-idle-f15.png",
-      "sha256": "080b52d2c4d3303ec7758e58192dd2efe340e178eb4a1cd93a1e27c8a2951eba",
-      "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-idle.json",
-      "proofSHA256": "df195aeedb66a786c42fe1b2a047f57ad57303656036e282d19e840775366886",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-idle-f15.png",
+      "sha256": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
+      "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-idle.json",
+      "proofSHA256": "3e12b7d3e399663ae9ecde6904ab006a2347ad900d8bb563a4a0269735929239",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -31535,6 +32611,62 @@
         "sha256": "d2f6b43b6becfab58915914a30645682320ca5fbb88bbb870b26a968fa4d3e79",
         "proof": "art/animation-refs/ASSET-DRACULA-001/tabletop-metal/Dracula/input/flow-native-death-settle.json",
         "proofSHA256": "def8ec04584b1c882b4f93d745e4345d66aa911ee300e1fa43909c9946ef92e9",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "SisterWife-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-idle-f15.png",
+        "sha256": "080b52d2c4d3303ec7758e58192dd2efe340e178eb4a1cd93a1e27c8a2951eba",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-idle.json",
+        "proofSHA256": "df195aeedb66a786c42fe1b2a047f57ad57303656036e282d19e840775366886",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "SisterWife-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-lunge-f7.png",
+        "sha256": "f3d41cff66a28793aa51dc5573f569dfbe18ce3a7806e6f970c44640f9726e79",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-lunge.json",
+        "proofSHA256": "b4d4f22be1b10d844efa2dfe4ee808c31a447368eec898e2c1c9823a60cb1db3",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "SisterWife-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-hit-f2.png",
+        "sha256": "52d1aca1d32f6fd0c0d9ee01fcb7c9808e19d58f1fe521d28d73cacc5297d837",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-hit-react.json",
+        "proofSHA256": "5e2de989532c5ae2d34503c4dfee3245963f9d9c12ff6020dae12988423790c7",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "SisterWife-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+        "sha256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+        "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-death-settle.json",
+        "proofSHA256": "8ffbaeaff550117dd4110f5f985ad14ae1ab1eff7a99c4592eb103b4e4316041",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

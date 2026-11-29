@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "SisterWife-DeathSettle",
+  "projectTitle": "Unmatched — SisterWife DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+    "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+    "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+    "endSHA256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "sister-wife-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+    "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+      "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "SisterWife",
+    "assetId": "ASSET-SISTER-WIFE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.AM_SisterWife_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.uasset",
+      "sha256": "2060ba0725a1a7051e9195c9847c30eb6e95a0d4849936eca2971a152f75471c"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_DeathSettle.fbx",
+      "sha256": "c0dd3a95a8200a6989abdebf5c09634c7b93dc28ca247e4ed16f324c741055e1"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "SisterWife-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+        "sha256": "154d22fefda8d8dee0dcad1b6d687700c8df99a9e3bb94cd798ae8e76968d2b9"
+      }
+    },
+    {
+      "id": "SisterWife-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/B/run.json",
+        "sha256": "378c983c82b8ef80787cd3b6eb908cc960b0ddd6d3cf41c7da05bd74251e3e68"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+    "sha256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+    "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-death-settle.json",
+    "proofSHA256": "8ffbaeaff550117dd4110f5f985ad14ae1ab1eff7a99c4592eb103b4e4316041",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "SisterWife-Idle",
+  "projectTitle": "Unmatched — SisterWife Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+    "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+    "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
+    "endSHA256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+    "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+      "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "SisterWife",
+    "assetId": "ASSET-SISTER-WIFE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.AM_SisterWife_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_Idle.uasset",
+      "sha256": "5e63cb6acbf916581f62492342b74c515fc4cbe334b4a864319e5ab4a4c5504f"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_Idle.fbx",
+      "sha256": "03490e0f683174ec0382c4cc65d059ea4972b67ce2a02f0339303ea397865b62"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/review.json",
+  "variants": [
+    {
+      "id": "SisterWife-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/A/run.json",
+        "sha256": "0af39dc7dfec9a1886f69fc0f42d3abcf3f420dbfb2cfdf931e5cce156e8f41a"
+      }
+    },
+    {
+      "id": "SisterWife-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/Idle/B/run.json",
+        "sha256": "ee149543b257d2b1eff58dc56a4662d0f6f46010d21144b5673796523937d521"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-idle-f15.png",
+    "sha256": "080b52d2c4d3303ec7758e58192dd2efe340e178eb4a1cd93a1e27c8a2951eba",
+    "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-idle.json",
+    "proofSHA256": "df195aeedb66a786c42fe1b2a047f57ad57303656036e282d19e840775366886",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

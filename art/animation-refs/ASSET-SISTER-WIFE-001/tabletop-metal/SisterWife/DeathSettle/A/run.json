@@ -2,20 +2,151 @@
   "id": "SisterWife-DeathSettle-A",
   "clip": "SisterWife-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.png",
     "sha256": "02030f812167105ae6946e9fac36e4c572ba184fec73d53c575d848e1a49efdd",
-    "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png"
+    "endPath": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/sister-wife-death-f21.png",
+    "endSHA256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "sister-wife-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/side.png",
+    "profileCheckSHA256": "cae1ebc5c96028f2dc4478dc260435075afea18fe8257412f00beab3d00a52e4",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/gemini-landscape.json",
+      "sha256": "c31cf44101399e16d16dd30d886e22012503b2b06942bf94d7cbc943c36472ed"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Когтистые кисти, подол и длинные волосы. Оседает с опущенными кистями, подол остаётся цельным. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver gothic bridal noblewoman tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, ornate gothic tiara crown, long flowing wavy hair and veil, tattered trailing gown sleeves and floor-length tattered skirt anchored cleanly on the pedestal, graceful gesturing hands without extra props, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01",
+  "runtimeBaseline": {
+    "fighterKey": "SisterWife",
+    "assetId": "ASSET-SISTER-WIFE-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.AM_SisterWife_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/SisterWife/H2Anim/AM_SisterWife_DeathSettle.uasset",
+      "sha256": "2060ba0725a1a7051e9195c9847c30eb6e95a0d4849936eca2971a152f75471c"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-SISTER-WIFE-001/20261129-combat-motion-source/AM_SisterWife_DeathSettle.fbx",
+      "sha256": "c0dd3a95a8200a6989abdebf5c09634c7b93dc28ca247e4ed16f324c741055e1"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+  "resultReceipt": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4",
+    "sha256": "a6819d7865a9f1f51d3a0a0a80bb2ad7b1e2bb51d24a6b07ed54679da96b2a9b"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/run.json",
+    "sha256": "154d22fefda8d8dee0dcad1b6d687700c8df99a9e3bb94cd798ae8e76968d2b9"
+  },
+  "submittedAt": "2026-11-29T19:03:29.038Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "ce50089d",
+  "mediaUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01/edit/4fa23b64-8743-46f2-a8fa-87ddbef29f55",
+  "downloadRequestedAt": "2026-11-29T19:06:13.722Z",
+  "downloadedAt": "2026-11-29T19:06:12.627922+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/ref.mp4",
+    "sha256": "a6819d7865a9f1f51d3a0a0a80bb2ad7b1e2bb51d24a6b07ed54679da96b2a9b",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "340565"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_noblewoman_bowing_head_ce50089d.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.2,
+      "max_volume": -36.1
+    }
+  },
+  "verifiedAt": "2026-11-29T19:08:11.808Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "83a6793fc81618debb59efbb7dba81824250d918318fdefac109b650224d5ece",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Когтистые кисти, подол и длинные волосы. Оседает с опущенными кистями, подол остаётся цельным. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/5ec288ca-0091-4feb-b4f2-2c80c6b42f01"
 }
