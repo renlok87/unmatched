@@ -2,20 +2,143 @@
   "id": "DrWatson-DeathSettle-A",
   "clip": "DrWatson-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:32:49+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
     "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
-    "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png"
+    "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
+    "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+    "flowAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
+      "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.png",
+    "endSHA256": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c",
+    "flowEndAssetName": "drwatson-deathsettle-terminal.png",
+    "terminalProof": "D:/CodexScratch/unmatched/drwatson-deathsettle-flow-20261129/terminal-proof.json",
+    "terminalProofSHA256": "fe13117e4af7cf54c15b3b5c48451693dcc1ced00edee568abb05609dd91844c",
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.png",
+      "sha256": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c"
+    },
+    "flowAssetProject": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Doctor Watson tabletop miniature in a bowler and long coat. The original rigid sculpted revolver stays in his right hand and the original medical bag stays in his left hand, by its existing handle. Right and left are the character's own. Do not change the grips or add another prop, muzzle flash, smoke, projectiles, or another figure. Begin in the attached pose. Lose height once through both knees while both soles keep their original contact. Let the left arm and the medical bag lower alongside the left leg without touching the pedestal or crossing the coat. Keep the right-hand prop controlled. Hold the lowered, balanced pose through the end without standing again."
+  "prompt": "Four-second locked studio motion of this exact satin-silver Dr. Watson tabletop miniature. Keep the camera, light, gray background, round pedestal, face, bowler, mustache and cast overcoat fixed in appearance. Keep both feet on their original marks, the tightly gripped silver revolver prop in the right hand and the rigid medical bag in the left hand. No firing, target, flash, effect, independent prop sway, step, spin, new object, camera movement, cut or audio. Hold the exact supplied Start through 0.55 s, then make one compact slow bow from the upper body into the exact supplied End by 2.60 s. Keep both knees almost straight and both shoes on the pedestal. Let the right hand lower the prop close to the coat and the bag hang from the left hand. Hold the exact End still through 4.00 s with no rebound or second impulse. Lead with shoulders and head lowering; the right hand settles a beat later alongside the coat. Keep the bag close and quiet.",
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Doctor Watson tabletop miniature in a bowler and long coat. The original rigid sculpted revolver stays in his right hand and the original medical bag stays in his left hand, by its existing handle. Right and left are the character's own. Do not change the grips or add another prop, muzzle flash, smoke, projectiles, or another figure. Begin in the attached pose. Lose height once through both knees while both soles keep their original contact. Let the left arm and the medical bag lower alongside the left leg without touching the pedestal or crossing the coat. Keep the right-hand prop controlled. Hold the lowered, balanced pose through the end without standing again.",
+  "motion": "Опускает плечи и голову, затем следует правая рука",
+  "motionPlanDirection": "Сгибает колени, сумка опускается рядом с ногой",
+  "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/A/ref.mp4",
+    "sha256": "ec675215b4c446f5620b1f9ecb973c0e5d39a44b3dc209a903cc6b43f4dacedf"
+  },
+  "mediaUrl": "https://flow.google.com/project/03a1bcb9-358d-4815-b3d3-d05a304ad077/edit/2e1fc69d-a8ea-47a1-a601-1d28b8c5c94f",
+  "downloadRequestedAt": "2026-11-29T09:04:38.183Z",
+  "downloadedFileSuffix": "a04043a3",
+  "submissionConfirmedAt": "2026-11-29T09:03:41.468Z",
+  "generationReadyAt": "2026-11-29T09:04:27.666Z",
+  "downloadedAt": "2026-11-29T09:04:38.919982+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/A/ref.mp4",
+    "sha256": "ec675215b4c446f5620b1f9ecb973c0e5d39a44b3dc209a903cc6b43f4dacedf",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "367479"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 36,
+        "seconds": 1.5
+      },
+      {
+        "frame": 63,
+        "seconds": 2.625
+      },
+      {
+        "frame": 86,
+        "seconds": 3.583
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_bowing_on_pedestal_a04043a3.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.7,
+      "max_volume": -23.4
+    }
+  },
+  "verifiedAt": "2026-11-29T09:05:42.881Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/03a1bcb9-358d-4815-b3d3-d05a304ad077",
+  "conversationUrl": "https://flow.google.com/project/03a1bcb9-358d-4815-b3d3-d05a304ad077",
+  "client": "Google Flow in Chrome",
+  "terminalControl": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.png",
+    "sha256": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.json",
+    "proofSHA256": "a0961b9c03f2c3b22fff9acba61781f23ec658613596057d7a7c7930568e67a6",
+    "frame": 21,
+    "fps": 24,
+    "use": "Shared End for both variants"
+  },
+  "review": {
+    "status": "retake",
+    "winner": null,
+    "preferredConcept": "B",
+    "packetId": "f38640145c643fc628cc9407d528394dae9f6934b3bd35d2b7a3ff9161c6b059",
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/review.json"
+  }
 }
