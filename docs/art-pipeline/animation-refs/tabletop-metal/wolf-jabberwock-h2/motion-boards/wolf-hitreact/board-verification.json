@@ -1,0 +1,277 @@
+{
+  "status": "pass",
+  "scope": "Private 1080p pose capture of the exact canonical motion probe.",
+  "hero": "Wolf",
+  "clip": "HitReact",
+  "boardRuns": 2,
+  "productionEligibility": false,
+  "stockScaleTrace": "1.4260",
+  "testedMotionPackageSHA256": "90472f883f3cb9d3fc595cdbe5a4bdb6d2c7d769ed45efcbbb12eed3138cdd6f",
+  "bodyAndRigAndFourClipsSHA256": {
+    "Content/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal.uasset": "58752cfc772b767e44f1e83502826b53b26d989e01fe2292a71052f5cb6ba02d",
+    "Content/PipelineCandidates/Wolf/Rig/SK_Wolf_Skeleton.uasset": "f3d30fde63a452a926d3eef05908e08471f9b5cf50088f4bc2dc2030bbe187f4",
+    "Content/PipelineCandidates/Wolf/H2Anim/AM_Wolf_Idle.uasset": "dcad4a8bc1a02010a8c3e077b8065dc1a4a82f93a8ca3e570310dff4822b6edd",
+    "Content/PipelineCandidates/Wolf/H2Anim/AM_Wolf_HitReact.uasset": "90472f883f3cb9d3fc595cdbe5a4bdb6d2c7d769ed45efcbbb12eed3138cdd6f",
+    "Content/PipelineCandidates/Wolf/H2Anim/AM_Wolf_LungeAttack.uasset": "6cfc5189812012374f88ba9981eacc451ed198292acaf9ff538cb54a61a65395",
+    "Content/PipelineCandidates/Wolf/H2Anim/AM_Wolf_DeathSettle.uasset": "192fd52c5dabf46b4bcd744d8a3f6b3d0d10b296f92c04462540135a3f114aad"
+  },
+  "nativeReadbackSHA256": "ce28b641a2565751ee491b13000dac77fae4588b206bae9d719c68d24c0e4e61",
+  "skinnedReadbackSHA256": "4e0f9d9a7237d4845d97db2621daa2b8675632b3a95e0eaf720d18fd26cd655c",
+  "stageAndRollbackSHA256": "ef33f2cb62adc92127fde3fe2be9c12836ac388e172afa595ac2a8b9a7e66b6c",
+  "cacheRecovery": {
+    "firstSarpedonBenchExit": 1,
+    "firstSarpedonFailure": "ZenLocal readiness failure; Installed DDC has no writable nodes.",
+    "initialClientLogSHA256": "dac50d95ff754b2a773eac56bb1afb21b679481ebd06ad4da7a0f38965de5874",
+    "recoveredClientLogSHA256": "beeadd8c0468ead7bdd85849a40a0d9e65d4e2278492c53cddc1298f3e9a62cf",
+    "retryExtraArgs": [
+      "-DDC=(InstalledEnginePak,Local)",
+      "-NoSharedDDC",
+      "-NoCrashDialog"
+    ],
+    "initialSwap": {
+      "file": "attempts/initial-board-swap.json",
+      "sourceSHA256": "a7d7af81bb17a9d039a684dcd5ff00faf5925e18bfca674109ed7a3d7abda4be",
+      "sha256": "a7d7af81bb17a9d039a684dcd5ff00faf5925e18bfca674109ed7a3d7abda4be"
+    },
+    "retrySwap": {
+      "file": "attempts/sarpedon-retry-swap.json",
+      "sourceSHA256": "342cb189b8ef3776301ccf6154b136e6ce81d554ca4d23544f05c24a06bcf1f6",
+      "sha256": "342cb189b8ef3776301ccf6154b136e6ce81d554ca4d23544f05c24a06bcf1f6"
+    },
+    "cacheLogExcerpt": {
+      "file": "attempts/sarpedon-ddc.txt",
+      "sourceSHA256": "c00a1b3427cfd3cd0fb5a6e6ea3f222e7ea87671569d7af93c4af03e813538b4",
+      "sha256": "c00a1b3427cfd3cd0fb5a6e6ea3f222e7ea87671569d7af93c4af03e813538b4"
+    }
+  },
+  "views": [
+    "K1",
+    "K2x1.6"
+  ],
+  "boards": {
+    "marmoreal": {
+      "board": "marmoreal",
+      "fighter": "f-1-sk0",
+      "look": "P2",
+      "scaleTraceText": "1.4260",
+      "proofViewportPx": [
+        1920,
+        1080
+      ],
+      "effectiveFpsCap": 30,
+      "fixtureSHA256": "33130e0f8d071da24e6812b46d0b21ebdd11cb7601359f8012cfd361bcb15523",
+      "traceSHA256": "24a751f262bbe620f84fcd18ee1f06be8d59dac8bef488222f5c44dfc5384019",
+      "traceExcerpt": "traces/marmoreal.txt",
+      "traceExcerptSHA256": "27cfa44896de648c42d6d154f4e195f3aa486a9cca4f3e59781ee84a8ea1d58c",
+      "sourceCropXYXY": [
+        845,
+        399,
+        1075,
+        669
+      ],
+      "clips": {
+        "HitReact": {
+          "frames": [
+            0,
+            4,
+            5,
+            9,
+            10
+          ],
+          "files": {
+            "K1/f00": {
+              "filename": "bench-K1-HitReact-f00-1920x1080.png",
+              "pngSHA256": "463cee86e1ce228a5a9f9e1adc8c9b25f574e55a37cc951d945447bf825d0610",
+              "decodedBGRASHA256": "416728338ac011e73d4320c8d70dde564f5ae2c15b190d06394ce498618c6ed4"
+            },
+            "K2x1.6/f00": {
+              "filename": "bench-K2x1.6-HitReact-f00-1920x1080.png",
+              "pngSHA256": "29ee8e30c9e353bea44fcef35f7161759912964d259051f534fe58266908e3c6",
+              "decodedBGRASHA256": "0064245b2cc9e366b91a4962b48fa8daeee6a0bc0ad5bd57740f33ff3c808aa6"
+            },
+            "K1/f04": {
+              "filename": "bench-K1-HitReact-f04-1920x1080.png",
+              "pngSHA256": "c10506558cfa0bb798cce2aa7a31fe986345a278290c63556fe9ffbd826f6332",
+              "decodedBGRASHA256": "bf93b29edc2997adcef4310e54bcbf55d8cba9da05c6fac40e3ab9e1358b23e5"
+            },
+            "K2x1.6/f04": {
+              "filename": "bench-K2x1.6-HitReact-f04-1920x1080.png",
+              "pngSHA256": "7c906398696a12d686c252646b40c9195f808dfdb1eb3dbb7f6e0e7ab7957664",
+              "decodedBGRASHA256": "b0eb5bd0afa1e4e30d5cdbbe426182516f3ac1fa8f8609707fd5d479b1b666e2"
+            },
+            "K1/f05": {
+              "filename": "bench-K1-HitReact-f05-1920x1080.png",
+              "pngSHA256": "3b0d0f05c20aa5136885766c4d408c84cf782369bdea6371d42b144ea724083a",
+              "decodedBGRASHA256": "e1cda1651dc04655e264356d95ff40d644f3b55e716ec721e3547155b20faffd"
+            },
+            "K2x1.6/f05": {
+              "filename": "bench-K2x1.6-HitReact-f05-1920x1080.png",
+              "pngSHA256": "7b40d349b2d99fe615ccbdf7d5c03be4c800bc3116b63f8fb6ee76b86171413a",
+              "decodedBGRASHA256": "dd5ae0c667859d5e761f1a7f7da3b571d9514a1f1d9b7faa94ba6519624ec877"
+            },
+            "K1/f09": {
+              "filename": "bench-K1-HitReact-f09-1920x1080.png",
+              "pngSHA256": "2c2720b190df0580adb034faced2dca7fd4dee6d3525f4e7cb58913071d73939",
+              "decodedBGRASHA256": "0e898739791d8d95f8ed18019623bd7d3640b9dd85be48b0dcec658b684e9796"
+            },
+            "K2x1.6/f09": {
+              "filename": "bench-K2x1.6-HitReact-f09-1920x1080.png",
+              "pngSHA256": "fa8656d2898e566591c49e28d541be30c1d2f5e31d59cb5c4e11b6b06576788b",
+              "decodedBGRASHA256": "fe78b130014fa5e6c88e1c72c9305f3744e685d573def9907920687a8f0425ad"
+            },
+            "K1/f10": {
+              "filename": "bench-K1-HitReact-f10-1920x1080.png",
+              "pngSHA256": "4fa2fbd1718f5d611e9fb4416deefbb874ca18cd9ba291c99d084efc0ca6146b",
+              "decodedBGRASHA256": "ec8e46af87d878b7f8cdc16ec95f3c2e8ddbb994ee2af5ebd09c9556099a1b0d"
+            },
+            "K2x1.6/f10": {
+              "filename": "bench-K2x1.6-HitReact-f10-1920x1080.png",
+              "pngSHA256": "2de62074b989691b366782fcfb80e63ff93f8f512f435136255f499335aa1a81",
+              "decodedBGRASHA256": "8583dba87251ebc1400b6eeb8f507e1d42f6f114dd66e9169fa26029730ec5bd"
+            }
+          },
+          "contactSheet": {
+            "file": "marmoreal-wolf-hitreact.jpg",
+            "sha256": "9eb897464ca2fd8c25ea5aec30f5aaa92e9cfa5181a1890b27e822348c70aab5",
+            "bytes": 339323
+          },
+          "cropAppearanceNeutralToAccent": {
+            "meanAbsoluteRGB": 1.7040526033279657,
+            "pixelsAnyChannelOver24": 933
+          },
+          "cropAppearanceNeutralToEndpoint": {
+            "meanAbsoluteRGB": 0.5821524422973698,
+            "pixelsAnyChannelOver24": 0
+          },
+          "cropAppearanceHoldToEndpoint": {
+            "meanAbsoluteRGB": 0.7316264090177134,
+            "pixelsAnyChannelOver24": 0
+          }
+        }
+      }
+    },
+    "sarpedon": {
+      "board": "sarpedon",
+      "fighter": "f-1-sk0",
+      "look": "P2",
+      "scaleTraceText": "1.4260",
+      "proofViewportPx": [
+        1920,
+        1080
+      ],
+      "effectiveFpsCap": 30,
+      "fixtureSHA256": "5b74226dcc24fcebffbaf4e4408a9facdf8fb1ce68dc0f8a812fe302f3b2833e",
+      "traceSHA256": "b4a659a7cf9a0113490d48d5ea5846435bfd6725af53c8d08e65f4ea8c1cb334",
+      "traceExcerpt": "traces/sarpedon.txt",
+      "traceExcerptSHA256": "1ce77e384f059f4bf472411517e5ff803cb3b80c4fdb594b7131def2b42e0fb4",
+      "sourceCropXYXY": [
+        846,
+        399,
+        1075,
+        669
+      ],
+      "clips": {
+        "HitReact": {
+          "frames": [
+            0,
+            4,
+            5,
+            9,
+            10
+          ],
+          "files": {
+            "K1/f00": {
+              "filename": "bench-K1-HitReact-f00-1920x1080.png",
+              "pngSHA256": "ec1ca4c5dad793ea23215fc059cd676120d8a67ce87870d6a06dd7f2f29cf162",
+              "decodedBGRASHA256": "1d25e55616e8f916d1257635584d695dd7fea4900b741105959611378152fe50"
+            },
+            "K2x1.6/f00": {
+              "filename": "bench-K2x1.6-HitReact-f00-1920x1080.png",
+              "pngSHA256": "b1ac482ae0be26f45dc8367255f5ceee68f677bcc2ec64a7dd39bcef7355ddc8",
+              "decodedBGRASHA256": "5c78f5284d3bb35a4f38040889589dc41afa7798f37526f51af910e4dca8d9bf"
+            },
+            "K1/f04": {
+              "filename": "bench-K1-HitReact-f04-1920x1080.png",
+              "pngSHA256": "df96e10393becb6c10db210cb46be94f21828511441838f1a912df33dfccccb1",
+              "decodedBGRASHA256": "38e2a8084f58d9ce4d62203d7ef9b62922d2d30fd55cc9bfaa95172c418feed4"
+            },
+            "K2x1.6/f04": {
+              "filename": "bench-K2x1.6-HitReact-f04-1920x1080.png",
+              "pngSHA256": "fb8a3061aeba64b80124eb7381558261e1207ce72d8fd66453848c504cb89330",
+              "decodedBGRASHA256": "90d693ee4659b0e21bf4d456180ddad53e2bc4717c9bc4c4692c9be699e50964"
+            },
+            "K1/f05": {
+              "filename": "bench-K1-HitReact-f05-1920x1080.png",
+              "pngSHA256": "5bae4975cfa6dc75c09629bade85612a6069d60f48b1f93b01bcc0b342acc9fe",
+              "decodedBGRASHA256": "2cd6fcb626f2f7f11a42a3481dfe6adf476c1aa924a0a62012e052af007a7761"
+            },
+            "K2x1.6/f05": {
+              "filename": "bench-K2x1.6-HitReact-f05-1920x1080.png",
+              "pngSHA256": "fc0bf93aedc7a7ba9c6da3726b3d05765787aac551d0a95a229358d7ac9e9073",
+              "decodedBGRASHA256": "ab21434cf1e1fa5981bb360d4dcbd2f8124b1c292a7cee3724b21eda46529bde"
+            },
+            "K1/f09": {
+              "filename": "bench-K1-HitReact-f09-1920x1080.png",
+              "pngSHA256": "6aeb7a5bce559ea2b92cd680fed6f2ecdddd1f403fdc7e270edff2b9e1298bf4",
+              "decodedBGRASHA256": "158822edd7b974bdb50f5aa12f542895eb58b020e4b9eb9e5d89131cdb6b6767"
+            },
+            "K2x1.6/f09": {
+              "filename": "bench-K2x1.6-HitReact-f09-1920x1080.png",
+              "pngSHA256": "d3a8aa64cca3eadc22af1d7ac66c39e7ba075c31e6193d7f4d85e50ad5c6f93b",
+              "decodedBGRASHA256": "ab492aa27896b0ff08b2c3fe937adacfe08aa786d75990b7597faa10d108e3e0"
+            },
+            "K1/f10": {
+              "filename": "bench-K1-HitReact-f10-1920x1080.png",
+              "pngSHA256": "b1ac23fa4b0054f52469113cae96a23bb899316fc97b9e71e78702e785cf4b8b",
+              "decodedBGRASHA256": "40a02b77b26e8b8151bc9bd9afe0dda490e8c44ca94ab04a0694dbdf22db3435"
+            },
+            "K2x1.6/f10": {
+              "filename": "bench-K2x1.6-HitReact-f10-1920x1080.png",
+              "pngSHA256": "b359ed4f063bc8fb9a504a3b918197a3392a8e9e51f3c6805940d3326278badf",
+              "decodedBGRASHA256": "3a53746de2ee920e0cfff5b64c5359590ddc985616b0340e890202320d0ee0c4"
+            }
+          },
+          "contactSheet": {
+            "file": "sarpedon-wolf-hitreact.jpg",
+            "sha256": "0ea327a99418c3bc103a67cf8cc1b6bc548e35fd8075f839351b8c79faa1ee0b",
+            "bytes": 296161
+          },
+          "cropAppearanceNeutralToAccent": {
+            "meanAbsoluteRGB": 1.783303682139199,
+            "pixelsAnyChannelOver24": 1012
+          },
+          "cropAppearanceNeutralToEndpoint": {
+            "meanAbsoluteRGB": 0.7820960698689956,
+            "pixelsAnyChannelOver24": 0
+          },
+          "cropAppearanceHoldToEndpoint": {
+            "meanAbsoluteRGB": 0.7448002587740579,
+            "pixelsAnyChannelOver24": 0
+          }
+        }
+      }
+    }
+  },
+  "visualReview": {
+    "status": "one-wide-frame-needs-warm-capture",
+    "board": "sarpedon",
+    "view": "K1",
+    "frame": 0,
+    "finding": "The cold filesystem cache allowed K1 f0 to be captured before the cell artwork had rendered. Its PNG provenance is valid. Use K2 f0 and K1 f4/f5/f9/f10 for visual assessment until a warm K1 f0 capture exists.",
+    "validPngDigests": 10,
+    "usableVisualFrames": 9,
+    "wideFrameBoardCropXYXY": [
+      500,
+      300,
+      1450,
+      850
+    ],
+    "wideFramePixelsRGBSpanOver40": {
+      "f00": 5247,
+      "f04": 265328,
+      "f05": 265198,
+      "f09": 265116,
+      "f10": 265053
+    }
+  }
+}
