@@ -14,11 +14,16 @@
       "resolution": "720p",
       "outputCount": 1,
       "quotedCreditsPerGeneration": 30
+    },
+    "projects": {
+      "Wolf": "https://flow.google.com/project/c1b5ea3d-bbd5-467a-8880-0a1fc843e4ac",
+      "TheJabberwock": "https://flow.google.com/project/97ada937-ba49-43a0-8e37-f185a6e31b13"
     }
   },
   "comparison": {
     "pilotKeys": [
-      "Wolf"
+      "Wolf",
+      "TheJabberwock"
     ]
   },
   "figures": [
@@ -198,6 +203,96 @@
             }
           ],
           "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R4/review.json",
+          "winner": null
+        }
+      ]
+    },
+    {
+      "key": "TheJabberwock",
+      "assetId": "ASSET-THE-JABBERWOCK-001",
+      "ownerHeroSlug": "alice",
+      "fighterName": "The Jabberwock",
+      "displayName": "The Jabberwock",
+      "role": "sidekick",
+      "variantOf": null,
+      "gameplayAlias": null,
+      "wave": "pilot",
+      "figure": {
+        "body": "/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal",
+        "base": "/Game/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SM_TheJabberwock_TabletopMetal_Base",
+        "scale": 1.67451,
+        "lookCheckK2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/marmoreal/K2-TheJabberwock-f-0-sk0.png",
+        "lookCheckK2Stage": "board_verified_h2_preview",
+        "offlineGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "TheJabberwock",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SK_TheJabberwock_TabletopMetal.fbx",
+            "sha256": "99db1c08b4174d9eff47e447b52c4f2becb4f6270a3cab64453238d9102bb30f"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SM_TheJabberwock_TabletopMetal_Base.fbx",
+            "sha256": "c952f004864a4f64d17235ae7b4ce57ff466a1fedd8a1eed154d918312b10d7f"
+          }
+        }
+      },
+      "input": {
+        "image": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/metal-still.png",
+        "sideCheck": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/input/side.png",
+        "sha256": "b72a8bb29903a476fcd4f8f29db2159c99bcd23d3597d255a8df4019cbe747fe",
+        "status": "ready",
+        "historicalManifest": null,
+        "appearanceAnchors": "Keep the same long neck, two short foreclaws, two planted hind soles, two folded wings and single curved tail",
+        "geminiConstraints": "Do not unfurl the wings or raise the miniature off its plinth. Keep the wings and tail apart from each other and clear of the deck. Keep the movement over the same compact footprint."
+      },
+      "ueHandoff": {
+        "currentClips": "neutral_idle_and_diagnostics_only",
+        "rigAction": "author_on_existing_candidate_rig",
+        "notes": "Утверждённый 24-костный риг. Фиксировать root и обе задние опоры, отслеживать просветы хвост/крылья/подставка и радиус 33,6 UU. Диагностические 18 поз задают технический ориентир, а игровые клипы предстоит поставить после отбора.",
+        "rigDonor": {
+          "scope": "board_verified_h2_preview",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SK_TheJabberwock_TabletopMetal.fbx",
+            "sha256": "99db1c08b4174d9eff47e447b52c4f2becb4f6270a3cab64453238d9102bb30f"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SM_TheJabberwock_TabletopMetal_Base.fbx",
+            "sha256": "c952f004864a4f64d17235ae7b4ce57ff466a1fedd8a1eed154d918312b10d7f"
+          },
+          "scale": 1.67451,
+          "report": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/build.json"
+        }
+      },
+      "clips": [
+        {
+          "id": "TheJabberwock-H2-HitReact-Flow",
+          "type": "HitReact",
+          "status": "retake",
+          "gameTiming": {
+            "fps": 24,
+            "intervals": 10,
+            "loop": false,
+            "lastPose": "rest",
+            "contactFrame": null
+          },
+          "variants": [
+            {
+              "id": "TheJabberwock-H2-HitReact-Flow-A",
+              "letter": "A",
+              "direction": "The chest gives one short recoil straight back. The chin tucks and the foreclaws draw inward briefly, then return.",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/A/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/A/run.json"
+            },
+            {
+              "id": "TheJabberwock-H2-HitReact-Flow-B",
+              "letter": "B",
+              "direction": "The near shoulder shifts slightly sideways. The head follows a fraction later, and the near wing folds a little closer to the ribs before the return.",
+              "video": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/B/ref.mp4",
+              "meta": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/B/run.json"
+            }
+          ],
+          "review": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/review.json",
           "winner": null
         }
       ]

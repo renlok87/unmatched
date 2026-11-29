@@ -1,0 +1,1132 @@
+{
+  "schema": "unmatched.wolf-deathsettle-timing-probe/1",
+  "status": "pass",
+  "productionEligibility": false,
+  "scope": "Technical H2 DeathSettle. Fourth Flow round retained for limb and terminal still cues; no full video winner.",
+  "review": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R4/review.json",
+  "authoring": {
+    "fbx": "AM_Wolf_DeathSettle_TimingProbe.fbx",
+    "fbxSHA256": "ef76e174963918bfae6e8e46ee4e19a6808b592d11f95a772d62c727fb340036",
+    "sourceBodySHA256": "e1347b7663dc163378e23a9aa2c090591bd27142e2807a93497a4185aefd2b23",
+    "sourceBaseSHA256": "968d8485eb56725e4aca51c2ea300465fa2f7ed975681d20ea3133d0c0323fa8",
+    "terminalPNG_SHA256": "0b4ad75ba0439798008dfa0c4f695033f1e085631e9fb3eb6d4fd267e86d75f0",
+    "fps": 24,
+    "intervals": 21,
+    "terminalFromFrame": 18,
+    "rigMethod": "Keyed two-link IK solved at every frame; restrained head retraction offsets the temporary forward reach from pitching."
+  },
+  "engine": {
+    "status": "pass",
+    "clip": "/Game/PipelineCandidates/Wolf/H2Anim/AM_Wolf_DeathSettle.AM_Wolf_DeathSettle",
+    "skeleton": "/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton",
+    "rawSamples": 22,
+    "fps": 23.999999284744284,
+    "intervals": 21,
+    "durationSeconds": 0.875,
+    "readbackPoseSamples": 85,
+    "fixedSourcePackages": 24,
+    "forceRootLock": true,
+    "enableRootMotion": false,
+    "terminalFromFrame": 18,
+    "poseDeltaUnits": [
+      "translationUU",
+      "rotationDegrees",
+      "scaleDistance"
+    ],
+    "fixedWorldBones": [
+      "SKEL_UM_Quadruped",
+      "root",
+      "fore_paw_L",
+      "fore_paw_R",
+      "hind_paw_L",
+      "hind_paw_R"
+    ],
+    "maxFixedWorldBoneDelta": [
+      0.008026810854591965,
+      0.002423519171353768,
+      6.41961665494611e-07
+    ],
+    "maxStartWorldBoneDelta": [
+      3.895039011926776e-06,
+      9.352621701108683e-06,
+      4.3800294682843605e-07
+    ],
+    "maxTerminalHoldWorldBoneDelta": [
+      2.4426107550350336e-06,
+      1.4589290462454057e-05,
+      4.3800300822825466e-07
+    ],
+    "worldDropUU": {
+      "pelvis": 2.7000009238721248,
+      "chest": 4.000001491445865,
+      "head": 4.589831579469539
+    },
+    "worldHeadAngleDegrees": 21.000011686434785,
+    "maxConsecutiveHeadRiseUU": 2.5241440084755595e-06,
+    "unrealExportWithPreviewMeshSHA256": "5f7cef8ac2a3e97cd4b0d0aafb5ca99cf9450aa8eac31568a35e7c199f8c7d7a",
+    "packageSHA256": "d029ecc2b0e80aad6d7b2f7b834bf6c12e413242bfc139a5f2cbf902c1c71a34"
+  },
+  "geometry": {
+    "poseSamples": 85,
+    "pawVertexCounts": {
+      "fore_paw.L": 134,
+      "fore_paw.R": 131,
+      "hind_paw.L": 155,
+      "hind_paw.R": 142
+    },
+    "maxPawDriftUU": {
+      "fore_paw.L": 0.011489458407012735,
+      "fore_paw.R": 0.011485664369599812,
+      "hind_paw.L": 0.0037053278187026534,
+      "hind_paw.R": 0.0036907251051001445
+    },
+    "maxRadiusUU": 33.599776290909546,
+    "maxRadiusSample": {
+      "frame": 3.5,
+      "radialExtreme": {
+        "vertex": 3826,
+        "weights": {
+          "head": 1.0
+        },
+        "positionUU": [
+          33.5960201404722,
+          0.5023917994487921,
+          48.258140015674705
+        ]
+      },
+      "radiusUU": 33.599776290909546,
+      "pawDriftUU": {
+        "fore_paw.L": 3.040917327039952e-06,
+        "fore_paw.R": 3.040917327039952e-06,
+        "hind_paw.L": 0.00015748907701570642,
+        "hind_paw.R": 0.00015837312046916745
+      },
+      "deckClearanceUU": -0.00014264334244895593,
+      "tailDeckGapUU": 8.405696930505322,
+      "tailHindIntersections": 0,
+      "muzzleMedianZUU": 47.322311231449575
+    },
+    "minDeckClearanceUU": -0.011041309809684208,
+    "minTailDeckGapUU": 4.6846011185402485,
+    "tailHindIntersectionSamples": 0,
+    "muzzleDescentUU": 12.68751517528105,
+    "maxConsecutiveMuzzleRiseUU": 5.439758155034724e-06,
+    "muzzleHoldDriftUU": 2.719879120149926e-06,
+    "terminal": {
+      "frame": 21.0,
+      "radialExtreme": {
+        "vertex": 2301,
+        "weights": {
+          "head": 1.0
+        },
+        "positionUU": [
+          33.44323966514535,
+          0.279588653953998,
+          34.83039885750817
+        ]
+      },
+      "radiusUU": 33.44440833855147,
+      "pawDriftUU": {
+        "fore_paw.L": 0.00023783589255644576,
+        "fore_paw.R": 1.965159687158213e-05,
+        "hind_paw.L": 1.6176993872575502e-05,
+        "hind_paw.R": 1.2201621567241948e-05
+      },
+      "deckClearanceUU": 2.695639083061252e-06,
+      "tailDeckGapUU": 4.6846011185402485,
+      "tailHindIntersections": 0,
+      "muzzleMedianZUU": 34.63479061641037
+    },
+    "outOfClipFbxExporterKey": {
+      "fbxFrame": 23,
+      "maxVertexDisplacementUU": 79.05683751822905,
+      "usable": false
+    },
+    "cellDiameterUU": 84.0,
+    "maximumCellFootprintPercent": 79.99946735930844
+  },
+  "skinnedSamples": {
+    "columns": [
+      "frame",
+      "radiusUU",
+      "maxPawDriftUU",
+      "muzzleMedianZUU",
+      "tailDeckGapUU",
+      "deckClearanceUU",
+      "tailHindIntersections"
+    ],
+    "rows": [
+      [
+        0.0,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        0.25,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        0.5,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        0.75,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        1.0,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        1.25,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        1.5,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        1.75,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        2.0,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        2.25,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        2.5,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        2.75,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        3.0,
+        33.59977357133471,
+        0.0,
+        47.32230579169142,
+        8.429666544892992,
+        -4.720403005364915e-06,
+        0
+      ],
+      [
+        3.25,
+        33.59977357133471,
+        0.00012225092591963235,
+        47.32230579169142,
+        8.417682757653827,
+        -0.00010592497466532791,
+        0
+      ],
+      [
+        3.5,
+        33.599776290909546,
+        0.00015837312046916745,
+        47.322311231449575,
+        8.405696930505322,
+        -0.00014264334244895593,
+        0
+      ],
+      [
+        3.75,
+        33.599776290909546,
+        0.0001224814135935754,
+        47.322311231449575,
+        8.39371246329636,
+        -0.00010456503518074811,
+        0
+      ],
+      [
+        4.0,
+        33.5997735713345,
+        1.3008587669151335e-05,
+        47.322311231449596,
+        8.381728676057197,
+        -7.4402821201857705e-06,
+        0
+      ],
+      [
+        4.25,
+        33.59941186978181,
+        0.0012390932018998548,
+        47.27531988043363,
+        8.348016454794605,
+        -0.0012150748509034415,
+        0
+      ],
+      [
+        4.5,
+        33.59901481375399,
+        0.001648471281574823,
+        47.22833396917613,
+        8.31430015371342,
+        -0.0016135288880443355,
+        0
+      ],
+      [
+        4.75,
+        33.59857424452771,
+        0.0012360143066652573,
+        47.18133989828169,
+        8.280588612420601,
+        -0.0012089110171604744,
+        0
+      ],
+      [
+        5.0,
+        33.59810375997717,
+        1.3149989450432824e-05,
+        47.134359426783035,
+        8.246882510885975,
+        -6.369898186697753e-07,
+        0
+      ],
+      [
+        5.25,
+        33.59666239126045,
+        0.006112936558128929,
+        47.002787995748236,
+        8.19479546650931,
+        -0.005966709262422043,
+        0
+      ],
+      [
+        5.5,
+        33.59491914783081,
+        0.008110787332243567,
+        46.87123832374868,
+        8.142712501951255,
+        -0.007902569327628228,
+        0
+      ],
+      [
+        5.75,
+        33.59288763011505,
+        0.006076120352563173,
+        46.7451882697625,
+        8.090636337090936,
+        -0.0059034138402811465,
+        0
+      ],
+      [
+        6.0,
+        33.59055424025122,
+        3.6185637980497804e-05,
+        46.61949721732651,
+        8.0385683318679,
+        -2.6496297014233505e-06,
+        0
+      ],
+      [
+        6.25,
+        33.58705143614128,
+        0.008393703097158579,
+        46.4265163562402,
+        7.971468914893293,
+        -0.008155526334796104,
+        0
+      ],
+      [
+        6.5,
+        33.58284970140412,
+        0.01112174180653374,
+        46.22732054919561,
+        7.904377657555941,
+        -0.01077680156444405,
+        0
+      ],
+      [
+        6.75,
+        33.577940877374765,
+        0.008316476556256303,
+        46.02240757744285,
+        7.837304079432709,
+        -0.008031726268825867,
+        0
+      ],
+      [
+        7.0,
+        33.572333122845514,
+        5.3923789573243706e-05,
+        45.82114741551314,
+        7.770238660946708,
+        4.793383050483158e-06,
+        0
+      ],
+      [
+        7.25,
+        33.56642077850061,
+        0.008669458040645459,
+        45.56623218212697,
+        7.691504961195189,
+        -0.00836155717860576,
+        0
+      ],
+      [
+        7.5,
+        33.5593580544506,
+        0.011489458407012735,
+        45.30711065334728,
+        7.61278894065774,
+        -0.011041309809684208,
+        0
+      ],
+      [
+        7.75,
+        33.55115310958052,
+        0.00857953162250823,
+        45.039894772378986,
+        7.534079719818003,
+        -0.008211918261390228,
+        0
+      ],
+      [
+        8.0,
+        33.54180050492975,
+        7.875036478954538e-05,
+        44.772776807067956,
+        7.455396337829615,
+        -7.409418079085128e-06,
+        0
+      ],
+      [
+        8.25,
+        33.53452565637169,
+        0.008121374077643106,
+        44.462075499213526,
+        7.3683819662103645,
+        -0.0077414476556514344,
+        0
+      ],
+      [
+        8.5,
+        33.52568977349066,
+        0.010751236497117683,
+        44.15502154759274,
+        7.281386633744727,
+        -0.010203587051571539,
+        0
+      ],
+      [
+        8.75,
+        33.515314611877855,
+        0.008019175248194305,
+        43.8558389365856,
+        7.194403540734969,
+        -0.007572068169570123,
+        0
+      ],
+      [
+        9.0,
+        33.50339201504612,
+        0.00010438366613937812,
+        43.55675014327602,
+        7.107444926636964,
+        2.75101390778687e-06,
+        0
+      ],
+      [
+        9.25,
+        33.496927602300005,
+        0.0072286015851716285,
+        43.226884586811664,
+        7.015506213938346,
+        -0.0067717853923525695,
+        0
+      ],
+      [
+        9.5,
+        33.48861388079997,
+        0.00957614298709815,
+        42.90261922957341,
+        6.923587900332876,
+        -0.008926603819169099,
+        0
+      ],
+      [
+        9.75,
+        33.47846988658969,
+        0.007138368614438132,
+        42.575699290603026,
+        6.831689985820564,
+        -0.006617390609099161,
+        0
+      ],
+      [
+        10.0,
+        33.46648202345722,
+        0.00011953744947521855,
+        42.26163621222975,
+        6.739811110461828,
+        -6.778835631493507e-06,
+        0
+      ],
+      [
+        10.25,
+        33.463009142636785,
+        0.006213554336819321,
+        41.9242528848408,
+        6.646294867895298,
+        -0.005688587753559737,
+        0
+      ],
+      [
+        10.5,
+        33.457548255688366,
+        0.008229751805777095,
+        41.590625726146584,
+        6.552796304542774,
+        -0.007482348021618179,
+        0
+      ],
+      [
+        10.75,
+        33.45009936027796,
+        0.006130504709649098,
+        41.26375880898847,
+        6.459322220102068,
+        -0.005534878730609982,
+        0
+      ],
+      [
+        11.0,
+        33.440676056479866,
+        0.00013211027058021484,
+        40.94187609670854,
+        6.3658698946940415,
+        8.221199289781822e-06,
+        0
+      ],
+      [
+        11.25,
+        33.44111120198616,
+        0.005153656632607275,
+        40.60164502483539,
+        6.2740984545592315,
+        -0.004563264468577355,
+        0
+      ],
+      [
+        11.5,
+        33.43957465767956,
+        0.006829350746006981,
+        40.251170924735604,
+        6.182355573154849,
+        -0.006004770109584889,
+        0
+      ],
+      [
+        11.75,
+        33.43607186212522,
+        0.0050983808655467,
+        39.90728848359668,
+        6.090623571266775,
+        -0.004453725328050773,
+        0
+      ],
+      [
+        12.0,
+        33.43060553695082,
+        0.0001672490684361748,
+        39.58318633142366,
+        5.998916048290495,
+        -2.0641492706197084e-06,
+        0
+      ],
+      [
+        12.25,
+        33.434051247357765,
+        0.0040994979195426925,
+        39.25642684444785,
+        5.912213102826723,
+        -0.003485485687348522,
+        0
+      ],
+      [
+        12.5,
+        33.43570204090552,
+        0.005440141998040965,
+        38.919995459777056,
+        5.82553055645611,
+        -0.004591792919354187,
+        0
+      ],
+      [
+        12.75,
+        33.43556335539856,
+        0.004069390811907243,
+        38.57746477298893,
+        5.738861609480933,
+        -0.003400452148098143,
+        0
+      ],
+      [
+        13.0,
+        33.43364334955827,
+        0.0001824018130734595,
+        38.24728099904678,
+        5.652214421538423,
+        3.376669982291247e-06,
+        0
+      ],
+      [
+        13.25,
+        33.43794844489383,
+        0.003097702505355808,
+        37.95059386094904,
+        5.573891423529053,
+        -0.002492729816320871,
+        0
+      ],
+      [
+        13.5,
+        33.44077681138139,
+        0.004082409214597411,
+        37.66637331244726,
+        5.495583384854651,
+        -0.003284858751395614,
+        0
+      ],
+      [
+        13.75,
+        33.442120292135364,
+        0.003098900746559881,
+        37.37901534954554,
+        5.417287585636114,
+        -0.0024450960772774977,
+        0
+      ],
+      [
+        14.0,
+        33.441989765402674,
+        0.00020352007733196657,
+        37.09254409010832,
+        5.339013545450294,
+        -1.3573891945117822e-05,
+        0
+      ],
+      [
+        14.25,
+        33.4450384155749,
+        0.0021761619087204806,
+        36.850073668950714,
+        5.2723601886459495,
+        -0.0016264483221615222,
+        0
+      ],
+      [
+        14.5,
+        33.44700739624577,
+        0.0028388245991103037,
+        36.60793507547068,
+        5.205719071297471,
+        -0.0021357098303860234,
+        0
+      ],
+      [
+        14.75,
+        33.44788854801651,
+        0.0021709488837409895,
+        36.36708161287905,
+        5.139087473525803,
+        -0.0015890141295038518,
+        0
+      ],
+      [
+        15.0,
+        33.44770090787316,
+        0.00020761917031370154,
+        36.123358704689245,
+        5.072472195028675,
+        -4.1040586560292525e-06,
+        0
+      ],
+      [
+        15.25,
+        33.448587495876446,
+        0.0013364215893933472,
+        35.93472829012215,
+        5.020789052696372,
+        -0.0008920451080416392,
+        0
+      ],
+      [
+        15.5,
+        33.448821387164166,
+        0.0017231509098919007,
+        35.74498406825457,
+        4.969118149819986,
+        -0.001176301683062153,
+        0
+      ],
+      [
+        15.75,
+        33.44839986216013,
+        0.001342275345863084,
+        35.547360352685885,
+        4.9174486068831325,
+        -0.000875075071283149,
+        0
+      ],
+      [
+        16.0,
+        33.44732019938283,
+        0.00023680331806690252,
+        35.340737937956916,
+        4.865789943462636,
+        -4.0858753256323155e-06,
+        0
+      ],
+      [
+        16.25,
+        33.44670830086458,
+        0.0006733170560977369,
+        35.20630927389871,
+        4.832362629534465,
+        -0.000352211648837919,
+        0
+      ],
+      [
+        16.5,
+        33.44642096103044,
+        0.0008282883321778949,
+        35.07524647136708,
+        4.798942115303993,
+        -0.0004644088260818968,
+        0
+      ],
+      [
+        16.75,
+        33.44613266914512,
+        0.0006721283795414283,
+        34.94779837699708,
+        4.765520241133964,
+        -0.0003494342168521847,
+        0
+      ],
+      [
+        17.0,
+        33.4455669592824,
+        0.00023342481971409256,
+        34.81989333764292,
+        4.732102446782581,
+        -8.808472217847196e-06,
+        0
+      ],
+      [
+        17.25,
+        33.44533577950174,
+        0.00028180871487116843,
+        34.77280543090899,
+        4.720228814646432,
+        -4.4166900796671626e-05,
+        0
+      ],
+      [
+        17.5,
+        33.44505564343001,
+        0.00030048971681227883,
+        34.72573112357089,
+        4.7083551825102825,
+        -5.980620571133244e-05,
+        0
+      ],
+      [
+        17.75,
+        33.444751029479065,
+        0.0002857087045932393,
+        34.679433351841816,
+        4.696477470555513,
+        -4.551858996393321e-05,
+        0
+      ],
+      [
+        18.0,
+        33.44440833855147,
+        0.00023787768545055333,
+        34.63479061641037,
+        4.6846011185402485,
+        3.3937921704030316e-06,
+        0
+      ],
+      [
+        18.25,
+        33.44440833855147,
+        0.00023715743218317243,
+        34.63479061641037,
+        4.6846011185402485,
+        2.957194983110867e-06,
+        0
+      ],
+      [
+        18.5,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479333628949,
+        4.6846011185402485,
+        2.95719498133451e-06,
+        0
+      ],
+      [
+        18.75,
+        33.44440833855147,
+        0.000238495945117229,
+        34.63479333628949,
+        4.6846011185402485,
+        3.6371647618160807e-06,
+        0
+      ],
+      [
+        19.0,
+        33.44440833855147,
+        0.0002377775646308191,
+        34.63479333628949,
+        4.6846011185402485,
+        3.375608857769663e-06,
+        0
+      ],
+      [
+        19.25,
+        33.44440833855147,
+        0.000238495945117229,
+        34.63479333628949,
+        4.6846011185402485,
+        3.375608857769663e-06,
+        0
+      ],
+      [
+        19.5,
+        33.44440833855147,
+        0.0002378174236071968,
+        34.63479333628949,
+        4.6846011185402485,
+        3.3937921855020647e-06,
+        0
+      ],
+      [
+        19.75,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        3.4309836349777356e-06,
+        0
+      ],
+      [
+        20.0,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        3.4309836349777356e-06,
+        0
+      ],
+      [
+        20.25,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        3.4309836349777356e-06,
+        0
+      ],
+      [
+        20.5,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        2.7138224103495645e-06,
+        0
+      ],
+      [
+        20.75,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        2.695639083061252e-06,
+        0
+      ],
+      [
+        21.0,
+        33.44440833855147,
+        0.00023783589255644576,
+        34.63479061641037,
+        4.6846011185402485,
+        2.695639083061252e-06,
+        0
+      ]
+    ]
+  },
+  "boardCheck": {
+    "status": "pass",
+    "productionEligibility": false,
+    "scope": "Independent H2 technical probe, no selected Flow clip or production admission",
+    "privateProject": "D:/CodexScratch/unmatched/tabletop-creature-production-20261128/board-preview/unreal/Unmatched/Unmatched.uproject",
+    "stockSkeleton": "34a29688234c46b4f676d8b509db8ed74d550eb515aa3d208239d308699a5b15",
+    "testedPackageSHA256": "d029ecc2b0e80aad6d7b2f7b834bf6c12e413242bfc139a5f2cbf902c1c71a34",
+    "trialRegistrySHA256": "0d6f75b5401c2b406a68123abe913b764f26ea99fbb10ed78436a2266f959f26",
+    "boards": {
+      "marmoreal": {
+        "fighterPoses": {
+          "f-1-sk0": [
+            {
+              "frame": 0,
+              "timeSeconds": 0.0,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 5,
+              "timeSeconds": 0.208,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 10,
+              "timeSeconds": 0.417,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 16,
+              "timeSeconds": 0.667,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 21,
+              "timeSeconds": 0.875,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            }
+          ],
+          "f-1-sk1": [
+            {
+              "frame": 0,
+              "timeSeconds": 0.0,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 5,
+              "timeSeconds": 0.208,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 10,
+              "timeSeconds": 0.417,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 16,
+              "timeSeconds": 0.667,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 21,
+              "timeSeconds": 0.875,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            }
+          ]
+        },
+        "actorTrace": [
+          "ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=90.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6",
+          "ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=270.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6"
+        ],
+        "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=marmoreal-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+        "nativePngSHA256": {
+          "bench-K1-DeathSettle-f00-1920x1080.png": "64f584c3314a7294473d8b836d07544241d227c93b43d58a506ef47777029573",
+          "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "2070adfda82b6195895d0dcfeb66fe7fb5707c28192a58763a57cab4a1aab5c2",
+          "bench-K1-DeathSettle-f05-1920x1080.png": "6101e6cd7293d56396f115b9b036793cd7def05849d60e5a13bdfaa6640d6be5",
+          "bench-K2x1.6-DeathSettle-f05-1920x1080.png": "0e8a11d10446f38126ecacaba9cb61386728c139213414b008529741bdbc35a8",
+          "bench-K1-DeathSettle-f10-1920x1080.png": "eeb4f31fdc32e07c63461b0a4f9de54b2dd38e73f00a0e2032e474cb20fb010c",
+          "bench-K2x1.6-DeathSettle-f10-1920x1080.png": "cb6fba4df3dd1864830339bb1664aa953583df6b9928b257c6ee0ba013dea3a8",
+          "bench-K1-DeathSettle-f16-1920x1080.png": "7c91c847e92e1f578d6b274b8c12ae5cedc4b1da7006d8da49243a1fb9f3a117",
+          "bench-K2x1.6-DeathSettle-f16-1920x1080.png": "8ac45b372c9a8a85b62b92cf07207bb827ff7cb8dd5e5e03b1a09e67abc4b3ad",
+          "bench-K1-DeathSettle-f21-1920x1080.png": "8916b27ed4b03e96764b0b1b097c6ce3efbbc76a397afad498d61b76493582e2",
+          "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "9909dbbd73a219aa76e83e2e7edc583daa76fd2ab01bc8f7f108a0b14ceb0f10"
+        },
+        "traceSHA256": "ddf5b86799cd2da80f880eda6152be1d141362d024d95dd9c33a99f98e251865",
+        "commandSHA256": "3d2d8f12747bb98e36dfad14211900ebd6abaf906a96158acad54225c3213323",
+        "contactSheet": {
+          "name": "wolf-deathsettle.jpg",
+          "sha256": "1c7d11cf2f72c417105392e0d9f12ef50c3734b640881fc420c9618f19d51a7e",
+          "archivedPath": "marmoreal.jpg"
+        },
+        "traceArchive": "marmoreal-trace.log",
+        "commandArchive": "marmoreal-cmdline.txt",
+        "traceArchiveSHA256": "b162407789bd558fdd2eb2b85106db554aac4fbdcab87ec10da24a60e85a4d89",
+        "commandArchiveSHA256": "f8dbd94cc64c98d345df8081a3add834578a6c263a61d51b07667f9760992787"
+      },
+      "sarpedon": {
+        "fighterPoses": {
+          "f-1-sk0": [
+            {
+              "frame": 0,
+              "timeSeconds": 0.0,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 5,
+              "timeSeconds": 0.208,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 10,
+              "timeSeconds": 0.417,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 16,
+              "timeSeconds": 0.667,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 21,
+              "timeSeconds": 0.875,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            }
+          ],
+          "f-1-sk1": [
+            {
+              "frame": 0,
+              "timeSeconds": 0.0,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 5,
+              "timeSeconds": 0.208,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 10,
+              "timeSeconds": 0.417,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 16,
+              "timeSeconds": 0.667,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            },
+            {
+              "frame": 21,
+              "timeSeconds": 0.875,
+              "clipSeconds": 0.875,
+              "rootDeltaUU": 0.0
+            }
+          ]
+        },
+        "actorTrace": [
+          "ARTPREVIEW heroesV2 fighter=f-1-sk0 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=90.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6",
+          "ARTPREVIEW heroesV2 fighter=f-1-sk1 mesh=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal mi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_P2 yaw=270.0 scale=1.4260 name=Wolf hero=0 look=P2 base=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SM_Wolf_TabletopMetal_Base baseMi=/Game/PipelineCandidates/Wolf/TabletopMetal/Materials/MI_Wolf_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/Wolf/TabletopMetal/Meshes/SK_Wolf_TabletopMetal_Skeleton.SK_Wolf_TabletopMetal_Skeleton clips=2/4 boundsTop=65.63 figureTop=65.63 budget=65.6"
+        ],
+        "renderFingerprint": "RENDER tag=SHOT rhi=D3D12 featureLevel=SM6 shaderPlatform=PCD3D_SM6 lumenPlatform=1 gi=lumen giMethod=1 refl=lumen reflMethod=1 shadows=csm vsmEnable=0 sg.res=100 sg.view=2 sg.aa=2 sg.shadow=2 sg.gi=2 sg.refl=2 sg.pp=2 sg.tex=2 sg.fx=2 sg.foliage=2 sg.shading=2 sg.landscape=2 preset=High screenPct=100.0 screenPctMode=0 aa=TSR aaMethod=4 exposure=fixed-histogram expMin=4.14106 expMax=4.14106 expBias=0.000 ev100=2.05 lightUnits=candelas sky=1 skyIntensity=3.000 keyShadow=csm-3600uu-2c-contact0.000 shadowCasters=1 profile=sarpedon-night profilesSha256=26e316ac33f8356a02fb463a5ff5a0e07dfb97b3fafb75a19fef7e12270d18cd profilesSource=pak legacyRender=0 gameLayer=unlit-eyeadaptinv tMaxFPS=30.0 vsync=0 frameRateLimit=60.0 substrate=0 nanite=1 meshDF=1 viewport=1920x1080 reference=1",
+        "nativePngSHA256": {
+          "bench-K1-DeathSettle-f00-1920x1080.png": "7f74892413742dee403fe7b097ef4ba20ceb12b9931d8a401f6fa611e51c7356",
+          "bench-K2x1.6-DeathSettle-f00-1920x1080.png": "c6f5cf4cfa5d6dd9c78fa6791130cd799283a41fd4cfb62acdc0ab20bd75eaed",
+          "bench-K1-DeathSettle-f05-1920x1080.png": "567d748f91c44688b9020566108a6324154f1041fe27bdcff794ed3f5006c321",
+          "bench-K2x1.6-DeathSettle-f05-1920x1080.png": "ebed751327e48df13c5f416be468c51cae4d819d483e6349acc94e26ddb6d309",
+          "bench-K1-DeathSettle-f10-1920x1080.png": "662a9fb71eb4a7c98665689e058c968f396fc23541e81d24382e1f88d288bd01",
+          "bench-K2x1.6-DeathSettle-f10-1920x1080.png": "b1a4a0e6a911774b351b2dee90c865a64b27d39c677885c081a63cd393644dd3",
+          "bench-K1-DeathSettle-f16-1920x1080.png": "0b47c59c12f4ef2404d423bb3c2fe9d7897255e99455f553d076b1a36ba1d4d2",
+          "bench-K2x1.6-DeathSettle-f16-1920x1080.png": "c984a3f4c0c341f8aae703dd2d11948f2d442b893ac4170756e2298a0f1a56c8",
+          "bench-K1-DeathSettle-f21-1920x1080.png": "4c07c48694c55de81a4fc725fd4c48a855e37c3c9365d77c96c74885d4a8b22f",
+          "bench-K2x1.6-DeathSettle-f21-1920x1080.png": "d66b9c3fdc18cbc6312249a5a5f7e76f505cc7f3cc5db35c8ebb34c433a1670d"
+        },
+        "traceSHA256": "1dbcdebfe3d69446e8f002f6112a2e41dcff0e8705ce78953c21a3cf5b8d065f",
+        "commandSHA256": "3ddcb16fb3ae23082b4c42f36a74c33d578a4ddab4d2fbc5ee675ab61c047d2d",
+        "contactSheet": {
+          "name": "wolf-deathsettle.jpg",
+          "sha256": "b034e7bec39d2ccf66d77ec9e04e086e6a90bc2d88e7640f5912d470a66ead07",
+          "archivedPath": "sarpedon.jpg"
+        },
+        "traceArchive": "sarpedon-trace.log",
+        "commandArchive": "sarpedon-cmdline.txt",
+        "traceArchiveSHA256": "fef0f071a367e40b82f58bbe0da33443dc0d07aecd79691a828b07047044a8f8",
+        "commandArchiveSHA256": "c762415393ee00d9f6c1b76584027829bc46d46ec8e7b57fb6ecd74a7ffc4fbb"
+      }
+    },
+    "stockRestored": true
+  },
+  "benchClientLaunches": 2,
+  "benchClientRelaunches": 0
+}
