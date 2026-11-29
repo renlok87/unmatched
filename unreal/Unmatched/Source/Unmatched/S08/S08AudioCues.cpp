@@ -3,6 +3,7 @@
 #include "../S09/S09OpponentView.h"
 #include "S08FlowController.h"
 #include "S08AudioBank.h"
+#include "Math/RandomStream.h"
 
 bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
   return HeadId.StartsWith(TEXT("ability-medusa-target"), ESearchCase::IgnoreCase);
@@ -17,6 +18,10 @@ int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
   }
   if (!S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT"))) return INDEX_NONE;
   return bLongSelectionSting ? 2260 : 2000;  // These selection stings run for 2160 ms.
+}
+
+bool S08AudioCues::UseMatchupIntro(const FString& GameId) {
+  return !GameId.IsEmpty() && FRandomStream(static_cast<int32>(GetTypeHash(GameId))).GetFraction() < 0.5f;
 }
 
 TArray<FString> S08AudioCues::PushedFighters(const FS09LastMovement& Trail,

@@ -438,6 +438,13 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   const TArray<int32> Setup = S08AudioCues::SetupDelays(8);
   TestTrue("at most 6 placements, 140 ms apart", Setup.Num() == 6 && Setup[0] == 300 && Setup[5] == 1000);
 
+  TestFalse("a missing match ID has no matchup intro", S08AudioCues::UseMatchupIntro(FString()));
+  int32 MatchupIntros = 0;
+  for (int32 Index = 0; Index < 100; ++Index) {
+    MatchupIntros += S08AudioCues::UseMatchupIntro(FString::Printf(TEXT("match-%d"), Index));
+  }
+  TestTrue("match IDs distribute the matchup intro around half the matches", MatchupIntros >= 35 && MatchupIntros <= 65);
+
   // the room: a new room for its host alone creates, a viewer who joins hears the join; then join / ready / leave
   // of the other player, nothing on a repeated answer
   FS08RoomState Empty, Room;

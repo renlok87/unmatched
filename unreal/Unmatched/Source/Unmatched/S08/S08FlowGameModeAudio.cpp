@@ -470,7 +470,7 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       }
       if (!bBench && bPlayIntro) {
         const FString Matchup = OppKey.IsEmpty() ? FString() : FString::Printf(TEXT("MATCHUP-%s"), *OppKey);
-        const bool bMatchup = !Matchup.IsEmpty() && AudioRng.FRand() < 0.5f &&
+        const bool bMatchup = !Matchup.IsEmpty() && S08AudioCues::UseMatchupIntro(GameId) &&
                               S08AudioBank::VoLines().ContainsByPredicate([&](const FS08VoLine& L) {
                                 return L.Fighter == AudioOwnHeroKey && L.Event == Matchup;
                               });
