@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "DrJekyll-DeathSettle",
+  "projectTitle": "Unmatched — DrJekyll DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+    "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+    "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-death-f21.png",
+    "endSHA256": "b28911ff1936eae6cc2b7508fe01e64ccdba262c20ec722c65ffb596bb521164",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "dr-jekyll-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+    "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+      "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "DrJekyll",
+    "assetId": "ASSET-DR-JEKYLL-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_DeathSettle.AM_DrJekyll_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_DeathSettle.uasset",
+      "sha256": "f6826457ed274fd4fc9c55d95769245a78ab01e3e742fc99f4da503c8df69a97"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_DeathSettle.fbx",
+      "sha256": "2c63fdb2d57ca8c735e5c834f8e29bc4cf0a4e495153d8855a3fe043cc18800b"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "DrJekyll-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/run.json",
+        "sha256": "043f1b2bf28edfe690810204dbe26b8f6234782110821a40213ed78ef8243598"
+      }
+    },
+    {
+      "id": "DrJekyll-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/run.json",
+        "sha256": "e49a6121135b10c0201d9daf0b0eed09a570c0c9c810631b04cb37ebafc63e70"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-death-f21.png",
+    "sha256": "b28911ff1936eae6cc2b7508fe01e64ccdba262c20ec722c65ffb596bb521164",
+    "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-death-settle.json",
+    "proofSHA256": "d6893ddcd239dfbb3dc97f7108b723bb91816ebd69a32883a4c27b2ef1882c22",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "DrJekyll-LungeAttack",
+  "projectTitle": "Unmatched — DrJekyll LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+    "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+    "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+    "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+    "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+      "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "DrJekyll",
+    "assetId": "ASSET-DR-JEKYLL-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_LungeAttack.AM_DrJekyll_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_LungeAttack.uasset",
+      "sha256": "4365487a1a6f9b9e08a4bf1f87a414f471097a2d5b2ceff7b6785eed5399a971"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_LungeAttack.fbx",
+      "sha256": "deb2430ff59cfd664e2343b48e1f77912f27d5757a80a8a0212ecacdc392c4a5"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "DrJekyll-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+      "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/run.json",
+        "sha256": "b3d81bcf1dbf4e2f48513526d2534470efe08f895a4f8b89f81983c2df0cc96d"
+      }
+    },
+    {
+      "id": "DrJekyll-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+      "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/run.json",
+        "sha256": "7c974d534b4172e7b66ad4b9c1e7b3e1f8fb68caec1f32444608db8814245f87"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-lunge-f7.png",
+    "sha256": "d9709a9c7ab64747a4ea05bfa6dd3ee4ab7af848e2a45976fa67802830e52f2e",
+    "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-lunge.json",
+    "proofSHA256": "4c1346ef1299c1e8ae9f4be6c421fefd17c9f5c737980d1b96245307c4aee375",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

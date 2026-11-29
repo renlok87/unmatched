@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJekyll-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-44.4 dBFS) and Y (-6.8 dBFS) exceed -60 dBFS audio limit, and neither hits the f32-f34 peak / f54 return-and-hold window (tailF72_end_maxUpE X=8.64, Y=4.58). Y is preferred for timing_cue_only due to clean f0-f28 hold, subtle 5.50 peak amplitude, and planted lower body (2.52 vs X 8.40)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-44.4 dBFS) and Y (-6.8 dBFS) fail silent audio (> -60 dBFS), both miss the f32-f34 accent / f54 return window (X breaks at f0 with 8.4 lower-body drift and f48 peak; Y peaks late at f56), and both fail to hold Start in the tail (tailF72_end_maxUpE 8.64 / 4.58)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -44.4 dBFS). Breaks Start immediately from f0-f4 (f4 up_S=4.38, startHoldF0_16_maxUpS=7.63), peaks late at f48 (mad=11.19) with heavy lower-body shift (maxLowerVsStart=8.40, maxPedestalVsStart=2.39), and fails to return/hold tail (tailF72_end_maxUpE=8.64, f93 up_E=5.62).",
+    "Y": "Loud non-silent audio (max -6.8 dBFS, mean -20.8 dBFS). Holds f0-f28 cleanly (startHoldF0_16_maxUpS=2.30, f28 up_S=2.19) with planted feet (maxLowerVsStart=2.52, maxPedestalVsStart=2.00), but breaks late at f36-f40 and peaks 22f late at f56 (mad=5.50 when it should have already returned), then drifts at f92-f93 (f93 up_E=4.58, tailF72_end_maxUpE=4.58, maxBgS=3.19)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJekyll_Idle remains authority. Both X and Y fail silent audio (-44.4 / -6.8 dBFS) and miss the f32-f34 accent and f54 return-and-hold window; X breaks immediately from f0 with lower-body drift, while primary noted Y f28-f84 subtle planted-feet shift and adversarial rejected cues due to -6.8 dBFS audio, 22f late peak, and f92-f93 tail drift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/ref.mp4",
+      "sha256": "aebea511b403aa85de450fbd11d5d0f42660c97ed14dcec2fe2058a11802f50a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4",
+      "sha256": "f8ab2cb9ed806a1f3286bacfb1e89d93cdb9e13997bb3b1ed6fa86e805843a34"
+    }
+  ],
+  "packet": {
+    "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+    "clipId": "DrJekyll-Idle",
+    "variantMapSha256": "f5be8e66fd88e8033e38cc31c2fab9b599eeb34bd4426f81ffbbd7e3ab026eba",
+    "payloadSha256": {
+      "brief.md": "ab4e9a757dffe3afc02b77c054dfcce0a41b54e7c850088153f4fab46778c1bb",
+      "end.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "figure.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "metrics.json": "5569326d4281f70c4c8b659ee9fdbf3cb679121c9c5b36324bf195527f572423",
+      "native-f15.png": "52485220025febaa73458fa433392599f625522933343d76c8848e3f774bf87b",
+      "profile.png": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+      "X-dense.jpg": "3f50ebc2d4908fb5498219bd83e3c7a6b88f038eef0dc502d64199ca4a2c6c40",
+      "X-frames.jpg": "41291fd9d3f8226fd45dcb659809d513de1582f54e29fb3b4dbaa2fc7941a932",
+      "X.mp4": "c9015f5bdb8c9038b61bd24567c373976339cb3fd8335be7545e18fe2c9c4dbb",
+      "Y-dense.jpg": "a671d79f6b8af04c520e88b830896cbd680471e23915309ef8aaf81221c19db3",
+      "Y-frames.jpg": "380d55e70c8d9bd6de8a85931588c4443da9cde349b82301dce00f76ac41b622",
+      "Y.mp4": "49c402a5ec8ade0625f8e06da487151623be55bd35aa617f6872eefebb1535fc"
+    }
+  }
+}

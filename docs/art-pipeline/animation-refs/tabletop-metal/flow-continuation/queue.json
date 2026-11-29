@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T19:30:52+00:00",
+  "updatedAt": "2026-11-29T19:50:15+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -32175,9 +32175,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrJekyll-Idle",
+      "projectTitle": "Unmatched — DrJekyll Idle A-B",
+      "projectUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+        "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+          "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "DrJekyll",
+        "assetId": "ASSET-DR-JEKYLL-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.AM_DrJekyll_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.uasset",
+          "sha256": "3c4e0311c9ba96da15748676630affb39ca6a4dde9793c5b707657e0627e13a5"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_Idle.fbx",
+          "sha256": "cb5afd78bc19f365befb9c19ab569eae0d3ec98793ec0e40bae61de643c0e8e3"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json",
+      "variants": [
+        {
+          "id": "DrJekyll-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/ref.mp4",
+            "sha256": "aebea511b403aa85de450fbd11d5d0f42660c97ed14dcec2fe2058a11802f50a"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
+            "sha256": "a0ae458badbc14a4b0c82bf766d31ae4236b655e82a735d5d9b8ab6e49502c32"
+          },
+          "submittedAt": "2026-11-29T19:30:16Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "75e870b7",
+          "mediaUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2/edit/224f95a4-f684-46ba-ae5b-70c6dc2ea2c9",
+          "downloadRequestedAt": "2026-11-29T19:33:12Z",
+          "downloadedAt": "2026-11-29T19:33:12.823079+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/ref.mp4",
+            "sha256": "aebea511b403aa85de450fbd11d5d0f42660c97ed14dcec2fe2058a11802f50a",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "389360"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_gentleman_scientist_he…_75e870b7.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.5,
+              "max_volume": -44.4
+            }
+          },
+          "verifiedAt": "2026-11-29T19:34:25.995Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json"
+          }
+        },
+        {
+          "id": "DrJekyll-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4",
+            "sha256": "f8ab2cb9ed806a1f3286bacfb1e89d93cdb9e13997bb3b1ed6fa86e805843a34"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+            "sha256": "b15dad2f919ae003ad09494d9a976fccb71d621c64f898b10b20317a4fa9e708"
+          },
+          "submittedAt": "2026-11-29T19:31:38Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c82240f4",
+          "mediaUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2/edit/9d8a3fba-90ad-41b8-acdd-620fa0db4495",
+          "downloadRequestedAt": "2026-11-29T19:33:30Z",
+          "downloadedAt": "2026-11-29T19:33:31.657191+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4",
+            "sha256": "f8ab2cb9ed806a1f3286bacfb1e89d93cdb9e13997bb3b1ed6fa86e805843a34",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "272000"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_gentleman_scientist_br…_c82240f4.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -20.8,
+              "max_volume": -6.8
+            }
+          },
+          "verifiedAt": "2026-11-29T19:34:25.995Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-idle-f15.png",
+        "sha256": "52485220025febaa73458fa433392599f625522933343d76c8848e3f774bf87b",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-idle.json",
+        "proofSHA256": "2c413087a0fbbf6058467edbc90525862dde919c9f7cba152b743e8f772a6638",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrJekyll-LungeAttack",
+      "projectTitle": "Unmatched — DrJekyll LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/d0385cf0-5444-453a-95ba-61f3fd242635",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+        "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+          "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "DrJekyll",
+        "assetId": "ASSET-DR-JEKYLL-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_LungeAttack.AM_DrJekyll_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_LungeAttack.uasset",
+          "sha256": "4365487a1a6f9b9e08a4bf1f87a414f471097a2d5b2ceff7b6785eed5399a971"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_LungeAttack.fbx",
+          "sha256": "deb2430ff59cfd664e2343b48e1f77912f27d5757a80a8a0212ecacdc392c4a5"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "DrJekyll-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/ref.mp4",
+            "sha256": "9aad5f01b3ab08325bc4250c7cbe51b336d190439d396764b87a9b97e539d4df"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/run.json",
+            "sha256": "b3d81bcf1dbf4e2f48513526d2534470efe08f895a4f8b89f81983c2df0cc96d"
+          },
+          "submittedAt": "2026-11-29T19:35:22Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "4616a156",
+          "mediaUrl": "https://flow.google.com/project/d0385cf0-5444-453a-95ba-61f3fd242635/edit/43290f9a-1135-4824-8824-a967c9d34aa0",
+          "downloadRequestedAt": "2026-11-29T19:37:26Z",
+          "downloadedAt": "2026-11-29T19:37:27.631144+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/ref.mp4",
+            "sha256": "9aad5f01b3ab08325bc4250c7cbe51b336d190439d396764b87a9b97e539d4df",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "370404"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_performs_striki…_4616a156.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -65.1,
+              "max_volume": -40.5
+            }
+          },
+          "verifiedAt": "2026-11-29T19:38:42.612Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "6fd84fcf3b3be90fe2e6266284b07e50141fe133adbda529e0b78761d84a4840",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "DrJekyll-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/ref.mp4",
+            "sha256": "d0506965e38ae74dcaa5049e556197ce7c38a795fd62e0464505b809092277b1"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/run.json",
+            "sha256": "7c974d534b4172e7b66ad4b9c1e7b3e1f8fb68caec1f32444608db8814245f87"
+          },
+          "submittedAt": "2026-11-29T19:36:25Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "64410c9d",
+          "mediaUrl": "https://flow.google.com/project/d0385cf0-5444-453a-95ba-61f3fd242635/edit/fe8d3cf4-9715-4b98-81be-5dd594eeadfd",
+          "downloadRequestedAt": "2026-11-29T19:37:43Z",
+          "downloadedAt": "2026-11-29T19:37:44.124270+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/ref.mp4",
+            "sha256": "d0506965e38ae74dcaa5049e556197ce7c38a795fd62e0464505b809092277b1",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "446581"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_gentleman_striking_for…_64410c9d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.1,
+              "max_volume": -22.4
+            }
+          },
+          "verifiedAt": "2026-11-29T19:38:42.612Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "6fd84fcf3b3be90fe2e6266284b07e50141fe133adbda529e0b78761d84a4840",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-lunge-f7.png",
+        "sha256": "d9709a9c7ab64747a4ea05bfa6dd3ee4ab7af848e2a45976fa67802830e52f2e",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-lunge.json",
+        "proofSHA256": "4c1346ef1299c1e8ae9f4be6c421fefd17c9f5c737980d1b96245307c4aee375",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "6fd84fcf3b3be90fe2e6266284b07e50141fe133adbda529e0b78761d84a4840",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrJekyll-HitReact",
+      "projectTitle": "Unmatched — DrJekyll HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/ea07edd7-481f-460d-a375-360ac91e5964",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+        "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+          "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "DrJekyll",
+        "assetId": "ASSET-DR-JEKYLL-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_HitReact.AM_DrJekyll_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_HitReact.uasset",
+          "sha256": "4732593c99fa52715831fdaef722a8224f055f276e161965a2401bcc46d19093"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_HitReact.fbx",
+          "sha256": "198ac55cc899e3dce9b4f7d580d13e41718a0992bc760370a08feb4807fcb6e7"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/review.json",
+      "variants": [
+        {
+          "id": "DrJekyll-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/ref.mp4",
+            "sha256": "8f605fe0a5cacbcc663235c5f4ab2d80982ee5c59ca5512432357aa03e75f49c"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/run.json",
+            "sha256": "fda5adce8261b6bddd0063f3d3e6e6218f15c742e11f4e1d78eb194c8faef6bc"
+          },
+          "submittedAt": "2026-11-29T19:39:39Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "3b406a76",
+          "mediaUrl": "https://flow.google.com/project/ea07edd7-481f-460d-a375-360ac91e5964/edit/8d1634ca-701c-440e-9247-44ab2e133faf",
+          "downloadRequestedAt": "2026-11-29T19:41:41Z",
+          "downloadedAt": "2026-11-29T19:41:42.584576+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/ref.mp4",
+            "sha256": "8f605fe0a5cacbcc663235c5f4ab2d80982ee5c59ca5512432357aa03e75f49c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "357096"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_gentleman_scientist_re…_3b406a76.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -55.5,
+              "max_volume": -14.6
+            }
+          },
+          "verifiedAt": "2026-11-29T19:43:04.286Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "4b80a2520afa8113c7bb9eccdcf262a6c21bcf6772c93daa04c74c0f881f78ef",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/review.json"
+          }
+        },
+        {
+          "id": "DrJekyll-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/ref.mp4",
+            "sha256": "f7eff07b2c15e4c6252cfb343a83e30f9778f5824b6350e32658f5b0b5225067"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/run.json",
+            "sha256": "1daa0723b8bbb82c2dd06a36e25778a169744ab722318cab40aa636e7deeea09"
+          },
+          "submittedAt": "2026-11-29T19:40:44Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "b78fd147",
+          "mediaUrl": "https://flow.google.com/project/ea07edd7-481f-460d-a375-360ac91e5964/edit/268ed891-f82d-467f-b43d-9e040131eb20",
+          "downloadRequestedAt": "2026-11-29T19:42:00Z",
+          "downloadedAt": "2026-11-29T19:42:01.502625+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/ref.mp4",
+            "sha256": "f7eff07b2c15e4c6252cfb343a83e30f9778f5824b6350e32658f5b0b5225067",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "361850"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_figurine_flinching_fro…_b78fd147.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -55.6,
+              "max_volume": -14.8
+            }
+          },
+          "verifiedAt": "2026-11-29T19:43:04.286Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "4b80a2520afa8113c7bb9eccdcf262a6c21bcf6772c93daa04c74c0f881f78ef",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-hit-f2.png",
+        "sha256": "20cc74dc2bba231994df9d106493291d6e60f696463535360f2a03fb005c416a",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-hit-react.json",
+        "proofSHA256": "90aa7fe417edc1202ed2788b4e55f399dcbbc51a648d7c40fbe2a96807f5f7ed",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "4b80a2520afa8113c7bb9eccdcf262a6c21bcf6772c93daa04c74c0f881f78ef",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "DrJekyll-DeathSettle",
+      "projectTitle": "Unmatched — DrJekyll DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/168b2be7-f897-4c5d-a427-acc47e302b9a",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+        "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+        "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-death-f21.png",
+        "endSHA256": "b28911ff1936eae6cc2b7508fe01e64ccdba262c20ec722c65ffb596bb521164",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "dr-jekyll-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+        "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+          "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "DrJekyll",
+        "assetId": "ASSET-DR-JEKYLL-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_DeathSettle.AM_DrJekyll_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_DeathSettle.uasset",
+          "sha256": "f6826457ed274fd4fc9c55d95769245a78ab01e3e742fc99f4da503c8df69a97"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_DeathSettle.fbx",
+          "sha256": "2c63fdb2d57ca8c735e5c834f8e29bc4cf0a4e495153d8855a3fe043cc18800b"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "DrJekyll-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/ref.mp4",
+            "sha256": "de771ebe81af31b5235f7c39a43981d079bc6db2ed02f98edf85226619816f47"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/run.json",
+            "sha256": "043f1b2bf28edfe690810204dbe26b8f6234782110821a40213ed78ef8243598"
+          },
+          "submittedAt": "2026-11-29T19:44:32Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "8efa6a1a",
+          "mediaUrl": "https://flow.google.com/project/168b2be7-f897-4c5d-a427-acc47e302b9a/edit/eeb6c6f4-a679-4b20-a8e1-09c275b374c5",
+          "downloadRequestedAt": "2026-11-29T19:47:37Z",
+          "downloadedAt": "2026-11-29T19:47:37.348430+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/ref.mp4",
+            "sha256": "de771ebe81af31b5235f7c39a43981d079bc6db2ed02f98edf85226619816f47",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "364463"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Victorian_scientist_holding_glas…_8efa6a1a.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -67.4,
+              "max_volume": -37.2
+            }
+          },
+          "verifiedAt": "2026-11-29T19:49:12.388Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "9395a6105a72117888f9fdd64b63b09d736ed9c2f7f7283e9fe24b84c1706f88",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "DrJekyll-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/ref.mp4",
+            "sha256": "8c19ad9620d4215d7dba7678ea22f8636868194453df0c44065acb3bb4040ca7"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/run.json",
+            "sha256": "e49a6121135b10c0201d9daf0b0eed09a570c0c9c810631b04cb37ebafc63e70"
+          },
+          "submittedAt": "2026-11-29T19:46:12Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "c1280c56",
+          "mediaUrl": "https://flow.google.com/project/168b2be7-f897-4c5d-a427-acc47e302b9a/edit/086f145a-a081-4afb-906a-77c53d22effe",
+          "downloadRequestedAt": "2026-11-29T19:47:58Z",
+          "downloadedAt": "2026-11-29T19:47:58.757583+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/ref.mp4",
+            "sha256": "8c19ad9620d4215d7dba7678ea22f8636868194453df0c44065acb3bb4040ca7",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "374423"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Victorian_miniature_moving_into_…_c1280c56.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -60.1,
+              "max_volume": -22.0
+            }
+          },
+          "verifiedAt": "2026-11-29T19:49:12.388Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "9395a6105a72117888f9fdd64b63b09d736ed9c2f7f7283e9fe24b84c1706f88",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-death-f21.png",
+        "sha256": "b28911ff1936eae6cc2b7508fe01e64ccdba262c20ec722c65ffb596bb521164",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-death-settle.json",
+        "proofSHA256": "d6893ddcd239dfbb3dc97f7108b723bb91816ebd69a32883a4c27b2ef1882c22",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "9395a6105a72117888f9fdd64b63b09d736ed9c2f7f7283e9fe24b84c1706f88",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "DrJekyll-Idle-A",
+  "nextGenerationVariant": "MrHyde-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -32193,22 +33269,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "DrJekyll-Idle",
-    "projectTitle": "Unmatched — DrJekyll Idle A-B",
+    "clip": "MrHyde-Idle",
+    "projectTitle": "Unmatched — MrHyde Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
-      "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
-      "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
-      "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+      "sha256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
+      "endPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.png",
+      "endSHA256": "61820e73d95fd4ef490a6561333c174a891283efa6a64f85bec0f8651bd6955a",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
-      "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+      "profileCheck": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/side.png",
+      "profileCheckSHA256": "70493e737c50dd5050f62a67d0c0a7bfead01c789ddb38e488862e652117a19f",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
-        "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+        "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/gemini-landscape.json",
+        "sha256": "d3e3abf525788d10f128b9ef3c96e06ffd2f9c7d341f3754079339857192eafd"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -32220,10 +33296,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "DrJekyll",
-      "assetId": "ASSET-DR-JEKYLL-001",
+      "fighterKey": "MrHyde",
+      "assetId": "ASSET-MR-HYDE-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.AM_DrJekyll_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle.AM_MrHyde_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -32231,12 +33307,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.uasset",
-        "sha256": "3c4e0311c9ba96da15748676630affb39ca6a4dde9793c5b707657e0627e13a5"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/MrHyde/H2Anim/AM_MrHyde_Idle.uasset",
+        "sha256": "8d753676c4ea18469843543a2a3298006b6dc8ac836240e9f8bdca954c0ced6c"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_Idle.fbx",
-        "sha256": "cb5afd78bc19f365befb9c19ab569eae0d3ec98793ec0e40bae61de643c0e8e3"
+        "path": "art/pipeline-candidates/ASSET-MR-HYDE-001/20261129-combat-motion-source/AM_MrHyde_Idle.fbx",
+        "sha256": "7d6c93abe5f7c6693e45ff37bb166a2d06649a3ba64aa106e73f9cb83d66fb1b"
       }
     },
     "referenceTimingSeconds": {
@@ -32245,36 +33321,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/review.json",
     "variants": [
       {
-        "id": "DrJekyll-Idle-A",
+        "id": "MrHyde-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
-          "sha256": "a0ae458badbc14a4b0c82bf766d31ae4236b655e82a735d5d9b8ab6e49502c32"
+          "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/A/run.json",
+          "sha256": "b08959a0488bfb14c248d5acbfb8ff773ef1468fef4f3a322dbc89ec1e886220"
         }
       },
       {
-        "id": "DrJekyll-Idle-B",
+        "id": "MrHyde-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver hunched Victorian brute tabletop miniature in the identical supplied Start and End images. Keep his sculpted scowling brow, wild tousled hair, hunched broad shoulders, torn-shoulder overcoat over unbuttoned waistcoat and cravat, both clenched bare fists without extra props, bent trousers and heavy boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
-          "sha256": "b15dad2f919ae003ad09494d9a976fccb71d621c64f898b10b20317a4fa9e708"
+          "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/Idle/B/run.json",
+          "sha256": "41d82f63a1a26200fad66a2b6267578a3971e22a462d0e28eb80ea4109e7c7cf"
         }
       }
     ],
@@ -32283,10 +33359,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-idle-f15.png",
-      "sha256": "52485220025febaa73458fa433392599f625522933343d76c8848e3f774bf87b",
-      "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-idle.json",
-      "proofSHA256": "2c413087a0fbbf6058467edbc90525862dde919c9f7cba152b743e8f772a6638",
+      "path": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/mr-hyde-idle-f15.png",
+      "sha256": "adad3c392d7543264482b98336da5ea2b9aa7cefd07dd8839a8fcb15b2bf13f5",
+      "proof": "art/animation-refs/ASSET-MR-HYDE-001/tabletop-metal/MrHyde/input/flow-native-idle.json",
+      "proofSHA256": "71bc1bbd7400e91462cbe00c452f00a01144f00205a293902e2568b6d861edee",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -33799,6 +34875,62 @@
         "sha256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
         "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-death-settle.json",
         "proofSHA256": "8e09ed393a346e6dc69311e8e597c199820af30cbb896e7a6983a6a3285325e0",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "DrJekyll-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-idle-f15.png",
+        "sha256": "52485220025febaa73458fa433392599f625522933343d76c8848e3f774bf87b",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-idle.json",
+        "proofSHA256": "2c413087a0fbbf6058467edbc90525862dde919c9f7cba152b743e8f772a6638",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "DrJekyll-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-lunge-f7.png",
+        "sha256": "d9709a9c7ab64747a4ea05bfa6dd3ee4ab7af848e2a45976fa67802830e52f2e",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-lunge.json",
+        "proofSHA256": "4c1346ef1299c1e8ae9f4be6c421fefd17c9f5c737980d1b96245307c4aee375",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "DrJekyll-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-hit-f2.png",
+        "sha256": "20cc74dc2bba231994df9d106493291d6e60f696463535360f2a03fb005c416a",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-hit-react.json",
+        "proofSHA256": "90aa7fe417edc1202ed2788b4e55f399dcbbc51a648d7c40fbe2a96807f5f7ed",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "DrJekyll-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-death-f21.png",
+        "sha256": "b28911ff1936eae6cc2b7508fe01e64ccdba262c20ec722c65ffb596bb521164",
+        "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-death-settle.json",
+        "proofSHA256": "d6893ddcd239dfbb3dc97f7108b723bb91816ebd69a32883a4c27b2ef1882c22",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

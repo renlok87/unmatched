@@ -2,20 +2,150 @@
   "id": "DrJekyll-Idle-B",
   "clip": "DrJekyll-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
     "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
-    "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png"
+    "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+    "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+    "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+      "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Флакон и врачебная сумка в исходных руках. Слегка тревожно переводит взгляд, флакон остаётся вертикальным. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2",
+  "runtimeBaseline": {
+    "fighterKey": "DrJekyll",
+    "assetId": "ASSET-DR-JEKYLL-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.AM_DrJekyll_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.uasset",
+      "sha256": "3c4e0311c9ba96da15748676630affb39ca6a4dde9793c5b707657e0627e13a5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_Idle.fbx",
+      "sha256": "cb5afd78bc19f365befb9c19ab569eae0d3ec98793ec0e40bae61de643c0e8e3"
+    }
+  },
+  "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+  "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4",
+    "sha256": "f8ab2cb9ed806a1f3286bacfb1e89d93cdb9e13997bb3b1ed6fa86e805843a34"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+    "sha256": "b15dad2f919ae003ad09494d9a976fccb71d621c64f898b10b20317a4fa9e708"
+  },
+  "submittedAt": "2026-11-29T19:31:38Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "c82240f4",
+  "mediaUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2/edit/9d8a3fba-90ad-41b8-acdd-620fa0db4495",
+  "downloadRequestedAt": "2026-11-29T19:33:30Z",
+  "downloadedAt": "2026-11-29T19:33:31.657191+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4",
+    "sha256": "f8ab2cb9ed806a1f3286bacfb1e89d93cdb9e13997bb3b1ed6fa86e805843a34",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "272000"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 20,
+        "seconds": 0.833
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 62,
+        "seconds": 2.583
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_gentleman_scientist_br…_c82240f4.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -20.8,
+      "max_volume": -6.8
+    }
+  },
+  "verifiedAt": "2026-11-29T19:34:25.995Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "3bd2047d0ca7f3378e87e94c53ddcad76023e2c27dfd75a054c0d3e69e14d9df",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Флакон и врачебная сумка в исходных руках. Слегка тревожно переводит взгляд, флакон остаётся вертикальным. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/f2c46efb-9df5-4225-b95d-45ac5b90f7a2"
 }

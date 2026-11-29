@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJekyll-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "4b80a2520afa8113c7bb9eccdcf262a6c21bcf6772c93daa04c74c0f881f78ef",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-14.6 dBFS) and Y (-14.8 dBFS) fail silent audio (> -60 dBFS), both break start hold early (f12-f16) and peak early (f21-f26) instead of f32-f34, X swings the satchel overhead and jumps at f92-f93 (tailF72_end_maxUpE 7.00), and Y loses the satchel bag during f16-f36 with maxPedestalVsStart 4.16."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-14.6 dBFS) and Y (-14.8 dBFS) fail silent audio (> -60 dBFS), both break early at f12-f16 and peak before f26 (f26 / f21) with oversized exaggeration (mad 17.3 / 17.69), X jumps in the tail (7.00) with overhead satchel fling, and Y loses the satchel across f24-f36 with a 4.16 pedestal spike."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Loud non-silent audio (max -14.6 dBFS). Breaks Start early at f16 (startHoldF0_16_maxUpS=5.97 vs f26 hold) and peaks early at f26 (mad=17.30) while flinging the right-hand satchel high overhead across f24-f30, recovers around f44-f52, then jumps in tail at f92-f93 (f93 up_E=7.00, tailF72_end_maxUpE=7.00, tailF85_end_maxLoS=3.98, maxPedS=2.50).",
+    "Y": "Loud non-silent audio (max -14.8 dBFS). Breaks Start early at f12-f16 (f12 up_S=5.63, startHoldF0_16_maxUpS=6.70) and peaks early at f21 (mad=17.69) with pedestal spike (maxPedestalVsStart=4.16, f20 ped_S=3.26) and lower-body shift (maxLowerVsStart=4.54) while the satchel smears and vanishes across f16-f36 before reappearing at f44; tail settles (tailF72_end_maxUpE=3.00)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJekyll_HitReact remains authority. Both X and Y fail silent audio (-14.6 / -14.8 dBFS), break Start early at f12-f16 and peak early at f21-f26 with oversized exaggeration (mad 17.30 / 17.69); X flings the satchel overhead and jumps at f92-f93, while Y loses the satchel across f16-f36 with maxPedestalVsStart=4.16."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/A/ref.mp4",
+      "sha256": "8f605fe0a5cacbcc663235c5f4ab2d80982ee5c59ca5512432357aa03e75f49c"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/HitReact/B/ref.mp4",
+      "sha256": "f7eff07b2c15e4c6252cfb343a83e30f9778f5824b6350e32658f5b0b5225067"
+    }
+  ],
+  "packet": {
+    "packetId": "4b80a2520afa8113c7bb9eccdcf262a6c21bcf6772c93daa04c74c0f881f78ef",
+    "clipId": "DrJekyll-HitReact",
+    "variantMapSha256": "a9f0676232379eedcf10a028d8c632e5b4611719602b829bb3da80a002ae69b9",
+    "payloadSha256": {
+      "brief.md": "71ce282577d99bbbf1b845c45ac493fd5e22f21701f1a734585e25effd2674f1",
+      "end.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "figure.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "metrics.json": "606d9835d936cf0cef4a6ea46bd47b820515721a5baad98d90a7cb4f312443ec",
+      "native-f2.png": "20cc74dc2bba231994df9d106493291d6e60f696463535360f2a03fb005c416a",
+      "profile.png": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+      "X-dense.jpg": "bd257f68af395ab08eb8649b26633cfc1c3615f4d899205ef6a3673149132ecf",
+      "X-frames.jpg": "3ef9569156558d25b1858c13c42c7cb231f7badd08a9279abe7ae45eb4819043",
+      "X.mp4": "f7ac8197bbe43cc65ab1bde78d2b727f6aebc474a5ed4c52f28a847972211632",
+      "Y-dense.jpg": "3852c36f310ba1a2913abba1ef4e4a0cab22b0268496d3453847ef9dffa385b9",
+      "Y-frames.jpg": "bbfa0fec4ed377dbdcfcfd0901828086c0de5b19c0b22a318d7dc5e8a74ba54a",
+      "Y.mp4": "e5ba7433e6149cc936d40bea8ae3d1a7049279d79bdb7ddf82eb2fb4260b8bf6"
+    }
+  }
+}

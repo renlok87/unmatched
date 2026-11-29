@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrJekyll-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "6fd84fcf3b3be90fe2e6266284b07e50141fe133adbda529e0b78761d84a4840",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-40.5 dBFS) and Y (-22.4 dBFS) exceed -60 dBFS audio limit, both fail prop integrity (doctor satchel bag vanishes during the attack and pops back in around f72), both break start hold early by f12, and both fail to return and hold Start in the tail (tailF72_end_maxUpE X=7.90, Y=10.63)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-40.5 dBFS) and Y (-22.4 dBFS) fail silent audio (> -60 dBFS), both break early at f12, both lose the right-hand doctor satchel prop for ~50 frames (X f24-f62, Y f24-f72), and both fail tail return (tailF72_end_maxUpE 7.90 / 10.63)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -40.5 dBFS). Breaks Start early at f12 (up_S=4.78, startHoldF0_16_maxUpS=6.56 vs f26 hold), peaks at f33 (mad=13.70) while the right-hand doctor satchel vanishes across f16-f62 and pops back at f72, and jumps in tail at f92-f93 (f93 up_E=7.90, tailF72_end_maxUpE=7.90, tailF85_end_maxLoS=4.87, maxPedS=2.51).",
+    "Y": "Non-silent audio (max -22.4 dBFS). Breaks Start early at f12 (up_S=4.04, startHoldF0_16_maxUpS=6.33), loses the right-hand doctor satchel across f16-f72 (reappearing f72-f82), executes an oversized double-lunge/yaw peaking at f40 (mad=17.42) and f64 (up_S=16.62, maxLowerVsStart=7.84, maxPedestalVsStart=2.94), and fails tail return (tailF72_end_maxUpE=10.63, f93 up_E=3.88)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_DrJekyll_LungeAttack remains authority. Both X and Y fail silent audio (-40.5 / -22.4 dBFS), break Start early at f12, lose the right-hand doctor satchel prop for ~50 frames before it pops back at f72-f82, and fail tail return."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/A/ref.mp4",
+      "sha256": "9aad5f01b3ab08325bc4250c7cbe51b336d190439d396764b87a9b97e539d4df"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/LungeAttack/B/ref.mp4",
+      "sha256": "d0506965e38ae74dcaa5049e556197ce7c38a795fd62e0464505b809092277b1"
+    }
+  ],
+  "packet": {
+    "packetId": "6fd84fcf3b3be90fe2e6266284b07e50141fe133adbda529e0b78761d84a4840",
+    "clipId": "DrJekyll-LungeAttack",
+    "variantMapSha256": "23c402f7f1640e2c894abeb3cf88c67e2817c5ee232143a7d6fe6ac6bd85fb84",
+    "payloadSha256": {
+      "brief.md": "227fa7c5c785fe1d9352eee1e82cd9fc985a0881a72a3e161941aa2634f121d0",
+      "end.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "figure.png": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "metrics.json": "aef50bd9bed89d2dd75d8cf915fde2b5c6060a382ec6e49548ed0e927ea6f8be",
+      "native-f7.png": "d9709a9c7ab64747a4ea05bfa6dd3ee4ab7af848e2a45976fa67802830e52f2e",
+      "profile.png": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
+      "X-dense.jpg": "988260c02902d01b9673dcfdbccd07818969bbf003c156f68ec945ee97ac2bb0",
+      "X-frames.jpg": "cfdece98d5e01439d6290a4a478b81d7c77ee8b631351dc65d8e19d2083ecdeb",
+      "X.mp4": "03dc871589f9615f74d14511409292f8dd3609f8f173d2886fd9195b88c1641a",
+      "Y-dense.jpg": "b3891b76a0fe6b59f44e1553165095e90b7949ffe64e0a7576336d84d0894370",
+      "Y-frames.jpg": "f4a6056ede60150073410315d02fe0b44b8cda190a156fba9eca39e6fe9cadef",
+      "Y.mp4": "017bd6261e18f8b5e99210c8aa1798d8d987fea61e69c5c97fea1c06ad36d8e6"
+    }
+  }
+}
