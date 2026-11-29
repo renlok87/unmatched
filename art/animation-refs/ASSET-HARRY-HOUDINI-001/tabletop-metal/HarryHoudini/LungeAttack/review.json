@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "HarryHoudini-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "d126a9789538139ceed529210eb08c508cb3343067952988fde83aafee74f38c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-25.5 dBFS) and Y (-12.8 dBFS) fail silent audio (<= -60 dBFS), both break Start before f26, X yaws and peaks late at f54 without holding tail, and Y's strike at f24-f26 triggers maxPedestalVsStart 5.66 with sideways body turn."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-25.5 / -12.8 dBFS > -60 dBFS), break Start before f26, miss the compact f34-f35 strike timing vs native-f7.png, and exhibit yaw/blur/overshoot (plus maxPedestalVsStart 5.66 in Y and tailF72_end_maxUpE 6.62 in X)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -25.5 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.34) then breaks early at f20-f24 (up_S 3.68->5.04 vs f26 hold), yaws body/legs toward camera with wide right-arm swing peaking late at f54 (mad=11.53, maxLowerVsStart=8.47, arm blur at f62), and fails f45-f46 return and tail hold (tailF72_end_maxUpE=6.62, f93 up_E=4.98, maxPedS=2.34, maxBgS=3.09).",
+    "Y": "Non-silent audio (max -12.8 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.12) then breaks early at f20 (up_S=6.71, ped_S=2.96) into sideways-turned lunge peaking early at f24-f26 (mad=11.29 at f26, right-arm blur at f30) with severe pedestal/lower-body shift (f24 ped_S=5.60, maxPedestalVsStart=5.66, maxLowerVsStart=6.82), before recovering by f48 (up_E=2.18, tailF72_end_maxUpE=2.82, maxBgS=3.04)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_HarryHoudini_LungeAttack remains authority. Both X and Y fail silent audio (-25.5 / -12.8 dBFS), break Start before f26, and introduce yaw/arm blur/overshoot (X peaks late at f54 without tail recovery; Y shifts pedestal to ped_S=5.66 at f24-f26)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/LungeAttack/A/ref.mp4",
+      "sha256": "5a1afc0cc156e81122cf7f91d3f082da820e55acf38720032fd8e3ea811c9219"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/LungeAttack/B/ref.mp4",
+      "sha256": "adc9398d48ee66685244860ff54e1ff7295fc46fb4c886a35345755ab65c5cb9"
+    }
+  ],
+  "packet": {
+    "packetId": "d126a9789538139ceed529210eb08c508cb3343067952988fde83aafee74f38c",
+    "clipId": "HarryHoudini-LungeAttack",
+    "variantMapSha256": "fcf5a3e05ec42dc7a66e2451a7116d6ebacce7a8b15cf0c81a5db4140f999bb4",
+    "payloadSha256": {
+      "brief.md": "4dbfde32268ad5d8dc2f7853ffff359fc7af7cb019c0af63bac20f71af1e6350",
+      "end.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "figure.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "metrics.json": "100a213015d5de381ceb677da3378743b2330e0f24db9fec0b845882ee2297d5",
+      "native-f7.png": "5a7d12b944fd2c79c0468978b91322a965484d7c59d5969485fb54bf2bbbd1a5",
+      "profile.png": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+      "X-dense.jpg": "f7b67d3d281b175a12647264a35334909c781a569290263a9abb85444d8bb6c4",
+      "X-frames.jpg": "26b4146badd120a631844979b7b764eaa3bf5b3f6c1f258b4d2e19b5145f25ae",
+      "X.mp4": "a3e4849ef6d73bbb64435dd1d67409fccef47c8c33872acce9025bed3992f65d",
+      "Y-dense.jpg": "e1aee4645b8d41320653b6117dd43490fbf702a4e213a1410731a53125352dc6",
+      "Y-frames.jpg": "81aeb8ea2099b126c85ec36903244615e0595c343244bfde550b4e30fca31521",
+      "Y.mp4": "cdf3fd4ed87d4daaad71a6bc94d97f638b6ff61f29d66dfea28bb38e6e20159c"
+    }
+  }
+}

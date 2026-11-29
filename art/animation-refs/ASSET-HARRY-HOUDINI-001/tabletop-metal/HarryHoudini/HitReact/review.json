@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "HarryHoudini-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "705df83c2a237bf5c49798895d7301f006a03e180f3919b87f1f14671f992c75",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-22.1 dBFS) and Y (-15.0 dBFS) fail silent audio (<= -60 dBFS); X spawns added impact-line VFX around the head at f30; Y breaks early at f20 with maxPedestalVsStart=10.02, oversized lean/yaw, and non-returning tail (tailF72_end_maxUpE=7.44)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-22.1 / -15.0 dBFS > -60 dBFS); X spawns floating impact-line geometry at f30 and misses f44 recovery; Y triggers maxPedestalVsStart 10.02 at f20 and lingers yawed past f44 (tailF72_end_maxUpE 7.44)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -22.1 dBFS). Holds f0-f24 (up_S 2.03-2.11), recoils early at f27-f30 (maxUpperVsStart f27 mad=7.03, f28 up_S=6.05) while spawning 4 hallucinated comic/impact-spike VFX lines around the head at f30, wobbles past f44 recovery (f44 up_S=3.81, recovers near f48 up_E=2.78), tailF72_end_maxUpE=3.04, maxLowerVsStart=2.74, maxPedS=2.32, maxBgS=3.05.",
+    "Y": "Non-silent audio (max -15.0 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.20), breaks early at f20 with a massive pedestal/camera jump (f20 ped_S=10.02, up_S=13.09; f22 maxUpperVsStart mad=13.80), holds oversized lean-back flinch through f36 (up_S 12.61-13.17, ped_S 4.35-5.04), then yaws toward camera and fails recovery/tail hold (f44 up_S=8.45, f52 up_S=8.84, maxLowerVsStart=7.01, tailF72_end_maxUpE=7.44, f93 up_E=5.37)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_HarryHoudini_HitReact remains authority. Both X and Y fail silent audio (-22.1 / -15.0 dBFS); X introduces floating comic impact spikes around the head at f30 and misses f44 recovery; Y triggers a severe f20 pedestal/camera jump (ped_S=10.02) and yawed non-returning tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/HitReact/A/ref.mp4",
+      "sha256": "1872fcb5eb5f7c404774bcf8149e423e3f8de711b2db163e397ebbd5e0f2389a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/HitReact/B/ref.mp4",
+      "sha256": "8c493171374696d7930c8693307eae5e8b6ebbb7a228c3e4e478e9e6476ac956"
+    }
+  ],
+  "packet": {
+    "packetId": "705df83c2a237bf5c49798895d7301f006a03e180f3919b87f1f14671f992c75",
+    "clipId": "HarryHoudini-HitReact",
+    "variantMapSha256": "fbfc098aaaada856bf994f44b0cdf4248bb5222e90f0d89ef7f602d62a2134f7",
+    "payloadSha256": {
+      "brief.md": "ba000d08c98883925f72343131782c5c55a711c191c8ec30c2ecd1b90fb0d56a",
+      "end.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "figure.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "metrics.json": "e875b6c5d6027e849ddde98399789949f7dbaa2e0201c51d965a35726c70f6f9",
+      "native-f2.png": "047ef83c54d0e0fafa2aaffa59be9a15e49d5f562017582cc3deb40a24848dcf",
+      "profile.png": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+      "X-dense.jpg": "524c51bcdf5c89aa43b72771f3c2fc5015fa3e5042de8e4ed4d2c817d7777de5",
+      "X-frames.jpg": "e14dae705f55656a9e1e0b0d9d2353a0b4e8783a9dde460b75bd2bda396b95dc",
+      "X.mp4": "901cf8fe28a9e8c7f1388a2f2d0f8dcb4c8a518abb9487c345ab9c0fb7052d54",
+      "Y-dense.jpg": "3778db09e092da441f1086fa79b0431c662d3e828aa1eb477174bd7a27e97565",
+      "Y-frames.jpg": "92f91758a1c68819986153cfd018421976e384a225ce4cf21a2caa6e78955b7f",
+      "Y.mp4": "cb9834b808c920d7db262ae708ada8cfae8d3bcedf02173197e019ed94a77dc6"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "HarryHoudini-Idle",
+  "projectTitle": "Unmatched — HarryHoudini Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/gemini-landscape.png",
+    "sha256": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+    "endPath": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/gemini-landscape.png",
+    "endSHA256": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/side.png",
+    "profileCheckSHA256": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/gemini-landscape.json",
+      "sha256": "5ace61d51eb3c0af9664e23f80cb8c83ac1a979680418450b93bea5fc94f2c21"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "HarryHoudini",
+    "assetId": "ASSET-HARRY-HOUDINI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_Idle.AM_HarryHoudini_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_Idle.uasset",
+      "sha256": "ab9fa4ed8bf8bf60f1aaba89a05bad1c153c5f7141a58fc7450ac8b45fb401b2"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261129-combat-motion-source/AM_HarryHoudini_Idle.fbx",
+      "sha256": "cf4424b35711278102c57d470d22d1877654e9da84cae4d7f38c1c43bb34ae48"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/review.json",
+  "variants": [
+    {
+      "id": "HarryHoudini-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver vintage escape-artist magician tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, wavy parted hair, collared rolled-sleeve shirt and vest draped with heavy metal chains and central padlock across his chest and right forearm, open palm right hand with dangling chain links, empty outstretched left hand, tailored trousers and laced dress boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/A/run.json",
+        "sha256": "d022f229bca9c91cee46fa5d1bb91c8cee1ceb072ec829046320c55af06c7d95"
+      }
+    },
+    {
+      "id": "HarryHoudini-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver vintage escape-artist magician tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, closed mouth, wavy parted hair, collared rolled-sleeve shirt and vest draped with heavy metal chains and central padlock across his chest and right forearm, open palm right hand with dangling chain links, empty outstretched left hand, tailored trousers and laced dress boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/B/run.json",
+        "sha256": "da178229ef1a243b8838fbe1081d2e009345d0bc12e86fc0de4632fe5066e4ab"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/harry-houdini-idle-f15.png",
+    "sha256": "5ec1de3f214b8c027c73f17c6068425ea5eb27abf05c9b8cc5215600b8a0f7ab",
+    "proof": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/flow-native-idle.json",
+    "proofSHA256": "af7dd8b866f78d805a05bbcc034cebe6896cdf6a17fb0c6d9a2492aaf62d60da",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

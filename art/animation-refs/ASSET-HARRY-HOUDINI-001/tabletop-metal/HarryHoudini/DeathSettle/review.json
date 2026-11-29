@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "HarryHoudini-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "754e60379c844fb906e1dcaa3861c50c93bf565286cbf8cfa199f89f29751544",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-24.4 dBFS) and Y (-33.7 dBFS) fail silent audio (<= -60 dBFS), and both overshoot end.png into a deep slump (f52-f72) then rise back up in the tail instead of holding exact end.png from f52-f55 through f95 (tailF72_end_maxUpE X=10.40, Y=10.72)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-24.4 / -33.7 dBFS > -60 dBFS), overshoot end.png into a deep waist fold (up_E 10.92 / 10.72), and stand back up in the tail instead of settling and holding end.png through f95 (tailF72_end_maxUpE 10.40 / 10.72)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -24.4 dBFS). Holds Start through f16 (startHoldF0_16_maxUpS=2.11), breaks on time at f20 (up_S=3.44), passes near end.png at f36 (up_E=5.45), then overshoots into a deep waist fold peaking at f64 (mad=12.50, up_E=10.92) before rising back up f72-f93 (tailF72_end_maxUpE=10.40, f93 up_E=7.07). maxLowerVsStart=2.61, maxPedS=2.08, maxBgS=3.07.",
+    "Y": "Non-silent audio (max -33.7 dBFS). Over-holds Start through f24-f30 (f30 up_S=2.12), breaks late at f32 (up_S=4.79), passes near end.png at f44 (up_E=5.30), overshoots into a deep waist fold peaking f68-f72 (mad=12.08, up_E=10.72), and stands back up f76-f93 (tailF72_end_maxUpE=10.72, f93 up_E=8.54). maxLowerVsStart=2.72, maxPedS=2.22, maxBgS=3.10."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_HarryHoudini_DeathSettle remains authority. Both X and Y fail silent audio (-24.4 / -33.7 dBFS), overshoot end.png into a deep waist fold across f52-f72 (up_E 10.92 / 10.72), and rise back up in the tail. Primary noted X f16-f36 on-time bow onset, while adversarial rejected cues due to severe overshoot and non-holding tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/A/ref.mp4",
+      "sha256": "3cb9d21f00c5d2721de2d9d757bd709945324d26862ddecb77c722da2f8fe27b"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/B/ref.mp4",
+      "sha256": "351c8000ea8cf3ffbc26d07c62d7b4c5aa2976e9345cf9c951b25698d76826ab"
+    }
+  ],
+  "packet": {
+    "packetId": "754e60379c844fb906e1dcaa3861c50c93bf565286cbf8cfa199f89f29751544",
+    "clipId": "HarryHoudini-DeathSettle",
+    "variantMapSha256": "0eac4fe3e7d094a4241997dc459f574c1ac7ccd8a1caefdca35523a70d94dd83",
+    "payloadSha256": {
+      "brief.md": "4cf7ab7f97305eb452ea729e5741df89b47177956084f9cbb71edf87fc7cdb96",
+      "end.png": "6d5d50c97d284b643b3bbfad073266bcc54058b6c9f02d3fbff84fd8371c0242",
+      "figure.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "metrics.json": "e13b3665e9e05242f3e1b2136f4de44f119105d0e220cda9e60a7ac28aa8a9a1",
+      "profile.png": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+      "X-dense.jpg": "b5f6c26e610e6e49059f4593dc6062a5ec32e5dfca80457e5197a884c7856bc3",
+      "X-frames.jpg": "85b03496e010a739c3edbdfaa9f67412182879376123ebdf8a372910b4a95728",
+      "X.mp4": "558ef5464554ced211ddbbaff71927b0591ec9d1ebcdfa951c8389f717fb3924",
+      "Y-dense.jpg": "7726b72158d505d73f75db621f506870fec206c09df0107ea7bc9331ba2cc86d",
+      "Y-frames.jpg": "fd8234973f18710a0e30f78a3a7546da1494d911189b01b32fb9d56da3869958",
+      "Y.mp4": "d6942e401842cbe53a7dded2a8f5be808d4137f42b09c14070f76f5e528028d2"
+    }
+  }
+}

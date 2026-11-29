@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "HarryHoudini-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "d583e4af18cbbd4ab1a7d93eef4cccc9239d4dcd27e6f0d0739852a2c9a2809b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-58.7 dBFS) and Y (-40.9 dBFS) exceed -60 dBFS audio limit, both break Start before f16 (startHoldF0_16_maxUpS X=6.78, Y=4.07) and miss f54 return; X also exhibits body/stance yaw toward camera."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-58.7 / -40.9 dBFS > -60 dBFS), break Start early (startHoldF0_16_maxUpS 6.78 / 4.07), exhibit prohibited full-body turntable yaw instead of subtle idle accent, and fail to return and hold Start through f95 (tailF72_end_maxUpE 7.50 / 3.73)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -58.7 dBFS). Breaks Start immediately (f4 up_S=4.03, startHoldF0_16_maxUpS=6.78) with full-body/stance yaw toward camera peaking f48-f52 (maxUpperVsStart f48=8.98, maxLowerVsStart=7.57), misses f54 return (f56 up_S=8.81), and fails tail hold (tailF72_end_maxUpE=7.50, f93 up_E=5.32, tailF85_end_maxLoS=4.35, maxPedS=2.24, maxBgS=3.06).",
+    "Y": "Non-silent audio (max -40.9 dBFS). Breaks Start early at f12-f16 (up_S 3.30->4.07, startHoldF0_16_maxUpS=4.07), peaks at f40 (up_S=6.47, maxLowerVsStart=5.33), misses f54 return (f52 up_S=5.89, partial return near f76 up_E=2.88), and drifts in tail (tailF72_end_maxUpE=3.73, f93 up_E=3.73, maxPedS=2.14, maxBgS=2.98)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_HarryHoudini_Idle remains authority. Both X and Y exceed -60 dBFS audio (-58.7 / -40.9 dBFS), break Start before f16, and miss f54 recovery; primary noted Y f12-f72 subtle breath cue while adversarial rejected cues due to early break, turntable yaw, and tail drift."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/A/ref.mp4",
+      "sha256": "3f94abbba607288f3b6806f9076968c32b485e079f08acfd68cb7494cf30ceb3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/Idle/B/ref.mp4",
+      "sha256": "156e5afcaf6be1b83483c263e21fa2a28da918369d307542991553742868a87b"
+    }
+  ],
+  "packet": {
+    "packetId": "d583e4af18cbbd4ab1a7d93eef4cccc9239d4dcd27e6f0d0739852a2c9a2809b",
+    "clipId": "HarryHoudini-Idle",
+    "variantMapSha256": "dc7e7bed64dc1588467cca161344673e1bb683a58f6572105f920a89bef0352f",
+    "payloadSha256": {
+      "brief.md": "4ba31a831ddcae47fa32003a451bc26a91640a2bd6b5c0a5f5b13019e4919a5a",
+      "end.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "figure.png": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+      "metrics.json": "e3cc6e8fc030041689981606c44c5ec7a1fea360fb195f9bbaf7e699451bce0c",
+      "native-f15.png": "5ec1de3f214b8c027c73f17c6068425ea5eb27abf05c9b8cc5215600b8a0f7ab",
+      "profile.png": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+      "X-dense.jpg": "fa1477750153d1cc33f01fa0dfd6f3b54f8ed4c7eb14313e9f8616146897254a",
+      "X-frames.jpg": "4a069d487f02c0f7b6bc35ab519c513b759a25844157b3c6e5b2824b3e4d99d5",
+      "X.mp4": "9ba1e8bfe1a8104fe2e1e9cc36d0b3e9f9f875309dd784e83685c2ac01521d14",
+      "Y-dense.jpg": "26267c9512a7cb79d5490cc89b0e43b18f22ef714ed80e80e4f332cfacf721c9",
+      "Y-frames.jpg": "a793ee6e93f53c53103bf022486e7121025a925236c5ee99aeedd4ddbc79b548",
+      "Y.mp4": "766565ea11f3ee57e452f2c645c6c4483dd3c53ccb38550da660848517e5be9c"
+    }
+  }
+}

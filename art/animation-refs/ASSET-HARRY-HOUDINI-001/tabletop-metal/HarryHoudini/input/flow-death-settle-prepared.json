@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "HarryHoudini-DeathSettle",
+  "projectTitle": "Unmatched — HarryHoudini DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/gemini-landscape.png",
+    "sha256": "ef5eedc9d2b7fba420261ced39f5be2a6186f86263c8c09c5c623a1c4ecc96ca",
+    "endPath": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/harry-houdini-death-f21.png",
+    "endSHA256": "6d5d50c97d284b643b3bbfad073266bcc54058b6c9f02d3fbff84fd8371c0242",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "harry-houdini-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/side.png",
+    "profileCheckSHA256": "244e8fdb1d78c37d867b020cc7613aefc51eff94d71682ea44f18a7c6b8cdd97",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/gemini-landscape.json",
+      "sha256": "5ace61d51eb3c0af9664e23f80cb8c83ac1a979680418450b93bea5fc94f2c21"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "HarryHoudini",
+    "assetId": "ASSET-HARRY-HOUDINI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_DeathSettle.AM_HarryHoudini_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/HarryHoudini/H2Anim/AM_HarryHoudini_DeathSettle.uasset",
+      "sha256": "6c609a07bca9999572f8abf87bed3dcb791d8d0407486e16110ff40892f2fae8"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-HARRY-HOUDINI-001/20261129-combat-motion-source/AM_HarryHoudini_DeathSettle.fbx",
+      "sha256": "53f3fc0a0c7a8b35bd66664b6521391e8fea77201c31a12a52e90b57509ce1e0"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "HarryHoudini-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver vintage escape-artist magician tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, wavy parted hair, collared rolled-sleeve shirt and vest draped with heavy metal chains and central padlock across his chest and right forearm, open palm right hand with dangling chain links, empty outstretched left hand, tailored trousers and laced dress boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/A/run.json",
+        "sha256": "47713a6493300b9d02a0aea934fb211bf0b80501e03b83ac40f024ab5b8a0edb"
+      }
+    },
+    {
+      "id": "HarryHoudini-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver vintage escape-artist magician tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted face, closed mouth, wavy parted hair, collared rolled-sleeve shirt and vest draped with heavy metal chains and central padlock across his chest and right forearm, open palm right hand with dangling chain links, empty outstretched left hand, tailored trousers and laced dress boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/DeathSettle/B/run.json",
+        "sha256": "0581203c7ad6e3cadf5043d2a95a3f958e594664ede6396f385f2240e6dc0f98"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/harry-houdini-death-f21.png",
+    "sha256": "6d5d50c97d284b643b3bbfad073266bcc54058b6c9f02d3fbff84fd8371c0242",
+    "proof": "art/animation-refs/ASSET-HARRY-HOUDINI-001/tabletop-metal/HarryHoudini/input/flow-native-death-settle.json",
+    "proofSHA256": "f67525b06a1dc0ff0d3af2faca7cead9e8c2a5b9c472668e7f42bcec35880b8b",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}
