@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "status": "pass_canonical_timing_candidates",
+  "productionEligibility": false,
+  "scope": "Exact canonical H2 body, skeleton and three timing candidates in the private Unreal board preview",
+  "missingGameplayClip": "DeathSettle",
+  "productionAssignment": false,
+  "liveCombatDispatchRun": false,
+  "isolatedCombatContactTest": "combat-contact-scheduler.json",
+  "privateProjectRestored": true,
+  "canonicalSkeleton": "/Game/PipelineCandidates/TheJabberwock/Rig/SK_TheJabberwock_Skeleton.SK_TheJabberwock_Skeleton",
+  "packages": {
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal.uasset": "5b411d6997ad66ea8ce6d90221733ca1de493318c23dfb77671e1100a4ab8b1a",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/Rig/SK_TheJabberwock_Skeleton.uasset": "3cdbc7bac1841003169900197fc50e65199dba7c7d34c05c636fb4bd3ed549d5",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_Idle.uasset": "5f9f94a48d318115db107ff005eb139c93f316188755cc249644b3bd95e8b413",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_LungeAttack.uasset": "d91c5f18177513a32f6f53f2876faab52b88908982df03bfcd362fe54e0871d9",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_HitReact.uasset": "a4f6102cddda1706b910e1c56f9bd6027cb3847b159080c5970bf6778feb271d"
+  },
+  "inputReviews": {
+    "lunge": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/LungeAttack-R2/review.json",
+    "reaction": "art/animation-refs/ASSET-THE-JABBERWOCK-001/tabletop-metal/TheJabberwock/h2-preview/HitReact-Flow/review.json"
+  },
+  "nativeContact": {
+    "frame": 7,
+    "seconds": 0.2916666567325592,
+    "class": "S08ContactAnimNotify",
+    "unchangedSampledPosesSHA256": "041fc021aded4d5b190d6f99ae1d2a95708313792905278926a322e57d83947e"
+  },
+  "readbacks": {
+    "previousCanonical": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/source-canonical-readback.json",
+    "nativeContact": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/lunge-contact-readback.json",
+    "hitReact": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/hitreact-readback.json",
+    "boardPackageSwap": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/board-package-swap.json"
+  },
+  "boards": {
+    "marmoreal": {
+      "sourceTraceSHA256": "e53c414951753eceb934e6639095575fa16fe6de3dd9ca22cbb32b2c09a1a699",
+      "trace": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/marmoreal-trace.txt",
+      "fighter": "f-0-sk0",
+      "fpsCap": 30,
+      "montage": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/marmoreal.jpg",
+      "frames": {
+        "Idle@0": {
+          "sourcePNG": "bench-K2x1.6-Idle-f00-1920x1080.png",
+          "sourcePNGSHA256": "ec3370f96bae296c3810f63c4588e6f32d53005f4357c0b273c2efb879eaa8d9",
+          "engineCaptureFrame": 239,
+          "decodedBGRASHA256": "29582f3976665af981da46e3555ae0824814c1ca06d66ddfb7f7a07c08c068a5"
+        },
+        "LungeAttack@7": {
+          "sourcePNG": "bench-K2x1.6-LungeAttack-f07-1920x1080.png",
+          "sourcePNGSHA256": "dff805c22bf561866642c5949ffdc2231d8eefa0196acb03a2daa1f70afa3073",
+          "engineCaptureFrame": 335,
+          "decodedBGRASHA256": "84a698eb056044388c134e59838b705ba9400ac659bbba03ecafd8edea39f2a3"
+        },
+        "LungeAttack@14": {
+          "sourcePNG": "bench-K2x1.6-LungeAttack-f14-1920x1080.png",
+          "sourcePNGSHA256": "89e2976f8696cb678b7ae2ef6be5e202274ef1ee22b12fba7bb06e722fb8a98a",
+          "engineCaptureFrame": 431,
+          "decodedBGRASHA256": "5a1fa919149a439c3e8ea03c17565f5050883d8aaf6241ef4852b3cddcb279fe"
+        },
+        "HitReact@0": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f00-1920x1080.png",
+          "sourcePNGSHA256": "856e1b06674da26b9b200dfed69036d143eb4c548208e049b7a4b0496e751c21",
+          "engineCaptureFrame": 528,
+          "decodedBGRASHA256": "f16bcc8a4340b21f6a10527253cd0c9883c0361d0280147b1206b72530c44c45"
+        },
+        "HitReact@2": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f02-1920x1080.png",
+          "sourcePNGSHA256": "e42e2a8944db617e32e91d57f91e52e48fba63ea42c516dd64e02888040b623d",
+          "engineCaptureFrame": 625,
+          "decodedBGRASHA256": "76657f61059455aa3a00b72ce1e78211024a4f48100649d1a54561075fa2e77d"
+        },
+        "HitReact@4": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f04-1920x1080.png",
+          "sourcePNGSHA256": "54370cf68185d7e1427b6b60f9f023544d12c22aa9ef72faf42b0bb149ad1785",
+          "engineCaptureFrame": 722,
+          "decodedBGRASHA256": "04a6c7a072fe0506753dd8966e8d74683add2610ed3e014c9ff587a30561900a"
+        },
+        "HitReact@10": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f10-1920x1080.png",
+          "sourcePNGSHA256": "f1046d57140795c389d3899be962646088b180000d1e3748793e1bb172dcb4ca",
+          "engineCaptureFrame": 818,
+          "decodedBGRASHA256": "b1daab5c2da7f83fd2343bc77affb2531affd4145430216eead54c1d88eb3c69"
+        }
+      },
+      "montageSourceCropXYXY": [
+        800,
+        374,
+        1120,
+        678
+      ],
+      "montageSHA256": "c5a681fab8458d828ab841e670e82b683b826a475789c8ec2e5ec6bdbe7aab26"
+    },
+    "sarpedon": {
+      "sourceTraceSHA256": "fa7856c1102da02c19a0d73e1f1e035909605b4749bab2fdb04173bed84450fa",
+      "trace": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/sarpedon-trace.txt",
+      "fighter": "f-0-sk0",
+      "fpsCap": 30,
+      "montage": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/sarpedon.jpg",
+      "frames": {
+        "Idle@0": {
+          "sourcePNG": "bench-K2x1.6-Idle-f00-1920x1080.png",
+          "sourcePNGSHA256": "abfa0e27b585456b89e6010266d910e119642c5111afd36f48bd0d4b0346e7ca",
+          "engineCaptureFrame": 229,
+          "decodedBGRASHA256": "0cdc5bcd4b88d8316513f9789f98f716dbe656925fb6cf90ee5dc22df0619bb4"
+        },
+        "LungeAttack@7": {
+          "sourcePNG": "bench-K2x1.6-LungeAttack-f07-1920x1080.png",
+          "sourcePNGSHA256": "13cb3ec43d8705065fdb834158a753d47358c9be7654e495f42758f5ccd73f7d",
+          "engineCaptureFrame": 325,
+          "decodedBGRASHA256": "1bbf6e704ddcca49cde92528cd45b40c43f0dc75e75addd279ea58cb33d83408"
+        },
+        "LungeAttack@14": {
+          "sourcePNG": "bench-K2x1.6-LungeAttack-f14-1920x1080.png",
+          "sourcePNGSHA256": "ae04f8e352732e252ddb074a40e8c5ae7a0f11c2e909ff59c3d84ffac323bd69",
+          "engineCaptureFrame": 421,
+          "decodedBGRASHA256": "f746a658d85870690307abb04b401d5c9e287a3ac5fff97e08a13262f97cd467"
+        },
+        "HitReact@0": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f00-1920x1080.png",
+          "sourcePNGSHA256": "1cd77c336418a3214dcfc63a7846e73466cb33dd7f0ca82fe2baab71bb5cff97",
+          "engineCaptureFrame": 518,
+          "decodedBGRASHA256": "3955905fc5a27d536362550496acfbda1812d936d75816a065b3cfd9ee0397c4"
+        },
+        "HitReact@2": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f02-1920x1080.png",
+          "sourcePNGSHA256": "15be71d6a5a4b54d3702eaf2de977d2415d73d6f28a7b135b2fdfbb8374b0e7e",
+          "engineCaptureFrame": 615,
+          "decodedBGRASHA256": "d44be96f7fdc2cc8a136dd285acae0faef0bb70bb19ec76f73f9eb2b597d20a8"
+        },
+        "HitReact@4": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f04-1920x1080.png",
+          "sourcePNGSHA256": "c234a51c26b2877747ac8cb3264493aa31b84c7ff9d818f6bbb1e50fd30d34ce",
+          "engineCaptureFrame": 712,
+          "decodedBGRASHA256": "45b0b2f3ad186629315130437e4aa3aab526c01d53564a7c625e5c59610013ce"
+        },
+        "HitReact@10": {
+          "sourcePNG": "bench-K2x1.6-HitReact-f10-1920x1080.png",
+          "sourcePNGSHA256": "bebf0fbacab7045c3f4961d65594707b7814c384ccb8788fc5028b2aeaab6fec",
+          "engineCaptureFrame": 809,
+          "decodedBGRASHA256": "b3b9542e68c21fa2805ec18b8044393de1637ec5b6e7a80cd7ce221d8920aac4"
+        }
+      },
+      "montageSourceCropXYXY": [
+        800,
+        374,
+        1120,
+        678
+      ],
+      "montageSHA256": "161f6510a7f00428faaa2e3bbeafb51e8e3f42df2650c54312c5fa9d53093642"
+    }
+  }
+}
