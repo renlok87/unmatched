@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T07:17:10+00:00",
+  "updatedAt": "2026-11-29T07:24:34+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -118,23 +118,99 @@
         "packetId": "3a717a00b9f640f3c113688364728c004097bb323370a3609f4f9051632b9f96",
         "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/Idle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Chupacabra-LungeAttack",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Chupacabra LungeAttack A-B",
+      "input": {
+        "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/gemini-landscape.png",
+        "sha256": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+        "endPath": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/gemini-landscape.png",
+        "endSHA256": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+        "profileCheck": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/side.png"
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "variants": [
+        {
+          "id": "Chupacabra-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "prompt": "Four-second silent reference for one in-place attack motion by this exact silver Chupacabra miniature. Use the same supplied image at the start and end. Lock the camera, lighting and round pedestal. Keep both feet planted, and preserve the same closed jaw, skull, attached back spines, two clawed hands and original proportions throughout. Keep the original short tail fixed behind the pelvis. All motion comes from a small movement of the chest and one forearm. Show exactly one anticipation, one reach and a return. Neutral until about 0.7 seconds; reach apex at 1.6 seconds; recover by 2.8 seconds; then hold the end pose. No target, effect, jump, camera motion, cuts or sound. Make one low sweeping reach across the front of the body with the already raised claw. A small turn of the chest offsets the reach. The other arm stays by the body.",
+          "submissionConfirmedAt": "2026-11-29T07:19:15.837Z",
+          "mediaUrl": "https://flow.google.com/project/981c0126-fc21-47c1-b0de-d6858b7305a4/edit/c80160d5-606d-4263-8fde-427714cf0db6",
+          "resultReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/A/ref.mp4",
+            "sha256": "88e1f31253f7f98d7d243aa8dfe9358b0fb3c60a28644b55f3a5f1fc30000fbd"
+          }
+        },
+        {
+          "id": "Chupacabra-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "prompt": "Four-second silent reference for one in-place attack motion by this exact silver Chupacabra miniature. Use the same supplied image at the start and end. Lock the camera, lighting and round pedestal. Keep both feet planted, and preserve the same closed jaw, skull, attached back spines, two clawed hands and original proportions throughout. Keep the original short tail fixed behind the pelvis. All motion comes from a small movement of the chest and one forearm. Show exactly one anticipation, one reach and a return. Neutral until about 0.7 seconds; reach apex at 1.6 seconds; recover by 2.8 seconds; then hold the end pose. No target, effect, jump, camera motion, cuts or sound. Dip the chest forward slightly over the planted legs, then make one swift straight forward reach from the shoulder with the already raised claw. The other arm stays by the body.",
+          "submissionConfirmedAt": "2026-11-29T07:19:28.671Z",
+          "mediaUrl": "https://flow.google.com/project/981c0126-fc21-47c1-b0de-d6858b7305a4/edit/9cbae158-beb2-4275-b648-475165954ae0",
+          "resultReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/B/ref.mp4",
+            "sha256": "0d45e04c69e27b30c3352422a8fa81723001f90c11ae84cff3d301d5d41cea44"
+          }
+        }
+      ],
+      "projectUrl": "https://flow.google.com/project/981c0126-fc21-47c1-b0de-d6858b7305a4",
+      "status": "verified",
+      "runtimeBaseline": {
+        "reference": "docs/game-design/evidence/2026-11-29-legends-amaze/figures/motion-Chupacabra.json",
+        "boardEvidence": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/current-rig-chupacabra-titania/run.json",
+        "fps": 24,
+        "contactFrame": 7,
+        "neutralReturnFrame": 16,
+        "motionControls": [
+          "root",
+          "chest",
+          "head",
+          "forearm_r",
+          "forearm_l"
+        ]
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "timingCueVariant": "B",
+        "packetId": "a44d5d47dfc6b3e6d7d35afb37f1169c65e7ebfd0fee4000da95b71c2bfba1ac",
+        "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Chupacabra-LungeAttack-A",
+  "nextGenerationVariant": "Chupacabra-HitReact-A",
   "nextPair": {
-    "clip": "Chupacabra-LungeAttack",
+    "clip": "Chupacabra-HitReact",
     "variants": [
       {
-        "id": "Chupacabra-LungeAttack-A",
+        "id": "Chupacabra-HitReact-A",
         "status": "prepared",
-        "motion": "Один низкий когтевой срез, хвост компенсирует",
-        "planReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/A/run.json"
+        "motion": "Compact recoil through the chest and head with a slight inward turn toward the resting claw.",
+        "planReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/HitReact/A/run.json"
       },
       {
-        "id": "Chupacabra-LungeAttack-B",
+        "id": "Chupacabra-HitReact-B",
         "status": "prepared",
-        "motion": "Быстрый вперёд направленный замах одной лапой из приседа",
-        "planReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/B/run.json"
+        "motion": "A short shoulder recoil with one leading forearm drawing toward the chest.",
+        "planReceipt": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/HitReact/B/run.json"
       }
     ]
   },

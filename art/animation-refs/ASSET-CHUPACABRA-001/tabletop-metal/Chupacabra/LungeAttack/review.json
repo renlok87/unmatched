@@ -1,0 +1,102 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Chupacabra-LungeAttack",
+  "packetId": "a44d5d47dfc6b3e6d7d35afb37f1169c65e7ebfd0fee4000da95b71c2bfba1ac",
+  "reviewProtocol": "Two independent blind reviews of the same packet. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/A/ref.mp4",
+      "sha256": "88e1f31253f7f98d7d243aa8dfe9358b0fb3c60a28644b55f3a5f1fc30000fbd"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/LungeAttack/B/ref.mp4",
+      "sha256": "0d45e04c69e27b30c3352422a8fa81723001f90c11ae84cff3d301d5d41cea44"
+    }
+  },
+  "packet": {
+    "packetId": "a44d5d47dfc6b3e6d7d35afb37f1169c65e7ebfd0fee4000da95b71c2bfba1ac",
+    "clipId": "Chupacabra-LungeAttack",
+    "variantMapSha256": "fcc9b45be725b9502be6aeb449de5156ebf49cfc4e2eb46743970aafb4206de9",
+    "payloadSha256": {
+      "X.mp4": "837509fc0a7003158fbd69b9ef7cf796b5b6c602f9333051d550b5e283d371bc",
+      "Y.mp4": "13d101658c05deef89eff30866d6a3120e8252abab7722d27cb07f082687dac1",
+      "figure.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb",
+      "profile.png": "e34ae3f874013353d4f6492a9b3dd0b548cc8fb6db7f299c14cf51501460fb88",
+      "X-frames.jpg": "cffbf9237a9e84f571d73fe878516845fe8dc6b4021280f40f81e6c2d989ce97",
+      "Y-frames.jpg": "c77ef4dadc4da57c63dddb987290e5e5ead1b2fdefb1b798acd91b672acd6407",
+      "brief.md": "4a9ace5c169fa0b99f8dc6712e4361ce8cf5b938cbbebc4119b0cba9b1eaac32",
+      "end.png": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb"
+    }
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sharedObservation": "Оба ролика выходят за габарит исходной фигуры и не возвращаются в стойку к 2,8 с. У обоих различимы изменения формы пасти или хвоста и дрейф стоп относительно подставки.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "a44d5d47dfc6b3e6d7d35afb37f1169c65e7ebfd0fee4000da95b71c2bfba1ac",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Первый вынос лапы на f26–30, к f38 корпус разворачивается и обе стопы смещаются. На f54–58 обратный мах, меняются пасть, гребень и силуэт хвоста. Исходная стойка возвращается около f87.",
+        "Y": "Камера и подставка стабильны. Основной вынос на f44–48 сопровождают смещение стоп, удлинение шеи и изменение силуэтов пасти и хвоста. На f68 выпад ещё удерживается, к f82 видна нейтраль."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          18,
+          22
+        ],
+        "seconds": [
+          0.75,
+          0.917
+        ],
+        "observation": "Лёгкий наклон груди и начало движения ведущего предплечья при неподвижных стопах."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "a44d5d47dfc6b3e6d7d35afb37f1169c65e7ebfd0fee4000da95b71c2bfba1ac",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Три акцента на f24–28, f38–49 и f55–66. Стопы поворачиваются и смещаются по диску, последний выпад раскрывает пасть и резко выносит хвост. Фигура близка к нейтрали на f82–86.",
+        "Y": "Первый вынос на f20–28, более сильный на f44–46. Вторая поза удерживается до f67. Меняются шея, гребень, когти и хвост, ближняя стопа смещается примерно на 8 пикселей на f48–74. Фигура близка к нейтрали на f80–82."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          19,
+          21
+        ],
+        "seconds": [
+          0.792,
+          0.875
+        ],
+        "observation": "Короткое начало подъёма предплечья справа в кадре до видимой смены силуэта головы."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "isolated_timing_cue_only",
+    "variant": "B",
+    "frames": [
+      19,
+      21
+    ],
+    "seconds": [
+      0.792,
+      0.875
+    ],
+    "cue": "Начало одного небольшого движения ведущего предплечья. Кадры не покрывают удар, игровой контакт или возврат.",
+    "rigNotes": "Сохранить исходный контур пасти, гребня, когтей и хвоста, зафиксировать корень и обе опоры. На текущем игровом риге контакт остаётся на f7, возврат в нейтраль на f16 при 24 fps.",
+    "fullReferenceEligible": false
+  }
+}
