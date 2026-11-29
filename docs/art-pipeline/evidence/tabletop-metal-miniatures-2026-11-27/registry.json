@@ -2544,7 +2544,7 @@
       "agent": "A02",
       "content_key": "the-jabberwock",
       "asset_id": "ASSET-THE-JABBERWOCK-001",
-      "art_hub": "lookdev_only",
+      "art_hub": "registered",
       "route": "imagegen_tripo_studio",
       "status": "проверен в Unreal",
       "source_gate": "source_identified",
@@ -2600,7 +2600,11 @@
         "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/run.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/neutral-five-win64/run.json",
         "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-h2-tripo/generation-request/manifest.json",
-        "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/generation-request/manifest.json"
+        "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261128-draft-tripo/generation-request/manifest.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/jabberwock-deathsettle/board-verification.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       ],
       "historical_tripo_jobs": [
         "7281b69a-de04-46c8-ae13-fb73d739f679"
@@ -2625,7 +2629,9 @@
         ],
         "scale": 1.67451,
         "cell_coverage": 0.7836134238706316,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/jabberwock-deathsettle/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "Sarpedon": {
         "result": "pass_h2_neutral_preview",
@@ -2646,15 +2652,17 @@
         ],
         "scale": 1.67451,
         "cell_coverage": 0.7836134238706316,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/jabberwock-deathsettle/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "figure_id": "Alice/sidekick/the-jabberwock",
-      "current_stage": "The painted 24-bone H2 played Idle, LungeAttack with a native Contact notify and HitReact in the private client on Marmoreal and Sarpedon. The selected timing fragments use the canonical rig. DeathSettle, full video approval and gameplay admission are pending.",
+      "current_stage": "Primary TabletopMetal figure registered with four game animation clips.",
       "front_review_score": 8.1,
       "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
       "draft_stage_history": "Owner approved the winged rig family. Accepted 1a front G4 and weighted 24-bone proxy preserved. Offline Tripo draft preflight passed; the draft is queued after Kakodaemon and The Jackalope.",
       "sheet_review_score": 8.1,
-      "preview_only": true,
+      "preview_only": false,
       "packaged_neutral_check": {
         "status": "pass",
         "key": "TheJabberwock",
@@ -2672,7 +2680,22 @@
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/AM_TheJabberwock_Idle.fbx",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SK_TheJabberwock_TabletopMetal.fbx",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/h2-preview/fbx/SM_TheJabberwock_TabletopMetal_Base.fbx"
-      ]
+      ],
+      "idle_only": false,
+      "game_assignment": {
+        "key": "TheJabberwock",
+        "fighter_name": "The Jabberwock",
+        "kind": "primary",
+        "stage": "TabletopMetal",
+        "scale": 1.6745100021362305,
+        "art_hub_card": "the-jabberwock",
+        "k2_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/marmoreal/K2-TheJabberwock.png",
+        "both_boards_production_scale": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/jabberwock-deathsettle/board-verification.json",
+        "board_evidence_scope": "DeathSettle in the private board client. Idle, LungeAttack and HitReact are in the separate canonical motion capture.",
+        "art_hub_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json",
+        "unreal_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json"
+      }
     },
     {
       "hero": "Sinbad",
@@ -3176,7 +3199,7 @@
       "agent": "A03",
       "content_key": "the-jackalope",
       "asset_id": "ASSET-THE-JACKALOPE-001",
-      "art_hub": "lookdev_only",
+      "art_hub": "registered",
       "route": "imagegen_tripo_studio",
       "status": "проверен в Unreal",
       "source_gate": "source_identified",
@@ -3245,7 +3268,11 @@
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/README.md",
         "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/video-plan.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/neutral-five-win64/run.json",
-        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/manifest.json"
+        "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/generation-request/manifest.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/board-check-scale-7359/board-verification.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       ],
       "historical_tripo_jobs": [
         "6e646a20-f009-4a08-b867-aefba49650e5"
@@ -3269,7 +3296,9 @@
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/marmoreal/K2-TheJackalope-f-0-sk0.png"
           }
         ],
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/board-check-scale-7359/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "Sarpedon": {
         "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/sarpedon/capture.json",
@@ -3289,10 +3318,12 @@
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/sarpedon/K2-TheJackalope-f-0-sk0.png"
           }
         ],
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/board-check-scale-7359/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "figure_id": "Bigfoot/sidekick/the-jackalope",
-      "current_stage": "The repository carries the paw-weight correction verified in neutral Unreal ArtView on both boards. The canonical skeleton, weighted body and neutral Idle reopen together in an isolated Unreal project. Four Google Flow A/B pairs are prepared. Selection, gameplay clips and the packaged board check are pending.",
+      "current_stage": "Primary TabletopMetal figure registered with four game animation clips.",
       "current_preview_mesh": {
         "package": "unreal/Unmatched/Content/PipelineCandidates/TheJackalope/TabletopMetal/Meshes/SK_TheJackalope_TabletopMetal.uasset",
         "sha256": "d885cb6a2552239a09d4a3ba2e8f140e929a2bffba9e37238dbb1e634a20cd68",
@@ -3308,7 +3339,7 @@
       "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
       "draft_stage_history": "Accepted 1c sheet and dry-run Tripo request preserved. The refined draft holds the original 33.599 UU radius and passes the four support checks and clip validator without warnings. No skin-stretch warning was found in 237 samples. Regional intersections fell from 1,991 to 1,147 in 18 poses. There are 472 new occurrences relative to the previous weights. A right hip draft comparison cut intersections from 1,684 to 753 over 5,166 common triangles, with peak new triangle straddle of 0.168 UU versus 0.116 UU. Working H2 topology and the production rig contract are pending.",
       "seam_repaired_mesh": "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
-      "preview_only": true,
+      "preview_only": false,
       "packaged_neutral_check": {
         "status": "pass",
         "key": "TheJackalope",
@@ -3326,7 +3357,23 @@
         "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/AM_TheJackalope_Idle.fbx",
         "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-seam-repair/export/SK_TheJackalope_TabletopMetal.fbx",
         "art/pipeline-candidates/ASSET-THE-JACKALOPE-001/20261128-h2-tripo/export/SM_TheJackalope_TabletopMetal_Base.fbx"
-      ]
+      ],
+      "idle_only": false,
+      "game_assignment": {
+        "key": "TheJackalope",
+        "fighter_name": "The Jackalope",
+        "kind": "primary",
+        "stage": "TabletopMetal",
+        "scale": 1.5997825860977173,
+        "art_hub_card": "the-jackalope",
+        "k2_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/marmoreal/K2-TheJackalope.png",
+        "both_boards_production_scale": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/TheJackalope/board-check-scale-7359/board-verification.json",
+        "board_evidence_scope": "A neutral pose at the released scale. Motion samples at the earlier scale remain in the linked run archives.",
+        "art_hub_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json",
+        "unreal_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "contact_pose_equivalence": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-game-contact/reload-report.json"
+      }
     },
     {
       "hero": "Robin Hood",
@@ -6857,7 +6904,8 @@
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/reports/sole-finish-readback.json",
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-rig-probe/reports/unreal-readback.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/neutral-five-win64/run.json",
-        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/manifest.json"
+        "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-h2-tripo/generation-request/manifest.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/production-scale/run.json"
       ],
       "historical_tripo_jobs": [
         {
@@ -6878,7 +6926,8 @@
         "spaceId": "M23",
         "scale": 2.0,
         "cell_coverage": 0.7725714285714286,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/production-scale/run.json"
       },
       "Sarpedon": {
         "result": "pass_h2_neutral_preview",
@@ -6892,11 +6941,12 @@
         "spaceId": "S25",
         "scale": 2.0,
         "cell_coverage": 0.7725714285714286,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/production-scale/run.json"
       },
       "note": "One grouped gameplay unit. Paired geometry uses the accepted G2 front and its own Tripo draft.",
       "figure_id": "Hamlet/sidekick/rosencrantz",
-      "current_stage": "The primary TabletopMetal assignment uses the paired production rig and four game clips at scale 2.0. Marmoreal M23 and Sarpedon S25 were verified in an isolated Unreal Bench at this scale. The earlier packaged gameplay trace used scale 1.60.",
+      "current_stage": "Primary TabletopMetal figure registered with four game animation clips.",
       "front_approval_score": 8.1,
       "front_approval_scope": "Paired Rosencrantz & Guildenstern G2",
       "visual_card_id": "AN-96",
@@ -6912,7 +6962,7 @@
       "h2_geometry_sha256": "83086d9fdbd48bcef4b6013b575060669a233034c3f2611e74dafb6bf8940a25",
       "source_spec": "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/source-specs/tripo-cda51fb2-h2.json",
       "h2_source_total_studio_credits": 95,
-      "preview_only": true,
+      "preview_only": false,
       "production_eligible": false,
       "series_meshes": [
         "art/pipeline-candidates/ASSET-ROSENCRANTZ-001/20261128-paired-neutral-board-preview/export/AM_Rosencrantz_Idle.fbx",
@@ -6972,6 +7022,18 @@
           "current_diameter_percent": 77.25714820137067,
           "diameter_percent_at_scale_2": 77.25714820137067
         }
+      },
+      "idle_only": false,
+      "game_assignment": {
+        "key": "Rosencrantz",
+        "fighter_name": "Rosencrantz & Guildenstern",
+        "kind": "primary",
+        "stage": "TabletopMetal",
+        "scale": 2.0,
+        "art_hub_card": "rosencrantz",
+        "k2_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/production-scale/marmoreal/K2-Rosencrantz.png",
+        "both_boards_production_scale": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/rosencrantz-pair/production-scale/run.json",
+        "board_evidence_scope": "The production scale and individual views on both boards. The shared token has one runtime assignment."
       }
     },
     {
@@ -8239,7 +8301,7 @@
       "agent": "A06",
       "content_key": "kakodaemon",
       "asset_id": "ASSET-KAKODAEMON-001",
-      "art_hub": "lookdev_only",
+      "art_hub": "registered",
       "route": "imagegen_tripo_studio",
       "status": "проверен в Unreal",
       "source_gate": "source_identified",
@@ -8302,7 +8364,11 @@
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/README.md",
         "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/video-plan.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/neutral-five-win64/run.json",
-        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/manifest.json"
+        "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/generation-request/manifest.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/board-check-four-clips/board-verification.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       ],
       "historical_tripo_jobs": [
         "5be35b6b-24e8-4e0f-94cb-afb70c645245"
@@ -8331,7 +8397,9 @@
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/marmoreal/K2-Kakodaemon-f-1-sk1.png"
           }
         ],
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/board-check-four-clips/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "Sarpedon": {
         "receipt": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/sarpedon/capture.json",
@@ -8356,17 +8424,19 @@
             "k2": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/seam-repair/sarpedon/K2-Kakodaemon-f-1-sk1.png"
           }
         ],
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/board-check-four-clips/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "figure_id": "Pandora/sidekick/kakodaemon",
-      "current_stage": "Kakodaemon has a primary TabletopMetal assignment for Pandora with a canonical ten-bone skeleton and four packaged clips. The Sarpedon K2 targets the current gameplay figure. The Google Flow A/B queue is prepared for a separate motion reference pass.",
+      "current_stage": "Primary TabletopMetal figure registered with four game animation clips.",
       "draft_budget_candidate": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-budget-probe/SK_Kakodaemon_BudgetProbe.fbx",
       "front_review_score": 8.1,
       "sheet_review_score": 8.1,
       "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
       "draft_stage_history": "1c passed and main Tripo request prepared. The normalized 10-bone draft FBX clip passed review without warnings and held the original scale within 33.599 UU across 169 samples. The pinned lower smoke, pedestal and root stayed fixed. Production rig contract pending. The stock contact checker confirmed that all 245,650 support vertices stayed anchored across 85 frames. No non-adjacent triangle intersections at the shoulder and elbow weight transitions were found in 169 samples. The reduced draft uses 44,968 figure triangles and a separate 508-triangle pedestal. The 169 motion samples stay within 33.591 UU with no crossings at the measured joint transitions. Skeletal mesh, clip, and stock contact checks passed. Production geometry and rig approval remain pending.",
       "seam_repaired_mesh": "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-seam-repair/export/SK_Kakodaemon_TabletopMetal.fbx",
-      "preview_only": true,
+      "preview_only": false,
       "packaged_neutral_check": {
         "status": "pass",
         "key": "Kakodaemon",
@@ -8385,14 +8455,19 @@
         "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-seam-repair/export/SK_Kakodaemon_TabletopMetal.fbx",
         "art/pipeline-candidates/ASSET-KAKODAEMON-001/20261128-h2-tripo/export/SM_Kakodaemon_TabletopMetal_Base.fbx"
       ],
-      "current_runtime_assignment": {
+      "previous_runtime_assignment": {
         "key": "Kakodaemon",
         "stage": "TabletopMetal",
         "kind": "primary",
         "owner_hero_slug": "pandora",
         "art_hub_asset_id": "ASSET-KAKODAEMON-001",
         "configured_scale": 1.56521737575531,
-        "gameplay_clips": ["Idle", "LungeAttack", "HitReact", "DeathSettle"],
+        "gameplay_clips": [
+          "Idle",
+          "LungeAttack",
+          "HitReact",
+          "DeathSettle"
+        ],
         "unreal_readback": "docs/game-design/evidence/2026-11-29-legends-amaze/ue-motion-readback.json",
         "packaged_assets": "docs/game-design/evidence/2026-11-29-legends-amaze/packaged/verified-package.json",
         "sarpedon_focused_bench": "docs/game-design/evidence/2026-11-29-legends-amaze/packaged/sarpedon-bench.txt",
@@ -8401,6 +8476,22 @@
         "configured_art_hub_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/kakodaemon-game-primary/marmoreal/K2-Kakodaemon.png",
         "preview_status": "servable_art_hub_k2",
         "video_queue": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/gemini-progress.json"
+      },
+      "idle_only": false,
+      "game_assignment": {
+        "key": "Kakodaemon",
+        "fighter_name": "Kakodaemon",
+        "kind": "primary",
+        "stage": "TabletopMetal",
+        "scale": 1.56521737575531,
+        "art_hub_card": "kakodaemon",
+        "k2_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-production/kakodaemon-game-primary/marmoreal/K2-Kakodaemon.png",
+        "both_boards_production_scale": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/board-check-four-clips/board-verification.json",
+        "board_evidence_scope": "All four clips in the private board client. Both figures begin the network match in reserve.",
+        "art_hub_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json",
+        "unreal_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "contact_pose_equivalence": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-game-contact/reload-report.json"
       }
     },
     {
@@ -9943,7 +10034,7 @@
       "agent": "A11",
       "content_key": "wolf",
       "asset_id": "ASSET-WOLF-001",
-      "art_hub": "lookdev_only",
+      "art_hub": "registered",
       "route": "imagegen_tripo_studio",
       "status": "проверен в Unreal",
       "source_gate": "source_identified",
@@ -10022,7 +10113,11 @@
         "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/wolf-canonical-deathsettle/run.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/neutral-five-win64/run.json",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/build.json",
-        "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/generation-request/manifest.json"
+        "art/pipeline-candidates/ASSET-WOLF-001/20261128-h2-tripo/generation-request/manifest.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/wolf-hitreact/board-verification.json",
+        "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       ],
       "historical_tripo_jobs": [
         "eb78f70c-3089-4472-9ac1-80c9a55b5161"
@@ -10052,7 +10147,9 @@
         ],
         "scale": 1.426,
         "cell_coverage": 0.799994299586683,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/wolf-hitreact/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "Sarpedon": {
         "result": "pass_h2_neutral_preview",
@@ -10078,17 +10175,19 @@
         ],
         "scale": 1.426,
         "cell_coverage": 0.799994299586683,
-        "production_eligible": false
+        "production_eligible": false,
+        "production_scale_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/wolf-hitreact/board-verification.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json"
       },
       "note": "One verified original woodland-wolf design covers two interchangeable instances. Front G3 shows four paws sharing the pedestal edge. The visual source and rights for Ancient Leshen remain a separate row.",
       "figure_id": "Ancient Leshen/sidekick/wolf",
-      "current_stage": "The painted Wolf H2 Idle passed private playback for both sidekick instances on Marmoreal and Sarpedon. DeathSettle passed both private boards on the canonical H2 rig with identical skinned pose metrics. LungeAttack, HitReact, full video approval and gameplay admission are pending.",
+      "current_stage": "Primary TabletopMetal figure registered with four game animation clips.",
       "draft_skin_candidate": "art/pipeline-candidates/ASSET-WOLF-001/20261128-draft-rig-probe/fold-repair/AM_Wolf_DraftMotionProbe_smoothed.fbx",
       "front_review_score": 8.1,
       "sheet_review_score": 8.1,
       "owner_rig_approval": "docs/game-design/decisions/2026-11-28-tabletop-creature-rig-production.md",
       "draft_stage_history": "1c r2 regenerated after local tail repair. Front generation limit reached. G3 differs in native image size. G4 matches the dimensions and fails relative height and pedestal alignment. No saved G3 or G4 triplet passed. Reimported draft rig passed nine kinematics checks with four distinct source supports. The refined FBX passes the four support checks and preserves keyframes and the 33.599 UU radius. No skin-stretch warning was found in 237 samples. In 14 poses, intersecting triangle pair occurrences fell from 1,113 to 354 over the common region, with 54 new occurrences against the original motion. Working H2 topology and production acceptance are pending.",
-      "preview_only": true,
+      "preview_only": false,
       "packaged_neutral_check": {
         "status": "pass",
         "key": "Wolf",
@@ -10106,7 +10205,23 @@
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/fbx/AM_Wolf_Idle.fbx",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/fbx/SK_Wolf_TabletopMetal.fbx",
         "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/wolf-jabberwock/wolf-h2-preview/fbx/SM_Wolf_TabletopMetal_Base.fbx"
-      ]
+      ],
+      "idle_only": false,
+      "game_assignment": {
+        "key": "Wolf",
+        "fighter_name": "Wolf",
+        "kind": "primary",
+        "stage": "TabletopMetal",
+        "scale": 1.4260001182556152,
+        "art_hub_card": "wolf",
+        "k2_preview": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/marmoreal/K2-Wolf.png",
+        "both_boards_production_scale": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/motion-boards/wolf-hitreact/board-verification.json",
+        "board_evidence_scope": "HitReact in the private board client. Sarpedon K2 frame 0 and K1 frame 9 show the same pose with the board fully loaded.",
+        "art_hub_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json",
+        "network_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/network-readback.json",
+        "unreal_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+        "contact_pose_equivalence": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-game-contact/reload-report.json"
+      }
     },
     {
       "hero": "Ciri",
@@ -11214,27 +11329,34 @@
   },
   "production_configuration_readback": {
     "runtime_registry": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
-    "runtime_registry_sha256": "540673c5d0d9558e2d06b2a43a95575ca7680ab8c8b97c2ce42aab64dc58ebc1",
-    "tabletop_metal_rows": 54,
-    "primary_rows": 51,
+    "runtime_registry_sha256": "f70e8985544b9a3ed595352c20895cad9f2d43026c66e00a21530131c78eedee",
+    "tabletop_metal_rows": 59,
+    "primary_rows": 56,
     "variant_rows": 3,
     "archived_verified_art_hub_assignments": 53,
     "verified_non_idle_clip_keys": [
       "Ashigaru",
       "Hamlet",
+      "Kakodaemon",
       "Oberon",
       "OdaNobunaga",
       "Rosencrantz",
       "ShakespeareActor",
+      "TheJabberwock",
+      "TheJackalope",
       "Titania",
       "TomoeGozen",
       "WaywardSister",
       "WaywardSister2",
       "WaywardSister3",
-      "WilliamShakespeare"
+      "WilliamShakespeare",
+      "Wolf"
     ],
     "clip_timing_readback": "docs/game-design/evidence/2026-11-29-suns-origin-slings-and-arrows/unreal-readback.json",
     "source_motion_readback": "docs/game-design/evidence/2026-11-29-suns-origin-slings-and-arrows/motion-readback.json",
-    "scope": "Current source configuration and measured clip packages. The archived Art Hub snapshot and board receipts retain their original scope."
+    "scope": "Current source configuration and measured clip packages. The archived Art Hub snapshot and board receipts retain their original scope.",
+    "current_series_game_assignments": 58,
+    "creature_clip_timing_readback": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/creature-release-preflight/run.json",
+    "current_creature_art_hub_readback": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/creature-game-primary/art-hub-readback.json"
   }
 }
