@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "OdaNobunaga-LungeAttack",
+  "projectTitle": "Unmatched — OdaNobunaga LungeAttack A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "sha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "endPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "endSHA256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
+    "profileCheckSHA256": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.json",
+      "sha256": "1d71153992c9cb9174e046918d380c428e466631929b2953be355de0c7e89091"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "OdaNobunaga",
+    "assetId": "ASSET-ODA-NOBUNAGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_LungeAttack.AM_OdaNobunaga_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_LungeAttack.uasset",
+      "sha256": "c783ba34e1aeec478534aaba8ef615c62a5ac9f6d62f1ffcd6d0ae250cd1714a"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261129-combat-motion-source/AM_OdaNobunaga_LungeAttack.fbx",
+      "sha256": "9f97c507c8c73e399e95f6a9e16e874e38264d38642c99193813efe63864d630"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "OdaNobunaga-LungeAttack-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий рубящий выпад правым предплечьем с катаной и быстрый возврат.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the identical supplied Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press his upper torso slightly forward and sweep his right forearm and katana forward in one crisp controlled arc, then reset smoothly with the cloak and feet anchored.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/run.json",
+        "sha256": "a2f921db41758046c8b89587fc2c404aa12ba0a01333ab869a92316cf7778c97"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/ref.mp4"
+      }
+    },
+    {
+      "id": "OdaNobunaga-LungeAttack-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактный разворот правого плеча вперёд с подачей клинка и возвратом.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the identical supplied Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Lead with a restrained forward rotation of his right shoulder armor bringing the katana blade forward in one tight beat, then return smoothly to exact Start.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/B/run.json",
+        "sha256": "0e5b05b469c83a2f322751a66212ca7765ec78abc269f002ba6da76ad2efd5b4"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/B/ref.mp4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/oda-nobunaga-lunge-f7.png",
+    "sha256": "144e02aa9e55f5a3b1a7e087690eea0267ef1b90170a1bf47ac21faebdac2aff",
+    "proof": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/flow-native-lunge.json",
+    "proofSHA256": "2e99830088e08c5baea0238e8d65b82abf6909b6106205350b94926c315075bc",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

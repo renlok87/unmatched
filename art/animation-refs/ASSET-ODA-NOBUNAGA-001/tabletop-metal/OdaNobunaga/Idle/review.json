@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "OdaNobunaga-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "b497dc670edd5704287ef5745f16e12adaaf1a6b08c6fbbd7e07402f58ff520f",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both fail multiple strict checks: immediate Start-hold break (f16 up_S 7.86 / 8.55), substantial lower-body yaw (maxLoS 9.18 / 11.74), prop/armor distortion (X flares/deforms shoulder pauldrons f28-f30; Y turntable-yaws right and hallucinates protruding scabbard behind right hip f24-f72), late peaks (f43 / f50), non-returning tail rebound (tailF72_end_maxUpE 7.57 / 10.18, ped_S ~2.3, bg_S ~3.1), and audible audio (-36.0 / -31.6 dBFS). No clean cue window."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail strictly on multiple blocking defects: immediate Start-hold break before f30, full-body turntable yaw with large lower-body/feet rotation (maxLoS 9.18 / 11.74), armor/cloak/weapon morphing (X pauldron flaring; Y spurious horizontal scabbard behind right hip), late peak past f42 (f43 / f50), continuous non-returning tail motion (f93 up_S 5.03 / 6.28), pedestal/bg drift, and audio > -60 dBFS (-36.0 / -31.6 dBFS)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start immediately (f16 up_S=7.86, f30=10.45), flares/deforms shoulder pauldrons and cloak at f28-f30 with full-body rotation (maxLoS=9.18), peaks late at f43 (mad=10.76), fails tail return (tailF72_end_maxUpE=7.57, f93=5.03, ped_S=2.30, bg_S=3.06), audio max -36.0 dBFS.",
+    "Y": "Breaks Start immediately (f16 up_S=8.55, f30=10.60) with strong turntable yaw right (maxLoS=11.74), hallucinates a protruding scabbard behind right hip from f24-f72 while swinging katana inward, peaks late at f50 (mad=12.43), fails tail return (tailF72_end_maxUpE=10.18, f93=6.28, ped_S=2.32, bg_S=3.10), audio max -31.6 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_OdaNobunaga_Idle remains authority. Both candidates break Start immediately with turntable yaw, armor/scabbard morphing, and non-returning tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/ref.mp4",
+      "sha256": "1fc37cb87f432b76fac339cbf61f452e80404a6cb64b31dfb7db9bebdeb97cd6"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/B/ref.mp4",
+      "sha256": "bf896edfd0ed106277c79b22ede9282fbe92b9a73790482c3835f4bc67dc0943"
+    }
+  ],
+  "packet": {
+    "packetId": "b497dc670edd5704287ef5745f16e12adaaf1a6b08c6fbbd7e07402f58ff520f",
+    "clipId": "OdaNobunaga-Idle",
+    "variantMapSha256": "b7a6944b096036a32168f21c82db1b8fc3f7dee82780aa3b163af9e6764427b5",
+    "payloadSha256": {
+      "brief.md": "05a15b3741cd51e6414ae0463aa88d4dfd52b089726178cc7928e16d35dd82bc",
+      "end.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "figure.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "metrics.json": "428eb1a6fcc5f0200121d6b5aa9970129283a8a306a9b0445b69773cad25450d",
+      "native-f15.png": "308c476991514cfba2f414570978f8911e69cb44edab1609e39fb143df3f899e",
+      "profile.png": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+      "X-dense.jpg": "acd597ed9f0f47817631b45575105bd5942d634f66638bca799356b54e1e6f74",
+      "X-frames.jpg": "e31f39ed9c12176bd4a2367ee3159f31910cfdd0c5661a28e8bdbe8a4646d760",
+      "X.mp4": "51f80feb338fdca3927b4079e87af2cc0e7e1d40a372a418dd94a42d06bf1abd",
+      "Y-dense.jpg": "980fafc74485f22a743da4595c4f10d3765d20b48c9bfc8076fe6deda3197695",
+      "Y-frames.jpg": "08b14a8cac1a89a3f5fd195a8f28c3f18f1482e1dec72f3431b0cac314be9556",
+      "Y.mp4": "21bd96a0c2ee5f6c9a21852af932f0a10ebace7efaa971593b7053f4dd4a34a4"
+    }
+  }
+}

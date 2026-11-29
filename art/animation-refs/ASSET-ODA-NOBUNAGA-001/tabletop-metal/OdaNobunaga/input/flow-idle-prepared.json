@@ -1,0 +1,114 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "OdaNobunaga-Idle",
+  "projectTitle": "Unmatched — OdaNobunaga Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "sha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "endPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "endSHA256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
+    "profileCheckSHA256": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.json",
+      "sha256": "1d71153992c9cb9174e046918d380c428e466631929b2953be355de0c7e89091"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "OdaNobunaga",
+    "assetId": "ASSET-ODA-NOBUNAGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle.AM_OdaNobunaga_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle.uasset",
+      "sha256": "22cb13a2219e5440df0b47fc50b1d19b89be31f84e44a0be62ef4557e98e6750"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261129-combat-motion-source/AM_OdaNobunaga_Idle.fbx",
+      "sha256": "bb978a28143981931c1f9e62ee66fd965190c2321a10a5ad78c199483cb15717"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.25,
+    "oneAccentAround": 1.48,
+    "exactEndFrom": 1.75,
+    "holdEndUntil": 4,
+    "maxMotionWindow": 0.5,
+    "minimumStillFraction": 0.875
+  },
+  "reviewPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/review.json",
+  "variants": [
+    {
+      "id": "OdaNobunaga-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий поворот головы в шлеме при неподвижном плаще и катане.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the supplied matching Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn his horned helmet slightly to survey the front and return cleanly, keeping the right-hand lowered katana, cloak hem and armored shoulders still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/run.json",
+        "sha256": "b93c7bd010139470ff1e67c39ca85136510837aed7dd9a56a7f8b1f983d023f5"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "OdaNobunaga-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный подъём бронированной груди и плеч без движения плаща.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the supplied matching Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let his armored chest and shoulder guards rise almost imperceptibly and settle cleanly, keeping both feet, the cloak and the lowered katana completely steady.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/B/run.json",
+        "sha256": "f6483e13fc39eee382123ffde8014b127409e216f6d4a7c9a2e50f4c1a80e44e"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/B/ref.mp4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/oda-nobunaga-idle-f15.png",
+    "sha256": "308c476991514cfba2f414570978f8911e69cb44edab1609e39fb143df3f899e",
+    "proof": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/flow-native-idle.json",
+    "proofSHA256": "7b54a0f0b7ed6d2534b38a98ba9941e74c189817b51e218b38b2f327ecf9b563",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

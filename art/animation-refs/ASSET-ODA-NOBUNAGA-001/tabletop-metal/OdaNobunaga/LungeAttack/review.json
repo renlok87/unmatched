@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "OdaNobunaga-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "082a2b1103ca8dc5859d97d46194409f8cbea31f42526ee19493e70d3f3cd360",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both fail strict rejection criteria with no clean forward strike cue. X is frozen with zero strike animation near f35 (up_S 2.52-2.67, step_up<=0.46), late drift (up_S 3.28 at f92, bg_S 3.00), and -48.9 dBFS audio. Y misses f35 peak and f46 return, clips vertical katana out of top frame at f44-f46, smears/mutates blade at f52 (up_S 16.69), rotates body and feet sideways at f52-f62 (lo_S 13.32, ped_S 2.83), lingers through f84 (tailF72_end_maxUpE 12.57), and has -32.2 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Retake required for both candidates. X has zero strike motion plus -48.9 dBFS audio and late bg/pedestal drift (ped_S 2.10, bg_S 3.00). Y clips and mutates the katana (f44-f52, maxUpS 16.69), rotates the miniature sideways with foot sliding on the pedestal (maxLoS 13.32, ped_S 2.83), fails to settle until ~f88 (tailF72_end_maxUpE 12.57), and has -32.2 dBFS audio."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Virtually frozen pose across f00-f95 with no forward strike near f35 (up_S 2.52-2.67, step_up<=0.46), late tail drift (f92 up_S=3.28, ped_S=2.10, bg_S=3.00), audio max -48.9 dBFS.",
+    "Y": "Holds Start through f20 then draws katana overhead clipping top frame at f44-f46, mutates blade at f52 (up_S=16.69), rotates body/feet sideways through f62 (maxLoS=13.32, ped_S=2.83), fails to settle until ~f88 (tailF72_end_maxUpE=12.57), audio max -32.2 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_OdaNobunaga_LungeAttack remains authority. X has zero strike motion; Y clips/mutates katana overhead and performs a sideways full-body yaw."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/ref.mp4",
+      "sha256": "d40e688006b12de968019285b833978e232f51d0c7683e8c4eff0fa4a6bdafa4"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/B/ref.mp4",
+      "sha256": "aeceef3bf1e9be2000c2efd012662ec5564825676d1628cce16331b78ff5ac92"
+    }
+  ],
+  "packet": {
+    "packetId": "082a2b1103ca8dc5859d97d46194409f8cbea31f42526ee19493e70d3f3cd360",
+    "clipId": "OdaNobunaga-LungeAttack",
+    "variantMapSha256": "94bf18747053e44cd9204fa62d54bb769b38bc8805a3233c8809555d7028fe05",
+    "payloadSha256": {
+      "brief.md": "66bc2779fd25a60e0147a9ec597e57ed02cdb5f9e33eec714d8493172f02c9bb",
+      "end.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "figure.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "metrics.json": "50531b8b5631666f811873c51bf26eec8da6597517631fa6ca2b5345ee7acb99",
+      "native-f7.png": "144e02aa9e55f5a3b1a7e087690eea0267ef1b90170a1bf47ac21faebdac2aff",
+      "profile.png": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+      "X-dense.jpg": "68f7d293986e6350d3e9284ea0e892231529b4155ae5e091cdea8e89fe374082",
+      "X-frames.jpg": "75e00e0c11900ed13c75c7f6d13cb274cc5696a2cf7274fca3182f788eab1015",
+      "X.mp4": "45c46d9a0ce81a188b307f00333fc955d678624c5f226456f4118b0e0c3f3160",
+      "Y-dense.jpg": "fc85bccae6b45a1f537614b9a1465952a0cbe65eda566645b417604452f60a78",
+      "Y-frames.jpg": "c41d0a377d3fc4a850787544ce0669468c70723fc930581fd7abf13e89278ec0",
+      "Y.mp4": "8775e392ef85fa3384953f9ffa9867af568f85da9f44b9e35c0e6fda5b51220d"
+    }
+  }
+}

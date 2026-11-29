@@ -2,20 +2,150 @@
   "id": "OdaNobunaga-Idle-A",
   "clip": "OdaNobunaga-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
     "sha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
-    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "endSHA256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
+    "profileCheckSHA256": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.json",
+      "sha256": "1d71153992c9cb9174e046918d380c428e466631929b2953be355de0c7e89091"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная катана справа, ножны слева, плащ и гребень стабильны. Небольшой поворот головы из неподвижной командной стойки. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the supplied matching Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn his horned helmet slightly to survey the front and return cleanly, keeping the right-hand lowered katana, cloak hem and armored shoulders still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/0a142ce5-02bc-4739-8dc6-a36c24b80816",
+  "runtimeBaseline": {
+    "fighterKey": "OdaNobunaga",
+    "assetId": "ASSET-ODA-NOBUNAGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle.AM_OdaNobunaga_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_Idle.uasset",
+      "sha256": "22cb13a2219e5440df0b47fc50b1d19b89be31f84e44a0be62ef4557e98e6750"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261129-combat-motion-source/AM_OdaNobunaga_Idle.fbx",
+      "sha256": "bb978a28143981931c1f9e62ee66fd965190c2321a10a5ad78c199483cb15717"
+    }
+  },
+  "boundedDirection": "Короткий поворот головы в шлеме при неподвижном плаще и катане.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/run.json",
+    "sha256": "b93c7bd010139470ff1e67c39ca85136510837aed7dd9a56a7f8b1f983d023f5"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/ref.mp4",
+    "sha256": "1fc37cb87f432b76fac339cbf61f452e80404a6cb64b31dfb7db9bebdeb97cd6"
+  },
+  "submittedAt": "2026-11-29T13:12:37Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "94e56d22",
+  "mediaUrl": "https://flow.google.com/project/0a142ce5-02bc-4739-8dc6-a36c24b80816/edit/cea38952-b602-45ac-a567-5cd10884603b",
+  "downloadRequestedAt": "2026-11-29T13:13:52Z",
+  "downloadedAt": "2026-11-29T13:13:52.344765+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/ref.mp4",
+    "sha256": "1fc37cb87f432b76fac339cbf61f452e80404a6cb64b31dfb7db9bebdeb97cd6",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "427860"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 36,
+        "seconds": 1.5
+      },
+      {
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Samurai_miniature_turning_helmet_94e56d22.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -64.1,
+      "max_volume": -31.6
+    }
+  },
+  "verifiedAt": "2026-11-29T13:15:07.263Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "b497dc670edd5704287ef5745f16e12adaaf1a6b08c6fbbd7e07402f58ff520f",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная катана справа, ножны слева, плащ и гребень стабильны. Небольшой поворот головы из неподвижной командной стойки. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/0a142ce5-02bc-4739-8dc6-a36c24b80816"
 }

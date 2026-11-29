@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "OdaNobunaga-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "cecade25ebd068ab5559dda73c11fd4e2152436557cee3ef7d046add47d8380f",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y fail strict criteria: X breaks Start early with camera/pedestal drift peaking at f15 (up_S=8.64, maxPedS=4.54), flat during f32-f40 recoil, drifts in tail (f64 up_S=7.39, tailF72_end_maxUpE=6.47), -31.8 dBFS audio. Y breaks early f24-f28 (5.10-6.74), escalates past f44 peaking at f52 (12.27, ped_S=2.86) with both arms spread wide out of pose, background scratch streaks, non-returning tail (tailF72_end_maxUpE=7.97), -26.4 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strict acceptance: > -60 dBFS audio (-31.8 / -26.4 dBFS), early timing break before f28, pedestal/bg drift (maxPedS 4.54 / 2.86), non-return through tail (tailF72_end_maxUpE 6.47 / 7.97). X has early f15 drift and no f34 recoil; Y holds f00-f16 and gives a brief f24-f36 compact recoil onset before catastrophic wide-arm pose break at f40-f62 and background scratch flicker."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start early with pedestal/camera drift peaking at f15 (up_S=8.64, maxPedS=4.54), flat during target f32-f40 window, drifts late through f93 (f64 up_S=7.39, lo_S=6.19, tailF72_end_maxUpE=6.47), audio max -31.8 dBFS.",
+    "Y": "Holds f00-f16 (2.73), starts moving early at f24-f28 (5.10-6.74), escalates past f44 to a late f52 peak (up_S=12.27, maxPedS=2.86) with both arms spread wide horizontally and background scratch streaks, fails return (tailF72_end_maxUpE=7.97, f93=6.96), audio max -26.4 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_OdaNobunaga_HitReact remains authority. X drifts at f15 with no recoil; Y escalates into wide-arm pose break at f40-f62 with background scratches (adversarial reviewer noted only early onset Y f24-f36, not unanimously accepted by primary reviewer)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/HitReact/A/ref.mp4",
+      "sha256": "5fd9a816f46294c558971cc27e626d3739ce3669e8888dc79e55c5959ed08295"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/HitReact/B/ref.mp4",
+      "sha256": "b41342dcbeec27b5bb9c29b520f2ddbe48ea54e59d5139b882ae5981f53c203e"
+    }
+  ],
+  "packet": {
+    "packetId": "cecade25ebd068ab5559dda73c11fd4e2152436557cee3ef7d046add47d8380f",
+    "clipId": "OdaNobunaga-HitReact",
+    "variantMapSha256": "617b3ffc992c8e8f509aceefb9ceaeca2fa7bbae6992c4bf17be03bbe97bc592",
+    "payloadSha256": {
+      "brief.md": "8161994504a19f92034bfb0694cb424f4bce84aa1e544ca6c2c97ba1021eabe5",
+      "end.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "figure.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "metrics.json": "e21f17a337d846d1e5715ce40a1f7c2dc3017c4153a07b278cf5685566ce8ce7",
+      "native-f2.png": "c3466e27492c4e4fa5121bdce9c5b6ba5483fb09ed2ee04b005ddb621969655f",
+      "profile.png": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+      "X-dense.jpg": "eebd5b120015e23c204167d1736c56f9221fa51ed94e43fdbe3ae1303c607b15",
+      "X-frames.jpg": "f2da357eb16c706eb9916cab0afb00ca55c6ffa299f6181c733da7c9128b7e5d",
+      "X.mp4": "dae112f2770a223b553902ae6a4b16c2a57c4eba7c8861eff7621f8fff2f2455",
+      "Y-dense.jpg": "13883fc5223132d357c384110b3fe203ab025ea37fe840bc35b097c75f250ac4",
+      "Y-frames.jpg": "0282109d90656956810fe40cc74f95db40974c295db9edbecaf2c9129102bc14",
+      "Y.mp4": "57a845ddc065054e505d540a5e2dcfe25d01199a351d94a450715cc3c198de4a"
+    }
+  }
+}

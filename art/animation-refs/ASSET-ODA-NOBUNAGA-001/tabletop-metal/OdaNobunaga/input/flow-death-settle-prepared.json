@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "OdaNobunaga-DeathSettle",
+  "projectTitle": "Unmatched — OdaNobunaga DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "sha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "endPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/oda-nobunaga-death-f21.png",
+    "endSHA256": "ba5faff7e3b45b11e00e259b13dd84fe4239bf6faea0570df9d89875bb386c16",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "oda-nobunaga-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
+    "profileCheckSHA256": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.json",
+      "sha256": "1d71153992c9cb9174e046918d380c428e466631929b2953be355de0c7e89091"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "OdaNobunaga",
+    "assetId": "ASSET-ODA-NOBUNAGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_DeathSettle.AM_OdaNobunaga_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_DeathSettle.uasset",
+      "sha256": "659e9612794654c530c647e3ac6ab556c1095bada56db6341a1942ffb299e92e"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261129-combat-motion-source/AM_OdaNobunaga_DeathSettle.fbx",
+      "sha256": "d022121837194a511bf619ab9c885650fa099304ed044e79c3aeb0e163b6d94c"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "OdaNobunaga-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы в шлеме и груди в точную финальную позу.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow his horned helmet first a small amount, then let his armored chest settle smoothly into the exact supplied End while keeping his katana gripped low and cloak anchored.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/A/run.json",
+        "sha256": "c43ee9f67aa0ab6a04d78f32159c65318b31f8f5cd24fcc5d169f95be752f39d"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "OdaNobunaga-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver samurai general tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both armored shoulders followed by his chest and helmet, settling directly into the exact supplied End pose and holding completely still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/B/run.json",
+        "sha256": "4cadfad31a3c1684b41850f8fac0b1b5b741962fd3a5db91e390e8cbe8d35d69"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/B/ref.mp4"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/oda-nobunaga-death-f21.png",
+    "sha256": "ba5faff7e3b45b11e00e259b13dd84fe4239bf6faea0570df9d89875bb386c16",
+    "proof": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/flow-native-death-settle.json",
+    "proofSHA256": "d34e1e2fb4b954541808a151412c26d9583f239c243a277fe9dd5391e5ea18e1",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

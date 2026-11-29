@@ -2,20 +2,150 @@
   "id": "OdaNobunaga-LungeAttack-A",
   "clip": "OdaNobunaga-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
     "sha256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
-    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.png",
+    "endSHA256": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/side.png",
+    "profileCheckSHA256": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/input/gemini-landscape.json",
+      "sha256": "1d71153992c9cb9174e046918d380c428e466631929b2953be355de0c7e89091"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная катана справа, ножны слева, плащ и гребень стабильны. Сжатый диагональный срез с локтем у корпуса. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver samurai general tabletop miniature in the identical supplied Start and End images. Keep his sculpted bearded face and closed mouth, horned crescent samurai kabuto helmet, layered samurai armor plates, flowing crested cloak, both armored sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single katana held low in his right hand pointing downward, the sheathed hilt at his left hip, and his empty left hand intact. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press his upper torso slightly forward and sweep his right forearm and katana forward in one crisp controlled arc, then reset smoothly with the cloak and feet anchored.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/e7e7a731-a286-4fbb-ac48-d881f916fce5",
+  "runtimeBaseline": {
+    "fighterKey": "OdaNobunaga",
+    "assetId": "ASSET-ODA-NOBUNAGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_LungeAttack.AM_OdaNobunaga_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/OdaNobunaga/H2Anim/AM_OdaNobunaga_LungeAttack.uasset",
+      "sha256": "c783ba34e1aeec478534aaba8ef615c62a5ac9f6d62f1ffcd6d0ae250cd1714a"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ODA-NOBUNAGA-001/20261129-combat-motion-source/AM_OdaNobunaga_LungeAttack.fbx",
+      "sha256": "9f97c507c8c73e399e95f6a9e16e874e38264d38642c99193813efe63864d630"
+    }
+  },
+  "boundedDirection": "Короткий рубящий выпад правым предплечьем с катаной и быстрый возврат.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/run.json",
+    "sha256": "a2f921db41758046c8b89587fc2c404aa12ba0a01333ab869a92316cf7778c97"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/ref.mp4",
+    "sha256": "d40e688006b12de968019285b833978e232f51d0c7683e8c4eff0fa4a6bdafa4"
+  },
+  "submittedAt": "2026-11-29T13:16:45Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "17f12c72",
+  "mediaUrl": "https://flow.google.com/project/e7e7a731-a286-4fbb-ac48-d881f916fce5/edit/bd884bf1-05cd-4b14-92ec-eb295b486121",
+  "downloadRequestedAt": "2026-11-29T13:18:13Z",
+  "downloadedAt": "2026-11-29T13:18:14.103596+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/ref.mp4",
+    "sha256": "d40e688006b12de968019285b833978e232f51d0c7683e8c4eff0fa4a6bdafa4",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "293837"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 24,
+        "seconds": 1.0
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Samurai_miniature_performing_swo…_17f12c72.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.2,
+      "max_volume": -48.9
+    }
+  },
+  "verifiedAt": "2026-11-29T13:19:27.325Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "082a2b1103ca8dc5859d97d46194409f8cbea31f42526ee19493e70d3f3cd360",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинная катана справа, ножны слева, плащ и гребень стабильны. Сжатый диагональный срез с локтем у корпуса. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/e7e7a731-a286-4fbb-ac48-d881f916fce5"
 }

@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "OdaNobunaga-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "e5eb530434dad5ceda861a9b4402e799db25aff1288787eac061a1950290959c",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: neither settles onto exact end.png across f53-f95 (tailF72_end_maxUpE 12.40 / 11.40), both rebound upright at f72-f95 with pedestal/bg drift (ped_S 2.40 / 2.29, bg_S 2.99 / 2.93), and both have audio > -60 dBFS (-25.6 / -35.4 dBFS). X gives a clean initial forward head-and-shoulder bow onset in f28-f36 (ped_S 1.32-1.38) before f44-f68 over-collapse; Y preserves crescent silhouette better around f40-f52 despite early f24-f36 lower-body shift (lo_S 11.11) and rightward yaw rebound."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strict acceptance: failure to hold exact end.png across f53-f95 (tailF72_end_maxUpE 12.40 / 11.40), exaggerated slump overshoot then upright rebound near f95 (Y adding strong clockwise turntable yaw), pedestal/bg drift (>2.3 MAD), and audio > -60 dBFS (-25.6 / -35.4 dBFS). X is preferred as a direction_cue_only reference for its clean forward bow onset in f24-f36 (ped_S<=1.38, bg_S<=1.72, intact horns)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start cleanly through f20 (startHoldF0_16_maxUpS=2.72) and bows smoothly forward toward end.png across f24-f36 (up_E=9.10, ped_S<=1.38) with intact horns, then over-collapses into deep hunch at f44-f68 (up_S=14.95, up_E=12.79, maxLoS=10.20) and rebounds upright at f72-f95 (tailF72_end_maxUpE=12.40, maxPedS=2.40, bg_S=3.02), audio max -25.6 dBFS.",
+    "Y": "Holds Start through f20 (2.71), shifts lower body early at f24-f36 (lo_S 4.94->8.29, maxLoS=11.11), never locks end.png (up_E 10.21-11.42), rebounds upright with clockwise turntable yaw at f72-f95 (tailF72_end_maxUpE=11.40, maxPedS=2.32, bg_S=2.95), audio max -35.4 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": "f28-f36",
+        "note": "Both reviewers independently cited X f24-f36 / f28-f36 as a clean initial forward head-and-shoulder bow onset toward end.png with locked pedestal (ped_S<=1.38) and intact crescent kabuto horns before f40+ over-slump and upright rebound.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native installed AM_OdaNobunaga_DeathSettle remains authority; X f28-f36 serves as initial forward bow onset cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/A/ref.mp4",
+      "sha256": "912c7e32f77915bbb1265480b0e245ca7522ec00fcee7e25267de85de826c8e3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ODA-NOBUNAGA-001/tabletop-metal/OdaNobunaga/DeathSettle/B/ref.mp4",
+      "sha256": "f9d6733cec275ef12a29c061e516770c7c6da4b00eef2af9cd94c80df5b4854c"
+    }
+  ],
+  "packet": {
+    "packetId": "e5eb530434dad5ceda861a9b4402e799db25aff1288787eac061a1950290959c",
+    "clipId": "OdaNobunaga-DeathSettle",
+    "variantMapSha256": "7cef0a66ecca2f565fb5d91268109a861216fde8e273b08fbd810b2446efa33b",
+    "payloadSha256": {
+      "brief.md": "0fa7eaa740a78c19fe93cff8b63d16e64ce2020179eecf8e63f0ef94260564b5",
+      "end.png": "ba5faff7e3b45b11e00e259b13dd84fe4239bf6faea0570df9d89875bb386c16",
+      "figure.png": "e4eb1ce7acebfeaa173daaa5659aef4b549a5e895386f75ff9e66ee874581e7f",
+      "metrics.json": "dc45a9c55ea347191d47abc3ed1e2648750010e3cce46bd355bb40ec7cb9d542",
+      "profile.png": "ec4d9fb20216d2a32ad2e81ad4a24456f57ca20f2e340f258a213440a420f0e6",
+      "X-dense.jpg": "6d6f54dc278a6ad6a26ff1f6e3682530f11e26572630e069d70077902c79d99e",
+      "X-frames.jpg": "0a1b58d355764970ea0d692ac7aba4cfd6f77581bb032cec03e654059000262d",
+      "X.mp4": "fb94e4c13d72f68368665ac553a68bfed40b902793d82a7e0f43fe6f0280df3f",
+      "Y-dense.jpg": "ed2f46648f97f817f4fb6bda6f7b3bd7e3288498e18e8695b6cf5a0b99bed9fc",
+      "Y-frames.jpg": "37f69a619d9691fee52482dbb6b7ce6e1e7c519f869aa58991c5fa3db23c4686",
+      "Y.mp4": "6a14c7e4d8061f378a97e081492ce4a717dca03290e25b635a03be04114e5d76"
+    }
+  }
+}
