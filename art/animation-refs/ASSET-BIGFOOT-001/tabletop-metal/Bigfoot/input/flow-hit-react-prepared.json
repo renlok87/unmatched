@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Bigfoot-HitReact",
+  "projectTitle": "Unmatched — Bigfoot HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "installedIdle": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "rig": {
+      "root": null
+    },
+    "nativeHitReactAvailable": false,
+    "targetPlanTiming": {
+      "fps": 24,
+      "intervals": 10
+    },
+    "implementationGate": "Articulated skin and an in-game recoil pose need verification before motion transfer."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.18,
+    "oneAccentAround": 1.42,
+    "exactEndFrom": 1.82,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/review.json",
+  "variants": [
+    {
+      "id": "Bigfoot-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткое боковое движение грудной клетки.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Give one short sideways check high in the rib cage. The head may follow by a fraction. Keep the pelvis, lower body and hands still.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
+        "sha256": "a793f37de0d9c151c0e1ffa3c384d048d3730b8d094964c689d369899df1785c"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/A/ref.mp4"
+      }
+    },
+    {
+      "id": "Bigfoot-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Короткий отвод плеча и локтя.",
+      "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the same supplied Start and End frames. Keep the original fur, broad flat feet, low empty hands and full round pedestal. Lock camera, lighting, scale, hips, both soles and the base rim in place. Hold exact Start through 1.18 s. Show one compact recoil near 1.42 s and be back at exact Start by 1.82 s. Hold still to 4.00 s. Keep the shot silent. Keep the mouth closed. Briefly retract one shoulder and bend the same elbow slightly, then release directly to Start. The free hand on the opposite side, pelvis and feet stay pinned.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
+        "sha256": "6039b4936c6c5994bda143fa9b2a18d1ceda240edc44d3c40d2269e37da9ff42"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/HitReact/B/ref.mp4"
+      }
+    }
+  ],
+  "referenceClass": "concept_only"
+}

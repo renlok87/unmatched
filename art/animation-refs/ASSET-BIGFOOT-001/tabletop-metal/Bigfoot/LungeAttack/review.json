@@ -1,0 +1,86 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Bigfoot-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral and side profile for an unrigged concept, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "referenceClass": "concept_only",
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "fb6e57a3e136212fa9bb19ad59e15ed7b68509465f0b46fe19dcc241855f0dec",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X starts early and sweeps widely across the chest at f39–56, missing the f46 return. X f24–30 keeps the soles and rim pinned during an isolated small near-arm advance. Y recruits both arms in f17–20 and continues through f42–55. Y drifts again after f89. Both have audio transients."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X returns near stock only at f85. At f46 the advancing arm remains high and lower-body patches shift 1–3 px. X f19–23 shows a short near-side elbow fold with far palm, hips, soles and rim pinned. Y is a two-handed push and shifts its near sole about 4 px by f93. No obvious effects."
+    }
+  ],
+  "sharedObservation": {
+    "X": "One-sided motion is legible, but begins early, grows into a wide raised strike, and returns very late.",
+    "Y": "Both arms move through a broad push; a final drift follows the late return."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "startFrame": 19,
+        "endFrame": 23,
+        "startSeconds": 0.792,
+        "endSeconds": 0.958,
+        "allowed": "Direction of shallow inward elbow fold with original fingers relaxed.",
+        "variant": "A"
+      },
+      {
+        "alias": "X",
+        "startFrame": 24,
+        "endFrame": 30,
+        "startSeconds": 1,
+        "endSeconds": 1.25,
+        "allowed": "Direction of short near-side shoulder and forearm advance at reduced amplitude.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Keep far hand, hips, soles and pedestal fixed. Re-author timing after articulation. The planned f7 is a future contact target."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/A/ref.mp4",
+      "sha256": "efc0bd3b52335dbe02c54bda06c4c785d72b25a3f1fc2e0cde1ca0c62d451a52"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/ref.mp4",
+      "sha256": "51fe10b027dea811f6af9e5734f93a2cff5e86d44e4a6d652798bab9754e575f"
+    }
+  ],
+  "packet": {
+    "packetId": "fb6e57a3e136212fa9bb19ad59e15ed7b68509465f0b46fe19dcc241855f0dec",
+    "clipId": "Bigfoot-LungeAttack",
+    "variantMapSha256": "7a097db6d2326bda54a0050b3fef511ea4e9c0aabd83ae32b49457cecd4e7d66",
+    "payloadSha256": {
+      "brief.md": "8e06fa7e6b430aa9faf6300eee785865646b5ddd67d84193e93303da4e994e8d",
+      "end.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "figure.png": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+      "profile.png": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+      "X-frames.jpg": "0f548c7401d5df03ffa23916c29ebb057709ae1f242690eeff4f4b0113b75386",
+      "X.mp4": "9d989522b3ce458904b34d39ef92fe5519cbd0fc7f0c881d83b3f94b1f6f0125",
+      "Y-frames.jpg": "d8c15f4000fda4a31099c37d62a998e940e95267272befdfd7533a3c281ef600",
+      "Y.mp4": "b3b7f504bd3ad5b2374374330ff6ed9eaab89cad62474e48017607650ee51194"
+    }
+  }
+}

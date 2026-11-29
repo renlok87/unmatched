@@ -2,20 +2,150 @@
   "id": "Bigfoot-LungeAttack-B",
   "clip": "Bigfoot-LungeAttack",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
     "sha256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
-    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.png",
+    "endSHA256": "a7eab39d5194e9d784fafcd5601ebb33144cacdf5423eb61eccb49cacce747b9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/side.png",
+    "profileCheckSHA256": "58962612a7c4a8f26e2d6994338e4a947c7a928f94a40124fc9623e543e1c595",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/input/gemini-landscape.json",
+      "sha256": "2a34372bfca2c0b546dd0433e08548ed82feb24ce4f7ff4c06fa58dc00d86861"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/aba6f676-b116-448d-a94f-3b099cdf286e"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Мощный короткий толчок грудью вслед за кистью. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver Bigfoot tabletop miniature in the identical supplied Start and End frames. Preserve the heavy sculpted fur, long empty arms, broad flat feet and complete round pedestal rim. Lock camera, lighting, hips and both soles on their marks. Hold exact Start through 1.10 s. Make one compact upper-body action around 1.45 s and return to exact Start by 1.90 s. Hold that position through 4.00 s. Keep it silent. Press the upper chest subtly forwards once, letting the original near empty hand follow it a fraction. Keep the original shoulder width, lower body and far hand still. Return smoothly as one unit.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/994f391f-10a7-4c67-95eb-298010f657cd",
+  "runtimeBaseline": {
+    "fighterKey": "Bigfoot",
+    "assetId": "ASSET-BIGFOOT-001",
+    "installedIdle": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Bigfoot/H2Anim/AM_Bigfoot_Idle.uasset",
+      "sha256": "e6f770a67ae354192c5ea627a0dd81d046ac623d72a54a5de455ebc87fa907ff"
+    },
+    "rig": {
+      "root": null
+    },
+    "nativeLungeAvailable": false,
+    "targetPlanTiming": {
+      "fps": 24,
+      "intervals": 14,
+      "contactFrame": 7
+    },
+    "implementationGate": "Articulated skin and exact in-game contact still need verification before a reference transfer."
+  },
+  "referenceClass": "concept_only",
+  "boundedDirection": "Короткая подача груди с небольшим движением ближней кисти.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
+    "sha256": "dd4ac968b0383e12fcb269ba5e7e0d379f052c89e0e9ec53346504ee6ceb3c74"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/ref.mp4",
+    "sha256": "51fe10b027dea811f6af9e5734f93a2cff5e86d44e4a6d652798bab9754e575f"
+  },
+  "submittedAt": "2026-11-29T10:39:02.039Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "ab4aae87",
+  "mediaUrl": "https://flow.google.com/project/994f391f-10a7-4c67-95eb-298010f657cd/edit/b9a53653-dba2-4f72-be17-2867b5816ff2",
+  "downloadRequestedAt": "2026-11-29T10:39:59.102Z",
+  "downloadedAt": "2026-11-29T10:40:01.492299+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/ref.mp4",
+    "sha256": "51fe10b027dea811f6af9e5734f93a2cff5e86d44e4a6d652798bab9754e575f",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "404528"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 26,
+        "seconds": 1.083
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Silver_Bigfoot_miniature_upper-b…_ab4aae87.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.2,
+      "max_volume": -22.3
+    }
+  },
+  "verifiedAt": "2026-11-29T10:40:05.478Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "fb6e57a3e136212fa9bb19ad59e15ed7b68509465f0b46fe19dcc241855f0dec",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BIGFOOT-001/tabletop-metal/Bigfoot/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Крупные стопы, длинные руки, тяжёлый меховой силуэт. Keep the original sculpted fur, long arms and large flat feet. No handheld gear. Keep the supported soles on the pedestal and separate the arms from the torso and knees enough to read the motion. No jump or run. Мощный короткий толчок грудью вслед за кистью. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/994f391f-10a7-4c67-95eb-298010f657cd"
 }
