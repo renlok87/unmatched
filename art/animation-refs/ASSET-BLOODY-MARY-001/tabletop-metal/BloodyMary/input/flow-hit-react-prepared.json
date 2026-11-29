@@ -1,0 +1,123 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "BloodyMary-HitReact",
+  "projectTitle": "Unmatched — BloodyMary HitReact A-B",
+  "projectUrl": "https://flow.google.com/project/964e4e85-41a1-4c80-bec3-55beda9b24b7",
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
+    "sha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+    "endPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
+    "endSHA256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/side.png",
+    "profileCheckSHA256": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.json",
+      "sha256": "12a8c9183a3ef3a01cb738116cd3fd4938864170b9f5909a60576967446ec66a"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "BloodyMary",
+    "assetId": "ASSET-BLOODY-MARY-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_HitReact.AM_BloodyMary_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_HitReact.uasset",
+      "sha256": "98082cba9429631a7c81faaa002eba9aae7dc81a8111d01e9970e723dbccf1a5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261129-combat-motion-source/AM_BloodyMary_HitReact.fbx",
+      "sha256": "6d8d2c3f1bbc4d779f8ec3834a54fabf5e0a05b257641d75cca9e91a13f46bc2"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 2,
+      "rootDeltaUU": 0
+    },
+    "scope": "Both feet, gown train, root and pedestal have 0 drift. Peak f2 body displacement 4.121511 UU. Front mirror proxy has 0.074007 UU best-fit residual. Full rigidity and both contacts remain unmeasured."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.18,
+    "oneAccentAround": 1.42,
+    "exactEndFrom": 1.82,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/review.json",
+  "variants": [
+    {
+      "id": "BloodyMary-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий откат верхней части груди.",
+      "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the identical supplied Start and End images. Preserve her sculpted face, closed mouth, original gown and train, both soles, camera and complete pedestal rim. Keep her original single oval mirror between both hands with both original contacts and the frame intact. Hold exact Start through 1.18 s. Show one restrained recoil near 1.42 s, return exactly to Start by 1.82 s and hold through 4.00 s. Silent locked studio shot. Let the upper chest move slightly backward and recover in one short action. Keep the pelvis under the chest and the mirror close to its original position.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/A/run.json",
+        "sha256": "c3cd5f7f67efdf534d86064322ce1e8786d3b59c8f71c85a533ce800e59c0f24"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/A/ref.mp4"
+      }
+    },
+    {
+      "id": "BloodyMary-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Короткий отвод плеч с сохранённым хватом обеих рук.",
+      "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the identical supplied Start and End images. Preserve her sculpted face, closed mouth, original gown and train, both soles, camera and complete pedestal rim. Keep her original single oval mirror between both hands with both original contacts and the frame intact. Hold exact Start through 1.18 s. Show one restrained recoil near 1.42 s, return exactly to Start by 1.82 s and hold through 4.00 s. Silent locked studio shot. Start with a small inward set of both shoulders and allow the original forearms and mirror to follow together a fraction. Return to the original pose without opening either grip.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/B/run.json",
+        "sha256": "933628fdcc56443c34ce9ec663dd70fa4719cb21f41bce6f45e5e19fa07b665a"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/HitReact/B/ref.mp4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-hit-f2.png",
+    "sha256": "330386ea4e288a0856a9916102de51cf74cd494a8cdbc58ad446bd20c98241ee",
+    "proof": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-native-hit-react.json",
+    "proofSHA256": "99bdff910bf5651e1adc65c79df6b95b174994efd94d13df01ff97fb5bca2db0",
+    "use": "Native recoil peak comparison only. Both Flow slots use exact neutral."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BloodyMary-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral, side profile and exact installed studio contact f7, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "8a4888b43f1eadf9849b282ec39ae48109399a5d45b28d3979d8242611717c99",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X turns the whole figure from about f15; at f35 hem and mirror shift ~5 px and drift more by f46. Y separates both hands from its mirror during f24–44, despite stable hem. Both show further late motion. Original f7 keeps the train and mirror support."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "X toe moves 8 px at f35 and 11 px at f46. Y no longer visibly holds the mirror from f24 through f46 and later yaws, reaching toe +10 px at f70. Native f7 shows localized upper body and mirror displacement with pinned hem and supports. The far sole is partly hidden. Y audio transient about 2.14 s."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Prolonged yaw with displaced support. Both hands still appear to hold the mirror.",
+    "Y": "Both hands release the mirror during the intended motion, followed by a whole-figure turn."
+  },
+  "transfer": {
+    "status": "native_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use exact native f7 contact and its two-hand visual arrangement. Generated elbow spreading and whole-body yaw are unsuitable."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/A/ref.mp4",
+      "sha256": "c220e0fab21e10e3b429677f9538adb10b4a6f1b552b2e9745ba4ed2bd193ec4"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/B/ref.mp4",
+      "sha256": "105356d36399f51bbd93bbb42511318bd3f6a9607fdf11a494ef93deae894c24"
+    }
+  ],
+  "packet": {
+    "packetId": "8a4888b43f1eadf9849b282ec39ae48109399a5d45b28d3979d8242611717c99",
+    "clipId": "BloodyMary-LungeAttack",
+    "variantMapSha256": "707b3e52f649af25b28240b30a5c1f28e434eaee5a17cee5417066b36d9f0598",
+    "payloadSha256": {
+      "brief.md": "757b0220ab8ea2792c367fd24c2759ba3189a3119909cd914df6dce055d33a76",
+      "end.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "figure.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "native-f7.png": "2bf4fa25b4f481260dbc6c64dd6ec14d178a5ebfc547366adceac6bc2b691dae",
+      "profile.png": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+      "X-frames.jpg": "02d9f7e177272d986679ec7a8ef421d17191244e2d79e88cfc763fa239ee218b",
+      "X.mp4": "af960018da47d946ba51d65d9fb2b66963781dd1c0c757f2f528424177624fe4",
+      "Y-frames.jpg": "b7bd46dccf0df1f1e4f666a265cdf7ea260e6989132dc27dcd6699c6231e2ffe",
+      "Y.mp4": "892ba2f8c5e3f5a845de2b61372abc6ebf7949a5a358d39755e7f1467467a096"
+    }
+  }
+}
