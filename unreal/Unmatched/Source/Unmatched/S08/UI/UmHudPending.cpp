@@ -493,6 +493,14 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
     }
     return bRu ? TEXT("Вопрос Гамлета") : TEXT("Hamlet's Question");
   }
+  if (Head.Id.StartsWith(TEXT("loki-return:"))) {
+    if (OutText && !bRu) *OutText = TEXT("Choose where to return the discarded TRICK.");
+    return bRu ? TEXT("Локи · Возврат TRICK") : TEXT("Loki · Recover TRICK");
+  }
+  if (Head.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
+    if (OutText) *OutText = bRu ? TEXT("Взять карту после атаки?") : TEXT("Draw a card after attacking?");
+    return bRu ? TEXT("Голод") : TEXT("The Hunger");
+  }
   FString Id = Head.Id;
   Id.RemoveFromStart(TEXT("discard-choice-"));
   if (Id.StartsWith(TEXT("ability-"))) {
@@ -537,6 +545,14 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
 
 FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu) {
   if (Effect.bGlamourRecovery) return UmText::GlamourName(Option.Label, bRu);
+  if (!bRu && Effect.Id.StartsWith(TEXT("loki-return:"))) {
+    if (Option.Index == 1) return TEXT("Return to hand");
+    if (Option.Index == 2) return TEXT("Return to top of deck");
+  }
+  if (bRu && Effect.Id.StartsWith(TEXT("ability-chupacabra-draw-"))) {
+    if (Option.Index == 0) return TEXT("Не брать карту");
+    if (Option.Index == 1) return TEXT("Взять 1 карту");
+  }
   if (!bRu && IsHamletQuestion(Effect)) {
     if (Option.Index == 0) return TEXT("To be");
     if (Option.Index == 1) return TEXT("Not to be");

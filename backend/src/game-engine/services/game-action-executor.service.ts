@@ -69,7 +69,7 @@ import { answerHamletQuestion, hamletManeuverDraw, openHamletTurnChoice } from '
 import { optionalDrawPending } from '../effects/optional-draw';
 import { hasGlamour, recoverGlamour, startTitaniaTurn } from '../engine/titania';
 import { endExpansionTurn, resolveExpansionTurnChoice, startExpansionTurn } from '../engine/expansion-abilities';
-import { finishPlayedTrick, isTrick, resolveTrickRecovery } from '../engine/loki';
+import { finishPlayedTrick, isTrick, LOKI_TRICK_RECOVERY_OPTIONS, resolveTrickRecovery } from '../engine/loki';
 import { resolvePandoraChoice } from '../engine/pandora';
 import { addToCauldron, finishCauldronSpell, moveCombatCardToCauldron, offerSistersSpell, playerUsesCauldron, queueSistersSpellTarget, sistersSpellEffects } from '../engine/sisters';
 import { addToShakespeareLine, flushShakespeareLine, shakespeareCompletionEffects } from '../engine/shakespeare';
@@ -1177,6 +1177,7 @@ export class GameActionExecutorService {
   } | null> {
     switch (pending.type) {
       case 'CHOOSE_ONE': {
+        if (pending.lokiRecoveryCardId) return { optionIndex: LOKI_TRICK_RECOVERY_OPTIONS[0].index };
         if (!(pending.options?.length)) return null;
         return { optionIndex: 0 };
       }
@@ -1306,6 +1307,11 @@ export class GameActionExecutorService {
     context: ActionContext,
   ): Promise<ActionResult> {
     const { userId, currentState } = context;
+    if (pending.lokiRecoveryCardId) {
+      const selected = LOKI_TRICK_RECOVERY_OPTIONS.find((option) => option.index === optionIndex);
+      if (!selected) return { success: false, error: 'Выберите руку или верх колоды' };
+      return this.resolveRosterChoice(pending, selected.index, context);
+    }
     const options = pending.options ?? [];
     if (optionIndex === undefined || !Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= options.length) {
       return {
@@ -1318,7 +1324,7 @@ export class GameActionExecutorService {
     }
     if (pending.jekyllFighterId || pending.yennengaDamage || pending.hamletQuestion || pending.sistersSpell
         || pending.hamletCycle || pending.glamourChoices || pending.sistersDeckTop || pending.cauldronRemedy
-        || pending.expansionTurnChoice || pending.lokiRecoveryCardId || pending.lokiInspect || pending.pandoraChoice) {
+        || pending.expansionTurnChoice || pending.lokiInspect || pending.pandoraChoice) {
       return this.resolveRosterChoice(pending, optionIndex, context);
     }
 

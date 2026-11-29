@@ -1,0 +1,38 @@
+ROOM final-loki-sarpedon-loki-win LJCCTP
+READY {'board': 'c7fa64a26c29a0835f2383e63', 'players': [['Chupacabra', True], ['Loki', True]]}
+INITIAL [('f-0-hero', 'Chupacabra', 14)]
+TRICK_HANDS 1 [[], []]
+FIGURES 1 [('f-0-hero', 'Chupacabra', 14, 2, 2), ('f-1-hero', 'Loki', 16, 5, 4)]
+LJCCTP seq=1 turn=1 seat=0 Chupacabra: scheme Traveler of the night
+LJCCTP seq=2 turn=1 seat=0 MOVE
+FIGURES 3 [('f-0-hero', 'Chupacabra', 14, 2, 1), ('f-1-hero', 'Loki', 16, 5, 4)]
+LJCCTP seq=3 turn=1 seat=0 begin maneuver
+LJCCTP seq=4 turn=1 seat=0 Chupacabra moves to S31
+FIGURES 5 [('f-0-hero', 'Chupacabra', 14, 3, 4), ('f-1-hero', 'Loki', 16, 5, 4)]
+LJCCTP seq=5 turn=1 seat=0 begin maneuver
+LJCCTP seq=6 turn=1 seat=0 Chupacabra moves to S36
+FIGURES 7 [('f-0-hero', 'Chupacabra', 14, 5, 5), ('f-1-hero', 'Loki', 16, 5, 4)]
+LJCCTP seq=7 turn=2 seat=1 Loki: Looking for trouble vs Chupacabra
+LJCCTP seq=8 turn=2 seat=0 no defense
+FIGURES 9 [('f-0-hero', 'Chupacabra', 10, 5, 5), ('f-1-hero', 'Loki', 16, 5, 4)]
+COMBAT 9 4 0 4 False [('REVEALED_CARD_CHOICE', None, 'NO_TARGETS', 'Looking for trouble')] [('Chupacabra', 10), ('Loki', 16)]
+LJCCTP seq=9 turn=2 seat=1 Loki: MALICIOUS FLYTING vs Chupacabra
+LJCCTP seq=10 turn=2 seat=0 no defense
+FIGURES 11 [('f-0-hero', 'Chupacabra', 7, 5, 5), ('f-1-hero', 'Loki', 16, 5, 4)]
+COMBAT 11 3 0 3 False [('DRAW_CARD', 1, 'APPLIED', 'MALICIOUS FLYTING')] [('Chupacabra', 7), ('Loki', 16)]
+LJCCTP seq=11 turn=3 seat=0 draw while testing Loki victory
+LJCCTP seq=12 turn=3 seat=0 draw without moving
+LJCCTP seq=13 turn=3 seat=0 draw while testing Loki victory
+LJCCTP seq=14 turn=3 seat=0 draw without moving
+HAND_LIMIT 15 ['The more they struggle']
+LJCCTP seq=15 turn=3 seat=0 hand limit
+LJCCTP seq=16 turn=4 seat=1 Loki: UNDERHANDED vs Chupacabra
+LJCCTP seq=17 turn=4 seat=0 no defense
+FIGURES 18 [('f-0-hero', 'Chupacabra', 1, 5, 5), ('f-1-hero', 'Loki', 16, 5, 4)]
+COMBAT 18 6 0 6 False [('SET_VALUE', 6, 'APPLIED', 'UNDERHANDED')] [('Chupacabra', 1), ('Loki', 16)]
+LJCCTP seq=18 turn=4 seat=1 Loki: LAEVATEINN vs Chupacabra
+LJCCTP seq=19 turn=4 seat=0 no defense
+LJCCTP seq=20 turn=4 seat=1 CHOOSE_ONE
+FINAL code=LJCCTP status=FINISHED game=cmx1gb4gs00dqo60sv9vcx5lv turn=4 seq=21 winner=cmq7d4b7o000swi207uc9tebk
+FINAL FIGHTER Chupacabra 0
+FINAL FIGHTER Loki 16

@@ -6,6 +6,7 @@ import {
 import { canonicalStateHash } from '../../games/replay/replay-format';
 import { HeroAbilityRegistry } from '../abilities/hero-ability-registry';
 import { ABILITY_CONFIGS } from '../abilities/ability-config';
+import { getManeuverMovement } from '../abilities/ability-rules';
 import { GenericHeroAbilityHandler } from '../abilities/generic-hero-ability.handler';
 import { CardEffectExecutorService } from '../effects/card-effect-executor.service';
 import { specialRosterEffects } from '../effects/special-roster-effects';
@@ -211,6 +212,45 @@ describe('Legends and Tales turn choices', () => {
     const invalid = await executor.executeManeuver({ gameId: 'roster',
       maneuverId: began.metadata.pendingManeuver!.id, boostCardId: trick.id }, ctx(began, 'b'));
     expect(invalid.success).toBe(false);
+  });
+
+  it.each([
+    { index: 1, destination: 'hand' },
+    { index: 2, destination: 'deck' },
+  ])('returns a discarded Trick to Loki’s $destination, including from an older save', async ({ index, destination }) => {
+    const trick = card('trick', "TRICK: SINDRI'S BET", {});
+    const top = card('top', 'Top card', {});
+    const base = game('loki', 'chupacabra', [], [trick]);
+    const start: GameState = {
+      ...base,
+      decks: { ...base.decks, a: { cards: [trick, top], drawPile: [top], topCard: top } },
+    };
+    expect(getManeuverMovement(start, start.fighters[0])).toBe(3);
+    const discarded = await decks.discardCard(start, 'b', trick.id);
+    expect(getManeuverMovement(discarded, discarded.fighters[0])).toBe(2);
+    const choice = discarded.metadata.pendingEffects![0];
+    const destinations = [{ index: 1, label: 'В руку' }, { index: 2, label: 'Наверх колоды' }];
+    expect(choice.options).toEqual(destinations);
+
+    const saved = deserializeGameState(serializeGameState({
+      ...discarded, metadata: { ...discarded.metadata,
+        pendingEffects: [{ ...choice, options: [{ index: 0, label: 'В сброс' }, ...destinations] }],
+      },
+    }));
+    expect(stateService.filterPrivateData(saved, 'a').metadata.pendingEffects![0].options).toEqual(destinations);
+    expect(stateService.filterPrivateData(saved, 'b').metadata.pendingEffects![0].options).toBeUndefined();
+
+    const request = { gameId: saved.gameId, effectId: choice.id };
+    expect((await executor.executeResolvePendingEffect({ ...request, optionIndex: 0 }, ctx(saved, 'a'))).success).toBe(false);
+    expect((await executor.executeResolvePendingEffect({ ...request, optionIndex: index }, ctx(saved, 'b'))).success).toBe(false);
+    const resolved = await executor.executeResolvePendingEffect({ ...request, optionIndex: index }, ctx(saved, 'a'));
+    expect(resolved.success).toBe(true);
+    const state = resolved.gameState!;
+    expect(state.discardPiles.a).toEqual([]);
+    expect(state.discardPiles.b).toEqual([]);
+    expect(state.handZones.a.cards.map(item => item.id)).toEqual(destination === 'hand' ? [trick.id] : []);
+    expect(state.decks.a.drawPile.map(item => item.id)).toEqual(destination === 'deck' ? [trick.id, top.id] : [top.id]);
+    expect((await executor.executeResolvePendingEffect({ ...request, optionIndex: index }, ctx(state, 'a'))).success).toBe(false);
   });
 
   it('waits for Alpine Fortress to shuffle before drawing and rejects an unavailable card', async () => {
