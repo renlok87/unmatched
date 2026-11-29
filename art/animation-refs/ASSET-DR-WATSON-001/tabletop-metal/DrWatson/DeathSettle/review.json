@@ -1,0 +1,99 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrWatson-DeathSettle",
+  "packetId": "f38640145c643fc628cc9407d528394dae9f6934b3bd35d2b7a3ff9161c6b059",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against approved neutral and exact installed f21 End. Both verdicts were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.png",
+    "sha256": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-deathsettle-terminal.json",
+    "proofSHA256": "a0961b9c03f2c3b22fff9acba61781f23ec658613596057d7a7c7930568e67a6",
+    "frame": 21,
+    "fps": 24,
+    "use": "Shared End for both variants"
+  },
+  "sharedObservation": {
+    "X": "F62–63 overshoot lowers the hat top about 78 px beyond the exact End at 1280×720. X first comes close on the rebound around f88, then becomes too upright. Both shoes remain registered at checked samples.",
+    "Y": "F62–63 overshoot lowers the hat about 92 px beyond End. Y passes closest to f21 around f87–88 with no hold. At f93 the near shoe shifts about 2 px horizontally and 1 px vertically while the plate rim stays registered.",
+    "both": "Head and shoulders bow too far, the right-hand cast shape points down and looks longer in projection, and the bag pitches forward. Knees stay close to straight. No separate visual effect confirmed. Both originals carry AAC signal."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "closerConcept": "X",
+      "evidence": "X closest to End f88; Y f87–88. Neither descending pass matches torso and wrist, and both rebound after f88. X direction cue f17–23."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "closerConcept": "X",
+      "evidence": "At f62–63 End y128, X y206 and Y y220. End resemblance on ascent around f88, then hat rises to y114/113 at f93. X direction cue f15–21."
+    }
+  ],
+  "transfer": {
+    "status": "isolated_direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "B",
+        "frames": [
+          17,
+          21
+        ],
+        "seconds": [
+          0.708,
+          0.875
+        ],
+        "motion": "Shared onset direction only: shallow hip/chest hinge, then head follows. Retain original grips, support and prop shape."
+      }
+    ],
+    "rigNotes": "Use the exact game f21 for depth and terminal hold. The generated trajectories and audio were not accepted."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/A/ref.mp4",
+      "sha256": "ec675215b4c446f5620b1f9ecb973c0e5d39a44b3dc209a903cc6b43f4dacedf",
+      "audioLevelsDBFS": {
+        "mean_volume": -61.7,
+        "max_volume": -23.4
+      }
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/DeathSettle/B/ref.mp4",
+      "sha256": "9197e39377a8443711f7e2ce976f242c04023a8f7c6ca3d66df5bb2aa1462079",
+      "audioLevelsDBFS": {
+        "mean_volume": -63.9,
+        "max_volume": -41.9
+      }
+    }
+  ],
+  "packet": {
+    "packetId": "f38640145c643fc628cc9407d528394dae9f6934b3bd35d2b7a3ff9161c6b059",
+    "clipId": "DrWatson-DeathSettle",
+    "variantMapSha256": "33b25250e61859cf9e75303edf132606c74384d205be26bdc678f8d668317a4d",
+    "payloadSha256": {
+      "brief.md": "140f12cf24beabd800d7436fbb81d2a44ce39dd35bdc98887d3304f770ad90cc",
+      "end.png": "92798547acb55c0246baa62b89daefe7287afdb28a09f090454c8e10ad4af26c",
+      "figure.png": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "profile.png": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+      "X-frames.jpg": "e9e8bcdaecb3e79b23140ed60b301456954eb9af12879c2ec2ab07705e44593b",
+      "X.mp4": "b4ff97c3a9d06d80933dfeed691c9e15d53b4b5be04a004b70ea6d57fee87004",
+      "Y-frames.jpg": "bd0037deebbba3ea0d1acc3277822afad1b800af9b90102c8a9d38137cdda45c",
+      "Y.mp4": "24fdd3c7a2f3c8c7a7663c2c2b007a78500007bf6760b11d6d0b9634c74ab5ff"
+    }
+  }
+}
