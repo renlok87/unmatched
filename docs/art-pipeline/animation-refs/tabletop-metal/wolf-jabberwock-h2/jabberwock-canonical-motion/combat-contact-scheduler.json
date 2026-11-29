@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "test": "Unmatched.S08.JabberwockCandidate.CombatContact",
+  "scope": "Transient game world, exact candidate fighter and actual combat scheduler",
+  "fixtureFallbackMilliseconds": 125,
+  "compiledContactNotifyMilliseconds": 292,
+  "targetReactionTriggered": true,
+  "realNetworkedMatchRun": false,
+  "sourceBoardProof": "docs/art-pipeline/animation-refs/tabletop-metal/wolf-jabberwock-h2/jabberwock-canonical-motion/run.json",
+  "candidatePackagesSHA256": {
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/TabletopMetal/Meshes/SK_TheJabberwock_TabletopMetal.uasset": "5b411d6997ad66ea8ce6d90221733ca1de493318c23dfb77671e1100a4ab8b1a",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/Rig/SK_TheJabberwock_Skeleton.uasset": "3cdbc7bac1841003169900197fc50e65199dba7c7d34c05c636fb4bd3ed549d5",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_Idle.uasset": "5f9f94a48d318115db107ff005eb139c93f316188755cc249644b3bd95e8b413",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_LungeAttack.uasset": "d91c5f18177513a32f6f53f2876faab52b88908982df03bfcd362fe54e0871d9",
+    "art/pipeline-candidates/ASSET-THE-JABBERWOCK-001/20261129-canonical-motion/ue-content/PipelineCandidates/TheJabberwock/H2Anim/AM_TheJabberwock_HitReact.uasset": "a4f6102cddda1706b910e1c56f9bd6027cb3847b159080c5970bf6778feb271d"
+  },
+  "testSourceSHA256": "46715311495fb90edf277f7b54368b2b1a553a7ac0f3931c49e0807e48c2f394",
+  "customTestModuleSHA256": "6bbd2825dff35e69a2f7cb7dec806e5a458815c48daf9aeb2566eb937a5a1a75",
+  "privateProjectRestored": true,
+  "exitCode": 0,
+  "completionTrace": "[2026.11.29-03.56.18:858][751]LogAutomationController: Display: Test Completed. Result={Success} Name={CombatContact} Path={Unmatched.S08.JabberwockCandidate.CombatContact}",
+  "unrealLogSHA256": "5a028e8c831984181b4023ee4cc2117b3b2de8cd432ca3087c24a2a7473941d6",
+  "timings": [
+    {
+      "speedMultiplier": 0.5,
+      "millisecondsFromLunge": 146,
+      "source": "notify",
+      "trace": "[2026.11.29-03.56.18:858][751]LogAutomationController: JABBERWOCK_CONTACT speedMul=0.50 contact=1846 lunge=1700 CUE combat seq=191 stage=contact t=1846 offset=146 window=450 src=notify"
+    },
+    {
+      "speedMultiplier": 1,
+      "millisecondsFromLunge": 292,
+      "source": "notify",
+      "trace": "[2026.11.29-03.56.18:858][751]LogAutomationController: JABBERWOCK_CONTACT speedMul=1.00 contact=2392 lunge=2100 CUE combat seq=192 stage=contact t=2392 offset=292 window=900 src=notify"
+    },
+    {
+      "speedMultiplier": 1.5,
+      "millisecondsFromLunge": 438,
+      "source": "notify",
+      "trace": "[2026.11.29-03.56.18:858][751]LogAutomationController: JABBERWOCK_CONTACT speedMul=1.50 contact=2938 lunge=2500 CUE combat seq=193 stage=contact t=2938 offset=438 window=1000 src=notify"
+    }
+  ]
+}
