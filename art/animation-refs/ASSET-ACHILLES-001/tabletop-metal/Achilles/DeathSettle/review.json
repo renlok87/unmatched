@@ -1,0 +1,128 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Achilles-DeathSettle",
+  "packetId": "c15c10366e363b8e99c4dc4fa646ca48b5fd399acb9ce918ecaacddc7905f8df",
+  "reviewProtocol": "Two independent blind full-clip reviews of 94 frames per variant; both had exact neutral Start and the installed game f21 End. X/Y aliases revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": "B",
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.png",
+    "sha256": "d15d952abd351654971c93eed9a34df35013109bf5b1eca61dd8ee925444a28c",
+    "proof": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/input/flow-deathsettle-terminal.json",
+    "proofSHA256": "e17af2e027e33a8e70e6c56e02c6fc189cf1bbf07b3510d36a02c4d09c864ffc",
+    "frame": 21,
+    "fps": 24,
+    "use": "Exact terminal f21 from the installed compact clip. Use as the common Flow End frame."
+  },
+  "sharedObservation": "Оба ролика сначала приседают и поздно добавляют наклон. Ближе всего к f21 около f88 (3,67 с), позже 2,55 с. Затем положение головы, стопы или пятки копья снова меняется. Камера и диск визуально стабильны, правая рука держит копьё, левая — щит. Один ретайминг не устранит глубокий присед, отдельный наклон и дрейф финальной опоры.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "c15c10366e363b8e99c4dc4fa646ca48b5fd399acb9ce918ecaacddc7905f8df",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "Начало f16–18. Глубокий присед с поднятой головой f49–74. Колени распрямляются при отдельном наклоне f76–88; близко к End на f88, поднимается на f89–93. Видимое изменение носка и нижнего конца копья f50–74.",
+        "Y": "Начало f12–15. Менее глубокий присед f43–75, копьё меняет угол f53–70. Отдельный наклон и разгибание f76–88. Ближе к End f88–89, затем дрейф f90–93."
+      },
+      "supportingMetric": {
+        "description": "Mean absolute grayscale difference to End in 28974 upper pixels where Start/End differ by more than 20 intensity levels.",
+        "X": {
+          "f61": 31.66,
+          "f88": 6.06,
+          "f93": 27.49
+        },
+        "Y": {
+          "f61": 30.45,
+          "f88": 4.81,
+          "f93": 14.03
+        }
+      },
+      "cue": {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          31,
+          38
+        ],
+        "seconds": [
+          1.292,
+          1.583
+        ],
+        "motion": "Начало мягкого сгибания обоих коленей и плавного снижения корпуса, при видимой опоре обеих стоп."
+      }
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "c15c10366e363b8e99c4dc4fa646ca48b5fd399acb9ce918ecaacddc7905f8df",
+      "verdict": "retake",
+      "preferred": "Y",
+      "findings": {
+        "X": "На f60–68 гребень на 37–38 px ниже End, колени глубже цели, корпус открыт. На f88 ближе всего, на f93 снова поднимается.",
+        "Y": "Кисть и копьё начинают f13–14. На f61 копьё ещё сбоку, щит ниже, колени глубже. К цели ближе всего f87–89, на f93 контуры ближней стопы и пятки меняются примерно на 3 px относительно End."
+      },
+      "cue": {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          31,
+          38
+        ],
+        "seconds": [
+          1.292,
+          1.583
+        ],
+        "motion": "Начало мягкого сгибания обоих коленей и плавного снижения корпуса, при видимой опоре обеих стоп."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "isolated_direction_cue_only",
+    "variant": "B",
+    "frames": [
+      31,
+      38
+    ],
+    "seconds": [
+      1.292,
+      1.583
+    ],
+    "cue": "Начало мягкого сгибания обоих коленей и плавного снижения корпуса, при видимой опоре обеих стоп.",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "rigNotes": "Сохранить направление начального сгибания коленей. Наклон головы к древку, амплитуду, точный хват и опоры взять из игрового клипа; завершить на f21 и удерживать кадр."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/DeathSettle/A/ref.mp4",
+      "sha256": "b00cb243141c4841452efa1ff5a9482c91ccb2318874b50d94e908a5307152be"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-ACHILLES-001/tabletop-metal/Achilles/DeathSettle/B/ref.mp4",
+      "sha256": "33b6d0e39939cb675e91bb2cebcc579e0c603076deb018904ef7cefb8197f78a"
+    }
+  },
+  "packet": {
+    "packetId": "c15c10366e363b8e99c4dc4fa646ca48b5fd399acb9ce918ecaacddc7905f8df",
+    "clipId": "Achilles-DeathSettle",
+    "variantMapSha256": "e992d9fcb6063a62d7faf73746c8b923f8b938bd4dc72b48b060ece5619accb8",
+    "payloadSha256": {
+      "X.mp4": "9f36600c2b2b3c4829760cdf4f8c96c076d177d5184b25d6a99172e6bc7f3a83",
+      "Y.mp4": "3031ded8ae388074a75aeee4c9932aaf07b19638ec0a4503aa9f1c8d0f3650ae",
+      "figure.png": "200188d394138fb7c016dcd76ac905db8106af4b0cda47c07c0eae6ad5cd6805",
+      "profile.png": "d8f3b5ec0cde604648269dee589c21ec274619121e942387c1f7e09682660d5c",
+      "X-frames.jpg": "6951de48acc137f301d9941cd8ef4698bec3b0be18b28fec2de67eeefc6c4176",
+      "Y-frames.jpg": "631365d0a92d3694b74368f41d2ad3ef1521b913e260f587f482acdd3a9caa0a",
+      "brief.md": "5e7a8d0a94d85e8f6e8e29ad00d7fc9133b0acdd7567ca335ad0f34a1175d6be",
+      "end.png": "d15d952abd351654971c93eed9a34df35013109bf5b1eca61dd8ee925444a28c"
+    }
+  }
+}
