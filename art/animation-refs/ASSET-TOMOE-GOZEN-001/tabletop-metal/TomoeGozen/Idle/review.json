@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TomoeGozen-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "f6553702e1055317db75e8c5ce1424aa2eebc4840f9a15e51f1430ccc442ffb5",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: both violate audio silence (-24.0 / -50.0 dBFS), miss f34 peak and f54 return, and exhibit late/non-returning tail motion plus pedestal/bg drift (ped_S 1.99/2.26, bg_S 2.92/3.07). X holds Start cleanly f00-f24 (2.34) and delivers a subtle upper-body cue at f28-f36 (up_S 2.81-3.99, lo_S 1.73-1.86, ped_S 1.34-1.35) before f40 jump and late f56 peak (6.76). Y breaks immediately from f04 (f16=6.52) with heavy lower-body shift (5.98) and hair-flare tail rebound."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Retake required: audible peaks (-24.0 / -50.0 dBFS), non-returning tails past f54 (tailF72_end_maxUpE 4.76 / 7.57), and pedestal/lower-body/bg drift. X is preferred conceptually for honoring Start through f24 and producing a clean subtle upper-body cue at f28-f36 (lo_S 1.73-1.86, ped_S 1.34-1.35, bg_S 1.51-1.53) before drifting at f40."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start cleanly f00-f24 (startHoldF0_16_maxUpS=2.34) and produces a subtle locked-base upper-body accent across f28-f36 (up_S 2.81-3.99, lo_S 1.73-1.86, ped_S 1.34-1.35), then jumps at f40 (step_up=1.23) to a late f56 peak (mad=6.76, maxLoS=2.82), retains tail drift (tailF72_end_maxUpE=4.76, ped_S=1.99, bg_S=2.92), audio max -24.0 dBFS.",
+    "Y": "Breaks Start immediately at f04 (f16 up_S=6.52), shifts lower body heavily peaking at f48 (up_S=8.73, maxLoS=5.98, maxPedS=2.26), rebounds at tail with hair flare (tailF72_end_maxUpE=7.57, f93=4.86, bg_S=3.07), audio max -50.0 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": "f28-f36",
+        "note": "Both reviewers unanimously selected X f28-f36: subtle upper-body idle accent around target 1.40s with locked lower body (lo_S<=1.86), pedestal (ped_S<=1.35), and background (bg_S<=1.53) prior to f40 drift jump.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Native installed AM_TomoeGozen_Idle remains authority; X f28-f36 serves as subtle upper-body idle accent cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/ref.mp4",
+      "sha256": "b2022d9fcd9ef77bb2ee7a1fcc1e8f7546b16b3f2ab147bc853209d437b710ed"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/B/ref.mp4",
+      "sha256": "a7234922d313fb63d3d519a3c5f578e0191eb2e64a5e3fa5b44d6fb58cdbc860"
+    }
+  ],
+  "packet": {
+    "packetId": "f6553702e1055317db75e8c5ce1424aa2eebc4840f9a15e51f1430ccc442ffb5",
+    "clipId": "TomoeGozen-Idle",
+    "variantMapSha256": "36e548f1d335ced8480daf5b53bb1f868d281430c622de38d174eb90922a1346",
+    "payloadSha256": {
+      "brief.md": "bca6de490db47f437a850d431643743acee5ef482da7c60863ea1e2e85346299",
+      "end.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "figure.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "metrics.json": "f979eec52b4da7d5d62fdb99157c97c5b230f31034d6a7af3abc0e14efa700ef",
+      "native-f15.png": "8cf647f7ce6092f44c8c8fa058c409d2a55b42e8dcba256d60f41bb82e78d698",
+      "profile.png": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+      "X-dense.jpg": "c5905ee461281136e53d1130c9e73dcd978971749706d9834b72c91dabb82fef",
+      "X-frames.jpg": "268e5985630c55d70e2d3238cf42a7aa5439bb0518b0ce41e0deb4405fbdc61f",
+      "X.mp4": "69ccddb07b06736d789909fa5060e661550dbe223704385a00df6d981bbaea34",
+      "Y-dense.jpg": "49232efbb46cf5f847f182bc122e83bd8b6ef41ef6c9ee903e86c12299562cae",
+      "Y-frames.jpg": "95eee23fea5364e51cc38bc2a64a7b7281ee5fad264c1ada38d7ccb634cf6bbf",
+      "Y.mp4": "71694a1c1b8c56ac544a4c0f6d96f7a4e05d76ae21405ae4509b3c4f297d18eb"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TomoeGozen-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "99898152d39e909bad89adc04fdc72ad5e9cd737fa40e63550807daa83f004e3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake: both fail audio silence (-33.5 / -45.8 dBFS) and fail to arrive at and hold end.png across f53-f95, rebounding upright and yawing sideways by f93-f95 (tailF72_end_maxUpE 10.61 / 12.68). X holds Start cleanly through f30 (2.43) and provides a clean forward bow cue in f36-f44 (up_E 8.10->6.10, lo_S 1.74->2.13) with feet planted and naginata upright before deep-hunch overshoot and leftward yaw rebound. Y breaks early at f12-f16 into a wide-stance squat."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Strict retake: audible peaks (-33.5 / -45.8 dBFS), failure to hold end.png through f53-f95 (tailF72_end_maxUpE 10.61 / 12.68), and upright rebound with leftward turntable yaw and foot/pedestal/bg drift (lo_S=5.31 at f93). X is preferred for holding Start through f17+ and providing a usable forward bow cue in f36-f44 (up_E->6.10, naginata vertical) before f48+ overshoot."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start cleanly through f30 (startHoldF0_16_maxUpS=2.43) and bows forward toward end.png across f36-f44 (up_E=6.10, lo_S<=2.13) with planted feet and upright naginata, then overshoots into deep hunch f52-f72 (up_S=11.13, up_E=10.63) and rebounds upright with leftward yaw f76-f95 (tailF72_end_maxUpE=10.61, maxPedS=2.42, bg_S=3.15), audio max -33.5 dBFS.",
+    "Y": "Breaks Start early at f12-f16 (startHoldF0_16_maxUpS=6.16, lo_S=4.20) into an off-brief wide-stance flared squat f16-f74 (up_S=14.04, maxLoS=7.29, up_E=12.80), snaps upright and yaws left f76-f95 (tailF72_end_maxUpE=12.68), audio max -45.8 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": "f36-f44",
+        "note": "Both reviewers unanimously selected X f36-f44: clean forward head-and-shoulder bow toward end.png (up_E 8.10->6.10, lo_S 1.74->2.13) with feet planted and vertical naginata intact before f48+ crouch overshoot and upright yaw rebound.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native installed AM_TomoeGozen_DeathSettle remains authority; X f36-f44 serves as initial forward bow onset cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/A/ref.mp4",
+      "sha256": "d1f408ddfd03dc9f2c8f2769fc4199c3250c03ad98e85dd45d7e922256126d96"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/B/ref.mp4",
+      "sha256": "78f972237c5458842fe1bc8356206fe019a0c06a4ddfb07592341d88de8ec88d"
+    }
+  ],
+  "packet": {
+    "packetId": "99898152d39e909bad89adc04fdc72ad5e9cd737fa40e63550807daa83f004e3",
+    "clipId": "TomoeGozen-DeathSettle",
+    "variantMapSha256": "58c1d02bb7b83cef2f04edfc6690549caa48d1c81dd165053dce6791cf102442",
+    "payloadSha256": {
+      "brief.md": "6368378cc18ffee8e789b5d7dc15dbc1bac5d6b2808a8855eea20e84c916bbf0",
+      "end.png": "3ce03d45bd7e8943dc074b7f69aab7bd7ad7ee922bfb299f4a95f874d021f984",
+      "figure.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "metrics.json": "e8d6ec95e052f0dac4649f0cef9d32335ad0195f6f724907c8900b8f164d78aa",
+      "profile.png": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+      "X-dense.jpg": "899333c10e8a041114b80dc7ed0c23a12b47c88c024243185a3a669932053ea0",
+      "X-frames.jpg": "66e31876ba605c290cb93d7893c382eb93e08a15a78da2a90cd9284eb8b7aab7",
+      "X.mp4": "b63643df71413efdcfec4627ffb77b2f51d0848e623c72d7ff0229ed34b28e90",
+      "Y-dense.jpg": "241a99c02fb70144155e1d727a4bfef524c968566fe9a093352b2cca2400c832",
+      "Y-frames.jpg": "61bf1b80afc04e27c0ac0f1041ce388c8c421900331c821ed713835eccf7232f",
+      "Y.mp4": "b3b07bae4bcfdd4d1e47add8678ddc150e8dc4e7e6167bc48fc719ad31ee7337"
+    }
+  }
+}

@@ -2,20 +2,150 @@
   "id": "TomoeGozen-Idle-A",
   "clip": "TomoeGozen-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
     "sha256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
-    "profileCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png"
+    "endPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "endSHA256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png",
+    "profileCheckSHA256": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.json",
+      "sha256": "4dea083f8b5aa6891da4a8e50058d20d7553d3aa454b7bbe5ed53b900fdebb37"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Нагината справа, торец может служить опорой. Слегка переносит вес на нагинату и возвращает. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/652c36ee-9d3b-4491-bbf3-5ee1cd11ce41",
+  "runtimeBaseline": {
+    "fighterKey": "TomoeGozen",
+    "assetId": "ASSET-TOMOE-GOZEN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle.AM_TomoeGozen_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle.uasset",
+      "sha256": "c2e98021398c43d95bb4fb6efa942c7411583b7eacbc23e06fc089907b9a3e33"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261129-combat-motion-source/AM_TomoeGozen_Idle.fbx",
+      "sha256": "67152add6b8de7599a25c9dd61194df910633c6668754f43a64a65a43f523238"
+    }
+  },
+  "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+  "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/ref.mp4",
+    "sha256": "b2022d9fcd9ef77bb2ee7a1fcc1e8f7546b16b3f2ab147bc853209d437b710ed"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/run.json",
+    "sha256": "c02bb691f626c6b160ff95bcfa24443d786bf4b452ca10c250c515d6dbf78a4c"
+  },
+  "submittedAt": "2026-11-29T13:49:08Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "f48ff122",
+  "mediaUrl": "https://flow.google.com/project/652c36ee-9d3b-4491-bbf3-5ee1cd11ce41/edit/4544465e-f7ba-43af-b481-0cb911b6abc9",
+  "downloadRequestedAt": "2026-11-29T13:50:42Z",
+  "downloadedAt": "2026-11-29T13:50:42.506148+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/ref.mp4",
+    "sha256": "b2022d9fcd9ef77bb2ee7a1fcc1e8f7546b16b3f2ab147bc853209d437b710ed",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "353337"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 54,
+        "seconds": 2.25
+      },
+      {
+        "frame": 74,
+        "seconds": 3.083
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Samurai_miniature_head_scan_anim…_f48ff122.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -62.5,
+      "max_volume": -50.0
+    }
+  },
+  "verifiedAt": "2026-11-29T13:51:47.502Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "B",
+    "packetId": "f6553702e1055317db75e8c5ce1424aa2eebc4840f9a15e51f1430ccc442ffb5",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Нагината справа, торец может служить опорой. Слегка переносит вес на нагинату и возвращает. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/652c36ee-9d3b-4491-bbf3-5ee1cd11ce41"
 }

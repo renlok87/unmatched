@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TomoeGozen-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "96ef689dd57e785c164f82c651414e14c7e764cb67a2b6c3def5a981a1751f78",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: both fail f26 Start hold (X f16=11.53/f19=13.10; Y f16=11.61/f18=11.76), fail motionless tail return (tailF72_end_maxUpE 6.16/6.73), drift on pedestal/bg (ped_S 2.17/2.21, bg_S 2.99/3.02), and violate silence (-23.3 / -30.6 dBFS). X executes a forward-right lunge thrust at f30 after lifting the naginata off pedestal, then ghosts/smears weapon and head at f35-f36; Y only waves its left arm across chest with no lunge."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail hold-before-f26, tail stillness/return, pedestal/bg stability, and audio silence. X lifts naginata off pedestal at f16, yaws into an oversized lateral lunge at f30, and ghosts/splits weapon and head at f35-f36 (maxLoS=5.87). Y raises left arm across chest at f16-f24 with naginata passive upright and zero strike at f35. No usable forward strike cue."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start immediately (f16 up_S=11.53, peak f19 mad=13.10), lifts naginata off pedestal and yaws into a lateral lunge at f30 before weapon/head ghosting at f35-f36 (maxLoS=5.87, maxPedS=2.17, tailF72_end_maxUpE=6.16), audio mean -59.9 / max -23.3 dBFS.",
+    "Y": "Breaks Start immediately (f16 up_S=11.61, peak f18 mad=11.76) with an early left-arm cross-chest wave while naginata remains passive upright with zero lunge at f35 (maxLoS=5.83, maxPedS=2.21, tailF72_end_maxUpE=6.73), audio max -30.6 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_TomoeGozen_LungeAttack remains authority. X lifts naginata off pedestal with yaw and f35-f36 weapon ghosting (primary noted rough f28-f32 lunge pose, adversarial rejected due to yaw/weapon lift); Y performs no lunge."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/LungeAttack/A/ref.mp4",
+      "sha256": "a5a08abd84cd812f1a295ac24af68367ce5b8bbb4f5c4e3ef824c453721e56a9"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/LungeAttack/B/ref.mp4",
+      "sha256": "3989e78ad09329fc35dc3994528397536a581596bff813998ade2a894069e87c"
+    }
+  ],
+  "packet": {
+    "packetId": "96ef689dd57e785c164f82c651414e14c7e764cb67a2b6c3def5a981a1751f78",
+    "clipId": "TomoeGozen-LungeAttack",
+    "variantMapSha256": "5b8f911bf357e944227b545e25277d0bcea60a8a27b8846899a8e60b2471ed3f",
+    "payloadSha256": {
+      "brief.md": "f250829a5a309f586442d825222d62a31008ca487b14f64b587c3cf61f1fddaa",
+      "end.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "figure.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "metrics.json": "e42c4c334aab94e6d731ae81730507b8cb3b589b00d3ccdeca24ffff51b6d75f",
+      "native-f7.png": "f8f7d5754851252a3e8dc47a1e9a695fdcbe126b0fd051c41e100f94d41fdae8",
+      "profile.png": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+      "X-dense.jpg": "8ae379e5bd3c957beda2b0f8ac4b670b336710e5007d16387b9743fe65e337b2",
+      "X-frames.jpg": "9c7e0bca3eddca5b9c8eb21a5e788985176f914013ba510322b428d116488f59",
+      "X.mp4": "4cd97e73a5857a1e7628aafd45327af356483b6d1354a97564e97554ed044219",
+      "Y-dense.jpg": "07b6da2be957e24d60561f21d20e740ba9cc87973c235f262a9e7ba65fdebb12",
+      "Y-frames.jpg": "c619af9a66a16f431ca2a12bc078e85e1498893468d13c66caf9e1094bb6d903",
+      "Y.mp4": "7f09afec20fe713d078fe58742c55261951e9317ee89527149ffeedd36ab1622"
+    }
+  }
+}

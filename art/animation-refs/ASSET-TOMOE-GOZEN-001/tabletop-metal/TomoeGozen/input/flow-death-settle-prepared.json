@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "TomoeGozen-DeathSettle",
+  "projectTitle": "Unmatched — TomoeGozen DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "sha256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "endPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/tomoe-gozen-death-f21.png",
+    "endSHA256": "3ce03d45bd7e8943dc074b7f69aab7bd7ad7ee922bfb299f4a95f874d021f984",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "tomoe-gozen-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png",
+    "profileCheckSHA256": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.json",
+      "sha256": "4dea083f8b5aa6891da4a8e50058d20d7553d3aa454b7bbe5ed53b900fdebb37"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "TomoeGozen",
+    "assetId": "ASSET-TOMOE-GOZEN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_DeathSettle.AM_TomoeGozen_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_DeathSettle.uasset",
+      "sha256": "f8fe083e907bd0fe7291682b1bb933c82b714a090fab568399abb948a00ee054"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261129-combat-motion-source/AM_TomoeGozen_DeathSettle.fbx",
+      "sha256": "10140286adc8233acf40e2fc3acdb59e9af60d23608dd9b594b287b17878b5f3"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "TomoeGozen-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/A/run.json",
+        "sha256": "83465069b63b59e7e35f4d3889fe67d69744fc8a6076adc58cf8065d79d4b745"
+      }
+    },
+    {
+      "id": "TomoeGozen-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/DeathSettle/B/run.json",
+        "sha256": "b5e543bb8d744d945f987832dd7dfef0304e85dcadfb9aa873bd0f7d1397bbd4"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/tomoe-gozen-death-f21.png",
+    "sha256": "3ce03d45bd7e8943dc074b7f69aab7bd7ad7ee922bfb299f4a95f874d021f984",
+    "proof": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/flow-native-death-settle.json",
+    "proofSHA256": "b593bfdb814035dc047c0848880867c3359c37b27a990f6ad8b161809c6ee557",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "TomoeGozen-Idle",
+  "projectTitle": "Unmatched — TomoeGozen Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "sha256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "endPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "endSHA256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png",
+    "profileCheckSHA256": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.json",
+      "sha256": "4dea083f8b5aa6891da4a8e50058d20d7553d3aa454b7bbe5ed53b900fdebb37"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "TomoeGozen",
+    "assetId": "ASSET-TOMOE-GOZEN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle.AM_TomoeGozen_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_Idle.uasset",
+      "sha256": "c2e98021398c43d95bb4fb6efa942c7411583b7eacbc23e06fc089907b9a3e33"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261129-combat-motion-source/AM_TomoeGozen_Idle.fbx",
+      "sha256": "67152add6b8de7599a25c9dd61194df910633c6668754f43a64a65a43f523238"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/review.json",
+  "variants": [
+    {
+      "id": "TomoeGozen-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/A/run.json",
+        "sha256": "c02bb691f626c6b160ff95bcfa24443d786bf4b452ca10c250c515d6dbf78a4c"
+      }
+    },
+    {
+      "id": "TomoeGozen-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/Idle/B/run.json",
+        "sha256": "70e6830863dea9d205fe87ddbac0c900141ff6a05568bf14ac2f4c120e17ef8c"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/tomoe-gozen-idle-f15.png",
+    "sha256": "8cf647f7ce6092f44c8c8fa058c409d2a55b42e8dcba256d60f41bb82e78d698",
+    "proof": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/flow-native-idle.json",
+    "proofSHA256": "96b89312a93861da6b39722bfe93d13332f886fd9e7ba65e768add4ceee7ba30",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

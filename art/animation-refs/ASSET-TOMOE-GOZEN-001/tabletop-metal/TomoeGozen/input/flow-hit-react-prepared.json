@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "TomoeGozen-HitReact",
+  "projectTitle": "Unmatched — TomoeGozen HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "sha256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "endPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.png",
+    "endSHA256": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/side.png",
+    "profileCheckSHA256": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/gemini-landscape.json",
+      "sha256": "4dea083f8b5aa6891da4a8e50058d20d7553d3aa454b7bbe5ed53b900fdebb37"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "TomoeGozen",
+    "assetId": "ASSET-TOMOE-GOZEN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_HitReact.AM_TomoeGozen_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/TomoeGozen/H2Anim/AM_TomoeGozen_HitReact.uasset",
+      "sha256": "1b28c19393546fa8c8f40ef744dde21b9791f1f874dfc75e785ed36ee5a87384"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-TOMOE-GOZEN-001/20261129-combat-motion-source/AM_TomoeGozen_HitReact.fbx",
+      "sha256": "9e4377d9a684664fc140dfe77d2abbf0f0b0673a0e7d9d9970a03af173317be7"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/review.json",
+  "variants": [
+    {
+      "id": "TomoeGozen-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/A/run.json",
+        "sha256": "6d2ba53b92cc33167b0d9c79b1eabbe9d48110ecf5b333f208d8431a4a16e232"
+      }
+    },
+    {
+      "id": "TomoeGozen-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver female samurai warrior tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, topknot hair with headband and flowing locks, layered samurai chest and shoulder armor plates, pleated skirt and armored shin guards, both sandaled feet planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall curved naginata polearm upright in her right hand resting on the pedestal and her empty left hand intact. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/B/run.json",
+        "sha256": "c0c2b414178f97933cf89425e73891960e7feadab6e6e9239685f5e5c7511107"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/tomoe-gozen-hit-f2.png",
+    "sha256": "b03ab907e46547be36a4360d6b6b3309ca27235fcd32194d9cd8bf6dbe0e02e8",
+    "proof": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/input/flow-native-hit-react.json",
+    "proofSHA256": "f0eff8ebb79d6f592573660db217fff2d03cb29ae22b192221be0115754c7f74",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

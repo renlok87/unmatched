@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "TomoeGozen-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "f0f62b1357b5e3e7622b5edd3c0d6acd55025265a771d5d3a93b4ae1a33d3595",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both require retake. X performs an unprompted early ~90 deg turn and weapon-mutating swing across f08-f30 (f27 mad=14.3, lo_S=6.79, ped_S=3.08) with loud audio (mean -24.2, max -2.1 dBFS). Y preserves planted stance conceptually but suffers severe pedestal/camera drift during Start hold (f20-f24, ped_S=4.58, up_S=6.86), lacks a crisp torso recoil near f32-f34 (mostly hair flutter), drifts late at f92-f93 (up_S=4.06), and has -22.5 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strict criteria. X breaks hold at f08 (10.2) with sideways pivot, lifted/morphing naginata (f27 mad=14.3), foot slide, tail drift, and loud audio (-2.1 dBFS max). Y avoids yaw/weapon lift (preferred concept) but exhibits early f20-f24 pedestal shift (maxPedS=4.58), negligible torso recoil at f32-f36 vs native-f2.png, late f92-f93 spike (tailF72_end_maxUpE=4.06), and -22.5 dBFS audio."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start by f08 (up_S=10.2), lifts naginata off pedestal and yaws ~90 deg into a sideways slash peaking at f27 (mad=14.3, maxLoS=6.79, maxPedS=3.08), recovers by f36-f44 with tail drift (tailF72_end_maxUpE=3.23, bg_S=3.07), loud audio mean -24.2 / max -2.1 dBFS.",
+    "Y": "Preserves upright stance and grounded naginata, but shifts camera/pedestal early at f20-f24 (up_S=6.86, maxPedS=4.58), shows mostly hair/ribbon flutter rather than torso recoil at f32-f36, spikes late at f92-f93 (tailF72_end_maxUpE=4.06, bg_S=3.02), audio max -22.5 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_TomoeGozen_HitReact remains authority. X performs an off-brief sideways slash with loud audio; Y has early pedestal shift and lacks crisp torso recoil."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/A/ref.mp4",
+      "sha256": "9bbb2b27ed858010b1eea26b0fe111acefa2cad1fc85a8793878fbf80a328175"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-TOMOE-GOZEN-001/tabletop-metal/TomoeGozen/HitReact/B/ref.mp4",
+      "sha256": "1d3ab6d4496e6bb5254597218812d9470084d9397e64905043bf73a4050a7a13"
+    }
+  ],
+  "packet": {
+    "packetId": "f0f62b1357b5e3e7622b5edd3c0d6acd55025265a771d5d3a93b4ae1a33d3595",
+    "clipId": "TomoeGozen-HitReact",
+    "variantMapSha256": "4d5f969e2bdcc35334823e065178c79bdb0405899a21ce42e5558b721c418169",
+    "payloadSha256": {
+      "brief.md": "0be01fc3fcb7877c3a4e994ddc3a34078face59db65f8eb7d0201256d0f75656",
+      "end.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "figure.png": "0b61d30e8385b5a3114d988d0e7770c8901a8ed535637718ff8183cb7709aa59",
+      "metrics.json": "363d68b9fce693fe76d44ed0960f4cb980b9c738d781b30ae39ee11aba24b64b",
+      "native-f2.png": "b03ab907e46547be36a4360d6b6b3309ca27235fcd32194d9cd8bf6dbe0e02e8",
+      "profile.png": "6045d7638a7f189d600c0e9d51221636101e3326286409bf01f23157f48d56d0",
+      "X-dense.jpg": "115247c71f41d5a23e9b18b6af9f6d838d8d326abb2ed6f3cac7dc9e09a5b4a7",
+      "X-frames.jpg": "85f1d107a502afd7674bff6293aaa302bb0ff7c8c88e4d5f1e2500603606fac8",
+      "X.mp4": "064a91e9f093cdc9cbafa971285f91432b03989a2603077511e56eb847d2b483",
+      "Y-dense.jpg": "5aa826e831da350bed1ddafd9cd7bef822acfa0cc28ff2385c9d2b92be543105",
+      "Y-frames.jpg": "f358bcdfba179b0a1e4f5e7b692206277269711602f4a09cfbbe383d0de5633a",
+      "Y.mp4": "169c62e0a41e41803d9f28b4e8ce2df0e45a381dfb1dd01550ddf6d2b6117c88"
+    }
+  }
+}
