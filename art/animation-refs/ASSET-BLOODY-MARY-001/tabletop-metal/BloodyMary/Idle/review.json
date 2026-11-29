@@ -1,0 +1,68 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BloodyMary-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral, side profile and exact installed studio f15, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "35d458304709b4acc1d56e25ada2cfc70a29ba77b3075732b4982f3de479dace",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Codex",
+      "decision": "retake",
+      "evidence": "X train shifts 6–7 px at f30 while Y shifts ~10 px, rim stationary. Both continue whole-body yaw and rotate the mirror and hands through the reset deadline. Native f15 shifts virtually no train pixels. Both nearest stock about f88 then move again."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Codex GPT-6",
+      "decision": "retake",
+      "evidence": "At f42, X visible toe and left train shift 13 and 8 px horizontally; Y 17 and 15 px. Both show a single mirror and visually continuous two-hand arrangement. Some fingers and the far sole are occluded. No separate gesture or useful hold. Quiet AAC in both."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Coupled mirror, torso and train turn before the planned accent and miss the hold.",
+    "Y": "More pronounced coupled full-sculpt turn and late renewed drift with the prop still held."
+  },
+  "transfer": {
+    "status": "native_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Use exact studio f15 amplitude with pinned foot and dress-train supports. No isolated generated cue to carry."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/ref.mp4",
+      "sha256": "f1b509243d249f8025a74dfecdaeb8642780f519e0141f00ce628b41438c1db3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/ref.mp4",
+      "sha256": "4a60e6093b1b76fb6ed86545b89fb8362cd7b9993bf3bd917489b8ce48cd29ec"
+    }
+  ],
+  "packet": {
+    "packetId": "35d458304709b4acc1d56e25ada2cfc70a29ba77b3075732b4982f3de479dace",
+    "clipId": "BloodyMary-Idle",
+    "variantMapSha256": "a82f2af963742bdc2593ea234c049838b9d9c377898563af5e1f5ac7dc3e635d",
+    "payloadSha256": {
+      "brief.md": "f93386765e95f7ad256f9d8bce7daf2831f81af927a71a5cc063ca58171f02af",
+      "end.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "figure.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "native-f15.png": "be569437fbf1de07f638efc4395410cd1710c48810cd7473eefa78382c157196",
+      "profile.png": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+      "X-frames.jpg": "f358ba13a3d3652742033d487086e48a548ac8cfc59583fd43c390af3374bd86",
+      "X.mp4": "9f2596c723a155da96f113ff239de5c2c148520430dd468d18be4a28c428286f",
+      "Y-frames.jpg": "9e30aad5c4a6c7eeb61e5d5c59641a2bc70433d411d22946379072c874f213c5",
+      "Y.mp4": "5a68786b1066bf677d668e0d8453c32a1d39f9c96d43684a2c10dc8025fd5be1"
+    }
+  }
+}

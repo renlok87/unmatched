@@ -1,0 +1,539 @@
+{
+  "schema": "unmatched.tabletop.bloody-mary-installed-lunge-still/1",
+  "status": "pass",
+  "sourceGate": "source_identified",
+  "sourceRoster": {
+    "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+    "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+  },
+  "registry": {
+    "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+    "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+  },
+  "sourceStudioRecipe": {
+    "path": "tools/art/render_tabletop_gemini_input.py",
+    "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+  },
+  "studioStartEnd": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
+    "sha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea"
+  },
+  "studioReceipt": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.json",
+    "sha256": "12a8c9183a3ef3a01cb738116cd3fd4938864170b9f5909a60576967446ec66a"
+  },
+  "sourceGeometry": {
+    "root": "main",
+    "kind": "metal_export",
+    "sourceKey": "BloodyMary",
+    "body": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/BloodyMary/SK_BloodyMary_TabletopMetal.fbx",
+      "sha256": "16366087a46f76aba9705d668f5cfb559367d8f496cae92689de8022c0633e9d"
+    },
+    "base": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/BloodyMary/SM_BloodyMary_TabletopMetal_Base.fbx",
+      "sha256": "539c4e1a7ee063192c62fe252fa821ee90fae8a5677c179cdea71048035921cb"
+    }
+  },
+  "activeMeshSource": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/BloodyMary/SK_BloodyMary_TabletopMetal.fbx",
+    "filename": "SK_BloodyMary_TabletopMetal.fbx",
+    "sha256": "fe02d6bdd6dcc69b2b4b91435c39d831b0c1870e176ae3df9a9c2a06596d7b50"
+  },
+  "motionSourceFBX": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/BloodyMary/AM_BloodyMary_LungeAttack.fbx",
+    "filename": "AM_BloodyMary_LungeAttack.fbx",
+    "sha256": "d69a1a7840522b9815e09c3d20a99d5fb051de191fd08532676a630047e07ca3"
+  },
+  "motionAuthoringReport": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/BloodyMary/motion-report.json",
+    "filename": "motion-report.json",
+    "sha256": "7d0912a5ccfd584875786f6ca7a3fd5d3acf135912cc26e5017b6ed3057884cd"
+  },
+  "authorRecipe": {
+    "path": "tools/art/tabletop_metal/author_roster_casts.py",
+    "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+  },
+  "authorRotationImplementation": {
+    "path": "tools/art/tabletop_metal/author_cobble_and_fog_casts.py",
+    "sha256": "49e1e32f8f3c360338b24449aaacbdb4331793b82abdf11398d57138611ca2b9"
+  },
+  "installedAnimationPackage": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack.uasset",
+    "sha256": "e96b3ad5652a1e4c94a09911aeb365090cea860c050eb67d1606c8bf04914e52"
+  },
+  "installedMesh": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal.uasset",
+    "sha256": "50dd4a42ef9ad76f1c71297c4ce4c7b2a3083560a15d6b57fca50db4357f447d"
+  },
+  "installedPedestal": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base.uasset",
+    "sha256": "f2977e9d1933292e2de14fe8af9d1cbe53fd13a2fa28c299e1587072e38e746f"
+  },
+  "installedSkeleton": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/Rig/SK_BloodyMary_Skeleton.uasset",
+    "sha256": "c9b5cc61d86fbc89e94a6668877f3bbf01da4f694e19845d3b711d4a661c740e"
+  },
+  "importReadback": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+    "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+  },
+  "cookedReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+    "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+  },
+  "bothBoardsReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+    "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+  },
+  "motion": {
+    "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack.AM_BloodyMary_LungeAttack",
+    "fps": 24,
+    "intervals": 14,
+    "keys": 15,
+    "seconds": 0.5833333333333334,
+    "contactFrame": 7,
+    "quarterSamples": 57,
+    "fbxFrames": [
+      1,
+      15
+    ],
+    "boneHierarchy": {
+      "root": null,
+      "chest": "root",
+      "head": "chest",
+      "forearm_r": "chest",
+      "forearm_l": "chest"
+    },
+    "vertices": 23005,
+    "triangles": 45000,
+    "supportVertexCount": 1271,
+    "bindVsStockMaxUU": 1.5969361693885443e-05,
+    "f0VsStockMaxUU": 1.5969361693885443e-05,
+    "maxAnimationBindMatrixDelta": 0.0,
+    "lastVsFirstUU": 0.0,
+    "maxMovementFrame": 7.0,
+    "maxMovementUU": 3.206465827402454,
+    "maxSupportDriftUU": 0.0,
+    "maxPedestalDriftUU": 0.0,
+    "maxRootMatrixDrift": 0.0,
+    "individualContacts": {
+      "counts": {
+        "left_foot": 11,
+        "right_foot": 20,
+        "gown_train": 4
+      },
+      "maxDriftUU": {
+        "left_foot": 0.0,
+        "right_foot": 0.0,
+        "gown_train": 0.0
+      }
+    },
+    "mirrorFrontProxy": {
+      "vertexCount": 348,
+      "regionAuthorAxesUU": {
+        "x": [
+          -2.1,
+          2.1
+        ],
+        "y": [
+          -6.55,
+          -4.2
+        ],
+        "z": [
+          39.7,
+          44.5
+        ]
+      },
+      "maxRegionDriftUU": 2.3107692984319224,
+      "maxRigidFitResidualUU": 0.03724935220352676,
+      "scope": "Unsegmented frontal oval-area proxy, intended for comparison only. No independent grip or whole mirror rigidity validation."
+    },
+    "minDeckHeightUU": 5.982915763574321,
+    "pedestalDeckHeightUU": 5.999999865889549,
+    "maxEdgeStretchP99": 1.081370148788382,
+    "boardScale": 1.5999818181818182,
+    "maxMeshBoardRadiusUU": 22.441833177317925,
+    "pedestalBoardRadiusUU": 33.2796230819267,
+    "maxBoardRadiusUU": 33.2796230819267,
+    "boardRadiusLimitUU": 33.6,
+    "selectedFrames": {
+      "0": {
+        "frame": 0.0,
+        "meshBoardRadiusUU": 22.441833177317925,
+        "minDeckZUU": 5.982915763574321,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "gown_train": 0.0
+        },
+        "frontMirrorSizedRegion": {
+          "regionDriftUU": 0.0,
+          "fittedRigidResidualMaxUU": 2.38374992562561e-15,
+          "fittedRigidResidualRmsUU": 1.3985482726397358e-15
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 0.0,
+          "l": 0.0
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      },
+      "3": {
+        "frame": 3.0,
+        "meshBoardRadiusUU": 22.441833177317925,
+        "minDeckZUU": 5.982915763574321,
+        "pointDisplacementUU": 1.3828190542908865,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "gown_train": 0.0
+        },
+        "frontMirrorSizedRegion": {
+          "regionDriftUU": 0.9635133423407837,
+          "fittedRigidResidualMaxUU": 0.015858304710979113,
+          "fittedRigidResidualRmsUU": 0.0059747643367608644
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 0.859566927328234,
+          "l": 4.299897353770514
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.037168025906999
+      },
+      "7": {
+        "frame": 7.0,
+        "meshBoardRadiusUU": 22.441833177317925,
+        "minDeckZUU": 5.982915763574321,
+        "pointDisplacementUU": 3.206465827402454,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "gown_train": 0.0
+        },
+        "frontMirrorSizedRegion": {
+          "regionDriftUU": 2.3107692984319224,
+          "fittedRigidResidualMaxUU": 0.03724935220352676,
+          "fittedRigidResidualRmsUU": 0.01408838010424341
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 1.999901587094536,
+          "l": 9.999970680788948
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.081370148788382
+      },
+      "10": {
+        "frame": 10.0,
+        "meshBoardRadiusUU": 22.441833177317925,
+        "minDeckZUU": 5.982915763574321,
+        "pointDisplacementUU": 1.9250513550546404,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "gown_train": 0.0
+        },
+        "frontMirrorSizedRegion": {
+          "regionDriftUU": 1.375212365887875,
+          "fittedRigidResidualMaxUU": 0.02229382977196888,
+          "fittedRigidResidualRmsUU": 0.008423088272083816
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 1.2000616758503015,
+          "l": 5.999922900450225
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0487100105091574
+      },
+      "14": {
+        "frame": 14.0,
+        "meshBoardRadiusUU": 22.441833177317925,
+        "minDeckZUU": 5.982915763574321,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0,
+          "gown_train": 0.0
+        },
+        "frontMirrorSizedRegion": {
+          "regionDriftUU": 0.0,
+          "fittedRigidResidualMaxUU": 2.38374992562561e-15,
+          "fittedRigidResidualRmsUU": 1.3985482726397358e-15
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 0.0,
+          "l": 0.0
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      }
+    }
+  },
+  "resolution": [
+    1536,
+    864
+  ],
+  "viewDirection": [
+    0.8577452898025513,
+    -0.4631824791431427,
+    0.223013773560524
+  ],
+  "renderedFrames": {
+    "7": {
+      "file": "bloody-mary-lunge-f7.png",
+      "sha256": "2bf4fa25b4f481260dbc6c64dd6ec14d178a5ebfc547366adceac6bc2b691dae",
+      "pedestalRegistration": {
+        "left": {
+          "box": [
+            520,
+            656,
+            565,
+            740
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.204088032245636
+        },
+        "front": {
+          "box": [
+            681,
+            733,
+            854,
+            785
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.14318837225437164
+        },
+        "right": {
+          "box": [
+            984,
+            654,
+            1025,
+            741
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.1678074300289154
+        }
+      },
+      "outsideLightingMeanAbsRGB8Bit": {
+        "left": 0.07024727016687393,
+        "right": 0.04158593341708183
+      },
+      "figureRegionLumaDeltaOver10Fraction": 0.2783574879227053
+    }
+  },
+  "reusedNeutralStudio": {
+    "path": "D:/CodexScratch/unmatched/bloody-mary-idle-native/neutral-rebuilt.png",
+    "sha256": "72b6aae57e1eaf538d6e4c1a7f1e6d4a808007b4bd97c6291efc34d895ea57fd",
+    "idleProofSHA256": "7400ab7db52cf4bc96b1bef8a5e163a086d0f949a885606ec7973a70e8115c39"
+  },
+  "camera": {
+    "location": [
+      4.692306995391846,
+      -2.533845901489258,
+      1.482139229774475
+    ],
+    "euler": [
+      1.3458913564682007,
+      1.5025790389699978e-08,
+      1.0756632089614868
+    ],
+    "orthoScale": 1.380570888519287
+  },
+  "lighting": {
+    "Key": {
+      "location": [
+        0.9893869757652283,
+        0.7145572304725647,
+        1.5940123796463013
+      ],
+      "size": 1.0993188619613647,
+      "energy": 60.90850067138672
+    },
+    "Fill": {
+      "location": [
+        0.7145572304725647,
+        -1.0993188619613647,
+        0.9893869161605835
+      ],
+      "size": 0.961903989315033,
+      "energy": 37.70526123046875
+    },
+    "Rim": {
+      "location": [
+        -0.74204021692276,
+        -0.1648978292942047,
+        1.264216661453247
+      ],
+      "size": 0.8244891166687012,
+      "energy": 43.50606918334961
+    },
+    "Front reflection": {
+      "location": [
+        1.0443528890609741,
+        0.05496594309806824,
+        0.6321083307266235
+      ],
+      "size": 0.9893869757652283,
+      "energy": 15.952225685119629
+    }
+  },
+  "deckScope": {
+    "neutralMinZUU": 5.982915763574321,
+    "poseMinMinusDeckUU": -0.017084102315227945,
+    "note": "The tiny stock deck overlap remains constant throughout the clip."
+  },
+  "neutralComparison": {
+    "meanAbsRGB8Bit": 0.0,
+    "maxAbsRGB8Bit": 0.0,
+    "identicalPixels": true,
+    "identicalPNGBytes": false,
+    "fractionChannelsAbsErrorAbove1": 0.0
+  },
+  "boards": {
+    "Marmoreal": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+        "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+      },
+      "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-BloodyMary mesh=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal mi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bloody Mary hero=1 look=P2 base=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BloodyMary/Rig/SK_BloodyMary_Skeleton.SK_BloodyMary_Skeleton clips=4/4 boundsTop=87.94 figureTop=88.00 budget=88.0",
+      "clipPoseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-BloodyMary clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+      "poseFrame": 7,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+        "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+        "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+      }
+    },
+    "Sarpedon": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+        "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+      },
+      "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-BloodyMary mesh=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SK_BloodyMary_TabletopMetal mi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Bloody Mary hero=1 look=P2 base=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Meshes/SM_BloodyMary_TabletopMetal_Base baseMi=/Game/PipelineCandidates/BloodyMary/TabletopMetal/Materials/MI_BloodyMary_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/BloodyMary/Rig/SK_BloodyMary_Skeleton.SK_BloodyMary_Skeleton clips=4/4 boundsTop=87.94 figureTop=88.00 budget=88.0",
+      "clipPoseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-BloodyMary clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+      "poseFrame": 7,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+        "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+        "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+      }
+    }
+  },
+  "originalImportLocator": {
+    "log": {
+      "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+      "filename": "roster-import.log",
+      "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+    },
+    "entries": [
+      "[2026.11.29-08.59.24:314][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/BloodyMary/SK_BloodyMary_TabletopMetal.fbx",
+      "[2026.11.29-08.59.24:969][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/BloodyMary/AM_BloodyMary_LungeAttack.fbx"
+    ]
+  },
+  "checkedAtCommit": "ab8d695aed9bc0418bd42733ec33832be99515dd",
+  "activeWorktreeLungeAttack": {
+    "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack.uasset",
+    "filename": "AM_BloodyMary_LungeAttack.uasset",
+    "sha256": "e96b3ad5652a1e4c94a09911aeb365090cea860c050eb67d1606c8bf04914e52"
+  },
+  "authoredDirections": {
+    "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
+    "f7ContactAnglesDeg": [
+      6,
+      -7,
+      4,
+      -2,
+      5,
+      2,
+      10
+    ],
+    "otherKeys": {
+      "3": [
+        -2.58,
+        3.01,
+        -1.72,
+        0.86,
+        -2.15,
+        -0.86,
+        -4.3
+      ],
+      "10": [
+        3.6,
+        -4.2,
+        2.4,
+        -1.2,
+        3.0,
+        1.2,
+        6.0
+      ],
+      "14": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
+  },
+  "scope": "Offline installed-FBX mesh evaluation with independently matched neutral studio. Cooked board traces prove exact contact f7 on both maps.",
+  "sourceStatus": {
+    "registryGate": "source_identified",
+    "flowQueue": {
+      "path": "docs/art-pipeline/animation-refs/tabletop-metal/flow-continuation/queue.json",
+      "sha256": "7b95a7d4d1d094594adedbe34d66349a0840f6bd6b09ff2883fce13be176495e"
+    },
+    "figureSourceHold": false,
+    "threshold": "Verified in the project records. No service submission made."
+  },
+  "tripoSource": {
+    "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261127-h2-tripo/source/bloody-mary-h2-tripo-0f4d6979-parts16.glb",
+    "sha256": "67edc374cf7ad7be68d6cc53fbe67cdd74246916c9f3ac0ec3611193636a4336",
+    "bytes": 45448028
+  },
+  "mirrorScope": {
+    "geometry": "The stock sculpt includes one oval silver mirror held at two points.",
+    "verification": "Combined cast with a limited frontal oval-area proxy. Current five-bone rig has no separate mirror track. Rim rigidity and both grip contacts have not been certified.",
+    "flowAnchor": "Keep the same mirror plate, handle and both fingers/grips; avoid adding a reflection or morphing the rim."
+  },
+  "sourceVariantSHA256": "d69a1a7840522b9815e09c3d20a99d5fb051de191fd08532676a630047e07ca3",
+  "control": {
+    "file": "bloody-mary-lunge-f7.png",
+    "sha256": "2bf4fa25b4f481260dbc6c64dd6ec14d178a5ebfc547366adceac6bc2b691dae",
+    "frame": 7,
+    "timeSeconds": 0.2916666666666667,
+    "use": "Supplemental f7 exact contact and measured peak. Use the exact stock landscape PNG for both Flow endpoints."
+  }
+}

@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T10:50:40+00:00",
+  "updatedAt": "2026-11-29T10:52:59+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -17554,9 +17554,307 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/Idle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "BloodyMary-Idle",
+      "projectTitle": "Unmatched — BloodyMary Idle A-B",
+      "projectUrl": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
+        "sha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+        "endPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
+        "endSHA256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/side.png",
+        "profileCheckSHA256": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.json",
+          "sha256": "12a8c9183a3ef3a01cb738116cd3fd4938864170b9f5909a60576967446ec66a"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c"
+      },
+      "runtimeBaseline": {
+        "checkedAtCommit": "47a83a380",
+        "fighterKey": "BloodyMary",
+        "assetId": "ASSET-BLOODY-MARY-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle.AM_BloodyMary_Idle",
+        "runtimeBoneCount": 5,
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 16,
+        "nativeBoardFrameSeconds": 0.6666666666666666,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle.uasset",
+          "sha256": "11cd952954942ceb3e8618f4922bedc127bf8b3779a007c3b5814b265ed83686"
+        },
+        "boardProof": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+          "boards": [
+            "Marmoreal",
+            "Sarpedon"
+          ],
+          "frame": 16,
+          "rootDeltaUU": 0
+        },
+        "legacyPlanTiming": {
+          "fps": 24,
+          "intervals": 60,
+          "loop": true,
+          "lastPose": "rest",
+          "contactFrame": null
+        },
+        "legacyPlanHandoff": {
+          "currentClips": "idle_only",
+          "rigAction": "skin_for_animation"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261129-combat-motion-source/AM_BloodyMary_Idle.fbx",
+          "sha256": "a7cff9848c02c9804149cdb6e1c5be7eed97b1bed9039524e1e4dfb7fe695487"
+        },
+        "scope": "Native f15 amplitude is 1.126470 UU with feet and dress train pinned. Mirror rigidity and contacts were not independently measured."
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.25,
+        "oneAccentAround": 1.48,
+        "exactEndFrom": 1.75,
+        "holdEndUntil": 4,
+        "maxMotionWindow": 0.5,
+        "minimumStillFraction": 0.875
+      },
+      "reviewPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/review.json",
+      "variants": [
+        {
+          "id": "BloodyMary-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Крошечный наклон головы к зеркалу.",
+          "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, original gown and its train, both soles, camera and complete pedestal rim fixed. Keep the original single oval mirror in both of her hands, with their existing contact points and the mirror frame intact. Hold exact Start through 1.25 s. Give one very small upper-body accent about 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Silent locked studio shot. Incline her head slightly toward the original mirror and return, keeping her shoulders and both hands still.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/run.json",
+            "sha256": "9566e8528747d1d59b3b47d29b8ca755f87188a4ae676d673e851a8097233a4a"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/ref.mp4",
+            "sha256": "f1b509243d249f8025a74dfecdaeb8642780f519e0141f00ce628b41438c1db3"
+          },
+          "submittedAt": "2026-11-29T10:50:17.427Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "2ce621be",
+          "mediaUrl": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c/edit/6a5b0814-7e05-4a7b-99cb-9bc153a5d700",
+          "downloadRequestedAt": "2026-11-29T10:51:12.507Z",
+          "downloadedAt": "2026-11-29T10:51:16.022305+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/ref.mp4",
+            "sha256": "f1b509243d249f8025a74dfecdaeb8642780f519e0141f00ce628b41438c1db3",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "370957"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Sculpted_figurine_holding_mirror…_2ce621be.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -60.8,
+              "max_volume": -49.6
+            }
+          },
+          "verifiedAt": "2026-11-29T10:51:28.868Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "35d458304709b4acc1d56e25ada2cfc70a29ba77b3075732b4982f3de479dace",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/review.json"
+          }
+        },
+        {
+          "id": "BloodyMary-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Едва заметный подъём груди с сохранённым хватом зеркала.",
+          "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, original gown and its train, both soles, camera and complete pedestal rim fixed. Keep the original single oval mirror in both of her hands, with their existing contact points and the mirror frame intact. Hold exact Start through 1.25 s. Give one very small upper-body accent about 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Silent locked studio shot. Let her upper chest rise almost imperceptibly and settle. Keep her head directed at the mirror, with the same distance between both grips and the same mirror shape.",
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/run.json",
+            "sha256": "8e99b745c9422887924525c214ede59d05d6aa4cfa63fc14024ed996afcc807d"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/ref.mp4",
+            "sha256": "4a60e6093b1b76fb6ed86545b89fb8362cd7b9993bf3bd917489b8ce48cd29ec"
+          },
+          "submittedAt": "2026-11-29T10:50:20.915Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "1d729ab6",
+          "mediaUrl": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c/edit/00ac0f61-a1a4-4934-a294-35a34e6ff84d",
+          "downloadRequestedAt": "2026-11-29T10:51:19.975Z",
+          "downloadedAt": "2026-11-29T10:51:22.967276+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/ref.mp4",
+            "sha256": "4a60e6093b1b76fb6ed86545b89fb8362cd7b9993bf3bd917489b8ce48cd29ec",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "345286"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 36,
+                "seconds": 1.5
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 72,
+                "seconds": 3.0
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figurine_holding_small…_1d729ab6.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -69.3,
+              "max_volume": -51.3
+            }
+          },
+          "verifiedAt": "2026-11-29T10:51:28.868Z",
+          "review": {
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "35d458304709b4acc1d56e25ada2cfc70a29ba77b3075732b4982f3de479dace",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-idle-f15.png",
+        "sha256": "be569437fbf1de07f638efc4395410cd1710c48810cd7473eefa78382c157196",
+        "proof": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-native-idle.json",
+        "proofSHA256": "7400ab7db52cf4bc96b1bef8a5e163a086d0f949a885606ec7973a70e8115c39",
+        "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "inputUploadConfirmedAt": "2026-11-29T10:50:13.443Z",
+      "review": {
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "35d458304709b4acc1d56e25ada2cfc70a29ba77b3075732b4982f3de479dace",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "BloodyMary-Idle-A",
+  "nextGenerationVariant": "BloodyMary-LungeAttack-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -17572,9 +17870,9 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "BloodyMary-Idle",
-    "projectTitle": "Unmatched — BloodyMary Idle A-B",
-    "projectUrl": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c",
+    "clip": "BloodyMary-LungeAttack",
+    "projectTitle": "Unmatched — BloodyMary LungeAttack A-B",
+    "projectUrl": "https://flow.google.com/project/31759f51-383d-45a6-979c-f84671f23421",
     "status": "rendering",
     "input": {
       "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
@@ -17600,22 +17898,24 @@
       "flowAssetProject": "https://flow.google.com/project/a81b3ad8-a507-42f3-a7d0-8ebdbfe9a79c"
     },
     "runtimeBaseline": {
-      "checkedAtCommit": "47a83a380",
       "fighterKey": "BloodyMary",
       "assetId": "ASSET-BLOODY-MARY-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle.AM_BloodyMary_Idle",
-      "runtimeBoneCount": 5,
+      "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack.AM_BloodyMary_LungeAttack",
       "runtimeFPS": 24,
-      "runtimeIntervals": 56,
-      "runtimeKeys": 57,
-      "runtimeLoop": true,
-      "durationSeconds": 2.3333333333333335,
-      "nativeBoardFrame": 16,
-      "nativeBoardFrameSeconds": 0.6666666666666666,
+      "runtimeIntervals": 14,
+      "runtimeKeys": 15,
+      "runtimeLoop": false,
+      "durationSeconds": 0.5833333333333334,
+      "contactFrame": 7,
+      "nativeBoardFrame": 7,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_Idle.uasset",
-        "sha256": "11cd952954942ceb3e8618f4922bedc127bf8b3779a007c3b5814b265ed83686"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_LungeAttack.uasset",
+        "sha256": "e96b3ad5652a1e4c94a09911aeb365090cea860c050eb67d1606c8bf04914e52"
+      },
+      "animationFBX": {
+        "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261129-combat-motion-source/AM_BloodyMary_LungeAttack.fbx",
+        "sha256": "d69a1a7840522b9815e09c3d20a99d5fb051de191fd08532676a630047e07ca3"
       },
       "boardProof": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
@@ -17624,83 +17924,65 @@
           "Marmoreal",
           "Sarpedon"
         ],
-        "frame": 16,
+        "frame": 7,
         "rootDeltaUU": 0
       },
-      "legacyPlanTiming": {
-        "fps": 24,
-        "intervals": 60,
-        "loop": true,
-        "lastPose": "rest",
-        "contactFrame": null
-      },
-      "legacyPlanHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation"
-      },
-      "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261129-combat-motion-source/AM_BloodyMary_Idle.fbx",
-        "sha256": "a7cff9848c02c9804149cdb6e1c5be7eed97b1bed9039524e1e4dfb7fe695487"
-      },
-      "scope": "Native f15 amplitude is 1.126470 UU with feet and dress train pinned. Mirror rigidity and contacts were not independently measured."
+      "scope": "Both feet, gown train, root and pedestal have 0 drift. A frontal mirror proxy has 0.037249 UU best-fit residual. Whole mirror rigidity and both hand contacts remain unmeasured."
     },
     "referenceTimingSeconds": {
-      "holdStartUntil": 1.25,
-      "oneAccentAround": 1.48,
-      "exactEndFrom": 1.75,
-      "holdEndUntil": 4,
-      "maxMotionWindow": 0.5,
-      "minimumStillFraction": 0.875
+      "holdStartUntil": 1.1,
+      "oneAccentAround": 1.45,
+      "exactEndFrom": 1.9,
+      "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/review.json",
     "variants": [
       {
-        "id": "BloodyMary-Idle-A",
+        "id": "BloodyMary-LungeAttack-A",
         "variant": "A",
         "status": "submitted",
-        "boundedDirection": "Крошечный наклон головы к зеркалу.",
-        "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, original gown and its train, both soles, camera and complete pedestal rim fixed. Keep the original single oval mirror in both of her hands, with their existing contact points and the mirror frame intact. Hold exact Start through 1.25 s. Give one very small upper-body accent about 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Silent locked studio shot. Incline her head slightly toward the original mirror and return, keeping her shoulders and both hands still.",
+        "boundedDirection": "Короткая подача груди и зеркала при сохранённом хвате.",
+        "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the identical supplied Start and End images. Keep both soles and the sculpted dress train on their original marks, hips quiet, and the camera, lighting, scale and pedestal rim fixed. Keep the original single oval mirror supported by both hands in their existing grip, with the same shape and a visible closed mouth. Hold untouched through 1.10 s. Make one compact upper-body accent about 1.45 s, return exactly to Start by 1.90 s and hold through 4.00 s. Silent. Lead with a slight advance of the upper chest and let the two hands and mirror advance together by a tiny amount, then settle back. Keep the mirror at chest level and its angle almost unchanged.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/run.json",
-          "sha256": "9566e8528747d1d59b3b47d29b8ca755f87188a4ae676d673e851a8097233a4a"
+          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/A/run.json",
+          "sha256": "6013140b0c120541ad2527196cd84f2466064f197d200a8804ac5d5acd2fa01a"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/A/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:50:17.427Z",
+        "submittedAt": "2026-11-29T10:52:24.372Z",
         "inputVerified": true
       },
       {
-        "id": "BloodyMary-Idle-B",
+        "id": "BloodyMary-LungeAttack-B",
         "variant": "B",
         "status": "submitted",
-        "boundedDirection": "Едва заметный подъём груди с сохранённым хватом зеркала.",
-        "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, original gown and its train, both soles, camera and complete pedestal rim fixed. Keep the original single oval mirror in both of her hands, with their existing contact points and the mirror frame intact. Hold exact Start through 1.25 s. Give one very small upper-body accent about 1.48 s, return to exact Start by 1.75 s and hold it through 4.00 s. Silent locked studio shot. Let her upper chest rise almost imperceptibly and settle. Keep her head directed at the mirror, with the same distance between both grips and the same mirror shape.",
+        "boundedDirection": "Короткая подача плеч при зеркале у груди.",
+        "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature in the identical supplied Start and End images. Keep both soles and the sculpted dress train on their original marks, hips quiet, and the camera, lighting, scale and pedestal rim fixed. Keep the original single oval mirror supported by both hands in their existing grip, with the same shape and a visible closed mouth. Hold untouched through 1.10 s. Make one compact upper-body accent about 1.45 s, return exactly to Start by 1.90 s and hold through 4.00 s. Silent. Briefly set the shoulders together while the chest follows just a fraction, then softly return. Hold the mirror centered close to her original chest and keep both hands on it.",
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/run.json",
-          "sha256": "8e99b745c9422887924525c214ede59d05d6aa4cfa63fc14024ed996afcc807d"
+          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/B/run.json",
+          "sha256": "93528b8a91436c46558545ebadb5ee863b5606887a741a4a3d183d2550a4e787"
         },
-        "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/run.json",
+        "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/LungeAttack/B/ref.mp4"
         },
-        "submittedAt": "2026-11-29T10:50:20.915Z",
+        "submittedAt": "2026-11-29T10:52:28.745Z",
         "inputVerified": true
       }
     ],
     "peakControl": {
       "status": "control_prepared",
-      "frame": 15,
+      "frame": 7,
       "fps": 24,
-      "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-idle-f15.png",
-      "sha256": "be569437fbf1de07f638efc4395410cd1710c48810cd7473eefa78382c157196",
-      "proof": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-native-idle.json",
-      "proofSHA256": "7400ab7db52cf4bc96b1bef8a5e163a086d0f949a885606ec7973a70e8115c39",
-      "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
-    },
-    "inputUploadConfirmedAt": "2026-11-29T10:50:13.443Z"
+      "timeSeconds": 0.2916666666666667,
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-lunge-f7.png",
+      "sha256": "2bf4fa25b4f481260dbc6c64dd6ec14d178a5ebfc547366adceac6bc2b691dae",
+      "proof": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-native-lunge.json",
+      "proofSHA256": "b49de8dc3ce6fa6ea21e50329edf03c51fb882515ff07fb6b4b5ee24e68a9b1e",
+      "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
+    }
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -18459,6 +18741,24 @@
         "proofSHA256": "7400ab7db52cf4bc96b1bef8a5e163a086d0f949a885606ec7973a70e8115c39",
         "use": "Independent amplitude reference only. Use identical original stock Start and End for Flow."
       }
+    },
+    "BloodyMary-LungeAttack": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-lunge-attack-prepared.json",
+        "sha256": "0e51e9e93ccee374ff61b3dbd0d241249f0a67d4e4036dc547de1ba74512200d"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-lunge-f7.png",
+        "sha256": "2bf4fa25b4f481260dbc6c64dd6ec14d178a5ebfc547366adceac6bc2b691dae",
+        "proof": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/flow-native-lunge.json",
+        "proofSHA256": "b49de8dc3ce6fa6ea21e50329edf03c51fb882515ff07fb6b4b5ee24e68a9b1e",
+        "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
+      }
     }
   },
   "retakePilots": [
@@ -18585,7 +18885,7 @@
           "providerObservation": {
             "state": "rendering",
             "progressPercent": 99,
-            "observedAt": "2026-11-29T10:49:42.977Z"
+            "observedAt": "2026-11-29T10:51:55.525Z"
           }
         },
         {
