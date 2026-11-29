@@ -1,0 +1,118 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Kakodaemon-H2-DeathSettle",
+  "packetId": "a00afdb186c7a2cac945700bb4a87630ea97c400133690eb18387822072fcb51",
+  "packet": {
+    "clipId": "Kakodaemon-H2-DeathSettle",
+    "frameNumbers": [
+      0,
+      8,
+      16,
+      24,
+      36,
+      48,
+      60,
+      72,
+      82,
+      93
+    ],
+    "payloadSha256": {
+      "X.jpg": "b830fd512fd4081d9e0a655f73716811c5cb0f36bab86a79437ebe66f7568c4d",
+      "Y.jpg": "369ba450cac920858be4bc3861587e81ca350ad8b2927c76bd6c5611e2f62557"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "packetId": "a00afdb186c7a2cac945700bb4a87630ea97c400133690eb18387822072fcb51",
+      "choice": "retake",
+      "boundedChoice": "X",
+      "evidence": [
+        "X provides a compact first torso pitch at f16–24. From f36 the near hand overlaps the smoke in projection. Its contour is lost in f48–82 and the far horn is partly hidden.",
+        "X reaches its low point around f60–72. It lifts and turns again by f93, about ten pixels above the minimum on the supplied sheet.",
+        "Y mostly yaws across f24–93, changes the lower S-shaped smoke outline and barely lowers the highest point. Both pedestal outlines appear fixed in the sampled views."
+      ],
+      "packet": {
+        "clipId": "Kakodaemon-H2-DeathSettle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "b830fd512fd4081d9e0a655f73716811c5cb0f36bab86a79437ebe66f7568c4d",
+          "Y.jpg": "369ba450cac920858be4bc3861587e81ca350ad8b2927c76bd6c5611e2f62557"
+        }
+      },
+      "variantMapRevealedAfterReview": {
+        "X": "A",
+        "Y": "B"
+      }
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "packetId": "638dccc82f73feffd68024b6f4e42219e9da93dbc9cf1fe000ca829c6dd45557",
+      "choice": "retake",
+      "boundedChoice": "Y",
+      "evidence": [
+        "X yaws through f24–60 with little drop, changes the lower smoke contour and shifts the blue segments. It is still turning at f93.",
+        "Y lowers through f16–36. In f48–72 the screen-left wrist overlaps the smoke and the far horn and arm lose readability.",
+        "In f82–93 Y rises and turns again. Use only the initial torso pitch in f16–24, with upper-body clearance assessed on the actual H2 rig."
+      ],
+      "packet": {
+        "clipId": "Kakodaemon-H2-DeathSettle",
+        "frameNumbers": [
+          0,
+          8,
+          16,
+          24,
+          36,
+          48,
+          60,
+          72,
+          82,
+          93
+        ],
+        "payloadSha256": {
+          "X.jpg": "369ba450cac920858be4bc3861587e81ca350ad8b2927c76bd6c5611e2f62557",
+          "Y.jpg": "b830fd512fd4081d9e0a655f73716811c5cb0f36bab86a79437ebe66f7568c4d"
+        }
+      },
+      "variantMapRevealedAfterReview": {
+        "X": "B",
+        "Y": "A"
+      }
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "A",
+    "Y": "B"
+  },
+  "decision": "retake",
+  "winner": null,
+  "evidenceScope": "Two independent visual judgments on the same ten native frames in independently assigned blind labels. Projected silhouette overlap does not prove 3D penetration.",
+  "boundedConcept": {
+    "variant": "A",
+    "video": "docs/art-pipeline/animation-refs/tabletop-metal/jackalope-kakodaemon-h2/runs/Kakodaemon/DeathSettle/A/ref.mp4",
+    "sha256": "beda43952a7b89056873ea50f354bf55e61441a0361158f06e255658737580da",
+    "frameBasis": "native zero-based, 24 fps",
+    "motionCues": [
+      {
+        "frames": [
+          16,
+          24
+        ],
+        "scope": "Take only the slight chest and shoulder dip followed by the head. Lock the root, smoke and rim. Author the wrist clearance and stable lower terminal hold on the actual rig."
+      }
+    ]
+  },
+  "retakeBrief": "Author and verify a restrained, reduced H2 terminal frame before any next full reference take. Preserve both horn silhouettes and air around both wrists. Hold the final pose without rebound or lower smoke deformation.",
+  "audioObservation": "Both originals contain unintended AAC tracks. Peaks are −32.4 dBFS in A and −47.7 dBFS in B."
+}
