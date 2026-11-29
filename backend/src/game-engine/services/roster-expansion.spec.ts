@@ -48,7 +48,7 @@ abilities.registerExtended(new GenericHeroAbilityHandler(
   ABILITY_CONFIGS.find(config => config.heroId === 'achilles')!,
   { deck: decks, zone: adjacency },
 ));
-for (const heroId of ['robin-hood', 'bloody-mary', 'tomoe-gozen']) {
+for (const heroId of ['robin-hood', 'bloody-mary', 'tomoe-gozen', 'annie-christmas']) {
   abilities.registerExtended(new GenericHeroAbilityHandler(
     ABILITY_CONFIGS.find(config => config.heroId === heroId)!,
     { deck: decks, zone: adjacency },
@@ -302,6 +302,93 @@ describe('Legends and Tales turn choices', () => {
     expect(accepted.success).toBe(true);
     expect(accepted.gameState!.metadata.lastHandShield?.cardName).toBe('Lagniappe ×2');
     expect((await executor.executeResolvePendingEffect(matching, ctx(accepted.gameState!, 'a'))).success).toBe(false);
+  });
+
+  it.each([
+    { revealingSide: 'a', protectedCard: true },
+    { revealingSide: 'b', protectedCard: true },
+    { revealingSide: 'a', protectedCard: false },
+  ])('respects cancellation protection after Quite a Pair on side $revealingSide (protected: $protectedCard)', async ({
+    revealingSide, protectedCard,
+  }) => {
+    const pairName = 'Quite a Pair';
+    const reveal = card('reveal', pairName, {
+      cardType: CardType.VERSATILE, defenseValue: 2,
+      effects: specialRosterEffects('annie-christmas', { id: 'reveal', name: pairName }, []),
+    });
+    const opposing = card('opposing', 'Opposing card', {
+      cardType: CardType.VERSATILE, defenseValue: 2,
+      text: protectedCard ? "This card's effects cannot be canceled." : undefined,
+    }, { after: 'Draw 1 card.' });
+    const first = card('first', 'Lagniappe', {});
+    const second = card('second', 'Lagniappe', {});
+    const top = card('top', 'Top card', {});
+    const attacking = revealingSide === 'a';
+    const opponent = attacking ? 'b' : 'a';
+    const base = attacking
+      ? game('annie-christmas', 'dr-jill-trent', [reveal, first, second], [opposing])
+      : game('dr-jill-trent', 'annie-christmas', [opposing], [reveal, first, second]);
+    const start = { ...base, decks: { ...base.decks, [opponent]: { cards: [top], drawPile: [top] } } };
+    const paused = await resolve(await defend(await attack(start, attacking ? reveal.id : opposing.id),
+      attacking ? opposing.id : reveal.id));
+    const saved = deserializeGameState(serializeGameState(paused));
+    const accepted = await executor.executeResolvePendingEffect({
+      gameId: saved.gameId, effectId: saved.metadata.pendingEffects![0].id, cardIds: [first.id, second.id],
+    }, ctx(saved, revealingSide));
+    expect(accepted.success).toBe(true);
+    const finished = accepted.gameState!;
+    expect(finished.metadata.lastHandShield?.cardName).toBe('Lagniappe ×2');
+    const combat = finished.metadata.lastCombat!;
+    expect(attacking ? combat.defenderCardCancelled : combat.attackerCardCancelled).toBe(!protectedCard);
+    expect(finished.handZones[opponent].cards.map(item => item.id)).toEqual(protectedCard ? [top.id] : []);
+  });
+
+  it.each([
+    { ownBoost: 0, opposingBoost: undefined, damage: 3 },
+    { ownBoost: undefined, opposingBoost: undefined, damage: 0 },
+    { ownBoost: undefined, opposingBoost: 0, damage: 0 },
+    { ownBoost: 0, opposingBoost: 0, damage: 0 },
+    { ownBoost: 2, opposingBoost: 1, damage: 3 },
+  ])('resolves Battle of Wits with deck boosts $ownBoost and $opposingBoost', async ({
+    ownBoost, opposingBoost, damage,
+  }) => {
+    const name = 'Battle of Wits';
+    const strike = card('battle', name, {
+      effects: specialRosterEffects('dr-jill-trent', { id: 'battle', name }, []),
+    });
+    const defense = card('defense', 'Defense', { cardType: CardType.DEFENSE, defenseValue: strike.attackValue });
+    const ownTop = ownBoost === undefined ? [] : [card('own-top', 'Own top card', { boostValue: ownBoost })];
+    const opposingTop = opposingBoost === undefined ? [] : [card('opposing-top', 'Opponent top card', { boostValue: opposingBoost })];
+    const start = { ...game('dr-jill-trent', 'annie-christmas', [strike], [defense]),
+      decks: { a: { cards: ownTop, drawPile: ownTop }, b: { cards: opposingTop, drawPile: opposingTop } } };
+    const finished = await resolve(await defend(await attack(start, strike.id), defense.id));
+    expect(finished.fighters.find(fighter => fighter.id === 'b-hero')?.health).toBe(12 - damage);
+    expect(finished.decks.a.drawPile).toEqual(ownTop);
+    expect(finished.decks.b.drawPile).toEqual(opposingTop);
+  });
+
+  it.each([
+    { attackerId: 'a-hero', stasis: false, finalAttack: 5 },
+    { attackerId: 'charlie', stasis: false, finalAttack: 3 },
+    { attackerId: 'a-hero', stasis: true, finalAttack: 3 },
+  ])('limits Necklace of Pearls to Annie’s own, unlocked attacks ($attackerId, stasis: $stasis)', async ({
+    attackerId, stasis, finalAttack,
+  }) => {
+    const strike = card('strike', 'Strike', {});
+    const name = 'Stasis Diffuser';
+    const defense = card('defense', name, { cardType: CardType.VERSATILE, defenseValue: 1,
+      effects: stasis ? specialRosterEffects('dr-jill-trent', { id: 'defense', name }, []) : [] });
+    const base = game('annie-christmas', 'dr-jill-trent', [strike], [defense]);
+    const [annie, jill] = base.fighters;
+    const charlie: Fighter = { ...annie, id: 'charlie', name: 'Charlie', type: FighterType.MINION,
+      health: 5, position: { x: 2, y: 0 } };
+    const cells = [[...base.boardState.cells[0], { x: 2, y: 0, type: 'normal' as const }]];
+    const start = { ...base, fighters: [{ ...annie, health: 6 }, jill, charlie],
+      boardState: { ...base.boardState, width: 3, cells },
+      players: [{ ...base.players[0], fighterIds: [annie.id, charlie.id] }, base.players[1]] };
+    const finished = await resolve(await defend(await attack(start, strike.id, attackerId), defense.id));
+    expect(finished.metadata.lastCombat?.finalAttack).toBe(finalAttack);
+    expect(finished.fighters.find(fighter => fighter.id === jill.id)?.health).toBe(12 - (finalAttack - 1));
   });
 
   it('resumes Caught Red-Handed when only one card remains, including older saved choices', async () => {
@@ -697,11 +784,11 @@ function patroclus(state: GameState, health: number): Fighter {
   };
 }
 
-async function attack(state: GameState, cardId: string): Promise<GameState> {
+async function attack(state: GameState, cardId: string, attackerId = 'a-hero'): Promise<GameState> {
   const result = await executor.executeAttack(
     {
       gameId: 'roster',
-      attackerId: 'a-hero',
+      attackerId,
       targetId: 'b-hero',
       cardId,
     } as any,

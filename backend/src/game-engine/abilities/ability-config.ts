@@ -65,7 +65,7 @@ export type AbilityTrigger =
  *  - 'always'                      — всегда истинно (условие можно опустить)
  *  - 'attacking'                   — боец является атакующим в текущем бою
  *  - 'defending'                   — боец является защищающимся в текущем бою
- *  - 'self-health-below-defender'  — health бойца < health защитника боя
+ *  - 'hero-health-below-defender'  — атакующий герой имеет меньше здоровья, чем защитник
  *  - 'all-own-sidekicks-defeated'  — все НЕ-герои владельца повержены
  *  - { handSizeEquals: N }         — в руке игрока ровно N карт
  *  - 'no-enemy-in-own-zone'        — в зоне героя игрока нет вражеских бойцов
@@ -97,7 +97,7 @@ export type AbilityCondition =
   | 'always'
   | 'attacking'
   | 'defending'
-  | 'self-health-below-defender'
+  | 'hero-health-below-defender'
   | 'all-own-sidekicks-defeated'
   | 'no-enemy-in-own-zone'
   | 'won-combat'
@@ -517,14 +517,14 @@ export const ABILITY_CONFIGS: readonly AbilityConfig[] = [
     ],
   },
   {
-    // Annie Christmas — «Long Shot»: +2 к атаке, когда её здоровье ниже защитника.
+    // Necklace of Pearls applies to Annie's own attacks.
     heroId: 'annie-christmas',
-    abilityName: 'Long Shot',
+    abilityName: 'Necklace of Pearls',
     description: 'Когда здоровье Annie ниже здоровья защитника, её атака получает +2.',
     rules: [
       {
         trigger: 'combat-passive',
-        condition: 'self-health-below-defender',
+        condition: 'hero-health-below-defender',
         effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 2 },
       },
     ],
