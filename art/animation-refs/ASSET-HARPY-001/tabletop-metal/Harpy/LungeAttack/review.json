@@ -1,0 +1,102 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Harpy-LungeAttack",
+  "packetId": "7a251716ae1b8c5b30733383393cbc340faff5001aa34e85c19c9b808d2f8d43",
+  "reviewProtocol": "Two independent blind reviews compared the anonymous packet to the same supplemental game peak. Aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "sharedObservation": "В игровом f7 поднимается ближняя правая лапа без манжеты, слева в кадре. Дальняя левая с манжетой остаётся на подставке. Оба ролика подняли дальнюю лапу. В Y дополнительно появляется отдельная когтистая конечность при двух крыльях. Камера и подставка визуально стабильны.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "7a251716ae1b8c5b30733383393cbc340faff5001aa34e85c19c9b808d2f8d43",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Дальняя лапа смещается на f9–17, отрывается на f18–19, достигает пика на f23–28 (0,96–1,17 с) и возвращается на f37–38. На f68–78 появляется перьевой выступ под ближним крылом, точного удержания нейтрали нет.",
+        "Y": "Подготовка на f15–18. Лишняя когтистая конечность заметна на f22–25. Дальняя лапа отрывается на f30–33, достигает пика f38–41, всё ещё поднята на f56–57 и возвращается около f71. Поза близка к исходной к f73–75."
+      },
+      "cue": null
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "7a251716ae1b8c5b30733383393cbc340faff5001aa34e85c19c9b808d2f8d43",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Подъём дальней лапы начинается на f10–12. На f22–28 когти меняют контур. К f56 грудь и лапы ещё расходятся с нейтралью. На f65–75 виден второй сдвиг корпуса и лап.",
+        "Y": "Лишняя рука читается с f22 и полностью отделена на f24. Дальняя лапа начинает подниматься к f28–29 и остаётся в воздухе на f57. Обе лапы возвращаются на диск около f71, поза близка к нейтрали с f75."
+      },
+      "cue": {
+        "alias": "Y",
+        "frames": [
+          14,
+          17
+        ],
+        "seconds": [
+          0.583,
+          0.708
+        ],
+        "observation": "Только направление небольшого подготовительного кивка при двух читаемых крыльях и закреплённых стопах. Движение атакующей лапы этим фрагментом не подтверждено."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [
+      {
+        "variant": "A",
+        "frames": [
+          14,
+          17
+        ],
+        "seconds": [
+          0.583,
+          0.708
+        ],
+        "observation": "Направление подготовительного кивка по одному наблюдателю."
+      }
+    ],
+    "rigNotes": "Использовать кадр f7 для стороны, высоты и опоры. Дальняя лапа с манжетой остаётся на диске; поднимается ближняя без манжеты."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "B": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/B/ref.mp4",
+      "sha256": "ba703523c460f19e830311946f5b9446d82ac531fe97a83bc8cbb0091cc9fde0"
+    },
+    "A": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/A/ref.mp4",
+      "sha256": "16db4141fdd1d0d874726c073b9fbbbc52f43a676734754c03682621464e00d4"
+    }
+  },
+  "packet": {
+    "packetId": "7a251716ae1b8c5b30733383393cbc340faff5001aa34e85c19c9b808d2f8d43",
+    "clipId": "Harpy-LungeAttack",
+    "variantMapSha256": "cc7fe015d55cb2f475e81d9c846d1ea51b373787786a9524b18c886a1fe69696",
+    "payloadSha256": {
+      "X.mp4": "80a772fa93660e0dcb4494603873f150c50337ed8237447d08693e92d818a1ad",
+      "Y.mp4": "e312ea167785217035ae9e09c18abbfb95243bbbdc515d0c7b8e94f00ca6f9ac",
+      "figure.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+      "profile.png": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+      "X-frames.jpg": "e05b380f597132d7f65de9427f5be26722191bbba6bd7de87791dba94084e6c5",
+      "Y-frames.jpg": "70afbc6c572359eefc8da63e6cfaa88411b2cc17acc05c6d46cb35f0da0a8971",
+      "brief.md": "2579a37194eb30a71f0b778be9a8300826aca7e93e24c5275e3fe66db40e7e17",
+      "end.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+    }
+  },
+  "gamePeakControl": {
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-lungeattack-peak.png",
+    "sha256": "6164f48a896e93353716f99f74979e5455353bf9161ce1cbbd6aeea5cfe6d055",
+    "proof": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/flow-lungeattack-peak.json",
+    "frame": 7,
+    "fps": 24
+  }
+}
