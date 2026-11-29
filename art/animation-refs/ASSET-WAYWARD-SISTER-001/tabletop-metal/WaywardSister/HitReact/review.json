@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "9f188f5bbe7197efaddd9ff4ac4d34a5879409859a34ce1cfde6aaf4f0efac0b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-27.9 dBFS) and Y (-19.1 dBFS) exceed -60 dBFS. Neither provides a clean timing cue: X has a slow f40-f60 plateau peaking at f58 and an unheld tail (f93 up_E 5.91, lo_S 5.52), while Y breaks late (f36), peaks at f52 with pedestal shift (5.69) and mutates the staff crook into a scythe blade."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -27.9 dBFS, Y -19.1 dBFS > -60 dBFS), both peak far too late (f58 / f52) and linger well past f44 with heavy lower-body/pedestal shift (9.85/3.50 and 12.89/5.69), plus X breaks at f92-f93 (5.91) and Y morphs the staff into a scythe."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f24 (startHoldF0_16_maxUpS 2.48, f24 up_S 2.36), breaks at f28 (up_S 5.61) into a prolonged crouch/flinch plateau across f40-f60 peaking late at f58 (maxUpperVsStart 15.44, maxLowerVsStart 9.85, maxPedestalVsStart 3.50), lingers past f44 through f76 (f72 up_E 5.35), dips briefly at f80-f84 (3.06), and breaks out at f92-f93 (up_E 4.83-5.91, lo_S 5.52, tailF72_end_maxUpE 6.25). Loud audio (-27.9 dBFS).",
+    "Y": "Holds f0-f32 (startHoldF0_16_maxUpS 2.39, f32 up_S 2.31), breaks late at f36 (up_S 9.69), morphs the staff crook into a scythe blade while hunching deeply across f44-f56 peaking late at f52 (maxUpperVsStart 19.40, maxLowerVsStart 12.89, maxPedestalVsStart 5.69), lingers past f44 through f68 (6.02), and settles at f72-f93 (3.19-3.02). Loud audio (-19.1 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister_HitReact remains authority. Both variants fail silent audio (-27.9 / -19.1 dBFS), peak far too late (f58 / f52), and linger past f44 with heavy lower-body/pedestal shift (9.85/3.50 and 12.89/5.69); X breaks in the tail at f92-f93 and Y morphs the staff crook into a scythe blade."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/A/ref.mp4",
+      "sha256": "d44b7b080af729ffd51180af88e7705e6c45891a54e593c9323d58d6792508d3"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/B/ref.mp4",
+      "sha256": "cc711f297f1a7f7f21c161bb3ffc7df32640a2f3dbfce0c69f7d570f42727149"
+    }
+  ],
+  "packet": {
+    "packetId": "9f188f5bbe7197efaddd9ff4ac4d34a5879409859a34ce1cfde6aaf4f0efac0b",
+    "clipId": "WaywardSister-HitReact",
+    "variantMapSha256": "5e5a9d80c51c60ad3e2190322eb5f8fde2c08bfac50e61cb304765e436ec8071",
+    "payloadSha256": {
+      "brief.md": "b41679a481d80c7f5754dc1319bed2e210cbdbff87fe00e24ecd50a38837366b",
+      "end.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "figure.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "metrics.json": "756190da9e4580c9350424ecc32d852a55be4de0e8c81f89d9d239b35ef89a23",
+      "native-f2.png": "b83c6b65ad0b35c88054bfdb92f97ff09df695e0e27609651e15be17517e8d98",
+      "profile.png": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
+      "X-dense.jpg": "90da73131b2f8c3760673105b26d1bc036f805b13b0a38255d34faef9b080132",
+      "X-frames.jpg": "a49090274c678ab989c476636fe2a6398054882e6b2160f5f23b5a79cbd1da82",
+      "X.mp4": "0e1ba443935fa3b18b4e62bf6133358a4b1f29bb69645b5d7eaaf3226d87be06",
+      "Y-dense.jpg": "36a74eceac54377571ec00e3c49b80326682138e495260cbcfc1aabf96eb8b48",
+      "Y-frames.jpg": "3f4adae3f6af1dc97fb1942eb93ea6186ac9f31af0efe6383631e56b16e5198a",
+      "Y.mp4": "870e1f1b38649de92dc6c8afa929e0be00f19d645afad0d8ea04c3769964577a"
+    }
+  }
+}

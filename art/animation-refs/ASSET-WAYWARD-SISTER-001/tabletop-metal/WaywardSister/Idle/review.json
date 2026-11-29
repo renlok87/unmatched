@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "a45b5b422625756ab3bef1cd62b5db0e47f42937c631382a0afb2b5fcdbb208d",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-42.9 dBFS) and Y (-39.2 dBFS) exceed -60 dBFS. Both also perform whole-body/turntable yaw (lo_S 7.86 / 6.25, ped_S 2.17 / 2.43) with late peaks (f44 / f62) and unheld tails (tailF72_end_maxUpE 6.32 / 7.25) rather than a subtle f32-f34 idle accent."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -42.9 dBFS, Y -39.2 dBFS > -60 dBFS), both show large lower-body shift (maxLowerVsStart X=7.86, Y=6.25) and fail tail recovery (tailF72_end_maxUpE X=6.32, Y=7.25; f93 up_E X=4.20, Y=4.04), with X breaking at f4 and Y peaking late at f62."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks immediately from f4 (up_S 3.13, lo_S 2.54; startHoldF0_16_maxUpS 5.50) into slow whole-body turntable yaw peaking late at f44 (maxUpperVsStart 9.58, maxLowerVsStart 7.86, maxPedestalVsStart 2.17), and fails tail return (tailF72_end_maxUpE 6.32, f88 3.22 rising to f93 4.20 / lo_S 3.24). Non-silent audio (-42.9 dBFS).",
+    "Y": "Holds f0-f28 cleanly (startHoldF0_16_maxUpS 2.44), breaks late at f32 (2.91) into whole-body/staff yaw peaking late at f62 (maxUpperVsStart 9.22, maxLowerVsStart 6.25, maxPedestalVsStart 2.43), and fails tail return (tailF72_end_maxUpE 7.25, f84 2.94 drifting out to f93 up_E 4.04 / lo_S 4.00). Non-silent audio (-39.2 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister_Idle remains authority. Both variants fail silent audio (-42.9 / -39.2 dBFS) and perform whole-body yaw with large lower-body shift (7.86 / 6.25), late peaks (f44 / f62), and unheld tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/A/ref.mp4",
+      "sha256": "e8f0123bcf400305d13984e325124f32f0187d874ec0179c50374ca1a9d46f96"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/Idle/B/ref.mp4",
+      "sha256": "88c239433c6abf2d6e428f1a017df98c95d6e7c52b8066dedb9d919b07826d73"
+    }
+  ],
+  "packet": {
+    "packetId": "a45b5b422625756ab3bef1cd62b5db0e47f42937c631382a0afb2b5fcdbb208d",
+    "clipId": "WaywardSister-Idle",
+    "variantMapSha256": "c08d1c011fdae1a8a148793c0831a823aeb29f7c3678c17672849d63934b20ac",
+    "payloadSha256": {
+      "brief.md": "ecddd07704985c0d1ff8e0b2db0e59f20845c7f4e7029c06a7fd52ddcab4bc83",
+      "end.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "figure.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "metrics.json": "49843824074120a72270c466717aa5a84764029b6d14c6a11f24fa8d1cd4668f",
+      "native-f15.png": "461a17ae4a0f7d7049a5a5b54d233d0b70ccc997ba51bdb527deb94f5b54c207",
+      "profile.png": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
+      "X-dense.jpg": "844f6c84464a0912f9e49e8793c62c7fd90b6996778129903c75f79f3a124dd9",
+      "X-frames.jpg": "4d826064dda3500ca9e5ac96c8669cefd42dddf5bc4b57b95273b14989938a74",
+      "X.mp4": "862bdbde0791fbf4f9efa1ade56c0d220997d2ebf305e15f7d97ff36c4e8ccfc",
+      "Y-dense.jpg": "8cb176763ad0021c8bb527eec31c2babbc3c756c711d7553b27b3635480b6b96",
+      "Y-frames.jpg": "121dab470daa4be6be72c3abf9de4e0aa2d1ac827f9b37a1528f9855cdf40cbe",
+      "Y.mp4": "7b3654329c512d7d86cd3bd819056a555fe66da346e227e67813d9a0cb5ad677"
+    }
+  }
+}

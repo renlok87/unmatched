@@ -2,20 +2,151 @@
   "id": "WaywardSister-DeathSettle-B",
   "clip": "WaywardSister-DeathSettle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.png",
     "sha256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
-    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/side.png"
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/wayward-sister-death-f21.png",
+    "endSHA256": "e90c019f86e43d69d709f5f5eea1dab64eb32527e88bca8247c6e8260e26e184",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "wayward-sister-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/side.png",
+    "profileCheckSHA256": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.json",
+      "sha256": "a7ccf06db437e374883fef82575d2065b8826ed0052075016aa6ce035d234090"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кривой посох в правой руке, ведущая сестра. Подгибает одно колено с древком сбоку и низко опущенной головой. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver hooded crone witch tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her pointed hood, weathered face, long loose braids, patched tattered layered robes, small hanging waist cauldron, boots planted on their marks, single tall gnarled crook staff upright in her right hand resting on the pedestal, outstretched empty left hand, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/cbeb974b-2e9a-4ee2-ac5b-5bec7e0b0514",
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister",
+    "assetId": "ASSET-WAYWARD-SISTER-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_DeathSettle.AM_WaywardSister_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_DeathSettle.uasset",
+      "sha256": "37ef50fb0d64d1e2f6ba2a34682a18357c179fc3bcb1e4178044d74d4f0a229b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261129-combat-motion-source/AM_WaywardSister_DeathSettle.fbx",
+      "sha256": "b05bda3bb6bbff5c04c44165bbccc0f459b8c4afc0d3ed7e3e0b392d97b2caab"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+  "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/B/ref.mp4",
+    "sha256": "9d65d7c3215c190b057e8c6e38b6166401ee3218f7d8ae4ffde200f63d359175"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/B/run.json",
+    "sha256": "4009f36c8e4bbb6e1f5fa4b3da75cfb67ce7a0196fbdd4b05b914c8ed84329ba"
+  },
+  "submittedAt": "2026-11-29T23:54:05Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "45070867",
+  "mediaUrl": "https://flow.google.com/project/cbeb974b-2e9a-4ee2-ac5b-5bec7e0b0514/edit/3bf1daee-ceea-4ed6-b4b6-c00aa99f736a",
+  "downloadRequestedAt": "2026-11-29T23:55:59Z",
+  "downloadedAt": "2026-11-29T23:56:00.490218+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/B/ref.mp4",
+    "sha256": "9d65d7c3215c190b057e8c6e38b6166401ee3218f7d8ae4ffde200f63d359175",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "357474"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 30,
+        "seconds": 1.25
+      },
+      {
+        "frame": 46,
+        "seconds": 1.917
+      },
+      {
+        "frame": 66,
+        "seconds": 2.75
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Witch_mini_lowering_upper_torso_45070867.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -63.5,
+      "max_volume": -35.5
+    }
+  },
+  "verifiedAt": "2026-11-29T23:56:57.518Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "6e04f48d1eb0a18059c34941150c242bee2923ec49d0a1ad4a7244feaef5230a",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Кривой посох в правой руке, ведущая сестра. Подгибает одно колено с древком сбоку и низко опущенной головой. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/cbeb974b-2e9a-4ee2-ac5b-5bec7e0b0514"
 }

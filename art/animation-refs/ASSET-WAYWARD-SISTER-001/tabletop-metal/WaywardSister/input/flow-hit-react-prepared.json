@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "WaywardSister-HitReact",
+  "projectTitle": "Unmatched — WaywardSister HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.png",
+    "sha256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+    "endPath": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.png",
+    "endSHA256": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/side.png",
+    "profileCheckSHA256": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/gemini-landscape.json",
+      "sha256": "a7ccf06db437e374883fef82575d2065b8826ed0052075016aa6ce035d234090"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "WaywardSister",
+    "assetId": "ASSET-WAYWARD-SISTER-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_HitReact.AM_WaywardSister_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/WaywardSister/H2Anim/AM_WaywardSister_HitReact.uasset",
+      "sha256": "fad1dcbe8214452ed643b135d7060e9ea8dfdf65444d3d57ade1d5ab8741ad26"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-WAYWARD-SISTER-001/20261129-combat-motion-source/AM_WaywardSister_HitReact.fbx",
+      "sha256": "241a53bc7dc17e01f9836455ec9908620dd38e18c16d6f3b1131a0b97e9df0a0"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/review.json",
+  "variants": [
+    {
+      "id": "WaywardSister-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver hooded crone witch tabletop miniature in the identical supplied Start and End images. Keep her pointed hood, weathered face, long loose braids, patched tattered layered robes, small hanging waist cauldron, boots planted on their marks, single tall gnarled crook staff upright in her right hand resting on the pedestal, outstretched empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/A/run.json",
+        "sha256": "5f7fcd54a1c4ac9ad3133cf0d04e2805555520099fd4cbc5f61acf162fb67729"
+      }
+    },
+    {
+      "id": "WaywardSister-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver hooded crone witch tabletop miniature in the identical supplied Start and End images. Keep her pointed hood, weathered face, long loose braids, patched tattered layered robes, small hanging waist cauldron, boots planted on their marks, single tall gnarled crook staff upright in her right hand resting on the pedestal, outstretched empty left hand, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/HitReact/B/run.json",
+        "sha256": "64f2aab25c28b624fb7efd0a71ada392273c54761926cfc167618f20003d4670"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/wayward-sister-hit-f2.png",
+    "sha256": "b83c6b65ad0b35c88054bfdb92f97ff09df695e0e27609651e15be17517e8d98",
+    "proof": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/input/flow-native-hit-react.json",
+    "proofSHA256": "93026ad4958018016bff9d5ee485b59fbbbe1c127cdb622a196e5c2ef60cbd68",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

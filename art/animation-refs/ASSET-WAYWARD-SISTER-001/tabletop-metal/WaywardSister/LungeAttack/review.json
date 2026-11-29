@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "WaywardSister-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "60f22009b8c9dc66ec2d1673ae0c3a8c88eefb73b6e651d2d2f454d3c285b85b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-32.5 dBFS) and Y (-17.3 dBFS) exceed -60 dBFS. X is a 360-degree turntable spin; Y executes a usable forward staff-strike concept (f28-f84, peak f48-f60) with clean start hold (f0-f24) and tail recovery (f84-f93), though too late vs f35."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both variants fail silent audio (X -32.5 dBFS, Y -17.3 dBFS > -60 dBFS); X performs a full turntable spin with early break (f20) and non-returning tail (f93 13.29), while Y peaks late at f49 (19.99) with pedestal/lower-body shift (3.47 / 12.15), staff blur, and late recovery (f84, tailF72_end_maxUpE 14.16)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds f0-f16 (startHoldF0_16_maxUpS 2.57), breaks early at f20 (up_S 11.21, lo_S 10.80) into a full 360-degree turntable spin (f48 maxUpperVsStart 19.33, maxLowerVsStart 20.29, maxPedestalVsStart 7.48), briefly passes f88 (4.30), and ends unreturned at f93 (up_E 13.29, lo_S 11.11, tailF72_end_maxUpE 16.44). Non-silent audio (-32.5 dBFS).",
+    "Y": "Holds f0-f24 cleanly (startHoldF0_16_maxUpS 2.47, f24 up_S 2.38), breaks at f28 (8.49) into a forward diagonal staff strike peaking late at f49-f56 (maxUpperVsStart 19.99, maxLowerVsStart 12.15, maxPedestalVsStart 3.47, staff blur), lingers past f72 (tailF72_end_maxUpE 14.16), and recovers only at f84 (up_E 3.12, f93 3.26). Loud audio (-17.3 dBFS)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_WaywardSister_LungeAttack remains authority. Both variants fail silent audio (-32.5 / -17.3 dBFS); X performs a full 360-degree turntable spin; Y peaks late at f49 with pedestal/lower-body shift (3.47 / 12.15), staff blur, and late f84 return (primary noted Y f28-f84 staff strike as timing_cue_only, adversarial rejected due to heavy lower-body/pedestal drift, blur, and late recovery)."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/LungeAttack/A/ref.mp4",
+      "sha256": "e3164251c7eae98480af7d8b51b91fcdbfb0c46494d2d458759a0a1d310b37b7"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-WAYWARD-SISTER-001/tabletop-metal/WaywardSister/LungeAttack/B/ref.mp4",
+      "sha256": "25d8688565c35f03fa7f92ff39bdb518bd66adcb8929246ffbdeb47bc64d6307"
+    }
+  ],
+  "packet": {
+    "packetId": "60f22009b8c9dc66ec2d1673ae0c3a8c88eefb73b6e651d2d2f454d3c285b85b",
+    "clipId": "WaywardSister-LungeAttack",
+    "variantMapSha256": "b48ba53b6c5676cc1efa3b64fe112fa5b3b3fb6d4a811f1c9d5501c59a85f8a5",
+    "payloadSha256": {
+      "brief.md": "d89612d82fb2d7c46a2608bc6eb2d850cd93839f1ece61e9dce9fff68ed9a646",
+      "end.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "figure.png": "a373e8c3fd21cdee28c947a83adbcca781671836ab8191ec1a5cb28a0c9b62c1",
+      "metrics.json": "e2e8617dc2ed99c8a41197795fbce46b1d9acd6b5922da646f561210a1454c2b",
+      "native-f7.png": "afc7bbaccd3258fe3cda6437ed8ef4bcb8fc8643faedcc7c63f15c635e622c25",
+      "profile.png": "c65b80867270ce971a210b2ed09fabb401dc5f750bc80647fd49bb6669ed00d3",
+      "X-dense.jpg": "a426e1bf8726389736caf19a21aec6d7bc4e0e007bcf5bc1f75b06b09c438b20",
+      "X-frames.jpg": "5bd2722e223039a8867a7fdaf034480db7f54cb82f6a006a8b7662150e64cdad",
+      "X.mp4": "77f218aa24f3ae6f50be355c44d84807e9573bb8b99f1c31fd988a086549b196",
+      "Y-dense.jpg": "b597c9b2279a7c47b9fb029d5e763c6d769de79cd2c71064d373fa3d38617041",
+      "Y-frames.jpg": "2c8a86b4e45241cb164f4c5aa5e602af00aea2d0fa92b2f944b301ddbe4ad37f",
+      "Y.mp4": "4cf0debfc83801ab97db5f5d2e173765beb097e525054071ecb64918ce31f9db"
+    }
+  }
+}
