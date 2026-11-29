@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "InvisibleMan-Idle",
+  "projectTitle": "Unmatched — InvisibleMan Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+    "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+    "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+    "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+    "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+      "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "InvisibleMan",
+    "assetId": "ASSET-INVISIBLE-MAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.AM_InvisibleMan_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.uasset",
+      "sha256": "710c7f1a93997446c5bdbe3874a9017330017754ae4eb96266f4b9802793866b"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_Idle.fbx",
+      "sha256": "8a75ea25e5976ab802693880849ec8695ddd541fc483c04a0c55e12eda47d974"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json",
+  "variants": [
+    {
+      "id": "InvisibleMan-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+        "sha256": "c0d89bebba11c78fa4008f921e9b8f5dbcd97d4081b94551589d8e5289b9e5e9"
+      }
+    },
+    {
+      "id": "InvisibleMan-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+        "sha256": "5d49e84f64eda986406ab58d6938806b94a93fdfa5e51b9cd37fb6835f7bc58b"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-idle-f15.png",
+    "sha256": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
+    "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-idle.json",
+    "proofSHA256": "3e12b7d3e399663ae9ecde6904ab006a2347ad900d8bb563a4a0269735929239",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

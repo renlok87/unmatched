@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "InvisibleMan-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "35d21c14f46202292dc627d9e2086bc0684d0deafb8dbd34c3b75f3a8981b002",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-29.1 dBFS) and Y (-36.3 dBFS) fail silent audio (<= -60 dBFS); X spawns added cartoon motion-arc VFX at f30/f62/f82 with maxPedestalVsStart=2.98; Y breaks Start immediately at f4 with body/stance yaw (maxLowerVsStart=9.94) and non-returning tail (tailF72_end_maxUpE=7.55)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-29.1 / -36.3 dBFS > -60 dBFS); X spawns floating cartoon motion-arc geometry around the shoulders at f30, f62, and f82 (maxPedestalVsStart 2.98, tailF72_end_maxUpE 3.70); Y breaks Start at f4 with full-body yaw (maxLowerVsStart 9.94, tailF72_end_maxUpE 7.55)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -29.1 dBFS). Holds f0-f20 (startHoldF0_16_maxUpS=2.13), barely animates (maxUpperVsStart f55 mad=4.90, maxLowerVsStart=2.82), and spawns hallucinated floating cartoon motion-arc VFX lines beside head/shoulders across three beats at f30, f62, and f82 with pedestal pulses (maxPedestalVsStart=2.98, tailF72_end_maxUpE=3.70, maxBgS=2.99).",
+    "Y": "Non-silent audio (max -36.3 dBFS). Immediate Start break at f4 (up_S=3.16, startHoldF0_16_maxUpS=6.26) into a full-body turntable yaw toward camera peaking late at f48 (mad=9.28, maxLowerVsStart=9.94, maxPedestalVsStart=2.23), missing f54 return (f56 up_S=9.08) and failing tail hold (tailF72_end_maxUpE=7.55, f93 up_E=4.95, tailF85_end_maxLoS=4.28, maxBgS=3.03)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_InvisibleMan_Idle remains authority. Both X and Y fail silent audio (-29.1 / -36.3 dBFS); X spawns floating cartoon motion-arc VFX at f30/f62/f82 with pedestal pulses; Y breaks Start at f4 into a full-body yaw with non-returning tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4",
+      "sha256": "66b20a140b248c2754fbba046f79e43f6fc6ffbdf8f171978138619343638844"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4",
+      "sha256": "d329bf8e9e471e5570a16ea74492d5b232a8a9096c8ec00a7b8438553497cddc"
+    }
+  ],
+  "packet": {
+    "packetId": "35d21c14f46202292dc627d9e2086bc0684d0deafb8dbd34c3b75f3a8981b002",
+    "clipId": "InvisibleMan-Idle",
+    "variantMapSha256": "da1c4b456177af3f30cf81090361a7505571a928fd53b74349f92008b2bac5fc",
+    "payloadSha256": {
+      "brief.md": "6a9bf380a005a8010eb645c19cac7e1792dc809893c0957838d204ffb2034f38",
+      "end.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "figure.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "metrics.json": "515ce596ca72c3c3bf1cf616d4afef9daecd03bd282a70fe13e0ae43afd6bc4f",
+      "native-f15.png": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
+      "profile.png": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+      "X-dense.jpg": "9c2a5ccf45d6c25adc04a081cdd8daf32e364a15babf924ee11f6f7f6bdb761e",
+      "X-frames.jpg": "5196ac0ac5a42954a215342134b9bc2b69e2d5fc3a7e48e16d2b97ca685250b7",
+      "X.mp4": "baa43568232f8d0e10d1afd642f0777dd29abc48d44d3b8d3e9dcd67d813fc14",
+      "Y-dense.jpg": "e5fd75dd173f4e2744fbb3c47e2980d24eda1ef68da7c769a8804b84007c43ad",
+      "Y-frames.jpg": "7e4afc36ab8b064868dc8f96ae91b44fe0264bc5907ccfaf4c5b48d0a0bce8df",
+      "Y.mp4": "509de28b73a662b6f1d1856bcad481602613f805ad8d3635395a27dd42fafbd9"
+    }
+  }
+}

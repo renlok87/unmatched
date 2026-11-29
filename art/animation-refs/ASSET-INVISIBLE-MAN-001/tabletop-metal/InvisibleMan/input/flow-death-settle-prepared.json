@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "InvisibleMan-DeathSettle",
+  "projectTitle": "Unmatched — InvisibleMan DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+    "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+    "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-death-f21.png",
+    "endSHA256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "invisible-man-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+    "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+      "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "InvisibleMan",
+    "assetId": "ASSET-INVISIBLE-MAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_DeathSettle.AM_InvisibleMan_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_DeathSettle.uasset",
+      "sha256": "740e6304566fe3c39925406f860046d170fdfa091036e65bf50de607125e129f"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_DeathSettle.fbx",
+      "sha256": "5010734d5122ac5aea9954728f8b92f8523694f8de539cb5fee34eb98a0fa229"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "InvisibleMan-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/run.json",
+        "sha256": "40f61eeec018b44668953cf39516c6c2707e346dd9e5a09280260a3ea02cff3c"
+      }
+    },
+    {
+      "id": "InvisibleMan-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/run.json",
+        "sha256": "63661c1e7f135d1c3a751a943a1a163c7a4e2d9a4a012654e56956ce55ebb0bb"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-death-f21.png",
+    "sha256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+    "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-death-settle.json",
+    "proofSHA256": "8e09ed393a346e6dc69311e8e597c199820af30cbb896e7a6983a6a3285325e0",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

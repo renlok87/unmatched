@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "InvisibleMan-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "3ae0616df41e70d033b3d5b84efc312e88587fe11489d1684f80a4fead008fa3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-39.9 dBFS) and Y (-41.6 dBFS) exceed -60 dBFS audio limit, and both overshoot end.png at f60-f76 and rise back up in the tail instead of holding end.png (tailF72_end_maxUpE X=11.15, Y=10.11). Y is preferred for timing_cue_only due to on-time f20 break, closer f48-f52 settle (up_E 7.49), and lower lower-body drift (6.20 vs 7.22)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X and Y fail silent audio (max_volume -39.9 and -41.6 dBFS > -60 dBFS), overshoot end.png past f55 into a deep bow (f72 mad 14.42 / 14.62; tailF72_end_maxUpE 11.15 / 10.11), and rise back up in the tail instead of holding end.png motionless through f95 (tailF85_end_maxLoS 7.22 / 5.01)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -39.9 dBFS). Holds f0-f20 (startHoldF0_16_maxUpS=2.16), breaks late at f24 (up_S=4.57), passes near end.png at f48 (up_E=9.20), overshoots into a deeper bow at f56-f76 (f72 mad=14.42, up_E=11.15, maxLowerVsStart=7.22), and rises back up f80-f93 (f93 up_E=7.10, tailF72_end_maxUpE=11.15, tailF85_end_maxLoS=7.22, maxPedS=2.20).",
+    "Y": "Non-silent audio (max -41.6 dBFS). Holds f0-f16 (startHoldF0_16_maxUpS=2.16), breaks on time at f20 (up_S=4.66), reaches near end.png at f48-f52 (up_E 7.49-7.50), overshoots into a deeper bow at f60-f76 (f72 mad=14.62, up_E=10.11, maxLowerVsStart=6.20), and rises back up f80-f93 (f93 up_E=8.46, tailF72_end_maxUpE=10.11, tailF85_end_maxLoS=5.01, maxPedS=2.22)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_InvisibleMan_DeathSettle remains authority. Both X and Y fail silent audio (-39.9 / -41.6 dBFS), overshoot end.png past f55 into a deep bow (f72 up_E 11.15 / 10.11), and rise back up in the tail. Primary noted Y f16-f52 on-time bow onset while adversarial rejected cues due to deep overshoot and non-holding tail."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/ref.mp4",
+      "sha256": "9455552d50ba4c509787c2ba9f509cfc49226c93ebf2d53a94f98807545c2aee"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/ref.mp4",
+      "sha256": "ffac56d1059c811cd3f4b787f83837a9cc7baf0036ed34530fe0337ef0174c82"
+    }
+  ],
+  "packet": {
+    "packetId": "3ae0616df41e70d033b3d5b84efc312e88587fe11489d1684f80a4fead008fa3",
+    "clipId": "InvisibleMan-DeathSettle",
+    "variantMapSha256": "3305c78371e5a0008f3a0ca3270b690d700f42848e64220b016a40767aa0f9c2",
+    "payloadSha256": {
+      "brief.md": "f316484e8d17035500b98b9a1e92031e97eabc948b6386918d9d3d02c21c77f3",
+      "end.png": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+      "figure.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "metrics.json": "bdbfd01f24d4166cdb87960499741e592d303effa05e9a10a7f2f6d4c6951aac",
+      "profile.png": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+      "X-dense.jpg": "3ccc92e7d805241143c09cfe2d2eec21b821a47bac6bcf570b4006afe44955a8",
+      "X-frames.jpg": "c2509454a8352cb90e5aa52aa6f4491fcedd693f34b2bfa5428a2bb32ae28f06",
+      "X.mp4": "99f07fdd72575780c2a60cfb35805e634c9928a98ce4be13e79b87e5ee30b959",
+      "Y-dense.jpg": "f9136f5c57670aee90ce0c017d37719b7a39fcdee864a75c7ad6abfe22aee950",
+      "Y-frames.jpg": "a71e82bea885c6c44374ea1c86d8905357ffbfa8e2e8738474e1a2b7cc446a02",
+      "Y.mp4": "56dadf37eb76482c2cb2fe2603a96f0ad6021a55dc3e79bafc25df67cea0726e"
+    }
+  }
+}

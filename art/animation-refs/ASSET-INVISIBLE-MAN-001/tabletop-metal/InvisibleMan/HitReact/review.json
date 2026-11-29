@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "InvisibleMan-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "57d57a829e64e570b164036ac187ad9aba2c887c62f2623f50de6adb38df1db3",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-0.7 dBFS) and Y (-29.0 dBFS) fail silent audio (<= -60 dBFS); X spawns added impact-line VFX at f44 with maxPedestalVsStart 8.78, yaw (maxLowerVsStart 14.35), and tailF72_end_maxUpE 10.43; Y breaks Start at f12-f16 (startHoldF0_16_maxUpS 11.70) into an oversized deep waist-bow (mad 16.23)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-0.7 / -29.0 dBFS > -60 dBFS); X explodes at f44 with radial impact VFX, maxPedestalVsStart 8.78, and tailF72_end_maxUpE 10.43; Y breaks 14f early at f12 (startHoldF0_16_maxUpS 11.70) into an oversized double-beat hunch (mad 16.23, maxLowerVsStart 7.15)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -0.7 dBFS). Over-holds Start through f30 (up_S=2.05), then explodes at f43-f44 (target recovery frame) with hallucinated radial impact-spike/spark VFX around head/chest, heavy blur, massive pedestal jump (f44 ped_S=8.78, f43 mad=18.69, maxLowerVsStart=14.35, maxBgS=3.54), and sideways yaw lingering through f72 (tailF72_end_maxUpE=10.43) before recovering around f80-f82.",
+    "Y": "Non-silent audio (max -29.0 dBFS). Severe early Start break at f12-f16 (up_S 5.87->11.70, startHoldF0_16_maxUpS=11.70 vs f26 hold) into an oversized double-beat deep waist hunch at f24-f32 peaking at f26 (mad=16.23, maxLowerVsStart=7.15, maxPedestalVsStart=2.71), missing f44 recovery (f44 up_E=4.71) before settling f56-f93 (tailF72_end_maxUpE=2.94, maxBgS=3.10)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_InvisibleMan_HitReact remains authority. Both X and Y fail silent audio (-0.7 / -29.0 dBFS); X explodes at f44 with radial impact-line VFX, ped_S=8.78, and sideways yaw lingering through f72; Y breaks Start 14f early at f12 into an oversized double-beat waist hunch."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/ref.mp4",
+      "sha256": "66f4cc5b34865824a37a314ffe33fb1011570d205c6910782688ec6f245c7c13"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/ref.mp4",
+      "sha256": "126e08189137ad0318cfddc93c995aa7aec94d4130bc34281aeb608b6621d658"
+    }
+  ],
+  "packet": {
+    "packetId": "57d57a829e64e570b164036ac187ad9aba2c887c62f2623f50de6adb38df1db3",
+    "clipId": "InvisibleMan-HitReact",
+    "variantMapSha256": "7587bb73c656f33ae3031d28e8afe30d3abc57edb4ab3696d9e501b0886fe3cf",
+    "payloadSha256": {
+      "brief.md": "78e2f4e5a4b589abe25644102eb69af67556fcdb27ae62ab6f0db970d4cd3dab",
+      "end.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "figure.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "metrics.json": "d1e752b7c7f621fc6fa2fcc88873474afb6c910ba2b282670c8b6aef0c61a82d",
+      "native-f2.png": "cd97dc0f94ba018f9fd1bdf6dfe82adf1fb4e143719a9044fdcb791f94c4dc28",
+      "profile.png": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+      "X-dense.jpg": "2d1190430fd81874cb4aeaa1885eef86bbf200f9216cde46e8634cbb30000ab7",
+      "X-frames.jpg": "5ff8262c3d62ac6a6c843389f45b73fd23faa996692501cc03400a11797ab422",
+      "X.mp4": "2aa80691b519bbaefcb5e92aca3750a0cd6bea8606904f4fb40a485aec619471",
+      "Y-dense.jpg": "5081df8ac09f038022befc372c6d1d18b6f383441023eff270998ee41852b92a",
+      "Y-frames.jpg": "b0364670148a55f676391dee034ac46f0fee26bab96b32c8d0b01aad18ed1d68",
+      "Y.mp4": "b4a320f2f2676373722ad8a17569f6a05c4f8e7087bed96e81294096a4a4281f"
+    }
+  }
+}

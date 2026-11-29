@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T19:09:27+00:00",
+  "updatedAt": "2026-11-29T19:30:52+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -31099,9 +31099,1085 @@
         "status": "retake",
         "path": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "InvisibleMan-Idle",
+      "projectTitle": "Unmatched — InvisibleMan Idle A-B",
+      "projectUrl": "https://flow.google.com/project/26dcccb5-c1c0-4d89-ae1e-d847318a37ce",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+        "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+          "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "InvisibleMan",
+        "assetId": "ASSET-INVISIBLE-MAN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.AM_InvisibleMan_Idle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 56,
+        "runtimeKeys": 57,
+        "runtimeLoop": true,
+        "durationSeconds": 2.3333333333333335,
+        "nativeBoardFrame": 15,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.uasset",
+          "sha256": "710c7f1a93997446c5bdbe3874a9017330017754ae4eb96266f4b9802793866b"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_Idle.fbx",
+          "sha256": "8a75ea25e5976ab802693880849ec8695ddd541fc483c04a0c55e12eda47d974"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "oneAccentAround": 1.4,
+        "exactEndFrom": 2.25,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json",
+      "variants": [
+        {
+          "id": "InvisibleMan-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4",
+            "sha256": "66b20a140b248c2754fbba046f79e43f6fc6ffbdf8f171978138619343638844"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+            "sha256": "c0d89bebba11c78fa4008f921e9b8f5dbcd97d4081b94551589d8e5289b9e5e9"
+          },
+          "submittedAt": "2026-11-29T19:11:04Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "ac755c12",
+          "mediaUrl": "https://flow.google.com/project/26dcccb5-c1c0-4d89-ae1e-d847318a37ce/edit/ed792821-b342-4ed0-917e-fd6f0142c5a9",
+          "downloadRequestedAt": "2026-11-29T19:13:01Z",
+          "downloadedAt": "2026-11-29T19:13:01.919779+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4",
+            "sha256": "66b20a140b248c2754fbba046f79e43f6fc6ffbdf8f171978138619343638844",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "352521"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Detective_miniature_head_scan_an…_ac755c12.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.3,
+              "max_volume": -36.3
+            }
+          },
+          "verifiedAt": "2026-11-29T19:14:23.284Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "35d21c14f46202292dc627d9e2086bc0684d0deafb8dbd34c3b75f3a8981b002",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json"
+          }
+        },
+        {
+          "id": "InvisibleMan-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4",
+            "sha256": "d329bf8e9e471e5570a16ea74492d5b232a8a9096c8ec00a7b8438553497cddc"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+            "sha256": "5d49e84f64eda986406ab58d6938806b94a93fdfa5e51b9cd37fb6835f7bc58b"
+          },
+          "submittedAt": "2026-11-29T19:12:07Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "b4fd244f",
+          "mediaUrl": "https://flow.google.com/project/26dcccb5-c1c0-4d89-ae1e-d847318a37ce/edit/2c0eaf9f-e6eb-4570-9f8c-ceb30df1ba3f",
+          "downloadRequestedAt": "2026-11-29T19:13:28Z",
+          "downloadedAt": "2026-11-29T19:13:28.946057+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4",
+            "sha256": "d329bf8e9e471e5570a16ea74492d5b232a8a9096c8ec00a7b8438553497cddc",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "289521"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Detective_miniature_breathing_an…_b4fd244f.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.2,
+              "max_volume": -29.1
+            }
+          },
+          "verifiedAt": "2026-11-29T19:14:23.284Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "35d21c14f46202292dc627d9e2086bc0684d0deafb8dbd34c3b75f3a8981b002",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-idle-f15.png",
+        "sha256": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-idle.json",
+        "proofSHA256": "3e12b7d3e399663ae9ecde6904ab006a2347ad900d8bb563a4a0269735929239",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "35d21c14f46202292dc627d9e2086bc0684d0deafb8dbd34c3b75f3a8981b002",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "InvisibleMan-LungeAttack",
+      "projectTitle": "Unmatched — InvisibleMan LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/73095ab2-d3d4-47e0-a265-c606f5a89b70",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+        "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+          "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "InvisibleMan",
+        "assetId": "ASSET-INVISIBLE-MAN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_LungeAttack.AM_InvisibleMan_LungeAttack",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 14,
+        "runtimeKeys": 15,
+        "runtimeLoop": false,
+        "durationSeconds": 0.5833333333333334,
+        "nativeBoardFrame": 7,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_LungeAttack.uasset",
+          "sha256": "de3d30a75dce00ef9de883707eab9f3b2e19667c187c0223d23e185d808bc4fc"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_LungeAttack.fbx",
+          "sha256": "40c9bac6cbae9c8c9c8b4d6874077a5db806a0cdbd81957a5f7913912ae03363"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 1.9,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/review.json",
+      "variants": [
+        {
+          "id": "InvisibleMan-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Короткий выпад грудью и вооружённым предплечьем вперёд с возвратом.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Press the upper torso slightly forward with a crisp compact forward thrust of the weapon forearm, then reset cleanly onto the original pedestal mark.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/ref.mp4",
+            "sha256": "fc30f83ae47da8ed19e3050a40994772623e2ef594c9d92f7fd733afd594c8f5"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/run.json",
+            "sha256": "1bffc7512cc6415abf7ba90358f43dab0e9fe3772adec3bb83dd84e5f8a932dd"
+          },
+          "submittedAt": "2026-11-29T19:15:10Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "225008ec",
+          "mediaUrl": "https://flow.google.com/project/73095ab2-d3d4-47e0-a265-c606f5a89b70/edit/9fa94c10-9a24-4ad6-b2e8-f54cb8e52cec",
+          "downloadRequestedAt": "2026-11-29T19:17:54Z",
+          "downloadedAt": "2026-11-29T19:17:54.789074+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/ref.mp4",
+            "sha256": "fc30f83ae47da8ed19e3050a40994772623e2ef594c9d92f7fd733afd594c8f5",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "410958"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_detective_striking_for…_225008ec.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.6,
+              "max_volume": -28.6
+            }
+          },
+          "verifiedAt": "2026-11-29T19:19:18.636Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f6d29cdd8c9f3cd2397d2b70935be79c90d6522c012dfbba638e03315842477b",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "InvisibleMan-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактный разворот плеча с подачей оружия вперёд и возвратом.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one compact forward strike accent around 1.45 s, return to exact Start by 1.90 s and hold through 4.00 s. Silent locked studio shot. Rotate the striking shoulder and chest slightly forward in one tight beat while the opposite arm balances cleanly, then return smoothly to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/ref.mp4",
+            "sha256": "ccb2c95c1c5fcd16628a046aafef6e54cba34ae1a3107713c0d065031454468c"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/run.json",
+            "sha256": "56b836082bbc7094cd3cd83830ed577ca07214ff6786df8588cf52603a6af769"
+          },
+          "submittedAt": "2026-11-29T19:16:21Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "fee7d547",
+          "mediaUrl": "https://flow.google.com/project/73095ab2-d3d4-47e0-a265-c606f5a89b70/edit/23c741b6-c2e4-407a-b251-f983b8232885",
+          "downloadRequestedAt": "2026-11-29T19:18:18Z",
+          "downloadedAt": "2026-11-29T19:18:19.172672+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/ref.mp4",
+            "sha256": "ccb2c95c1c5fcd16628a046aafef6e54cba34ae1a3107713c0d065031454468c",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "402483"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 42,
+                "seconds": 1.75
+              },
+              {
+                "frame": 60,
+                "seconds": 2.5
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Detective_miniature_striking_pose_fee7d547.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -61.8,
+              "max_volume": -32.0
+            }
+          },
+          "verifiedAt": "2026-11-29T19:19:18.636Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "f6d29cdd8c9f3cd2397d2b70935be79c90d6522c012dfbba638e03315842477b",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-lunge-f7.png",
+        "sha256": "ba355d872d7f4e5dfa37a78cbb48082c4a2af122417ba2f0b4b4e2dadd3d4960",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-lunge.json",
+        "proofSHA256": "529bfecf4555e6e5b504e93b9e0d710abed3b5e9b86166e8a8f8b8e47fba5415",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "f6d29cdd8c9f3cd2397d2b70935be79c90d6522c012dfbba638e03315842477b",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "InvisibleMan-HitReact",
+      "projectTitle": "Unmatched — InvisibleMan HitReact A-B",
+      "projectUrl": "https://flow.google.com/project/016e0c49-2062-46a7-bf8a-b17bb4065f19",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+        "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+          "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "InvisibleMan",
+        "assetId": "ASSET-INVISIBLE-MAN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_HitReact.AM_InvisibleMan_HitReact",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 10,
+        "runtimeKeys": 11,
+        "runtimeLoop": false,
+        "durationSeconds": 0.4166666666666667,
+        "nativeBoardFrame": 2,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_HitReact.uasset",
+          "sha256": "c2beac61d52306ac795ef76f79bbf30960879da96d282c1d74b490f5b4d24775"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_HitReact.fbx",
+          "sha256": "e0480a482b8f345e202b87ea2e8c94f1afe0da122c17263d3d5a336800dc57d9"
+        }
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 1.1,
+        "oneAccentAround": 1.35,
+        "exactEndFrom": 1.85,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/review.json",
+      "variants": [
+        {
+          "id": "InvisibleMan-HitReact-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/ref.mp4",
+            "sha256": "66f4cc5b34865824a37a314ffe33fb1011570d205c6910782688ec6f245c7c13"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/run.json",
+            "sha256": "355db927a3029a16eff2f3214ab21c03d91bf55fcefb1ee3da0919d5d8f0c33c"
+          },
+          "submittedAt": "2026-11-29T19:20:09Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "fe58a749",
+          "mediaUrl": "https://flow.google.com/project/016e0c49-2062-46a7-bf8a-b17bb4065f19/edit/36680387-c733-4525-8474-3ed33313235a",
+          "downloadRequestedAt": "2026-11-29T19:22:55Z",
+          "downloadedAt": "2026-11-29T19:22:56.271009+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/ref.mp4",
+            "sha256": "66f4cc5b34865824a37a314ffe33fb1011570d205c6910782688ec6f245c7c13",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "373182"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Detective_miniature_flinching_on…_fe58a749.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -62.0,
+              "max_volume": -29.0
+            }
+          },
+          "verifiedAt": "2026-11-29T19:24:15.042Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "57d57a829e64e570b164036ac187ad9aba2c887c62f2623f50de6adb38df1db3",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/review.json"
+          }
+        },
+        {
+          "id": "InvisibleMan-HitReact-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/ref.mp4",
+            "sha256": "126e08189137ad0318cfddc93c995aa7aec94d4130bc34281aeb608b6621d658"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/run.json",
+            "sha256": "7cbc0ea82da937d58d516583921c5329d5ef76a1be32db7d84e34dfbb2c7aefc"
+          },
+          "submittedAt": "2026-11-29T19:21:12Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "05505fd9",
+          "mediaUrl": "https://flow.google.com/project/016e0c49-2062-46a7-bf8a-b17bb4065f19/edit/0a1be792-b555-498b-962b-83abef6b5493",
+          "downloadRequestedAt": "2026-11-29T19:23:15Z",
+          "downloadedAt": "2026-11-29T19:23:15.759396+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/ref.mp4",
+            "sha256": "126e08189137ad0318cfddc93c995aa7aec94d4130bc34281aeb608b6621d658",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "426714"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 20,
+                "seconds": 0.833
+              },
+              {
+                "frame": 34,
+                "seconds": 1.417
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 62,
+                "seconds": 2.583
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_detective_flinching_on…_05505fd9.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -24.1,
+              "max_volume": -0.7
+            }
+          },
+          "verifiedAt": "2026-11-29T19:24:15.042Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "57d57a829e64e570b164036ac187ad9aba2c887c62f2623f50de6adb38df1db3",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/review.json"
+          }
+        }
+      ],
+      "peakControl": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-hit-f2.png",
+        "sha256": "cd97dc0f94ba018f9fd1bdf6dfe82adf1fb4e143719a9044fdcb791f94c4dc28",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-hit-react.json",
+        "proofSHA256": "5a820c46aa1d48f3fe7fce77b92fda6fdb676bb369eafcdbb59aa0df5153bf7f",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "57d57a829e64e570b164036ac187ad9aba2c887c62f2623f50de6adb38df1db3",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/review.json"
+      }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "clip": "InvisibleMan-DeathSettle",
+      "projectTitle": "Unmatched — InvisibleMan DeathSettle A-B",
+      "projectUrl": "https://flow.google.com/project/01517ab9-5655-450f-9fe0-d59e700ef0f4",
+      "status": "verified",
+      "input": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+        "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+        "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-death-f21.png",
+        "endSHA256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "invisible-man-death-f21.png",
+        "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+        "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+          "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ]
+      },
+      "runtimeBaseline": {
+        "fighterKey": "InvisibleMan",
+        "assetId": "ASSET-INVISIBLE-MAN-001",
+        "sourceGate": "source_identified",
+        "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_DeathSettle.AM_InvisibleMan_DeathSettle",
+        "runtimeFPS": 24,
+        "runtimeIntervals": 21,
+        "runtimeKeys": 22,
+        "runtimeLoop": false,
+        "durationSeconds": 0.875,
+        "nativeBoardFrame": 18,
+        "installedAnimation": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_DeathSettle.uasset",
+          "sha256": "740e6304566fe3c39925406f860046d170fdfa091036e65bf50de607125e129f"
+        },
+        "animationFBX": {
+          "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_DeathSettle.fbx",
+          "sha256": "5010734d5122ac5aea9954728f8b92f8523694f8de539cb5fee34eb98a0fa229"
+        },
+        "terminalFrame": 21
+      },
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.7,
+        "exactEndFrom": 2.2,
+        "holdEndUntil": 4
+      },
+      "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json",
+      "variants": [
+        {
+          "id": "InvisibleMan-DeathSettle-A",
+          "variant": "A",
+          "status": "verified",
+          "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/ref.mp4",
+            "sha256": "9455552d50ba4c509787c2ba9f509cfc49226c93ebf2d53a94f98807545c2aee"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/run.json",
+            "sha256": "40f61eeec018b44668953cf39516c6c2707e346dd9e5a09280260a3ea02cff3c"
+          },
+          "submittedAt": "2026-11-29T19:25:32Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "3696309d",
+          "mediaUrl": "https://flow.google.com/project/01517ab9-5655-450f-9fe0-d59e700ef0f4/edit/e9b204ac-8b52-4993-8092-e95860fa4029",
+          "downloadRequestedAt": "2026-11-29T19:27:47Z",
+          "downloadedAt": "2026-11-29T19:27:47.892546+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/ref.mp4",
+            "sha256": "9455552d50ba4c509787c2ba9f509cfc49226c93ebf2d53a94f98807545c2aee",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "353952"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Detective_miniature_bowing_head_3696309d.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -66.7,
+              "max_volume": -41.6
+            }
+          },
+          "verifiedAt": "2026-11-29T19:29:09.277Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3ae0616df41e70d033b3d5b84efc312e88587fe11489d1684f80a4fead008fa3",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json"
+          }
+        },
+        {
+          "id": "InvisibleMan-DeathSettle-B",
+          "variant": "B",
+          "status": "verified",
+          "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+          "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+          "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/ref.mp4",
+            "sha256": "ffac56d1059c811cd3f4b787f83837a9cc7baf0036ed34530fe0337ef0174c82"
+          },
+          "previousPreparedReceipt": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/run.json",
+            "sha256": "63661c1e7f135d1c3a751a943a1a163c7a4e2d9a4a012654e56956ce55ebb0bb"
+          },
+          "submittedAt": "2026-11-29T19:26:48Z",
+          "inputVerified": true,
+          "downloadedFileSuffix": "881f41a6",
+          "mediaUrl": "https://flow.google.com/project/01517ab9-5655-450f-9fe0-d59e700ef0f4/edit/7563307b-9a84-42d8-a6b9-09624b7a0072",
+          "downloadRequestedAt": "2026-11-29T19:28:05Z",
+          "downloadedAt": "2026-11-29T19:28:06.360865+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/ref.mp4",
+            "sha256": "ffac56d1059c811cd3f4b787f83837a9cc7baf0036ed34530fe0337ef0174c82",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "361767"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 17,
+                "seconds": 0.708
+              },
+              {
+                "frame": 30,
+                "seconds": 1.25
+              },
+              {
+                "frame": 46,
+                "seconds": 1.917
+              },
+              {
+                "frame": 66,
+                "seconds": 2.75
+              },
+              {
+                "frame": 95,
+                "seconds": 3.958
+              }
+            ],
+            "downloadedFilename": "Miniature_detective_dropping_sho…_881f41a6.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -64.5,
+              "max_volume": -39.9
+            }
+          },
+          "verifiedAt": "2026-11-29T19:29:09.277Z",
+          "review": {
+            "winner": "none",
+            "preferredConcept": "none",
+            "packetId": "3ae0616df41e70d033b3d5b84efc312e88587fe11489d1684f80a4fead008fa3",
+            "status": "retake",
+            "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json"
+          }
+        }
+      ],
+      "terminalControl": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-death-f21.png",
+        "sha256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-death-settle.json",
+        "proofSHA256": "8e09ed393a346e6dc69311e8e597c199820af30cbb896e7a6983a6a3285325e0",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      },
+      "review": {
+        "winner": "none",
+        "preferredConcept": "none",
+        "packetId": "3ae0616df41e70d033b3d5b84efc312e88587fe11489d1684f80a4fead008fa3",
+        "status": "retake",
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/DeathSettle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "InvisibleMan-Idle-A",
+  "nextGenerationVariant": "DrJekyll-Idle-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -31117,22 +32193,22 @@
       "outputCount": 1,
       "quotedCreditsPerGeneration": 5
     },
-    "clip": "InvisibleMan-Idle",
-    "projectTitle": "Unmatched — InvisibleMan Idle A-B",
+    "clip": "DrJekyll-Idle",
+    "projectTitle": "Unmatched — DrJekyll Idle A-B",
     "projectUrl": null,
     "status": "prepared",
     "input": {
-      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
-      "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
-      "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
-      "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+      "sha256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
+      "endPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.png",
+      "endSHA256": "0c66ff86aef29d438d728fa8f7b44d75f80e5f66dcbed8f1e39657513ac7c87a",
       "flowAssetName": "gemini-landscape.png",
       "flowEndAssetName": "gemini-landscape.png",
-      "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
-      "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+      "profileCheck": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/side.png",
+      "profileCheckSHA256": "5201c3fddacc8e5e1b855bacdde0d6e8063e8692ae3ed0a171b6485e7ce45387",
       "studioReceipt": {
-        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
-        "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+        "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/gemini-landscape.json",
+        "sha256": "ea992d20ed7724eee6f675739cb46a69130f0a526fccdebbe2189d3298e57050"
       },
       "studioRecipe": {
         "path": "tools/art/render_tabletop_gemini_input.py",
@@ -31144,10 +32220,10 @@
       ]
     },
     "runtimeBaseline": {
-      "fighterKey": "InvisibleMan",
-      "assetId": "ASSET-INVISIBLE-MAN-001",
+      "fighterKey": "DrJekyll",
+      "assetId": "ASSET-DR-JEKYLL-001",
       "sourceGate": "source_identified",
-      "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.AM_InvisibleMan_Idle",
+      "runtimeAsset": "/Game/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.AM_DrJekyll_Idle",
       "runtimeFPS": 24,
       "runtimeIntervals": 56,
       "runtimeKeys": 57,
@@ -31155,12 +32231,12 @@
       "durationSeconds": 2.3333333333333335,
       "nativeBoardFrame": 15,
       "installedAnimation": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_Idle.uasset",
-        "sha256": "710c7f1a93997446c5bdbe3874a9017330017754ae4eb96266f4b9802793866b"
+        "path": "unreal/Unmatched/Content/PipelineCandidates/DrJekyll/H2Anim/AM_DrJekyll_Idle.uasset",
+        "sha256": "3c4e0311c9ba96da15748676630affb39ca6a4dde9793c5b707657e0627e13a5"
       },
       "animationFBX": {
-        "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_Idle.fbx",
-        "sha256": "8a75ea25e5976ab802693880849ec8695ddd541fc483c04a0c55e12eda47d974"
+        "path": "art/pipeline-candidates/ASSET-DR-JEKYLL-001/20261129-combat-motion-source/AM_DrJekyll_Idle.fbx",
+        "sha256": "cb5afd78bc19f365befb9c19ab569eae0d3ec98793ec0e40bae61de643c0e8e3"
       }
     },
     "referenceTimingSeconds": {
@@ -31169,36 +32245,36 @@
       "exactEndFrom": 2.25,
       "holdEndUntil": 4
     },
-    "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/review.json",
+    "reviewPath": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/review.json",
     "variants": [
       {
-        "id": "InvisibleMan-Idle-A",
+        "id": "DrJekyll-Idle-A",
         "variant": "A",
         "status": "prepared",
         "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
-        "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
-        "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
+        "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+        "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/ref.mp4"
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/A/run.json",
-          "sha256": "c0d89bebba11c78fa4008f921e9b8f5dbcd97d4081b94551589d8e5289b9e5e9"
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/A/run.json",
+          "sha256": "a0ae458badbc14a4b0c82bf766d31ae4236b655e82a735d5d9b8ab6e49502c32"
         }
       },
       {
-        "id": "InvisibleMan-Idle-B",
+        "id": "DrJekyll-Idle-B",
         "variant": "B",
         "status": "prepared",
         "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
-        "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
-        "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
+        "prompt": "Four seconds of the exact silver Victorian gentleman scientist tabletop miniature in the identical supplied Start and End images. Keep his sculpted face, sideburns, closed mouth, wavy parted hair, tailored long tailcoat over buttoned waistcoat and cravat, right hand holding the single strapped doctor satchel bag, raised left hand holding the single small round glass flask intact, both dress shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+        "resultReceipt": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
         "export": {
-          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/ref.mp4"
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/ref.mp4"
         },
         "previousPreparedReceipt": {
-          "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/Idle/B/run.json",
-          "sha256": "5d49e84f64eda986406ab58d6938806b94a93fdfa5e51b9cd37fb6835f7bc58b"
+          "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/Idle/B/run.json",
+          "sha256": "b15dad2f919ae003ad09494d9a976fccb71d621c64f898b10b20317a4fa9e708"
         }
       }
     ],
@@ -31207,10 +32283,10 @@
       "frame": 15,
       "fps": 24,
       "timeSeconds": 0.625,
-      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-idle-f15.png",
-      "sha256": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
-      "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-idle.json",
-      "proofSHA256": "3e12b7d3e399663ae9ecde6904ab006a2347ad900d8bb563a4a0269735929239",
+      "path": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/dr-jekyll-idle-f15.png",
+      "sha256": "52485220025febaa73458fa433392599f625522933343d76c8848e3f774bf87b",
+      "proof": "art/animation-refs/ASSET-DR-JEKYLL-001/tabletop-metal/DrJekyll/input/flow-native-idle.json",
+      "proofSHA256": "2c413087a0fbbf6058467edbc90525862dde919c9f7cba152b743e8f772a6638",
       "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
     }
   },
@@ -32667,6 +33743,62 @@
         "sha256": "c2aaa3c3c1c6aa6ad5028f12b2f8b28be3678f3dbf74fc468fb5cdef6fdba21e",
         "proof": "art/animation-refs/ASSET-SISTER-WIFE-001/tabletop-metal/SisterWife/input/flow-native-death-settle.json",
         "proofSHA256": "8ffbaeaff550117dd4110f5f985ad14ae1ab1eff7a99c4592eb103b4e4316041",
+        "use": "Upload this exact rendering for Flow End. Original stock is Start."
+      }
+    },
+    "InvisibleMan-Idle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 15,
+        "fps": 24,
+        "timeSeconds": 0.625,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-idle-f15.png",
+        "sha256": "9d93b08127d8ca084aaf8b602023be54d387708f27ea1585e8f2604a5e519d33",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-idle.json",
+        "proofSHA256": "3e12b7d3e399663ae9ecde6904ab006a2347ad900d8bb563a4a0269735929239",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "InvisibleMan-LungeAttack": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 7,
+        "fps": 24,
+        "timeSeconds": 0.2916666666666667,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-lunge-f7.png",
+        "sha256": "ba355d872d7f4e5dfa37a78cbb48082c4a2af122417ba2f0b4b4e2dadd3d4960",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-lunge.json",
+        "proofSHA256": "529bfecf4555e6e5b504e93b9e0d710abed3b5e9b86166e8a8f8b8e47fba5415",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "InvisibleMan-HitReact": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 2,
+        "fps": 24,
+        "timeSeconds": 0.08333333333333333,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-hit-f2.png",
+        "sha256": "cd97dc0f94ba018f9fd1bdf6dfe82adf1fb4e143719a9044fdcb791f94c4dc28",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-hit-react.json",
+        "proofSHA256": "5a820c46aa1d48f3fe7fce77b92fda6fdb676bb369eafcdbb59aa0df5153bf7f",
+        "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+      }
+    },
+    "InvisibleMan-DeathSettle": {
+      "status": "control_prepared",
+      "control": {
+        "status": "control_prepared",
+        "frame": 21,
+        "fps": 24,
+        "timeSeconds": 0.875,
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-death-f21.png",
+        "sha256": "41e4ba59e528ba67a2107fc2e3d74740405a450db2dc09903f332fba4a3bdaf7",
+        "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-death-settle.json",
+        "proofSHA256": "8e09ed393a346e6dc69311e8e597c199820af30cbb896e7a6983a6a3285325e0",
         "use": "Upload this exact rendering for Flow End. Original stock is Start."
       }
     }

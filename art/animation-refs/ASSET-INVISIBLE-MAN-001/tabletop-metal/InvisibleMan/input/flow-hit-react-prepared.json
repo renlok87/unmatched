@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "InvisibleMan-HitReact",
+  "projectTitle": "Unmatched — InvisibleMan HitReact A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+    "sha256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+    "endPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.png",
+    "endSHA256": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/side.png",
+    "profileCheckSHA256": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/gemini-landscape.json",
+      "sha256": "04c94ffb05a5c9cb9d60812f57a904989d2f84dc8de231d76bec142feff9f70c"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "InvisibleMan",
+    "assetId": "ASSET-INVISIBLE-MAN-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_HitReact.AM_InvisibleMan_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/InvisibleMan/H2Anim/AM_InvisibleMan_HitReact.uasset",
+      "sha256": "c2beac61d52306ac795ef76f79bbf30960879da96d282c1d74b490f5b4d24775"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-INVISIBLE-MAN-001/20261129-combat-motion-source/AM_InvisibleMan_HitReact.fbx",
+      "sha256": "e0480a482b8f345e202b87ea2e8c94f1afe0da122c17263d3d5a336800dc57d9"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.35,
+    "exactEndFrom": 1.85,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/review.json",
+  "variants": [
+    {
+      "id": "InvisibleMan-HitReact-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Резкий короткий откат груди и головы назад от удара с быстрым восстановлением.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Jolt the upper torso and head slightly back in a compact hit recoil without shifting the feet or weapon base, then settle immediately back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/A/run.json",
+        "sha256": "355db927a3029a16eff2f3214ab21c03d91bf55fcefb1ee3da0919d5d8f0c33c"
+      }
+    },
+    {
+      "id": "InvisibleMan-HitReact-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Компактное содрогание плеч и корпуса назад-вбок с возвратом в стойку.",
+      "prompt": "Four seconds of the exact silver bandaged detective tabletop miniature in the identical supplied Start and End images. Keep his fedora hat, round dark goggles, bandaged head and face, upturned trenchcoat collar, buttoned long trenchcoat over vest and tie, gloved right hand at waist and left hand hanging loose without extra props, tailored trousers and laced shoes planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 1.10 s. Make one crisp short recoil flinch around 1.35 s, recover to exact Start by 1.85 s and hold through 4.00 s. Silent locked studio shot. Absorb a sharp compact impact through the shoulders and chest with a brief slight lean back and twist, then steady back into exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/HitReact/B/run.json",
+        "sha256": "7cbc0ea82da937d58d516583921c5329d5ef76a1be32db7d84e34dfbb2c7aefc"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 2,
+    "fps": 24,
+    "timeSeconds": 0.08333333333333333,
+    "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/invisible-man-hit-f2.png",
+    "sha256": "cd97dc0f94ba018f9fd1bdf6dfe82adf1fb4e143719a9044fdcb791f94c4dc28",
+    "proof": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/input/flow-native-hit-react.json",
+    "proofSHA256": "5a820c46aa1d48f3fe7fce77b92fda6fdb676bb369eafcdbb59aa0df5153bf7f",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

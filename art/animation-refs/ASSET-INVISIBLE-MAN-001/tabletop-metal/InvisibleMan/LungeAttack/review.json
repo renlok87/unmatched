@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "InvisibleMan-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "f6d29cdd8c9f3cd2397d2b70935be79c90d6522c012dfbba638e03315842477b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-28.6 dBFS) and Y (-32.0 dBFS) fail silent audio (<= -60 dBFS), both break Start early (startHoldF0_16_maxUpS 4.91 / 11.58), turn sideways with massive pedestal jumps (maxPedestalVsStart 5.82 / 5.64, maxLowerVsStart 10.19 / 10.23), and fail to recover or hold tail (tailF72_end_maxUpE 8.93 / 6.21)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (-28.6 / -32.0 dBFS > -60 dBFS), break Start early (startHoldF0_16_maxUpS 4.91 / 11.58), trigger massive pedestal/yaw spikes (maxPedestalVsStart 5.82 / 5.64, maxLowerVsStart 10.19 / 10.23), and fail f45-f46 recovery and tail hold (tailF72_end_maxUpE 8.93 / 6.21)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Non-silent audio (max -28.6 dBFS). Breaks Start early at f16 (up_S=4.91, startHoldF0_16_maxUpS=4.91 vs f26 hold) into a sideways-profile yawed lunge at f24-f25 (mad=15.44, maxPedestalVsStart=5.82, right-arm blur at f30), remains yawed across f44-f72+ (maxLowerVsStart=10.19, tailF72_end_maxUpE=8.93, f93 up_E=6.46, tailF85_end_maxLoS=6.14, maxBgS=3.09).",
+    "Y": "Non-silent audio (max -32.0 dBFS). Immediate Start break at f4-f12 (up_S 4.39->11.23, startHoldF0_16_maxUpS=11.58 vs f26 hold) with right-arm blur at f16 and a sideways-profile yawed lunge at f20-f24 (f20 mad=15.76, maxPedestalVsStart=5.64, maxLowerVsStart=10.23), failing f45-f46 recovery and tail hold (tailF72_end_maxUpE=6.21, f93 up_E=4.69, tailF85_end_maxLoS=4.17, maxBgS=3.09)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_InvisibleMan_LungeAttack remains authority. Both X and Y fail silent audio (-28.6 / -32.0 dBFS), break Start early (f16 / f4), trigger massive pedestal/yaw spikes (maxPedestalVsStart 5.82 / 5.64, maxLowerVsStart 10.19 / 10.23), and fail f45-f46 recovery and tail hold."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/A/ref.mp4",
+      "sha256": "fc30f83ae47da8ed19e3050a40994772623e2ef594c9d92f7fd733afd594c8f5"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-INVISIBLE-MAN-001/tabletop-metal/InvisibleMan/LungeAttack/B/ref.mp4",
+      "sha256": "ccb2c95c1c5fcd16628a046aafef6e54cba34ae1a3107713c0d065031454468c"
+    }
+  ],
+  "packet": {
+    "packetId": "f6d29cdd8c9f3cd2397d2b70935be79c90d6522c012dfbba638e03315842477b",
+    "clipId": "InvisibleMan-LungeAttack",
+    "variantMapSha256": "c032b2a360ce9d96db57efdbeaa7af52e841035e879f3865deea8c95df51342d",
+    "payloadSha256": {
+      "brief.md": "dbc83653b336218ffc6b3d1de261f0cad95c49131f3110688b1d1acef3934949",
+      "end.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "figure.png": "97ba1187cbeb9bddde51f695f9af68ef9470496c50c65ef947638316526a69f9",
+      "metrics.json": "301b8284d216f768aa158c34b5c74d627509781c315fa5c17aa8540dbd4bedf0",
+      "native-f7.png": "ba355d872d7f4e5dfa37a78cbb48082c4a2af122417ba2f0b4b4e2dadd3d4960",
+      "profile.png": "f22d550be202b00d34e1af6f3d8095bc7acc9db0479084719f2cf6c3c4e632e5",
+      "X-dense.jpg": "caaafa2c6504aca00c3a938cf42916cbb0ca78b480f0d905756a0bfd75710397",
+      "X-frames.jpg": "6894fb78d2dd355afde1702f70298060057594aa9dd0963c17efd7f0031fe0cf",
+      "X.mp4": "707519233b2b4a82700964f381e25f9d2bb31abd598c06a83d2f90932e763cb5",
+      "Y-dense.jpg": "38079144d968349cb19fb461f50b0c58b348c172d62efa9f7517b2c02ec548b8",
+      "Y-frames.jpg": "ecc7bf566691a0807a43cec3a6a913a884b89f0e50dc9cced13a531c2ba9d794",
+      "Y.mp4": "391c2f7239b407548bb018fe3be0d73699472359e7317fd34a8ac27ab69d5a84"
+    }
+  }
+}
