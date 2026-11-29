@@ -2,20 +2,143 @@
   "id": "Alice-LungeAttack-B",
   "clip": "Alice-LungeAttack",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
     "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
-    "profileCheck": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+    "endSHA256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+    "profileCheck": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/side.png",
+    "profileCheckSHA256": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.json",
+      "sha256": "86f74c4cbe8dacc1e35818c5db0356abf453ae501943e3f66d009bf47b397f89"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "viewDirection": [
+      0.8577452898025513,
+      -0.4631824791431427,
+      0.223013773560524
+    ],
+    "flowAssetProject": "https://flow.google.com/project/ed1a4df0-74da-4f04-95a6-c9200652c2be"
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Клинок справа, кисть и юбка читаются раздельно. Keep one sword in her own right hand and her empty left hand separate from her broad layered skirt. The sword starts pointing down outside the skirt and stays outside the skirt during the movement and final pose. Keep the shape and volume of the dress and blade. Резкий диагональный срез после нерешительного замаха. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "One locked studio shot of the exact silver Alice miniature in the two identical reference frames. Match the full figure, original face, layered dress and round silver pedestal; keep the same framing, gray background, light and scale. Both boots stay fixed on their original spots. Keep the original sword in her right grip, pointing down outside the skirt on the left of the image. Keep the empty left hand and skirt folds fixed. Hold the exact starting sculpture until 1.10 s. Make one small clear accent near 1.55 s, restore the exact starting sculpture by 2.10 s and hold it to 4.00 s. Trace one tiny downward diagonal with the right hand and existing sword just outside the skirt. Keep the tip clear of the pedestal and return directly to the start. Keep the shot silent.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/e7e72c1a-31b4-4bb7-93e7-79df014f0203",
+  "peakControl": {
+    "status": "unavailable",
+    "nativeFrame": null,
+    "stockNeutral": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+      "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21"
+    },
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+    "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+    "proof": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+      "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+    }
+  },
+  "plannedDirection": "Резкий диагональный срез после нерешительного замаха",
+  "boundedDirection": "Короткий диагональный жест кистью.",
+  "motion": "A small diagonal beat outside the skirt with a nearly fixed elbow and a downward blade.",
+  "resultReceipt": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/B/ref.mp4",
+    "sha256": "38e204d4d404f5fc883b896e37d70408dd7eeacb64358fd494bdc81884bd0ec6"
+  },
+  "submissionConfirmedAt": "2026-11-29T10:15:12.843Z",
+  "downloadedFileSuffix": "be13df50",
+  "mediaUrl": "https://flow.google.com/project/e7e72c1a-31b4-4bb7-93e7-79df014f0203/edit/46099fd2-ca3a-4d38-b0e4-68a9995ff86a",
+  "downloadRequestedAt": "2026-11-29T10:16:24.073Z",
+  "downloadedAt": "2026-11-29T10:16:25.325498+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/B/ref.mp4",
+    "sha256": "38e204d4d404f5fc883b896e37d70408dd7eeacb64358fd494bdc81884bd0ec6",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "404503"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 26,
+        "seconds": 1.083
+      },
+      {
+        "frame": 37,
+        "seconds": 1.542
+      },
+      {
+        "frame": 50,
+        "seconds": 2.083
+      },
+      {
+        "frame": 73,
+        "seconds": 3.042
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Silver_miniature_sword_movement_be13df50.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -66.8,
+      "max_volume": -37.7
+    }
+  },
+  "verifiedAt": "2026-11-29T10:16:32.341Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "4bd72e307f5085f69910fedbdce92edb2ed9dda14ce8d26ae82ba61b56f5b5eb",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Клинок справа, кисть и юбка читаются раздельно. Keep one sword in her own right hand and her empty left hand separate from her broad layered skirt. The sword starts pointing down outside the skirt and stays outside the skirt during the movement and final pose. Keep the shape and volume of the dress and blade. Резкий диагональный срез после нерешительного замаха. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/e7e72c1a-31b4-4bb7-93e7-79df014f0203"
 }

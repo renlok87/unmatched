@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Alice-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral for the static figure, with no native lunge clip, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "unavailable",
+    "nativeFrame": null,
+    "stockNeutral": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+      "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21"
+    },
+    "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/gemini-landscape.png",
+    "sha256": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+    "proof": {
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/input/flow-native-idle-rigid.json",
+      "sha256": "eb208ef927b8f9250854bb1bcfceffc5958a1cc53ebf4c6bb5bb132724e23fe0"
+    }
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "4bd72e307f5085f69910fedbdce92edb2ed9dda14ce8d26ae82ba61b56f5b5eb",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "sharedObservation": {
+    "X": "The figure turns towards the camera before the starting hold ends, while the single sword remains low and moves with the whole figure.",
+    "Y": "Opposite full-body turn moves both support patches and the sword crosses the projected skirt. At f37 the rotation is still the dominant motion. Neither holds stock from f50."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X near boot shifts about −3 px by f3, −8 by f9, and is near search limit at f13. No local stroke by f37. Y near boot reaches +9 px by f18 and turns almost throughout f21–54; sword passes over projected skirt. Both briefly near stock at f88 only. X AAC peak −37.7, Y −49.7 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X shows frontal turn by f5 and a low sword following through f26–62. Y near boot +7,+1 by f17 and near profile f37–65, with arm, empty hand, hair and boots rotating together. Rim is stable in both within 2 px. Both fail initial hold and f50–51 reset."
+    }
+  ],
+  "transfer": {
+    "status": "stock_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Neither clip isolates a short local sword accent from a turn of the figure or preserves the supports. There is no native lunge peak in the current runtime."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/A/ref.mp4",
+      "sha256": "889dc5e8c282671888fce3824ae8059ff8a28a02592e5ab1a846a01e2404aee2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-ALICE-001/tabletop-metal/Alice/LungeAttack/B/ref.mp4",
+      "sha256": "38e204d4d404f5fc883b896e37d70408dd7eeacb64358fd494bdc81884bd0ec6"
+    }
+  ],
+  "packet": {
+    "packetId": "4bd72e307f5085f69910fedbdce92edb2ed9dda14ce8d26ae82ba61b56f5b5eb",
+    "clipId": "Alice-LungeAttack",
+    "variantMapSha256": "b8c827f85a169d1ff36b976a343ba1e12ae46725ae1f70caa61ee33e230cd4e0",
+    "payloadSha256": {
+      "brief.md": "6f1d428c548f1623c85155b246540a88fbbc78f4365fe6a6b679f6ff18fccc66",
+      "figure.png": "7a49a66a4bf009b71e6e12f41ab83d781541ba1349b79c9a9d28e6d38db5eb21",
+      "profile.png": "7b78c81fd7ca33e5cc01320a121476e3bb6c70b74d0a5f6b37051c3812a4bad4",
+      "X-frames.jpg": "a5bdc5f85b0630243b9b9af3e7b3879c805c72adafa4103cfae2a78247d51824",
+      "X.mp4": "50384c965ae5322d72724520b70072d8c366d1bd3048131c0bb50364cd565747",
+      "Y-frames.jpg": "8fed06c955eddf7e4cf5575dae4154b470c8367de8827943ed4a962103e46a11",
+      "Y.mp4": "8dd5f261fe7b3d6451e0a87c493ee0e91e0a61ea8fbdcee9e68e122bae47e636"
+    }
+  }
+}
