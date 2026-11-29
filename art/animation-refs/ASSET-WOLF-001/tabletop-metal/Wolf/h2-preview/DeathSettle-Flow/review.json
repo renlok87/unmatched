@@ -1,0 +1,70 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-DeathSettle",
+  "packetId": "cdae6e80a2933d28caf923bea9660a78bd46e2876fafe0091a20c9551d08cdde",
+  "packet": {
+    "packetId": "cdae6e80a2933d28caf923bea9660a78bd46e2876fafe0091a20c9551d08cdde",
+    "clipId": "Wolf-H2-DeathSettle",
+    "variantMapSha256": "a443f01a29decaf886ae073c0ba106606e9d89c4fcd59930ccbb090a98722d7a",
+    "payloadSha256": {
+      "X.mp4": "efe147e04635d5d4021b1d0bbc7710e45093d10ecea7abdbe5e185d5104fccc8",
+      "Y.mp4": "5197962353a119bd252fc90918eefbc97076aa474a0e8ab8d06179d17cabd4a7",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "9b52d35985cf2143f980779b495541fb5dff5fd8d555d0f05bb9b4cb8940ac4f",
+      "Y-frames.jpg": "0541c4039ae411b622e58b069bae4781d648ce8c4298f483bbdb021fdfe6be4e",
+      "brief.md": "82223b13b14b7293185e4b5888001b1960f0c15e2362ceb44c1a4959683dc3a8"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "accentSeconds": null,
+      "evidence": [
+        "Inspected both 0.000–9.958 s at 0.250 s intervals and reviewed native contact crops. The wolf remains identifiable and the pedestal and camera appear fixed.",
+        "X: the tail extends beyond the left rim in projection at about 2.75–4.25 s. The screen-right forepaw lifts at 3.50–3.75 s and replants farther forward by 4.00 s. The other forepaw follows at 4.50–5.25 s. A distinct seated pose holds from about 5.50 s.",
+        "Y: the near forepaw rolls onto reduced toe support at 0.917–1.125 s and returns flat slightly offset by 2.000 s. The second front paw also rolls around 2.00–2.25 s. Shoulders drop around 1.75–2.25 s and the compact low pose holds from 4.00 s onward."
+      ],
+      "rigNotes": [
+        "Use Y only for the torso direction. Pin all original sole contacts, lock the root, keep the tail clear and hold terminal keys through frame 21 at 24 fps."
+      ],
+      "packetId": "cdae6e80a2933d28caf923bea9660a78bd46e2876fafe0091a20c9551d08cdde",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "X: the tail projects beyond the rim at about 2.50–4.20 s. The two forepaws visibly replant around 3.50–4.00 s and 4.50–5.17 s.",
+        "Y: its cleaner head and shoulder drop at 0.75–2.75 s and pelvic settle at 3.33–3.83 s are usable for timing. The near forepaw rolls and creeps around 0.83–1.50 s, followed by a shallower roll or drift around 1.83–2.33 s at the other forepaw.",
+        "Y shows no obvious airborne stride, which makes it the closer candidate. Neither the unmodified fixed-footprint constraint nor a 33.60 UU mesh radius can be established from the single view."
+      ],
+      "packetId": "cdae6e80a2933d28caf923bea9660a78bd46e2876fafe0091a20c9551d08cdde",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "evidence": [
+        "In a fixed native-coordinate crop, Y frames 22–27 (0.917–1.125 s) narrow from a broad sole to two central claw tips. Shadows can still touch the tips, so total toe detachment is unproven.",
+        "At Y frame 48 (2.000 s), the flatter toe group is about 6–8 source pixels screen-right of its starting position relative to the stationary plate. The offset persists at frame 60. The body direction and hold are useful, but the unmodified reference fails fixed-footprint support."
+      ],
+      "packetId": "cdae6e80a2933d28caf923bea9660a78bd46e2876fafe0091a20c9551d08cdde",
+      "choice": "retake"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "retake": "Wolf-H2-DeathSettle-Flow-R2",
+  "movementExcerpt": {
+    "variant": "A",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow/A/ref.mp4",
+    "sha256": "b9dd1fdd4d810cfa4abd25a4544877baca6c24b840b49783431e9232fbd35665",
+    "onset": 0.75,
+    "terminalHoldStart": 4.0,
+    "scope": "compact chest and pelvis timing only. Do not reuse paw or tail trajectories."
+  },
+  "audioObservation": "Flow generated peak audio of -20.3 dB in B despite the silent prompt."
+}
