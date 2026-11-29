@@ -2,20 +2,139 @@
   "id": "DrWatson-Idle-A",
   "clip": "DrWatson-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:32:49+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
     "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
-    "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png"
+    "endPath": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+    "endSHA256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+    "profileCheck": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/side.png",
+    "profileCheckSHA256": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.json",
+      "sha256": "22b7c09128172b182ef3b4b49c35bf259167aa4adb38f235755c2e26285a1cb9"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/gemini-landscape.png",
+      "sha256": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0"
+    }
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Doctor Watson tabletop miniature in a bowler and long coat. The original rigid sculpted revolver stays in his right hand and the original medical bag stays in his left hand, by its existing handle. Right and left are the character's own. Do not change the grips or add another prop, muzzle flash, smoke, projectiles, or another figure. Begin in the attached pose. Show one small shift of his shoulders to take the weight of the medical bag. The left shoulder rises slightly, the head follows with a brief glance aside, then both ease back. Keep both feet planted and the right hand quiet. Return to the exact starting pose and hold it."
+  "prompt": "Four-second locked studio Idle reference of this exact satin-silver Dr. Watson tabletop miniature. Use the same supplied neutral image as Start and End. The two shoes stay on their starting marks. Keep the round pedestal, camera, soft gray background and lighting fixed. Preserve the hat, mustache, face, cast overcoat, medical bag hanging from the left hand and the original revolver in the right hand. Keep both props rigid and attached to the original grips. Keep the original low-key held direction of the revolver, with no pointing or discharge. Hold the exact neutral through 0.55 s, make one extremely small upper-body movement around a single accent at 1.35 s, return to the exact neutral by 2.75 s and hold it to 4.00 s. No step, spin, independent bag swing, loose coat movement, second gesture, new objects, edits, effects or audio. Let the left shoulder make one tiny adjustment under the medical bag while the head gives a slight attentive glance. The bag follows the left hand as one rigid shape and stays beside the coat. Ease both back.",
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video motion reference for an original tabletop game. Use the attached image as the exact first frame. Keep the same satin silver sculpture, clothing, equipment, proportions, anatomy, and round pedestal. Keep the whole figure, equipment, and pedestal visible. Use one continuous locked landscape 16:9 view with the same grey studio backdrop and lighting. The pedestal is stationary. No camera motion, cuts, music, speech, sound effects, particles, or added objects. This is a Doctor Watson tabletop miniature in a bowler and long coat. The original rigid sculpted revolver stays in his right hand and the original medical bag stays in his left hand, by its existing handle. Right and left are the character's own. Do not change the grips or add another prop, muzzle flash, smoke, projectiles, or another figure. Begin in the attached pose. Show one small shift of his shoulders to take the weight of the medical bag. The left shoulder rises slightly, the head follows with a brief glance aside, then both ease back. Keep both feet planted and the right hand quiet. Return to the exact starting pose and hold it.",
+  "motion": "Перехватывает вес сумки движением плеча и оглядывается",
+  "resultReceipt": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/ref.mp4",
+    "sha256": "61abc7461bc0e083605d0d5660df97d735222836ccf2cb7f76998faa12d674c4"
+  },
+  "submissionConfirmedAt": "2026-11-29T08:43:51.484Z",
+  "generationReadyAt": "2026-11-29T08:44:49.601Z",
+  "mediaUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f/edit/7f988765-2b53-4846-8b14-15c8e14b0e4d",
+  "downloadRequestedAt": "2026-11-29T08:45:01.690Z",
+  "downloadedAt": "2026-11-29T08:45:01.835937+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/ref.mp4",
+    "sha256": "61abc7461bc0e083605d0d5660df97d735222836ccf2cb7f76998faa12d674c4",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "347174"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 13,
+        "seconds": 0.542
+      },
+      {
+        "frame": 32,
+        "seconds": 1.333
+      },
+      {
+        "frame": 65,
+        "seconds": 2.708
+      },
+      {
+        "frame": 86,
+        "seconds": 3.583
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figure_subtle_movement…_3bcd7bc3.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -70.4,
+      "max_volume": -38.8
+    }
+  },
+  "verifiedAt": "2026-11-29T08:45:46.131Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f",
+  "conversationUrl": "https://flow.google.com/project/350b24ff-3fce-48b6-a4d6-8754ba9ba84f",
+  "client": "Google Flow in Chrome",
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.png",
+    "sha256": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.json",
+    "proofSHA256": "f89244ae6a55dacb15f4a68caa0fe9c831e0b746af2f39a30bf384954753659a",
+    "frame": 26,
+    "fps": 24,
+    "use": "Exact installed Idle f26 as supplemental amplitude check. Approved static neutral at Start/End differs slightly from animated f0."
+  },
+  "review": {
+    "status": "retake",
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "a6d1ec05dd52d8f31227bab3fb0525505ab88255f011c0d61b78b35f8c183503",
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/review.json"
+  }
 }

@@ -1,0 +1,104 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "DrWatson-Idle",
+  "packetId": "a6d1ec05dd52d8f31227bab3fb0525505ab88255f011c0d61b78b35f8c183503",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the chosen neutral and installed Idle f26; both verdicts were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.png",
+    "sha256": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
+    "proof": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/input/flow-idle-peak.json",
+    "proofSHA256": "f89244ae6a55dacb15f4a68caa0fe9c831e0b746af2f39a30bf384954753659a",
+    "frame": 26,
+    "fps": 24,
+    "use": "Exact installed Idle f26 as supplemental amplitude check. Approved static neutral at Start/End differs slightly from animated f0."
+  },
+  "sharedObservation": {
+    "X": "Motion starts before f13. Near shoe shifts 8–9 px left around f32–36 while the rim remains broadly registered. Main crest around f33–37, almost neutral f64, second sway during f66–86, then drift at f89–93. Bag turns with the hand.",
+    "Y": "Initial neutral and shoes are steadier. By f25–31 the tiny right-hand prop becomes longer. The raised arm puts its tip above the hat by f43 and remains raised at f66. The nearest neutral at f86–88 is followed by further drift."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "preferenceForCue": "X",
+      "evidence": "X begins f1–5, near shoe ~(-9,-3)px at f36 and a second crest f76. Y opens stable to f19, with a long raised prop at f43–70 and drift after f88."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "preferenceForCue": "Y",
+      "evidence": "X near shoe ~(-8,-2)px at f32 and reverses into a second sway f72–82. Y soles remain registered through most of the clip, but prop distortion starts f25–28 and its target neutral f66 still shows a raised arm."
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          8,
+          16
+        ],
+        "seconds": [
+          0.333,
+          0.667
+        ],
+        "motion": "Direction of the early head and upper-chest turn as a still pose cue."
+      },
+      {
+        "alias": "Y",
+        "variant": "B",
+        "frames": [
+          17,
+          22
+        ],
+        "seconds": [
+          0.708,
+          0.917
+        ],
+        "motion": "Small head and chest easing before the miniature prop changes shape."
+      }
+    ],
+    "rigNotes": "Use installed f26 for amplitude and the approved still for neutral. Neither review endorses generated timing or a full transfer."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/A/ref.mp4",
+      "sha256": "61abc7461bc0e083605d0d5660df97d735222836ccf2cb7f76998faa12d674c4"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-DR-WATSON-001/tabletop-metal/DrWatson/Idle/B/ref.mp4",
+      "sha256": "48975359fef285a00bd157ff9f393b2c0ad3b7d2724818b75d14bb3bc46f4622"
+    }
+  ],
+  "packet": {
+    "packetId": "a6d1ec05dd52d8f31227bab3fb0525505ab88255f011c0d61b78b35f8c183503",
+    "clipId": "DrWatson-Idle",
+    "variantMapSha256": "f96aa03ed191bb5304c2f39c8bd8dcc1a6e624232ba495538500aba74b545483",
+    "payloadSha256": {
+      "brief.md": "4b9733ddf7e0948a29c2055480c851548586fae917df25a7fc706f807398a69f",
+      "figure.png": "d0b2cdd6ae6e3a0bfb7116f20d77d630aa23c86d53404047fc454a01ae3ecae0",
+      "peak.png": "c659336d8d83951e6d52215dc75008e8088a474c13279e07f46587292294f15c",
+      "profile.png": "3d6b24e5aedec4713931567aea03f2fbfa8b6f71888f319237cde4edd589e86b",
+      "X-frames.jpg": "b9f8caafabb60938c3bcf025eae405a2e6fe19ac37bf9abdc8917d34820f5979",
+      "X.mp4": "d9732c73c8adb555f2eba41dae672c5a607856f8a23bafb5d84abf55a044c94c",
+      "Y-frames.jpg": "20fbf505be3a0345ea1e880654509173a578eeed166083ee1d0d05a7f74c6f70",
+      "Y.mp4": "07f1a80745ff4f9c42c8ceac636465b3e678c9aa591e2ec28847216d58b799f7"
+    }
+  }
+}
