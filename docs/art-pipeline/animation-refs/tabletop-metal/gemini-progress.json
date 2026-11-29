@@ -2,7 +2,7 @@
   "provider": "Google Gemini",
   "browser": null,
   "client": "Gemini desktop app",
-  "updatedAt": "2026-11-29T10:47:56+00:00",
+  "updatedAt": "2026-11-29T10:50:40+00:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -69,7 +69,7 @@
   "verifiedPairs": 62,
   "lastCompletePair": "RobinHood-Idle",
   "nextVariant": "TheGenie-LungeAttack-A",
-  "nextGenerationVariant": "RobinHood-LungeAttack-A",
+  "nextGenerationVariant": "BloodyMary-Idle-A",
   "awaitingDownload": [
     "TheGenie-LungeAttack-A",
     "TheGenie-LungeAttack-B"
@@ -82,6 +82,10 @@
     {
       "id": "TheGenie-LungeAttack-B",
       "message": "Video is ready in the Gemini desktop app. Its Download video button ran without creating an MP4 in the checked local download locations. Chrome showed: Мы зарегистрировали подозрительный трафик, исходящий из вашей сети. Повторите запрос позднее. The same page remained after a later check. Resume by exporting this existing conversation."
+    },
+    {
+      "id": "RobinHood-LungeAttack-B",
+      "message": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again."
     }
   ],
   "attempts": [
@@ -973,13 +977,27 @@
     },
     {
       "id": "RobinHood-LungeAttack-A",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json"
+      "status": "rendering",
+      "meta": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+      "client": "Google Flow in Chrome",
+      "providerObservation": {
+        "state": "rendering",
+        "progressPercent": 99,
+        "observedAt": "2026-11-29T10:49:42.977Z"
+      }
     },
     {
       "id": "RobinHood-LungeAttack-B",
-      "status": "prepared",
-      "meta": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json"
+      "status": "blocked",
+      "meta": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json",
+      "client": "Google Flow in Chrome",
+      "providerObservation": {
+        "state": "failed",
+        "reasonCode": "third_party_content_provider",
+        "observedAt": "2026-11-29T10:48:31.959Z",
+        "refundNotice": "You will be refunded for this generation. It may take several minutes for your refund to appear.",
+        "refundVerified": false
+      }
     },
     {
       "id": "RobinHood-HitReact-A",

@@ -2,14 +2,32 @@
   "id": "RobinHood-LungeAttack-A",
   "clip": "RobinHood-LungeAttack",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "rendering",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
     "sha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
-    "profileCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png"
+    "endPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+    "endSHA256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png",
+    "profileCheckSHA256": "61197f000e3945acbc56585d2da4fe354915bd6769bb75d97b91fb21fa5e2ce3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.json",
+      "sha256": "ca3b4e65377b5c8dc62544058a0296bbe7ba337f576519187fb704bde3f2e339"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613"
   },
   "settings": {
     "modeLabel": "Neon",
@@ -17,5 +35,24 @@
     "aspectRatio": "16:9",
     "format": "Video"
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Длинный лук слева, колчан за правым плечом. Точное натяжение и один отпуск, лук остаётся слева. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the identical supplied Start and End frames. Keep both soles on their original marks, hips quiet, and camera, lighting, framing and complete pedestal rim fixed. Preserve his original upright longbow in his left hand, continuous string, full quiver and original empty right hand. Hold neutral through 1.10 s, make one compact upper-body accent around 1.45 s, return exactly to neutral by 1.90 s and hold through 4.00 s. Keep the shot silent. Press the upper chest forward once with a very small advance of his left forearm and original bow together, then settle back. Keep the right hand low, the bow almost upright and all arrows in the quiver.",
+  "boundedDirection": "Короткая подача груди и левого предплечья с исходным луком.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+    "sha256": "72c0384de1a5e33d34469e0e07ab7d55940adc8287c7ba555124a3c20c959864"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/ref.mp4"
+  },
+  "submittedAt": "2026-11-29T10:47:24.670Z",
+  "inputVerified": true,
+  "providerObservation": {
+    "state": "rendering",
+    "progressPercent": 99,
+    "observedAt": "2026-11-29T10:49:42.977Z"
+  },
+  "client": "Google Flow in Chrome",
+  "projectUrl": "https://flow.google.com/project/4b7521d7-4215-471f-ada7-18058fb48c3a",
+  "incompleteAttemptPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/flow-incomplete.json"
 }

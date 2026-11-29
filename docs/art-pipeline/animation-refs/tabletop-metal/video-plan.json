@@ -2665,7 +2665,7 @@
         {
           "id": "RobinHood-LungeAttack",
           "type": "LungeAttack",
-          "status": "planned",
+          "status": "provider_incomplete",
           "gameTiming": {
             "fps": 24,
             "intervals": 14,
@@ -2752,7 +2752,17 @@
           "review": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/DeathSettle/review.json",
           "winner": null
         }
-      ]
+      ],
+      "flowHold": {
+        "figure": "RobinHood",
+        "status": "hold_new_Flow_submissions_for_this_source",
+        "clip": "RobinHood-LungeAttack",
+        "variant": "RobinHood-LungeAttack-B",
+        "observedAt": "2026-11-29T10:48:31.959Z",
+        "reason": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again.",
+        "receipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/flow-incomplete.json",
+        "projectUrl": "https://flow.google.com/project/4b7521d7-4215-471f-ada7-18058fb48c3a"
+      }
     },
     {
       "key": "Chupacabra",
@@ -2959,8 +2969,8 @@
         "landscapeSha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea"
       },
       "ueHandoff": {
-        "currentClips": "idle_only",
-        "rigAction": "skin_for_animation",
+        "currentClips": "full_set",
+        "rigAction": "reuse_current_rig",
         "notes": "Зеркало жёсткое, две точки хвата."
       },
       "clips": [
@@ -2970,7 +2980,7 @@
           "status": "planned",
           "gameTiming": {
             "fps": 24,
-            "intervals": 60,
+            "intervals": 56,
             "loop": true,
             "lastPose": "rest",
             "contactFrame": null
@@ -2979,14 +2989,14 @@
             {
               "id": "BloodyMary-Idle-A",
               "letter": "A",
-              "direction": "Медленно поворачивает зеркало на несколько градусов",
+              "direction": "Крошечный наклон головы к зеркалу.",
               "video": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/ref.mp4",
               "meta": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/A/run.json"
             },
             {
               "id": "BloodyMary-Idle-B",
               "letter": "B",
-              "direction": "Чуть приближает зеркало к лицу и возвращает",
+              "direction": "Едва заметный подъём груди с сохранённым хватом зеркала.",
               "video": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/ref.mp4",
               "meta": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/Idle/B/run.json"
             }

@@ -1,0 +1,143 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "RobinHood-LungeAttack",
+  "projectTitle": "Unmatched — RobinHood LungeAttack A-B",
+  "projectUrl": "https://flow.google.com/project/4b7521d7-4215-471f-ada7-18058fb48c3a",
+  "status": "provider_blocked_incomplete",
+  "input": {
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+    "sha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+    "endPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+    "endSHA256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/side.png",
+    "profileCheckSHA256": "61197f000e3945acbc56585d2da4fe354915bd6769bb75d97b91fb21fa5e2ce3",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.json",
+      "sha256": "ca3b4e65377b5c8dc62544058a0296bbe7ba337f576519187fb704bde3f2e339"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ],
+    "flowAssetProject": "https://flow.google.com/project/3c60894c-033f-4c1c-aec1-1e0ff9b7c613"
+  },
+  "runtimeBaseline": {
+    "fighterKey": "RobinHood",
+    "assetId": "ASSET-ROBIN-HOOD-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_LungeAttack.AM_RobinHood_LungeAttack",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 14,
+    "runtimeKeys": 15,
+    "runtimeLoop": false,
+    "durationSeconds": 0.5833333333333334,
+    "contactFrame": 7,
+    "nativeBoardFrame": 7,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_LungeAttack.uasset",
+      "sha256": "2a6ffa3e60bbdb70a68423053f6a1b17b8a0bf9aa2614b9a5e32edbb68e996f5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-ROBIN-HOOD-001/20261129-combat-motion-source/AM_RobinHood_LungeAttack.fbx",
+      "sha256": "937f3efa69195f0de038bcdeed99f66bbca7d3e395c069895703a31e8f011865"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 7,
+      "rootDeltaUU": 0
+    },
+    "scope": "The left-hand bow is skinned. Chord changes about 0.585 UU across sampled frames. No independent bow-string, arrow or nock track exists."
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.1,
+    "oneAccentAround": 1.45,
+    "exactEndFrom": 1.9,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/review.json",
+  "variants": [
+    {
+      "id": "RobinHood-LungeAttack-A",
+      "variant": "A",
+      "status": "rendering",
+      "boundedDirection": "Короткая подача груди и левого предплечья с исходным луком.",
+      "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the identical supplied Start and End frames. Keep both soles on their original marks, hips quiet, and camera, lighting, framing and complete pedestal rim fixed. Preserve his original upright longbow in his left hand, continuous string, full quiver and original empty right hand. Hold neutral through 1.10 s, make one compact upper-body accent around 1.45 s, return exactly to neutral by 1.90 s and hold through 4.00 s. Keep the shot silent. Press the upper chest forward once with a very small advance of his left forearm and original bow together, then settle back. Keep the right hand low, the bow almost upright and all arrows in the quiver.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+        "sha256": "72c0384de1a5e33d34469e0e07ab7d55940adc8287c7ba555124a3c20c959864"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/A/ref.mp4"
+      },
+      "submittedAt": "2026-11-29T10:47:24.670Z",
+      "inputVerified": true,
+      "providerObservation": {
+        "state": "rendering",
+        "progressPercent": 99,
+        "observedAt": "2026-11-29T10:49:42.977Z"
+      }
+    },
+    {
+      "id": "RobinHood-LungeAttack-B",
+      "variant": "B",
+      "status": "blocked",
+      "boundedDirection": "Короткая подача свободного правого плеча, затем груди.",
+      "prompt": "Four seconds of the exact silver Robin Hood tabletop miniature in the identical supplied Start and End frames. Keep both soles on their original marks, hips quiet, and camera, lighting, framing and complete pedestal rim fixed. Preserve his original upright longbow in his left hand, continuous string, full quiver and original empty right hand. Hold neutral through 1.10 s, make one compact upper-body accent around 1.45 s, return exactly to neutral by 1.90 s and hold through 4.00 s. Keep the shot silent. Lead with a small forward set of his free right shoulder, and let his chest follow in one compact beat. Keep the original right hand low, the left-hand bow and string continuous and all arrows in the quiver.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json",
+        "sha256": "1d0370eae034090b015c2d736d9acf0a0a125740bbfcd0d2ffd577dd709f6a51"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/B/ref.mp4"
+      },
+      "submittedAt": "2026-11-29T10:47:27.757Z",
+      "inputVerified": true,
+      "blocker": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again.",
+      "providerObservation": {
+        "state": "failed",
+        "reasonCode": "third_party_content_provider",
+        "observedAt": "2026-11-29T10:48:31.959Z",
+        "refundNotice": "You will be refunded for this generation. It may take several minutes for your refund to appear.",
+        "refundVerified": false
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 7,
+    "fps": 24,
+    "timeSeconds": 0.2916666666666667,
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/robin-lunge-f7.png",
+    "sha256": "41e7659057639117ddfcc881eee66e57bebc596886cd1b0a297aafaddc8e4a9b",
+    "proof": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/flow-native-lunge.json",
+    "proofSHA256": "b1bc25a3702edede380351e65dfc4756eb9207646371f5e64054729df50ffe4a",
+    "use": "Native contact comparison only. Both Flow slots use the exact original stock neutral."
+  },
+  "incompleteAttemptPath": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/LungeAttack/flow-incomplete.json"
+}

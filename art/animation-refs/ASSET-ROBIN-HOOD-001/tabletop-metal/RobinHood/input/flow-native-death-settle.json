@@ -1,0 +1,634 @@
+{
+  "schema": "unmatched.tabletop.robin-hood-installed-death-still/1",
+  "status": "pass",
+  "sourceGate": "source_identified",
+  "sourceRoster": {
+    "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+    "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+  },
+  "registry": {
+    "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+    "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+  },
+  "sourceStudioRecipe": {
+    "path": "tools/art/render_tabletop_gemini_input.py",
+    "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+  },
+  "studioStartEnd": {
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.png",
+    "sha256": "0ac271cdcbdd6dc36b51ad3a2408da1aa848f84d85a50ff37f3ff3cfc0169d91"
+  },
+  "studioReceipt": {
+    "path": "art/animation-refs/ASSET-ROBIN-HOOD-001/tabletop-metal/RobinHood/input/gemini-landscape.json",
+    "sha256": "ca3b4e65377b5c8dc62544058a0296bbe7ba337f576519187fb704bde3f2e339"
+  },
+  "sourceGeometry": {
+    "root": "main",
+    "kind": "metal_export",
+    "sourceKey": "RobinHood",
+    "body": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/RobinHood/SK_RobinHood_TabletopMetal.fbx",
+      "sha256": "e29c591941940f5dafeef70ef17a1ac4158a23f7995309b8f50e53a1b8c41071"
+    },
+    "base": {
+      "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-05/exports/RobinHood/SM_RobinHood_TabletopMetal_Base.fbx",
+      "sha256": "392efeb83fc72c50dad7897f211ad5e178a915daabc4a2e198256cb98cdc71e9"
+    }
+  },
+  "activeMeshSource": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/RobinHood/SK_RobinHood_TabletopMetal.fbx",
+    "filename": "SK_RobinHood_TabletopMetal.fbx",
+    "sha256": "67d0468f2549812cf70de71716eda625dcfe659b7965f80758e60cdd5185f579"
+  },
+  "motionSourceFBX": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/RobinHood/AM_RobinHood_DeathSettle.fbx",
+    "filename": "AM_RobinHood_DeathSettle.fbx",
+    "sha256": "7be5ec2d1155f41509aea80f7cf7ff4ed680f4452304c99a653292c3b320d55b"
+  },
+  "motionAuthoringReport": {
+    "inputLocator": "C:/tmp/roster-content-20261129/fit2/RobinHood/motion-report.json",
+    "filename": "motion-report.json",
+    "sha256": "1bdfa003e8b63b2e7fb7de805a2cc2d193dfab1d6ade738a8337cd7630ad1e86"
+  },
+  "authorRecipe": {
+    "path": "tools/art/tabletop_metal/author_roster_casts.py",
+    "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+  },
+  "authorRotationImplementation": {
+    "path": "tools/art/tabletop_metal/author_cobble_and_fog_casts.py",
+    "sha256": "49e1e32f8f3c360338b24449aaacbdb4331793b82abdf11398d57138611ca2b9"
+  },
+  "installedAnimationPackage": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_DeathSettle.uasset",
+    "sha256": "a6446d66fa1eb5da41eda582c90c286f754f7ee4a33f17a9b443b503e252ddd1"
+  },
+  "installedMesh": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal.uasset",
+    "sha256": "189075f95e6eb3085a98e75e28295883dbbd44e67a754439cbe9952e76ebfb2e"
+  },
+  "installedPedestal": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base.uasset",
+    "sha256": "d34e365dae6214c082b818fd3992703072b01067832da226a98837801f548317"
+  },
+  "installedSkeleton": {
+    "path": "unreal/Unmatched/Content/PipelineCandidates/RobinHood/Rig/SK_RobinHood_Skeleton.uasset",
+    "sha256": "44e0cb7e8b9659611bc14d49c78633c67e553604dcf2e97d66a4aa50e94d1767"
+  },
+  "importReadback": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+    "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+  },
+  "cookedReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+    "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+  },
+  "bothBoardsReceipt": {
+    "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+    "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+  },
+  "motion": {
+    "runtimeAsset": "/Game/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_DeathSettle.AM_RobinHood_DeathSettle",
+    "fps": 24,
+    "intervals": 21,
+    "keys": 22,
+    "seconds": 0.875,
+    "boardSampleFrame": 18,
+    "nativeTerminalFrame": 21,
+    "quarterSamples": 85,
+    "fbxFrames": [
+      1,
+      22
+    ],
+    "boneHierarchy": {
+      "root": null,
+      "chest": "root",
+      "head": "chest",
+      "forearm_r": "chest",
+      "forearm_l": "chest"
+    },
+    "vertices": 22684,
+    "triangles": 44999,
+    "supportVertexCount": 565,
+    "bindVsStockMaxUU": 1.4724553979966452e-05,
+    "f0VsStockMaxUU": 1.4724553979966452e-05,
+    "maxAnimationBindMatrixDelta": 0.0,
+    "lastVsFirstUU": 6.29835571838253,
+    "maxMovementFrame": 18.0,
+    "maxMovementUU": 6.29835571838253,
+    "maxSupportDriftUU": 0.0,
+    "maxPedestalDriftUU": 0.0,
+    "maxRootMatrixDrift": 0.0,
+    "individualContacts": {
+      "counts": {
+        "left_foot": 18,
+        "right_foot": 16
+      },
+      "maxDriftUU": {
+        "left_foot": 0.0,
+        "right_foot": 0.0
+      }
+    },
+    "bowTips": {
+      "upperVertexCount": 426,
+      "lowerVertexCount": 19,
+      "trackedVertexIndices": [
+        9897,
+        11243
+      ],
+      "stockSpanUU": 41.56596879947736,
+      "maxSpanChangeUU": 1.5410185375668988,
+      "minimumLowerTipDeckClearanceUU": 7.837435124443919,
+      "upperTipRegionMaxDriftUU": 5.665888014213894,
+      "lowerTipRegionMaxDriftUU": 0.18894911640607728,
+      "scope": "Conservative bow-limb tip masks. No independent string or finger contact mask."
+    },
+    "wristSurface": {
+      "vertexCounts": {
+        "rightEmpty": 168,
+        "leftBow": 299
+      },
+      "maxDriftUU": {
+        "rightEmpty": 2.5520488629750746,
+        "leftBow": 1.0559033799181077
+      }
+    },
+    "minDeckHeightUU": 5.992909544445896,
+    "pedestalDeckHeightUU": 5.999999865889549,
+    "maxEdgeStretchP99": 1.1694449875354815,
+    "boardScale": 1.5999818181818182,
+    "maxMeshBoardRadiusUU": 28.576545161888863,
+    "pedestalBoardRadiusUU": 33.2796230819267,
+    "maxBoardRadiusUU": 33.2796230819267,
+    "boardRadiusLimitUU": 33.6,
+    "selectedFrames": {
+      "0": {
+        "frame": 0.0,
+        "meshBoardRadiusUU": 28.277254639155448,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 6.29835571838253,
+        "terminalPoseProgress": 0.0,
+        "terminalBoneMatrixDelta": 0.030739448964595795,
+        "pointDisplacementUU": 0.0,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.0,
+        "bowUpperTipRegionDriftUU": 0.0,
+        "bowLowerTipDeckClearanceUU": 7.837671635655658,
+        "trackedBowTipSpanUU": 41.56596879947736,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 0.0,
+          "leftBow": 0.0
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 0.0,
+          "l": 0.0
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0
+      },
+      "3": {
+        "frame": 3.0,
+        "meshBoardRadiusUU": 28.55876892833694,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 8.511376952367042,
+        "terminalPoseProgress": -0.3273757742985,
+        "terminalBoneMatrixDelta": 0.04253055900335312,
+        "pointDisplacementUU": 2.2693813588092815,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.028685937884668042,
+        "bowUpperTipRegionDriftUU": 1.8836281264395447,
+        "bowLowerTipDeckClearanceUU": 7.837458966303737,
+        "trackedBowTipSpanUU": 41.676952827257544,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 0.9719502446268306,
+          "leftBow": 0.911543763039921
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 4.499891269084011,
+          "l": 1.999901587094536
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.0603229627318211
+      },
+      "13": {
+        "frame": 13.0,
+        "meshBoardRadiusUU": 28.42915666047274,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 2.080423544412703,
+        "terminalPoseProgress": 0.6758327891566638,
+        "terminalBoneMatrixDelta": 0.00998259149491787,
+        "pointDisplacementUU": 4.254024420390071,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.12785502114769087,
+        "bowUpperTipRegionDriftUU": 3.8886374873541207,
+        "bowLowerTipDeckClearanceUU": 7.83812176993367,
+        "trackedBowTipSpanUU": 40.639989617981186,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 1.7294506696119243,
+          "leftBow": 0.42631628375182834
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 5.439899041814778,
+          "l": 2.7199738534563074
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1159272630827421
+      },
+      "18": {
+        "frame": 18.0,
+        "meshBoardRadiusUU": 28.576545161888863,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 0.0,
+        "terminalPoseProgress": 1.0,
+        "terminalBoneMatrixDelta": 0.0,
+        "pointDisplacementUU": 6.29835571838253,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.18894911640607728,
+        "bowUpperTipRegionDriftUU": 5.665888014213894,
+        "bowLowerTipDeckClearanceUU": 7.83857762626714,
+        "trackedBowTipSpanUU": 40.02495026191046,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 2.5520488629750746,
+          "leftBow": 0.646601310805736
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 7.999955541799461,
+          "l": 3.999955572784928
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1694449875354815
+      },
+      "19": {
+        "frame": 19.0,
+        "meshBoardRadiusUU": 28.576545161888863,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 0.0,
+        "terminalPoseProgress": 1.0,
+        "terminalBoneMatrixDelta": 0.0,
+        "pointDisplacementUU": 6.29835571838253,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.18894911640607728,
+        "bowUpperTipRegionDriftUU": 5.665888014213894,
+        "bowLowerTipDeckClearanceUU": 7.83857762626714,
+        "trackedBowTipSpanUU": 40.02495026191046,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 2.5520488629750746,
+          "leftBow": 0.646601310805736
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 7.999955541799461,
+          "l": 3.999955572784928
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1694449875354815
+      },
+      "20": {
+        "frame": 20.0,
+        "meshBoardRadiusUU": 28.576545161888863,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 0.0,
+        "terminalPoseProgress": 1.0,
+        "terminalBoneMatrixDelta": 0.0,
+        "pointDisplacementUU": 6.29835571838253,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.18894911640607728,
+        "bowUpperTipRegionDriftUU": 5.665888014213894,
+        "bowLowerTipDeckClearanceUU": 7.83857762626714,
+        "trackedBowTipSpanUU": 40.02495026191046,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 2.5520488629750746,
+          "leftBow": 0.646601310805736
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 7.999955541799461,
+          "l": 3.999955572784928
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1694449875354815
+      },
+      "21": {
+        "frame": 21.0,
+        "meshBoardRadiusUU": 28.576545161888863,
+        "minDeckZUU": 5.992909544445896,
+        "terminalMeshGapUU": 0.0,
+        "terminalPoseProgress": 1.0,
+        "terminalBoneMatrixDelta": 0.0,
+        "pointDisplacementUU": 6.29835571838253,
+        "plantedDriftUU": 0.0,
+        "anchorDriftUU": {
+          "left_foot": 0.0,
+          "right_foot": 0.0
+        },
+        "bowLowerTipRegionDriftUU": 0.18894911640607728,
+        "bowUpperTipRegionDriftUU": 5.665888014213894,
+        "bowLowerTipDeckClearanceUU": 7.83857762626714,
+        "trackedBowTipSpanUU": 40.02495026191046,
+        "wristSurfaceDriftUU": {
+          "rightEmpty": 2.5520488629750746,
+          "leftBow": 0.646601310805736
+        },
+        "forearmLocalAnglesDeg": {
+          "r": 7.999955541799461,
+          "l": 3.999955572784928
+        },
+        "pedestalDriftUU": 0.0,
+        "rootMatrixDrift": 0.0,
+        "edgeStretchP99": 1.1694449875354815
+      }
+    },
+    "terminalHold": {
+      "firstSampleFrame": 18,
+      "observedFirstIdenticalFrame": 18.0,
+      "lastFrame": 21,
+      "durationSeconds": 0.125,
+      "quarterSamples": 13,
+      "maxMeshGapUU": 0.0,
+      "maxBoneMatrixGap": 0.0,
+      "exact": true
+    },
+    "terminalProgress": {
+      "frameRange": [
+        0,
+        21
+      ],
+      "minimumProjection": -0.3273757742985,
+      "maximumProjection": 1.0,
+      "f3Projection": -0.3273757742985,
+      "minStepF3Onwards": 0.0,
+      "definition": "Whole-mesh displacement projected onto start-to-end displacement. Diagnostic only."
+    }
+  },
+  "resolution": [
+    1536,
+    864
+  ],
+  "viewDirection": [
+    0.8577452898025513,
+    -0.4631824791431427,
+    0.223013773560524
+  ],
+  "renderedFrames": {
+    "21": {
+      "file": "robin-death-f21.png",
+      "sha256": "aac322c2e6076fe08e0b130b6d6d84dcce21b5e6f7ba58b6acb7566c287c0018",
+      "pedestalRegistration": {
+        "left": {
+          "box": [
+            520,
+            656,
+            565,
+            740
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.23922979831695557
+        },
+        "front": {
+          "box": [
+            681,
+            733,
+            854,
+            785
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.32614144682884216
+        },
+        "right": {
+          "box": [
+            984,
+            654,
+            1025,
+            741
+          ],
+          "offsetPx": [
+            0,
+            0
+          ],
+          "zeroOffsetRmse8Bit": 0.1969301849603653
+        }
+      },
+      "outsideLightingMeanAbsRGB8Bit": {
+        "left": 0.10185466706752777,
+        "right": 0.081802137196064
+      },
+      "figureRegionLumaDeltaOver10Fraction": 0.2573438006375188
+    }
+  },
+  "reusedNeutralStudio": {
+    "path": "D:/CodexScratch/unmatched/robin-idle-native/neutral-rebuilt.png",
+    "sha256": "bb22ccb4bf866f8dc4e00695d13090c1ed6a39e55415603bdd5ef25d984b286b",
+    "idleProofSHA256": "4a04478b400921bf4075de64c5131fdbd7cd92f140118352a9eb580ead636dc9"
+  },
+  "camera": {
+    "location": [
+      4.66819953918457,
+      -2.5208280086517334,
+      1.4741867780685425
+    ],
+    "euler": [
+      1.3458913564682007,
+      1.5025790389699978e-08,
+      1.0756632089614868
+    ],
+    "orthoScale": 1.3734506368637085
+  },
+  "lighting": {
+    "Key": {
+      "location": [
+        0.9926222562789917,
+        0.7168938517570496,
+        1.5992248058319092
+      ],
+      "size": 1.1029136180877686,
+      "energy": 61.307491302490234
+    },
+    "Fill": {
+      "location": [
+        0.7168938517570496,
+        -1.1029136180877686,
+        0.9926222562789917
+      ],
+      "size": 0.9650493860244751,
+      "energy": 37.95225524902344
+    },
+    "Rim": {
+      "location": [
+        -0.7444667220115662,
+        -0.16543704271316528,
+        1.268350601196289
+      ],
+      "size": 0.8271852135658264,
+      "energy": 43.79106521606445
+    },
+    "Front reflection": {
+      "location": [
+        1.0477678775787354,
+        0.05514568090438843,
+        0.6341753005981445
+      ],
+      "size": 0.9926222562789917,
+      "energy": 16.05672264099121
+    }
+  },
+  "deckScope": {
+    "neutralMinZUU": 5.992909544445896,
+    "poseMinMinusDeckUU": -0.007090321443652847,
+    "note": "The tiny stock deck overlap remains constant throughout the clip."
+  },
+  "neutralComparison": {
+    "meanAbsRGB8Bit": 0.0,
+    "maxAbsRGB8Bit": 0.0,
+    "identicalPixels": true,
+    "identicalPNGBytes": false,
+    "fractionChannelsAbsErrorAbove1": 0.0
+  },
+  "boards": {
+    "Marmoreal": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+        "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+      },
+      "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-RobinHood mesh=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal mi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=Robin Hood hero=1 look=P2 base=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base baseMi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/RobinHood/Rig/SK_RobinHood_Skeleton.SK_RobinHood_Skeleton clips=4/4 boundsTop=88.23 figureTop=88.00 budget=88.0",
+      "clipPoseTrace": "2026.11.29-09.04.27 ARTPREVIEW clippose fighter=qa-RobinHood clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+      "poseFrame": 18,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-DeathSettle-f18-1920x1080.png",
+        "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+        "sha256": "96a3583846c6162623e9fe41dc016f16a547ada8ddc59b870ed06473724f5411"
+      }
+    },
+    "Sarpedon": {
+      "receipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+        "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+      },
+      "trace": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+        "filename": "bench.trace.log",
+        "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+      },
+      "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-RobinHood mesh=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SK_RobinHood_TabletopMetal mi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=Robin Hood hero=1 look=P2 base=/Game/PipelineCandidates/RobinHood/TabletopMetal/Meshes/SM_RobinHood_TabletopMetal_Base baseMi=/Game/PipelineCandidates/RobinHood/TabletopMetal/Materials/MI_RobinHood_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/RobinHood/Rig/SK_RobinHood_Skeleton.SK_RobinHood_Skeleton clips=4/4 boundsTop=88.23 figureTop=88.00 budget=88.0",
+      "clipPoseTrace": "2026.11.29-09.04.58 ARTPREVIEW clippose fighter=qa-RobinHood clip=DeathSettle frame=18 t=0.750 len=0.875 rootDeltaUU=0.00",
+      "poseFrame": 18,
+      "runtimeK1": {
+        "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-DeathSettle-f18-1920x1080.png",
+        "filename": "bench-K1-DeathSettle-f18-1920x1080.png",
+        "sha256": "cf34eaec3c0aa6c9ca1c29805cb5da6a5edc9eef9b5a82eb3eca5ec475c08296"
+      }
+    }
+  },
+  "originalImportLocator": {
+    "log": {
+      "inputLocator": "C:/tmp/roster-content-20261129/roster-import.log",
+      "filename": "roster-import.log",
+      "sha256": "2c3b883ac3bfa2b366883a001dd6e9a668707ab2dbe0145baa343bca4f60c440"
+    },
+    "entries": [
+      "[2026.11.29-08.59.23:066][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/RobinHood/SK_RobinHood_TabletopMetal.fbx",
+      "[2026.11.29-08.59.23:976][  0]LogFbx: Loading FBX Scene from C:/tmp/roster-content-20261129/fit2/RobinHood/AM_RobinHood_DeathSettle.fbx"
+    ]
+  },
+  "checkedAtCommit": "47a83a380a7f8a09ec78cbde13d5d798ff7ef524",
+  "activeWorktreeDeathSettle": {
+    "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/RobinHood/H2Anim/AM_RobinHood_DeathSettle.uasset",
+    "filename": "AM_RobinHood_DeathSettle.uasset",
+    "sha256": "a6446d66fa1eb5da41eda582c90c286f754f7ee4a33f17a9b443b503e252ddd1"
+  },
+  "authoredDirections": {
+    "axisOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right then left forearm pitch.",
+    "f21TerminalAnglesDeg": [
+      9,
+      6,
+      -4,
+      12,
+      -4,
+      -8,
+      -4
+    ],
+    "otherKeys": {
+      "3": [
+        -3.5,
+        1.5,
+        2.0,
+        -2.5,
+        -3.0,
+        -4.5,
+        -2.0
+      ],
+      "13": [
+        6.12,
+        4.08,
+        -2.72,
+        8.16,
+        -2.72,
+        -5.44,
+        -2.72
+      ],
+      "18": [
+        9,
+        6,
+        -4,
+        12,
+        -4,
+        -8,
+        -4
+      ]
+    },
+    "scope": "Recipe angles. The pose and thresholds use exact FBX readback."
+  },
+  "bowAndStringScope": {
+    "rig": "The installed five-bone rig has no independently controlled string or arrow.",
+    "measurement": "The high bow-limb sample moves, the low bow-limb sample moves little, and the tracked chord span varies. The stock bow is not a rigid prop in this clip.",
+    "deck": "Clearance is computed only for the selected lower-limb sample. It is not a collision certificate for the whole bow.",
+    "readability": "The single bow and continuous line are visually readable in f21. Contact between fingers and string, string tension and string/shaft collision are not measured.",
+    "reference": "The bow remains in the left hand and the right hand remains visually empty in f21. No independent draw or release in this clip."
+  },
+  "scope": "Offline installed-FBX mesh evaluation with independently matched neutral studio. Cooked board traces identify f18 on both maps. See measured comparison between source poses f18 and f21.",
+  "sourceVariantSHA256": "7be5ec2d1155f41509aea80f7cf7ff4ed680f4452304c99a653292c3b320d55b",
+  "control": {
+    "file": "robin-death-f21.png",
+    "sha256": "aac322c2e6076fe08e0b130b6d6d84dcce21b5e6f7ba58b6acb7566c287c0018",
+    "frame": 21,
+    "timeSeconds": 0.875,
+    "use": "Native f21 as common End. The exact stock landscape PNG is Start."
+  }
+}
