@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Yennenga-DeathSettle",
+  "projectTitle": "Unmatched — Yennenga DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
+    "sha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+    "endPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/yennenga-death-f21.png",
+    "endSHA256": "7aadae072afe6e87bab4584be20b4dd46ec73778ac6d7051fc186c6a55bcd47d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "yennenga-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
+    "profileCheckSHA256": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.json",
+      "sha256": "cfc9e7fe923fd57ce1052dba28a00b056426f9aecf0ae06c7801e3dc6ba9424d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Yennenga",
+    "assetId": "ASSET-YENNENGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_DeathSettle.AM_Yennenga_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_DeathSettle.uasset",
+      "sha256": "6ee81441b5452f990cc1e3739b87606814aec12da6888cc870d1be8d847bea37"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261129-combat-motion-source/AM_Yennenga_DeathSettle.fbx",
+      "sha256": "e39ac9fb37d2e01f260c1e9cf6f274339ad5cda379ef7a0e58519c809938b98c"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "Yennenga-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с опорой на копьё.",
+      "prompt": "Four seconds of the exact silver warrior princess tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow her crowned chin first a small amount, then let her upper chest settle smoothly into the exact supplied End while keeping her right hand gripped on the vertical spear and left shield lowered cleanly.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/run.json",
+        "sha256": "e8043db20df9c239383fc62ba78b90c404d2014e4583a8916a283c7e46d87b7c"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "Yennenga-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver warrior princess tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by her chest and head, settling directly into the exact supplied End pose and holding completely motionless.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/B/run.json",
+        "sha256": "3ba43124e3ae2ba84d374b0027e468c6513f84127b3dbe1e1a2a5772c531ba51"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/B/ref.mp4"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/yennenga-death-f21.png",
+    "sha256": "7aadae072afe6e87bab4584be20b4dd46ec73778ac6d7051fc186c6a55bcd47d",
+    "proof": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/flow-native-death-settle.json",
+    "proofSHA256": "50eef8acadf65b774c8e7a4a668b424c553aeffcc8af7dca927fc2cf921876d8",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

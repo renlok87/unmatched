@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Yennenga-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "d3a20b8f0b2fa6156de63930483329b0ab9caaf59424ad029ddee1706ecb7d25",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: neither arrives smoothly at end.png by f53 or holds motionless through f95, and both exceed -60 dBFS audio (-48.0 / -38.6 dBFS). X holds Start cleanly f00-f16 (2.32) and initiates a clean forward head-bow/slump onset in f17-f30 with spear, shield, and feet intact before overshooting into a deep hunch (f44-f72, up_E 10.51) and rebounding upright (f74-f93, up_E 7.21). Y breaks Start early (f08-f16, 5.75) with severe turntable yaw (lo_S 7.37)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Retake required: audible tracks (-48.0 / -38.6 dBFS) and complete failure to arrive at and hold exact end.png across f53-f95. X provides a clean direction_cue_only downward head/upper-torso bow in f17-f30 (f24 up_S=5.07/up_E=7.11, f30 pS=1.35) after locked f00-f16 Start hold (2.32) with planted feet, vertical spear, and edge-on shield before deep waist-hunch overshoot (up_S=11.73, tailF72_end_maxUpE=10.51) and upright rebound. Y breaks early, mutates shield orientation, and yaws sideways (maxLoS=7.37)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start cleanly through f16 (startHoldF0_16_maxUpS=2.32, ped_S=1.31) and executes a clean downward head/shoulder bow toward end.png across f17-f30 with planted feet, vertical spear, and edge-on shield, then overshoots into deep hunch at f36-f72 (up_S=11.73, tailF72_end_maxUpE=10.51) and rebounds upright at f74-f95 (up_E=7.21 at f93, ped_S=2.22, bg_S=3.05), audio max -48.0 dBFS.",
+    "Y": "Breaks Start early at f08-f16 (startHoldF0_16_maxUpS=5.75, lo_S=4.96), spreads arms / mutates shield to face-on with severe turntable yaw (maxLoS=7.37), never settles at end.png (tailF72_end_maxUpE=7.64, ped_S=2.44, bg_S=2.93), audio max -38.6 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "frames": "f17-f30",
+        "note": "Both reviewers unanimously selected X f17-f30: clean downward head-bow and shoulder-slump onset from locked f00-f16 Start hold with planted feet, vertical spear, and edge-on shield intact before f36+ hunch overshoot and upright rebound.",
+        "variant": "A"
+      }
+    ],
+    "rigNotes": "Native installed AM_Yennenga_DeathSettle remains authority; X f17-f30 serves as initial settle bow cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/ref.mp4",
+      "sha256": "a747efbb4f878db47f0025c23d7e235e19335007131651c21b85975cc19f7d34"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/B/ref.mp4",
+      "sha256": "720cca0b54318c8e7c2042bae4e9f366ff5903dc7184455842cb7a684437e825"
+    }
+  ],
+  "packet": {
+    "packetId": "d3a20b8f0b2fa6156de63930483329b0ab9caaf59424ad029ddee1706ecb7d25",
+    "clipId": "Yennenga-DeathSettle",
+    "variantMapSha256": "6d7a0399c806d84e2796f3495aa06560fd54125c1350947135496f07f18e367c",
+    "payloadSha256": {
+      "brief.md": "9ee8bf80f30c55866ebca352a775fe5b9378c2a5c8e37f43ff5d12d6a734bdd1",
+      "end.png": "7aadae072afe6e87bab4584be20b4dd46ec73778ac6d7051fc186c6a55bcd47d",
+      "figure.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "metrics.json": "6e86d3cd9b2ac2c3df1291ce79647e5cb630769659d1df9db3eb99e03b47eeb6",
+      "profile.png": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+      "X-dense.jpg": "e933aff965758eaa606914542c68d60657119df880b7535fa8bb9039a444ea64",
+      "X-frames.jpg": "f5581d3d7230c70aa569747e484228ca9716a850832539300589dc319d08b81d",
+      "X.mp4": "37e5c59650f31cdc9a128421373b7162a570adac67cf0511f178c972d51d2f7f",
+      "Y-dense.jpg": "a6a306ab853060d24487ae1158437e832dcf24f1e1265dfbc6f0d771afda6ea7",
+      "Y-frames.jpg": "dc590b486906a035ffc3c070a8d681dd42dce92a5c96e8e2813600189a4387bc",
+      "Y.mp4": "bd962d0fa7b20c16f993cf2bd1d37f1277e0230cf79948a49eb55bf844249f4e"
+    }
+  }
+}

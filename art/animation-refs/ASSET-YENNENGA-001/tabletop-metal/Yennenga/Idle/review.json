@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Yennenga-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 15,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "94e348f4977ceb8c7397919d84a8bfacf16b46dde81725baf45634ef7ab480c7",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Both X and Y require retake: whole-body yaw/lower-body shift (lo_S 6.47 / 6.30), background/pedestal drift (bg_S 3.04 / 3.10, ped_S 2.48 / 2.25), non-returning late tail motion (tailF72_end_maxUpE 6.13 / 7.12, f93 rebound 4.33 / 5.21), and audio spikes above -60 dBFS (-54.7 / -53.5 dBFS). Y holds Start cleanly f00-f20 (2.29) before an early f24-f36 pulse that still shifts lower body (lo_S 4.06) and transitions into a late f62 turn."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both candidates fail strict gates: audio above -60 dBFS (-54.7 / -53.5 dBFS), global turntable yaw coupled with lower-body/pedestal/bg drift (X peak f44 mad=7.83, lo_S=6.47, ped_S=2.48; Y peak f62 mad=7.80, lo_S=6.30, ped_S=2.25), and rebounding non-returning tails (tailF72_end_maxUpE 6.13 / 7.12). No isolated upper-body f35-36 idle accent or transferable cue."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Breaks Start immediately (startHoldF0_16_maxUpS=5.45, f30=6.92) into whole-body yaw peaking at f44 (up_S=7.83, maxLoS=6.47, maxPedS=2.48, bg_S=3.04), fails return through f93 (tailF72_end_maxUpE=6.13, f93=4.33), audio max -54.7 dBFS.",
+    "Y": "Holds Start f00-f20 (startHoldF0_16_maxUpS=2.29), pulses early f24-f36 with lower-body shift (f28 up_S=4.91, lo_S=4.06), then turns into late yaw peaking at f62 (up_S=7.80, maxLoS=6.30, maxPedS=2.25, bg_S=3.10), rebounds at tail (tailF72_end_maxUpE=7.12, f93=5.21), audio max -53.5 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Yennenga_Idle remains authority. Both Flow candidates exhibit global turntable yaw coupled with lower-body/pedestal/background drift and rebounding tails."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/ref.mp4",
+      "sha256": "5d0da1501d2e77d8bb84be6702ee90377768a6543dcda1c89bcc98b4801cffc2"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/B/ref.mp4",
+      "sha256": "9203fa5f9f2c171c746d16460ca2d1757cc48f1aaab7f885757fa41b76551f43"
+    }
+  ],
+  "packet": {
+    "packetId": "94e348f4977ceb8c7397919d84a8bfacf16b46dde81725baf45634ef7ab480c7",
+    "clipId": "Yennenga-Idle",
+    "variantMapSha256": "247450e086f0bda7fee8d5db006709079a4bd517bc39cf034adb000a538cc624",
+    "payloadSha256": {
+      "brief.md": "3a07d53d7ca7d9a312f6f5979d7cb552af234bdcbf942041698ae19639eea501",
+      "end.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "figure.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "metrics.json": "0da58ecec76b46545d552e1dc3eabdf82b727fc52136e4b6d6d924aba7a29b7e",
+      "native-f15.png": "f721a1c2f6de639f0ac321a0cf734e5e62fc93c99b1a548d466504f58d1dbdc9",
+      "profile.png": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+      "X-dense.jpg": "83b82fbe9bef1321f737a7c3f3bd1b62373ffc13825bc5a77ba0eb297e183945",
+      "X-frames.jpg": "9f327f2cdeffb909288b3d6281c23c92cd272a6b9518299155d2fab522dd4400",
+      "X.mp4": "10774f3046baa8ccb13ffc5688f2da7c783235d9895b742e42c2fbd433da7223",
+      "Y-dense.jpg": "6a3bade1584819a369ae23bd153ea18c31a16f1061ccdf92ecfdb576e61c42b3",
+      "Y-frames.jpg": "dbf57e106f00238d7933751843177a755b677636fc52ddbf3ed75220d918bb4a",
+      "Y.mp4": "c2d37fec71f67f165f72e2af3f7aed9aba41524cdf3bb6ee1455f4057e5a5fbf"
+    }
+  }
+}

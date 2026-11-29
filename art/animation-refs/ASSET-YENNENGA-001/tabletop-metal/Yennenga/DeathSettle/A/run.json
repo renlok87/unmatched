@@ -2,20 +2,151 @@
   "id": "Yennenga-DeathSettle-A",
   "clip": "Yennenga-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
     "sha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
-    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png"
+    "endPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/yennenga-death-f21.png",
+    "endSHA256": "7aadae072afe6e87bab4584be20b4dd46ec73778ac6d7051fc186c6a55bcd47d",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "yennenga-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
+    "profileCheckSHA256": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.json",
+      "sha256": "cfc9e7fe923fd57ce1052dba28a00b056426f9aecf0ae06c7801e3dc6ba9424d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Гасит стойку на одном колене со щитом перед собой. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver warrior princess tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow her crowned chin first a small amount, then let her upper chest settle smoothly into the exact supplied End while keeping her right hand gripped on the vertical spear and left shield lowered cleanly.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/b1a518c4-fa4a-47ff-b088-73ab8dbb3e4e",
+  "runtimeBaseline": {
+    "fighterKey": "Yennenga",
+    "assetId": "ASSET-YENNENGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_DeathSettle.AM_Yennenga_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_DeathSettle.uasset",
+      "sha256": "6ee81441b5452f990cc1e3739b87606814aec12da6888cc870d1be8d847bea37"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261129-combat-motion-source/AM_Yennenga_DeathSettle.fbx",
+      "sha256": "e39ac9fb37d2e01f260c1e9cf6f274339ad5cda379ef7a0e58519c809938b98c"
+    },
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с опорой на копьё.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/run.json",
+    "sha256": "e8043db20df9c239383fc62ba78b90c404d2014e4583a8916a283c7e46d87b7c"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/ref.mp4",
+    "sha256": "a747efbb4f878db47f0025c23d7e235e19335007131651c21b85975cc19f7d34"
+  },
+  "submittedAt": "2026-11-29T13:08:35Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "3513ac72",
+  "mediaUrl": "https://flow.google.com/project/b1a518c4-fa4a-47ff-b088-73ab8dbb3e4e/edit/0e5317b5-cd81-4665-bc58-8c708def5310",
+  "downloadRequestedAt": "2026-11-29T13:10:02Z",
+  "downloadedAt": "2026-11-29T13:10:02.768116+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/ref.mp4",
+    "sha256": "a747efbb4f878db47f0025c23d7e235e19335007131651c21b85975cc19f7d34",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "372083"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 35,
+        "seconds": 1.458
+      },
+      {
+        "frame": 53,
+        "seconds": 2.208
+      },
+      {
+        "frame": 74,
+        "seconds": 3.083
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_warrior_princess_movin…_3513ac72.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.2,
+      "max_volume": -48.0
+    }
+  },
+  "verifiedAt": "2026-11-29T13:11:08.893Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "A",
+    "packetId": "d3a20b8f0b2fa6156de63930483329b0ab9caaf59424ad029ddee1706ecb7d25",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Гасит стойку на одном колене со щитом перед собой. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/b1a518c4-fa4a-47ff-b088-73ab8dbb3e4e"
 }

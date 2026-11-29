@@ -1,0 +1,78 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Yennenga-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 7,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "1e2b12a6cc350c4adffbf2277e8abf681d88678146526d82fbdb8213e3bc718b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: both X and Y fail audio silence (> -60 dBFS: -23.7 / -26.8 dBFS), planted-feet/non-yaw lock vs native-f7.png, prop integrity, and 1.10-1.90s isolation window. X peaks late at f52-f62 (mad=15.7) losing the spear into a stub and destabilizing in f92-f95 tail (up_S=6.22). Y hits peak right on beat at f34 (1.417s, mad=14.63) with clean tail hold f60-f95 (tailF72_end_maxUpE=3.00), providing direction_cue_only f30-f38 despite early f12 windup and spear-to-sword morphing."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Retake required for both candidates: audio spikes (-23.7 / -26.8 dBFS), spear lifted/morphed off pedestal, oversized torso/shield rotation with leg/pedestal/bg drift (lo_S 5.29/5.28, ped_S 2.45/2.94), and missed f46 return. X strikes wrong direction at f35, peaks late at f52, and drifts in f92-f93 tail (tailF72_end_maxUpE=8.17). Y breaks early at f12 and morphs spear into broadsword, but peaks on-beat at f34 toward front-right and settles cleanly after f60, yielding direction_cue_only f32-f38."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Holds Start through f24 (up_S=2.64), then lifts/blurs spear into a stub at f35-f44, rotates ~90 deg into a late horizontal thrust peaking at f52-f62 (up_S=15.7, lo_S=5.29, ped_S=2.45, bg_S=3.07), fails return (f72 up_S=8.17, f92-f95 rebounds to 6.22), audio max -23.7 dBFS.",
+    "Y": "Breaks Start early at f12 (up_S=4.72) lifting/morphing spear into a curved blade/sword, peaks right on target beat at f34 (1.417s, up_S=14.63, lo_S=5.28, ped_S=2.94) in forward-right strike direction, settles around f56-f60 with steady tail through f95 (tailF72_end_maxUpE=3.00), audio max -26.8 dBFS."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "frames": "f32-f38",
+        "note": "Both reviewers preferred Y conceptually for hitting the exact ~1.45s strike beat (peak f34, 1.417s) in the forward-right strike direction with clean f60-f95 tail hold; usable for timing/direction cue only due to early f12 windup, body yaw, and spear-to-sword prop morph.",
+        "variant": "B"
+      }
+    ],
+    "rigNotes": "Native installed AM_Yennenga_LungeAttack remains authority; Y f32-f38 serves as timing/direction cue only."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "B",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/LungeAttack/A/ref.mp4",
+      "sha256": "b47d5eb47e9d330257c5e35f6bdfee0374d6953ff444b053458e4b898491228a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/LungeAttack/B/ref.mp4",
+      "sha256": "a5d95273800c417c2ff3daafae2fad24974fcca8a533e9b8bf73a92b2c4520bf"
+    }
+  ],
+  "packet": {
+    "packetId": "1e2b12a6cc350c4adffbf2277e8abf681d88678146526d82fbdb8213e3bc718b",
+    "clipId": "Yennenga-LungeAttack",
+    "variantMapSha256": "01143e5bccbc341d14759cb9af8969716e078e1ebc9060735051b021c57df4df",
+    "payloadSha256": {
+      "brief.md": "9309c3ccb76923be591bd6ae4189913d7057497770a359de58de7e02685f0a0b",
+      "end.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "figure.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "metrics.json": "c82add1ee156e0171bf2ce43b9bfcc06213885db3bbd7cc4ccafde483dea4dd7",
+      "native-f7.png": "c30ea8ae83f3bf23e537ba46d0d132e70f595dd8a04e0c2ce7946ce0899236e3",
+      "profile.png": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+      "X-dense.jpg": "4a9c0d717b7db831afd3528ceb2f9e5cbed594e418369097130ab29764f9da2a",
+      "X-frames.jpg": "d570e7c61abc5335edc03d69c316646ec110d6cc1d8d2c1086f6332a1fd2dc3c",
+      "X.mp4": "d72a588e7fa97844335d37c203b5ba1ce9f208fb3a7a7cc2f568bf8d0c90aaea",
+      "Y-dense.jpg": "656dd6c240589fa7142da429b1a4d32d869a511ac3e9e0ea247113fb706f8c5c",
+      "Y-frames.jpg": "9d78356b8a9e8e5d03a7f18db79ec4da3f753a60a4013c79a3025a7fe959851c",
+      "Y.mp4": "603f507a10511e498382521d59b2faa7a19a62555d9f2bc58bafdba2e79d80e9"
+    }
+  }
+}

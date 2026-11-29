@@ -2,20 +2,150 @@
   "id": "Yennenga-Idle-A",
   "clip": "Yennenga-Idle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
     "sha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
-    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png"
+    "endPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
+    "endSHA256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
+    "profileCheckSHA256": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.json",
+      "sha256": "cfc9e7fe923fd57ce1052dba28a00b056426f9aecf0ae06c7801e3dc6ba9424d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Статная стойка, малый подъём щита на вдохе. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver warrior princess tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn her crowned head slightly to scan forward and return cleanly, keeping the vertical spear planted and the left-arm shield steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/95e62a3e-8533-41c9-9052-a12654da9615",
+  "runtimeBaseline": {
+    "fighterKey": "Yennenga",
+    "assetId": "ASSET-YENNENGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle.AM_Yennenga_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle.uasset",
+      "sha256": "a5cd87d0fe6d1cf1c8b21a8ec9482bbf769de72072313a4d58371e46895abdb5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261129-combat-motion-source/AM_Yennenga_Idle.fbx",
+      "sha256": "7901c4201f13910ee5dc6abd704df8fe7bdb4404f48715779df9dadf4f0d8cf0"
+    }
+  },
+  "boundedDirection": "Короткий поворот головы с опорой на копьё и неподвижным щитом.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/run.json",
+    "sha256": "2409dece8c1e9d7b6c79ea61ae2f2e5c6426ce5b39042dea36bdb29d61053663"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/ref.mp4",
+    "sha256": "5d0da1501d2e77d8bb84be6702ee90377768a6543dcda1c89bcc98b4801cffc2"
+  },
+  "submittedAt": "2026-11-29T12:54:47Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "1fabd444",
+  "mediaUrl": "https://flow.google.com/project/95e62a3e-8533-41c9-9052-a12654da9615/edit/83211fb3-0428-4ce6-8056-7022b63afb1a",
+  "downloadRequestedAt": "2026-11-29T12:56:49Z",
+  "downloadedAt": "2026-11-29T12:56:49.698416+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/ref.mp4",
+    "sha256": "5d0da1501d2e77d8bb84be6702ee90377768a6543dcda1c89bcc98b4801cffc2",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "365094"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 36,
+        "seconds": 1.5
+      },
+      {
+        "frame": 42,
+        "seconds": 1.75
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_warrior_turns_head_1fabd444.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -67.2,
+      "max_volume": -54.7
+    }
+  },
+  "verifiedAt": "2026-11-29T12:58:03.327Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "94e348f4977ceb8c7397919d84a8bfacf16b46dde81725baf45634ef7ab480c7",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Статная стойка, малый подъём щита на вдохе. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/95e62a3e-8533-41c9-9052-a12654da9615"
 }

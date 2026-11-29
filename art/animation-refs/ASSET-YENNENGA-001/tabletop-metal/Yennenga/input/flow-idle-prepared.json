@@ -1,0 +1,114 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "Yennenga-Idle",
+  "projectTitle": "Unmatched — Yennenga Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
+    "sha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+    "endPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
+    "endSHA256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
+    "profileCheckSHA256": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.json",
+      "sha256": "cfc9e7fe923fd57ce1052dba28a00b056426f9aecf0ae06c7801e3dc6ba9424d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "Yennenga",
+    "assetId": "ASSET-YENNENGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle.AM_Yennenga_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 16,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_Idle.uasset",
+      "sha256": "a5cd87d0fe6d1cf1c8b21a8ec9482bbf769de72072313a4d58371e46895abdb5"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261129-combat-motion-source/AM_Yennenga_Idle.fbx",
+      "sha256": "7901c4201f13910ee5dc6abd704df8fe7bdb4404f48715779df9dadf4f0d8cf0"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 1.25,
+    "oneAccentAround": 1.48,
+    "exactEndFrom": 1.75,
+    "holdEndUntil": 4,
+    "maxMotionWindow": 0.5,
+    "minimumStillFraction": 0.875
+  },
+  "reviewPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/review.json",
+  "variants": [
+    {
+      "id": "Yennenga-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Короткий поворот головы с опорой на копьё и неподвижным щитом.",
+      "prompt": "Four seconds of the exact silver warrior princess tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Turn her crowned head slightly to scan forward and return cleanly, keeping the vertical spear planted and the left-arm shield steady.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/run.json",
+        "sha256": "2409dece8c1e9d7b6c79ea61ae2f2e5c6426ce5b39042dea36bdb29d61053663"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/A/ref.mp4"
+      }
+    },
+    {
+      "id": "Yennenga-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный подъём груди и плеч при зафиксированном копье и щите.",
+      "prompt": "Four seconds of the exact silver warrior princess tabletop miniature in the supplied matching Start and End images. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold exact Start through 1.25 s. Give one very small upper-body accent around 1.48 s, return to exact Start by 1.75 s and hold through 4.00 s. Silent locked studio shot. Let her upper chest and shoulders rise almost imperceptibly and settle cleanly, keeping both feet, the upright spear and the round shield motionless.",
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/B/run.json",
+        "sha256": "6c8dfb47198e4ae94656efa6accae1ccc45fee8a201df80e1f4b70573bb2c339"
+      },
+      "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/Idle/B/ref.mp4"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/yennenga-idle-f15.png",
+    "sha256": "f721a1c2f6de639f0ac321a0cf734e5e62fc93c99b1a548d466504f58d1dbdc9",
+    "proof": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/flow-native-idle.json",
+    "proofSHA256": "3391b662b199d66a2800ed034cfe3352ee0cb7ea833cc1d54f36094c905dcbc3",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

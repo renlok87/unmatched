@@ -1,0 +1,71 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Yennenga-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) against stock neutral Start, End, side profile and native studio control frame, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 2,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "a732c62e59ade3c2e88cfcb53b6b68cf91d8e1f87877dd9f0287cb137834606b",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen",
+      "decision": "retake",
+      "evidence": "Retake required: X has virtually zero HitReact recoil near f34 (up_S 2.05-2.27 through f36), late monotonic tail drift (f93 up_S=4.34, bg_S=3.24), and -44.8 dBFS audio. Y breaks Start early (f28 up_S=7.64), over-crouches at f36-f40 (up_S=11.46) distorting the braided crown vs native-f2.png, adds an unrequested f52-f62 shield-arm lift with ped_S=3.50, fails tail return (f72 up_S=5.60), and spikes -25.9 dBFS audio."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Hydrogen Adversarial",
+      "decision": "retake",
+      "evidence": "Both fail strictly with no clean transferable cue. X is visually frozen through f36 (up_S 2.05-2.08) then drifts at f88-f93 (up_S=4.34, bg_S=3.24) with -44.8 dBFS audio. Y breaks Start before f28, overshoots into a deep crouch with crown flattening at f34-f40 (mad=11.46), fails f44 return (9.33), rebounds upward at f52-f62 with pedestal shift (maxPedS=3.68), fails tail return (tailF72_end_maxUpE=5.60), and has -25.9 dBFS audio."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Virtually frozen through target recoil window f28-f44 (up_S 2.05-2.24), then drifts late across f88-f93 (up_S=4.34, lo_S=3.14, ped_S=2.16, bg_S=3.24), audio max -44.8 dBFS.",
+    "Y": "Breaks Start early (f28 up_S=7.64), enters oversized deep crouch/hunch peaking f36-f40 (up_S=11.46, lo_S=4.73) with crown flattening, fails return by f44 (9.33), rebounds upward/shield-lifts at f52-f62 (maxPedS=3.68), non-returning tail (tailF72_end_maxUpE=5.60, bg_S=3.09), audio max -25.9 dBFS."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Native installed AM_Yennenga_HitReact remains authority. X has absent recoil; Y over-crouches with crown distortion and secondary f52-f62 rebound."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/ref.mp4",
+      "sha256": "e7392cdd38ae94cb9b5b440814e402448b7235a7906186e86648bb844c25b5ec"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/B/ref.mp4",
+      "sha256": "1a72826e5e89a268617262848489b238175182cf06c40f585b74ad42d39d347a"
+    }
+  ],
+  "packet": {
+    "packetId": "a732c62e59ade3c2e88cfcb53b6b68cf91d8e1f87877dd9f0287cb137834606b",
+    "clipId": "Yennenga-HitReact",
+    "variantMapSha256": "dd2d1b06e8a691e9ad63a3addd02489feaf7ed05ff3029d7fd8fe6e1c8ce6705",
+    "payloadSha256": {
+      "brief.md": "72ca308647f515819e5fd317d92925519f918655e9afeb19ac2cbaabb19ca8d9",
+      "end.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "figure.png": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+      "metrics.json": "c13503dc11588710234518b26ec4492e94c6c46bcf172757c505458887ee6344",
+      "native-f2.png": "e610a7db869fb9b0aecd43c55ce6fa8bc8fc1bfef72774e57d4c2c1b67daa427",
+      "profile.png": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+      "X-dense.jpg": "a97e775cda2374f08b0a70c2fb5b6d90f27f28592241aa3f5132a19f09a504bc",
+      "X-frames.jpg": "e9004dddb33864fddb885d32cca198f9381cc68b263ca36dd23fdc44382d2ad0",
+      "X.mp4": "c609eb168db9de9ff922213369a5f451516bf0df3826891f89396e7eec5ec1dc",
+      "Y-dense.jpg": "ec34fc4b14022ff0209167afc7f26041c5414769c0e24775e693abfee001dd07",
+      "Y-frames.jpg": "10a66fef164b6acb41cc3642b2f9aa3a7cabe790d09153c8bbaa2112e4940c44",
+      "Y.mp4": "b0cd725fc1265c12aeb75c12e59293d752de8d79f824ddaffb557f649b38df1d"
+    }
+  }
+}

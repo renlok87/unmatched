@@ -2,20 +2,150 @@
   "id": "Yennenga-HitReact-A",
   "clip": "Yennenga-HitReact",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
     "sha256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
-    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png"
+    "endPath": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.png",
+    "endSHA256": "de010ebb6ae3d02b547fa9cb7f3b864697f012c1d17aba1217c384836398e986",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/side.png",
+    "profileCheckSHA256": "a339821fbdd6837b15086bafe862a17e5fb3d17e8c06e8200fd224c30c477d09",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/input/gemini-landscape.json",
+      "sha256": "cfc9e7fe923fd57ce1052dba28a00b056426f9aecf0ae06c7801e3dc6ba9424d"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Щит отыгрывает к плечу, копьё остаётся отдельно. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver warrior princess tabletop miniature in the identical supplied Start and End images. Keep her sculpted face, closed mouth, braided crown headdress, beaded collar and draped warrior tunic, both strapped sandals planted on their marks, complete pedestal rim, camera and lights fixed. Keep the single tall vertical spear in her right hand resting on the pedestal and the single round shield on her left forearm intact. Hold exact Start through 1.18 s. Show one restrained recoil near 1.42 s, return to exact Start by 1.82 s and hold through 4.00 s. Silent locked studio shot. Let her upper chest and head recoil slightly backward in one brief beat and recover cleanly while her right hand holds the spear and left arm keeps the shield steady.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/3c073cb4-349e-4027-a059-c3e29251c6e3",
+  "runtimeBaseline": {
+    "fighterKey": "Yennenga",
+    "assetId": "ASSET-YENNENGA-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_HitReact.AM_Yennenga_HitReact",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 10,
+    "runtimeKeys": 11,
+    "runtimeLoop": false,
+    "durationSeconds": 0.4166666666666667,
+    "nativeBoardFrame": 2,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/Yennenga/H2Anim/AM_Yennenga_HitReact.uasset",
+      "sha256": "e5987ca1b5d8c08dfbdc361f8f577f56083609a2b17e4f8f83f3e3a86693ae09"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-YENNENGA-001/20261129-combat-motion-source/AM_Yennenga_HitReact.fbx",
+      "sha256": "836971a90b77b34321ee9889ad78c049313464210110cf079e5a5c9752586ae0"
+    }
+  },
+  "boundedDirection": "Короткий откат груди и головы назад с сохранением хвата копья и щита.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/run.json",
+    "sha256": "41517cc875dbbb4436fa58b04e602809eec6c9dd5335cdcbf9c832703ca8c642"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/ref.mp4",
+    "sha256": "e7392cdd38ae94cb9b5b440814e402448b7235a7906186e86648bb844c25b5ec"
+  },
+  "submittedAt": "2026-11-29T13:03:23Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "f2862f60",
+  "mediaUrl": "https://flow.google.com/project/3c073cb4-349e-4027-a059-c3e29251c6e3/edit/9cc4c951-dd3d-4854-8c27-8fa98f2a039b",
+  "downloadRequestedAt": "2026-11-29T13:05:11Z",
+  "downloadedAt": "2026-11-29T13:05:11.306837+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/ref.mp4",
+    "sha256": "e7392cdd38ae94cb9b5b440814e402448b7235a7906186e86648bb844c25b5ec",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "388565"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 44,
+        "seconds": 1.833
+      },
+      {
+        "frame": 72,
+        "seconds": 3.0
+      },
+      {
+        "frame": 95,
+        "seconds": 3.958
+      }
+    ],
+    "downloadedFilename": "Miniature_warrior_recoils_on_ped…_f2862f60.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -61.5,
+      "max_volume": -25.9
+    }
+  },
+  "verifiedAt": "2026-11-29T13:06:16.995Z",
+  "review": {
+    "winner": "none",
+    "preferredConcept": "none",
+    "packetId": "a732c62e59ade3c2e88cfcb53b6b68cf91d8e1f87877dd9f0287cb137834606b",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-YENNENGA-001/tabletop-metal/Yennenga/HitReact/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Короткое копьё справа, щит слева, обе кисти видны. Щит отыгрывает к плечу, копьё остаётся отдельно. Return to the exact starting pose, then hold that pose through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/3c073cb4-349e-4027-a059-c3e29251c6e3"
 }
