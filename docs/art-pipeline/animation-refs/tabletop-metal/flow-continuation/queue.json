@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T09:37:36+00:00",
+  "updatedAt": "2026-11-29T09:39:33+00:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -6204,9 +6204,536 @@
         "packetId": "7aff4456544b25fc408b4cce71b947cc1931ae1cd67d7a51cfbe151f8c93761d",
         "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/Idle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "input": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+        "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+        "endPath": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+        "endSHA256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+        "flowAssetName": "gemini-landscape.png",
+        "flowEndAssetName": "gemini-landscape.png",
+        "profileCheck": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/side.png",
+        "profileCheckSHA256": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+        "studioReceipt": {
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.json",
+          "sha256": "f42d9dba57fb57c960627197217707f9e282392f5da14410597f01bfb824a474"
+        },
+        "studioRecipe": {
+          "path": "tools/art/render_tabletop_gemini_input.py",
+          "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+        },
+        "resolution": [
+          1536,
+          864
+        ],
+        "flowAssetProject": "https://flow.google.com/project/615007cc-1ac2-4551-b801-70fd36b8f96f"
+      },
+      "clip": "ThePorter-LungeAttack",
+      "projectTitle": "Unmatched — The Porter LungeAttack A-B",
+      "projectUrl": "https://flow.google.com/project/cebbb330-28dd-4c6e-b242-6814535932d2",
+      "status": "verified",
+      "referenceTimingSeconds": {
+        "holdStartUntil": 0.55,
+        "oneAccentAround": 1.45,
+        "exactEndFrom": 2.62,
+        "holdEndUntil": 4.0
+      },
+      "runtimeBaseline": {
+        "sourceGate": "source_identified",
+        "registry": {
+          "path": "unreal/Unmatched/Config/Heroes/S08HeroesV2.json",
+          "sha256": "7365dfd5267b5c69168674b5dfa2f221639a1c188b99e879f70ec6843225389d"
+        },
+        "roster": {
+          "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
+          "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
+        },
+        "videoPlan": {
+          "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
+          "sha256": "66dfb2afec3b2c90c810fe5bf8c9b34dd37b3a78450f6ed41ad2bb3a9dd90383"
+        },
+        "sourceGeometry": {
+          "root": "main",
+          "kind": "metal_export",
+          "sourceKey": "ThePorter",
+          "body": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+            "sha256": "bb26d01bbb1b81d29d3ad9ad7c3dcd4ae0c6ccf27ccf0746664192fb16768f38"
+          },
+          "base": {
+            "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/batch-03/exports/ThePorter/SM_ThePorter_TabletopMetal_Base.fbx",
+            "sha256": "a2320fb70c8463cbd7d265af698c24a47fd4f73c56a067c8b2d6beaa0608f919"
+          }
+        },
+        "activeMeshSource": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/SK_ThePorter_TabletopMetal.fbx",
+          "filename": "SK_ThePorter_TabletopMetal.fbx",
+          "sha256": "cb7c24d100ca44fc7ed76bbb354a6abd2b0e5492f9845bacb44ab8925e31394b"
+        },
+        "animationFBX": {
+          "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_LungeAttack.fbx",
+          "filename": "AM_ThePorter_LungeAttack.fbx",
+          "sha256": "166fbfa8f8cde55668dad7a7f5f391d8f82aada01f8151d92f495953babac940",
+          "path": "art/pipeline-candidates/ASSET-THE-PORTER-001/20261129-combat-motion-source/AM_ThePorter_LungeAttack.fbx"
+        },
+        "animationUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
+          "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+        },
+        "mirrorUasset": {
+          "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
+          "filename": "AM_ThePorter_LungeAttack.uasset",
+          "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+        },
+        "meshUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
+          "sha256": "6a09b05b149b48408838e57a29e74ba22c00962e1c7abb58d76d06ed6871c493"
+        },
+        "skeletonUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.uasset",
+          "sha256": "d4e172eb6f6f5435a677cd25fe7d3289a298478bac60c36811ab6b628b79b4e6"
+        },
+        "pedestalUasset": {
+          "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
+          "sha256": "cc0617dd0759c06bd9c87975e8e1fedfc6a726e9295fce9639465ca2958c6567"
+        },
+        "authoredKeys": {
+          "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+          "poseFrames": {
+            "0": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              -3.44,
+              -3.01,
+              -0.43,
+              0.43,
+              2.58,
+              -6.02,
+              1.29
+            ],
+            "7": [
+              8,
+              7,
+              1,
+              -1,
+              -6,
+              14,
+              -3
+            ],
+            "10": [
+              4.8,
+              4.2,
+              0.6,
+              -0.6,
+              -3.6,
+              8.4,
+              -1.8
+            ],
+            "14": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "scope": "The exact f7 contact has the greatest motion. Both lower supports and the root stay pinned."
+        },
+        "installedTimingAndEnvelope": {
+          "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.AM_ThePorter_LungeAttack",
+          "fps": 24,
+          "intervals": 14,
+          "keys": 15,
+          "seconds": 0.5833333333333334,
+          "contactFrame": 7,
+          "contactTimeSeconds": 0.2916666666666667,
+          "quarterSamples": 57,
+          "fbxFrames": [
+            1,
+            15
+          ],
+          "boneHierarchy": {
+            "root": null,
+            "chest": "root",
+            "head": "chest",
+            "forearm_r": "chest",
+            "forearm_l": "chest"
+          },
+          "vertices": 22580,
+          "triangles": 44999,
+          "supportVertexCount": 304,
+          "bindVsStockMaxUU": 1.3000281606387829e-05,
+          "f0VsStockMaxUU": 1.3000281606387829e-05,
+          "maxAnimationBindMatrixDelta": 0.0,
+          "lastVsFirstUU": 0.0,
+          "maxMovementFrame": 7.0,
+          "maxMovementUU": 3.911674274415481,
+          "maxSupportDriftUU": 0.0,
+          "maxPedestalDriftUU": 0.0,
+          "maxRootMatrixDrift": 0.0,
+          "minDeckHeightUU": 4.999999450416763,
+          "pedestalDeckHeightUU": 4.999999888241291,
+          "maxEdgeStretchP99": 1.1309646992257079,
+          "boardScale": 1.5999777777777777,
+          "maxMeshBoardRadiusUU": 29.27022063364344,
+          "pedestalBoardRadiusUU": 25.958040682094936,
+          "maxBoardRadiusUU": 29.27022063364344,
+          "boardRadiusLimitUU": 33.6,
+          "selectedFrames": {
+            "0": {
+              "frame": 0.0,
+              "meshBoardRadiusUU": 27.891159898043128,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            },
+            "3": {
+              "frame": 3.0,
+              "meshBoardRadiusUU": 27.273863698959154,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 1.705036853816361,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0530920022290495
+            },
+            "7": {
+              "frame": 7.0,
+              "meshBoardRadiusUU": 29.27022063364344,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 3.911674274415481,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.1309646992257079
+            },
+            "10": {
+              "frame": 10.0,
+              "meshBoardRadiusUU": 28.729472112730985,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 2.358187454577881,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0766558652861267
+            },
+            "14": {
+              "frame": 14.0,
+              "meshBoardRadiusUU": 27.891159898043128,
+              "minDeckZUU": 4.999999450416763,
+              "pointDisplacementUU": 0.0,
+              "plantedDriftUU": 0.0,
+              "pedestalDriftUU": 0.0,
+              "rootMatrixDrift": 0.0,
+              "edgeStretchP99": 1.0
+            }
+          }
+        },
+        "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
+        "controlVisualScope": "At native f7 the club tilts slightly forward and lower in the frame with the upper-body turn. This is closer to A in direction. B uses the same compact measured amplitude as a benchmark for a distinct upward concept.",
+        "authorRecipe": {
+          "path": "tools/art/tabletop_metal/author_roster_casts.py",
+          "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
+        },
+        "importReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+          "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+        },
+        "cookedReceipt": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
+          "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
+        },
+        "cookedLunge": {
+          "path": "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
+          "bytes": 1608,
+          "hash": "0x53143de455d913440f27c59549947aa8ad759127"
+        },
+        "boardReadback": {
+          "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+          "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
+        },
+        "boards": {
+          "Marmoreal": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+              "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
+            },
+            "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+            "poseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "poseFrame": 7,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+            }
+          },
+          "Sarpedon": {
+            "sheet": {
+              "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+              "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
+            },
+            "trace": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
+              "filename": "bench.trace.log",
+              "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
+            },
+            "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+            "poseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
+            "poseFrame": 7,
+            "runtimeK1": {
+              "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
+              "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
+              "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+            }
+          }
+        }
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-lungeattack-f07.png",
+        "file": "flow-lungeattack-f07.png",
+        "sha256": "f31f1581fbba213c19521a59e24a72d21bcca80bc44cd66ba2a1d8500c7f439e",
+        "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-lunge.json",
+        "proofSHA256": "8e0bef9f012d105138064ec4d84fa916e42487cdd62493218eea5d7dab7744ae",
+        "frame": 7,
+        "fps": 24,
+        "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      },
+      "variants": [
+        {
+          "id": "ThePorter-LungeAttack-A",
+          "variant": "A",
+          "status": "verified",
+          "originatingDirection": "Короткий нисходящий удар дубиной с тяжёлым акцентом",
+          "motion": "Torso-led short descending mark beside the figure. The right forearm follows once.",
+          "prompt": "Create a silent four-second landscape tabletop motion study from the supplied identical Start and End images. Use the exact original silver Porter miniature, the same full framing, fixed camera, light, background, feet and charcoal pedestal. Both boot soles stay on the original marks with no step, hip shift, heel lift or rotation of the full figure. Preserve one stout club in the original right-hand grip, on the viewer's left at rest, and one wicker load strapped to the upper back. The club keeps its exact shape and length, the left hand stays empty, and the load tracks the chest as one piece without separate wobble. Use only empty space immediately beside the figure. Nothing is struck. Keep the club near the original compact footprint and clear of both legs, the body and the pedestal. Hold the exact neutral through 0.55 seconds, make one compact accent around 1.45 seconds, and recover to the exact opening pose by 2.62 seconds. Hold that exact pose through 4.00 seconds. No second gesture, added props, effects, cuts, audio, or camera movement. Guide a single short downward check with the shoulder and upper chest, letting the right forearm follow through empty air on its own side. Keep the original hand near the hip line and the club above the pedestal. Stop crisply, then undo the same small gesture to neutral.",
+          "nativeCommonContactFrame": 7,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/run.json",
+            "sha256": "efb5f5fb55d7c6d926347d0b5ffc788e09ce393775e47754db0c0b991839c338"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/ref.mp4",
+            "sha256": "e995738d1efa51ac7ecb9361d82aecd020694391778dfe925e6782b54f987203"
+          },
+          "submissionConfirmedAt": "2026-11-29T09:35:15.712Z",
+          "mediaUrl": "https://flow.google.com/project/cebbb330-28dd-4c6e-b242-6814535932d2/edit/42c6c619-0f09-4fdd-90f2-ffdc37bb8a45",
+          "downloadRequestedAt": "2026-11-29T09:36:52.012Z",
+          "downloadedFileSuffix": "b0eb48f7",
+          "downloadedAt": "2026-11-29T09:36:52.309273+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/ref.mp4",
+            "sha256": "e995738d1efa51ac7ecb9361d82aecd020694391778dfe925e6782b54f987203",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "438555"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_motion_study_b0eb48f7.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -59.0,
+              "max_volume": -24.6
+            }
+          },
+          "verifiedAt": "2026-11-29T09:38:15.089Z",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "1120b8b56373de2e7a2859622cd8355c7f7fe0257d2051d367662abe4bfc9cf0",
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/review.json"
+          }
+        },
+        {
+          "id": "ThePorter-LungeAttack-B",
+          "variant": "B",
+          "status": "verified",
+          "originatingDirection": "Встречный подъём дубины из низкой позиции",
+          "motion": "Forearm-led short upward lift from the same low grip. Chest turns only enough to follow.",
+          "prompt": "Create a silent four-second landscape tabletop motion study from the supplied identical Start and End images. Use the exact original silver Porter miniature, the same full framing, fixed camera, light, background, feet and charcoal pedestal. Both boot soles stay on the original marks with no step, hip shift, heel lift or rotation of the full figure. Preserve one stout club in the original right-hand grip, on the viewer's left at rest, and one wicker load strapped to the upper back. The club keeps its exact shape and length, the left hand stays empty, and the load tracks the chest as one piece without separate wobble. Use only empty space immediately beside the figure. Nothing is struck. Keep the club near the original compact footprint and clear of both legs, the body and the pedestal. Hold the exact neutral through 0.55 seconds, make one compact accent around 1.45 seconds, and recover to the exact opening pose by 2.62 seconds. Hold that exact pose through 4.00 seconds. No second gesture, added props, effects, cuts, audio, or camera movement. Lead with a small upward lift of the original right forearm and held club from its low rest, as the chest follows with a tiny turn. The club stays below shoulder height and remains beside the original hand. Take it directly back the same short distance, with no extra sweep.",
+          "nativeCommonContactFrame": 7,
+          "historicalDesignReceipt": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/run.json",
+            "sha256": "801780019e0f9642605fec7ae621e906571a7b6ee2550d56510c21da1d3af237"
+          },
+          "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/ref.mp4",
+            "sha256": "5d141c8985d7d49d38c58d1b0dfdff4e3f3fbaeb18faf98586741762de43766a"
+          },
+          "submissionConfirmedAt": "2026-11-29T09:37:18.823Z",
+          "priorAttempts": [
+            {
+              "submissionConfirmedAt": "2026-11-29T09:35:22.950Z",
+              "status": "result_missing_after_navigation",
+              "firstObservedAt": "2026-11-29T09:36:52.012Z",
+              "providerMessage": null,
+              "creditStatus": "unverified"
+            }
+          ],
+          "downloadedFileSuffix": "0b9363f3",
+          "mediaUrl": "https://flow.google.com/project/cebbb330-28dd-4c6e-b242-6814535932d2/edit/99e67f53-9fba-4a1c-8a4f-f8275b07f750",
+          "downloadRequestedAt": "2026-11-29T09:38:07.753Z",
+          "downloadedAt": "2026-11-29T09:38:08.200078+00:00",
+          "output": {
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/ref.mp4",
+            "sha256": "5d141c8985d7d49d38c58d1b0dfdff4e3f3fbaeb18faf98586741762de43766a",
+            "format": {
+              "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+              "duration": "3.920000",
+              "size": "343257"
+            },
+            "streams": [
+              {
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "24/1",
+                "nb_frames": "94",
+                "nb_read_frames": "94"
+              },
+              {
+                "codec_name": "aac",
+                "codec_type": "audio",
+                "avg_frame_rate": "0/0",
+                "nb_frames": "186",
+                "nb_read_frames": "184"
+              }
+            ],
+            "decode": "pass",
+            "contactSheet": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/keyframes.jpg",
+            "keyframes": [
+              {
+                "frame": 0,
+                "seconds": 0.0
+              },
+              {
+                "frame": 13,
+                "seconds": 0.542
+              },
+              {
+                "frame": 32,
+                "seconds": 1.333
+              },
+              {
+                "frame": 65,
+                "seconds": 2.708
+              },
+              {
+                "frame": 86,
+                "seconds": 3.583
+              },
+              {
+                "frame": 93,
+                "seconds": 3.875
+              }
+            ],
+            "downloadedFilename": "Miniature_figure_motion_study_0b9363f3.mp4",
+            "audioLevelsDBFS": {
+              "mean_volume": -63.9,
+              "max_volume": -34.3
+            }
+          },
+          "verifiedAt": "2026-11-29T09:38:15.089Z",
+          "review": {
+            "status": "retake",
+            "winner": null,
+            "preferredConcept": null,
+            "packetId": "1120b8b56373de2e7a2859622cd8355c7f7fe0257d2051d367662abe4bfc9cf0",
+            "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/review.json"
+          }
+        }
+      ],
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "1120b8b56373de2e7a2859622cd8355c7f7fe0257d2051d367662abe4bfc9cf0",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "ThePorter-LungeAttack-A",
+  "nextGenerationVariant": "ThePorter-HitReact-A",
   "nextPair": {
     "schema": "unmatched.tabletop.flow-pair/1",
     "provider": "Google Flow",
@@ -6243,16 +6770,24 @@
         1536,
         864
       ],
+      "startFrame": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+        "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+      },
+      "endFrame": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/gemini-landscape.png",
+        "sha256": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49"
+      },
       "flowAssetProject": "https://flow.google.com/project/615007cc-1ac2-4551-b801-70fd36b8f96f"
     },
-    "clip": "ThePorter-LungeAttack",
-    "projectTitle": "Unmatched — The Porter LungeAttack A-B",
-    "projectUrl": "https://flow.google.com/project/cebbb330-28dd-4c6e-b242-6814535932d2",
+    "clip": "ThePorter-HitReact",
+    "projectTitle": "Unmatched — The Porter HitReact A-B",
+    "projectUrl": "https://flow.google.com/project/0c874b4c-bec7-47a6-8751-ab260a9bf8e5",
     "status": "rendering",
     "referenceTimingSeconds": {
       "holdStartUntil": 0.55,
-      "oneAccentAround": 1.45,
-      "exactEndFrom": 2.62,
+      "oneAccentAround": 1.18,
+      "exactEndFrom": 2.55,
       "holdEndUntil": 4.0
     },
     "runtimeBaseline": {
@@ -6265,9 +6800,92 @@
         "path": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/registry.json",
         "sha256": "87279bb71712e4e66f11efa707a95b792adc612b3335a5e67bdbc04f6675cdef"
       },
-      "videoPlan": {
+      "sourcePlan": {
         "path": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
-        "sha256": "66dfb2afec3b2c90c810fe5bf8c9b34dd37b3a78450f6ed41ad2bb3a9dd90383"
+        "sha256": "0ec4b178f6609960fefe02133b8228865cdb3922ed4b7df27ce5bb328c43498a"
+      },
+      "timingAndEnvelope": {
+        "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_HitReact.AM_ThePorter_HitReact",
+        "fps": 24,
+        "intervals": 10,
+        "keys": 11,
+        "seconds": 0.4166666666666667,
+        "controlFrame": 2,
+        "controlSeconds": 0.08333333333333333,
+        "quarterSamples": 41,
+        "fbxFrames": [
+          1,
+          11
+        ],
+        "boneHierarchy": {
+          "root": null,
+          "chest": "root",
+          "head": "chest",
+          "forearm_r": "chest",
+          "forearm_l": "chest"
+        },
+        "vertices": 22580,
+        "triangles": 44999,
+        "supportVertexCount": 304,
+        "bindVsStockMaxUU": 1.3000281606387829e-05,
+        "f0VsStockMaxUU": 1.3000281606387829e-05,
+        "maxAnimationBindMatrixDelta": 0.0,
+        "lastVsFirstUU": 0.0,
+        "maxMovementFrame": 2.0,
+        "maxMovementUU": 3.2468344890076835,
+        "maxSupportDriftUU": 0.0,
+        "maxPedestalDriftUU": 0.0,
+        "maxRootMatrixDrift": 0.0,
+        "minDeckHeightUU": 4.999999450416763,
+        "pedestalDeckHeightUU": 4.999999888241291,
+        "maxEdgeStretchP99": 1.1434659939642218,
+        "boardScale": 1.5999777777777777,
+        "maxMeshBoardRadiusUU": 27.891159898043128,
+        "pedestalBoardRadiusUU": 25.958040682094936,
+        "maxBoardRadiusUU": 27.891159898043128,
+        "boardRadiusLimitUU": 33.6,
+        "selectedFrames": {
+          "0": {
+            "frame": 0.0,
+            "meshBoardRadiusUU": 27.891159898043128,
+            "minDeckZUU": 4.999999450416763,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          },
+          "2": {
+            "frame": 2.0,
+            "meshBoardRadiusUU": 27.072835441131364,
+            "minDeckZUU": 4.999999450416763,
+            "pointDisplacementUU": 3.2468344890076835,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.1434659939642218
+          },
+          "5": {
+            "frame": 5.0,
+            "meshBoardRadiusUU": 27.572470137928978,
+            "minDeckZUU": 4.999999450416763,
+            "pointDisplacementUU": 1.2455093656717244,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.053556903480669
+          },
+          "10": {
+            "frame": 10.0,
+            "meshBoardRadiusUU": 27.891159898043128,
+            "minDeckZUU": 4.999999450416763,
+            "pointDisplacementUU": 0.0,
+            "plantedDriftUU": 0.0,
+            "pedestalDriftUU": 0.0,
+            "rootMatrixDrift": 0.0,
+            "edgeStretchP99": 1.0
+          }
+        }
       },
       "sourceGeometry": {
         "root": "main",
@@ -6287,36 +6905,36 @@
         "filename": "SK_ThePorter_TabletopMetal.fbx",
         "sha256": "cb7c24d100ca44fc7ed76bbb354a6abd2b0e5492f9845bacb44ab8925e31394b"
       },
-      "animationFBX": {
-        "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_LungeAttack.fbx",
-        "filename": "AM_ThePorter_LungeAttack.fbx",
-        "sha256": "166fbfa8f8cde55668dad7a7f5f391d8f82aada01f8151d92f495953babac940",
-        "path": "art/pipeline-candidates/ASSET-THE-PORTER-001/20261129-combat-motion-source/AM_ThePorter_LungeAttack.fbx"
+      "sourceAnimationFBX": {
+        "inputLocator": "C:/tmp/roster-content-20261129/fit2/ThePorter/AM_ThePorter_HitReact.fbx",
+        "filename": "AM_ThePorter_HitReact.fbx",
+        "sha256": "7fc2d3e5aec16e54182953cb0e5f7f4cedf540b0f2c3f79e69c87eaf7d22ecd5",
+        "path": "art/pipeline-candidates/ASSET-THE-PORTER-001/20261129-combat-motion-source/AM_ThePorter_HitReact.fbx"
       },
-      "animationUasset": {
-        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
-        "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+      "installedAnimationPackage": {
+        "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_HitReact.uasset",
+        "sha256": "17bbe06faec99acc2d2d97679ca184345d6a27b43bdaa00c8b49e1896e545825"
       },
       "mirrorUasset": {
-        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
-        "filename": "AM_ThePorter_LungeAttack.uasset",
-        "sha256": "3583a6dd5940496d9deaceb1037c6e24b681f38c069f971573555af16ac3532a"
+        "inputLocator": "D:/UnmatchedWorktrees/wolf-flow-refs/unreal/Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_HitReact.uasset",
+        "filename": "AM_ThePorter_HitReact.uasset",
+        "sha256": "17bbe06faec99acc2d2d97679ca184345d6a27b43bdaa00c8b49e1896e545825"
       },
-      "meshUasset": {
+      "installedMesh": {
         "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal.uasset",
         "sha256": "6a09b05b149b48408838e57a29e74ba22c00962e1c7abb58d76d06ed6871c493"
       },
-      "skeletonUasset": {
+      "installedSkeleton": {
         "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.uasset",
         "sha256": "d4e172eb6f6f5435a677cd25fe7d3289a298478bac60c36811ab6b628b79b4e6"
       },
-      "pedestalUasset": {
+      "installedPedestal": {
         "path": "unreal/Unmatched/Content/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base.uasset",
         "sha256": "cc0617dd0759c06bd9c87975e8e1fedfc6a726e9295fce9639465ca2958c6567"
       },
       "authoredKeys": {
-        "channelOrder": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
-        "poseFrames": {
+        "angleChannels": "Chest pitch, yaw, roll, head pitch, head yaw, right and left forearm pitch, in degrees.",
+        "frames": {
           "0": [
             0,
             0,
@@ -6326,34 +6944,25 @@
             0,
             0
           ],
-          "3": [
-            -3.44,
-            -3.01,
-            -0.43,
-            0.43,
-            2.58,
-            -6.02,
-            1.29
-          ],
-          "7": [
-            8,
-            7,
-            1,
-            -1,
+          "2": [
             -6,
-            14,
-            -3
+            -3,
+            -2,
+            -4,
+            6,
+            -8,
+            5
+          ],
+          "5": [
+            -2.28,
+            -1.14,
+            -0.76,
+            -1.52,
+            2.28,
+            -3.04,
+            1.9
           ],
           "10": [
-            4.8,
-            4.2,
-            0.6,
-            -0.6,
-            -3.6,
-            8.4,
-            -1.8
-          ],
-          "14": [
             0,
             0,
             0,
@@ -6362,223 +6971,115 @@
             0,
             0
           ]
-        },
-        "scope": "The exact f7 contact has the greatest motion. Both lower supports and the root stay pinned."
-      },
-      "installedTimingAndEnvelope": {
-        "runtimeAsset": "/Game/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.AM_ThePorter_LungeAttack",
-        "fps": 24,
-        "intervals": 14,
-        "keys": 15,
-        "seconds": 0.5833333333333334,
-        "contactFrame": 7,
-        "contactTimeSeconds": 0.2916666666666667,
-        "quarterSamples": 57,
-        "fbxFrames": [
-          1,
-          15
-        ],
-        "boneHierarchy": {
-          "root": null,
-          "chest": "root",
-          "head": "chest",
-          "forearm_r": "chest",
-          "forearm_l": "chest"
-        },
-        "vertices": 22580,
-        "triangles": 44999,
-        "supportVertexCount": 304,
-        "bindVsStockMaxUU": 1.3000281606387829e-05,
-        "f0VsStockMaxUU": 1.3000281606387829e-05,
-        "maxAnimationBindMatrixDelta": 0.0,
-        "lastVsFirstUU": 0.0,
-        "maxMovementFrame": 7.0,
-        "maxMovementUU": 3.911674274415481,
-        "maxSupportDriftUU": 0.0,
-        "maxPedestalDriftUU": 0.0,
-        "maxRootMatrixDrift": 0.0,
-        "minDeckHeightUU": 4.999999450416763,
-        "pedestalDeckHeightUU": 4.999999888241291,
-        "maxEdgeStretchP99": 1.1309646992257079,
-        "boardScale": 1.5999777777777777,
-        "maxMeshBoardRadiusUU": 29.27022063364344,
-        "pedestalBoardRadiusUU": 25.958040682094936,
-        "maxBoardRadiusUU": 29.27022063364344,
-        "boardRadiusLimitUU": 33.6,
-        "selectedFrames": {
-          "0": {
-            "frame": 0.0,
-            "meshBoardRadiusUU": 27.891159898043128,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 0.0,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0
-          },
-          "3": {
-            "frame": 3.0,
-            "meshBoardRadiusUU": 27.273863698959154,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 1.705036853816361,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0530920022290495
-          },
-          "7": {
-            "frame": 7.0,
-            "meshBoardRadiusUU": 29.27022063364344,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 3.911674274415481,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.1309646992257079
-          },
-          "10": {
-            "frame": 10.0,
-            "meshBoardRadiusUU": 28.729472112730985,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 2.358187454577881,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0766558652861267
-          },
-          "14": {
-            "frame": 14.0,
-            "meshBoardRadiusUU": 27.891159898043128,
-            "minDeckZUU": 4.999999450416763,
-            "pointDisplacementUU": 0.0,
-            "plantedDriftUU": 0.0,
-            "pedestalDriftUU": 0.0,
-            "rootMatrixDrift": 0.0,
-            "edgeStretchP99": 1.0
-          }
         }
       },
-      "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
-      "controlVisualScope": "At native f7 the club tilts slightly forward and lower in the frame with the upper-body turn. This is closer to A in direction. B uses the same compact measured amplitude as a benchmark for a distinct upward concept.",
       "authorRecipe": {
         "path": "tools/art/tabletop_metal/author_roster_casts.py",
         "sha256": "150a1c4ccb2a47400c35f18562808a6da7bfe229a28f041f158c889da689fa3a"
       },
-      "importReadback": {
-        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
-        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
-      },
-      "cookedReceipt": {
+      "cookedProof": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-package-proof.json",
         "sha256": "5d3a44ff92f658328edad9301caa85deeef4402d6b069af94f304098dd824543"
       },
-      "cookedLunge": {
-        "path": "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_LungeAttack.uasset",
-        "bytes": 1608,
-        "hash": "0x53143de455d913440f27c59549947aa8ad759127"
+      "cookedAsset": {
+        "path": "../../../Unmatched/Content/PipelineCandidates/ThePorter/H2Anim/AM_ThePorter_HitReact.uasset",
+        "bytes": 1293,
+        "hash": "0x7a01102492677066db78682f389517dbf16ed1dd"
       },
-      "boardReadback": {
+      "importReceipt": {
+        "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-proof.json",
+        "sha256": "938a3382ddd0e225ff1ea44fff0990bd32b3ab4bc84525fdd493d8b553837407"
+      },
+      "bothBoardsReceipt": {
         "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
         "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd"
       },
-      "boards": {
+      "boardFrames": {
         "Marmoreal": {
-          "sheet": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
-            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
-          },
+          "frame": 2,
+          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+          "pose": "2026.11.29-09.04.20 ARTPREVIEW clippose fighter=qa-ThePorter clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
           "trace": {
             "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench.trace.log",
             "filename": "bench.trace.log",
             "sha256": "05b713a50d8174b09733e61dd5ea3f94cb482a687ae8c7af1bdaa0122cd15639"
           },
-          "actor": "2026.11.29-09.04.07 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=90.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
-          "poseTrace": "2026.11.29-09.04.14 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
-          "poseFrame": 7,
-          "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-LungeAttack-f07-1920x1080.png",
-            "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
-            "sha256": "09170b018fc06c7790c5a9bb02bbb083dad37123c1857fd4d9f97b7238604278"
+          "shot": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Marmoreal/bench-K1-HitReact-f02-1920x1080.png",
+            "filename": "bench-K1-HitReact-f02-1920x1080.png",
+            "sha256": "f823c68fd692b70e7343e72f44183ca92255584f2fe17f90a789a23db458a9d1"
+          },
+          "sheet": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-marmoreal.jpg",
+            "sha256": "8dc48d946e43721802c85bb642694ea49a6b6b3c9fc97052ecf2fff56a4eadbd"
           }
         },
         "Sarpedon": {
-          "sheet": {
-            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
-            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
-          },
+          "frame": 2,
+          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
+          "pose": "2026.11.29-09.04.51 ARTPREVIEW clippose fighter=qa-ThePorter clip=HitReact frame=2 t=0.083 len=0.417 rootDeltaUU=0.00",
           "trace": {
             "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench.trace.log",
             "filename": "bench.trace.log",
             "sha256": "c2993b0fe990dfff33b5348d16432a6fe405d6362bc960b43a795572b882b41a"
           },
-          "actor": "2026.11.29-09.04.38 ARTPREVIEW heroesV2 fighter=qa-ThePorter mesh=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SK_ThePorter_TabletopMetal mi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_P2 yaw=270.0 scale=1.6000 name=The Porter hero=0 look=P2 base=/Game/PipelineCandidates/ThePorter/TabletopMetal/Meshes/SM_ThePorter_TabletopMetal_Base baseMi=/Game/PipelineCandidates/ThePorter/TabletopMetal/Materials/MI_ThePorter_TabletopMetal_Base_P2 skeleton=/Game/PipelineCandidates/ThePorter/Rig/SK_ThePorter_Skeleton.SK_ThePorter_Skeleton clips=4/4 boundsTop=71.99 figureTop=72.00 budget=72.0",
-          "poseTrace": "2026.11.29-09.04.45 ARTPREVIEW clippose fighter=qa-ThePorter clip=LungeAttack frame=7 t=0.292 len=0.583 rootDeltaUU=0.00",
-          "poseFrame": 7,
-          "runtimeK1": {
-            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-LungeAttack-f07-1920x1080.png",
-            "filename": "bench-K1-LungeAttack-f07-1920x1080.png",
-            "sha256": "4641a907fd031d4e07e9a1a186dfe54e37272e14b161f6a08fed2ef4fcd6de3f"
+          "shot": {
+            "inputLocator": "C:/tmp/roster-content-20261129/packaged-Sarpedon/bench-K1-HitReact-f02-1920x1080.png",
+            "filename": "bench-K1-HitReact-f02-1920x1080.png",
+            "sha256": "6b27cb7a0b08be6daab9554ce61fedf259b0edeeda598ccf78e43011057a36de"
+          },
+          "sheet": {
+            "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-sarpedon.jpg",
+            "sha256": "5aeecd0177f08516b03f8242e576076c0a5341cfd1f96df381ab7cc3bc1f33d1"
           }
         }
-      }
-    },
-    "peakControl": {
-      "status": "control_prepared",
-      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-lungeattack-f07.png",
-      "file": "flow-lungeattack-f07.png",
-      "sha256": "f31f1581fbba213c19521a59e24a72d21bcca80bc44cd66ba2a1d8500c7f439e",
-      "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-lunge.json",
-      "proofSHA256": "8e0bef9f012d105138064ec4d84fa916e42487cdd62493218eea5d7dab7744ae",
-      "frame": 7,
-      "fps": 24,
-      "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      },
+      "accessoryScope": "Club and wicker load are visual regions of the original united skinned mesh. Verification measures the whole mesh, sole contacts and edge stretch. It does not certify separate accessory rigid-body masks.",
+      "frameScope": "Both packaged boards captured the exact f2 apex. Runtime f0 and f10 match, and the stock studio image remains both video endpoints."
     },
     "variants": [
       {
-        "id": "ThePorter-LungeAttack-A",
+        "id": "ThePorter-HitReact-A",
         "variant": "A",
-        "status": "download_requested",
-        "originatingDirection": "Короткий нисходящий удар дубиной с тяжёлым акцентом",
-        "motion": "Torso-led short descending mark beside the figure. The right forearm follows once.",
-        "prompt": "Create a silent four-second landscape tabletop motion study from the supplied identical Start and End images. Use the exact original silver Porter miniature, the same full framing, fixed camera, light, background, feet and charcoal pedestal. Both boot soles stay on the original marks with no step, hip shift, heel lift or rotation of the full figure. Preserve one stout club in the original right-hand grip, on the viewer's left at rest, and one wicker load strapped to the upper back. The club keeps its exact shape and length, the left hand stays empty, and the load tracks the chest as one piece without separate wobble. Use only empty space immediately beside the figure. Nothing is struck. Keep the club near the original compact footprint and clear of both legs, the body and the pedestal. Hold the exact neutral through 0.55 seconds, make one compact accent around 1.45 seconds, and recover to the exact opening pose by 2.62 seconds. Hold that exact pose through 4.00 seconds. No second gesture, added props, effects, cuts, audio, or camera movement. Guide a single short downward check with the shoulder and upper chest, letting the right forearm follow through empty air on its own side. Keep the original hand near the hip line and the club above the pedestal. Stop crisply, then undo the same small gesture to neutral.",
-        "nativeCommonContactFrame": 7,
+        "status": "submitted",
+        "originatingDirection": "Локтем удерживает равновесие, спина с грузом уступает",
+        "motion": "Left-elbow-led compact balance response followed once by the torso and wicker load.",
+        "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.55 seconds. Make one small upper-body recoil with its only accent near 1.18 seconds. Recover smoothly back to the exact input pose by 2.55 seconds and hold through 4.00 seconds. No second recoil. Start with one small stabilizing bend of the free left elbow and a tiny yield at that shoulder. The chest and strapped load yield together for the same single accent. Keep the original low club close with only a small following movement.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/run.json",
-          "sha256": "efb5f5fb55d7c6d926347d0b5ffc788e09ce393775e47754db0c0b991839c338"
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/A/run.json",
+          "sha256": "ca3535dbb26be18031ce03fd10f203a0bc69fbf62a7f035f83280cc2bf9f179b"
         },
-        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/run.json",
-        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T09:35:15.712Z",
-        "mediaUrl": "https://flow.google.com/project/cebbb330-28dd-4c6e-b242-6814535932d2/edit/42c6c619-0f09-4fdd-90f2-ffdc37bb8a45",
-        "downloadRequestedAt": "2026-11-29T09:36:52.012Z",
-        "downloadedFileSuffix": "b0eb48f7"
+        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/A/run.json",
+        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/A/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T09:39:02.387Z"
       },
       {
-        "id": "ThePorter-LungeAttack-B",
+        "id": "ThePorter-HitReact-B",
         "variant": "B",
         "status": "submitted",
-        "originatingDirection": "Встречный подъём дубины из низкой позиции",
-        "motion": "Forearm-led short upward lift from the same low grip. Chest turns only enough to follow.",
-        "prompt": "Create a silent four-second landscape tabletop motion study from the supplied identical Start and End images. Use the exact original silver Porter miniature, the same full framing, fixed camera, light, background, feet and charcoal pedestal. Both boot soles stay on the original marks with no step, hip shift, heel lift or rotation of the full figure. Preserve one stout club in the original right-hand grip, on the viewer's left at rest, and one wicker load strapped to the upper back. The club keeps its exact shape and length, the left hand stays empty, and the load tracks the chest as one piece without separate wobble. Use only empty space immediately beside the figure. Nothing is struck. Keep the club near the original compact footprint and clear of both legs, the body and the pedestal. Hold the exact neutral through 0.55 seconds, make one compact accent around 1.45 seconds, and recover to the exact opening pose by 2.62 seconds. Hold that exact pose through 4.00 seconds. No second gesture, added props, effects, cuts, audio, or camera movement. Lead with a small upward lift of the original right forearm and held club from its low rest, as the chest follows with a tiny turn. The club stays below shoulder height and remains beside the original hand. Take it directly back the same short distance, with no extra sweep.",
-        "nativeCommonContactFrame": 7,
+        "originatingDirection": "Поворачивает корпус под ударом, груз сохраняет крепление",
+        "motion": "Chest-led brief turn carrying the strapped load; arms follow and reset.",
+        "prompt": "Create a silent four-second 16:9 motion study of the exact silver Porter tabletop miniature from the supplied controls. Keep the original full-model camera, composition, grey lighting, round charcoal pedestal and background fixed. Keep both boots on their original marks, with no step, heel lift, crouch, pelvis shift or full-figure spin. Preserve his original head wrap, silhouette and limbs. The one original club is always held low in the same right hand, on the viewer's left at rest. Keep the one wicker load strapped to the upper back, with its original shape, attachment and straps. It follows the upper torso as one piece. The free left hand stays empty. Avoid foot glide, accessory distortion, other characters, visible impact, effects, audio, camera motion or cuts. Hold the exact Start through 0.55 seconds. Make one small upper-body recoil with its only accent near 1.18 seconds. Recover smoothly back to the exact input pose by 2.55 seconds and hold through 4.00 seconds. No second recoil. Make a brief compact upper-chest turn as a single recoil, with the basket following immediately and the head trailing slightly. Let the right forearm keep the low club aligned and the left hand stay relaxed through the single recovery.",
         "historicalDesignReceipt": {
-          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/run.json",
-          "sha256": "801780019e0f9642605fec7ae621e906571a7b6ee2550d56510c21da1d3af237"
+          "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/run.json",
+          "sha256": "b02b05d287ba1890151fe2e4b096f7181a164bfbad889f72263578c2b8653bb7"
         },
-        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/run.json",
-        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/ref.mp4",
-        "submissionConfirmedAt": "2026-11-29T09:37:18.823Z",
-        "priorAttempts": [
-          {
-            "submissionConfirmedAt": "2026-11-29T09:35:22.950Z",
-            "status": "result_missing_after_navigation",
-            "firstObservedAt": "2026-11-29T09:36:52.012Z",
-            "providerMessage": null,
-            "creditStatus": "unverified"
-          }
-        ]
+        "resultReceipt": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/run.json",
+        "export": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/HitReact/B/ref.mp4",
+        "submissionConfirmedAt": "2026-11-29T09:39:07.796Z"
       }
-    ]
+    ],
+    "peakControl": {
+      "status": "control_prepared",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-hitreact-f02.png",
+      "file": "flow-hitreact-f02.png",
+      "sha256": "eeb1f03c8b2cfc22c2666d17f6c0fcbd31b5b92c78616ff49efbda2a0be6d5c8",
+      "frame": 2,
+      "fps": 24,
+      "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+      "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+      "use": "Use f2 as a supplemental amplitude check only. Start and End use stock neutral."
+    }
   },
   "retainedGeminiDownloads": [
     "TheGenie-LungeAttack-A",
@@ -6792,6 +7293,42 @@
         "frame": 7,
         "fps": 24,
         "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+      }
+    },
+    "ThePorter-HitReact": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-hitreact-prepared.json",
+        "sha256": "0983f6c1bb68abf479f37690e52a33f98b95dce813951e5d25a8eb46658e1366"
+      },
+      "peakControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-hitreact-f02.png",
+        "file": "flow-hitreact-f02.png",
+        "sha256": "eeb1f03c8b2cfc22c2666d17f6c0fcbd31b5b92c78616ff49efbda2a0be6d5c8",
+        "frame": 2,
+        "fps": 24,
+        "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+        "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+        "use": "Use f2 as a supplemental amplitude check only. Start and End use stock neutral."
+      }
+    },
+    "ThePorter-DeathSettle": {
+      "status": "control_prepared",
+      "manifest": {
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-prepared.json",
+        "sha256": "d2debf34ef26a29e47501c20ebdf541eceb015a67befca49ecef3b336e686621"
+      },
+      "terminalControl": {
+        "status": "control_prepared",
+        "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-deathsettle-f21.png",
+        "file": "flow-deathsettle-f21.png",
+        "sha256": "789d9d447de033df4032ce56f64be37595550468e9f23c4d847bd281148a896c",
+        "frame": 21,
+        "fps": 24,
+        "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-hit-death.json",
+        "proofSHA256": "dfaa5c45fb063cae68d8feffc6e7d8e20011920ac8ab40634fc94a5c70dce85c",
+        "use": "Use the verified f21 as common Flow End."
       }
     }
   },

@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "ThePorter-LungeAttack",
+  "packetId": "1120b8b56373de2e7a2859622cd8355c7f7fe0257d2051d367662abe4bfc9cf0",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against stock neutral and exact native f7 before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "peakControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-lungeattack-f07.png",
+    "file": "flow-lungeattack-f07.png",
+    "sha256": "f31f1581fbba213c19521a59e24a72d21bcca80bc44cd66ba2a1d8500c7f439e",
+    "proof": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/input/flow-native-lunge.json",
+    "proofSHA256": "8e0bef9f012d105138064ec4d84fa916e42487cdd62493218eea5d7dab7744ae",
+    "frame": 7,
+    "fps": 24,
+    "use": "Exact native f7 is the shared amplitude and contact comparator. Supply the unchanged stock neutral at Start and End."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "sharedObservation": {
+    "X": "After f19, brings club across torso and makes repeated broad passes. Grip and club silhouette change and the load yaws. Still moving at f63. Closest neutral f83–89 with late drift.",
+    "Y": "The free left hand rises above the wicker load while the right club stays low. The raised arm is still up at f63. Only near neutral from f74 and drifts at end."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X forearm across torso by f26, then multiple club passes f39–60 and f67–77. Main toe patches stationary within measurement and rim 0–1 px. Y clenched free hand above head f29–60, still elevated f63. AAC peaks −24.6 and −34.3 dBFS."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "X at f18 first small grip change (+2,−3) px with feet and rim matching. By f20 grip +11,−12 px. X foreground extreme f50 x375 vs native f7 x537 and f66 x836 vs native x754, with strong audio events. Y foreground top y54 f30–57 vs native y95."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          17,
+          18
+        ],
+        "seconds": [
+          0.708,
+          0.75
+        ],
+        "motion": "The very first right shoulder and chest preparation while the club remains low. Use f7 for grip, stance and amplitude."
+      }
+    ],
+    "rigNotes": "Keep the exact f7 compact silhouette. No contiguous position sequence matched."
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/A/ref.mp4",
+      "sha256": "e995738d1efa51ac7ecb9361d82aecd020694391778dfe925e6782b54f987203"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-THE-PORTER-001/tabletop-metal/ThePorter/LungeAttack/B/ref.mp4",
+      "sha256": "5d141c8985d7d49d38c58d1b0dfdff4e3f3fbaeb18faf98586741762de43766a"
+    }
+  ],
+  "packet": {
+    "packetId": "1120b8b56373de2e7a2859622cd8355c7f7fe0257d2051d367662abe4bfc9cf0",
+    "clipId": "ThePorter-LungeAttack",
+    "variantMapSha256": "2d525d487152eb5181811b70da700033a94461dba1751c8e1861b1df956490e3",
+    "payloadSha256": {
+      "brief.md": "f2bf75ea3bc96af3a023460a8cf455ff8921eb709bc337aa3ce12dfe622acb0b",
+      "figure.png": "132d91584de660c81c6ac09af0ebbf1cb4868754ae904be2d552d2d0045e2a49",
+      "peak.png": "f31f1581fbba213c19521a59e24a72d21bcca80bc44cd66ba2a1d8500c7f439e",
+      "profile.png": "67414ffcb41e2e2cd56635a74311d6ace2be66d96b59f84ecc186f7cf73d99d8",
+      "X-frames.jpg": "6ce442d2f2bc92b22f60799703dbf0495d069def1dbd006e9cce57da7f53db6c",
+      "X.mp4": "04d4c846c00259ec1655339f78abb51114c63d17522c5cf1a67031e51a37c2dd",
+      "Y-frames.jpg": "23f251312339d0d7ab56d5b1937de19598d2c44ae2b3ae6ae6715bd1a81ccce3",
+      "Y.mp4": "20ffdea2b212147f651a7b6b15a910af66447f0f12515dad853621bd357389de"
+    }
+  }
+}
