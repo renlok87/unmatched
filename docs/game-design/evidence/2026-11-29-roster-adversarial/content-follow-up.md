@@ -1,0 +1,56 @@
+# Доработка ресурсов выпущенного ростера
+
+[Исходное ревью и перечень дефектов](README.md)
+
+## Фигуры
+
+Набор охватывает Синдбада, Носильщика, Шерлока Холмса, Патрокла, Охотника, Робина Гуда, Кровавую Мэри, Красную Шапочку, Разбойников и Виглафа. В реестре Разбойники используют ключ `LittleJohn`. У Алисы и Бигфута флаг `idleOnly` соответствует текущему состоянию фигур вне меню.
+
+Синдбад использует существующий 17-костный риг с привязкой сабли к правой кисти. Для остальных фигур добавлены суставы на меши принятых металлических отливок. Используются существующие подставки и материалы. Опоры проверены на кадрах и полукадрах. У Красной Шапочки подготовка выпада начинается с поворота головы, после чего топор движется внутрь допустимого радиуса. [Замеры и результаты импорта](animation-proof.json)
+
+Каждая фигура имеет Idle, LungeAttack, HitReact и DeathSettle. Контакт выпада приходится на кадр 7 при частоте 24 кадра/с. В Win64 найдены все 70 ресурсов, в том числе 40 клипов. Клиент поставил все десять фигур в каждую из четырёх поз на обеих досках с металлическими материалами. Прошли 39 тестов Unreal и повторный прогон 48 серверных партий с теми же итогами журналов. [Состав Win64](animation-package-proof.json) · [Трассы поз](animation-board-proof.json) · [Marmoreal](animation-marmoreal.jpg) · [Sarpedon](animation-sarpedon.jpg)
+
+## Озвучка
+
+Для каждого из 18 героев требуется 42 отдельных файла. Реплики записываются на английском и привязываются к EN/RU субтитрам. Набор покрывает выбор героя, начало партии и хода, атаку, защиту, схему, эффект способности и открытых карт, потерю здоровья, поражение, победу и реакции без слов. Звуки закрытого решения одинаковы для обоих игроков до его раскрытия.
+
+| Персонаж | Характер голоса и игровой повод |
+| --- | --- |
+| Bruce Lee | Оригинальный сдержанный голос мастера боевых искусств. Короткие команды и смена темпа в Jeet Kune Do. |
+| Sherlock Holmes | Собранная речь сыщика. Улики, выводы и сигналы Ватсону. |
+| Sinbad | Уверенный путешественник. Ветер, путь и накопленные путешествия. |
+| Muhammad Ali | Оригинальный энергичный голос боксёра. Темп и контратака. |
+| Achilles | Строгий ахейский воин. До и после гибели Патрокла. |
+| Beowulf | Низкий голос воина. Сдержанный вход и расход ярости в бою. |
+| Little Red | Молодой сосредоточенный голос. Корзина, тропа и смена символа верхней карты сброса. |
+| Robin Hood | Быстрая речь лесного разбойника. Выстрел и отход, обращение к отряду. |
+| Bloody Mary | Тихий призрачный голос. Зеркало и третье действие. |
+| Jekyll & Hyde | Различимые манера врача и голос Хайда. Реплики формы после подтверждённой смены. |
+| Yennenga | Решительный голос командира. Стрельба, прикрытие, возвращение лучника. |
+| Sun Wukong | Подвижная интонация и короткие насмешки. Призыв клона после завершения выбора. |
+| Harry Houdini | Речь сценического исполнителя. Побег после усиления и сигнал Бесс. |
+| The Genie | Звучный и неторопливый голос. Условие сделки, расход карты и дополнительное действие. |
+| Blackbeard | Готовы тексты и привязки расходов дублонов и выкупа. Требуются записи и импорт. |
+| Pandora | Готовы тексты и привязки открытия. Реплика не сообщает закрытый результат предпросмотра. Требуются записи и импорт. |
+| Nikola Tesla | Сосредоточенный голос изобретателя. Накопление и разряд катушки. |
+| Golden Bat | Мрачный голос защитника. Возвращение карты из сброса и усиление после схемы. |
+
+Сценарии Blackbeard и Pandora подготовлены в `011a6226a`. На момент проверки он не содержит записей SoundWave для этих героев.
+
+## Музыка
+
+Для каждой строки нужна инструментальная сессия Google Flow Music. Три короткие вариации одного мотива идут на выбор героя, победу и поражение. В готовой сборке проверяются путь ресурса, три разных события и разборчивость диктора поверх стинга.
+
+| Персонаж | Sound description |
+| --- | --- |
+| Bruce Lee | Dry woodblock pulse and pizzicato strings, a quick two-note contour with stops and sudden accents. Three sparse chamber stings, opening call, resolved victory, quiet suspended defeat. Instrumental with no vocal sounds. |
+| Sherlock Holmes | A bass clarinet question and its pizzicato violin answer, restrained London chamber palette. Three short variations on the same four notes, elegant reveal, decisive solution, unresolved clue. Instrumental. |
+| Sinbad | Light frame drum, oud and plucked strings with a rising four-note voyage figure. Three short cadences on that figure, departure, safe arrival and an open-ended return. Instrumental. |
+| Muhammad Ali | Dry upright bass and brushed snare with a compact brass response, nimble measured footwork. Three clean stings, entrance, a bright resolution and a soft interrupted cadence. Instrumental. |
+| Achilles | A three-note low horn call with dry hand drums and bowed bass. Three restrained cadences on the call, resolve, triumph and a grave suspended ending. Instrumental. |
+| Beowulf | Bowed low strings, wooden drum and a narrow open fifth, a short descending motif. Three distinct cadences, summons, victory and a bare fading close. Instrumental. |
+| Little Red | A clear high flute turn answered by low pizzicato, wood and dark forest air. Three compact variations, curiosity, a bright lift and an unresolved minor ending. Instrumental. |
+| Robin Hood | Nimble recorder and plucked lute over a soft frame drum, an arched four-note woodland signal. Three brief stings, call, confident answer and a quiet falling echo. Instrumental. |
+| Bloody Mary | Bowed glass and low strings, slow footsteps and a distinctive three-note contour. Three clean short cadences, appearing, resolved dark chord and silence after an unfinished phrase. Instrumental. |
+
+У SYNTX текущий токен вернул HTTP 401 с сообщением `Token has expired`. Закреплённое окно Chrome не открылось через Computer Use. Помощник ответил, что уже обслуживает запрос. Окно Playwright не содержит закреплённых вкладок профиля. Без доступа к этим сессиям новые записи и музыка не сгенерированы.

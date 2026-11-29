@@ -632,7 +632,7 @@ bool FS08HeroesV2ActorTest::RunTest(const FString&) {
     }
     AS08FighterActor* Patroclus = World->SpawnActor<AS08FighterActor>(
         AS08FighterActor::StaticClass(), Near, FRotator::ZeroRotator);
-    if (TestNotNull("the rigid sidekick actor spawns", Patroclus)) {
+    if (TestNotNull("the sidekick actor spawns", Patroclus)) {
       Patroclus->SetTeam(ES08TeamSlot::P1, ES08TeamSlot::P1, ES08TeamColorMode::Absolute);
       FS08BoardFighter Sidekick = MakeFighter(TEXT("f-0-sk0"), TEXT("Patroclus"), false, 2, 2);
       Sidekick.HeroSlug = TEXT("bloody-mary");
@@ -642,23 +642,26 @@ bool FS08HeroesV2ActorTest::RunTest(const FString&) {
       Patroclus->ApplyFighter(Sidekick, Near, true, true);
       const FHeroSpec* Spec = Patroclus->GetHeroV2Spec();
       if (TestNotNull("Achilles's sidekick uses the primary tabletop figure", Spec)) {
-        TestTrue("the sidekick uses the neutral idle", Spec->bIdleOnly && Patroclus->GetHeroClip() == EClip::Idle);
+        TestTrue("Patroclus enters the board with his Idle clip", !Spec->bIdleOnly && Patroclus->GetHeroClip() == EClip::Idle);
         Patroclus->NotifyHeroAnimEvent(EEvent::Attack, 20);
+        TestTrue("Patroclus plays his own LungeAttack", Patroclus->GetHeroClip() == EClip::LungeAttack);
+        Patroclus->NotifyHeroAnimEvent(EEvent::ClipFinished, -1);
         Patroclus->NotifyHeroAnimEvent(EEvent::Damaged, 21);
-        TestTrue("absent lunge and hit reaction leave the idle running", Patroclus->GetHeroClip() == EClip::Idle);
+        TestTrue("Patroclus plays his own HitReact", Patroclus->GetHeroClip() == EClip::HitReact);
         FString ContactSource;
-        TestEqual("a rigid attack uses the profile's contact timing", Patroclus->GetLungeContactMs(ContactSource),
+        TestEqual("Patroclus's melee clip keeps the registered contact time", Patroclus->GetLungeContactMs(ContactSource),
                   FMath::RoundToInt(ProfileContactSeconds(*Spec) * 1000.0f));
-        TestEqual("contact timing reports the profile fallback", ContactSource, FString(TEXT("profile")));
+        TestEqual("the contact time comes from the animation notify", ContactSource, FString(TEXT("notify")));
         Sidekick.Health = 0;
         Patroclus->ApplyFighter(Sidekick, Near, true, true);
         FDeathPlan Plan;
         FString Style;
         if (TestTrue("the tabletop sidekick still gets a death cue", Patroclus->GetDeathPlan(Plan, Style))) {
-          TestEqual("the rigid sidekick skips a missing fall clip", Plan.SettleSeconds, 0.0f);
-          TestEqual("the rigid sidekick still dissolves", Plan.DissolveSeconds, DissolveSecondsSidekick);
+          TestTrue("Patroclus plays his own DeathSettle", Patroclus->GetHeroClip() == EClip::DeathSettle);
+          TestEqual("the defeat cue covers the authored clip", Plan.SettleSeconds, ExpectedClipSeconds(*Spec, EClip::DeathSettle));
+          TestEqual("Patroclus dissolves after settling", Plan.DissolveSeconds, DissolveSecondsSidekick);
           Patroclus->AdvanceDeathForTest(Plan.GoneSeconds());
-          TestTrue("the rigid sidekick hides after its death cue", Patroclus->IsHidden());
+          TestTrue("Patroclus hides after his death cue", Patroclus->IsHidden());
         }
       }
       Patroclus->Destroy();
