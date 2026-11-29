@@ -1,0 +1,90 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Sinbad-DeathSettle",
+  "packetId": "73682c2b47aab0d9c9607b256283b2b15dbe683f1af4c02317cc01de64b76294",
+  "reviewProtocol": "Two independent X/Y full-clip reviews against the stock Start, profile, and exact installed End f21. Both verdicts were recorded before unblinding.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "terminalControl": {
+    "status": "control_prepared",
+    "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-deathsettle-f21.png",
+    "file": "flow-deathsettle-f21.png",
+    "sha256": "41c9fb04ddb5d0cea7428953c58690d3b15d695306f6c7debb49737ac4740723",
+    "fps": 24,
+    "frame": 21,
+    "proof": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/input/flow-native-hit-death.json",
+    "proofSHA256": "166fb7cb2e452af77e407c122a280534aacf651e098a7dd35083009249b144d3",
+    "use": "Attach this verified terminal as the common End image for both variants."
+  },
+  "sharedObservation": {
+    "X": "Overshoots blade elevation, then bows too deeply. Closest to the supplied End near f87–88, followed by further rise. Boots and rim stay near their starting marks.",
+    "Y": "Raises the sabre overhead, crosses it over the torso and deepens the bow. Reaches its closest End approximation near f88, then keeps moving with a slight late foot shift."
+  },
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "decision": "retake",
+      "evidence": "X begins f16–18, blade top y80 px at f32 versus exact End y155, and torso average absolute difference is 23.82 at f63 then 4.17 at f88 and 10.75 f93. Y crosses forearms and bows deep across f53–79. At f63 both supports within one pixel of start against the rim, neither holds End."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "decision": "retake",
+      "evidence": "At f63 the head is 26 px below End in X and 55 px below End in Y. X stays bowed through f73 and only approaches End f87–88. Y tip nearly leaves the frame at f32, then crosses the cast sabre and free arm past the torso. Late Y foot movement at f93 against a near-stationary rim."
+    }
+  ],
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "X",
+        "variant": "A",
+        "frames": [
+          16,
+          19
+        ],
+        "seconds": [
+          0.667,
+          0.792
+        ],
+        "motion": "Direction of the early mild head and chest flex with a small forearm turn beside the body. Use the exact installed f21 for endpoint, grip and hold."
+      }
+    ],
+    "rigNotes": "Both raw tracks include impulses, at peaks −33.2 dBFS (X) and −28.2 dBFS (Y). Neither full sequence qualified for transfer."
+  },
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/DeathSettle/A/ref.mp4",
+      "sha256": "3d6f5aecd88033eef880cdbc931ad29348c0112e89308a3f802a0e70bbcb93bb"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-SINBAD-001/tabletop-metal/Sinbad/DeathSettle/B/ref.mp4",
+      "sha256": "5cc401e587d9006acae24e5c2707077ea6e05e9ec2f3c37c7ab632b69efcc59a"
+    }
+  ],
+  "packet": {
+    "packetId": "73682c2b47aab0d9c9607b256283b2b15dbe683f1af4c02317cc01de64b76294",
+    "clipId": "Sinbad-DeathSettle",
+    "variantMapSha256": "aec57923bd395143a16f25be24bbef8dc40402dc7d7b9e884c720b630c5c9feb",
+    "payloadSha256": {
+      "brief.md": "b3e5c07e8ba539dc993bf2b31830dd7125f81f1619efec17a60af91ae96c7b81",
+      "end.png": "41c9fb04ddb5d0cea7428953c58690d3b15d695306f6c7debb49737ac4740723",
+      "figure.png": "2bebb09e5e8ea6bb25e35d5013e8317178ef3176b949d067f0be7d5231a85326",
+      "profile.png": "6e4707cda46f4e2af9d5e90427fa41bd5a2494c7da37d5ec5be670d335b270a0",
+      "X-frames.jpg": "c7a9b0f7bb3f3a887f46a301952ebbbc7d824d52ada71ad5c686afa67a0c6d59",
+      "X.mp4": "01a8da5e16c12097dd487437206c14f71815f4aef8ba8fae754b963179050ad4",
+      "Y-frames.jpg": "254de4b3314bfdf6532528d0bdb79010731bbdfcc674a78b4024f376207eddf1",
+      "Y.mp4": "720705d0ca3b2a3f39aff0f825686426a2a6d64d3705d0531139d8afe9162862"
+    }
+  }
+}
