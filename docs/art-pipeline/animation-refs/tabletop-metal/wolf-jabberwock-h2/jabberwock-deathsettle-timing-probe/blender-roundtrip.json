@@ -1,0 +1,5421 @@
+{
+  "status": "pass",
+  "method": "Separate Blender process reimports animation-only FBX and re-skins the exact stock body.",
+  "sourceBodySHA256": "99db1c08b4174d9eff47e447b52c4f2becb4f6270a3cab64453238d9102bb30f",
+  "baseSHA256": "c952f004864a4f64d17235ae7b4ce57ff466a1fedd8a1eed154d918312b10d7f",
+  "animationFbxSHA256": "ee7ad6e99d658bd9a74b123b84d7cc88cb8cd3e36ad98420f8d1e70e30141fed",
+  "editableBlendSHA256": "483f8b01d2f09e331af34bde98a1dfbf60323d94f9aed00b6ed06615dac152f3",
+  "authoringSHA256": "3684e95f19273cfec49dab55ce9ebecf60bb849d9d16d02168541b8ac623669d",
+  "fps": 24,
+  "intervals": 21,
+  "keys": 22,
+  "decodedFrameRange": [
+    0.0,
+    21.0
+  ],
+  "initialHeadFitErrorUU": 2.3980093623326943e-05,
+  "maxAuthoredToReadbackDifference": {
+    "bodyRadiusUU": 3.2333760586311655e-05,
+    "medianHeadDescentUU": 4.152036168747486e-05,
+    "topSilhouetteDescentUU": 3.832648775414782e-05,
+    "wholeMeshDeckClearanceUU": 1.399773493737655e-05
+  },
+  "geometry": {
+    "sampleCount": 85,
+    "sampleStepFrames": 0.25,
+    "maxBodyRadiusUU": 33.545892513858846,
+    "baseRadiusUU": 31.685851473498264,
+    "minimumWholeMeshDeckClearanceUU": -0.00022493308633286802,
+    "neutralWholeMeshDeckClearanceUU": -1.125635508802958e-05,
+    "maxBaseDriftUU": 0.0,
+    "maxSoleDriftUU": {
+      "L": 0.0012319747857217748,
+      "R": 0.0012251428368868973
+    },
+    "maxFixedBoneWorldHeadDriftUU": {
+      "root": 1.3957309370965717e-05,
+      "hind_paw.L": 0.0010875272634907032,
+      "hind_paw.R": 0.0010945969790855368
+    },
+    "maxFixedBoneWorldAngleDegrees": {
+      "root": 0.0,
+      "hind_paw.L": 0.0017647945289423228,
+      "hind_paw.R": 0.001767578695666216
+    },
+    "minimumRegionDeckClearanceUU": {
+      "nearWing": 0.37634998514627327,
+      "farWing": 0.38288170522813125,
+      "tail": 0.18528157339851603,
+      "nearForeclaw": 8.723325422083477,
+      "farForeclaw": 8.666270205107203
+    },
+    "maxRegionOverlapCounts": {
+      "nearWing/tail": 0,
+      "farWing/tail": 0,
+      "nearForeclaw/tail": 0,
+      "farForeclaw/tail": 0,
+      "nearWing/nearForeclaw": 0,
+      "nearWing/farForeclaw": 0,
+      "farWing/nearForeclaw": 0,
+      "farWing/farForeclaw": 0,
+      "nearWing/headAndJaw": 0,
+      "farWing/headAndJaw": 0
+    },
+    "minimumRegionDistancesUU": {
+      "nearWing/tail": 6.065131664276123,
+      "farWing/tail": 13.548008918762207,
+      "nearForeclaw/tail": 18.57230567932129,
+      "farForeclaw/tail": 22.38477897644043,
+      "nearWing/nearForeclaw": 0.5261526703834534,
+      "nearWing/farForeclaw": 12.084962844848633,
+      "farWing/nearForeclaw": 12.266522407531738,
+      "farWing/farForeclaw": 0.5106715559959412,
+      "nearWing/headAndJaw": 9.64024829864502,
+      "farWing/headAndJaw": 9.650726318359375
+    },
+    "maxSurfaceDriftFromStartUU": 9.612757812426006,
+    "neutralStartSurfaceDriftUU": 2.93165458726029e-05,
+    "maxTerminalHoldDriftUU": 0.0,
+    "terminalDifferenceVersusMeasuredControl": {
+      "bodyRadiusUU": 2.046171279346254e-05,
+      "medianHeadDescentUU": 1.9163243891284765e-05,
+      "topSilhouetteDescentUU": 1.2775495903838419e-05,
+      "minimumRegionDeckClearanceUU": 4.271806457456506e-05,
+      "maximumRegionSurfaceDistanceUU": 1.430511474609375e-05
+    },
+    "terminal": {
+      "frame": 16.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    }
+  },
+  "quarterFrames": [
+    {
+      "frame": 0.0,
+      "bodyRadiusUU": 32.91174083834391,
+      "wholeMeshDeckClearanceUU": -1.125635508802958e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 2.93165458726029e-05,
+      "soleMovementUU": {
+        "L": 2.3699860028394774e-05,
+        "R": 7.006533214718604e-06
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1628977519052235,
+        "farWing": 1.168564721362877,
+        "tail": 1.0888516882280985,
+        "nearForeclaw": 11.821178779695888,
+        "farForeclaw": 11.767893930950802
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.065131664276123,
+        "farWing/tail": 13.548008918762207,
+        "nearForeclaw/tail": 18.736722946166992,
+        "farForeclaw/tail": 22.794527053833008,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106715559959412,
+        "nearWing/headAndJaw": 9.676459312438965,
+        "farWing/headAndJaw": 9.686858177185059
+      },
+      "medianHeadDescentUU": 1.2775495974892692e-05,
+      "topSilhouetteDescentUU": 1.916324393391733e-05,
+      "worldBoneZDescentUU": {
+        "pelvis": -7.485643029212951e-06,
+        "chest": 2.495214343070984e-06,
+        "neck_lower": 7.485643029212951e-06,
+        "neck_upper": 9.980857372283935e-06,
+        "head": 4.990428686141968e-06
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.424654837669471e-05,
+        "hind_paw.R": 3.98285888532417e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 7.63638364166568e-06,
+        "hind_paw.R": 1.6466989746779713e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 0.25,
+      "bodyRadiusUU": 32.91233335703683,
+      "wholeMeshDeckClearanceUU": -8.460472915139405e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.011897062897797557,
+      "soleMovementUU": {
+        "L": 1.9171561134079825e-05,
+        "R": 1.1522595770068495e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1606740171264915,
+        "farWing": 1.1663561575115535,
+        "tail": 1.0867589022803035,
+        "nearForeclaw": 11.812347718127157,
+        "farForeclaw": 11.759051690823153
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.068469047546387,
+        "farWing/tail": 13.55008602142334,
+        "nearForeclaw/tail": 18.734901428222656,
+        "farForeclaw/tail": 22.793216705322266,
+        "nearWing/nearForeclaw": 0.5261554718017578,
+        "nearWing/farForeclaw": 12.084962844848633,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.674038887023926,
+        "farWing/headAndJaw": 9.684440612792969
+      },
+      "medianHeadDescentUU": 0.011248824193813789,
+      "topSilhouetteDescentUU": 0.011248824193785367,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.005856268063187599,
+        "chest": 0.01123595018684864,
+        "neck_lower": 0.011243435829877853,
+        "neck_upper": 0.011243435829877853,
+        "head": 0.011248426258563995
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.806222826465721e-05,
+        "hind_paw.R": 6.490372981704428e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 8.706816964856263e-06,
+        "hind_paw.R": 1.1454575462498497e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 0.5,
+      "bodyRadiusUU": 32.91292501237564,
+      "wholeMeshDeckClearanceUU": -1.0493965912239389e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.02377998840038821,
+      "soleMovementUU": {
+        "L": 1.7255051886534928e-05,
+        "R": 1.2168461948229153e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.158451879284769,
+        "farWing": 1.1641196472628303,
+        "tail": 1.0846685117380268,
+        "nearForeclaw": 11.803523044306445,
+        "farForeclaw": 11.75021583844351
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.071809768676758,
+        "farWing/tail": 13.552155494689941,
+        "nearForeclaw/tail": 18.733089447021484,
+        "farForeclaw/tail": 22.79191017150879,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106717944145203,
+        "nearWing/headAndJaw": 9.671619415283203,
+        "farWing/headAndJaw": 9.68202018737793
+      },
+      "medianHeadDescentUU": 0.022478485143722082,
+      "topSilhouetteDescentUU": 0.02247848514367945,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.011710040912032127,
+        "chest": 0.022464414730668066,
+        "neck_lower": 0.02247439558804035,
+        "neck_upper": 0.02247190037369728,
+        "head": 0.022476890802383423
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.67554819042621e-05,
+        "hind_paw.R": 6.7391552696976875e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 8.365239156607475e-06,
+        "hind_paw.R": 2.347489556105076e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 0.75,
+      "bodyRadiusUU": 32.913513913382914,
+      "wholeMeshDeckClearanceUU": -1.009473173141373e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.035672376850020136,
+      "soleMovementUU": {
+        "L": 1.8408121161656318e-05,
+        "R": 1.14671316272917e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.156232136848515,
+        "farWing": 1.1618983079156049,
+        "tail": 1.082574128853235,
+        "nearForeclaw": 11.79469677354873,
+        "farForeclaw": 11.741376792189865
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.075148105621338,
+        "farWing/tail": 13.55423641204834,
+        "nearForeclaw/tail": 18.731277465820312,
+        "farForeclaw/tail": 22.790611267089844,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.669219970703125,
+        "farWing/headAndJaw": 9.679621696472168
+      },
+      "medianHeadDescentUU": 0.03370175834559319,
+      "topSilhouetteDescentUU": 0.033701758345557664,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.01757379461824894,
+        "chest": 0.033697869703173636,
+        "neck_lower": 0.03370535534620285,
+        "neck_upper": 0.03370535534620285,
+        "head": 0.033700364917516705
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.878031021767121e-05,
+        "hind_paw.R": 8.072459824312632e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 8.706816964856263e-06,
+        "hind_paw.R": 2.6231840813729924e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 1.0,
+      "bodyRadiusUU": 32.91410289648672,
+      "wholeMeshDeckClearanceUU": -7.699326229904102e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.047561522760952615,
+      "soleMovementUU": {
+        "L": 1.5611030411019213e-05,
+        "R": 1.459391037392825e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.153998820447807,
+        "farWing": 1.1596905425328075,
+        "tail": 1.080492521464417,
+        "nearForeclaw": 11.785867308916988,
+        "farForeclaw": 11.732544133684229
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.078484058380127,
+        "farWing/tail": 13.556319236755371,
+        "nearForeclaw/tail": 18.729463577270508,
+        "farForeclaw/tail": 22.789310455322266,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106720924377441,
+        "nearWing/headAndJaw": 9.666815757751465,
+        "farWing/headAndJaw": 9.677225112915039
+      },
+      "medianHeadDescentUU": 0.04493780704341077,
+      "topSilhouetteDescentUU": 0.04493780704339656,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.02343505311012268,
+        "chest": 0.044923839032649994,
+        "neck_lower": 0.04493631510436535,
+        "neck_upper": 0.044938810318708416,
+        "head": 0.044938810318708416
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.6606585275875243e-05,
+        "hind_paw.R": 1.2615646779663314e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 7.040397847728089e-06,
+        "hind_paw.R": 3.5695501275702136e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 1.25,
+      "bodyRadiusUU": 32.91585378529589,
+      "wholeMeshDeckClearanceUU": -1.1292434430210108e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.08117570832582105,
+      "soleMovementUU": {
+        "L": 3.974136215178005e-05,
+        "R": 2.5195489749871254e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1477356335162225,
+        "farWing": 1.1534297510800524,
+        "tail": 1.074238916144572,
+        "nearForeclaw": 11.760918362282656,
+        "farForeclaw": 11.707558457499118
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.088479995727539,
+        "farWing/tail": 13.562640190124512,
+        "nearForeclaw/tail": 18.725008010864258,
+        "farForeclaw/tail": 22.785762786865234,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.660079002380371,
+        "farWing/headAndJaw": 9.670501708984375
+      },
+      "medianHeadDescentUU": 0.07667852675891851,
+      "topSilhouetteDescentUU": 0.07667852675889719,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.04101134294271469,
+        "chest": 0.07666546069085597,
+        "neck_lower": 0.07667294633388519,
+        "neck_upper": 0.07667294633388519,
+        "head": 0.07667793676257133
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 3.2897715926763375e-05,
+        "hind_paw.R": 2.6268469173922836e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 4.446185599656529e-05,
+        "hind_paw.R": 5.402437851461754e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 1.5,
+      "bodyRadiusUU": 32.91759383210833,
+      "wholeMeshDeckClearanceUU": -7.698680860812601e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.11477146908887996,
+      "soleMovementUU": {
+        "L": 4.859519388793963e-05,
+        "R": 3.3547559390009285e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1414484925295207,
+        "farWing": 1.1471378193559811,
+        "tail": 1.067999683257673,
+        "nearForeclaw": 11.73597899727034,
+        "farForeclaw": 11.682590347620927
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.098478317260742,
+        "farWing/tail": 13.56895637512207,
+        "nearForeclaw/tail": 18.72057342529297,
+        "farForeclaw/tail": 22.78157615661621,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106720924377441,
+        "nearWing/headAndJaw": 9.653409957885742,
+        "farWing/headAndJaw": 9.66384506225586
+      },
+      "medianHeadDescentUU": 0.1084000832304639,
+      "topSilhouetteDescentUU": 0.1084000832304497,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.05859012798964977,
+        "chest": 0.10839959670603275,
+        "neck_lower": 0.10840458713471889,
+        "neck_upper": 0.10840708234906196,
+        "head": 0.10840209192037582
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 4.107761487979841e-05,
+        "hind_paw.R": 3.4433649147748054e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 5.091240600485941e-05,
+        "hind_paw.R": 4.963649662938963e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 1.75,
+      "bodyRadiusUU": 32.91930899580961,
+      "wholeMeshDeckClearanceUU": -1.0607098655412983e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.1483766649913257,
+      "soleMovementUU": {
+        "L": 3.892483123454727e-05,
+        "R": 2.6440618291937303e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1351741270389057,
+        "farWing": 1.140866647812821,
+        "tail": 1.0617676365873443,
+        "nearForeclaw": 11.711044423068937,
+        "farForeclaw": 11.657623834679747
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.108462810516357,
+        "farWing/tail": 13.57528305053711,
+        "nearForeclaw/tail": 18.716148376464844,
+        "farForeclaw/tail": 22.77740478515625,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106734037399292,
+        "nearWing/headAndJaw": 9.646795272827148,
+        "farWing/headAndJaw": 9.657255172729492
+      },
+      "medianHeadDescentUU": 0.14014719069393067,
+      "topSilhouetteDescentUU": 0.14014719069390935,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.07616891303658485,
+        "chest": 0.14013872314989567,
+        "neck_lower": 0.14014870400726795,
+        "neck_upper": 0.140151199221611,
+        "head": 0.1401462087929249
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 3.556540138237016e-05,
+        "hind_paw.R": 2.7117419564687326e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 4.58183018499917e-05,
+        "hind_paw.R": 4.0444011314125744e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 2.0,
+      "bodyRadiusUU": 32.92101883429672,
+      "wholeMeshDeckClearanceUU": -4.070138615475116e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.18197564551107723,
+      "soleMovementUU": {
+        "L": 1.7961106495522256e-05,
+        "R": 1.5023096298265977e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1289117385756136,
+        "farWing": 1.1345954762695447,
+        "tail": 1.0555555516294604,
+        "nearForeclaw": 11.686113042741493,
+        "farForeclaw": 11.632666903360484
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.118452548980713,
+        "farWing/tail": 13.581600189208984,
+        "nearForeclaw/tail": 18.711740493774414,
+        "farForeclaw/tail": 22.773244857788086,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.64024829864502,
+        "farWing/headAndJaw": 9.650726318359375
+      },
+      "medianHeadDescentUU": 0.17188152266143675,
+      "topSilhouetteDescentUU": 0.17188152266140833,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.09374520286917686,
+        "chest": 0.17187784959375857,
+        "neck_lower": 0.17188284002244472,
+        "neck_upper": 0.17188533523678778,
+        "head": 0.17188034480810166
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.829643049081459e-05,
+        "hind_paw.R": 1.1745662572234959e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.4080795695456127e-05,
+        "hind_paw.R": 1.5835142153691074e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 2.25,
+      "bodyRadiusUU": 32.92383607589288,
+      "wholeMeshDeckClearanceUU": -2.4104644429812083e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.2407377598326213,
+      "soleMovementUU": {
+        "L": 9.829355745754223e-05,
+        "R": 7.761180293935532e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1191416779823307,
+        "farWing": 1.1248421836287532,
+        "tail": 1.0452185783820385,
+        "nearForeclaw": 11.64740169310556,
+        "farForeclaw": 11.593901257866868
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.135073661804199,
+        "farWing/tail": 13.592304229736328,
+        "nearForeclaw/tail": 18.70619010925293,
+        "farForeclaw/tail": 22.767805099487305,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.510672926902771,
+        "nearWing/headAndJaw": 9.642149925231934,
+        "farWing/headAndJaw": 9.653029441833496
+      },
+      "medianHeadDescentUU": 0.2310129056813679,
+      "topSilhouetteDescentUU": 0.22208922170847245,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.12304151447117329,
+        "chest": 0.22119077065587042,
+        "neck_lower": 0.2211932658702135,
+        "neck_upper": 0.2225531576871872,
+        "head": 0.22422495129704476
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 8.334842539216172e-05,
+        "hind_paw.R": 7.277695765783034e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00010675926521255656,
+        "hind_paw.R": 9.316701004116195e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 2.5,
+      "bodyRadiusUU": 32.926607910366215,
+      "wholeMeshDeckClearanceUU": -2.8096986874004415e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.3097939190168055,
+      "soleMovementUU": {
+        "L": 0.00012570555839777907,
+        "R": 0.00010451782882331668
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.1093987653177768,
+        "farWing": 1.1151152404484392,
+        "tail": 1.034915140811628,
+        "nearForeclaw": 11.608695134280577,
+        "farForeclaw": 11.555146790932195
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.151703834533691,
+        "farWing/tail": 13.60302448272705,
+        "nearForeclaw/tail": 18.70067024230957,
+        "farForeclaw/tail": 22.762399673461914,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.64424991607666,
+        "farWing/headAndJaw": 9.655533790588379
+      },
+      "medianHeadDescentUU": 0.29015067644562365,
+      "topSilhouetteDescentUU": 0.2722969207554513,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.15233533085882664,
+        "chest": 0.2705111773610115,
+        "neck_lower": 0.2705136725753546,
+        "neck_upper": 0.27322597056627274,
+        "head": 0.27656955778598785
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00010789549581562335,
+        "hind_paw.R": 0.00010037800528819887
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00014875275476872155,
+        "hind_paw.R": 0.00014127309737074368
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 2.75,
+      "bodyRadiusUU": 32.929344901502496,
+      "wholeMeshDeckClearanceUU": -2.167252478546544e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.3789722409344715,
+      "soleMovementUU": {
+        "L": 9.151177967264674e-05,
+        "R": 7.876256089828378e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0996382863463605,
+        "farWing": 1.1053571569965657,
+        "tail": 1.0246436419812461,
+        "nearForeclaw": 11.570006141762462,
+        "farForeclaw": 11.51640190561941
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.168307304382324,
+        "farWing/tail": 13.613727569580078,
+        "nearForeclaw/tail": 18.695188522338867,
+        "farForeclaw/tail": 22.75701904296875,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.646544456481934,
+        "farWing/headAndJaw": 9.658222198486328
+      },
+      "medianHeadDescentUU": 0.34932996753458667,
+      "topSilhouetteDescentUU": 0.3225621095343314,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.18163413767516612,
+        "chest": 0.3198315840661526,
+        "neck_lower": 0.3198315840661526,
+        "neck_upper": 0.3239087643027305,
+        "head": 0.32894909727573396
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 7.994426887051155e-05,
+        "hind_paw.R": 7.691522332773133e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 8.866101212222165e-05,
+        "hind_paw.R": 0.00010462124285499854
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 3.0,
+      "bodyRadiusUU": 32.9320382917099,
+      "wholeMeshDeckClearanceUU": -7.814993392862846e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.44816350359271784,
+      "soleMovementUU": {
+        "L": 1.9029702204008306e-05,
+        "R": 1.5786576549579174e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.089896970618951,
+        "farWing": 1.0956262214738333,
+        "tail": 1.014411268107346,
+        "nearForeclaw": 11.531323536992307,
+        "farForeclaw": 11.477685765172556
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.184904098510742,
+        "farWing/tail": 13.624459266662598,
+        "nearForeclaw/tail": 18.689727783203125,
+        "farForeclaw/tail": 22.751670837402344,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.649043083190918,
+        "farWing/headAndJaw": 9.661116600036621
+      },
+      "medianHeadDescentUU": 0.40848051378364403,
+      "topSilhouetteDescentUU": 0.3728081350692207,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.21093044927716254,
+        "chest": 0.3691470003426075,
+        "neck_lower": 0.3691420099139213,
+        "neck_upper": 0.37458157718181606,
+        "head": 0.38130368462204933
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.102016917423218e-05,
+        "hind_paw.R": 1.549495962245473e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.5095717469822075e-05,
+        "hind_paw.R": 4.0552003779042584e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 3.25,
+      "bodyRadiusUU": 32.93574189260287,
+      "wholeMeshDeckClearanceUU": -3.9674780023979395e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.5682932468958253,
+      "soleMovementUU": {
+        "L": 0.0001805973714255816,
+        "R": 0.0001642770268680587
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.077257214228399,
+        "farWing": 1.0830064269437187,
+        "tail": 1.000141837478922,
+        "nearForeclaw": 11.4811877001117,
+        "farForeclaw": 11.427470081442443
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.208116054534912,
+        "farWing/tail": 13.639723777770996,
+        "nearForeclaw/tail": 18.684619903564453,
+        "farForeclaw/tail": 22.746274948120117,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 9.670710563659668,
+        "farWing/headAndJaw": 9.683841705322266
+      },
+      "medianHeadDescentUU": 0.5000552686904101,
+      "topSilhouetteDescentUU": 0.4394898360135784,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.25194678264856335,
+        "chest": 0.43311182002723214,
+        "neck_lower": 0.4331093248128891,
+        "neck_upper": 0.4423615795969963,
+        "head": 0.45382958471775053
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00015927513644702895,
+        "hind_paw.R": 0.00015522450580252826
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0002037212102069909,
+        "hind_paw.R": 0.00019675363752110378
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 3.5,
+      "bodyRadiusUU": 32.9393670221811,
+      "wholeMeshDeckClearanceUU": -5.724108689797447e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.6887196050216898,
+      "soleMovementUU": {
+        "L": 0.0002371559208866617,
+        "R": 0.00022641090092468435
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0646110700897777,
+        "farWing": 1.0703794461971565,
+        "tail": 0.9859362843305428,
+        "nearForeclaw": 11.431055057105063,
+        "farForeclaw": 11.377292724200132
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.231311321258545,
+        "farWing/tail": 13.65499210357666,
+        "nearForeclaw/tail": 18.67955207824707,
+        "farForeclaw/tail": 22.74091911315918,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.692813873291016,
+        "farWing/headAndJaw": 9.70698356628418
+      },
+      "medianHeadDescentUU": 0.5916747379838903,
+      "topSilhouetteDescentUU": 0.5062801286736374,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.2929631160199642,
+        "chest": 0.49707663971185684,
+        "neck_lower": 0.4970791349261999,
+        "neck_upper": 0.510161543726921,
+        "head": 0.526400398671627
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00020860917991701817,
+        "hind_paw.R": 0.00020807901400638962
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0002702513905110462,
+        "hind_paw.R": 0.0002702783936582953
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 3.75,
+      "bodyRadiusUU": 32.942915403997546,
+      "wholeMeshDeckClearanceUU": -4.686099651785014e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.8092951834495278,
+      "soleMovementUU": {
+        "L": 0.00018101169936686934,
+        "R": 0.00016843145336044885
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0519657244197962,
+        "farWing": 1.0577444807655443,
+        "tail": 0.9717874224456544,
+        "nearForeclaw": 11.380965531397155,
+        "farForeclaw": 11.327132933264682
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.254477024078369,
+        "farWing/tail": 13.670270919799805,
+        "nearForeclaw/tail": 18.674535751342773,
+        "farForeclaw/tail": 22.735610961914062,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.715335845947266,
+        "farWing/headAndJaw": 9.730542182922363
+      },
+      "medianHeadDescentUU": 0.6832910132969019,
+      "topSilhouetteDescentUU": 0.5731854007972998,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.33398443982005116,
+        "chest": 0.5610414593964815,
+        "neck_lower": 0.5610464498251676,
+        "neck_upper": 0.5779615078568459,
+        "head": 0.5990111360549927
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00015581914512991516,
+        "hind_paw.R": 0.00015746050479554158
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00020454249945351644,
+        "hind_paw.R": 0.0002049128019707881
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 4.0,
+      "bodyRadiusUU": 32.94638434496171,
+      "wholeMeshDeckClearanceUU": -1.1691023383164634e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 0.9299884583663949,
+      "soleMovementUU": {
+        "L": 1.7791700276354942e-05,
+        "R": 1.168058829837885e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0393299603717026,
+        "farWing": 1.0451214923613747,
+        "tail": 0.9577104227258424,
+        "nearForeclaw": 11.33089197505922,
+        "farForeclaw": 11.277005081069188
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.277622222900391,
+        "farWing/tail": 13.685555458068848,
+        "nearForeclaw/tail": 18.669553756713867,
+        "farForeclaw/tail": 22.7303409576416,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.738293647766113,
+        "farWing/headAndJaw": 9.754523277282715
+      },
+      "medianHeadDescentUU": 0.774958390593941,
+      "topSilhouetteDescentUU": 0.6402120401325533,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.3749932875484228,
+        "chest": 0.6250062790811062,
+        "neck_lower": 0.6250112695097924,
+        "neck_upper": 0.6457714528441428,
+        "head": 0.6716717777252197
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.7421886023649223e-05,
+        "hind_paw.R": 5.005179577867933e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.5095717469822075e-05,
+        "hind_paw.R": 2.105205688127659e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 4.25,
+      "bodyRadiusUU": 32.950727977238415,
+      "wholeMeshDeckClearanceUU": -7.041581694622323e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.0931811932962934,
+      "soleMovementUU": {
+        "L": 0.0002988217310927613,
+        "R": 0.0002912785575888483
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0243770407300836,
+        "farWing": 1.0301893330757768,
+        "tail": 0.9397065549044976,
+        "nearForeclaw": 11.271677551375934,
+        "farForeclaw": 11.217715601347365
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.307360649108887,
+        "farWing/tail": 13.705549240112305,
+        "nearForeclaw/tail": 18.666385650634766,
+        "farForeclaw/tail": 22.726228713989258,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106720924377441,
+        "nearWing/headAndJaw": 9.778050422668457,
+        "farWing/headAndJaw": 9.795830726623535
+      },
+      "medianHeadDescentUU": 0.89332016643759,
+      "topSilhouetteDescentUU": 0.7208445825459648,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.4277321379035711,
+        "chest": 0.7006911205351353,
+        "neck_lower": 0.7006961109638213,
+        "neck_upper": 0.7273799331486225,
+        "head": 0.7608008340597152
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0002658908932710349,
+        "hind_paw.R": 0.00026637709627994586
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0003513732384018526,
+        "hind_paw.R": 0.00034446781866125385
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 4.5,
+      "bodyRadiusUU": 32.95493495721439,
+      "wholeMeshDeckClearanceUU": -7.600509631888741e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.2565079827492944,
+      "soleMovementUU": {
+        "L": 0.00039364440102616775,
+        "R": 0.0003859183338783432
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 1.0094512690174167,
+        "farWing": 1.0152931048725948,
+        "tail": 0.9218096818622126,
+        "nearForeclaw": 11.212507841928467,
+        "farForeclaw": 11.158467641987386
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.337072849273682,
+        "farWing/tail": 13.725574493408203,
+        "nearForeclaw/tail": 18.663267135620117,
+        "farForeclaw/tail": 22.722166061401367,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.818474769592285,
+        "farWing/headAndJaw": 9.837782859802246
+      },
+      "medianHeadDescentUU": 1.0118224729026224,
+      "topSilhouetteDescentUU": 0.8017326348785758,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.4804659978300333,
+        "chest": 0.7763684763461352,
+        "neck_lower": 0.7763734667748212,
+        "neck_upper": 0.8089983943104744,
+        "head": 0.8500197181105613
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0003511628184728544,
+        "hind_paw.R": 0.00035291329513604446
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00046685099368575883,
+        "hind_paw.R": 0.0004654938031408608
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 4.75,
+      "bodyRadiusUU": 32.95902238989577,
+      "wholeMeshDeckClearanceUU": -5.843878951417025e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.4199557422026614,
+      "soleMovementUU": {
+        "L": 0.00029323072254016334,
+        "R": 0.0002873513581367914
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.9945007447813001,
+        "farWing": 1.0003473716225733,
+        "tail": 0.9040166097249767,
+        "nearForeclaw": 11.153365280409837,
+        "farForeclaw": 11.099248427493201
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.366742134094238,
+        "farWing/tail": 13.74560260772705,
+        "nearForeclaw/tail": 18.660200119018555,
+        "farForeclaw/tail": 22.718143463134766,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 9.859566688537598,
+        "farWing/headAndJaw": 9.880382537841797
+      },
+      "medianHeadDescentUU": 1.1305132177959791,
+      "topSilhouetteDescentUU": 0.8829081358703093,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.5331998577564955,
+        "chest": 0.8520583082288503,
+        "neck_lower": 0.8520558130145073,
+        "neck_upper": 0.8906467980444431,
+        "head": 0.9393483915925026
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0002608216385198443,
+        "hind_paw.R": 0.0002642470019556923
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00034589952026892374,
+        "hind_paw.R": 0.00033983627254417824
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 5.0,
+      "bodyRadiusUU": 32.962972261006605,
+      "wholeMeshDeckClearanceUU": -8.859707145703055e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.5834538444459294,
+      "soleMovementUU": {
+        "L": 1.6407509189434195e-05,
+        "R": 1.2003614401255255e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.979564592978166,
+        "farWing": 0.9854375694548789,
+        "tail": 0.8863313308352927,
+        "nearForeclaw": 11.094251463757047,
+        "farForeclaw": 11.040070733360885
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.396378993988037,
+        "farWing/tail": 13.765666007995605,
+        "nearForeclaw/tail": 18.65717887878418,
+        "farForeclaw/tail": 22.71417236328125,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.901313781738281,
+        "farWing/headAndJaw": 9.923622131347656
+      },
+      "medianHeadDescentUU": 1.2493253303514997,
+      "topSilhouetteDescentUU": 0.9643710855211509,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.5859337176829577,
+        "chest": 0.9277406544685364,
+        "neck_lower": 0.9277381592541932,
+        "neck_upper": 0.9723151634931564,
+        "head": 1.0287768736481666
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.6969695237688803e-05,
+        "hind_paw.R": 7.870331456600366e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.5095717469822075e-05,
+        "hind_paw.R": 2.347489556105076e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 5.25,
+      "bodyRadiusUU": 32.96762621522564,
+      "wholeMeshDeckClearanceUU": -9.398425428042145e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.7805251504327517,
+      "soleMovementUU": {
+        "L": 0.00044953780873108765,
+        "R": 0.00044844550197952154
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.9629181216431011,
+        "farWing": 0.9688046722796697,
+        "tail": 0.864860512768689,
+        "nearForeclaw": 11.028321920020062,
+        "farForeclaw": 10.974054955026471
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.432581424713135,
+        "farWing/tail": 13.790617942810059,
+        "nearForeclaw/tail": 18.657371520996094,
+        "farForeclaw/tail": 22.712505340576172,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 9.957350730895996,
+        "farWing/headAndJaw": 9.981547355651855
+      },
+      "medianHeadDescentUU": 1.3889040111601432,
+      "topSilhouetteDescentUU": 1.0566293291627602,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.6503851041644811,
+        "chest": 1.0122111456245184,
+        "neck_lower": 1.0122061551958321,
+        "neck_upper": 1.06447341004014,
+        "head": 1.1309908339977264
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00040135519799669445,
+        "hind_paw.R": 0.00040687810045652396
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0005383515068758992,
+        "hind_paw.R": 0.0005645994213203914
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 5.5,
+      "bodyRadiusUU": 32.97208535748299,
+      "wholeMeshDeckClearanceUU": -0.00011713975886973316,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 1.9776757294243066,
+      "soleMovementUU": {
+        "L": 0.0005976099910356822,
+        "R": 0.0005949402715529356
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.9462548824696562,
+        "farWing": 0.9521534103289016,
+        "tail": 0.8435461945281721,
+        "nearForeclaw": 10.96242591195984,
+        "farForeclaw": 10.908083890927788
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.468720436096191,
+        "farWing/tail": 13.815591812133789,
+        "nearForeclaw/tail": 18.657611846923828,
+        "farForeclaw/tail": 22.710878372192383,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106734037399292,
+        "nearWing/headAndJaw": 10.014250755310059,
+        "farWing/headAndJaw": 10.04030704498291
+      },
+      "medianHeadDescentUU": 1.5289489975285733,
+      "topSilhouetteDescentUU": 1.1493538784069557,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.7148389858603477,
+        "chest": 1.0966816367805003,
+        "neck_lower": 1.0966841319948435,
+        "neck_upper": 1.156676570445299,
+        "head": 1.233374468922615
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0005327905978694568,
+        "hind_paw.R": 0.0005409090467443934
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0007445649385081134,
+        "hind_paw.R": 0.0007468094293815635
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 5.75,
+      "bodyRadiusUU": 32.97634627291968,
+      "wholeMeshDeckClearanceUU": -8.799574055551318e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 2.1749168925740356,
+      "soleMovementUU": {
+        "L": 0.00045266073778026876,
+        "R": 0.000441969488165562
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.9295836586111603,
+        "farWing": 0.9355117300001474,
+        "tail": 0.8223923684562724,
+        "nearForeclaw": 10.896577812009411,
+        "farForeclaw": 10.842147959442894
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.504817485809326,
+        "farWing/tail": 13.840616226196289,
+        "nearForeclaw/tail": 18.657901763916016,
+        "farForeclaw/tail": 22.70928955078125,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 10.072006225585938,
+        "farWing/headAndJaw": 10.099900245666504
+      },
+      "medianHeadDescentUU": 1.6692910144309074,
+      "topSilhouetteDescentUU": 1.2425255700098177,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.7792978579849005,
+        "chest": 1.1811596135795115,
+        "neck_lower": 1.1811596135795115,
+        "neck_upper": 1.2489096734225749,
+        "head": 1.3359227879941462
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0004007114660679199,
+        "hind_paw.R": 0.0004023643440792853
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0005723187389097876,
+        "hind_paw.R": 0.0005594035763153585
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 6.0,
+      "bodyRadiusUU": 32.98040347872845,
+      "wholeMeshDeckClearanceUU": -1.5248697613046147e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 2.3722306643666404,
+      "soleMovementUU": {
+        "L": 2.3169351241230994e-05,
+        "R": 1.132024571676789e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.9129268071856309,
+        "farWing": 0.9188796312933905,
+        "tail": 0.8013882552282228,
+        "nearForeclaw": 10.83076644160974,
+        "farForeclaw": 10.776258339130838
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.540864944458008,
+        "farWing/tail": 13.865684509277344,
+        "nearForeclaw/tail": 18.65824317932129,
+        "farForeclaw/tail": 22.706022262573242,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 10.13060474395752,
+        "farWing/headAndJaw": 10.160309791564941
+      },
+      "medianHeadDescentUU": 1.809578735349593,
+      "topSilhouetteDescentUU": 1.336169954963168,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.843749244466424,
+        "chest": 1.2656325999498368,
+        "neck_lower": 1.2656350951641797,
+        "neck_upper": 1.3411777094006538,
+        "head": 1.438655752927065
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.3396930843840875e-05,
+        "hind_paw.R": 5.884951258242168e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.6176204321705878e-05,
+        "hind_paw.R": 3.3110572435356955e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 6.25,
+      "bodyRadiusUU": 32.98496271672849,
+      "wholeMeshDeckClearanceUU": -0.00012951610210620856,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 2.5940531761750987,
+      "soleMovementUU": {
+        "L": 0.0006502956723871808,
+        "R": 0.0006375676598263444
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.8951273473332604,
+        "farWing": 0.9010881563349251,
+        "tail": 0.7767722697220965,
+        "nearForeclaw": 10.760450111954167,
+        "farForeclaw": 10.70585896875177
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.5826239585876465,
+        "farWing/tail": 13.895838737487793,
+        "nearForeclaw/tail": 18.663156509399414,
+        "farForeclaw/tail": 22.70430564880371,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 10.200695037841797,
+        "farWing/headAndJaw": 10.232477188110352
+      },
+      "medianHeadDescentUU": 1.9649096028478148,
+      "topSilhouetteDescentUU": 1.437747922836195,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.9199231479316949,
+        "chest": 1.3559618543833494,
+        "neck_lower": 1.3559643495976925,
+        "neck_upper": 1.4406219818294048,
+        "head": 1.5504263842105865
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0005791346934419562,
+        "hind_paw.R": 0.000577767932652297
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0008244624701868066,
+        "hind_paw.R": 0.0008166255523316829
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 6.5,
+      "bodyRadiusUU": 32.989237743942006,
+      "wholeMeshDeckClearanceUU": -0.00015506701212775198,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 2.815906758336363,
+      "soleMovementUU": {
+        "L": 0.0008644079717683488,
+        "R": 0.0008548123565169278
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.8773310813549404,
+        "farWing": 0.8833150461519157,
+        "tail": 0.7523718707111593,
+        "nearForeclaw": 10.690175302660268,
+        "farForeclaw": 10.635501118734453
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.624137878417969,
+        "farWing/tail": 13.926067352294922,
+        "nearForeclaw/tail": 18.668107986450195,
+        "farForeclaw/tail": 22.702531814575195,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 10.271771430969238,
+        "farWing/headAndJaw": 10.305601119995117
+      },
+      "medianHeadDescentUU": 2.1203522558617713,
+      "topSilhouetteDescentUU": 1.5399518900113804,
+      "worldBoneZDescentUU": {
+        "pelvis": 0.9960870705395937,
+        "chest": 1.446291108816862,
+        "neck_lower": 1.4462960992455483,
+        "neck_upper": 1.5401211489737032,
+        "head": 1.6624565177857875
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0007706797299024097,
+        "hind_paw.R": 0.0007736099483552233
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.001103939625040529,
+        "hind_paw.R": 0.0011164499959763316
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 6.75,
+      "bodyRadiusUU": 32.99324643539783,
+      "wholeMeshDeckClearanceUU": -0.00011993448011970997,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 3.0377670153625025,
+      "soleMovementUU": {
+        "L": 0.0006465162642728548,
+        "R": 0.0006395565088778359
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.859542001593101,
+        "farWing": 0.8655427344372679,
+        "tail": 0.7281898528350377,
+        "nearForeclaw": 10.619959580035115,
+        "farForeclaw": 10.565189579889914
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.665647029876709,
+        "farWing/tail": 13.956339836120605,
+        "nearForeclaw/tail": 18.6730899810791,
+        "farForeclaw/tail": 22.70069694519043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 10.343826293945312,
+        "farWing/headAndJaw": 10.379668235778809
+      },
+      "medianHeadDescentUU": 2.2759897356374346,
+      "topSilhouetteDescentUU": 1.6427690809927071,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.0722609740048648,
+        "chest": 1.536622858464718,
+        "neck_lower": 1.536627848893404,
+        "neck_upper": 1.639660239547491,
+        "head": 1.7746962493658065
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0005755896607308644,
+        "hind_paw.R": 0.0005770191598123678
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0008206146120429472,
+        "hind_paw.R": 0.0008371528648354847
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 7.0,
+      "bodyRadiusUU": 32.996979659223435,
+      "wholeMeshDeckClearanceUU": -1.2090902966832573e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 3.2596187418580884,
+      "soleMovementUU": {
+        "L": 2.2325908110756908e-05,
+        "R": 1.2820642701447466e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.8417553172368573,
+        "farWing": 0.8477664303802754,
+        "tail": 0.704221026048657,
+        "nearForeclaw": 10.549782183897719,
+        "farForeclaw": 10.494925949155071
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.707140922546387,
+        "farWing/tail": 13.986684799194336,
+        "nearForeclaw/tail": 18.678102493286133,
+        "farForeclaw/tail": 22.698808670043945,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 10.416838645935059,
+        "farWing/headAndJaw": 10.45466423034668
+      },
+      "medianHeadDescentUU": 2.4316336018646254,
+      "topSilhouetteDescentUU": 1.7461994957802318,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.1484323822557925,
+        "chest": 1.6269546081125736,
+        "neck_lower": 1.6269595985412597,
+        "neck_upper": 1.73924923440814,
+        "head": 1.887160550236702
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.307039894249087e-05,
+        "hind_paw.R": 1.0796713819968645e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.0526028440638383e-05,
+        "hind_paw.R": 3.7332469159914634e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 7.25,
+      "bodyRadiusUU": 33.000944930972494,
+      "wholeMeshDeckClearanceUU": -0.00016028159364367411,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 3.4968612121529232,
+      "soleMovementUU": {
+        "L": 0.0008936951172990584,
+        "R": 0.0008812235794857185
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.8233993248383138,
+        "farWing": 0.8294455708112194,
+        "tail": 0.6768311609558717,
+        "nearForeclaw": 10.477378657592666,
+        "farForeclaw": 10.422434591315643
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.752880573272705,
+        "farWing/tail": 14.02236557006836,
+        "nearForeclaw/tail": 18.689010620117188,
+        "farForeclaw/tail": 22.699254989624023,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 10.498212814331055,
+        "farWing/headAndJaw": 10.538164138793945
+      },
+      "medianHeadDescentUU": 2.5972998444099744,
+      "topSilhouetteDescentUU": 1.8544973744808573,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.2363238122761249,
+        "chest": 1.7202157393991946,
+        "neck_lower": 1.7202207298278809,
+        "neck_upper": 1.8426908402144908,
+        "head": 2.0049047246575356
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0007930068581586695,
+        "hind_paw.R": 0.000795613757721807
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00120059276066894,
+        "hind_paw.R": 0.0012043329964121312
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 7.5,
+      "bodyRadiusUU": 33.00454707708312,
+      "wholeMeshDeckClearanceUU": -0.00021934380713695134,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 3.7340600199983482,
+      "soleMovementUU": {
+        "L": 0.001185732624766509,
+        "R": 0.0011795954552417426
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.8050501194220638,
+        "farWing": 0.811107144935221,
+        "tail": 0.6497287445232516,
+        "nearForeclaw": 10.405026233271343,
+        "farForeclaw": 10.349991141585914
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.796166896820068,
+        "farWing/tail": 14.058135032653809,
+        "nearForeclaw/tail": 18.691986083984375,
+        "farForeclaw/tail": 22.699642181396484,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 10.58061408996582,
+        "farWing/headAndJaw": 10.622668266296387
+      },
+      "medianHeadDescentUU": 2.763445171624042,
+      "topSilhouetteDescentUU": 1.963529844199357,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.3242127470821141,
+        "chest": 1.8134768706858158,
+        "neck_lower": 1.813479365900159,
+        "neck_upper": 1.946187340736389,
+        "head": 2.1229034109413623
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0010550983496649196,
+        "hind_paw.R": 0.0010614973471681308
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0016132816091244389,
+        "hind_paw.R": 0.0016131695513297646
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 7.75,
+      "bodyRadiusUU": 33.015514923657946,
+      "wholeMeshDeckClearanceUU": -0.00016305169692820698,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 3.9712654831814134,
+      "soleMovementUU": {
+        "L": 0.0008934022231230222,
+        "R": 0.0008863882361661362
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.7867116933305596,
+        "farWing": 0.7927994600963562,
+        "tail": 0.6229014004891766,
+        "nearForeclaw": 10.33272012012274,
+        "farForeclaw": 10.277594003028945
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.839337348937988,
+        "farWing/tail": 14.094003677368164,
+        "nearForeclaw/tail": 18.69226837158203,
+        "farForeclaw/tail": 22.699962615966797,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 10.664024353027344,
+        "farWing/headAndJaw": 10.708137512207031
+      },
+      "medianHeadDescentUU": 2.928341691684036,
+      "topSilhouetteDescentUU": 2.073341619171643,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.4121066723167897,
+        "chest": 1.906742992401123,
+        "neck_lower": 1.9067504780441522,
+        "neck_upper": 2.0497487168312074,
+        "head": 2.24121150380373
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0007947705692251864,
+        "hind_paw.R": 0.0007977403142041472
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0012003717408949313,
+        "hind_paw.R": 0.0012106667569237047
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 8.0,
+      "bodyRadiusUU": 33.04103330496657,
+      "wholeMeshDeckClearanceUU": -7.814993398191916e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 4.208403073306253,
+      "soleMovementUU": {
+        "L": 1.9271068277984194e-05,
+        "R": 1.2912588030182147e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.7683612902117316,
+        "farWing": 0.7744562434093512,
+        "tail": 0.5963595089440483,
+        "nearForeclaw": 10.260476287516841,
+        "farForeclaw": 10.2052671296996
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.8823699951171875,
+        "farWing/tail": 14.12994384765625,
+        "nearForeclaw/tail": 18.692569732666016,
+        "farForeclaw/tail": 22.700225830078125,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 10.748441696166992,
+        "farWing/headAndJaw": 10.79444408416748
+      },
+      "medianHeadDescentUU": 3.093848241690278,
+      "topSilhouetteDescentUU": 2.183849658673907,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.499995607122779,
+        "chest": 1.9999991332590579,
+        "neck_lower": 2.000001628473401,
+        "neck_upper": 2.1533500163555144,
+        "head": 2.359754146814346
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.0181420239939685e-05,
+        "hind_paw.R": 1.0289528141126096e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.034777435915674e-05,
+        "hind_paw.R": 1.3872178128335484e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 8.25,
+      "bodyRadiusUU": 33.06616367683055,
+      "wholeMeshDeckClearanceUU": -0.000165447183772649,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 4.45178019231672,
+      "soleMovementUU": {
+        "L": 0.0009266808347942326,
+        "R": 0.0009203236251065511
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.7500252595257324,
+        "farWing": 0.7561505547417378,
+        "tail": 0.5700894959235114,
+        "nearForeclaw": 10.188281959957603,
+        "farForeclaw": 10.132980179795027
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.9253010749816895,
+        "farWing/tail": 14.165993690490723,
+        "nearForeclaw/tail": 18.6928768157959,
+        "farForeclaw/tail": 22.70043182373047,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 10.837728500366211,
+        "farWing/headAndJaw": 10.8853120803833
+      },
+      "medianHeadDescentUU": 3.2625806025508943,
+      "topSilhouetteDescentUU": 2.2947599682957076,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.5878845419287682,
+        "chest": 2.093260264545679,
+        "neck_lower": 2.0932652549743653,
+        "neck_upper": 2.2574653300344942,
+        "head": 2.479679138571024
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0008193987191670014,
+        "hind_paw.R": 0.0008226780069969748
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.001318831311666264,
+        "hind_paw.R": 0.0013309430243129928
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 8.5,
+      "bodyRadiusUU": 33.09092597331001,
+      "wholeMeshDeckClearanceUU": -0.00022493308633286802,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 4.695108224136396,
+      "soleMovementUU": {
+        "L": 0.0012319747857217748,
+        "R": 0.0012251428368868973
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.7317036012726703,
+        "farWing": 0.7378440676055833,
+        "tail": 0.5441045361576773,
+        "nearForeclaw": 10.116129152760184,
+        "farForeclaw": 10.060747525748162
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 6.968106269836426,
+        "farWing/tail": 14.202122688293457,
+        "nearForeclaw/tail": 18.693193435668945,
+        "farForeclaw/tail": 22.70057487487793,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 10.928028106689453,
+        "farWing/headAndJaw": 10.976794242858887
+      },
+      "medianHeadDescentUU": 3.4340085930657906,
+      "topSilhouetteDescentUU": 2.4064816798905326,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.6757784671634435,
+        "chest": 2.186526386260986,
+        "neck_lower": 2.1865338719040155,
+        "neck_upper": 2.36165050971508,
+        "head": 2.5999235177636146
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0010875272634907032,
+        "hind_paw.R": 0.0010945969790855368
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0017647945289423228,
+        "hind_paw.R": 0.001767578695666216
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 8.75,
+      "bodyRadiusUU": 33.11531028804293,
+      "wholeMeshDeckClearanceUU": -0.00016345101252657201,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 4.93837465491767,
+      "soleMovementUU": {
+        "L": 0.0009251518799093987,
+        "R": 0.0009173019214606009
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.7133579889647388,
+        "farWing": 0.7195216110995366,
+        "tail": 0.5183990403670693,
+        "nearForeclaw": 10.044027447546403,
+        "farForeclaw": 9.988559585937056
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.010788440704346,
+        "farWing/tail": 14.23833179473877,
+        "nearForeclaw/tail": 18.693525314331055,
+        "farForeclaw/tail": 22.699302673339844,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 11.019325256347656,
+        "farWing/headAndJaw": 11.06888484954834
+      },
+      "medianHeadDescentUU": 3.6051363636651637,
+      "topSilhouetteDescentUU": 2.519008247731037,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.7636698971837759,
+        "chest": 2.2797900127619504,
+        "neck_lower": 2.2797950031906367,
+        "neck_upper": 2.4658905841112135,
+        "head": 2.7204523513913155
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0008158602112415104,
+        "hind_paw.R": 0.0008198163746679293
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0013214088367621028,
+        "hind_paw.R": 0.0013314456986363511
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 9.0,
+      "bodyRadiusUU": 33.146242632603574,
+      "wholeMeshDeckClearanceUU": -7.415759192497262e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 5.18158694354613,
+      "soleMovementUU": {
+        "L": 2.44186520429656e-05,
+        "R": 1.4900586285394762e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.6950507031446902,
+        "farWing": 0.7012239071167379,
+        "tail": 0.49296342692980755,
+        "nearForeclaw": 9.971988022875363,
+        "farForeclaw": 9.916425941983622
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.05334997177124,
+        "farWing/tail": 14.274632453918457,
+        "nearForeclaw/tail": 18.69386863708496,
+        "farForeclaw/tail": 22.69081687927246,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 11.111604690551758,
+        "farWing/headAndJaw": 11.161578178405762
+      },
+      "medianHeadDescentUU": 3.775433725118205,
+      "topSilhouetteDescentUU": 2.6323396718172916,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.8515588319897651,
+        "chest": 2.3730486488342284,
+        "neck_lower": 2.3730486488342284,
+        "neck_upper": 2.5701805627942083,
+        "head": 2.8412656394541265
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.5561270405448485e-05,
+        "hind_paw.R": 1.3085014405469599e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.1258792350481944e-05,
+        "hind_paw.R": 3.167028808277409e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 9.25,
+      "bodyRadiusUU": 33.174578168591346,
+      "wholeMeshDeckClearanceUU": -0.0001295160200127654,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 5.4218600529890955,
+      "soleMovementUU": {
+        "L": 0.0007233795910268414,
+        "R": 0.0007141461177804088
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.6773207100517382,
+        "farWing": 0.683519465224375,
+        "tail": 0.47114567428429055,
+        "nearForeclaw": 9.90226096296951,
+        "farForeclaw": 9.84661424441734
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.090480327606201,
+        "farWing/tail": 14.305610656738281,
+        "nearForeclaw/tail": 18.69099235534668,
+        "farForeclaw/tail": 22.67876625061035,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.204890251159668,
+        "farWing/headAndJaw": 11.254939079284668
+      },
+      "medianHeadDescentUU": 3.942882149238965,
+      "topSilhouetteDescentUU": 2.7435312003302244,
+      "worldBoneZDescentUU": {
+        "pelvis": 1.927730240240693,
+        "chest": 2.463377903267741,
+        "neck_lower": 2.463377903267741,
+        "neck_upper": 2.671611025840044,
+        "head": 2.9594439811706543
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0006298089068579969,
+        "hind_paw.R": 0.0006352854391141968
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0011140747005641588,
+        "hind_paw.R": 0.0011033993030151045
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 9.5,
+      "bodyRadiusUU": 33.20265090734333,
+      "wholeMeshDeckClearanceUU": -0.00017106091824459213,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 5.662078793997728,
+      "soleMovementUU": {
+        "L": 0.0009612866132077035,
+        "R": 0.0009470976728899989
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.659582732273881,
+        "farWing": 0.6658046432415974,
+        "tail": 0.44952913570104425,
+        "nearForeclaw": 9.83257063261436,
+        "farForeclaw": 9.77684406721276
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.127499103546143,
+        "farWing/tail": 14.336645126342773,
+        "nearForeclaw/tail": 18.688142776489258,
+        "farForeclaw/tail": 22.666725158691406,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 11.299076080322266,
+        "farWing/headAndJaw": 11.34885311126709
+      },
+      "medianHeadDescentUU": 4.110327381059637,
+      "topSilhouetteDescentUU": 2.855546748332941,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.003904143705964,
+        "chest": 2.55371214812994,
+        "neck_lower": 2.553717138558626,
+        "neck_upper": 2.7731113548874853,
+        "head": 3.077936719894409
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0008390339106476618,
+        "hind_paw.R": 0.0008431579791391593
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0014566829647077134,
+        "hind_paw.R": 0.001458463487516344
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 9.75,
+      "bodyRadiusUU": 33.23047381720615,
+      "wholeMeshDeckClearanceUU": -0.00012193056927856105,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 5.9022098912819905,
+      "soleMovementUU": {
+        "L": 0.000721633839546574,
+        "R": 0.0007109990561745947
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.6418559330549485,
+        "farWing": 0.6480890227901916,
+        "tail": 0.4281217958649828,
+        "nearForeclaw": 9.762939388927968,
+        "farForeclaw": 9.707121798117957
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.164437294006348,
+        "farWing/tail": 14.367716789245605,
+        "nearForeclaw/tail": 18.685331344604492,
+        "farForeclaw/tail": 22.654712677001953,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.394165992736816,
+        "farWing/headAndJaw": 11.443350791931152
+      },
+      "medianHeadDescentUU": 4.278436937855435,
+      "topSilhouetteDescentUU": 2.968367152581365,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.080073056742549,
+        "chest": 2.6440414025634524,
+        "neck_lower": 2.644053878635168,
+        "neck_upper": 2.8746715690791604,
+        "head": 3.1967039321959017
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0006331550698548919,
+        "hind_paw.R": 0.0006350998347799723
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00109195880377693,
+        "hind_paw.R": 0.0011014738929460877
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 10.0,
+      "bodyRadiusUU": 33.258045678252934,
+      "wholeMeshDeckClearanceUU": -1.1292434474619029e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 6.142276450334197,
+      "soleMovementUU": {
+        "L": 2.747764580033394e-05,
+        "R": 1.3871595431308847e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.62414270780046,
+        "farWing": 0.6303885732401708,
+        "tail": 0.40691008081167457,
+        "nearForeclaw": 9.693352859477317,
+        "farForeclaw": 9.637463406502818
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.201277732849121,
+        "farWing/tail": 14.398839950561523,
+        "nearForeclaw/tail": 18.682544708251953,
+        "farForeclaw/tail": 22.642723083496094,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106734037399292,
+        "nearWing/headAndJaw": 11.490129470825195,
+        "farWing/headAndJaw": 11.538658142089844
+      },
+      "medianHeadDescentUU": 4.447073485384145,
+      "topSilhouetteDescentUU": 3.0819924130755965,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.1562444649934767,
+        "chest": 2.7343706569969655,
+        "neck_lower": 2.7343756474256513,
+        "neck_upper": 2.976276697129011,
+        "head": 3.315770570218563
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.7541074294455963e-05,
+        "hind_paw.R": 1.319296712464785e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.2717439178654702e-05,
+        "hind_paw.R": 4.446185864669858e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 10.25,
+      "bodyRadiusUU": 33.28116596960165,
+      "wholeMeshDeckClearanceUU": -9.556754365913633e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 6.37028501673737,
+      "soleMovementUU": {
+        "L": 0.0005251862955244789,
+        "R": 0.0005224311318970305
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.6075728894413945,
+        "farWing": 0.613834724446118,
+        "tail": 0.38912499334422,
+        "nearForeclaw": 9.628320794329396,
+        "farForeclaw": 9.572343509820458
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.232656002044678,
+        "farWing/tail": 14.424739837646484,
+        "nearForeclaw/tail": 18.677570343017578,
+        "farForeclaw/tail": 22.628644943237305,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.582928657531738,
+        "farWing/headAndJaw": 11.630842208862305
+      },
+      "medianHeadDescentUU": 4.606578745036938,
+      "topSilhouetteDescentUU": 3.189562088508538,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.2206983466893435,
+        "chest": 2.8188486337959766,
+        "neck_lower": 2.8188536242246625,
+        "neck_upper": 3.0716288180351254,
+        "head": 3.428080167800188
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00045571829960758817,
+        "hind_paw.R": 0.0004647438761254709
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0008340000800794078,
+        "hind_paw.R": 0.0008468282218678023
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 10.5,
+      "bodyRadiusUU": 33.30409803128552,
+      "wholeMeshDeckClearanceUU": -0.00012551014186623632,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 6.598232665087004,
+      "soleMovementUU": {
+        "L": 0.0007081133391823303,
+        "R": 0.0006995373137035997
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5909982802712284,
+        "farWing": 0.5972848679944551,
+        "tail": 0.37148203326995777,
+        "nearForeclaw": 9.563320667921197,
+        "farForeclaw": 9.507266730436854
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.263968467712402,
+        "farWing/tail": 14.450663566589355,
+        "nearForeclaw/tail": 18.672637939453125,
+        "farForeclaw/tail": 22.61458969116211,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.67647647857666,
+        "farWing/headAndJaw": 11.723758697509766
+      },
+      "medianHeadDescentUU": 4.76665890303962,
+      "topSilhouetteDescentUU": 3.2978791304555273,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.28515222838521,
+        "chest": 2.9033241153806446,
+        "neck_lower": 2.903331601023674,
+        "neck_upper": 3.16704581451416,
+        "head": 3.540664238959551
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.000616046586844346,
+        "hind_paw.R": 0.0006176404096795104
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0011379760503160104,
+        "hind_paw.R": 0.0011281721207316289
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 10.75,
+      "bodyRadiusUU": 33.32684967756661,
+      "wholeMeshDeckClearanceUU": -8.838135719813067e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 6.826076126377209,
+      "soleMovementUU": {
+        "L": 0.0005313233943656071,
+        "R": 0.0005260817337997097
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5744348496600535,
+        "farWing": 0.5807342130742548,
+        "tail": 0.35397720824637613,
+        "nearForeclaw": 9.498381225118788,
+        "farForeclaw": 9.442236262225993
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.295246124267578,
+        "farWing/tail": 14.476615905761719,
+        "nearForeclaw/tail": 18.667753219604492,
+        "farForeclaw/tail": 22.600574493408203,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.770782470703125,
+        "farWing/headAndJaw": 11.81742000579834
+      },
+      "medianHeadDescentUU": 4.926502715594875,
+      "topSilhouetteDescentUU": 3.4069243756724887,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.3496036148667336,
+        "chest": 2.9877946065366268,
+        "neck_lower": 2.987804587393999,
+        "neck_upper": 3.2625027344226836,
+        "head": 3.6535028219819066
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00046025111189702974,
+        "hind_paw.R": 0.00046596259331405077
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0008471689196926449,
+        "hind_paw.R": 0.0008594596791506408
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 11.0,
+      "bodyRadiusUU": 33.34941449528181,
+      "wholeMeshDeckClearanceUU": -6.302502031374502e-07,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 7.053833451122965,
+      "soleMovementUU": {
+        "L": 2.0609926385538967e-05,
+        "R": 1.6938075274015204e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5578738144543811,
+        "farWing": 0.5642186907679321,
+        "tail": 0.3366216968324718,
+        "nearForeclaw": 9.433460945560181,
+        "farForeclaw": 9.377250508250913
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.326510429382324,
+        "farWing/tail": 14.502609252929688,
+        "nearForeclaw/tail": 18.662912368774414,
+        "farForeclaw/tail": 22.586585998535156,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 11.86580753326416,
+        "farWing/headAndJaw": 11.91178035736084
+      },
+      "medianHeadDescentUU": 5.085976037588036,
+      "topSilhouetteDescentUU": 3.5167105996555676,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.414059991776943,
+        "chest": 3.0722700881212948,
+        "neck_lower": 3.072275078549981,
+        "neck_upper": 3.358019539475441,
+        "head": 3.7666108881533145
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.8546532482818528e-05,
+        "hind_paw.R": 1.0288937215571652e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 3.470146154391292e-05,
+        "hind_paw.R": 1.7160638929692426e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 11.25,
+      "bodyRadiusUU": 33.36773236881613,
+      "wholeMeshDeckClearanceUU": -6.642347387586511e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 7.260477297617151,
+      "soleMovementUU": {
+        "L": 0.0003739225023110286,
+        "R": 0.00036177412019265133
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5430502467097194,
+        "farWing": 0.5493991155404068,
+        "tail": 0.32253272006999545,
+        "nearForeclaw": 9.375348408400871,
+        "farForeclaw": 9.319062915053124
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.352292537689209,
+        "farWing/tail": 14.523484230041504,
+        "nearForeclaw/tail": 18.6568660736084,
+        "farForeclaw/tail": 22.571975708007812,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 11.953271865844727,
+        "farWing/headAndJaw": 11.998612403869629
+      },
+      "medianHeadDescentUU": 5.230914036657868,
+      "topSilhouetteDescentUU": 3.6161806106980663,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.466793851703405,
+        "chest": 3.147952434360981,
+        "neck_lower": 3.147957424789667,
+        "neck_upper": 3.4438499224483965,
+        "head": 3.868710068643093
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00031257327692018,
+        "hind_paw.R": 0.000316272445536611
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0006163535443104155,
+        "hind_paw.R": 0.0006132853236608751
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 11.5,
+      "bodyRadiusUU": 33.38592814412699,
+      "wholeMeshDeckClearanceUU": -8.598595175435264e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 7.467041445343624,
+      "soleMovementUU": {
+        "L": 0.0004908120810268305,
+        "R": 0.0004800622581790439
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5282274774334015,
+        "farWing": 0.534597106619624,
+        "tail": 0.3085267840316952,
+        "nearForeclaw": 9.31726621304435,
+        "farForeclaw": 9.26091205140607
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.378060817718506,
+        "farWing/tail": 14.544366836547852,
+        "nearForeclaw/tail": 18.65087890625,
+        "farForeclaw/tail": 22.55739974975586,
+        "nearWing/nearForeclaw": 0.5261527895927429,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.041305541992188,
+        "farWing/headAndJaw": 12.085923194885254
+      },
+      "medianHeadDescentUU": 5.3770561305102085,
+      "topSilhouetteDescentUU": 3.716270233295077,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.5195277116298676,
+        "chest": 3.223634780600667,
+        "neck_lower": 3.223644761458039,
+        "neck_upper": 3.5297302097082137,
+        "head": 3.9710338184237477
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00041815172926872116,
+        "hind_paw.R": 0.00041987613309146625
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0008134039132231011,
+        "hind_paw.R": 0.0008149368183818044
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 11.75,
+      "bodyRadiusUU": 33.404000832890766,
+      "wholeMeshDeckClearanceUU": -6.08341944428048e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 7.6735269102921455,
+      "soleMovementUU": {
+        "L": 0.00037157239484694374,
+        "R": 0.0003625216614848505
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.5134174836531296,
+        "farWing": 0.5197895084193886,
+        "tail": 0.2946190596189808,
+        "nearForeclaw": 9.259217553364667,
+        "farForeclaw": 9.20279791730989
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.403807640075684,
+        "farWing/tail": 14.565264701843262,
+        "nearForeclaw/tail": 18.644935607910156,
+        "farForeclaw/tail": 22.542856216430664,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106734037399292,
+        "nearWing/headAndJaw": 12.129913330078125,
+        "farWing/headAndJaw": 12.17374038696289
+      },
+      "medianHeadDescentUU": 5.5246322706087305,
+      "topSilhouetteDescentUU": 3.816985855194403,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.5722615715563295,
+        "chest": 3.29931463162601,
+        "neck_lower": 3.2993271076977253,
+        "neck_upper": 3.6156554108262062,
+        "head": 4.07356716620922
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0003131100215314288,
+        "hind_paw.R": 0.0003179838682846071
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0006161028453717087,
+        "hind_paw.R": 0.0006010591440958628
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 12.0,
+      "bodyRadiusUU": 33.42194147825361,
+      "wholeMeshDeckClearanceUU": -9.658175606830355e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 7.879928599911639,
+      "soleMovementUU": {
+        "L": 2.6252500527295733e-05,
+        "R": 1.2122530341974794e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.49858273734945957,
+        "farWing": 0.5049803132821991,
+        "tail": 0.2808087483634134,
+        "nearForeclaw": 9.20120242936183,
+        "farForeclaw": 9.144704543394553
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.4295244216918945,
+        "farWing/tail": 14.58617877960205,
+        "nearForeclaw/tail": 18.63904571533203,
+        "farForeclaw/tail": 22.52834701538086,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.219075202941895,
+        "farWing/headAndJaw": 12.262042045593262
+      },
+      "medianHeadDescentUU": 5.670758395328839,
+      "topSilhouetteDescentUU": 3.9183210886481845,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.624995431482792,
+        "chest": 3.375001968294382,
+        "neck_lower": 3.3750119491517543,
+        "neck_upper": 3.70163051623106,
+        "head": 4.176350035429
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.2166467028600096e-05,
+        "hind_paw.R": 7.625290207180827e-06
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 3.856184715011355e-05,
+        "hind_paw.R": 1.6199215970291386e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 12.25,
+      "bodyRadiusUU": 33.43580772049695,
+      "wholeMeshDeckClearanceUU": -4.526405904403674e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.056186352883994,
+      "soleMovementUU": {
+        "L": 0.00023353670332171958,
+        "R": 0.00022774032963812906
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4860587588912777,
+        "farWing": 0.49248028902649477,
+        "tail": 0.27012963134838675,
+        "nearForeclaw": 9.152182851438036,
+        "farForeclaw": 9.095632266550142
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.4496750831604,
+        "farWing/tail": 14.602144241333008,
+        "nearForeclaw/tail": 18.632884979248047,
+        "farForeclaw/tail": 22.514629364013672,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.084964752197266,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.296083450317383,
+        "farWing/headAndJaw": 12.338279724121094
+      },
+      "medianHeadDescentUU": 5.794214400391649,
+      "topSilhouetteDescentUU": 4.004830359110997,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.6660092696398494,
+        "chest": 3.4389667879790067,
+        "neck_lower": 3.438976768836379,
+        "neck_upper": 3.774470813333988,
+        "head": 4.263772365152835
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00019116100584742418,
+        "hind_paw.R": 0.00019767615072819545
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0003946392869325554,
+        "hind_paw.R": 0.00040172391086351936
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 12.5,
+      "bodyRadiusUU": 33.44960386339057,
+      "wholeMeshDeckClearanceUU": -5.764032055477486e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.232385065820786,
+      "soleMovementUU": {
+        "L": 0.00030610259088294245,
+        "R": 0.00029761410017616345
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4735547421454056,
+        "farWing": 0.4799818617078282,
+        "tail": 0.25950840329966596,
+        "nearForeclaw": 9.103201600002036,
+        "farForeclaw": 9.04658713763455
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.469818115234375,
+        "farWing/tail": 14.618110656738281,
+        "nearForeclaw/tail": 18.626773834228516,
+        "farForeclaw/tail": 22.500947952270508,
+        "nearWing/nearForeclaw": 0.5261560678482056,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.373489379882812,
+        "farWing/headAndJaw": 12.414871215820312
+      },
+      "medianHeadDescentUU": 5.918666890977605,
+      "topSilhouetteDescentUU": 4.091780384184688,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.7070280982255936,
+        "chest": 3.502929112449288,
+        "neck_lower": 3.5029365980923175,
+        "neck_upper": 3.847346043437719,
+        "head": 4.351359379023314
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.0002578368293748152,
+        "hind_paw.R": 0.00026018705903162095
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0005222583012376392,
+        "hind_paw.R": 0.0005263153032542458
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 12.75,
+      "bodyRadiusUU": 33.46331922735382,
+      "wholeMeshDeckClearanceUU": -3.608167136182061e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.408509677586228,
+      "soleMovementUU": {
+        "L": 0.00023523269157690925,
+        "R": 0.00022179072725210213
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.46103315909274567,
+        "farWing": 0.46746746501913883,
+        "tail": 0.2489422695775465,
+        "nearForeclaw": 9.054242705683944,
+        "farForeclaw": 8.997565962773882
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.48993444442749,
+        "farWing/tail": 14.634078979492188,
+        "nearForeclaw/tail": 18.62070655822754,
+        "farForeclaw/tail": 22.4872989654541,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.451278686523438,
+        "farWing/headAndJaw": 12.491817474365234
+      },
+      "medianHeadDescentUU": 6.044444842358178,
+      "topSilhouetteDescentUU": 4.179203102609208,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.748041936382651,
+        "chest": 3.56689143691957,
+        "neck_lower": 3.566901417776942,
+        "neck_upper": 3.9202562065422533,
+        "head": 4.4391160674691195
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00019283429243056573,
+        "hind_paw.R": 0.00019588976055051803
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.000405034417184755,
+        "hind_paw.R": 0.0004040253433080248
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 13.0,
+      "bodyRadiusUU": 33.47695997404816,
+      "wholeMeshDeckClearanceUU": -1.0280111784055634e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.584581076131794,
+      "soleMovementUU": {
+        "L": 2.6243391943112147e-05,
+        "R": 2.3297998848602595e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4485075836975012,
+        "farWing": 0.4549522698620567,
+        "tail": 0.23843402482176135,
+        "nearForeclaw": 9.005299780735676,
+        "farForeclaw": 8.948567145031042
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.51003360748291,
+        "farWing/tail": 14.650055885314941,
+        "nearForeclaw/tail": 18.614688873291016,
+        "farForeclaw/tail": 22.47367286682129,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.529452323913574,
+        "farWing/headAndJaw": 12.569107055664062
+      },
+      "medianHeadDescentUU": 6.1713614124376655,
+      "topSilhouetteDescentUU": 4.267072963392579,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.7890582697540522,
+        "chest": 3.6308612470328807,
+        "neck_lower": 3.630871227890253,
+        "neck_upper": 3.9932112835049627,
+        "head": 4.527042430490255
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.6635393033608947e-05,
+        "hind_paw.R": 2.22500810040992e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 5.122641877509222e-05,
+        "hind_paw.R": 2.6342756612778733e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 13.25,
+      "bodyRadiusUU": 33.48665560065487,
+      "wholeMeshDeckClearanceUU": -2.0511535988809726e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.721482427164956,
+      "soleMovementUU": {
+        "L": 0.00013031682344007397,
+        "R": 0.00011566500138831606
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4388764566229426,
+        "farWing": 0.4453403061450514,
+        "tail": 0.2309667473658239,
+        "nearForeclaw": 8.967589710593163,
+        "farForeclaw": 8.910812360652885
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.524493217468262,
+        "farWing/tail": 14.661245346069336,
+        "nearForeclaw/tail": 18.609289169311523,
+        "farForeclaw/tail": 22.462238311767578,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.590787887573242,
+        "farWing/headAndJaw": 12.629751205444336
+      },
+      "medianHeadDescentUU": 6.268683538371064,
+      "topSilhouetteDescentUU": 4.335383539955004,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.8183520861417053,
+        "chest": 3.6801766633093353,
+        "neck_lower": 3.6801816537380216,
+        "neck_upper": 4.049563204228878,
+        "head": 4.595181743770838
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00010338806404837936,
+        "hind_paw.R": 0.00010570598062825676
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00022418997007030955,
+        "hind_paw.R": 0.00022485875924456816
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 13.5,
+      "bodyRadiusUU": 33.4963134620463,
+      "wholeMeshDeckClearanceUU": -2.929468933121626e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.858368643715613,
+      "soleMovementUU": {
+        "L": 0.00016594561132345637,
+        "R": 0.00015116014003646467
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.42923095711533144,
+        "farWing": 0.43568682206629017,
+        "tail": 0.22352422243340797,
+        "nearForeclaw": 8.929887625135603,
+        "farForeclaw": 8.873070351770615
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.538941860198975,
+        "farWing/tail": 14.672422409057617,
+        "nearForeclaw/tail": 18.603919982910156,
+        "farForeclaw/tail": 22.450828552246094,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.652349472045898,
+        "farWing/headAndJaw": 12.690600395202637
+      },
+      "medianHeadDescentUU": 6.3675786563205214,
+      "topSilhouetteDescentUU": 4.403987952924766,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.847653388172388,
+        "chest": 3.7294920795857904,
+        "neck_lower": 3.7295045556575057,
+        "neck_upper": 4.105955048382282,
+        "head": 4.663445817768573
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00013676554638390642,
+        "hind_paw.R": 0.0001337775341587206
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.0002939610980014072,
+        "hind_paw.R": 0.00028328823675956316
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 13.75,
+      "bodyRadiusUU": 33.50593265203601,
+      "wholeMeshDeckClearanceUU": -2.290694146456218e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 8.995204609541062,
+      "soleMovementUU": {
+        "L": 0.00012752020653052998,
+        "R": 0.00011014887751743968
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4195758759858128,
+        "farWing": 0.426078850691912,
+        "tail": 0.21611124083558497,
+        "nearForeclaw": 8.892203105984983,
+        "farForeclaw": 8.835339521447308
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.553380012512207,
+        "farWing/tail": 14.683625221252441,
+        "nearForeclaw/tail": 18.59859275817871,
+        "farForeclaw/tail": 22.439416885375977,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.714134216308594,
+        "farWing/headAndJaw": 12.751657485961914
+      },
+      "medianHeadDescentUU": 6.465046108726842,
+      "topSilhouetteDescentUU": 4.472879814553821,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.8769496997743844,
+        "chest": 3.7788050006479024,
+        "neck_lower": 3.7788099910765887,
+        "neck_upper": 4.162351882964373,
+        "head": 4.73179971948266
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 0.00010261634162718819,
+        "hind_paw.R": 0.00010203158164347748
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 0.00021563151684522963,
+        "hind_paw.R": 0.00022485875924456816
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 14.0,
+      "bodyRadiusUU": 33.51550961037121,
+      "wholeMeshDeckClearanceUU": -2.6238821959623237e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.131981172561913,
+      "soleMovementUU": {
+        "L": 2.3874076920459963e-05,
+        "R": 1.8481069404975736e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.4099439504428135,
+        "farWing": 0.4164397390460719,
+        "tail": 0.20872540716680987,
+        "nearForeclaw": 8.854526571519234,
+        "farForeclaw": 8.797626257430863
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.567473888397217,
+        "farWing/tail": 14.694816589355469,
+        "nearForeclaw/tail": 18.593284606933594,
+        "farForeclaw/tail": 22.42800521850586,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.776135444641113,
+        "farWing/headAndJaw": 12.812921524047852
+      },
+      "medianHeadDescentUU": 6.561427645592175,
+      "topSilhouetteDescentUU": 4.542020798354216,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9062460113763806,
+        "chest": 3.8281229121387,
+        "neck_lower": 3.8281254073530433,
+        "neck_upper": 4.218773669689893,
+        "head": 4.8002534297704695
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.278301292156405e-05,
+        "hind_paw.R": 1.8253584436605796e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.378338169163854e-05,
+        "hind_paw.R": 2.7849253547121704e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 14.25,
+      "bodyRadiusUU": 33.52123508000529,
+      "wholeMeshDeckClearanceUU": -5.779525057647561e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.22066848760032,
+      "soleMovementUU": {
+        "L": 5.5522280648019846e-05,
+        "R": 4.1153348993187726e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.40374304405395556,
+        "farWing": 0.4102292511084471,
+        "tail": 0.20430748093006912,
+        "nearForeclaw": 8.830293052656959,
+        "farForeclaw": 8.773360799828831
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.575794219970703,
+        "farWing/tail": 14.70138168334961,
+        "nearForeclaw/tail": 18.58946990966797,
+        "farForeclaw/tail": 22.420135498046875,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.816591262817383,
+        "farWing/headAndJaw": 12.852898597717285
+      },
+      "medianHeadDescentUU": 6.624283080826228,
+      "topSilhouetteDescentUU": 4.5868308502157475,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.923824796423316,
+        "chest": 3.859862038582563,
+        "neck_lower": 3.8598695242255925,
+        "neck_upper": 4.255158885240554,
+        "head": 4.844508551359176
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 4.380846819539756e-05,
+        "hind_paw.R": 4.15988282620899e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 8.536028744432969e-05,
+        "hind_paw.R": 7.52484234546873e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 14.5,
+      "bodyRadiusUU": 33.52695565926826,
+      "wholeMeshDeckClearanceUU": -8.178364618416367e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.309329987484695,
+      "soleMovementUU": {
+        "L": 6.477445618053273e-05,
+        "R": 5.303809059799758e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.39753654838573205,
+        "farWing": 0.40404511263142595,
+        "tail": 0.19989793861257965,
+        "nearForeclaw": 8.806054742983676,
+        "farForeclaw": 8.749084163667753
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.584102630615234,
+        "farWing/tail": 14.707969665527344,
+        "nearForeclaw/tail": 18.585660934448242,
+        "farForeclaw/tail": 22.412256240844727,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.857147216796875,
+        "farWing/headAndJaw": 12.892967224121094
+      },
+      "medianHeadDescentUU": 6.688569376368726,
+      "topSilhouetteDescentUU": 4.631755881541082,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.941403581470251,
+        "chest": 3.8916061554551122,
+        "neck_lower": 3.8916136410981417,
+        "neck_upper": 4.291549091219902,
+        "head": 4.888798605948686
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 5.1470470563936e-05,
+        "hind_paw.R": 5.2957457786040596e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 9.266492751744714e-05,
+        "hind_paw.R": 0.00010548166480550392
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 14.75,
+      "bodyRadiusUU": 33.532651836361595,
+      "wholeMeshDeckClearanceUU": -9.297736778712817e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.397987161952566,
+      "soleMovementUU": {
+        "L": 5.3606031077165684e-05,
+        "R": 4.1917698663960153e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.39132925424904474,
+        "farWing": 0.3978354231623671,
+        "tail": 0.1954995748541437,
+        "nearForeclaw": 8.7818276118694,
+        "farForeclaw": 8.724833078498675
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.592404842376709,
+        "farWing/tail": 14.714540481567383,
+        "nearForeclaw/tail": 18.581867218017578,
+        "farForeclaw/tail": 22.404386520385742,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.897789001464844,
+        "farWing/headAndJaw": 12.933121681213379
+      },
+      "medianHeadDescentUU": 6.7525937758924,
+      "topSilhouetteDescentUU": 4.676815055574053,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.958982366517186,
+        "chest": 3.923345281898975,
+        "neck_lower": 3.9233527675420046,
+        "neck_upper": 4.3279492780566216,
+        "head": 4.933163516968489
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 4.3335030731822514e-05,
+        "hind_paw.R": 3.9250163912766415e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 6.798097265759617e-05,
+        "hind_paw.R": 8.001822889665495e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 15.0,
+      "bodyRadiusUU": 33.53833691229988,
+      "wholeMeshDeckClearanceUU": -9.012696152055355e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.486620058165624,
+      "soleMovementUU": {
+        "L": 1.879795807397019e-05,
+        "R": 2.0036401866165558e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.3851235570493916,
+        "farWing": 0.39166725405529235,
+        "tail": 0.1911151842944303,
+        "nearForeclaw": 8.757613256251002,
+        "farForeclaw": 8.700578799455524
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.600705623626709,
+        "farWing/tail": 14.7211332321167,
+        "nearForeclaw/tail": 18.578094482421875,
+        "farForeclaw/tail": 22.396512985229492,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.938525199890137,
+        "farWing/headAndJaw": 12.97336196899414
+      },
+      "medianHeadDescentUU": 6.815500322725985,
+      "topSilhouetteDescentUU": 4.721982821322726,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.976558656349778,
+        "chest": 3.955079417914152,
+        "neck_lower": 3.955086903557181,
+        "neck_upper": 4.3643494648933405,
+        "head": 4.977543399274349
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 1.998793048107969e-05,
+        "hind_paw.R": 1.7467033428654234e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 6.1566493183999436e-06,
+        "hind_paw.R": 1.655528523090687e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 15.25,
+      "bodyRadiusUU": 33.540229955289796,
+      "wholeMeshDeckClearanceUU": -6.216990445118142e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.51815022714498,
+      "soleMovementUU": {
+        "L": 1.8036378285154427e-05,
+        "R": 1.6366245810789152e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.38291659010908674,
+        "farWing": 0.38945150398742356,
+        "tail": 0.18965159152522126,
+        "nearForeclaw": 8.749036107663926,
+        "farForeclaw": 8.692001650868438
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.603505611419678,
+        "farWing/tail": 14.723274230957031,
+        "nearForeclaw/tail": 18.57664680480957,
+        "farForeclaw/tail": 22.393585205078125,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106725096702576,
+        "nearWing/headAndJaw": 12.953079223632812,
+        "farWing/headAndJaw": 12.987740516662598
+      },
+      "medianHeadDescentUU": 6.837707327805358,
+      "topSilhouetteDescentUU": 4.738028844170742,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.982419914841652,
+        "chest": 3.9663153681010006,
+        "neck_lower": 3.966320358529687,
+        "neck_upper": 4.377249723047018,
+        "head": 4.993288201779127
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.021017158441194e-05,
+        "hind_paw.R": 1.6004543851300204e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 5.399738978613352e-06,
+        "hind_paw.R": 2.6342756612778733e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 15.5,
+      "bodyRadiusUU": 33.5421194882281,
+      "wholeMeshDeckClearanceUU": -1.1691668688307288e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.549673074408943,
+      "soleMovementUU": {
+        "L": 2.1650869606635966e-05,
+        "R": 1.2764404235127896e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.38074395731420196,
+        "farWing": 0.3872565141004225,
+        "tail": 0.18819678190945321,
+        "nearForeclaw": 8.740468540698776,
+        "farForeclaw": 8.68342609921836
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.606304168701172,
+        "farWing/tail": 14.725415229797363,
+        "nearForeclaw/tail": 18.5751953125,
+        "farForeclaw/tail": 22.39065170288086,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.967656135559082,
+        "farWing/headAndJaw": 13.002140998840332
+      },
+      "medianHeadDescentUU": 6.859904752011403,
+      "topSilhouetteDescentUU": 4.754074867018687,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9882786781191824,
+        "chest": 3.97754383264482,
+        "neck_lower": 3.977553813502192,
+        "neck_upper": 4.390154971629381,
+        "head": 5.009042985141277
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.082663498920777e-05,
+        "hind_paw.R": 1.3579948163637575e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 9.195423586105954e-06,
+        "hind_paw.R": 3.0209595456910747e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 15.75,
+      "bodyRadiusUU": 33.54400731483028,
+      "wholeMeshDeckClearanceUU": -9.296263207225763e-06,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.58121662274612,
+      "soleMovementUU": {
+        "L": 2.437945673119849e-05,
+        "R": 1.3223033660944017e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.3785545566809976,
+        "farWing": 0.38507030736715375,
+        "tail": 0.18673478607723304,
+        "nearForeclaw": 8.73190257067061,
+        "farForeclaw": 8.674848950631315
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.609096050262451,
+        "farWing/tail": 14.727581977844238,
+        "nearForeclaw/tail": 18.573753356933594,
+        "farForeclaw/tail": 22.387718200683594,
+        "nearWing/nearForeclaw": 0.5261526703834534,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266522407531738,
+        "farWing/farForeclaw": 0.5106727480888367,
+        "nearWing/headAndJaw": 12.982229232788086,
+        "farWing/headAndJaw": 13.016545295715332
+      },
+      "medianHeadDescentUU": 6.88212772720944,
+      "topSilhouetteDescentUU": 4.770165604102516,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9941374413967132,
+        "chest": 3.9887747924029826,
+        "neck_lower": 3.988779782831669,
+        "neck_upper": 4.403055229783058,
+        "head": 5.024807749360799
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.075000519562481e-05,
+        "hind_paw.R": 1.4064048046461686e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 2.125878981623671e-05,
+        "hind_paw.R": 2.9869878362277594e-05
+      },
+      "terminalSurfaceDriftUU": null
+    },
+    {
+      "frame": 16.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 16.25,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 16.5,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 16.75,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 17.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 17.25,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 17.5,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 17.75,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 18.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 18.25,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 18.5,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 18.75,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 19.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 19.25,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 19.5,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 19.75,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 20.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 20.25,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 20.5,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 20.75,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    },
+    {
+      "frame": 21.0,
+      "bodyRadiusUU": 33.545892513858846,
+      "wholeMeshDeckClearanceUU": -1.0094731745624586e-05,
+      "baseSurfaceDriftUU": 0.0,
+      "maxSurfaceMovementUU": 9.612757812426006,
+      "soleMovementUU": {
+        "L": 2.0578968609650866e-05,
+        "R": 1.6075067196973444e-05
+      },
+      "regionDeckClearanceUU": {
+        "nearWing": 0.37634998514627327,
+        "farWing": 0.38288170522813125,
+        "tail": 0.18528157339851603,
+        "nearForeclaw": 8.723325422083477,
+        "farForeclaw": 8.666270205107203
+      },
+      "partOverlapCounts": {
+        "nearWing/tail": 0,
+        "farWing/tail": 0,
+        "nearForeclaw/tail": 0,
+        "farForeclaw/tail": 0,
+        "nearWing/nearForeclaw": 0,
+        "nearWing/farForeclaw": 0,
+        "farWing/nearForeclaw": 0,
+        "farWing/farForeclaw": 0,
+        "nearWing/headAndJaw": 0,
+        "farWing/headAndJaw": 0
+      },
+      "partDistancesUU": {
+        "nearWing/tail": 7.611882209777832,
+        "farWing/tail": 14.729726791381836,
+        "nearForeclaw/tail": 18.57230567932129,
+        "farForeclaw/tail": 22.38477897644043,
+        "nearWing/nearForeclaw": 0.526155948638916,
+        "nearWing/farForeclaw": 12.08496379852295,
+        "farWing/nearForeclaw": 12.266523361206055,
+        "farWing/farForeclaw": 0.5106723308563232,
+        "nearWing/headAndJaw": 12.996831893920898,
+        "farWing/headAndJaw": 13.03097152709961
+      },
+      "medianHeadDescentUU": 6.904350702407477,
+      "topSilhouetteDescentUU": 4.78626272893429,
+      "worldBoneZDescentUU": {
+        "pelvis": 2.9999962046742437,
+        "chest": 4.000010742589831,
+        "neck_lower": 4.000015733018517,
+        "neck_upper": 4.415960478365421,
+        "head": 5.04058748486638
+      },
+      "fixedBoneWorldHeadDeltaUU": {
+        "root": 1.3957309370965717e-05,
+        "hind_paw.L": 2.1971104630701246e-05,
+        "hind_paw.R": 1.703049659988301e-05
+      },
+      "fixedBoneWorldAngleDegrees": {
+        "root": 0.0,
+        "hind_paw.L": 1.207418269725729e-05,
+        "hind_paw.R": 4.549900665789979e-05
+      },
+      "terminalSurfaceDriftUU": 0.0
+    }
+  ]
+}

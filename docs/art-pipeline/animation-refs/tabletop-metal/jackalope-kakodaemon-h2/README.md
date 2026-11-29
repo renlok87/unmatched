@@ -27,9 +27,13 @@
 
 Короткий выпад Какодемона также повторно открыт в изолированном Unreal. Акцент приходится на кадр 7, а после кадра 13 фигура удерживает нейтраль. [Выпад Какодемона](runs/Kakodaemon/LungeAttack/h2-trial/README.md).
 
-Покой и выпад Джекалопа проверены на Marmoreal и Sarpedon. На каждую карту использован один запуск для двух клипов. [Кадры и отчёт](runs/TheJackalope/board-check-idle-lunge/README.md).
+Все четыре клипа Какодемона загружены под игровыми именами в изолированном клиенте и проверены на Marmoreal и Sarpedon. Использован один запуск на карту, 80 кадров сверены с BGRA-хэшами движка. [Кадры и журналы](runs/Kakodaemon/board-check-four-clips/README.md) · [Подготовка четырёх пакетов](runs/Kakodaemon/board-preflight-four-clips/README.md).
 
-Для пересъёмки оседания Джекалопа подготовлены кадры нейтрали и нижней позы при одной камере. Смещение вершин подставки в проекции равно 0 px, смещение подошв не превышает 0,020 px. Пара готова к отправке в Flow. [Start](runs/TheJackalope/DeathSettle/control-pair/Start.png) · [End](runs/TheJackalope/DeathSettle/control-pair/End.png) · [Проверка кадров](runs/TheJackalope/DeathSettle/control-pair/control-pair.json).
+Все четыре клипа Джекалопа проверены на Marmoreal и Sarpedon в изолированном клиенте. На каждую пару клипов использовано по одному запуску на карту. Реакция возвращается в нейтраль к кадру 7, оседание удерживает нижнюю позу с кадра 16. [Покой и выпад](runs/TheJackalope/board-check-idle-lunge/README.md) · [Реакция и оседание](runs/TheJackalope/board-check-hit-death/README.md).
+
+Замер RenderData LOD0 подставки Джекалопа уточнил масштаб для строгого предела. При текущем бюджете 73,6 радиус подставки превышает 33,60 UU примерно на 0,0000024 UU. Бюджет 73,59 даёт 79,989% диаметра клетки и готов к отдельному прогону. [Замер и параметры](runs/TheJackalope/footprint-render-lod0/README.md).
+
+Для пересъёмки оседания Джекалопа подготовлены кадры нейтрали и нижней позы при одной камере. Смещение вершин подставки в проекции равно 0 px, смещение подошв не превышает 0,020 px. В Flow сохранены оба оригинала. На слепом сравнении оба варианта прошли ниже заданной позы и отскочили обратно. Вариант B ближе к цели в конце. Для анимации используется проверенное удержание на риге. [Start](runs/TheJackalope/DeathSettle/control-pair/Start.png) · [End](runs/TheJackalope/DeathSettle/control-pair/End.png) · [Сравнение роликов](runs/TheJackalope/DeathSettle/flow-r2/review.json).
 
 | Действие | Вариант A | Вариант B |
 | --- | --- | --- |
