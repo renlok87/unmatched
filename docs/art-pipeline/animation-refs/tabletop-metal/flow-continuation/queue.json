@@ -3,7 +3,7 @@
   "provider": "Google Flow",
   "browser": "Google Chrome",
   "chromeProfile": "Natalya (Работа)",
-  "updatedAt": "2026-11-29T07:34:18+00:00",
+  "updatedAt": "2026-11-29T12:42:09+05:00",
   "plan": "docs/art-pipeline/animation-refs/tabletop-metal/video-plan.json",
   "pairs": [
     {
@@ -271,6 +271,22 @@
         "winner": null,
         "packetId": "45b137311af83d19113ccf0d9bec8ab9b06c16ed450baa84a1c08224d67a9ade",
         "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/HitReact/review.json"
+      },
+      "retakePreparation": {
+        "status": "control_prepared",
+        "neutralFrame": {
+          "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/gemini-landscape.png",
+          "sha256": "0aaaf8443b62330fcc35baf8655e5485422dddd34a2807461b0f3a16596caebb"
+        },
+        "peakFrame": {
+          "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/flow-hitreact-peak.png",
+          "sha256": "9cd91ceb862f3f13e490fa496e0a1f6cc70331e495673c3e5760c845c6f200e6",
+          "proof": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/input/flow-hitreact-peak.json",
+          "frame": 2,
+          "fps": 24
+        },
+        "runtimeNeutralReturnFrame": 10,
+        "proposedGeneration": "Test neutral to recoil peak and recoil peak to neutral as separate runs using the same two exact rig frames."
       }
     },
     {
@@ -346,11 +362,93 @@
         "packetId": "aec965bb5ddb0120b057eeb4b69fe30f5ce2838b86bcf0be7f36a45807d3c1ae",
         "path": "art/animation-refs/ASSET-CHUPACABRA-001/tabletop-metal/Chupacabra/DeathSettle/review.json"
       }
+    },
+    {
+      "schema": "unmatched.tabletop.flow-pair/1",
+      "clip": "Harpy-Idle",
+      "provider": "Google Flow",
+      "browser": "Google Chrome",
+      "chromeProfile": "Natalya (Работа)",
+      "projectTitle": "Unmatched — Harpy Idle A-B",
+      "projectUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87",
+      "input": {
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+        "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+        "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
+        "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+        "endPath": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+        "endSHA256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+      },
+      "settings": {
+        "mode": "Video",
+        "type": "Frames",
+        "model": "Veo 3.1 - Lite",
+        "durationSeconds": 4,
+        "aspectRatio": "16:9",
+        "resolution": "720p",
+        "outputCount": 1,
+        "quotedCreditsPerGeneration": 5
+      },
+      "variants": [
+        {
+          "id": "Harpy-Idle-A",
+          "variant": "A",
+          "status": "verified",
+          "motion": "Сложенные крылья чуть сближаются с корпусом, голова один раз опускается.",
+          "prompt": "Four-second idle loop of this exact rigid silver tabletop miniature, with the same supplied neutral Start and End. Lock the round pedestal, both feet, camera, background and lighting. Keep both wings folded and their original feather shape. Move each wing as one piece from its shoulder. Hold still until 0.8 seconds, show one small movement peaking by 1.6 seconds, settle into the original pose by 2.6 seconds, then hold it. Preserve the sculpt, claws and mouth. No flap, fan of feathers, step, turntable, camera motion, effects or sound. Close both folded wings a little toward the torso, and add a small downward tilt of the head. Ease back to neutral once.",
+          "submissionConfirmedAt": "2026-11-29T07:36:15.064Z",
+          "mediaUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87/edit/acbc90ec-ffc0-41ae-a4dc-636ad427e71f",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/A/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/A/ref.mp4",
+            "sha256": "0449ab2373a5864c9ad84224cd8caa3834990d293a695c6f6b875891c229b621"
+          }
+        },
+        {
+          "id": "Harpy-Idle-B",
+          "variant": "B",
+          "status": "verified",
+          "motion": "Основания сложенных крыльев слегка отклоняются наружу, перья сохраняют форму.",
+          "prompt": "Four-second idle loop of this exact rigid silver tabletop miniature, with the same supplied neutral Start and End. Lock the round pedestal, both feet, camera, background and lighting. Keep both wings folded and their original feather shape. Move each wing as one piece from its shoulder. Hold still until 0.8 seconds, show one small movement peaking by 1.6 seconds, settle into the original pose by 2.6 seconds, then hold it. Preserve the sculpt, claws and mouth. No flap, fan of feathers, step, turntable, camera motion, effects or sound. Angle the two folded wings slightly outward from the shoulders, with the individual feathers staying fixed. Bring them back once while head and torso stay almost still.",
+          "submissionConfirmedAt": "2026-11-29T07:36:32.909Z",
+          "mediaUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87/edit/3ba6f5aa-55c2-424f-a17a-2f8fcbb16d9a",
+          "resultReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/run.json",
+          "export": {
+            "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/ref.mp4",
+            "sha256": "cab73b49b3abb16d3eac9dd66b498ece3376459e38b6552b859a5e47966d184c"
+          }
+        }
+      ],
+      "status": "verified",
+      "runtimeBaseline": {
+        "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
+        "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
+        "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+        "fps": 24,
+        "neutralReturnFrame": 48,
+        "shoulderApexFrame": 24,
+        "wingBoneChains": [
+          "spine/arm_upper_L/arm_lower_L/hand_L",
+          "spine/arm_upper_R/arm_lower_R/hand_R"
+        ],
+        "wingRootsMaxLiftDegrees": 7,
+        "wingRootsMaxSweepDegrees": 4,
+        "maxBoardRadiusUU": 30.093105,
+        "boardRadiusLimitUU": 33.6,
+        "boardScale": 1.5
+      },
+      "review": {
+        "status": "retake",
+        "winner": null,
+        "preferredConcept": null,
+        "packetId": "17692b89d73d66bca699f8a9d5977cd6382f94f7f6ee41c1179c12412deb14d4",
+        "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/review.json"
+      }
     }
   ],
-  "nextGenerationVariant": "Harpy-Idle-A",
+  "nextGenerationVariant": "Harpy-LungeAttack-A",
   "nextPair": {
-    "clip": "Harpy-Idle",
+    "clip": "Harpy-LungeAttack",
     "input": {
       "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
       "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
@@ -373,33 +471,35 @@
       "reference": "art/pipeline-candidates/ASSET-HARPY-001/build-profiles/harpy-h2anim.json",
       "ueMeasurement": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/ue-measure-clips.json",
       "envelope": "docs/art-pipeline/evidence/tabletop-metal-miniatures-2026-11-27/scale-80/animation-envelope.json",
+      "contactEvidence": "art/pipeline-candidates/ASSET-HARPY-001/20260929-h2anim/reports/contact-LungeAttack.json",
       "fps": 24,
-      "neutralReturnFrame": 48,
-      "shoulderApexFrame": 24,
-      "wingBoneChains": [
-        "spine/arm_upper_L/arm_lower_L/hand_L",
-        "spine/arm_upper_R/arm_lower_R/hand_R"
-      ],
-      "wingRootsMaxLiftDegrees": 7,
-      "wingRootsMaxSweepDegrees": 4,
-      "maxBoardRadiusUU": 30.093105,
+      "anticipationFrame": 4,
+      "contactFrame": 7,
+      "recoveryFrame": 11,
+      "neutralReturnFrame": 14,
+      "bodyRootMotionUU": 0,
+      "supportFoot": "left",
+      "contactFoot": "right",
+      "rightFootApexUpUU": 1.9,
+      "rightFootApexForwardUU": 2.6,
+      "maxBoardRadiusUU": 29.234075,
       "boardRadiusLimitUU": 33.6,
       "boardScale": 1.5
     },
     "variants": [
       {
-        "id": "Harpy-Idle-A",
+        "id": "Harpy-LungeAttack-A",
         "status": "prepared",
-        "motion": "Сложенные крылья чуть сближаются с корпусом, голова один раз опускается.",
-        "prompt": "Four-second idle loop of this exact rigid silver tabletop miniature, with the same supplied neutral Start and End. Lock the round pedestal, both feet, camera, background and lighting. Keep both wings folded and their original feather shape. Move each wing as one piece from its shoulder. Hold still until 0.8 seconds, show one small movement peaking by 1.6 seconds, settle into the original pose by 2.6 seconds, then hold it. Preserve the sculpt, claws and mouth. No flap, fan of feathers, step, turntable, camera motion, effects or sound. Close both folded wings a little toward the torso, and add a small downward tilt of the head. Ease back to neutral once.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/A/run.json"
+        "motion": "Правая лапа коротко выходит вперёд, левое сложенное крыло слегка поворачивается от плеча для баланса.",
+        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature, using the supplied neutral pose as Start and End. Keep the gray studio, camera and full round pedestal locked. Keep the character's left foot planted on the same mark throughout. Preserve the sculpt, two folded feathered wings and two taloned feet. Hold neutral to 0.7 seconds, make one small preparation, then briefly flick only the character's right talons low and forward around 1.6 seconds. Lift the foot at most five percent of figure height and extend only a small distance. Return that foot to its exact mark and the body to neutral by 2.35 seconds, then hold. No hopping, extra step, wing spread, feather changes, cuts, effects or sound. Let the folded left wing pivot slightly from the shoulder for balance as the right talons move, then stop with the wing in its original place.",
+        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/A/run.json"
       },
       {
-        "id": "Harpy-Idle-B",
+        "id": "Harpy-LungeAttack-B",
         "status": "prepared",
-        "motion": "Основания сложенных крыльев слегка отклоняются наружу, перья сохраняют форму.",
-        "prompt": "Four-second idle loop of this exact rigid silver tabletop miniature, with the same supplied neutral Start and End. Lock the round pedestal, both feet, camera, background and lighting. Keep both wings folded and their original feather shape. Move each wing as one piece from its shoulder. Hold still until 0.8 seconds, show one small movement peaking by 1.6 seconds, settle into the original pose by 2.6 seconds, then hold it. Preserve the sculpt, claws and mouth. No flap, fan of feathers, step, turntable, camera motion, effects or sound. Angle the two folded wings slightly outward from the shoulders, with the individual feathers staying fixed. Bring them back once while head and torso stay almost still.",
-        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/run.json"
+        "motion": "Правые когти дают один короткий читаемый акцент, сложенные крылья двигаются почти симметрично.",
+        "prompt": "Four-second motion reference of this exact silver Harpy tabletop miniature, using the supplied neutral pose as Start and End. Keep the gray studio, camera and full round pedestal locked. Keep the character's left foot planted on the same mark throughout. Preserve the sculpt, two folded feathered wings and two taloned feet. Hold neutral to 0.7 seconds, make one small preparation, then briefly flick only the character's right talons low and forward around 1.6 seconds. Lift the foot at most five percent of figure height and extend only a small distance. Return that foot to its exact mark and the body to neutral by 2.35 seconds, then hold. No hopping, extra step, wing spread, feather changes, cuts, effects or sound. Make the one right-talon flick clear and restrained. Keep both folded wings almost symmetrical and nearly still.",
+        "planReceipt": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/LungeAttack/B/run.json"
       }
     ]
   },

@@ -1,0 +1,95 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Harpy-Idle",
+  "packetId": "17692b89d73d66bca699f8a9d5977cd6382f94f7f6ee41c1179c12412deb14d4",
+  "reviewProtocol": "Two independent blind reviews of the same packet. The X/Y aliases were revealed after both verdicts.",
+  "fullReferenceStatus": "retake",
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "framesPerSecond": 24,
+  "sharedObservation": "Камера и круглая подставка выглядят неподвижными. X широко раскрывает оба крыла и поздно возвращается. Y подчёркивает поворот головы и корпуса, меняет контуры пальцев на подставке. Ни одна версия не вернулась к исходной стойке к 2,6 с и не удержала её до конца.",
+  "reviewers": [
+    {
+      "profile": "motion",
+      "packetId": "17692b89d73d66bca699f8a9d5977cd6382f94f7f6ee41c1179c12412deb14d4",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Движение начинается на f17–19. На f36–46 оба крыла раскрыты широкой дугой, затем опускаются на f50–66. На f62–63 исходный силуэт всё ещё не восстановлен. Поза близка к нейтрали на f85–90, на f93 снова меняется. Явного отрыва стоп нет.",
+        "Y": "Движение видно около f6–8, к f12 оно отчётливо. На f40–46 поворачиваются почти анфас голова и гребень, пальцы стоп меняют контур и положение на диске. На f62–63 возврата ещё нет. Поза близка к старту на f87–88, но меняется до f93."
+      },
+      "cue": null
+    },
+    {
+      "profile": "adversarial",
+      "packetId": "17692b89d73d66bca699f8a9d5977cd6382f94f7f6ee41c1179c12412deb14d4",
+      "verdict": "retake",
+      "preferred": null,
+      "findings": {
+        "X": "Движение начинается на f17. Видимая ширина силуэта растёт с 372 до 993 пикселей на f47 и составляет 659 пикселей на f63. Поза близка к исходной около f86, затем заметен повторный уход на f91–93.",
+        "Y": "К f8 уже меняется контур пальцев. Фигура поворачивается целиком и становится почти фронтальной на f42–48. На f63 поворот ещё заметен. Поза ближе всего к исходной на f88, затем повторно меняется."
+      },
+      "cue": {
+        "alias": "X",
+        "frames": [
+          17,
+          19
+        ],
+        "seconds": [
+          0.708,
+          0.792
+        ],
+        "observation": "В начале отхода от нейтрали видно направление небольшого движения основания крыла. Кадры не подтверждают амплитуду полного цикла."
+      }
+    }
+  ],
+  "transfer": {
+    "status": "no_shared_cue",
+    "fullReferenceEligible": false,
+    "candidateCues": [
+      {
+        "variant": "B",
+        "frames": [
+          17,
+          19
+        ],
+        "seconds": [
+          0.708,
+          0.792
+        ],
+        "observation": "Только направление движения плеча по наблюдению одного рецензента."
+      }
+    ],
+    "rigNotes": "Для пересъёмки сохранить сложенную форму обоих крыльев и неподвижные стопы, корень и диск. Одно малое движение от основания крыла, затем точный возврат к нейтрали. Амплитуду брать из проверенного игрового рига."
+  },
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "source": {
+    "A": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/A/ref.mp4",
+      "sha256": "0449ab2373a5864c9ad84224cd8caa3834990d293a695c6f6b875891c229b621"
+    },
+    "B": {
+      "video": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/ref.mp4",
+      "sha256": "cab73b49b3abb16d3eac9dd66b498ece3376459e38b6552b859a5e47966d184c"
+    }
+  },
+  "packet": {
+    "packetId": "17692b89d73d66bca699f8a9d5977cd6382f94f7f6ee41c1179c12412deb14d4",
+    "clipId": "Harpy-Idle",
+    "variantMapSha256": "3647094dcfef53b8a920faa55ea5d80eb5f262862e2f74c7f90b489288cd7ba9",
+    "payloadSha256": {
+      "X.mp4": "876344a11647ac6eb209d50b1d5f5989cb1341ebedf349fdfdbeff28cf68ab36",
+      "Y.mp4": "1a58fda7b60df19e7975dbd2333a2d4c16ad8f20e9234d617f8a92abe2d870de",
+      "figure.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
+      "profile.png": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+      "X-frames.jpg": "1d27fb8589731c64c11092295c2375f58b37a6b687ae7b53ab178cc2b43951f4",
+      "Y-frames.jpg": "fba67008eefe963c355db15475d6eea2004ab33254c8330db99ff46522a8c1fd",
+      "brief.md": "c613480d14f1bc782056ad5f5fe3f90c5043980eb8ab8605f4cc6a3409beb4f9",
+      "end.png": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+    }
+  }
+}

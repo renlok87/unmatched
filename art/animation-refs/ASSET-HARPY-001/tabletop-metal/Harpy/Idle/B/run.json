@@ -2,20 +2,133 @@
   "id": "Harpy-Idle-B",
   "clip": "Harpy-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T19:31:46+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
     "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957",
-    "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png"
+    "profileCheck": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/side.png",
+    "profileCheckSHA256": "b88835af129b225f6562dbc1e30f648aec44a86e3c295fef58e0c5d44743ca7a",
+    "endFrame": {
+      "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/input/gemini-landscape.png",
+      "sha256": "9ffc5ce2c50bcb9c5055db115a5cff6bc6d62ffd65d11c04fc7fb4c30d836957"
+    }
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Два крыла вместо рук, когти и стопы остаются различимы. Удерживает низкую стойку и раскрывает перья малой амплитудой. Begin in the original pose and show one continuous action. The two feathered wings are the only upper limbs. Keep the same two taloned feet and layered metallic feathers. No takeoff or detached feathers. Keep both feet planted and return to the starting pose. Hold it through the final frame."
+  "prompt": "Four-second idle loop of this exact rigid silver tabletop miniature, with the same supplied neutral Start and End. Lock the round pedestal, both feet, camera, background and lighting. Keep both wings folded and their original feather shape. Move each wing as one piece from its shoulder. Hold still until 0.8 seconds, show one small movement peaking by 1.6 seconds, settle into the original pose by 2.6 seconds, then hold it. Preserve the sculpt, claws and mouth. No flap, fan of feathers, step, turntable, camera motion, effects or sound. Angle the two folded wings slightly outward from the shoulders, with the individual feathers staying fixed. Bring them back once while head and torso stay almost still.",
+  "preparedForGemini": {
+    "settings": {
+      "modeLabel": "Neon",
+      "durationSeconds": 10,
+      "aspectRatio": "16:9",
+      "format": "Video"
+    },
+    "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Два крыла вместо рук, когти и стопы остаются различимы. Удерживает низкую стойку и раскрывает перья малой амплитудой. Begin in the original pose and show one continuous action. The two feathered wings are the only upper limbs. Keep the same two taloned feet and layered metallic feathers. No takeoff or detached feathers. Keep both feet planted and return to the starting pose. Hold it through the final frame."
+  },
+  "motion": "Основания сложенных крыльев слегка отклоняются наружу, перья сохраняют форму.",
+  "submissionConfirmedAt": "2026-11-29T07:36:32.909Z",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87",
+  "mediaUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87/edit/3ba6f5aa-55c2-424f-a17a-2f8fcbb16d9a",
+  "conversationUrl": "https://flow.google.com/project/ead650d0-6910-47f5-907e-741c5f14fc87/edit/3ba6f5aa-55c2-424f-a17a-2f8fcbb16d9a",
+  "client": "Google Flow in Chrome",
+  "generationReadyAt": "2026-11-29T07:37:30.829Z",
+  "downloadedAt": "2026-11-29T12:37:39+05:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/ref.mp4",
+    "sha256": "cab73b49b3abb16d3eac9dd66b498ece3376459e38b6552b859a5e47966d184c",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "500103"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-HARPY-001/tabletop-metal/Harpy/Idle/B/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 28,
+        "seconds": 1.167
+      },
+      {
+        "frame": 56,
+        "seconds": 2.333
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_moving_wings_idle_loop_a3e1d826.mp4"
+  },
+  "verifiedAt": "2026-11-29T12:37:51+05:00",
+  "visualCheck": "Оригинал Google Flow 1280×720, 24 кадра/с, 3,920 с. Крылья широко раскрываются и меняют форму перьев. Подставка остаётся в кадре. Исходный силуэт восстанавливается в финальной части. Слышимость дорожки выше заданной для тихого референса, пик AAC −5,5 дБFS.",
+  "frameObservations": [
+    {
+      "frame": 18,
+      "seconds": 0.75,
+      "event": "neutral",
+      "observation": "Поза близка к первому кадру."
+    },
+    {
+      "frame": 26,
+      "seconds": 1.083,
+      "event": "wing_spread",
+      "observation": "Дальнее крыло активно уходит наружу и вверх."
+    },
+    {
+      "frame": 42,
+      "seconds": 1.75,
+      "event": "wide_wings",
+      "observation": "Оба крыла раскрыты, складывание перьев не сохранено."
+    },
+    {
+      "frame": 54,
+      "seconds": 2.25,
+      "event": "second_half_flap",
+      "observation": "Крылья снижаются из широкой поднятой позы."
+    },
+    {
+      "frame": 70,
+      "seconds": 2.917,
+      "event": "late_return",
+      "observation": "Крылья ещё шире исходного силуэта."
+    },
+    {
+      "frame": 93,
+      "seconds": 3.875,
+      "event": "near_neutral",
+      "observation": "Крылья вернулись в близкую к исходной форму."
+    }
+  ]
 }
