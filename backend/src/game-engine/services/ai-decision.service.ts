@@ -238,6 +238,23 @@ export class AiDecisionService {
 
     // DECK_TOP_PICK (S06, Prophecy): PICK — первые value открытых карт
     // (детерминированно); ORDER — исходный порядок возврата как есть.
+    if (p.type === 'REVEALED_CARD_CHOICE' && p.cardChoice === 'REVEAL_MATCHING_PAIR') {
+      if (p.cardOwnerId !== aiUserId) return null;
+      const revealedIds = new Set(p.revealedCards?.map(card => card.id));
+      const firstByTitle = new Map<string, string>();
+      for (const card of this.hand(state, aiUserId)) {
+        if (!revealedIds.has(card.id) || (p.selectableCardIds && !p.selectableCardIds.includes(card.id))) continue;
+        const title = card.nameEn || card.name;
+        if (!title) continue;
+        const first = firstByTitle.get(title);
+        if (first && first !== card.id) {
+          return { kind: 'resolveDeckPick', effectId: p.id, cardIds: [first, card.id] };
+        }
+        firstByTitle.set(title, card.id);
+      }
+      return null;
+    }
+
     if (p.type === 'DECK_TOP_PICK' || p.type === 'REVEALED_CARD_CHOICE') {
       const revealed = p.revealedCards ?? [];
       if (revealed.length === 0) return null;

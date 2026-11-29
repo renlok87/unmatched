@@ -1106,13 +1106,15 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
         return role === 'attacker';
       case 'defending':
         return role === 'defender';
-      case 'self-health-below-defender': {
+      case 'hero-health-below-defender': {
+        if (fighter.type !== FighterType.HERO) return false;
         // combatInfo.defenderId — id ИГРОКА-защитника; боец-защитник лежит в
         // targetFighterId (атака по сайдкику ранит сайдкика). Фолбэк на
         // defenderId — на случай caller'а, передающего id бойца напрямую.
         const defenderFighterId = context.targetFighterId ?? context.defenderId;
         const defender = state.fighters.find((f) => f.id === defenderFighterId);
-        return defender ? fighter.health < defender.health : false;
+        const attacker = state.fighters.find((f) => f.id === fighter.id);
+        return Boolean(attacker && defender && attacker.health < defender.health);
       }
       case 'all-own-sidekicks-defeated':
         return this.allOwnSidekicksDefeated(state, fighter.ownerId);
@@ -1151,7 +1153,7 @@ export class GenericHeroAbilityHandler implements ExtendedHeroAbilityHandler {
       // боевые условия вне боя не имеют смысла → не срабатывают
       case 'attacking':
       case 'defending':
-      case 'self-health-below-defender':
+      case 'hero-health-below-defender':
         return false;
       default:
         return false;

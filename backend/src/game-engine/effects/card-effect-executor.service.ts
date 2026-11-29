@@ -75,17 +75,18 @@ export interface EffectResult {
   readonly source?: EffectSource;
 }
 
-/** Ignore the final value, including modifications from outside the card. */
-export function ignoresOpposingCombatValue(
+/** Find value effects that also override modifiers from outside the opposing card. */
+export function overridesOpposingCombatValue(
   card: Card | null,
   playerId: string,
   results: readonly EffectResult[],
+  mode: 'ignore' | 'printed',
 ): boolean {
   return card?.effects?.some(effect =>
     effect.type === EffectType.SET_OPPONENT_CARD_VALUE &&
     // Older saved copies of What Big Eyes used the zero-value modifier.
-    (effect.opposingCardValue === 'ignore' ||
-      (effect.opposingCardValue === 'zero' && effect.when?.kind === 'BASKET_SYMBOL')) &&
+    (effect.opposingCardValue === mode ||
+      (mode === 'ignore' && effect.opposingCardValue === 'zero' && effect.when?.kind === 'BASKET_SYMBOL')) &&
     results.some(result => result.success && result.effectId === effect.id &&
       result.source?.playerId === playerId && result.source.cardId === card.id),
   ) ?? false;
@@ -1126,7 +1127,7 @@ export class CardEffectExecutorService {
         const own = state.decks[context.playerId]?.drawPile[0];
         const opponentId = this.opponentPlayerId(state, context);
         const other = opponentId ? state.decks[opponentId]?.drawPile[0] : undefined;
-        const result = (own?.boostValue ?? 0) > (other?.boostValue ?? 0)
+        const result = own && (!other || (own.boostValue ?? 0) > (other.boostValue ?? 0))
           ? await this.applyOneEffectRaw(state, { ...effect, type: EffectType.DAMAGE }, context)
           : { state, result: ok({ valueApplied: 0 }) };
         return { ...result, result: { ...result.result, message: [own, other].filter(Boolean)

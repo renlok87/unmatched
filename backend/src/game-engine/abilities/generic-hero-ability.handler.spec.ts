@@ -147,7 +147,7 @@ describe('GenericHeroAbilityHandler', () => {
       rules: [
         {
           trigger: 'combat-passive',
-          condition: 'self-health-below-defender',
+          condition: 'hero-health-below-defender',
           effect: { kind: 'combat-modifier', appliesTo: 'attack', value: 3 },
         },
       ],

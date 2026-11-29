@@ -681,6 +681,46 @@ describe('AiDecisionService', () => {
     expect(svc.decide(st, AI)).toEqual({ kind: 'declinePending', effectId: 'pe14' });
   });
 
+  it.each(['interleaved', 'stale', 'unselectable'] as const)(
+    'resolves Quite a Pair with two legal copies from the hand (%s)', (scenario) => {
+      const first = card('a1', CardType.ATTACK, { name: 'Lagniappe', nameEn: '' });
+      const second = card('a2', CardType.ATTACK, { name: 'Lagniappe', nameEn: '' });
+      const other = card('b1', CardType.ATTACK, { nameEn: 'Long Shot' });
+      const otherCopy = card('b2', CardType.ATTACK, { nameEn: 'Long Shot' });
+      const revealedCards = scenario === 'interleaved'
+        ? [first, other, second, otherCopy] : [other, otherCopy, first, second];
+      const handCards = scenario === 'stale' ? [other, first, second] : revealedCards;
+      const state = makeState({
+        handZones: { [AI]: { cards: handCards, maxSize: 7 } },
+        metadata: {
+          ...makeState().metadata,
+          pendingEffects: [{
+            id: 'pair', type: 'REVEALED_CARD_CHOICE', cardChoice: 'REVEAL_MATCHING_PAIR',
+            playerId: AI, cardOwnerId: AI, value: 2, optional: true, revealedCards,
+            ...(scenario === 'unselectable' ? { selectableCardIds: [other.id, first.id, second.id] } : {}),
+          }],
+        },
+      });
+      expect(svc.decide(state, AI)).toEqual({ kind: 'resolveDeckPick', effectId: 'pair', cardIds: [first.id, second.id] });
+    },
+  );
+
+  it('declines a restored Quite a Pair choice when a duplicate is no longer in the hand', () => {
+    const first = card('a1', CardType.ATTACK, { nameEn: 'Lagniappe' });
+    const second = card('a2', CardType.ATTACK, { nameEn: 'Lagniappe' });
+    const state = makeState({
+      handZones: { [AI]: { cards: [first], maxSize: 7 } },
+      metadata: {
+        ...makeState().metadata,
+        pendingEffects: [{
+          id: 'pair', type: 'REVEALED_CARD_CHOICE', cardChoice: 'REVEAL_MATCHING_PAIR',
+          playerId: AI, cardOwnerId: AI, value: 2, optional: true, revealedCards: [first, second],
+        }],
+      },
+    });
+    expect(svc.decide(state, AI)).toEqual({ kind: 'declinePending', effectId: 'pair' });
+  });
+
   describe('GD-039: fighter-selection pending (fighterIds / fighterName / anyOwner / targetsOpponent)', () => {
     // Боец для резолва обязан проходить валидацию executor'а
     // (fighterIds, ownership, fighterName) — иначе mandatory-MOVE strand'ит

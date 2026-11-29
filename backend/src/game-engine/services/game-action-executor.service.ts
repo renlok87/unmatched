@@ -47,7 +47,7 @@ import {
 import {
   CardEffectExecutorService,
   fighterNameMatches,
-  ignoresOpposingCombatValue,
+  overridesOpposingCombatValue,
   type EffectResult,
 } from '../effects/card-effect-executor.service';
 import { GameRulesValidator, bannerAllows } from '../validators/game-rules.validator';
@@ -2162,14 +2162,19 @@ export class GameActionExecutorService {
       const firstName = first?.nameEn || first?.name;
       const secondName = second?.nameEn || second?.name;
       const chain = state.metadata.combatEffectContinuation;
-      if (ownerId !== userId || !firstName || firstName !== secondName || !pending.effectContext ||
+      const effectContext = pending.effectContext;
+      const combat = effectContext?.combat;
+      if (ownerId !== userId || !firstName || firstName !== secondName || !combat ||
           chain?.stage !== 'ON_REVEAL') {
         return { success: false, error: 'Выберите две карты с одинаковым названием из вашей руки' };
       }
-      const attacker = pending.effectContext.combat?.attackerPlayerId === userId;
-      next = { ...state, metadata: { ...state.metadata, combatEffectContinuation: { ...chain,
-        ...(attacker ? { defenderCardCancelled: true } : { attackerCardCancelled: true }),
-      }, lastHandShield: { playerId: userId, cardName: `${firstName} ×2`, sequenceNumber: state.sequenceNumber + 1 } } };
+      const attacker = combat.attackerPlayerId === userId;
+      const opposingCardId = attacker ? combat.defenseCardId : combat.attackCardId;
+      const continuation = opposingCardId && !effectContext.opposingCardUncancellable
+        ? { ...chain, ...(attacker ? { defenderCardCancelled: true } : { attackerCardCancelled: true }) }
+        : chain;
+      next = { ...state, metadata: { ...state.metadata, combatEffectContinuation: continuation,
+        lastHandShield: { playerId: userId, cardName: `${firstName} ×2`, sequenceNumber: state.sequenceNumber + 1 } } };
     } else if (choice === 'REVEAL_HAND_SHIELD') {
       const shield = ownerHand.cards.find(candidate => candidate.id === cardIds[0]);
       if (!shield || ownerId !== userId || !shield.effects?.some(effect => effect.type === EffectType.HOUDINI_HAND_SHIELD)) {
@@ -3643,20 +3648,26 @@ export class GameActionExecutorService {
         const fixedAttack = !!attackerCard && fixed?.playerId === attacker.ownerId ? fixed.value : undefined;
         const fixedDefense = !!defenderCard && fixed?.playerId === defenderFighter.ownerId ? fixed.value : undefined;
         const valueEffects = [...reveal.appliedEffects, ...calc.appliedEffects];
-        const ignoreAttack = ignoresOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects);
+        const ignoreAttack = overridesOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects, 'ignore');
         const ignoreDefense = reveal.ignoreDefense ||
-          ignoresOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects);
+          overridesOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects, 'ignore');
+        const lockAttack = overridesOpposingCombatValue(defenderCard, defenderFighter.ownerId, valueEffects, 'printed');
+        const lockDefense = overridesOpposingCombatValue(attackerCard, attacker.ownerId, valueEffects, 'printed');
         // The aura modifies a played card, never an undefended hit or a scripted attack.
-        const applyAttackAura = !progress.damage && !combatInfo.bonusAttackName && fixedAttack === undefined && !ignoreAttack;
-        const applyDefenseAura = !progress.damage && !!combatInfo.defenderCardId && fixedDefense === undefined && !ignoreDefense;
+        const applyAttackAura = !progress.damage && !combatInfo.bonusAttackName && fixedAttack === undefined &&
+          !ignoreAttack && !lockAttack;
+        const applyDefenseAura = !progress.damage && !!combatInfo.defenderCardId && fixedDefense === undefined &&
+          !ignoreDefense && !lockDefense;
         const auraAttackBonus = progress.damage?.auraAttackBonus ?? (applyAttackAura
           ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, attacker, 'attacker')) : 0);
         const auraDefenseBonus = progress.damage?.auraDefenseBonus ?? (applyDefenseAura
           ? this.sumAddModifiers(this.abilityRegistry.getAuraCombatModifiers(calc.state, defenderFighter, 'defender')) : 0);
         const finalAttack = progress.damage?.finalAttack ?? fixedAttack ??
-          (ignoreAttack ? 0 : Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack));
+          (ignoreAttack ? 0 : lockAttack ? attackerCard?.attackValue ?? calc.finalAttack :
+            Math.max(0, calc.finalAttack + heroMods.attackModifier + statefulAttack + auraAttackBonus + turnAttack));
         const finalDefense = progress.damage?.finalDefense ?? fixedDefense ??
-          (ignoreDefense ? 0 : Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus +
+          (ignoreDefense ? 0 : lockDefense ? defenderCard?.defenseValue ?? calc.finalDefense :
+            Math.max(0, calc.finalDefense + heroMods.defenseModifier + statefulDefense + auraDefenseBonus +
               (defenderCard && isInvisibleMan(defenderFighter) && hasFog(calc.state.boardState, defenderFighter.position) ? 1 : 0)));
 
         const participantsAlive = [attacker.id, defenderFighter.id].every(id =>
