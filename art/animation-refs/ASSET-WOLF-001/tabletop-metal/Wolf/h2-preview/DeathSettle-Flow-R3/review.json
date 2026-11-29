@@ -1,0 +1,76 @@
+{
+  "schema": "unmatched.tabletop-motion-review/1",
+  "clip": "Wolf-H2-DeathSettle-Flow-R3",
+  "packetId": "97e893db2f0997c6ea98d7fb6e5bfdd3580c611c90dde76682f9658b4985e0eb",
+  "packet": {
+    "packetId": "97e893db2f0997c6ea98d7fb6e5bfdd3580c611c90dde76682f9658b4985e0eb",
+    "clipId": "Wolf-H2-DeathSettle-Flow-R3",
+    "variantMapSha256": "6c57b37e68cbc5de08dae4e423f15e6dc8b5ed62f8d5fdda9351a2e729e8370f",
+    "payloadSha256": {
+      "X.mp4": "8f406d5f49690435759fe0881ab08b19c90723b25d00f67fa95df088f37f624a",
+      "Y.mp4": "73bf8bd43fd29cee7396ae856fc155b5014ee19f74c9f6744551ab41c2dc5b50",
+      "figure.png": "abb020bef858ad96234c2e6e8b333e946605e60db6dd21d511e7c008b016ecf2",
+      "profile.png": "432d4dbd7af22b467c9559d5604b8cb77e46fef59ba5f1ee9d45bba2764bd414",
+      "X-frames.jpg": "1afbc476606bae3a429bc6fd1549f89df6b016dcdd28fd998c261c80ecdf99ff",
+      "Y-frames.jpg": "3542ffeef31d0f9cef00db4a8ab5a8e88beeee230a5560a00deeeee4ae360c84",
+      "brief.md": "9631fee350fb7417836d8164c8720e2acd881816a0900100b5e3b117137bcbba",
+      "end.png": "0b4ad75ba0439798008dfa0c4f695033f1e085631e9fb3eb6d4fd267e86d75f0"
+    }
+  },
+  "checks": [
+    {
+      "profile": "Codex independent visual review 1",
+      "accentSeconds": null,
+      "evidence": [
+        "Native-size integer template matching across 240 frames in each clip: four toe patches and both side rim controls register zero whole-pixel displacement. The front rim varies by at most one horizontal pixel. The silver sculpt remains recognizable, and a projected gap remains beneath the tail during the sweep.",
+        "X: quiet until about 1.04 s. The initial bow at 1.04–1.70 s reads cleanly. The muzzle passes the target height around 1.8 s and bottoms around 3.0 s, roughly 48 px below target. The muzzle rises from 3.25 to 4.50 s while the forelegs continue bending, then holds close to end.png.",
+        "Y: larger shoulder hunch and forward screen-right extension around 2.0–3.75 s. The muzzle bottoms around 3.875–4.000 s and rises back to the target-like hold between 4.0 and 5.0 s."
+      ],
+      "rigNotes": [
+        "Keep X’s early head direction and exact terminal pose. Author one monotonic neck/chest/pelvis descent, lock all four sole transforms and the root, and verify swept tail clearance and heading in rig space."
+      ],
+      "packetId": "97e893db2f0997c6ea98d7fb6e5bfdd3580c611c90dde76682f9658b4985e0eb",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex independent visual review 2",
+      "evidence": [
+        "Both show a stationary base and visibly planted feet. Sampled patches register within 0–1 px. There is a projected tail/deck gap during the sweep. Hind-leg occlusion prevents an independent depth claim.",
+        "X: near the target muzzle height at frame 44 while chest is still high. Around frames 70–76 it reaches approximately 45 px below target, then rises and tucks. Y bows farther downward and to screen right through 2.25–3.9 s, then rises and retracts before a stable hold from about 5.25 s."
+      ],
+      "packetId": "97e893db2f0997c6ea98d7fb6e5bfdd3580c611c90dde76682f9658b4985e0eb",
+      "choice": "retake"
+    },
+    {
+      "profile": "Codex adversarial cross-check after independent review 2",
+      "evidence": [
+        "X frames 24–44 show the useful early nod but end before foreleg/chest loading. Frames 93–113 reach the target stance but include a 15–20 px upward muzzle recovery. Y frames 106–126 likewise recover up and back.",
+        "X’s brief lower-body loading remains a usable rig intention with an independently keyed monotonic neck. No contiguous 0.875 s source window contains a single complete descent into the sustained terminal pose."
+      ],
+      "packetId": "97e893db2f0997c6ea98d7fb6e5bfdd3580c611c90dde76682f9658b4985e0eb",
+      "choice": "retake"
+    }
+  ],
+  "variantMapRevealedAfterReview": {
+    "X": "B",
+    "Y": "A"
+  },
+  "decision": "retake",
+  "winner": null,
+  "movementExcerpt": {
+    "variant": "B",
+    "video": "art/animation-refs/ASSET-WOLF-001/tabletop-metal/Wolf/h2-preview/DeathSettle-Flow-R3/B/ref.mp4",
+    "sha256": "5017a5f2c289ebbd342f2188ec81d819d8ebd99826b8f0feeb9750601a9d1107",
+    "startingHeadDirectionSeconds": [
+      1.04,
+      1.7
+    ],
+    "bodyLoadingSeconds": [
+      3.875,
+      4.75
+    ],
+    "scope": "Early head direction and later loading of the torso and forelegs only. Key one monotonic neck descent and preserve the measured terminal pose."
+  },
+  "retakeBrief": "Preserve the same start and end frames and the fixed paw contacts that passed optical tracking. Remove the mid-clip over-dip. The muzzle and chest should never go below their terminal heights.",
+  "audioObservation": "The exports include peaks of −24.7 dB (A) and −42.5 dB (B)."
+}
