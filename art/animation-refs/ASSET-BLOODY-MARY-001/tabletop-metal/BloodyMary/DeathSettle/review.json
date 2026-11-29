@@ -1,0 +1,77 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "BloodyMary-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews against stock neutral Start, side profile and exact installed studio terminal End f21, delivered before unblinding.",
+  "framesPerSecond": 24,
+  "controlFrame": 21,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "73c413c252b0b63ef738bed96e00c56e7963ce51532f041f54a727ed7ba00d92",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Gemini 4",
+      "decision": "retake",
+      "evidence": "X begins a continuous horizontal turntable orbit at f01 (feet shift +6.69 px by f17, +13.51 px by f38), delays the bow until f40-f42 (~1 s late; f53 is ~69% settled, crown_y 114 vs 126), grazes end.png only at f87-f88, and orbits past End through f93 (feet_dx -2.86 px). Y holds Start pixel-locked f00-f15 and settles smoothly f16-f55 (93% at f53, exact End crown at f55, locked soles/train/rim/dual-grip/closed mouth), but overshoots f56-f60 (+13%), snaps back f83-f86 to match end.png only at f86-f87, and slides counter-clockwise f88-f93 (feet_dx -2.37 px)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Gemini 4 Adversarial",
+      "decision": "retake",
+      "evidence": "Both clips fail f53-f93 End hold and tail base lock. X violates camera/foot lock from f01 via clockwise turntable yaw (train_feet MAD 4.22->23.24 by f17, 28.26/+12 px at f44; f53 dyTop +5.0 px vs +17.0 px target; grazes End only at f88). Y nails Start hold (f00-f15 df_up<=0.23) and smooth settle f17-f55 with zero base drift (train_S<=4.63, ped_S<=1.84), but overshoots f56-f60 (dyTop +20.0 px), snaps back f84-f86 (holds End only f86-f88), suffers tail yaw drift f89-f93 (train_S 3.81->15.79, mirror_vs_E 4.48->15.06), and emits motion-synced audio peaking at -31.1 dBFS at f59.2."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Immediate turntable camera/base orbit from f01 breaks Start hold and sole/train anchors; bow starts ~1 s late (f40-f42) and only grazes End at f87-f88 before drifting past.",
+    "Y": "Clean Start hold (f00-f15) and anchor-locked two-handed settle transition (f17-f55), but overshoots End at f56-f60, snaps back f83-f86 to hold End only f86-f88, slides off-base f88-f93, and has -31.1 dBFS motion-correlated audio."
+  },
+  "transfer": {
+    "status": "direction_cue_only",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [
+      {
+        "alias": "Y",
+        "variant": "A",
+        "startFrame": 17,
+        "endFrame": 55,
+        "startSeconds": 0.7083333333333334,
+        "endSeconds": 2.2916666666666665,
+        "allowed": "Use only the upper-body/chin-chest-mirror downward settle pacing and pose arc with locked feet/train/rim and intact dual grip; damp 2-3 frames earlier so settle lands cleanly on exact native f21 End at f53 with zero overshoot, zero tail yaw drift, and silent audio."
+      }
+    ],
+    "rigNotes": "The verified native f21 end pose remains authority for terminal pose and support. Hard-lock camera, pedestal rim, both sole contacts, and lower dress train; settle smoothly into exact f21 by f53 and hold motionless through f93 (silent)."
+  },
+  "decision": "retake",
+  "winner": null,
+  "preferredConcept": null,
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/ref.mp4",
+      "sha256": "48f33a7bc824944cabea01853b70da9055db3dedacba84c261732093ecfb4d63"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/B/ref.mp4",
+      "sha256": "17da242ee2d337e51f6f5236732519d74d05b5f74ec426b8f35a2137891a9fff"
+    }
+  ],
+  "packet": {
+    "packetId": "73c413c252b0b63ef738bed96e00c56e7963ce51532f041f54a727ed7ba00d92",
+    "clipId": "BloodyMary-DeathSettle",
+    "variantMapSha256": "ab235bb33c438ec56807da6d16888ce4a99f78749c37ae944842cda8927a257e",
+    "payloadSha256": {
+      "brief.md": "a556692d5e386f2a6eb1666e37b898dbe642ed4c664deb09a0f7db025f1f708b",
+      "end.png": "6d14cf87305290491944697ac5a1d0fd555e0879a01f76e5565d1ade09a57f9b",
+      "figure.png": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
+      "profile.png": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+      "X-frames.jpg": "e79c7394cdd9e22d6375b40f6806af3ff7ce931ef5f026d904ba452b1d83e765",
+      "X.mp4": "7cb2e13128ba40e4bf583a7ae643c5a04881054e0ef413d612d606b29883b0fe",
+      "Y-frames.jpg": "68609e203d04e0333bc5432090ebe7de8922982123013f2427b6f2374c8609d2",
+      "Y.mp4": "2cb234237b88b4cd0ec7cac5656d826ba616446860aef3c540af5448114c7034"
+    }
+  }
+}

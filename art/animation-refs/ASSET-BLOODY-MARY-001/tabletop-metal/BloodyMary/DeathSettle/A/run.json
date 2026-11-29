@@ -2,20 +2,162 @@
   "id": "BloodyMary-DeathSettle-A",
   "clip": "BloodyMary-DeathSettle",
   "variant": "A",
-  "status": "prepared",
-  "provider": "Google Gemini",
+  "status": "verified",
+  "provider": "Google Flow",
   "browser": "Google Chrome",
   "preparedAt": "2026-11-27T20:35:41+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.png",
     "sha256": "9c185ef4c9c41b785565f8d12248e1cdc317c75c6fbd1b29a18ba14ac759f8ea",
-    "profileCheck": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/side.png"
+    "endPath": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/bloody-mary-death-f21.png",
+    "endSHA256": "6d14cf87305290491944697ac5a1d0fd555e0879a01f76e5565d1ade09a57f9b",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "bloody-mary-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/side.png",
+    "profileCheckSHA256": "8a130fc891a7b1494ae1d6cb093ce826c8ca91873fc2b545285ad0f1dcf2c979",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/input/gemini-landscape.json",
+      "sha256": "12a8c9183a3ef3a01cb738116cd3fd4938864170b9f5909a60576967446ec66a"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Овальное зеркало удерживается обеими руками. Оседает, зеркало остаётся прижато к корпусу. Settle into the specified stable low pose and hold it through the last frame."
+  "prompt": "Four seconds of the exact silver Bloody Mary tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep both soles, the whole sculpted train, the complete pedestal rim and the camera and lights fixed. Keep original face and closed mouth, one oval mirror supported by both hands at the original grip and the original gown intact. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that pose through 4.00 s. Silent locked studio shot. Lower the chin first a small amount, then let the upper chest settle into that End. Keep her hips planted and let the mirror and both hands move together directly into the supplied End position.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/2ecaf4d7-fca1-49be-bf15-81f0e517b619",
+  "runtimeBaseline": {
+    "fighterKey": "BloodyMary",
+    "assetId": "ASSET-BLOODY-MARY-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_DeathSettle.AM_BloodyMary_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/BloodyMary/H2Anim/AM_BloodyMary_DeathSettle.uasset",
+      "sha256": "4ef6ede0591dc05cf0b0dc4e8dd088d5713e28da64d82e498236e777a6ed2973"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-BLOODY-MARY-001/20261129-combat-motion-source/AM_BloodyMary_DeathSettle.fbx",
+      "sha256": "dc1bb78c48cae6dfbf65c966d50634bde2fb4ffba59bb8ed5ad3bdbfc9bd4069"
+    },
+    "boardProof": {
+      "path": "docs/game-design/evidence/2026-11-29-roster-adversarial/animation-board-proof.json",
+      "sha256": "fd4e44aeff66e80e0b250b6eb18d2cca7b8bad9ee1b49b59a968189f00d4c3cd",
+      "boards": [
+        "Marmoreal",
+        "Sarpedon"
+      ],
+      "frame": 18,
+      "rootDeltaUU": 0
+    },
+    "scope": "Board f18 and authored f21 match through 13 sampled positions. Both feet, dress train, root and rim are pinned. Mirror central-region residual 0.1194 UU; no segmented mirror track or full rigidity result.",
+    "terminalFrame": 21
+  },
+  "boundedDirection": "Неглубокий наклон головы и груди к точной финальной позе.",
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/run.json",
+    "sha256": "d160363c9fd7062cd8efb0372d9ed7f67e1dcf9d35781ab23edfb46c95185d8b"
+  },
+  "resultReceipt": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/ref.mp4",
+    "sha256": "48f33a7bc824944cabea01853b70da9055db3dedacba84c261732093ecfb4d63"
+  },
+  "submittedAt": "2026-11-29T11:44:14.000Z",
+  "inputVerified": true,
+  "downloadedFileSuffix": "6a695a3e",
+  "mediaUrl": "https://flow.google.com/project/2ecaf4d7-fca1-49be-bf15-81f0e517b619/edit/83108ff7-e07c-4ecb-8f50-86f364d038f6",
+  "downloadRequestedAt": "2026-11-29T11:46:38.000Z",
+  "downloadedAt": "2026-11-29T11:46:42.231322+00:00",
+  "output": {
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/ref.mp4",
+    "sha256": "48f33a7bc824944cabea01853b70da9055db3dedacba84c261732093ecfb4d63",
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "3.920000",
+      "size": "324208"
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "94",
+        "nb_read_frames": "94"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "avg_frame_rate": "0/0",
+        "nb_frames": "186",
+        "nb_read_frames": "184"
+      }
+    ],
+    "decode": "pass",
+    "contactSheet": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/A/keyframes.jpg",
+    "keyframes": [
+      {
+        "frame": 0,
+        "seconds": 0.0
+      },
+      {
+        "frame": 17,
+        "seconds": 0.708
+      },
+      {
+        "frame": 34,
+        "seconds": 1.417
+      },
+      {
+        "frame": 53,
+        "seconds": 2.208
+      },
+      {
+        "frame": 77,
+        "seconds": 3.208
+      },
+      {
+        "frame": 93,
+        "seconds": 3.875
+      }
+    ],
+    "downloadedFilename": "Miniature_figurine_posing_for_ca…_6a695a3e.mp4",
+    "audioLevelsDBFS": {
+      "mean_volume": -65.4,
+      "max_volume": -31.1
+    }
+  },
+  "verifiedAt": "2026-11-29T11:47:31.268Z",
+  "review": {
+    "winner": null,
+    "preferredConcept": null,
+    "packetId": "73c413c252b0b63ef738bed96e00c56e7963ce51532f041f54a727ed7ba00d92",
+    "status": "retake",
+    "path": "art/animation-refs/ASSET-BLOODY-MARY-001/tabletop-metal/BloodyMary/DeathSettle/review.json"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Овальное зеркало удерживается обеими руками. Оседает, зеркало остаётся прижато к корпусу. Settle into the specified stable low pose and hold it through the last frame.",
+  "client": "Google Flow in Chrome",
+  "conversationUrl": "https://flow.google.com/project/2ecaf4d7-fca1-49be-bf15-81f0e517b619"
 }
