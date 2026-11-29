@@ -478,9 +478,21 @@ FUmPendingPlan Plan(const FUmPendingModel& M, const FUmPendingFrame& F, const TM
   return P;
 }
 
+bool IsHamletQuestion(const FS08PendingEffect& Effect) {
+  return Effect.Type == TEXT("CHOOSE_ONE") && Effect.Id.StartsWith(TEXT("hamlet-question:"));
+}
+
 FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Known, const TMap<FString, FString>& HeroNames,
                    const TArray<FS09CardView>& OwnerDiscard, bool bRu, FString* OutText) {
   if (OutText) OutText->Reset();
+  const bool bHamletQuestion = IsHamletQuestion(Head);
+  const bool bHamletCost = Head.Type == TEXT("TARGET_FIGHTER") && Head.Id.StartsWith(TEXT("hamlet-question-damage:"));
+  if (bHamletQuestion || bHamletCost) {
+    if (OutText && !bRu) {
+      *OutText = bHamletQuestion ? TEXT("Choose Hamlet's answer.") : TEXT("Deal 2 damage to one of your fighters.");
+    }
+    return bRu ? TEXT("Вопрос Гамлета") : TEXT("Hamlet's Question");
+  }
   FString Id = Head.Id;
   Id.RemoveFromStart(TEXT("discard-choice-"));
   if (Id.StartsWith(TEXT("ability-"))) {
@@ -524,7 +536,12 @@ FString SourceName(const FS08PendingEffect& Head, const TArray<FS09CardView>& Kn
 }
 
 FString ChoiceLabel(const FS08PendingEffect& Effect, const FS08PendingOption& Option, bool bRu) {
-  return Effect.bGlamourRecovery ? UmText::GlamourName(Option.Label, bRu) : Option.Label;
+  if (Effect.bGlamourRecovery) return UmText::GlamourName(Option.Label, bRu);
+  if (!bRu && IsHamletQuestion(Effect)) {
+    if (Option.Index == 0) return TEXT("To be");
+    if (Option.Index == 1) return TEXT("Not to be");
+  }
+  return Option.Label;
 }
 
 FUmPendingModel Gather(const FUmPendingInput& In) {
