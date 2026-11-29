@@ -153,7 +153,7 @@ def author(scene, arm, name, keys, pose_for=rotations):
     scene.frame_set(1)
 
 
-def sample(scene, body, rest, support, radius, edge_indices):
+def sample(scene, body, rest, support, radius, edge_indices, samples_per_frame=1):
     max_radius = 0.0
     max_support_drift = 0.0
     min_height = float("inf")
@@ -162,8 +162,11 @@ def sample(scene, body, rest, support, radius, edge_indices):
     a, b = edge_indices.T
     lengths = np.linalg.norm(rest[a] - rest[b], axis=1)
     valid = lengths > .2
-    for frame in range(scene.frame_start, scene.frame_end + 1):
-        scene.frame_set(frame)
+    start = scene.frame_start * samples_per_frame
+    end = scene.frame_end * samples_per_frame
+    for sample_index in range(start, end + 1):
+        frame, subframe = divmod(sample_index, samples_per_frame)
+        scene.frame_set(frame, subframe=subframe / samples_per_frame)
         points = np.asarray(mesh_points(body))
         max_radius = max(max_radius, np.linalg.norm(points[:, :2], axis=1).max())
         drift = np.linalg.norm(points - rest, axis=1)
@@ -211,7 +214,8 @@ def export_motion(scene, arm, body, preset, path):
     core.patch_fbx_units(path, preset["patch_fbx_unit_scale_to"])
 
 
-def build(key, out, render, source=None, landmarks=None, clips=None, root_lock=None):
+def build(key, out, render, source=None, landmarks=None, clips=None, root_lock=None, *,
+          radius_limit=None, samples_per_frame=1):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.fps = FPS
@@ -233,10 +237,11 @@ def build(key, out, render, source=None, landmarks=None, clips=None, root_lock=N
 
     reports = {}
     clips = clips or MOTIONS[key]
+    radius = contract["base"]["diameter_uu"] / 2 if radius_limit is None else radius_limit
     for clip, keys in clips.items():
         author(scene, arm, clip, keys)
         print(f"Measuring {key} {clip}", flush=True)
-        reports[clip] = sample(scene, body, rest, support, contract["base"]["diameter_uu"] / 2, edges)
+        reports[clip] = sample(scene, body, rest, support, radius, edges, samples_per_frame)
     arm.animation_data_clear()
     set_pose(arm, rotations(IDENTITY))
     print(key, json.dumps(reports), flush=True)
