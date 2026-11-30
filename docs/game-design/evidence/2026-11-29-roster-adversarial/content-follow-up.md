@@ -18,10 +18,10 @@
 
 | Персонаж | Характер голоса и игровой повод |
 | --- | --- |
-| Bruce Lee | Оригинальный сдержанный голос мастера боевых искусств. Короткие команды и смена темпа в Jeet Kune Do. |
-| Sherlock Holmes | Собранная речь сыщика. Улики, выводы и сигналы Ватсону. |
-| Sinbad | Уверенный путешественник. Ветер, путь и накопленные путешествия. |
-| Muhammad Ali | Оригинальный энергичный голос боксёра. Темп и контратака. |
+| Bruce Lee | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки `ability-bruce-lee-move-`, prefix-карт Jeet Kune Do и `HeroSelectVoiceDelayMs` (`150 мс`). [bruce-ali-sherlock-sinbad-production.json](../2026-11-30-elevenlabs-vo/bruce-ali-sherlock-sinbad-production.json) |
+| Sherlock Holmes | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки дедукции, карт Ватсона и `HeroSelectVoiceDelayMs` (`150 мс`). [bruce-ali-sherlock-sinbad-production.json](../2026-11-30-elevenlabs-vo/bruce-ali-sherlock-sinbad-production.json) |
+| Sinbad | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки манёвра, prefix-карт Voyage и `HeroSelectVoiceDelayMs` (`150 мс`). [bruce-ali-sherlock-sinbad-production.json](../2026-11-30-elevenlabs-vo/bruce-ali-sherlock-sinbad-production.json) |
+| Muhammad Ali | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки ауры Sting Like a Bee, карт и `HeroSelectVoiceDelayMs` (`150 мс`). [bruce-ali-sherlock-sinbad-production.json](../2026-11-30-elevenlabs-vo/bruce-ali-sherlock-sinbad-production.json) |
 | Achilles | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки ауры ярости после Патрокла, карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
 | Beowulf | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки счётчика `RAGE`, карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
 | Little Red | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки смены `BASKET`, prefix-карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
@@ -55,4 +55,4 @@
 | Robin Hood | Nimble recorder and plucked lute over a soft frame drum, an arched four-note woodland signal. Three brief stings, call, confident answer and a quiet falling echo. Instrumental. |
 | Bloody Mary | Bowed glass and low strings, slow footsteps and a distinctive three-note contour. Three clean short cadences, appearing, resolved dark chord and silence after an unfinished phrase. Instrumental. |
 
-SYNTX вернул HTTP 401 с сообщением `Token has expired`. В Chrome найдена закреплённая вкладка Google Flow Music, а в Google Vids открыт пустой проект для Чёрной Бороды и Пандоры. Общий сеанс Computer Use параллельно обслуживает видеореференсы и теряет состояние окна между проверкой и вводом. В отдельном сеансе Playwright нет авторизованных вкладок профиля. Озвучка 18 героев и стинги девяти героев остаются в работе.
+Озвучка всех 18 недостающих героев (`18 × 42 = 756` моно-файлов 48 кГц 16-bit PCM с EN/RU субтитрами, 19 уникальных голосов ElevenLabs `eleven_v4` с раздельными голосами `DRJEKYLL`/`MRHYDE`, `-19 LUFS-I`, `TP <= -3.0 dBTP`, верификация Wav2Vec2 и 100% уникальные PCM SHA-256) завершена, импортирована в UE5 (`1361` зарегистрированная строка VO в `S08VoLinesData.inl`, 32/32 выпущенных героев озвучены) и интегрирована в `fix/admin-panel`. Вне озвучки остаются только 9 персональных музыкальных стингов Google Flow Music из таблицы ниже.

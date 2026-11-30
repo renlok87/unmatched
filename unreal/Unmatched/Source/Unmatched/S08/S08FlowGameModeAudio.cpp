@@ -74,6 +74,10 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("BEOWULF")) return bRu ? TEXT("Беовульф") : TEXT("Beowulf");
   if (Key == TEXT("LITTLERED")) return bRu ? TEXT("Красная Шапочка") : TEXT("Little Red");
   if (Key == TEXT("ROBINHOOD")) return bRu ? TEXT("Робин Гуд") : TEXT("Robin Hood");
+  if (Key == TEXT("BRUCELEE")) return bRu ? TEXT("Брюс Ли") : TEXT("Bruce Lee");
+  if (Key == TEXT("MUHAMMADALI")) return bRu ? TEXT("Мухаммед Али") : TEXT("Muhammad Ali");
+  if (Key == TEXT("SHERLOCKHOLMES")) return bRu ? TEXT("Шерлок Холмс") : TEXT("Sherlock Holmes");
+  if (Key == TEXT("SINBAD")) return bRu ? TEXT("Синдбад") : TEXT("Sinbad");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -205,6 +209,25 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Disarming Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
       {TEXT("Steal From the Rich"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true},
       {TEXT("Defenders of Sherwood"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true, TEXT("LITTLEJOHN")},
+      {TEXT("Jeet Kune Do:"), TEXT("BRUCELEE"), TEXT("CARD-JKD"), TEXT(""), true, nullptr, true},
+      {TEXT("Be Like Water"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
+      {TEXT("One-Inch Punch"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
+      {TEXT("Little Dragon"), TEXT("BRUCELEE"), TEXT("CARD-WATER"), TEXT(""), true},
+      {TEXT("The greatest"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
+      {TEXT("Champion of the world"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
+      {TEXT("Hard to be humble"), TEXT("MUHAMMADALI"), TEXT("CARD-GREATEST"), TEXT(""), true},
+      {TEXT("Ali Shuffle"), TEXT("MUHAMMADALI"), TEXT("CARD-SHUFFLE"), TEXT(""), true},
+      {TEXT("Rope-a-dope"), TEXT("MUHAMMADALI"), TEXT("CARD-SHUFFLE"), TEXT(""), true},
+      {TEXT("Louisville lip"), TEXT("MUHAMMADALI"), TEXT("CARD-SHUFFLE"), TEXT(""), true},
+      {TEXT("The Game is Afoot"), TEXT("SHERLOCKHOLMES"), TEXT("CARD-GAME"), TEXT(""), true},
+      {TEXT("Eliminate the Impossible"), TEXT("SHERLOCKHOLMES"), TEXT("CARD-GAME"), TEXT(""), true},
+      {TEXT("Elementary"), TEXT("SHERLOCKHOLMES"), TEXT("CARD-DEDUCE"), TEXT(""), true},
+      {TEXT("Confirm Suspicion"), TEXT("SHERLOCKHOLMES"), TEXT("CARD-DEDUCE"), TEXT(""), true},
+      {TEXT("Deduce Strategy"), TEXT("SHERLOCKHOLMES"), TEXT("CARD-DEDUCE"), TEXT(""), true},
+      {TEXT("Voyage "), TEXT("SINBAD"), TEXT("CARD-VOYAGE"), TEXT(""), true, nullptr, true},
+      {TEXT("Riches Beyond Compare"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true},
+      {TEXT("Toil and Danger"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true},
+      {TEXT("By Fortune and Fate"), TEXT("SINBAD"), TEXT("CARD-FORTUNE"), TEXT(""), true, TEXT("THEPORTER")},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -1060,6 +1083,11 @@ void AS08FlowGameMode::AudioOnPendingAnswered(const FString& HeadId, const FStri
   if (bUsed && HeadId.StartsWith(TEXT("genie-wish:"))) OfferVoLine(TEXT("ABILITY"), TEXT("THEGENIE"));
   if (bUsed && HeadId.StartsWith(TEXT("yennenga-damage:"))) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
   if (bUsed && HeadId.StartsWith(TEXT("ability-robin-hood-move-"))) OfferVoLine(TEXT("ABILITY"), TEXT("ROBINHOOD"));
+  if (bUsed && HeadId.StartsWith(TEXT("ability-bruce-lee-move-"))) OfferVoLine(TEXT("ABILITY"), TEXT("BRUCELEE"));
+  if (bUsed && AudioOwnHeroKey == TEXT("SHERLOCKHOLMES") &&
+      (Type == TEXT("CARD_VALUE_CHOICE") || Type == TEXT("REVEALED_CARD_CHOICE"))) {
+    OfferVoLine(TEXT("ABILITY"), TEXT("SHERLOCKHOLMES"));
+  }
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
   bAudioGazeRequestDue = false;
   AudioGazeHeadId.Reset();
@@ -1075,6 +1103,7 @@ void AS08FlowGameMode::AudioOnDraftOpen(const FString& ManeuverId, int32 Movable
   if (Movable < 2 || ManeuverId.IsEmpty() || ManeuverId == AudioDraftManeuverId) return;
   AudioDraftManeuverId = ManeuverId;
   PlayBankSfx(TEXT("BRD-CANDIDATES"), TEXT("SFX"), TEXT("candidates"));
+  if (AudioOwnHeroKey == TEXT("SINBAD") && AudioOwnTurns > 1) OfferVoLine(TEXT("ABILITY"), TEXT("SINBAD"));
 }
 
 void AS08FlowGameMode::AudioOnEffectTrail(int32 Seq, const TArray<FString>& Pushed) {
