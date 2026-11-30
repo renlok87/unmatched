@@ -66,6 +66,10 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("HARRYHOUDINI")) return bRu ? TEXT("Гарри Гудини") : TEXT("Harry Houdini");
   if (Key == TEXT("THEGENIE")) return bRu ? TEXT("Джинн") : TEXT("The Genie");
   if (Key == TEXT("SUNWUKONG")) return bRu ? TEXT("Сунь Укун") : TEXT("Sun Wukong");
+  if (Key == TEXT("DRJEKYLL")) return bRu ? TEXT("Доктор Джекил") : TEXT("Dr. Jekyll");
+  if (Key == TEXT("MRHYDE")) return bRu ? TEXT("Мистер Хайд") : TEXT("Mr. Hyde");
+  if (Key == TEXT("YENNENGA")) return bRu ? TEXT("Йенненга") : TEXT("Yennenga");
+  if (Key == TEXT("BLOODYMARY")) return bRu ? TEXT("Кровавая Мэри") : TEXT("Bloody Mary");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -159,6 +163,23 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Ox Form"), TEXT("SUNWUKONG"), TEXT("CARD-STAFF"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
       {TEXT("72 Transformations"), TEXT("SUNWUKONG"), TEXT("CARD-TRICKS"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
       {TEXT("Taunting Laughter"), TEXT("SUNWUKONG"), TEXT("CARD-TRICKS"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
+      {TEXT("Calming Research"), TEXT("DRJEKYLL"), TEXT("CARD-CALM"), TEXT(""), true},
+      {TEXT("Distracted Triage"), TEXT("DRJEKYLL"), TEXT("CARD-CALM"), TEXT(""), true},
+      {TEXT("Scientific Method"), TEXT("DRJEKYLL"), TEXT("CARD-CALM"), TEXT(""), true},
+      {TEXT("Forever Hyde"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
+      {TEXT("Pure Evil"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
+      {TEXT("Recoiling Blow"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
+      {TEXT("Madness Relents"), TEXT("MRHYDE"), TEXT("CARD-HYDE"), TEXT(""), true},
+      {TEXT("Rain of Arrows"), TEXT("YENNENGA"), TEXT("CARD-VOLLEY"), TEXT(""), true},
+      {TEXT("Surprise Volley"), TEXT("YENNENGA"), TEXT("CARD-VOLLEY"), TEXT(""), true, TEXT("YENNENGA_ARCHER")},
+      {TEXT("Stallion Charge"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
+      {TEXT("Shield Formation"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
+      {TEXT("One With The Land"), TEXT("YENNENGA"), TEXT("CARD-CHARGE"), TEXT(""), true},
+      {TEXT("Infinity Mirror"), TEXT("BLOODYMARY"), TEXT("CARD-MIRROR"), TEXT(""), true},
+      {TEXT("Out Of The Mirror"), TEXT("BLOODYMARY"), TEXT("CARD-MIRROR"), TEXT(""), true},
+      {TEXT("Mirror Image"), TEXT("BLOODYMARY"), TEXT("CARD-MIRROR"), TEXT(""), true},
+      {TEXT("Speak Three Times"), TEXT("BLOODYMARY"), TEXT("CARD-THREE"), TEXT(""), true},
+      {TEXT("Bloody Requiem"), TEXT("BLOODYMARY"), TEXT("CARD-THREE"), TEXT(""), true},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -362,7 +383,8 @@ void AS08FlowGameMode::TickAudioRuntime() {
       Now - AudioLastInputMs > 45000 && AudioIdleCount < 3) {
     bIdleOffered = true;
     ++AudioIdleCount;
-    OfferTeamVoLine(TEXT("IDLE"), AudioOwnHeroKey, ViewerIdNow());
+    const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
+    OfferTeamVoLine(TEXT("IDLE"), ActiveKey.IsEmpty() ? AudioOwnHeroKey : ActiveKey, ViewerIdNow());
   }
   WriteCueLines(Lines);
 }
@@ -461,7 +483,9 @@ FString AS08FlowGameMode::HeroKeyOfOwner(const FString& OwnerId) const {
   for (const FS08BoardFighter& F : Fighters) {
     if (F.OwnerId != OwnerId || !F.bIsHero) continue;
     if (F.HeroSlug == TEXT("the-wayward-sisters")) return TEXT("WAYWARDSISTER");
-    if (F.HeroSlug == TEXT("jekyll-hyde")) return S08AudioBank::CharacterKey(TEXT("Jekyll & Hyde"));
+    if (F.HeroSlug == TEXT("jekyll-hyde")) {
+      return S08AudioBank::CharacterKey(F.Name.IsEmpty() ? TEXT("Jekyll & Hyde") : F.Name);
+    }
     return S08AudioBank::CharacterKey(F.Name.IsEmpty() ? F.Label : F.Name);
   }
   return FString();
@@ -578,6 +602,9 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
                    return Effect.StartsWith(TEXT("COILS ")) && !B->Effects.Contains(Effect);
                  })) {
         OfferVoLine(TEXT("ABILITY"), TEXT("NIKOLATESLA"));
+      } else if (After.HeroSlug == TEXT("jekyll-hyde") && !After.Name.IsEmpty() && !B->Name.IsEmpty() &&
+                 After.Name != B->Name) {
+        OfferVoLine(TEXT("ABILITY"), AudioKeyOf(After.Id));
       }
     }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
@@ -856,7 +883,15 @@ void AS08FlowGameMode::AudioOnTurn(bool bOwnTurn) {
   if (!bOwnTurn) return;
   AudioLastInputMs = NowMs();
   bIdleOffered = false;
-  if (AudioOwnTurns++ > 0) OfferTeamVoLine(TEXT("TURN-START"), AudioOwnHeroKey, ViewerIdNow());
+  const FString TurnKey = HeroKeyOfOwner(ViewerIdNow());
+  const FString ActiveKey = TurnKey.IsEmpty() ? AudioOwnHeroKey : TurnKey;
+  if (AudioOwnTurns++ > 0) {
+    if (ActiveKey == TEXT("BLOODYMARY") && Hud.ActionsRemaining >= 3) {
+      OfferTeamVoLine(TEXT("ABILITY"), ActiveKey, ViewerIdNow());
+    } else {
+      OfferTeamVoLine(TEXT("TURN-START"), ActiveKey, ViewerIdNow());
+    }
+  }
 }
 
 FString AS08FlowGameMode::AudioOnResult() {
@@ -871,8 +906,9 @@ FString AS08FlowGameMode::AudioOnResult() {
   }
   Ambience.Stop();
   if (Outcome != ES08MatchOutcome::Aborted) {
-    DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"), AudioOwnHeroKey, 3900,
-                 false, ViewerIdNow());
+    const FString ActiveKey = HeroKeyOfOwner(ViewerIdNow());
+    DelaySoundVo(Outcome == ES08MatchOutcome::Win ? TEXT("VICTORY") : TEXT("DEFEAT"),
+                 ActiveKey.IsEmpty() ? AudioOwnHeroKey : ActiveKey, 3900, false, ViewerIdNow());
   }
   if (bAudioRecording) AudioRecordStopMs = NowMs() + 8000;  // the sting, the theme and the last line are in
   return Sting;
@@ -985,6 +1021,7 @@ void AS08FlowGameMode::AudioOnPendingAnswered(const FString& HeadId, const FStri
   // a card made this player discard (DISCARD_CARDS): the cards leave the hand with the forced-discard sweep
   if (bUsed && Type == TEXT("DISCARD_CARDS")) PlayBankSfx(TEXT("CRD-FORCED-DISCARD"), TEXT("SFX"), TEXT("discard"));
   if (bUsed && HeadId.StartsWith(TEXT("genie-wish:"))) OfferVoLine(TEXT("ABILITY"), TEXT("THEGENIE"));
+  if (bUsed && HeadId.StartsWith(TEXT("yennenga-damage:"))) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
   bAudioGazeRequestDue = false;
   AudioGazeHeadId.Reset();
@@ -1109,6 +1146,7 @@ void AS08FlowGameMode::AudioOnRevive(const FString& FighterId) {
   const FString Key = AudioKeyOf(FighterId);
   if (Key == TEXT("HARPY")) PlayBankSfx(TEXT("FX-HARPY-RETURN"), TEXT("SFX"), TEXT("revive"));
   else if (Key == TEXT("SUNWUKONGCLONE")) OfferVoLine(TEXT("ABILITY"), TEXT("SUNWUKONG"));
+  else if (Key == TEXT("YENNENGA_ARCHER")) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
 }
 
 void AS08FlowGameMode::AudioOnSkippedEffect() {

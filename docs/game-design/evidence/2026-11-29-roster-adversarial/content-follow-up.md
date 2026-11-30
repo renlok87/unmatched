@@ -26,9 +26,9 @@
 | Beowulf | Низкий голос воина. Сдержанный вход и расход ярости в бою. |
 | Little Red | Молодой сосредоточенный голос. Корзина, тропа и смена символа верхней карты сброса. |
 | Robin Hood | Быстрая речь лесного разбойника. Выстрел и отход, обращение к отряду. |
-| Bloody Mary | Тихий призрачный голос. Зеркало и третье действие. |
-| Jekyll & Hyde | Различимые манера врача и голос Хайда. Реплики формы после подтверждённой смены. |
-| Yennenga | Решительный голос командира. Стрельба, прикрытие, возвращение лучника. |
+| Bloody Mary | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки третьего действия, карт зеркала и `HeroSelectVoiceDelayMs` (`150 мс` без стинга). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |
+| Jekyll & Hyde | Готово: 42 SoundWave (ElevenLabs `eleven_v4`, раздельные голоса `DRJEKYLL` 23 + `MRHYDE` 19), привязки смены формы, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |
+| Yennenga | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки возврата лучника, `yennenga-damage:`, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |
 | Sun Wukong | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки призыва клона, `Any`-карт с `SUNWUKONGCLONE` и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |
 | Harry Houdini | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки побега по усилению, карт Бесс и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |
 | The Genie | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки сделки `genie-wish:`, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |

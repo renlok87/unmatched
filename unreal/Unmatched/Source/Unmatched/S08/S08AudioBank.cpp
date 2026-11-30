@@ -9,20 +9,33 @@ struct FBankRow {
   const TCHAR* Paths;
 };
 
-const TArray<FBankRow>& Rows() {
 #define S08_AUDIO_BANK(Id, Paths) {Id, Paths},
-  static const TArray<FBankRow> Table = {
+const FBankRow GBankRows[] = {
 #include "S08AudioBankData.inl"
 #include "S08StageMagicAudioBankData.inl"
-  };
+};
 #undef S08_AUDIO_BANK
-  return Table;
-}
+
+struct FVoLineRow {
+  const TCHAR* Id;
+  const TCHAR* Fighter;
+  const TCHAR* Event;
+  const TCHAR* En;
+  const TCHAR* Ru;
+  const TCHAR* Path;
+};
+
+#define S08_VO_LINE(Id, Fighter, Event, En, Ru, Path) {Id, Fighter, Event, En, Ru, Path},
+const FVoLineRow GVoLineRows[] = {
+#include "S08VoLinesData.inl"
+};
+#undef S08_VO_LINE
 
 const TMap<FString, TArray<FString>>& Bank() {
   static const TMap<FString, TArray<FString>> Map = [] {
     TMap<FString, TArray<FString>> Out;
-    for (const FBankRow& Row : Rows()) {
+    Out.Reserve(UE_ARRAY_COUNT(GBankRows));
+    for (const FBankRow& Row : GBankRows) {
       TArray<FString> Paths;
       FString(Row.Paths).ParseIntoArray(Paths, TEXT("|"));
       Out.Add(Row.Id, MoveTemp(Paths));
@@ -38,11 +51,14 @@ const TArray<FString>* S08AudioBank::Find(const FString& Id) { return Bank().Fin
 int32 S08AudioBank::Num() { return Bank().Num(); }
 
 const TArray<FS08VoLine>& S08AudioBank::VoLines() {
-#define S08_VO_LINE(Id, Fighter, Event, En, Ru, Path) {Id, Fighter, Event, En, Ru, Path},
-  static const TArray<FS08VoLine> Lines = {
-#include "S08VoLinesData.inl"
-  };
-#undef S08_VO_LINE
+  static const TArray<FS08VoLine> Lines = [] {
+    TArray<FS08VoLine> Out;
+    Out.Reserve(UE_ARRAY_COUNT(GVoLineRows));
+    for (const FVoLineRow& Row : GVoLineRows) {
+      Out.Add({Row.Id, Row.Fighter, Row.Event, Row.En, Row.Ru, Row.Path});
+    }
+    return Out;
+  }();
   return Lines;
 }
 
