@@ -46,7 +46,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("773 registered VO lines", VoiceLines.Num(), 773);
+  TestEqual("899 registered VO lines", VoiceLines.Num(), 899);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -61,6 +61,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("ANNIECHRISTMAS"), 42, 4}, {TEXT("DRJILLTRENT"), 42, 4},
       {TEXT("BLACKBEARD"), 42, 4}, {TEXT("PANDORA"), 42, 4},
       {TEXT("NIKOLATESLA"), 42, 4}, {TEXT("GOLDENBAT"), 42, 4},
+      {TEXT("HARRYHOUDINI"), 42, 4}, {TEXT("THEGENIE"), 42, 4}, {TEXT("SUNWUKONG"), 42, 4},
   };
   for (const FVoiceCounts& Expected : Counts) {
     const TCHAR* Fighter = Expected.Key;
@@ -425,7 +426,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   TestEqual("no trail, no push", S08AudioCues::PushedFighters(Trail, OwnerOf).Num(), 0);
 
   for (const TCHAR* Name : {TEXT("Dracula"), TEXT("Invisible Man"), TEXT("Shakespeare"),
-                           TEXT("The Wayward Sisters")}) {
+                           TEXT("The Wayward Sisters"), TEXT("Harry Houdini"), TEXT("The Genie"),
+                           TEXT("Sun Wukong")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
@@ -481,7 +483,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   TestTrue("voiced harpy bank reports available asset", S08AudioCues::HasVoBankAsset(TEXT("HARPY"), TEXT("DEATH"), 3));
   TestFalse("unregistered hero bank reports no asset", S08AudioCues::HasVoBankAsset(TEXT("UNREGISTERED"), TEXT("ATTACK")));
   TestFalse("empty event reports no asset", S08AudioCues::HasVoBankAsset(TEXT("ARTHUR"), FString()));
-  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT")}) {
+  for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT"),
+                            TEXT("HARRYHOUDINI"), TEXT("THEGENIE"), TEXT("SUNWUKONG")}) {
     TestTrue(FString(Hero) + TEXT(" HasVoBankAsset reports available asset"),
              S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")));
   }

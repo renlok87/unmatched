@@ -29,9 +29,9 @@
 | Bloody Mary | Тихий призрачный голос. Зеркало и третье действие. |
 | Jekyll & Hyde | Различимые манера врача и голос Хайда. Реплики формы после подтверждённой смены. |
 | Yennenga | Решительный голос командира. Стрельба, прикрытие, возвращение лучника. |
-| Sun Wukong | Подвижная интонация и короткие насмешки. Призыв клона после завершения выбора. |
-| Harry Houdini | Речь сценического исполнителя. Побег после усиления и сигнал Бесс. |
-| The Genie | Звучный и неторопливый голос. Условие сделки, расход карты и дополнительное действие. |
+| Sun Wukong | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки призыва клона, `Any`-карт с `SUNWUKONGCLONE` и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |
+| Harry Houdini | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки побега по усилению, карт Бесс и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |
+| The Genie | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки сделки `genie-wish:`, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [houdini-genie-wukong-production.json](../2026-11-30-elevenlabs-vo/houdini-genie-wukong-production.json) |
 | Blackbeard | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки расходов дублонов и выкупа, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
 | Pandora | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки открытия без раскрытия закрытого предпросмотра, `HeroSelectVoiceDelayMs` (`2260 мс`). [voice-production.json](../2026-11-29-blackbeard-pandora/voice-production.json) |
 | Nikola Tesla | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки катушек и карт, `HeroSelectVoiceDelayMs` (`2260 мс`). [tesla-goldenbat-production.json](../2026-11-30-elevenlabs-vo/tesla-goldenbat-production.json) |

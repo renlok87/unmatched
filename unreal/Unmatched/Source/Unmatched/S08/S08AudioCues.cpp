@@ -12,16 +12,20 @@ bool S08AudioCues::IsMedusaGazeHead(const FString& HeadId) {
 }
 
 int32 S08AudioCues::HeroSelectVoiceDelayMs(const FString& Key) {
+  if (Key.IsEmpty() || !S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT"))) return INDEX_NONE;
   const bool bLongSelectionSting = Key == TEXT("LOKI") || Key == TEXT("CHUPACABRA") ||
                                    Key == TEXT("ANNIECHRISTMAS") || Key == TEXT("DRJILLTRENT") ||
                                    Key == TEXT("BLACKBEARD") || Key == TEXT("PANDORA") ||
                                    Key == TEXT("NIKOLATESLA") || Key == TEXT("GOLDENBAT");
-  if (!bLongSelectionSting && Key != TEXT("DRACULA") && Key != TEXT("INVISIBLEMAN") && Key != TEXT("WILLIAMSHAKESPEARE") &&
-      Key != TEXT("WAYWARDSISTER")) {
-    return INDEX_NONE;
-  }
-  if (!S08AudioBank::Find(TEXT("VO-") + Key + TEXT("-SELECT"))) return INDEX_NONE;
-  return bLongSelectionSting ? 2260 : 2000;  // These selection stings run for 2160 ms.
+  if (bLongSelectionSting) return 2260;  // These selection stings run for 2160 ms.
+  const bool bStandardSelectionSting = Key == TEXT("DRACULA") || Key == TEXT("INVISIBLEMAN") ||
+                                       Key == TEXT("WILLIAMSHAKESPEARE") || Key == TEXT("WAYWARDSISTER") ||
+                                       Key == TEXT("HARRYHOUDINI") || Key == TEXT("THEGENIE") ||
+                                       Key == TEXT("SUNWUKONG") || Key == TEXT("DRJEKYLL") ||
+                                       Key == TEXT("YENNENGA");
+  if (bStandardSelectionSting) return 2000;  // These selection stings run for 1900 ms.
+  if (!S08AudioBank::Find(TEXT("STG-SELECT-") + Key)) return 150;  // Voiced hero without personal sting yet.
+  return INDEX_NONE;
 }
 
 bool S08AudioCues::UseMatchupIntro(const FString& GameId) {

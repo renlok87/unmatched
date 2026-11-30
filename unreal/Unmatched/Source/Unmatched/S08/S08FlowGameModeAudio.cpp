@@ -63,6 +63,9 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("PANDORA")) return bRu ? TEXT("Пандора") : TEXT("Pandora");
   if (Key == TEXT("NIKOLATESLA")) return bRu ? TEXT("Никола Тесла") : TEXT("Nikola Tesla");
   if (Key == TEXT("GOLDENBAT")) return bRu ? TEXT("Золотая Летучая Мышь") : TEXT("Golden Bat");
+  if (Key == TEXT("HARRYHOUDINI")) return bRu ? TEXT("Гарри Гудини") : TEXT("Harry Houdini");
+  if (Key == TEXT("THEGENIE")) return bRu ? TEXT("Джинн") : TEXT("The Genie");
+  if (Key == TEXT("SUNWUKONG")) return bRu ? TEXT("Сунь Укун") : TEXT("Sun Wukong");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -143,6 +146,19 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("He Laughs at Your Feebleness"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
       {TEXT("Arrive Just in Time"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
       {TEXT("Alpine Fortress"), TEXT("GOLDENBAT"), TEXT("CARD-FORTITUDE"), TEXT(""), true},
+      {TEXT("The Big Reveal"), TEXT("HARRYHOUDINI"), TEXT("CARD-REVEAL"), TEXT(""), true},
+      {TEXT("A Magician Never Reveals His Secrets"), TEXT("HARRYHOUDINI"), TEXT("CARD-REVEAL"), TEXT(""), true},
+      {TEXT("Grand Escape"), TEXT("HARRYHOUDINI"), TEXT("CARD-ESCAPE"), TEXT(""), true},
+      {TEXT("All Part of the Show"), TEXT("HARRYHOUDINI"), TEXT("CARD-ESCAPE"), TEXT(""), true, TEXT("BESSHOUDINI")},
+      {TEXT("And the Beautiful Bess!"), TEXT("HARRYHOUDINI"), TEXT("CARD-ESCAPE"), TEXT(""), true, TEXT("BESSHOUDINI")},
+      {TEXT("Three Wishes"), TEXT("THEGENIE"), TEXT("CARD-WISHES"), TEXT(""), true},
+      {TEXT("Wishing For More Wishes"), TEXT("THEGENIE"), TEXT("CARD-WISHES"), TEXT(""), true},
+      {TEXT("I Am Freed"), TEXT("THEGENIE"), TEXT("CARD-FREED"), TEXT(""), true},
+      {TEXT("Careful What You Wish For"), TEXT("THEGENIE"), TEXT("CARD-FREED"), TEXT(""), true},
+      {TEXT("Ruyi Jingo Bang"), TEXT("SUNWUKONG"), TEXT("CARD-STAFF"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
+      {TEXT("Ox Form"), TEXT("SUNWUKONG"), TEXT("CARD-STAFF"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
+      {TEXT("72 Transformations"), TEXT("SUNWUKONG"), TEXT("CARD-TRICKS"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
+      {TEXT("Taunting Laughter"), TEXT("SUNWUKONG"), TEXT("CARD-TRICKS"), TEXT(""), true, TEXT("SUNWUKONGCLONE")},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
@@ -816,6 +832,7 @@ void AS08FlowGameMode::AudioOnCardSlot(const FS09SlotCard& Card) {
   }
   if (Card.Ribbon == ES09SlotRibbon::Boosted) {
     PlayBankSfx(TEXT("CRD-BOOST-REVEAL"), TEXT("SFX"), TEXT("boost"));
+    if (HeroKeyOfOwner(Card.OwnerId) == TEXT("HARRYHOUDINI")) OfferVoLine(TEXT("ABILITY"), TEXT("HARRYHOUDINI"));
     return;
   }
   // a scheme (CUE-006): the seal and page for everyone; the signature effect and line (Prophecy: the owner only)
@@ -967,6 +984,7 @@ void AS08FlowGameMode::AudioOnPendingAnswered(const FString& HeadId, const FStri
                                               const FString& Type) {
   // a card made this player discard (DISCARD_CARDS): the cards leave the hand with the forced-discard sweep
   if (bUsed && Type == TEXT("DISCARD_CARDS")) PlayBankSfx(TEXT("CRD-FORCED-DISCARD"), TEXT("SFX"), TEXT("discard"));
+  if (bUsed && HeadId.StartsWith(TEXT("genie-wish:"))) OfferVoLine(TEXT("ABILITY"), TEXT("THEGENIE"));
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
   bAudioGazeRequestDue = false;
   AudioGazeHeadId.Reset();
@@ -1088,7 +1106,9 @@ void AS08FlowGameMode::AudioOnRoom(const FS08RoomState& Room) {
 }
 
 void AS08FlowGameMode::AudioOnRevive(const FString& FighterId) {
-  if (AudioKeyOf(FighterId) == TEXT("HARPY")) PlayBankSfx(TEXT("FX-HARPY-RETURN"), TEXT("SFX"), TEXT("revive"));
+  const FString Key = AudioKeyOf(FighterId);
+  if (Key == TEXT("HARPY")) PlayBankSfx(TEXT("FX-HARPY-RETURN"), TEXT("SFX"), TEXT("revive"));
+  else if (Key == TEXT("SUNWUKONGCLONE")) OfferVoLine(TEXT("ABILITY"), TEXT("SUNWUKONG"));
 }
 
 void AS08FlowGameMode::AudioOnSkippedEffect() {
