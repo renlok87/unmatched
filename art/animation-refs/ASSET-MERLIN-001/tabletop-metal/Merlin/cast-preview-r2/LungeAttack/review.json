@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-CastR2-LungeAttack",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "32900e581ccaf392fa8b4228ea1267b27de67df752a1938aa47cd6f0a0b1d39f",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake because both variants violate the hard silent-audio gate (X max_volume=-24.1 dBFS; Y max_volume=-33.6 dBFS; limit <= -60.0 dBFS). X additionally fails pedestal lock (maxPedestalVsStart=4.26 > 2.5), breaks Start hold (startHoldF0_16_maxUpS=10.24, onset by f12, peak f26/1.083s, return f32/1.333s), and shows near-top-edge staff cropping plus lower-shaft length distortion when lifting the planted staff. Y is the clear preferredConcept: grounded pedestal/feet/staff (maxPedestalVsStart=2.12), clean anatomy/robes, clean hold through f16 (2.28), exact return by f40 (1.667s), and clean tail hold (tailF72_end_maxUpE=2.94). Y's clean closed-loop accent sub-window (f16-f40 / 0.667s-1.667s, peak f27/1.125s) qualifies as timing_cue_only (retime ~+0.33s later to hit ~1.10s hold / ~1.45s peak and ensure silent audio <= -60 dBFS)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Hard-rubric retake required for both X and Y. Both fail silent audio <= -60.0 dBFS (X mean -53.4 / max -24.1 dBFS; Y max -33.6 dBFS), both suffer heavy lower-body/foot/staff instability during the accent (X maxLowerVsStart 8.07, maxPedestalVsStart 4.26, staff lifted off pedestal and clipped at top frame edge, early start-hold break 10.24; Y maxLowerVsStart 8.25, maxPedestalVsStart 2.12, visible staff-tip and right-boot slide plus lower robe drop across f20-f36), and both show tail color/luma drift in f60-f93 (tailF72_end_maxUpE 3.02 in X, 2.94 in Y). Y is preferredConcept solely because its timing envelope (clean f0-f16 hold, compact f17-f40 accent, clean f40 return) and in-frame forward left-arm lunge-cast with upright staff are clearly superior to X's early-breaking top-clipped vertical staff hoist; transferStatus is none because no active sub-window in Y (or X) stays planted without foot/staff/pedestal drift."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Hard-fails silent audio (max_volume -24.1 dBFS, mean -53.4 dBFS vs <= -60.0 dBFS limit), hard-fails pedestal lock (maxPedestalVsStart 4.26 > 2.5, peaking at f20 with f16=3.28 and f24=3.36), and severely breaks the Start hold (motion starts by f12 at 0.50s, startHoldF0_16_maxUpS=10.24, peaking early at f26/1.083s with mad=12.29 and already returning by f32/1.333s before the target ~1.45s/f35 accent). Visually, Merlin lifts the upright staff straight off the pedestal with his right hand while torso/left arm stay static; lifting the staff breaks pedestal contact, sends the crystal finial right up against/nearly clipping the top frame edge at peak (X-frames panel 2, X-dense panel 4), and noticeably shortens/bends the lower staff shaft below the grip. Tail hold after return is motionless (tailF72_end_maxUpE=3.02 <= 3.2) with minor late global tone drift (bg_S rising 1.23->2.25 from f52 to f92). | Adversarial: Fails hard audio silence (mean -53.4 dBFS, max -24.1 dBFS, both > -60.0 dBFS). Severe early start-hold break (startHoldF0_16_maxUpS 10.24; departs by f12 with up_S 3.63, lo_S 3.19, ped_S 2.10, and fully raised at f16 up_S 10.24). Major pedestal drift (maxPedestalVsStart 4.26 at f20; pedestal rim shifts left and upward in X-frames t1 and X-dense t2-t3). Staff lifts completely off the pedestal (breaking planted staff tip), rises straight up until the finial clips the top frame border (y=0 in X-frames t1), and floats/tilts with a visually shortened lower shaft in X-dense t3. Lower body and boots shift left (maxLowerVsStart 8.07). Action reads as a vertical staff hoist rather than a LungeAttack. Returns by f32-f36 with no pose rebound, but tail f60-f93 exhibits steady color/luma drift (bg_S 1.23->2.25, ped_S 1.37->2.10, lo_S 1.66->2.24, up_E 2.15->3.02).",
+    "Y": "Primary: Hard-fails silent audio (max_volume -33.6 dBFS, mean -62.1 dBFS vs <= -60.0 dBFS limit), forcing a retake despite strong visual execution. Passes pedestal lock (maxPedestalVsStart 2.12 <= 2.5), keeps both boots and the upright staff tip firmly planted throughout, preserves silver miniature surface, hood, beard, robes, and draped left sleeve cleanly with no frame clipping or anatomical warping. Executes a legible, compact open-palm left-arm spell-casting thrust outward to viewer's right with subtle head/torso follow-through (Y-frames panels 2-3, Y-dense panels 4-5; lower-body MAD 8.25 reflects sleeve lift away from hip and subtle robe fold shift rather than foot slip). Holds Start cleanly through f16 (startHoldF0_16_maxUpS=2.28), returns cleanly to exact Start by f40 (1.667s, up_S=2.19 <= 1.90s target), and holds motionless through f93 (tailF72_end_maxUpE=2.94 <= 3.2, tailF85_end_maxPedS=2.02, minor late global tone drift bg_S 1.45->2.14). Timing fires ~8 frames (~0.33s) early relative to the target ~1.10s (f26) hold and ~1.45s (f35) accent (onset between f16-f20, peak f27/1.125s mad=12.49 with plateau f24-f32/1.00-1.33s). | Adversarial: Fails hard audio silence on peak volume (max -33.6 dBFS > -60.0 dBFS, despite mean -62.1 dBFS). Start hold is clean through f16 (startHoldF0_16_maxUpS 2.28), and the single compact accent (f17-f40, peak f27 mad 12.49) keeps the staff upright inside frame bounds with a readable forward left-arm open-hand cast/lunge silhouette and clean return by f40 (up_S 2.19). However, the entire active window (f20-f36) suffers severe lower-body, boot, and staff-tip slide across the pedestal (maxLowerVsStart 8.25; lo_S 4.73 at f20, 7.78-8.20 across f24-f32, 5.80 at f36): in Y-frames t2 and Y-dense t3-t4 the upright staff tip and right boot both slide ~1.5-2 px screen-left (at 426w) across the pedestal surface while the lower robe hem drops over the shadow gap and inner left boot. Also shows minor pedestal drift (maxPedestalVsStart 2.12 at f32, 2.09 at f28), a slight post-return baseline offset at f40-f56 (lo_S 1.89-1.91 vs 1.67-1.68 pre-action; ped_S 1.56-1.58 vs 1.35-1.36), and gradual tail color/luma drift across f60-f93 (bg_S 1.29->2.14, ped_S 1.35->2.02, lo_S 1.68->2.20, up_E 2.16->2.94)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=Y/transfer=timing_cue_only; Adversarial proposed preferred=Y/transfer=none. Unblinded aliases={'X': 'B', 'Y': 'A'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/A/ref.mp4",
+      "sha256": "5c19328df6f5211decae447968e3d52c8fa05baeb60ffb581b55471d47573f14"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/LungeAttack/B/ref.mp4",
+      "sha256": "df9b92fd0a6373755e89b7cdd916c4d3348543eaeb3acd63af74577820829865"
+    }
+  ],
+  "packet": {
+    "packetId": "32900e581ccaf392fa8b4228ea1267b27de67df752a1938aa47cd6f0a0b1d39f"
+  }
+}

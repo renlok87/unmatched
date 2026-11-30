@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-CastR2-DeathSettle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "dcdc6e9530853b7d8e9c998448aca43a337be417e093d54e14d4f57678ceb2a8",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake: both X (-45.4 dBFS) and Y (-48.0 dBFS) breach the <= -60.0 dBFS silent audio gate, both lack a f0-f16 start hold (up_S 8.86 and 9.05 by f16), both fail pedestal lock (maxPedestalVsStart 5.06 and 6.49 vs <= 2.5) due to continuous f0-f93 camera/turntable orbit and downward framing drift, and neither settles to tail stillness (f64-f93 step_up stays 1.09-1.38 in X and 0.98-1.29 in Y with ped_S and lo_S peaking at f93). preferredConcept is X because X executes a readable, prop-safe downward crouch/slump bracing on the upright staff without rebound, whereas Y stays upright throughout. transferStatus is none (candidateCues empty) because no sub-window has a locked camera/pedestal: X's late f48-f64 slump occurs over already-drifted and actively orbiting framing (ped_S 2.96 to 3.89 during f48-f64, up_S already 11.64 at f48) with no clean pre-hold or post-hold."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Retake required: both X and Y violate hard audio silence (-45.4 / -48.0 dBFS vs <= -60.0 dBFS), break start hold immediately (startHoldF0_16_maxUpS 8.86 / 9.05), suffer nonstop camera zoom-in plus counter-clockwise turntable orbit across f0-f93 (monotonic ped_S 1.62->5.06 in X and 1.73->6.49 in Y), exhibit heavy staff-tip and lower-body slide (maxLowerVsStart 13.33 / 13.63 peaking at f93), corrupt staff and robe-emblem geometry (plus hood-tail morph in Y), and fail tail stillness completely (f72-f93 step_up 1.09->1.38 in X and 0.98->1.29 in Y with visible continuous left rotation through f93). preferredConcept is set to X solely because X actually executes a low crouched defeat-settle slump braced on the upright staff (f52-f60) whereas Y remains standing at full height throughout. transferStatus is none (candidateCues=[]) because neither clip contains any clean, camera-locked, foot/staff-planted sub-window (even during X's f48-f64 crouch, ped_S jumps 2.96->3.89 and lo_S is already 12.09-12.58)."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -45.4 dBFS vs <= -60.0 dBFS). Fails start hold (up_S ramps 2.56 at f0 to 8.86 at f16, lo_S 2.01 to 8.47) and locked pedestal (maxPedestalVsStart 5.06 vs <= 2.5, climbing monotonically 1.62 at f0 to 5.06 at f93) due to continuous camera orbit/turntable rotation (rotating Merlin from slightly viewer-right-facing to 3/4 viewer-left-facing) plus downward framing drift of the pedestal. Visually, Merlin stays upright while rotating through ~f48 (2.0s), then performs a genuine, anatomically clean downward DeathSettle slump around f48-f64 (step_up spikes to 3.30 at f52, 2.27 at f56, 1.83 at f60, arriving ~2.50-2.67s, later than the ~2.20s/f53 target): hood bows well below the staff crystal finial, shoulders hunch, knees flex under compressed robes, right hand stays braced on the upright planted staff, left arm folds inward, and boots/staff tip stay planted with preserved silver miniature geometry and no rebound or fall-off. However, the turntable/camera orbit never stops in the tail (f64-f93 step_up remains 1.09-1.38; ped_S rises 3.89 to 5.06; lo_S rises 12.56 to 13.33). | Adversarial: Fails multiple hard rubrics. (1) Non-silent audio: max_volume -45.4 dBFS (mean -67.2 dBFS), exceeding -60.0 dBFS by 14.6 dB. (2) Early start-hold break: startHoldF0_16_maxUpS=8.86 (up_S jumps 2.56->5.43 by f4 and 8.86 by f16; lo_S 2.01->8.47) with immediate camera push-in/orbit from panel 1->2 of X-dense.jpg. (3) Severe continuous pedestal/camera drift: ped_S rises monotonically from 1.62 (f0) to 2.96 (f48), 4.03 (f72), and 5.06 (f93; tailF85_end_maxPedS=5.06); pedestal enlarges and drops lower in frame while camera orbits counter-clockwise ~35-45 deg. (4) Lower-body/foot/staff slide: maxLowerVsStart=13.33 (peaking at f93); staff tip slides far left across the pedestal away from the right boot, flared lower robe narrows, and both boots shift/rotate on the pedestal. (5) Silhouette/prop corruption: staff shaft thins/straightens and crystal finial narrows into a smaller spearhead; sculpted 4-pointed star emblems on the front stole panels and belt buckle melt into plain folds. Does not topple off pedestal. (6) Late settling: remains upright through ~f48 (2.00s) before suddenly crouching across f52-f60 (2.17-2.50s; step_up 3.30 at f52, 2.27 at f56, 1.83 at f60; maxUpperVsStart 12.88 at f60/2.50s, past the 2.20s target). (7) Tail drift: never stabilizes in f64-f93; step_up stays >=1.09 and re-accelerates to 1.33 (f88) and 1.38 (f92-f93) while up_S drifts back to 12.25, ped_S climbs 3.89->5.06, lo_S climbs 12.56->13.33, and Merlin visibly rotates further left with his left arm swinging across his front through f93. Only redeeming trait vs Y is that X actually depicts a recognizable low braced-on-staff crouched slump.",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -48.0 dBFS vs <= -60.0 dBFS). Fails start hold (startHoldF0_16_maxUpS 9.05; lo_S 2.09 to 8.73) and locked pedestal even more severely (maxPedestalVsStart 6.49 vs <= 2.5, ramping linearly 1.73 at f0 to 6.49 at f93; tailF85_end_maxLoS 13.63) from continuous camera orbit/turntable rotation and downward pedestal framing drift across all 94 frames. Completely misses the DeathSettle action: across all frames in Y-frames.jpg and Y-dense.jpg, Merlin remains standing fully upright (hood peak stays near staff finial height, knees unbent, back straight), with only a slight left-hand gesture across his waist late in the clip and no settle impulse in step_up (flat 0.98-1.62 throughout f4-f93). Anatomy, robes, staff, and boot/staff contact remain intact but no defeat pose is achieved. | Adversarial: Fails all hard rubrics and completely fails the DeathSettle action. (1) Non-silent audio: max_volume -48.0 dBFS (mean -68.3 dBFS), exceeding -60.0 dBFS by 12.0 dB. (2) Early start-hold break: startHoldF0_16_maxUpS=9.05 (up_S 2.64->5.43 at f4 -> 9.05 at f16; lo_S 2.09->8.73; ped_S already rises 1.73->2.45 by f16). (3) Severe continuous pedestal/camera drift (worse than X): ped_S increases monotonically on every sampled frame from 1.73 (f0) to 4.25 (f48), 5.56 (f72), and 6.49 (f93; tailF85_end_maxPedS=6.49); camera steadily zooms in and orbits ~45 deg left. (4) Lower-body/foot/staff slide: maxLowerVsStart=13.63 (monotonically rising every sample from 2.09 to 13.63 at f93); staff tip slides far outward to viewer-left away from the right boot while robe and boots continuously rotate across the pedestal. (5) Silhouette/prop corruption: staff thins/straightens with narrower finial, front stole star emblems and belt buckle blur away, hood grows an inaccurate pointed back tail in final frames contradicting profile.png's compact rounded hood, and a bright rim speck appears on the right pedestal edge in Y-frames.jpg panel 6. Does not topple off pedestal. (6) Frozen/absent defeat settle: Merlin never crouches, slumps, or drops in height at any frame (f0-f93); no action peak exists (step_up stays flat at 0.98-1.62; maxUpperVsStart 12.59 at f84/3.50s is purely cumulative turntable orbit), ending standing upright facing left with an active left-hand forward gesture. (7) Continuous tail drift: step_up climbs back from 0.98 (f76) to 1.29 (f92) and 1.26 (f93) while ped_S rises 5.56->6.49 and lo_S rises 12.78->13.63 through f93."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=X/transfer=none; Adversarial proposed preferred=X/transfer=none. Unblinded aliases={'X': 'A', 'Y': 'B'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/A/ref.mp4",
+      "sha256": "bf9167dbfda782be7ef1a1ccf8678dd83ac2065dc80b02eeebb72f034f319f50"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/DeathSettle/B/ref.mp4",
+      "sha256": "5e0e25f7799c023c4a1d21182a8c54bd95d75a0b4baf992bd0d5c8640f92bf1b"
+    }
+  ],
+  "packet": {
+    "packetId": "dcdc6e9530853b7d8e9c998448aca43a337be417e093d54e14d4f57678ceb2a8"
+  }
+}

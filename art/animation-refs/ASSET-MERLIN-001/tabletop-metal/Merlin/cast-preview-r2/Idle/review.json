@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-CastR2-Idle",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "B",
+    "Y": "A"
+  },
+  "packetId": "21aff8f12de0810a1cb776d30562b029f688554932b0d687051ec9b4916b0044",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Both X and Y fail mandatory silent audio (X max_volume -49.4 dBFS; Y -50.8 dBFS; limit <= -60.0 dBFS), start hold (X startHoldF0_16_maxUpS 7.48; Y 7.60), timing/tail hold (X tailF72_end_maxUpE 11.12; Y 8.57; limit <= 3.2; both peak at f48, cross Start at f88, and overshoot past Start at f93), and planted feet/staff base (X maxLowerVsStart 12.51 vs maxUpperVsStart 12.23; Y 11.40 vs 9.55; Y also fails maxPedestalVsStart 2.92 > 2.5). Visual inspection of X-frames.jpg, X-dense.jpg, Y-frames.jpg, and Y-dense.jpg against figure.png and profile.png confirms both variants are mirror-direction rigid turntable/camera-orbit sweeps of an unarticulated statue with zero idle character accent, so preferredConcept is none and no clean sub-window qualifies for transferStatus (none)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Hard retake on both X and Y. Every hard rubric check fails in both variants: (1) non-silent audio (X max -49.4 dBFS, Y max -50.8 dBFS vs <= -60.0 dBFS limit); (2) neither variant produces a planted upper-body idle—both execute opposite-direction rigid turntable/camera yaw sweeps around a frozen miniature (X CCW to dead-front, Y CW toward profile) causing massive foot, robe, and staff-tip sliding (X maxLowerVsStart 12.51 > maxUpperVsStart 12.23; Y maxLowerVsStart 11.40 > maxUpperVsStart 9.55); (3) pedestal and background drift throughout and spike at the tail (X maxPed 2.47, maxBg 2.30; Y maxPed 2.92, maxBg 2.21); (4) silhouette/prop corruption mid-sweep (X right-side hood spike and muted left hand; Y staff crystal finial melting into hood/face); (5) early start-hold break (X by f12, startHoldF0_16_maxUpS 7.48; Y immediately by f4, startHoldF0_16_maxUpS 7.60); (6) late return (f72 up_E 11.12 in X, 8.57 in Y) followed by brief f88 crossing and severe opposite-direction overshoot rebound through f93 (X up_E 7.28/lo_S 6.73; Y up_E 6.59/lo_S 5.70). Because neither clip contains valid planted idle choreography or any drift-free active sub-window, preferredConcept is none and transferStatus is none."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -49.4 dBFS vs <= -60.0 dBFS). Produces no articulated idle character animation; instead the frozen rigid miniature rotates counter-clockwise on the pedestal (or camera orbits horizontally) toward a dead-frontal view and back, sliding both boots and the staff tip across the pedestal (maxLowerVsStart 12.51 exceeds maxUpperVsStart 12.23). Start hold breaks early between f8 (up_S 2.33) and f12 (up_S 5.52), reaching 7.48 by f16. Peak yaw occurs late at f48 (t=2.0s, step_up reversal to 0.4) with no return by f54 (f56 up_S 12.18). Tail hold fails severely (tailF72_end_maxUpE 11.12 vs <= 3.2): the figure only passes near Start at f88 (up_S 3.25, lo_S 2.56) and then overshoots clockwise past Start through f92-f93 (up_S 7.28, lo_S 6.73). Sculpt, robes, and staff geometry remain rigid/intact only because there is no character articulation; maxPedestalVsStart is 2.47 (borderline against 2.5). | Adversarial: Fails hard audio gate (max_volume -49.4 dBFS > -60.0 dBFS; mean -62.1 dBFS). Performs a rigid-body counter-clockwise turntable/camera yaw from the 3/4 anchor to a dead-frontal view peaking at f48 rather than a planted character idle: both boots, the lower robe hem, and the upright staff tip slide/rotate across the pedestal together (maxLowerVsStart 12.51 exceeds maxUpperVsStart 12.23 at f48; lo_S 12.50 vs up_S 12.23). Start hold breaks early by f12 (up_S jumps from 2.33 at f8 to 5.52 at f12 and 7.48 at f16; lo_S jumps from 1.84 to 4.86 and 7.21). Pedestal and background drift steadily (ped_S 1.57->2.34 by f48, jumping to 2.47 at f93; bg_S 1.47->2.30 at f92-f93 with tail vertical/luminance shift). Mid-yaw silhouette corruption at f32-f64 grows a pointy protruding hood tail on screen-right while compressing/merging the free left hand into the robe. Return is severely late (f72 up_S 11.12, lo_S 10.25; f84 up_S 6.95), briefly crosses near Start only at f88 (up_S 3.25, lo_S 2.56, ped_S 2.25), then suffers a massive clockwise tail rebound/overshoot past Start through f93 (up_S 7.28, lo_S 6.73, ped_S 2.47, bg_S 2.30), ending visibly turned further right than figure.png with zero tail hold.",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -50.8 dBFS vs <= -60.0 dBFS) and locked pedestal gate (maxPedestalVsStart 2.92 at f48 vs <= 2.5). Produces no articulated idle character animation; instead the frozen rigid miniature rotates clockwise on the pedestal (or camera orbits) toward a right-side 3/4 profile approaching profile.png and back, sliding both boots and the staff tip across the base (maxLowerVsStart 11.40 exceeds maxUpperVsStart 9.55). Zero start hold: motion begins immediately by f4 (up_S 5.03, lo_S 4.31) and reaches 7.60 by f16. Peak yaw occurs late at f48 (t=2.0s, step_up reversal to 0.36) with no return by f54 (f56 up_S 9.29, lo_S 11.06). Tail hold fails severely (tailF72_end_maxUpE 8.57 vs <= 3.2): the sweep passes near Start at f88 (up_S 3.19, lo_S 2.50) and overshoots counter-clockwise past Start through f92-f93 (up_S 6.59, lo_S 5.70). Sculpt, robes, and staff stay rigid/intact without morphing, but there is no upper-body idle performance. | Adversarial: Fails hard audio gate (max_volume -50.8 dBFS > -60.0 dBFS; mean -67.9 dBFS). Performs the mirror-opposite rigid-body clockwise turntable/camera yaw from the 3/4 anchor toward right-profile peaking at f48 instead of a planted idle: lower-body displacement severely exceeds upper-body displacement throughout f16-f72 (maxLowerVsStart 11.40 vs maxUpperVsStart 9.55 at f48; lo_S 11.38 vs up_S 9.55) as both boots, robe hem, and staff tip sweep clockwise across the pedestal until the staff stands centered in front of the torso. Zero start hold: motion breaks immediately by f4 (up_S jumps from 2.51 at f0 to 5.03 at f4, 6.39 at f8, 7.60 at f16; lo_S jumps from 1.94 to 4.31, 5.96, 7.83). Severe pedestal and background drift (maxPedestalVsStart 2.92 at f48; maxBgVsStart 2.21 at f88; tailF85_end_maxPedS 2.38). Severe prop/silhouette corruption at f32-f64: the carved crystal staff finial collapses/melts into Merlin's hood and face silhouette while an awkward lobe protrudes at top-left of the hood. Return is severely late (f72 up_S 8.57, lo_S 8.61; f84 up_S 6.00), only grazes near Start at f88 (up_S 3.19, lo_S 2.50, ped_S 2.28), then rebounds counter-clockwise past Start through f93 (up_S 6.59, lo_S 5.70, ped_S 2.38, bg_S 2.20) with no tail hold."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=none/transfer=none; Adversarial proposed preferred=none/transfer=none. Unblinded aliases={'X': 'B', 'Y': 'A'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "none",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/A/ref.mp4",
+      "sha256": "048c8202f86ef8136b46bdb7c607d28479b9b50d3ffadc56b82676b1268f9932"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/Idle/B/ref.mp4",
+      "sha256": "b8af91148efc8ff11054a40b1e4b505454b1fe0f02606a1624298f2aa4833d0b"
+    }
+  ],
+  "packet": {
+    "packetId": "21aff8f12de0810a1cb776d30562b029f688554932b0d687051ec9b4916b0044"
+  }
+}

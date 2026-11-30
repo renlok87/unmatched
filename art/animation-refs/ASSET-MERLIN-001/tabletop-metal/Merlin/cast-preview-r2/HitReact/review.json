@@ -1,0 +1,54 @@
+{
+  "schema": "unmatched.flow-adversarial-review/1",
+  "pairId": "Merlin-CastR2-HitReact",
+  "reviewProtocol": "Two independent blind X/Y full-clip reviews (visual + quantitative pixel/audio metrics) delivered before unblinding.",
+  "framesPerSecond": 24,
+  "aliases": {
+    "X": "A",
+    "Y": "B"
+  },
+  "packetId": "73710df5f6b2fb6242357ba3ca00fc2c9817ab3168bf1d293571243042c8f125",
+  "reviewers": [
+    {
+      "role": "blind motion reviewer",
+      "profile": "Antigravity Independent Blind Reviewer",
+      "decision": "retake",
+      "evidence": "Mandatory retake because both variants fail the -60.0 dBFS silent audio hard gate (X -31.9 dBFS, Y -36.7 dBFS) and both break Start hold ~0.5-0.7s early (X f16 up_S 8.67, Y f12 up_S 5.87 / f16 10.62) rather than holding through ~1.10s (f26) for a ~1.35s (f32) flinch. X is clearly preferredConcept and qualifies for timing_cue_only transfer (f12-f40) because it passes pedestal lock (2.28 vs Y 4.93), avoids Y's f32 arm smearing and f40-f56 stalled return, preserves crisp satin-silver miniature geometry/staff/planted feet, and achieves exact neutral return by f40 with a clean f72-f93 tail hold (2.96)."
+    },
+    {
+      "role": "independent adversarial reviewer",
+      "profile": "Antigravity Independent Adversarial Reviewer",
+      "decision": "retake",
+      "evidence": "Both X and Y hard-fail silent audio (-31.9 / -36.7 dBFS > -60.0 dBFS), early start-hold (f16 up_S 8.67 in X; f12 up_S 5.87 / f16 up_S 10.62 in Y), planted-base stability (X: whole-body vertical crouch/boot collapse with maxLowerVsStart 10.61 matching maxUpperVsStart 10.62 and vertical pedestal rim dip maxPedestalVsStart 2.28 across f16-f36; Y: horizontal pedestal slide maxPedestalVsStart 4.93, foot/staff slide maxLowerVsStart 11.46, sleeve ghosting smear, and stuck offset plateau f40-f56 with late return f56-f64), plus late-tail color/luma drift (f60-f93 bg_S to 2.17/2.23, tailF72_end_maxUpE 2.96/3.05). Decision is retake. X is preferredConcept strictly for its cleaner single-impulse timing arc (settle by f40) and readable open silhouette vs Y's cross-body smear, pedestal slide, and stalled recovery, but transferStatus is none because no active sub-window in X is free of lower-body/boot displacement and pedestal rim dip."
+    }
+  ],
+  "sharedObservation": {
+    "X": "Primary: Fails silent audio hard gate (max_volume -31.9 dBFS > -60.0 dBFS) and breaks Start hold far too early between f12 and f16 (startHoldF0_16_maxUpS 8.67 vs target hold through ~1.10s/f26), peaking early across an ~8-frame plateau at f20-f28 (0.83s-1.17s, maxUpperVsStart 10.62 at f28, step_up 0.27 at f24) instead of a crisp short flinch at ~1.35s/f32. Visually clean miniature execution: pedestal stays locked (maxPedestalVsStart 2.28 <= 2.5), boots and staff tip remain planted despite moderate lower-robe sway (maxLowerVsStart 10.61), hood ducks cleanly below the staff finial while the free left arm flings outward into clear negative space with zero smearing or prop/anatomy distortion, returns to exact Start by f40 (1.67s, ahead of f44), and holds motionless through f93 (tailF72_end_maxUpE 2.96 <= 3.2). | Adversarial: Hard-fails audio (max_volume -31.9 dBFS vs <= -60.0 dBFS rubric; mean -64.8 dBFS). Breaks start-hold early by f16 (startHoldF0_16_maxUpS 8.67, lo_S 7.59, step_up 4.71 after holding through f12). During the active hit-react window (f16-f36, peak f24-f28 with maxUpperVsStart 10.62), the entire miniature crouches/sinks vertically rather than keeping a planted lower body: head drops visibly, the lower robe hem collapses down over the boot gap and shifts/compresses both boots (maxLowerVsStart 10.61, exceeding up_S at f20 10.56 and f24 10.61), and the pedestal front/bottom rim subtly dips vertically on impact and rebounds slightly on recovery (maxPedestalVsStart 2.28 at f24, 2.26 at f20). Motion/timing structure is otherwise cleaner than Y: readable open silhouette with left arm flung outward to viewer's right, horizontally stable pedestal/staff base, and a single-stage return to start/end pose by f40 (up_S 2.10, lo_S 1.70) without stalled plateau or tail rebound. Tail f56-f93 exhibits progressive darkening/green-cast luminance drift across background and pedestal (bg_S 1.25->2.17, ped_S 1.44->2.06, lo_S 1.70->2.17, tailF72_end_maxUpE 2.96, tailF85_end_maxPedS 2.06, tailF85_end_maxLoS 2.18).",
+    "Y": "Primary: Fails silent audio hard gate (max_volume -36.7 dBFS > -60.0 dBFS), fails pedestal lock severely (maxPedestalVsStart 4.93 > 2.5; 4.49-4.93 across f20-f28 as lower stance/left boot and base shadows shift), breaks Start hold even earlier by f12 (up_S 5.87; startHoldF0_16_maxUpS 10.62), and peaks early at f24 (1.00s, maxUpperVsStart 13.94). Raised defensive left arm crowds the staff/hood at apex, suffers heavy forearm/sleeve motion-blur smearing on recovery around f32 (step_up 5.93), and misses the f44 return-to-Start gate by stalling in a visibly displaced pose from f40-f56 (up_S 5.29-6.05, lo_S 4.71-4.84) before a late secondary morph at f60 (step_up 1.30) finally settles by f64-f68 (tailF72_end_maxUpE 3.05 <= 3.2). | Adversarial: Hard-fails audio (max_volume -36.7 dBFS vs <= -60.0 dBFS; mean -63.0 dBFS). Breaks start-hold even earlier at f12 (up_S 5.87, step_up 2.46) and reaches up_S 10.62 at f16 (startHoldF0_16_maxUpS 10.62). Suffers severe pedestal horizontal slide/jolt left on impact (maxPedestalVsStart 4.93 at f20, 4.85 at f24, 4.49 at f28; left/right pedestal edges visibly shift left by ~2-3 px in 426p contact tiles). Severe lower-body, boot, and staff detachment/slide (maxLowerVsStart 11.46 at f24; staff swings/tilts strongly left and its base shifts off-anchor; boots slide across the pedestal). Silhouette/prop corruption during peak and recovery: left arm whips across chest/beard into the hood/staff area at peak (~f24) and smears into a heavy blurry/ghosted sleeve artifact on recovery (~f32). Severe late two-stage return / frozen offset plateau: stalls visibly displaced (staff, right arm, and right boot off-pose) across f40-f56 (up_S 5.29-5.61, lo_S 4.71-4.84, step_up 0.14-0.31) before snapping/morphing back at f56-f64 (f60 step_up 1.30, up_S dropping 5.61->3.03). Same late-tail luminance/color drift through f93 (bg_S 2.23, tailF72_end_maxUpE 3.05, tailF85_end_maxPedS 2.10, tailF85_end_maxLoS 2.30)."
+  },
+  "transfer": {
+    "status": "none",
+    "fullReferenceEligible": false,
+    "retimeAloneSufficient": false,
+    "candidateCues": [],
+    "rigNotes": "Primary proposed preferred=X/transfer=timing_cue_only; Adversarial proposed preferred=X/transfer=none. Unblinded aliases={'X': 'A', 'Y': 'B'}."
+  },
+  "decision": "retake",
+  "winner": "none",
+  "preferredConcept": "A",
+  "source": [
+    {
+      "variant": "A",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/A/ref.mp4",
+      "sha256": "c5e7a5c1275e16a10f99b7a1903dac58bd08b7a32cdbbdce0e863f6f9516378a"
+    },
+    {
+      "variant": "B",
+      "path": "art/animation-refs/ASSET-MERLIN-001/tabletop-metal/Merlin/cast-preview-r2/HitReact/B/ref.mp4",
+      "sha256": "a0e3805f595765644e45c4f991c59f6ce8cedf406354388cc980cddc03fc190f"
+    }
+  ],
+  "packet": {
+    "packetId": "73710df5f6b2fb6242357ba3ca00fc2c9817ab3168bf1d293571243042c8f125"
+  }
+}
