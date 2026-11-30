@@ -2,21 +2,83 @@
   "id": "MuhammadAli-Idle-B",
   "clip": "MuhammadAli-Idle",
   "variant": "B",
-  "status": "prepared",
-  "provider": "Google Gemini",
-  "browser": null,
-  "client": "Gemini desktop app",
+  "status": "blocked",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "client": "Google Flow in Chrome",
   "preparedAt": "2026-11-28T19:44:57+05:00",
   "input": {
     "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.png",
     "sha256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4",
-    "profileCheck": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/side.png"
+    "endPath": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.png",
+    "endSHA256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/side.png",
+    "profileCheckSHA256": "3242c396d40f2a6ce091f8357965858396da9722c8f3fbfb39cac955c6be0898",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.json",
+      "sha256": "4ef21cbe1c25128b8011d7be3b8c6514a9e9b72c79eca7bfdaf752afdf78cc74"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
   },
   "settings": {
-    "modeLabel": "Neon",
-    "durationSeconds": 10,
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
     "aspectRatio": "16:9",
-    "format": "Video"
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
   },
-  "prompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Боксёрские перчатки в исходной защитной стойке, обе стопы на диске. Use only the same two boxing gloves. Keep the guard recognizable and keep foot travel on the pedestal. Use no opponent or impact effects. Коротко переносит вес вперёд и возвращается в защитную стойку. Return to the exact starting pose, then hold that pose through the last frame."
+  "prompt": "Four seconds of the exact silver heavyweight boxer tabletop miniature in the identical supplied Start and End images. Keep his short cropped hair, sculpted face, closed mouth, bare athletic torso, pair of padded boxing gloves raised in compact guard stance, satin boxing trunks, high-top laced boxing boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+  "chromeProfile": "Natalya (Работа)",
+  "projectUrl": "https://flow.google.com/project/f4c933a2-c0d7-400d-a12f-e1d472fe2656",
+  "runtimeBaseline": {
+    "fighterKey": "MuhammadAli",
+    "assetId": "ASSET-MUHAMMAD-ALI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle.AM_MuhammadAli_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle.uasset",
+      "sha256": "291ffea4a8f906da1631c1f2ff003efdc14574c85b812b390752d05e969e6c30"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261129-combat-motion-source/AM_MuhammadAli_Idle.fbx",
+      "sha256": "6f6ee55b834f6e56dff197c99eb3d3268fe91646942294b7882c2b936d5ba18f"
+    }
+  },
+  "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+  "resultReceipt": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json",
+  "export": {
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/ref.mp4"
+  },
+  "previousPreparedReceipt": {
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json",
+    "sha256": "fd4cb485e6f4d788f926a137389e104ca1d5ce31552917f1a086c637edb8491c"
+  },
+  "inputVerified": true,
+  "mediaUrl": null,
+  "blocker": "This generation might violate our policies. Please try a different prompt or send feedback.",
+  "providerObservation": {
+    "state": "failed",
+    "reasonCode": "policy_violation",
+    "observedAt": "2026-11-30T04:05:34+00:00"
+  },
+  "previousPreparedPrompt": "Create a 10-second silent image-to-video animation reference. Use the uploaded image as the exact first frame. Keep the same satin silver tabletop sculpture, anatomy, equipment, proportions, and round pedestal. One continuous locked landscape 16:9 shot, full figure and pedestal visible, flat grey studio background and identical lighting. The pedestal stays still. No camera motion, cuts, music, speech, sound effects, particles, or added objects. Show one continuous action by this single tabletop miniature. Do not mirror it. Keep the original grip and attachments, the support on the pedestal, and the exact number of limbs and props. Боксёрские перчатки в исходной защитной стойке, обе стопы на диске. Use only the same two boxing gloves. Keep the guard recognizable and keep foot travel on the pedestal. Use no opponent or impact effects. Коротко переносит вес вперёд и возвращается в защитную стойку. Return to the exact starting pose, then hold that pose through the last frame.",
+  "conversationUrl": "https://flow.google.com/project/f4c933a2-c0d7-400d-a12f-e1d472fe2656"
 }

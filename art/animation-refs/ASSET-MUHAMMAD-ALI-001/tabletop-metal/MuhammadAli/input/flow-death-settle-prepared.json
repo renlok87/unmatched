@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "MuhammadAli-DeathSettle",
+  "projectTitle": "Unmatched — MuhammadAli DeathSettle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.png",
+    "sha256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4",
+    "endPath": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/muhammad-ali-death-f21.png",
+    "endSHA256": "09d8112c8f032efbdbb39549b43c81395981a9d6cf33ad1d8aa013998b0793c0",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "muhammad-ali-death-f21.png",
+    "profileCheck": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/side.png",
+    "profileCheckSHA256": "3242c396d40f2a6ce091f8357965858396da9722c8f3fbfb39cac955c6be0898",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.json",
+      "sha256": "4ef21cbe1c25128b8011d7be3b8c6514a9e9b72c79eca7bfdaf752afdf78cc74"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "MuhammadAli",
+    "assetId": "ASSET-MUHAMMAD-ALI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_DeathSettle.AM_MuhammadAli_DeathSettle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 21,
+    "runtimeKeys": 22,
+    "runtimeLoop": false,
+    "durationSeconds": 0.875,
+    "nativeBoardFrame": 18,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_DeathSettle.uasset",
+      "sha256": "325e6abbe19d0972a197d1c648658813be9ba45871ce109dcae7732218fd63b3"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261129-combat-motion-source/AM_MuhammadAli_DeathSettle.fbx",
+      "sha256": "026762922d10222a136fb3a3625ff20a2cf80cc5fb1d767a0df6d976445d1151"
+    },
+    "terminalFrame": 21
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "exactEndFrom": 2.2,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/review.json",
+  "variants": [
+    {
+      "id": "MuhammadAli-DeathSettle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Плавный наклон головы и груди вниз в точную финальную позу с удержанием.",
+      "prompt": "Four seconds of the exact silver heavyweight boxer tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his short cropped hair, sculpted face, closed mouth, bare athletic torso, pair of padded boxing gloves raised in compact guard stance, satin boxing trunks, high-top laced boxing boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Bow the head first a small amount, then let the chest and shoulders settle smoothly into the exact supplied End pose and stay completely motionless.",
+      "resultReceipt": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/A/run.json",
+        "sha256": "9f9def3fda72677b9b2c520f937171fcf452df309c7584f9f202e876b304ed7f"
+      }
+    },
+    {
+      "id": "MuhammadAli-DeathSettle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Мягкое оседание плеч и корпуса в точную финальную позу без смещения ног.",
+      "prompt": "Four seconds of the exact silver heavyweight boxer tabletop miniature, beginning in the supplied Start and finishing in the exact supplied End. Keep his short cropped hair, sculpted face, closed mouth, bare athletic torso, pair of padded boxing gloves raised in compact guard stance, satin boxing trunks, high-top laced boxing boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold untouched Start through 0.70 s. Arrive at exactly the supplied lower End by 2.20 s and hold that exact pose motionless through 4.00 s. Silent locked studio shot. Begin a small smooth drop of both shoulders followed by the upper torso and head, settling directly into the exact supplied End pose and holding completely still.",
+      "resultReceipt": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/DeathSettle/B/run.json",
+        "sha256": "2e26b64c3a6a7d025a0e9feaca4ca0aeb9b5cbad920d2666fca859f7a525f682"
+      }
+    }
+  ],
+  "terminalControl": {
+    "status": "control_prepared",
+    "frame": 21,
+    "fps": 24,
+    "timeSeconds": 0.875,
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/muhammad-ali-death-f21.png",
+    "sha256": "09d8112c8f032efbdbb39549b43c81395981a9d6cf33ad1d8aa013998b0793c0",
+    "proof": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/flow-native-death-settle.json",
+    "proofSHA256": "b6c0ebc3f67cc256f30a2d90c7fcd25b0ec84ae748fb86da89d0623a4f3ff53c",
+    "use": "Upload this exact rendering for Flow End. Original stock is Start."
+  }
+}

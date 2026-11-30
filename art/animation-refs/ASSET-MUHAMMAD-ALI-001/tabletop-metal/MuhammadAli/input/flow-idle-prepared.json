@@ -1,0 +1,112 @@
+{
+  "schema": "unmatched.tabletop.flow-pair/1",
+  "provider": "Google Flow",
+  "browser": "Google Chrome",
+  "chromeProfile": "Natalya (Работа)",
+  "settings": {
+    "mode": "Video",
+    "type": "Frames",
+    "model": "Veo 3.1 - Lite",
+    "durationSeconds": 4,
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "outputCount": 1,
+    "quotedCreditsPerGeneration": 5
+  },
+  "clip": "MuhammadAli-Idle",
+  "projectTitle": "Unmatched — MuhammadAli Idle A-B",
+  "projectUrl": null,
+  "status": "prepared",
+  "input": {
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.png",
+    "sha256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4",
+    "endPath": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.png",
+    "endSHA256": "b1cd470fc2318cdb7e815d8c748f88143e231297cb6d92ea060b646024a148a4",
+    "flowAssetName": "gemini-landscape.png",
+    "flowEndAssetName": "gemini-landscape.png",
+    "profileCheck": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/side.png",
+    "profileCheckSHA256": "3242c396d40f2a6ce091f8357965858396da9722c8f3fbfb39cac955c6be0898",
+    "studioReceipt": {
+      "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/gemini-landscape.json",
+      "sha256": "4ef21cbe1c25128b8011d7be3b8c6514a9e9b72c79eca7bfdaf752afdf78cc74"
+    },
+    "studioRecipe": {
+      "path": "tools/art/render_tabletop_gemini_input.py",
+      "sha256": "cd61a97d2c7737b0071400f39c00423cecf203519ffc1c438981eee9fe18dac2"
+    },
+    "resolution": [
+      1536,
+      864
+    ]
+  },
+  "runtimeBaseline": {
+    "fighterKey": "MuhammadAli",
+    "assetId": "ASSET-MUHAMMAD-ALI-001",
+    "sourceGate": "source_identified",
+    "runtimeAsset": "/Game/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle.AM_MuhammadAli_Idle",
+    "runtimeFPS": 24,
+    "runtimeIntervals": 56,
+    "runtimeKeys": 57,
+    "runtimeLoop": true,
+    "durationSeconds": 2.3333333333333335,
+    "nativeBoardFrame": 15,
+    "installedAnimation": {
+      "path": "unreal/Unmatched/Content/PipelineCandidates/MuhammadAli/H2Anim/AM_MuhammadAli_Idle.uasset",
+      "sha256": "291ffea4a8f906da1631c1f2ff003efdc14574c85b812b390752d05e969e6c30"
+    },
+    "animationFBX": {
+      "path": "art/pipeline-candidates/ASSET-MUHAMMAD-ALI-001/20261129-combat-motion-source/AM_MuhammadAli_Idle.fbx",
+      "sha256": "6f6ee55b834f6e56dff197c99eb3d3268fe91646942294b7882c2b936d5ba18f"
+    }
+  },
+  "referenceTimingSeconds": {
+    "holdStartUntil": 0.7,
+    "oneAccentAround": 1.4,
+    "exactEndFrom": 2.25,
+    "holdEndUntil": 4
+  },
+  "reviewPath": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/review.json",
+  "variants": [
+    {
+      "id": "MuhammadAli-Idle-A",
+      "variant": "A",
+      "status": "prepared",
+      "boundedDirection": "Едва заметный поворот головы и спокойный возврат в исходную точку.",
+      "prompt": "Four seconds of the exact silver heavyweight boxer tabletop miniature in the identical supplied Start and End images. Keep his short cropped hair, sculpted face, closed mouth, bare athletic torso, pair of padded boxing gloves raised in compact guard stance, satin boxing trunks, high-top laced boxing boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one tiny calm head-scan accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Turn the head subtly to scan forward and return cleanly, keeping the weapon and torso steady.",
+      "resultReceipt": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/run.json",
+        "sha256": "d871eb89d4d5afdc2b1163b9cd72b1ab5f111ecc69d930663c2ac8c2ba561e7f"
+      }
+    },
+    {
+      "id": "MuhammadAli-Idle-B",
+      "variant": "B",
+      "status": "prepared",
+      "boundedDirection": "Лёгкий вдох грудью и плечами с плавным опусканием на место.",
+      "prompt": "Four seconds of the exact silver heavyweight boxer tabletop miniature in the identical supplied Start and End images. Keep his short cropped hair, sculpted face, closed mouth, bare athletic torso, pair of padded boxing gloves raised in compact guard stance, satin boxing trunks, high-top laced boxing boots planted on their marks, complete pedestal rim, camera and lights fixed. Hold exact Start through 0.70 s. Make one subtle breathing poise accent around 1.40 s, return to exact Start by 2.25 s and hold motionless through 4.00 s. Silent locked studio shot. Let the chest and shoulders rise almost imperceptibly and settle cleanly back to exact Start.",
+      "resultReceipt": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json",
+      "export": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/ref.mp4"
+      },
+      "previousPreparedReceipt": {
+        "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json",
+        "sha256": "fd4cb485e6f4d788f926a137389e104ca1d5ce31552917f1a086c637edb8491c"
+      }
+    }
+  ],
+  "peakControl": {
+    "status": "control_prepared",
+    "frame": 15,
+    "fps": 24,
+    "timeSeconds": 0.625,
+    "path": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/muhammad-ali-idle-f15.png",
+    "sha256": "6a9ea8f8350748fcc0a73ca8b80bb8eae691138bffbece57784c62134bdbea8b",
+    "proof": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/input/flow-native-idle.json",
+    "proofSHA256": "facd88c735cf4fe9cc59281e68a140a397d168983a76d47c8321c5aa221535a0",
+    "use": "Independent native amplitude reference only. Use identical original stock Start and End for Flow."
+  }
+}

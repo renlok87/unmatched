@@ -2,7 +2,7 @@
   "provider": "Google Gemini",
   "browser": null,
   "client": "Gemini desktop app",
-  "updatedAt": "2026-11-30T04:00:35+00:00",
+  "updatedAt": "2026-11-30T04:05:34+00:00",
   "pilotOrder": [
     "Medusa",
     "Merlin",
@@ -69,7 +69,7 @@
   "verifiedPairs": 192,
   "lastCompletePair": "Daisy-DeathSettle",
   "nextVariant": "TheGenie-LungeAttack-A",
-  "nextGenerationVariant": "MuhammadAli-Idle-A",
+  "nextGenerationVariant": "Loki-Idle-A",
   "awaitingDownload": [
     "TheGenie-LungeAttack-A",
     "TheGenie-LungeAttack-B"
@@ -86,6 +86,10 @@
     {
       "id": "RobinHood-LungeAttack-B",
       "message": "I can't generate the video you requested right now due to interests of third-party content providers. Please edit your prompt and try again."
+    },
+    {
+      "id": "MuhammadAli-Idle-B",
+      "message": "This generation might violate our policies. Please try a different prompt or send feedback."
     }
   ],
   "attempts": [
@@ -2861,15 +2865,21 @@
     },
     {
       "id": "MuhammadAli-Idle-A",
-      "status": "prepared",
+      "status": "file_verified",
       "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/run.json",
-      "client": "Gemini desktop app"
+      "client": "Google Flow in Chrome",
+      "video": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/A/ref.mp4"
     },
     {
       "id": "MuhammadAli-Idle-B",
-      "status": "prepared",
+      "status": "blocked",
       "meta": "art/animation-refs/ASSET-MUHAMMAD-ALI-001/tabletop-metal/MuhammadAli/Idle/B/run.json",
-      "client": "Gemini desktop app"
+      "client": "Google Flow in Chrome",
+      "providerObservation": {
+        "state": "failed",
+        "reasonCode": "policy_violation",
+        "observedAt": "2026-11-30T04:05:34+00:00"
+      }
     },
     {
       "id": "MuhammadAli-LungeAttack-A",
