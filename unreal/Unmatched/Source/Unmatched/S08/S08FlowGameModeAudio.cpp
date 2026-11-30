@@ -70,6 +70,10 @@ FString SpeakerName(const FString& Key, bool bRu) {
   if (Key == TEXT("MRHYDE")) return bRu ? TEXT("Мистер Хайд") : TEXT("Mr. Hyde");
   if (Key == TEXT("YENNENGA")) return bRu ? TEXT("Йенненга") : TEXT("Yennenga");
   if (Key == TEXT("BLOODYMARY")) return bRu ? TEXT("Кровавая Мэри") : TEXT("Bloody Mary");
+  if (Key == TEXT("ACHILLES")) return bRu ? TEXT("Ахиллес") : TEXT("Achilles");
+  if (Key == TEXT("BEOWULF")) return bRu ? TEXT("Беовульф") : TEXT("Beowulf");
+  if (Key == TEXT("LITTLERED")) return bRu ? TEXT("Красная Шапочка") : TEXT("Little Red");
+  if (Key == TEXT("ROBINHOOD")) return bRu ? TEXT("Робин Гуд") : TEXT("Robin Hood");
   if (Key == TEXT("WILLIAMSHAKESPEARE")) return bRu ? TEXT("Уильям Шекспир") : TEXT("William Shakespeare");
   if (S08AudioBank::IsWaywardSister(Key)) {
     const TCHAR Number = Key == TEXT("WAYWARDSISTER") ? TEXT('1') : Key[Key.Len() - 1];
@@ -86,6 +90,7 @@ struct FSignatureCard {
   const TCHAR* Fx;
   bool bRequireSpeaker = false;
   const TCHAR* AlternateFighter = nullptr;
+  bool bPrefixMatch = false;
 };
 const FSignatureCard* FindSignature(const FString& CardName, const FString& FighterKey) {
   static const FSignatureCard Cards[] = {
@@ -180,11 +185,33 @@ const FSignatureCard* FindSignature(const FString& CardName, const FString& Figh
       {TEXT("Mirror Image"), TEXT("BLOODYMARY"), TEXT("CARD-MIRROR"), TEXT(""), true},
       {TEXT("Speak Three Times"), TEXT("BLOODYMARY"), TEXT("CARD-THREE"), TEXT(""), true},
       {TEXT("Bloody Requiem"), TEXT("BLOODYMARY"), TEXT("CARD-THREE"), TEXT(""), true},
+      {TEXT("Achilles' Heel"), TEXT("ACHILLES"), TEXT("CARD-HEEL"), TEXT(""), true},
+      {TEXT("Under Achilles' Helm"), TEXT("ACHILLES"), TEXT("CARD-HEEL"), TEXT(""), true},
+      {TEXT("Spear Throw"), TEXT("ACHILLES"), TEXT("CARD-SPEAR"), TEXT(""), true},
+      {TEXT("Brothers In Arms"), TEXT("ACHILLES"), TEXT("CARD-SPEAR"), TEXT(""), true, TEXT("PATROCLUS")},
+      {TEXT("The Ancient Heirloom"), TEXT("BEOWULF"), TEXT("CARD-HEIRLOOM"), TEXT(""), true},
+      {TEXT("The War-King"), TEXT("BEOWULF"), TEXT("CARD-HEIRLOOM"), TEXT(""), true},
+      {TEXT("Epic Poem"), TEXT("BEOWULF"), TEXT("CARD-HEIRLOOM"), TEXT(""), true},
+      {TEXT("The Equal of Grendel"), TEXT("BEOWULF"), TEXT("CARD-GRENDEL"), TEXT(""), true},
+      {TEXT("Golden Drinking Horn"), TEXT("BEOWULF"), TEXT("CARD-GRENDEL"), TEXT(""), true},
+      {TEXT("What's That In My Basket?"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
+      {TEXT("Into the Woods"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
+      {TEXT("Never Leave the Path"), TEXT("LITTLERED"), TEXT("CARD-BASKET"), TEXT(""), true, nullptr, true},
+      {TEXT("What Big Eyes You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
+      {TEXT("What Big Ears You Have"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, nullptr, true},
+      {TEXT("The Wolf's Skin"), TEXT("LITTLERED"), TEXT("CARD-EYES"), TEXT(""), true, TEXT("HUNTSMAN"), true},
+      {TEXT("A Hunter's Eye"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
+      {TEXT("Piercing Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
+      {TEXT("Disarming Shot"), TEXT("ROBINHOOD"), TEXT("CARD-HUNTER"), TEXT(""), true},
+      {TEXT("Steal From the Rich"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true},
+      {TEXT("Defenders of Sherwood"), TEXT("ROBINHOOD"), TEXT("CARD-STEAL"), TEXT(""), true, TEXT("LITTLEJOHN")},
       {TEXT("Feint"), TEXT(""), TEXT(""), TEXT("CRD-CANCEL")},
       {TEXT("Clutching Claws"), TEXT(""), TEXT(""), TEXT("FX-CLAWS")},
   };
   for (const FSignatureCard& C : Cards) {
-    if (!CardName.Equals(C.Name, ESearchCase::IgnoreCase)) continue;
+    const bool bMatch = C.bPrefixMatch ? CardName.StartsWith(C.Name, ESearchCase::IgnoreCase)
+                                       : CardName.Equals(C.Name, ESearchCase::IgnoreCase);
+    if (!bMatch) continue;
     const bool bSisterSignature = FCString::Strcmp(C.Speaker, TEXT("WAYWARDSISTER")) == 0 &&
                                   S08AudioBank::IsWaywardSister(FighterKey);
     if (C.bRequireSpeaker && FighterKey != C.Speaker && !bSisterSignature &&
@@ -605,6 +632,16 @@ void AS08FlowGameMode::AudioOnApplied(const FS08Snapshot& Snapshot, const TArray
       } else if (After.HeroSlug == TEXT("jekyll-hyde") && !After.Name.IsEmpty() && !B->Name.IsEmpty() &&
                  After.Name != B->Name) {
         OfferVoLine(TEXT("ABILITY"), AudioKeyOf(After.Id));
+      } else if (After.HeroSlug == TEXT("beowulf") &&
+                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
+                   return Effect.StartsWith(TEXT("RAGE ")) && !B->Effects.Contains(Effect);
+                 })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("BEOWULF"));
+      } else if (After.HeroSlug == TEXT("little-red") &&
+                 After.Effects.ContainsByPredicate([B](const FString& Effect) {
+                   return Effect.StartsWith(TEXT("BASKET ")) && !B->Effects.Contains(Effect);
+                 })) {
+        OfferVoLine(TEXT("ABILITY"), TEXT("LITTLERED"));
       }
     }
     if (B && After.Health > B->Health && !After.bDefeated && !B->bDefeated && B->Health > 0) {  // a revive is no heal
@@ -1022,6 +1059,7 @@ void AS08FlowGameMode::AudioOnPendingAnswered(const FString& HeadId, const FStri
   if (bUsed && Type == TEXT("DISCARD_CARDS")) PlayBankSfx(TEXT("CRD-FORCED-DISCARD"), TEXT("SFX"), TEXT("discard"));
   if (bUsed && HeadId.StartsWith(TEXT("genie-wish:"))) OfferVoLine(TEXT("ABILITY"), TEXT("THEGENIE"));
   if (bUsed && HeadId.StartsWith(TEXT("yennenga-damage:"))) OfferVoLine(TEXT("ABILITY"), TEXT("YENNENGA"));
+  if (bUsed && HeadId.StartsWith(TEXT("ability-robin-hood-move-"))) OfferVoLine(TEXT("ABILITY"), TEXT("ROBINHOOD"));
   if (!S08AudioCues::IsMedusaGazeHead(HeadId)) return;
   bAudioGazeRequestDue = false;
   AudioGazeHeadId.Reset();

@@ -22,10 +22,10 @@
 | Sherlock Holmes | Собранная речь сыщика. Улики, выводы и сигналы Ватсону. |
 | Sinbad | Уверенный путешественник. Ветер, путь и накопленные путешествия. |
 | Muhammad Ali | Оригинальный энергичный голос боксёра. Темп и контратака. |
-| Achilles | Строгий ахейский воин. До и после гибели Патрокла. |
-| Beowulf | Низкий голос воина. Сдержанный вход и расход ярости в бою. |
-| Little Red | Молодой сосредоточенный голос. Корзина, тропа и смена символа верхней карты сброса. |
-| Robin Hood | Быстрая речь лесного разбойника. Выстрел и отход, обращение к отряду. |
+| Achilles | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки ауры ярости после Патрокла, карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
+| Beowulf | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки счётчика `RAGE`, карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
+| Little Red | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки смены `BASKET`, prefix-карт и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
+| Robin Hood | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки `ability-robin-hood-move-`, карт отряда и `HeroSelectVoiceDelayMs` (`150 мс`). [achilles-beowulf-red-robin-production.json](../2026-11-30-elevenlabs-vo/achilles-beowulf-red-robin-production.json) |
 | Bloody Mary | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки третьего действия, карт зеркала и `HeroSelectVoiceDelayMs` (`150 мс` без стинга). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |
 | Jekyll & Hyde | Готово: 42 SoundWave (ElevenLabs `eleven_v4`, раздельные голоса `DRJEKYLL` 23 + `MRHYDE` 19), привязки смены формы, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |
 | Yennenga | Готово: 42 SoundWave (ElevenLabs `eleven_v4`), привязки возврата лучника, `yennenga-damage:`, карт и `HeroSelectVoiceDelayMs` (`2000 мс`). [jekyll-yennenga-mary-production.json](../2026-11-30-elevenlabs-vo/jekyll-yennenga-mary-production.json) |

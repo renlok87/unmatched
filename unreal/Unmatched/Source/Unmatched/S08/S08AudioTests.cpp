@@ -46,7 +46,7 @@ bool FS08AudioBankTest::RunTest(const FString&) {
   TestEqual("five step variants", S08AudioBank::Find(TEXT("BRD-STEP")) ? S08AudioBank::Find(TEXT("BRD-STEP"))->Num() : 0,
             5);
   const TArray<FS08VoLine>& VoiceLines = S08AudioBank::VoLines();
-  TestEqual("1025 registered VO lines", VoiceLines.Num(), 1025);
+  TestEqual("1193 registered VO lines", VoiceLines.Num(), 1193);
   struct FVoiceCounts {
     const TCHAR* Key;
     int32 Lines;
@@ -64,6 +64,8 @@ bool FS08AudioBankTest::RunTest(const FString&) {
       {TEXT("HARRYHOUDINI"), 42, 4}, {TEXT("THEGENIE"), 42, 4}, {TEXT("SUNWUKONG"), 42, 4},
       {TEXT("DRJEKYLL"), 23, 2}, {TEXT("MRHYDE"), 19, 2},
       {TEXT("YENNENGA"), 42, 4}, {TEXT("BLOODYMARY"), 42, 4},
+      {TEXT("ACHILLES"), 42, 4}, {TEXT("BEOWULF"), 42, 4},
+      {TEXT("LITTLERED"), 42, 4}, {TEXT("ROBINHOOD"), 42, 4},
   };
   for (const FVoiceCounts& Expected : Counts) {
     const TCHAR* Fighter = Expected.Key;
@@ -434,8 +436,10 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
     TestEqual(FString(Name) + TEXT(" selection voice follows the sting"),
               S08AudioCues::HeroSelectVoiceDelayMs(Key), 2000);
   }
-  TestEqual("Bloody Mary selection voice plays without personal sting",
-            S08AudioCues::HeroSelectVoiceDelayMs(TEXT("BLOODYMARY")), 150);
+  for (const TCHAR* Key : {TEXT("BLOODYMARY"), TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD")}) {
+    TestEqual(FString(Key) + TEXT(" selection voice plays without personal sting"),
+              S08AudioCues::HeroSelectVoiceDelayMs(Key), 150);
+  }
   for (const TCHAR* Name : {TEXT("Loki"), TEXT("Chupacabra"), TEXT("Annie Christmas"), TEXT("Dr. Jill Trent"),
                             TEXT("Blackbeard"), TEXT("Pandora"), TEXT("Nikola Tesla"), TEXT("Golden Bat")}) {
     const FString Key = S08AudioBank::CharacterKey(Name);
@@ -489,7 +493,8 @@ bool FS08AudioCuesTest::RunTest(const FString& Parameters) {
   TestFalse("empty event reports no asset", S08AudioCues::HasVoBankAsset(TEXT("ARTHUR"), FString()));
   for (const TCHAR* Hero : {TEXT("BLACKBEARD"), TEXT("PANDORA"), TEXT("NIKOLATESLA"), TEXT("GOLDENBAT"),
                             TEXT("HARRYHOUDINI"), TEXT("THEGENIE"), TEXT("SUNWUKONG"),
-                            TEXT("DRJEKYLL"), TEXT("MRHYDE"), TEXT("YENNENGA"), TEXT("BLOODYMARY")}) {
+                            TEXT("DRJEKYLL"), TEXT("MRHYDE"), TEXT("YENNENGA"), TEXT("BLOODYMARY"),
+                            TEXT("ACHILLES"), TEXT("BEOWULF"), TEXT("LITTLERED"), TEXT("ROBINHOOD")}) {
     TestTrue(FString(Hero) + TEXT(" HasVoBankAsset reports available asset"),
              S08AudioCues::HasVoBankAsset(Hero, TEXT("ATTACK")));
   }
