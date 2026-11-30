@@ -1,0 +1,173 @@
+INITIAL [('f-0-hero', 'Pandora', 14), ('f-0-sk0', 'Kakodaemon', 0), ('f-0-sk1', 'Kakodaemon', 0)]
+FIGURES 1 [('f-0-hero', 'Pandora', 14, 2, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+PANDORA 1 OPEN Откройте ящик Пандоры One
+ADVERSARIAL pandora-open-wrong-player 1 1
+ADVERSARIAL pandora-open-repeat-confirmation 1 2
+ZP93CH seq=1 turn=1 seat=0 CHOOSE_ONE
+PANDORA 2 REVEAL_OR_STOP Открыто: Надежда. Перья: 0. Карты: 1 Two
+ADVERSARIAL pandora-reveal-or-stop-reconnect-pending 2 2
+ADVERSARIAL pandora-reveal-or-stop-unknown-option 2 2
+ADVERSARIAL pandora-reveal-or-stop-wrong-player 2 2
+ADVERSARIAL pandora-reveal-or-stop-repeat-confirmation 2 3
+ZP93CH seq=2 turn=1 seat=0 CHOOSE_ONE
+CHOICE 3 seat=0 kind=MOVE id=pandora:confusion:3-p0 optional=True options=[]
+ZP93CH seq=3 turn=1 seat=0 MOVE
+FIGURES 4 [('f-0-hero', 'Pandora', 14, 2, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+PANDORA 4 REVEAL_OR_STOP Открыто: Смятение. Перья: 0. Карты: 2 Two
+ZP93CH seq=4 turn=1 seat=0 CHOOSE_ONE
+PANDORA 5 REVEAL_OR_STOP Открыто: Несчастье. Перья: 2. Карты: 3 One
+ZP93CH seq=5 turn=1 seat=0 CHOOSE_ONE
+ZP93CH seq=6 turn=1 seat=0 Pandora: scheme ZEUS'S MISCHIEF
+CHOICE 7 seat=0 kind=MOVE id=cmq7d7b6x00vswi74ga15fnt6:ON_PLAY:1-p0 optional=True options=[]
+ZP93CH seq=7 turn=1 seat=0 MOVE
+ZP93CH seq=8 turn=1 seat=0 Pandora: scheme FORGED BY HEPHAESTUS
+CHOICE 9 seat=0 kind=PLACE id=cmq7d7b6q00vgwi74tcale3y5-fullText-0-p0 optional=False options=[]
+ZP93CH seq=9 turn=1 seat=0 PLACE
+FIGURES 10 [('f-0-hero', 'Pandora', 14, 0, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ZP93CH seq=10 turn=1 seat=0 Pandora: scheme FORGED BY HEPHAESTUS
+ZP93CH seq=11 turn=1 seat=0 PLACE
+FIGURES 12 [('f-0-hero', 'Pandora', 14, 1, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ZP93CH seq=12 turn=1 seat=0 begin maneuver
+ZP93CH seq=13 turn=1 seat=0 Pandora moves to S11
+FIGURES 14 [('f-0-hero', 'Pandora', 14, 3, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ZP93CH seq=14 turn=1 seat=0 begin maneuver
+ZP93CH seq=15 turn=1 seat=0 Pandora moves to S31
+FIGURES 16 [('f-0-hero', 'Pandora', 14, 3, 4), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+ADVERSARIAL blackbeard-action-reconnect-pending 16 16
+ADVERSARIAL blackbeard-action-unknown-option 16 16
+ADVERSARIAL blackbeard-action-wrong-player 16 16
+ADVERSARIAL blackbeard-action-repeat-confirmation 16 17
+ZP93CH seq=16 turn=2 seat=1 CHOOSE_ONE
+ZP93CH seq=17 turn=2 seat=1 Blackbeard: Avast Ye! vs Pandora
+ADVERSARIAL wrong-attack-card 17 17
+ZP93CH seq=18 turn=2 seat=0 Pandora defends with DIVINE INTERVENTION
+CHOICE 20 seat=0 kind=CHOOSE_ONE id=cmq7d7anw006twi740yplz2co:ON_REVEAL:0:ransom:19 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+ADVERSARIAL blackbeard-ransom-reconnect-pending 20 20
+ADVERSARIAL blackbeard-ransom-repeat-confirmation 20 21
+ZP93CH seq=20 turn=2 seat=0 CHOOSE_ONE
+FIGURES 21 [('f-0-hero', 'Pandora', 12, 3, 4), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 21 seat=0 kind=MOVE id=cmq7d7b6o00vcwi74jej3ukhm-after-0-p0 optional=True options=[]
+ZP93CH seq=21 turn=2 seat=0 MOVE
+FIGURES 23 [('f-0-hero', 'Pandora', 11, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+COMBAT 23 5 3 2 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Avast Ye!'), ('DISCARD', 1, 'APPLIED', 'Avast Ye!'), ('MOVE', None, 'CHOICE', 'DIVINE INTERVENTION'), ('BLACKBEARD_RANSOM', None, 'CHOICE', 'Avast Ye!'), ('DAMAGE', 1, 'APPLIED', 'Avast Ye!')] [('Pandora', 11), ('Kakodaemon', 0), ('Kakodaemon', 0), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+ZP93CH seq=23 turn=2 seat=1 Blackbeard: Parley vs Pandora
+ZP93CH seq=23 turn=2 seat=1 Blackbeard: Parley vs Pandora
+ZP93CH seq=24 turn=2 seat=0 Pandora defends with OFFERING TO THE GODS
+CHOICE 26 seat=0 kind=CHOOSE_ONE id=cmq7d7any006xwi74vk8lkrb8:ON_REVEAL:0:ransom:25 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (2)'}]
+ZP93CH seq=26 turn=2 seat=0 CHOOSE_ONE
+FIGURES 27 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 5, 4), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+COMBAT 27 3 2 1 False [('BLACKBEARD_RANSOM', None, 'CHOICE', 'Parley'), ('CANCEL_EFFECTS', None, 'APPLIED', 'Parley')] [('Pandora', 10), ('Kakodaemon', 0), ('Kakodaemon', 0), ('Blackbeard', 13), ('Seadog', 1), ('Seadog', 1)]
+ZP93CH seq=27 turn=2 seat=1 Blackbeard: scheme Plunder
+ZP93CH seq=27 turn=2 seat=1 Blackbeard: scheme Plunder
+CHOICE 28 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p0 optional=True options=[]
+ZP93CH seq=28 turn=2 seat=1 MOVE
+FIGURES 29 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 6, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 29 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p1 optional=True options=[]
+ZP93CH seq=29 turn=2 seat=1 MOVE
+FIGURES 30 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 5)]
+CHOICE 30 seat=1 kind=MOVE id=cmq7d7ant006nwi74qmbbtwpn:ON_PLAY:0-p2 optional=True options=[]
+ZP93CH seq=30 turn=2 seat=1 MOVE
+FIGURES 31 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, -1, -1), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PANDORA 31 OPEN Откройте ящик Пандоры One
+ZP93CH seq=31 turn=3 seat=0 CHOOSE_ONE
+SIDEKICK_PLACEMENT 32 f-0-sk1 S16
+ADVERSARIAL placement-illegal-target 32 32
+ADVERSARIAL placement-wrong-player 32 32
+ADVERSARIAL placement-repeat-confirmation 32 33
+ZP93CH seq=32 turn=3 seat=0 PLACE
+FIGURES 33 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 13, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PANDORA 33 REVEAL_OR_STOP Открыто: Горе. Перья: 0. Карты: 1 Two
+ZP93CH seq=33 turn=3 seat=0 CHOOSE_ONE
+PANDORA 34 REVEAL_OR_STOP Открыто: Боль. Перья: 1. Карты: 2 Two
+ZP93CH seq=34 turn=3 seat=0 CHOOSE_ONE
+PANDORA 35 REVEAL_OR_STOP Открыто: Алчность. Перья: 2. Карты: 3 One
+ZP93CH seq=35 turn=3 seat=0 CHOOSE_ONE
+ZP93CH seq=36 turn=3 seat=0 Kakodaemon: Spite vs Blackbeard
+ZP93CH seq=37 turn=3 seat=1 no defense
+FIGURES 38 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 9, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+COMBAT 38 3 0 3 False [('DAMAGE', 1, 'APPLIED', 'Spite')] [('Pandora', 10), ('Kakodaemon', 0), ('Kakodaemon', 1), ('Blackbeard', 9), ('Seadog', 1), ('Seadog', 1)]
+ZP93CH seq=38 turn=3 seat=0 Kakodaemon: Malice vs Blackbeard
+ZP93CH seq=39 turn=3 seat=1 no defense
+FIGURES 40 [('f-0-hero', 'Pandora', 10, 3, 2), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 7, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+CHOICE 40 seat=1 kind=DISCARD_CARDS id=discard-choice-cmq7d7b6v00vowi742ox32ywh-after-0-39 optional=None options=[]
+ZP93CH seq=40 turn=3 seat=1 DISCARD_CARDS
+COMBAT 41 2 0 2 False [('OPPONENT_DISCARD', 1, 'CHOICE', 'Malice')] [('Pandora', 10), ('Kakodaemon', 0), ('Kakodaemon', 1), ('Blackbeard', 7), ('Seadog', 1), ('Seadog', 1)]
+ZP93CH seq=41 turn=4 seat=1 begin maneuver
+ZP93CH seq=42 turn=4 seat=1 draw without moving
+ZP93CH seq=43 turn=4 seat=1 begin maneuver
+ZP93CH seq=44 turn=4 seat=1 draw without moving
+PANDORA 45 OPEN Откройте ящик Пандоры One
+ZP93CH seq=45 turn=5 seat=0 CHOOSE_ONE
+CHOICE 46 seat=0 kind=MOVE id=pandora:confusion:46-p0 optional=True options=[]
+ZP93CH seq=46 turn=5 seat=0 MOVE
+FIGURES 47 [('f-0-hero', 'Pandora', 10, 3, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 7, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PANDORA 47 REVEAL_OR_STOP Открыто: Смятение. Перья: 0. Карты: 1 One
+ZP93CH seq=47 turn=5 seat=0 CHOOSE_ONE
+ZP93CH seq=48 turn=5 seat=0 Kakodaemon: Feint vs Blackbeard
+ZP93CH seq=49 turn=5 seat=1 no defense
+FIGURES 50 [('f-0-hero', 'Pandora', 10, 3, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+COMBAT 50 2 0 2 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint')] [('Pandora', 10), ('Kakodaemon', 0), ('Kakodaemon', 1), ('Blackbeard', 5), ('Seadog', 1), ('Seadog', 1)]
+ZP93CH seq=50 turn=5 seat=0 Pandora: scheme FORGED BY HEPHAESTUS
+ZP93CH seq=51 turn=5 seat=0 PLACE
+FIGURES 52 [('f-0-hero', 'Pandora', 10, 0, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+ZP93CH seq=52 turn=5 seat=0 begin maneuver
+ZP93CH seq=53 turn=5 seat=0 Pandora moves to S03
+FIGURES 54 [('f-0-hero', 'Pandora', 10, 2, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+ZP93CH seq=54 turn=6 seat=1 begin maneuver
+ZP93CH seq=55 turn=6 seat=1 draw without moving
+ZP93CH seq=56 turn=6 seat=1 Blackbeard: Queen Anne's revenge vs Kakodaemon
+ZP93CH seq=57 turn=6 seat=0 Kakodaemon defends with Feint
+CHOICE 59 seat=0 kind=CHOOSE_ONE id=cmq7d7ao40077wi7482q2x030:DURING_COMBAT:0:ransom:58 optional=None options=[{'index': 0, 'label': 'Сохранить дублоны'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}, {'index': 2, 'label': 'Заплатить дублоны (2)'}, {'index': 3, 'label': 'Заплатить дублоны (3)'}]
+ZP93CH seq=59 turn=6 seat=0 CHOOSE_ONE
+FIGURES 60 [('f-0-hero', 'Pandora', 10, 2, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+COMBAT 60 7 2 5 False [('CANCEL_EFFECTS', None, 'APPLIED', 'Feint'), ('BLACKBEARD_RANSOM', None, 'CHOICE', "Queen Anne's revenge")] [('Pandora', 10), ('Kakodaemon', 0), ('Kakodaemon', 0), ('Blackbeard', 5), ('Seadog', 1), ('Seadog', 1)]
+PANDORA 60 OPEN Откройте ящик Пандоры One
+ZP93CH seq=60 turn=7 seat=0 CHOOSE_ONE
+PANDORA 60 OPEN Откройте ящик Пандоры One
+ZP93CH seq=60 turn=7 seat=0 CHOOSE_ONE
+PANDORA 61 REVEAL_OR_STOP Открыто: Надежда. Перья: 0. Карты: 1 Two
+ZP93CH seq=61 turn=7 seat=0 CHOOSE_ONE
+PANDORA 62 REVEAL_OR_STOP Открыто: Несчастье. Перья: 2. Карты: 2 One
+ZP93CH seq=62 turn=7 seat=0 CHOOSE_ONE
+ZP93CH seq=63 turn=7 seat=0 begin maneuver
+ZP93CH seq=64 turn=7 seat=0 Pandora moves to S05
+FIGURES 65 [('f-0-hero', 'Pandora', 10, 4, 0), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+ZP93CH seq=65 turn=7 seat=0 begin maneuver
+ZP93CH seq=66 turn=7 seat=0 Pandora moves to S16
+FIGURES 67 [('f-0-hero', 'Pandora', 10, 6, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, 6, 1), ('f-1-hero', 'Blackbeard', 5, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+ZP93CH seq=67 turn=8 seat=1 begin maneuver
+ZP93CH seq=68 turn=8 seat=1 draw without moving
+ZP93CH seq=69 turn=8 seat=1 Blackbeard: scheme Scourge of the seven seas
+CHOICE 70 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:ransom:69 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+ZP93CH seq=70 turn=8 seat=0 CHOOSE_ONE
+FIGURES 71 [('f-0-hero', 'Pandora', 10, 6, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, 6, 1), ('f-1-hero', 'Blackbeard', 7, 6, 2), ('f-1-sk0', 'Seadog', 1, 7, 3), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+CHOICE 71 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:summon:ransom:70 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+ZP93CH seq=71 turn=8 seat=0 CHOOSE_ONE
+SIDEKICK_PLACEMENT 72 f-1-sk0 S13
+ZP93CH seq=72 turn=8 seat=1 PLACE
+FIGURES 73 [('f-0-hero', 'Pandora', 10, 6, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 0, 6, 1), ('f-1-hero', 'Blackbeard', 7, 6, 2), ('f-1-sk0', 'Seadog', 1, 5, 1), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+CHOICE 73 seat=0 kind=CHOOSE_ONE id=cmq7d7anv006rwi74z6iqegv0:ON_PLAY:0:gain:ransom:71 optional=None options=[{'index': 0, 'label': 'Принять эффект'}, {'index': 1, 'label': 'Заплатить дублоны (1)'}]
+ZP93CH seq=73 turn=8 seat=0 CHOOSE_ONE
+PANDORA 74 OPEN Откройте ящик Пандоры One
+ZP93CH seq=74 turn=9 seat=0 CHOOSE_ONE
+SIDEKICK_PLACEMENT 75 f-0-sk0 S25
+ZP93CH seq=75 turn=9 seat=0 PLACE
+FIGURES 76 [('f-0-hero', 'Pandora', 10, 6, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 3), ('f-1-hero', 'Blackbeard', 7, 6, 2), ('f-1-sk0', 'Seadog', 1, 5, 1), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PANDORA 76 REVEAL_OR_STOP Открыто: Горе. Перья: 0. Карты: 1 Two
+ZP93CH seq=76 turn=9 seat=0 CHOOSE_ONE
+FIGURES 77 [('f-0-hero', 'Pandora', 10, 6, 1), ('f-0-sk0', 'Kakodaemon', 0, -1, -1), ('f-0-sk1', 'Kakodaemon', 1, 6, 3), ('f-1-hero', 'Blackbeard', 6, 6, 2), ('f-1-sk0', 'Seadog', 0, 5, 1), ('f-1-sk1', 'Seadog', 1, 5, 4)]
+PANDORA 77 REVEAL_OR_STOP Открыто: Боль. Перья: 1. Карты: 2 Two
+ZP93CH seq=77 turn=9 seat=0 CHOOSE_ONE
+PANDORA 78 REVEAL_OR_STOP Открыто: Надежда. Перья: 1. Карты: 3 Two
+ZP93CH seq=78 turn=9 seat=0 CHOOSE_ONE
+PANDORA 79 REVEAL_OR_STOP Открыто: Тяготы. Перья: 2. Карты: 4 One
+ZP93CH seq=79 turn=9 seat=0 CHOOSE_ONE
+ZP93CH seq=80 turn=9 seat=0 Pandora: HERA'S CURIOSITY vs Blackbeard
+ZP93CH seq=81 turn=9 seat=1 no defense
+FINAL code=ZP93CH status=FINISHED turn=9 seq=82
+FINAL FIGHTER Pandora 10
+FINAL FIGHTER Kakodaemon 0
+FINAL FIGHTER Kakodaemon 1
+FINAL FIGHTER Blackbeard 0
+FINAL FIGHTER Seadog 0
+FINAL FIGHTER Seadog 1
